@@ -7,9 +7,9 @@
  * fails here.
  *
  * Matrix: literal x arrangement (literal alone, before/after/around a token, between two uses of one
- * token, around two adjacent tokens) x position (plain string, list element, tag key and value, map
- * key and value, JSON-string value, token-bearing document value and key, nested document,
- * static document).
+ * token, around two adjacent tokens, produced by a Lazy) x position (plain string, list element, tag
+ * key and value, map key and value, JSON-string value, token-bearing document value and key, nested
+ * document, static document), plus strings that are exactly one number or bool token.
  *
  * `terraform` must be on PATH (CI installs it for the schema fetch); `TFBIN` points at another
  * binary (e.g. `tofu`). A missing binary FAILS the suite, it is never skipped.
@@ -22,13 +22,14 @@ import { generatedDir } from "./helpers/paths";
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const cdktn = require("cdktn");
-const { Testing, TerraformStack, TerraformVariable } = cdktn;
+const { Testing, TerraformStack, TerraformVariable, Lazy, Token } = cdktn;
 const load = (mod: string, cls: string): any => require(path.join(generatedDir, mod))[cls];
 const CcRole = load("aws-iam", "CcRole");
 const CcParameter = load("aws-ssm", "CcParameter");
 
 const BIN = process.env.TFBIN || "terraform";
-const VALUES = { tok: "TOK", tok2: "TOK2", num: 7 };
+/** the variables' values; `bool` is a string token of a bool variable, so its CloudFormation value is the string "true" */
+const VALUES: Tokens = { tok: "TOK", tok2: "TOK2", num: 7, bool: "true" };
 
 const LITERALS: Record<string, string> = {
   empty: "",
@@ -69,7 +70,11 @@ interface Tokens {
   readonly tok: any;
   readonly tok2: any;
   readonly num: any;
+  readonly bool: any;
 }
+
+/** a string a Lazy produces when rendered (the expectation is built from VALUES, where it is the plain string) */
+const lazy = (t: Tokens, s: string): string => (t === VALUES ? s : Lazy.stringValue({ produce: () => s }));
 
 /** how a literal `l` and the tokens are combined into one string */
 const ARRANGEMENTS: Record<string, (l: string, t: Tokens) => string> = {
@@ -79,6 +84,17 @@ const ARRANGEMENTS: Record<string, (l: string, t: Tokens) => string> = {
   around: (l, t) => `${l}${t.tok}${l}`,
   twice: (l, t) => `${t.tok}${l}${t.tok}`,
   adjacent: (l, t) => `${l}${t.tok}${t.tok2}${l}`,
+  // a Lazy's produced text is CloudFormation data too: it gets the same rules when it resolves
+  lazyAlone: (l, t) => lazy(t, l),
+  lazyAround: (l, t) => lazy(t, `${l}${t.tok}${l}`),
+  lazyInside: (l, t) => `${l}${lazy(t, `${l}${t.tok}`)}`,
+};
+
+/** strings that are exactly one token, whose Terraform value is not a string: CloudFormation still has a string */
+const WHOLE_TOKENS: Record<string, (t: Tokens) => string> = {
+  numberToken: (t) => `${t.num}`,
+  boolToken: (t) => t.bool,
+  lazyNumberToken: (t) => lazy(t, `${t.num}`),
 };
 
 interface Position {
@@ -186,6 +202,7 @@ function run(build: (add: (name: string, pos: Position, s: (t: Tokens) => string
     tok: new TerraformVariable(stack, "tok", { type: "string" }).stringValue,
     tok2: new TerraformVariable(stack, "tok2", { type: "string" }).stringValue,
     num: new TerraformVariable(stack, "num", { type: "number" }).numberValue,
+    bool: Token.asString(new TerraformVariable(stack, "bool", { type: "bool" }).booleanValue),
   };
   const cases: Case[] = [];
   const throws: string[] = [];
@@ -220,10 +237,16 @@ function run(build: (add: (name: string, pos: Position, s: (t: Tokens) => string
     v && typeof v === "object" && !Array.isArray(v)
       ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`
       : Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : JSON.stringify(v);
+  // an output has no type, so `"${var.num}"` yields the number 7; every non-document attribute of
+  // these cases is a string in the provider schema, where Terraform converts it to "7" (bool: "true")
+  const asString = (v: any): any =>
+    typeof v === "number" || typeof v === "boolean" ? String(v)
+      : Array.isArray(v) ? v.map(asString)
+      : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, asString(x)])) : v;
   const wrong = cases
     .filter((c) => {
       const g = got[c.name];
-      return canonical(c.json ? parse(g) : g) !== canonical(c.json ? parse(c.want) : c.want);
+      return canonical(c.json ? parse(g) : asString(g)) !== canonical(c.json ? parse(c.want) : c.want);
     })
     .map((c) => ({ case: c.name, rendered: rendered(c), got: got[c.name], want: c.want }));
   expect(wrong).toEqual([]);
@@ -247,9 +270,17 @@ describe("literal text reaches Terraform byte for byte next to tokens, in every 
       for (const [posName, pos] of Object.entries(POSITIONS)) {
         add(`${posName}__number_in_string`, pos, (t) => `port-${t.num}/a$${t.num}1-${t.num}.${t.tok}`);
         add(`${posName}__number_twice`, pos, (t) => `${t.num}${t.num}`);
+        for (const [w, whole] of Object.entries(WHOLE_TOKENS)) add(`${posName}__${w}`, pos, whole);
       }
       // a document whose only token is in a key
       add("documentKeyOnly", { ...POSITIONS.documentKey, props: (s) => ({ AssumeRolePolicyDocument: { [s]: { k: "v" } } }) }, (t) => `${t.tok}:sub`);
+      // undefined inside a token-bearing document is what JSON.stringify makes of it: null in an
+      // array (never a shorter array), absent in an object (also in a zipmap() object)
+      const doc = (d: (t: Tokens) => any): Position => ({ ...POSITIONS.documentValue, props: (_s, t) => ({ AssumeRolePolicyDocument: d(t) }), want: (p) => JSON.stringify(p.AssumeRolePolicyDocument) });
+      add("documentUndefinedElement", doc((t) => ({ L: [1, undefined, t.tok, undefined] })), () => "");
+      add("documentUndefinedValue", doc((t) => ({ 'q"': undefined, 'k"': t.tok, u: undefined })), () => "");
+      // number and bool tokens as whole strings stay JSON strings, also in a zipmap() object and a list
+      add("documentWholeTokenStrings", doc((t) => ({ [`k${t.tok}`]: t.num, s: `${t.num}`, b: t.bool, l: [`${t.num}`, t.bool] })), () => "");
     });
   }, 120_000);
 

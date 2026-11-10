@@ -11,13 +11,15 @@
  * in the typed config or raises a `CfnShapeError` naming the resource type and the full property
  * path (`Policies[1].PolicyDoc`). Nothing is dropped silently, at any depth. The only values that
  * are skipped are `undefined` and `null` (no data). Tokens and IResolvables are passed through
- * untouched in every position, whole struct and list included.
+ * untouched in every position, whole struct and list included, except a `Lazy` in a string position
+ * or a document: its produced value is data and is rendered like a literal (see `Produced`).
  *
  * Literal text reaches Terraform unchanged and tokens stay live (see `text()`): a whole literal is
  * template-escaped, a string mixing literal text with tokens becomes ONE `join("", [...])`
  * expression whose literal parts are HCL-quoted, and a token-bearing JSON document is built as an
- * HCL expression with quoted keys and values. docs/from-cfn.md lists the rules and the one limit
- * (Terraform's `jsonencode` re-serializes token-bearing documents).
+ * HCL expression with quoted keys and values, its single-token strings kept strings by
+ * `tostring()`. A string with an unpaired surrogate (no UTF-8 form) is an error. docs/from-cfn.md
+ * lists the rules and the one limit (Terraform's `jsonencode` re-serializes token-bearing documents).
  */
 import * as cdktn from 'cdktn';
 
@@ -28,7 +30,8 @@ export interface FromCfnOptions {
    * value holds no token (the exact bytes CloudFormation would store); otherwise Terraform's
    * `jsonencode` over an HCL expression of the document, which yields the same JSON VALUE but not
    * the same bytes (keys sorted, `<` `>` `&` U+2028 U+2029 escaped as `\u....`, numbers re-printed).
-   * A replacement receives the raw value and owns all of its escaping.
+   * A replacement receives the raw value (tokens, Lazies and lone surrogates included) and owns all
+   * of its escaping.
    */
   readonly encodeJson?: (value: any) => any;
   /**
@@ -186,44 +189,99 @@ class RawLiteral implements cdktn.IResolvable {
   }
 }
 
+/** how literal text is rendered at one property path */
+interface Render {
+  /** `FromCfnOptions.escapeInterpolation` */
+  readonly escape: boolean;
+  /** raises the `CfnShapeError` of the property being rendered (also when a Lazy resolves at synth) */
+  readonly fail: (reason: string) => never;
+}
+
+/** an unpaired UTF-16 surrogate: no UTF-8 form exists, Terraform would get U+FFFD instead */
+const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/;
+
 /**
  * A string as cdktn must receive it so Terraform gets its literal text unchanged and its tokens live.
  * - A whole literal: in a template position (`inExpression` false; every string of cdk.tf.json,
  *   map keys included, is a template) `${`/`%{` are escaped; inside an expression it is HCL-quoted
- *   unless cdktn's own quoting already keeps it.
+ *   unless cdktn's own quoting already keeps it (`quote` forces the quoting: a token's resolved
+ *   text is inserted into an expression raw).
  * - Exactly one token: unchanged.
  * - Anything else (literal text with tokens, or several tokens): `join("", [...])`, each literal part
  *   an HCL-quoted string and each token an expression. In a template a literal part would combine
  *   with its neighbour (`a$` + `${x}` reads as the `$${` escape; a literal `${` makes cdktn drop the
  *   next token's braces; a bare CR stops Terraform evaluating the rest), and cdktn reads two adjacent
  *   number tokens as one.
+ * A Lazy among the tokens is wrapped so its produced text gets these same rules when it resolves.
  */
-function text(s: string, escape: boolean, inExpression: boolean): string {
+function text(s: string, r: Render, inExpression: boolean, quote = false): string {
+  const bad = s.search(LONE_SURROGATE);
+  if (bad >= 0) r.fail(`the string holds an unpaired UTF-16 surrogate at index ${bad}, which has no UTF-8 form: Terraform would receive U+FFFD instead`);
   const parts = fragments(s);
-  const literals = parts.filter((p) => p.literal).length;
-  if (literals === parts.length) {
-    if (!inExpression) return escape ? escapeTemplate(s) : s;
-    return isPlainText(s) ? s : cdktn.Token.asString(new RawLiteral(s, escape));
+  if (parts.every((p) => p.literal)) {
+    if (!inExpression) return r.escape ? escapeTemplate(s) : s;
+    return isPlainText(s) && !quote ? s : cdktn.Token.asString(new RawLiteral(s, r.escape));
   }
-  if (parts.length === 1) return parts[0].text; // exactly one token (a number token as its string token)
-  return cdktn.Fn.join('', parts.map((p) => (p.literal ? cdktn.Token.asString(new RawLiteral(p.text, escape)) : p.text)));
+  const live = parts.map((p) => (p.literal ? cdktn.Token.asString(new RawLiteral(p.text, r.escape)) : produced(p.text, r)));
+  if (live.length === 1) return live[0]; // exactly one token (a number token as its string token)
+  return cdktn.Fn.join('', live);
 }
 
 /**
- * A token-bearing document as the HCL expression `jsonencode` receives. Strings go through `text()`.
- * An object whose keys are all plain text stays an object (cdktn prints `"key" = value`); any other
- * key would be printed raw (a token in a key even resolves to a bare reference and its value to
- * null), so that object becomes `zipmap([keys], [values])` with each key rendered like a value.
+ * A string in a token-bearing document: as `text()`, and a string that is exactly one token is
+ * passed through `tostring()`, so a number or bool token (`${num}`, `Token.asString(bool)`) stays
+ * the JSON string CloudFormation has instead of becoming a JSON number or boolean.
  */
-function protectDocument(v: any, escape: boolean): any {
-  if (typeof v === 'string') return text(v, escape, true);
-  if (Array.isArray(v)) return v.map((x) => (x === undefined ? null : protectDocument(x, escape))); // as JSON.stringify
+function documentString(s: string, r: Render, quote = false): string {
+  const out = text(s, r, true, quote);
+  return fragments(s).length === 1 && !fragments(s)[0].literal ? cdktn.Fn.tostring(out) : out;
+}
+
+/**
+ * A token-bearing document as the HCL expression `jsonencode` receives. Strings go through
+ * `documentString()`. An object whose keys are all plain text stays an object (cdktn prints
+ * `"key" = value`); any other key would be printed raw (a token in a key even resolves to a bare
+ * reference and its value to null), so that object becomes `zipmap([keys], [values])` with each key
+ * rendered as a quoted literal or an expression.
+ */
+function protectDocument(v: any, r: Render): any {
+  if (typeof v === 'string') return documentString(v, r);
+  if (v instanceof cdktn.LazyBase) return new Produced(v, r, true);
+  if (Array.isArray(v)) return v.map((x) => (x === undefined ? null : protectDocument(x, r))); // as JSON.stringify
   if (isPlainObject(v)) {
     const entries = Object.entries(v).filter(([, x]) => x !== undefined); // as JSON.stringify
-    if (entries.every(([k]) => isPlainText(k))) return Object.fromEntries(entries.map(([k, x]) => [k, protectDocument(x, escape)]));
-    return cdktn.Fn.zipmap(entries.map(([k]) => text(k, escape, true)), entries.map(([, x]) => protectDocument(x, escape)));
+    entries.forEach(([k]) => LONE_SURROGATE.test(k) && text(k, r, true)); // a plain key is never rendered by text(): check it here
+    if (entries.every(([k]) => isPlainText(k))) return Object.fromEntries(entries.map(([k, x]) => [k, protectDocument(x, r)]));
+    return cdktn.Fn.zipmap(entries.map(([k]) => text(k, r, true)), entries.map(([, x]) => protectDocument(x, r)));
   }
   return v;
+}
+
+/** a token of a string, wrapped in `Produced` when it is a Lazy (whose produced text is data too) */
+function produced(token: string, r: Render): string {
+  const t = cdktn.Tokenization.reverseString(token).firstToken;
+  return t instanceof cdktn.LazyBase ? cdktn.Token.asString(new Produced(t, r, false)) : token;
+}
+
+/**
+ * A Lazy whose produced value is CloudFormation data like any other input: a produced string is
+ * rendered by `text()` (`documentString()` inside a document, `protectDocument()` for a produced
+ * object or array there) when it resolves, so `Lazy.stringValue({ produce: () => 'a$' + tok })`
+ * keeps its literal text and its token as a direct `'a$' + tok` would. Other produced values (a
+ * number, a struct) are returned as they are.
+ */
+class Produced implements cdktn.IResolvable {
+  public readonly creationStack: string[] = [];
+  constructor(private readonly lazy: cdktn.IResolvable, private readonly r: Render, private readonly inDocument: boolean) {}
+  public resolve(context: cdktn.IResolveContext): any {
+    const v = this.lazy.resolve(context);
+    // in an expression (a join/jsonencode argument) a resolved string is inserted raw: quote even plain text
+    if (typeof v === 'string') return this.inDocument ? documentString(v, this.r, true) : text(v, this.r, !!context.suppressBraces, true);
+    return this.inDocument ? protectDocument(v, this.r) : v;
+  }
+  public toString(): string {
+    return cdktn.Token.asString(this);
+  }
 }
 
 class Interp {
@@ -266,22 +324,25 @@ class Interp {
     return this.fail(path, 'a string that concatenates tokens cannot stand for a whole struct, list, map, number or boolean');
   }
 
-  private get escape(): boolean {
-    return this.options.escapeInterpolation !== false;
+  private render(path: string): Render {
+    return { escape: this.options.escapeInterpolation !== false, fail: (reason) => this.fail(path, reason) };
   }
 
   /** a string leaf, list element or map key (a template position), see `text()` */
-  private lit(s: string): string {
-    return text(s, this.escape, false);
+  private lit(s: string, path: string): string {
+    return text(s, this.render(path), false);
   }
 
   private value(t: Type, v: any, path: string): any {
-    if (cdktn.Tokenization.isResolvable(v)) return v;
+    if (cdktn.Tokenization.isResolvable(v)) {
+      // a Lazy producing a string is data like a string given directly (see `Produced`)
+      return t.k === 's' && v instanceof cdktn.LazyBase ? new Produced(v, this.render(path), false) : v;
+    }
     switch (t.k) {
       case 'a':
         return v;
       case 's':
-        if (typeof v === 'string') return this.lit(v);
+        if (typeof v === 'string') return this.lit(v, path);
         if (typeof v === 'number') return cdktn.Token.isUnresolved(v) ? v : String(v); // a number token resolves to the same reference
         if (typeof v === 'boolean') return String(v);
         if (v instanceof Date) return v.toISOString();
@@ -300,11 +361,11 @@ class Interp {
         if (typeof v === 'string' && cdktn.Token.isUnresolved(v)) return this.asResolvable(v, path);
         return this.fail(path, `expected a boolean, got ${describe(v)}`);
       case 'j':
-        if (typeof v === 'string') return this.lit(v);
+        if (typeof v === 'string') return this.lit(v, path);
         if (typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) || isPlainObject(v)) {
           if (this.options.encodeJson) return this.options.encodeJson(v);
-          if (!containsToken(v)) return this.lit(JSON.stringify(v));
-          return cdktn.Fn.jsonencode(protectDocument(v, this.escape));
+          if (!containsToken(v)) return this.lit(JSON.stringify(v), path); // JSON.stringify writes a lone surrogate as `\udc00`: exact
+          return cdktn.Fn.jsonencode(protectDocument(v, this.render(path)));
         }
         return this.fail(path, `expected JSON-serializable data, got ${describe(v)}`);
       case '@':
@@ -330,7 +391,7 @@ class Interp {
           Object.entries(v)
             .filter(([, x]) => x !== undefined && x !== null)
             // keys are data, never renamed; Terraform reads JSON object keys as templates, so they get the same treatment
-            .map(([k, x]) => [this.lit(k), this.value(t.e, x, `${path}.${k}`)]),
+            .map(([k, x]) => [this.lit(k, `${path}.${k}`), this.value(t.e, x, `${path}.${k}`)]),
         );
       case '!':
         return this.fail(path, `CloudFormation models this as ${t.cfn}, which awscc types differently; there is no typed equivalent`);

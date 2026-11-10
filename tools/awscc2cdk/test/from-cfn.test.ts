@@ -590,11 +590,66 @@ describe("rendered text: literals next to tokens", () => {
   it("a token-bearing document: plain keys stay an object, any other key turns that object into zipmap() with quoted keys", () => {
     const { tok, role } = setup();
     expect(role({ AssumeRolePolicyDocument: { Version: "v", R: tok, S: 'q"' } }, "assume_role_policy_document")()).toBe(
-      '${jsonencode({"Version" = "v", "R" = var.tok, "S" = "q\\""})}',
+      '${jsonencode({"Version" = "v", "R" = tostring(var.tok), "S" = "q\\""})}',
     );
     expect(role({ AssumeRolePolicyDocument: { 'a"${b}': tok, plain: { [`${tok}:sub`]: "x" } } }, "assume_role_policy_document")()).toBe(
-      '${jsonencode(zipmap(["a\\"$${b}", "plain"], [var.tok, zipmap([join("", [var.tok, ":sub"])], ["x"])]))}',
+      '${jsonencode(zipmap(["a\\"$${b}", "plain"], [tostring(var.tok), zipmap([join("", [var.tok, ":sub"])], ["x"])]))}',
     );
+  });
+
+  it("a document string that is exactly one token goes through tostring(), so a number or bool token stays a JSON string", () => {
+    const { tok, num, role } = setup();
+    expect(role({ AssumeRolePolicyDocument: { [`k${tok}`]: num, s: `${num}`, l: [`${num}`] } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode(zipmap([join("", ["k", var.tok]), "s", "l"], [var.num, tostring(var.num), [tostring(var.num)]]))}',
+    );
+    // a raw number token is a JSON number in CloudFormation too: left alone
+    expect(role({ AssumeRolePolicyDocument: { n: num, r: tok } }, "assume_role_policy_document")()).toBe('${jsonencode({"n" = var.num, "r" = tostring(var.tok)})}');
+  });
+
+  it("undefined in a token-bearing document: null in an array (never a shorter one), absent in an object, zipmap() included", () => {
+    const { tok, role } = setup();
+    expect(role({ AssumeRolePolicyDocument: { L: [1, undefined, tok], u: undefined } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"L" = [1, null, tostring(var.tok)]})}',
+    );
+    expect(role({ AssumeRolePolicyDocument: { 'q"': undefined, 'k"': tok } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode(zipmap(["k\\""], [tostring(var.tok)]))}',
+    );
+  });
+
+  it("a Lazy's produced text gets the same rules when it resolves: joined, quoted inside an expression, escaped in a template", () => {
+    const { tok, role } = setup();
+    const lazy = (s: string) => Lazy.stringValue({ produce: () => s });
+    expect(role({ Description: lazy(`a$${tok}`) }, "description")()).toBe('${join("", ["a$", var.tok])}');
+    expect(role({ Description: lazy("${x}") }, "description")()).toBe("$${x}");
+    expect(role({ Description: Lazy.anyValue({ produce: () => `x\${${tok}` }) }, "description")()).toBe('${join("", ["x$${", var.tok])}');
+    expect(role({ Description: `p-${lazy("abc")}` }, "description")()).toBe('${join("", ["p-", "abc"])}');
+    expect(role({ AssumeRolePolicyDocument: { V: lazy(`a-${tok}`), W: lazy("plain") } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"V" = tostring(join("", ["a-", var.tok])), "W" = tostring("plain")})}',
+    );
+  });
+
+  it("an unpaired UTF-16 surrogate (no UTF-8 form) is refused in every position; a static document writes it as a JSON escape", () => {
+    const lone = "x\udc00y";
+    const stack = newStack();
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    const cases: Array<[props: any, path: string]> = [
+      [{ Description: lone }, "Description"],
+      [{ ManagedPolicyArns: ["a", `\ud800${tok}`] }, "ManagedPolicyArns[1]"],
+      [{ Tags: [{ Key: "k", Value: lone }] }, "Tags[0].Value"],
+      [{ AssumeRolePolicyDocument: { [lone]: "v", r: tok } }, "AssumeRolePolicyDocument"],
+      [{ AssumeRolePolicyDocument: { v: lone, r: tok } }, "AssumeRolePolicyDocument"],
+    ];
+    for (const [props, p] of cases) {
+      const e = failure(() => CcRole()._fromCfn(stack, `R${p}`, props));
+      expect(e).toMatchObject({ path: p });
+      expect(e.message).toContain("unpaired UTF-16 surrogate");
+    }
+    expect(failure(() => CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: { [lone]: "v" } })).message).toContain("unpaired");
+    // a Lazy producing one fails at synth, with the property path
+    CcRole()._fromCfn(stack, "L", { Description: Lazy.stringValue({ produce: () => lone }) });
+    expect(() => Testing.synth(stack)).toThrow("property Description: the string holds an unpaired UTF-16 surrogate at index 1");
+    expect(render(CcRole(), { AssumeRolePolicyDocument: { v: lone } }, "awscc_iam_role").assume_role_policy_document).toBe('{"v":"x\\udc00y"}');
+    expect(render(CcRole(), { Description: "😀" }, "awscc_iam_role").description).toBe("😀");
   });
 
   it("a document whose only token is in a key is still token-bearing", () => {
@@ -608,7 +663,7 @@ describe("rendered text: literals next to tokens", () => {
     expect(role({ Description: "probe ${literal}" }, "description", optOut)()).toBe("probe ${literal}");
     expect(role({ Description: `$\${x}"${tok}` }, "description", optOut)()).toBe('${join("", ["$${x}\\"", var.tok])}');
     expect(role({ AssumeRolePolicyDocument: { K: '${x}"', R: tok } }, "assume_role_policy_document", optOut)()).toBe(
-      '${jsonencode({"K" = "${x}\\"", "R" = var.tok})}',
+      '${jsonencode({"K" = "${x}\\"", "R" = tostring(var.tok)})}',
     );
   });
 });
