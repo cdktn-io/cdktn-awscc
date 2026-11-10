@@ -5,9 +5,7 @@
  * expected bodies are written from the CloudFormation side (what the L1 means), not copied from
  * the output.
  */
-import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
-import * as os from "node:os";
 import * as path from "node:path";
 import { generatedDir } from "./helpers/paths";
 
@@ -542,70 +540,75 @@ describe("numbers", () => {
 });
 
 /**
- * Escaping is only right if Terraform evaluates the rendered value back to what CloudFormation
- * would store, so these cases are checked by the real binary (`terraform` is on PATH in CI for the
- * schema fetch): every rendered attribute becomes an output, `var.tok` is set to "TOK", and the
- * expected value is the CloudFormation input with the token replaced by "TOK" (JSON.stringify for
- * documents: the exact bytes CloudFormation stores).
+ * The rendering rules, pinned as text. Whether Terraform reads these renderings back to the
+ * CloudFormation value is judged by the real binary in `from-cfn.terraform.test.ts`.
  */
-describe("literals next to tokens survive Terraform evaluation", () => {
-  const LITERALS: Record<string, string> = {
-    backslashN: "a\\nb",
-    directive: "%{if true}x%{endif}",
-    quote: 'say "hi"',
-    iamVariable: "${aws:username}",
-    windowsPath: "C:\\dir",
-    controls: "tab\there\nline",
-  };
-
-  function evaluate(outputs: Record<string, any>): Record<string, any> {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "from-cfn-tf-"));
-    fs.writeFileSync(path.join(dir, "main.tf.json"), JSON.stringify({ variable: { tok: { type: "string" } }, output: outputs }));
-    const tf = (...args: string[]) => execFileSync("terraform", args, { cwd: dir, encoding: "utf8", env: { ...process.env, TF_IN_AUTOMATION: "1" } });
-    try {
-      tf("init", "-input=false", "-no-color");
-      tf("apply", "-auto-approve", "-input=false", "-no-color", "-var", "tok=TOK");
-      const out = JSON.parse(tf("output", "-json"));
-      return Object.fromEntries(Object.entries<any>(out).map(([k, v]) => [k, v.value]));
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  }
-
-  it("plain strings, static and token-bearing JSON documents, and map keys", () => {
+describe("rendered text: literals next to tokens", () => {
+  function setup() {
     const stack = newStack();
     const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
-    const cases: Array<[id: string, type: string, attr: string, expected: any]> = [];
-    const role = (id: string, props: (t: string) => any, attr: string, value: (p: any) => any) => {
-      CcRole()._fromCfn(stack, id, props(tok));
-      cases.push([id, "awscc_iam_role", attr, value(props("TOK"))]);
+    const tok2 = new TerraformVariable(stack, "tok2", { type: "string" }).stringValue;
+    const num = new TerraformVariable(stack, "num", { type: "number" }).numberValue;
+    let n = 0;
+    const role = (props: any, attr: string, options?: any) => {
+      const id = `R${n++}`;
+      CcRole()._fromCfn(stack, id, props, options);
+      return () => bodyOf(stack, "awscc_iam_role", id)[attr];
     };
-    const doc = (p: any) => JSON.stringify(p.AssumeRolePolicyDocument);
-    for (const [name, lit] of Object.entries(LITERALS)) {
-      // a literal in a token-bearing document, alone and mixed with the token in one string
-      role(`whole_${name}`, (t) => ({ AssumeRolePolicyDocument: { Statement: [{ Resource: [t], Sid: lit }] } }), "assume_role_policy_document", doc);
-      role(`mixed_${name}`, (t) => ({ AssumeRolePolicyDocument: { Statement: [{ Resource: `arn:${t}:${lit}` }] } }), "assume_role_policy_document", doc);
-      // the same literal in a plain string mixed with the token, and in a static document
-      role(`plain_${name}`, (t) => ({ Description: `${lit}|${t}|${lit}` }), "description", (p) => p.Description);
-      role(`static_${name}`, () => ({ AssumeRolePolicyDocument: { Statement: lit } }), "assume_role_policy_document", doc);
-    }
-    // a document given as a string is CloudFormation's bytes already
-    role("string_doc", () => ({ AssumeRolePolicyDocument: '{"already":"${text}"}' }), "assume_role_policy_document", (p) => p.AssumeRolePolicyDocument);
-    // a number next to a token keeps its JSON type
-    role("number_doc", (t) => ({ AssumeRolePolicyDocument: { Arn: t, Count: 3 } }), "assume_role_policy_document", doc);
-    // map keys are data, and Terraform reads JSON object keys as templates too
-    const tags = (t: string) => ({ "k${x}": "1", "%{y}": t, plain: "${z}" });
-    CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: tags(tok) });
-    cases.push(["P", "awscc_ssm_parameter", "tags", tags("TOK")]);
+    return { stack, tok, tok2, num, role };
+  }
 
-    const resources = JSON.parse(Testing.synth(stack)).resource;
-    const outputs = Object.fromEntries(cases.map(([id, type, attr]) => [id, { value: resources[type][id][attr] }]));
-    expect(evaluate(outputs)).toEqual(Object.fromEntries(cases.map(([id, , , want]) => [id, want])));
+  it("a whole literal stays a template with ${ and %{ escaped", () => {
+    const { role } = setup();
+    expect(role({ Description: "${aws:username} %{x} a$ \r" }, "description")()).toBe("$${aws:username} %%{x} a$ \r");
   });
 
-  it("escapeInterpolation: false leaves a literal ${ to Terraform (opt-out for callers that pre-escape)", () => {
+  it("one token stays as it is", () => {
+    const { tok, role } = setup();
+    expect(role({ Description: tok }, "description")()).toBe("${var.tok}");
+  });
+
+  it("literal text with tokens becomes one join() of HCL-quoted literals and expressions, so nothing merges across a boundary", () => {
+    const { tok, tok2, role } = setup();
+    expect(role({ Description: `a$${tok}` }, "description")()).toBe('${join("", ["a$", var.tok])}');
+    expect(role({ Description: `x\${${tok}"\r` }, "description")()).toBe('${join("", ["x$${", var.tok, "\\"\\r"])}');
+    expect(role({ ManagedPolicyArns: [`${tok}${tok2}`] }, "managed_policy_arns")()).toEqual(['${join("", [var.tok, var.tok2])}']);
+  });
+
+  it("a number token concatenated into a string is found even right after '-', and joined", () => {
+    const { num, role } = setup();
+    expect(role({ Description: `port-${num}` }, "description")()).toBe('${join("", ["port-", var.num])}');
+  });
+
+  it("map keys get the same treatment as values", () => {
     const stack = newStack();
-    CcRole()._fromCfn(stack, "R", { Description: "probe ${literal}" }, { escapeInterpolation: false });
-    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("probe ${literal}");
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: { [`k$${tok}`]: "${v}" } });
+    expect(bodyOf(stack, "awscc_ssm_parameter", "P").tags).toEqual({ '${join("", ["k$", var.tok])}': "$${v}" });
+  });
+
+  it("a token-bearing document: plain keys stay an object, any other key turns that object into zipmap() with quoted keys", () => {
+    const { tok, role } = setup();
+    expect(role({ AssumeRolePolicyDocument: { Version: "v", R: tok, S: 'q"' } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"Version" = "v", "R" = var.tok, "S" = "q\\""})}',
+    );
+    expect(role({ AssumeRolePolicyDocument: { 'a"${b}': tok, plain: { [`${tok}:sub`]: "x" } } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode(zipmap(["a\\"$${b}", "plain"], [var.tok, zipmap([join("", [var.tok, ":sub"])], ["x"])]))}',
+    );
+  });
+
+  it("a document whose only token is in a key is still token-bearing", () => {
+    const { tok, role } = setup();
+    expect(role({ AssumeRolePolicyDocument: { [tok]: 1 } }, "assume_role_policy_document")()).toBe("${jsonencode(zipmap([var.tok], [1]))}");
+  });
+
+  it("escapeInterpolation: false leaves ${ and %{ to Terraform but still quotes and joins", () => {
+    const { tok, role } = setup();
+    const optOut = { escapeInterpolation: false };
+    expect(role({ Description: "probe ${literal}" }, "description", optOut)()).toBe("probe ${literal}");
+    expect(role({ Description: `$\${x}"${tok}` }, "description", optOut)()).toBe('${join("", ["$${x}\\"", var.tok])}');
+    expect(role({ AssumeRolePolicyDocument: { K: '${x}"', R: tok } }, "assume_role_policy_document", optOut)()).toBe(
+      '${jsonencode({"K" = "${x}\\"", "R" = var.tok})}',
+    );
   });
 });

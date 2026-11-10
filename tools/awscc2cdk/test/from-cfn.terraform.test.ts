@@ -1,0 +1,292 @@
+/**
+ * `fromCfn` escaping, judged by Terraform itself. Every case renders a CloudFormation-shaped value
+ * through a real generated class, copies the rendered attribute into a Terraform output, and
+ * evaluates ALL cases in one `terraform apply` (no provider, no resources: outputs only, so it takes
+ * seconds). The expected value is the CloudFormation input with the tokens replaced by the
+ * variables' values, so any literal byte that changes, and any token that turns into literal text,
+ * fails here.
+ *
+ * Matrix: literal x arrangement (literal alone, before/after/around a token, between two uses of one
+ * token, around two adjacent tokens) x position (plain string, list element, tag key and value, map
+ * key and value, JSON-string value, token-bearing document value and key, nested document,
+ * static document).
+ *
+ * `terraform` must be on PATH (CI installs it for the schema fetch); `TFBIN` points at another
+ * binary (e.g. `tofu`). A missing binary FAILS the suite, it is never skipped.
+ */
+import { execFileSync } from "node:child_process";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
+import { generatedDir } from "./helpers/paths";
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const cdktn = require("cdktn");
+const { Testing, TerraformStack, TerraformVariable } = cdktn;
+const load = (mod: string, cls: string): any => require(path.join(generatedDir, mod))[cls];
+const CcRole = load("aws-iam", "CcRole");
+const CcParameter = load("aws-ssm", "CcParameter");
+
+const BIN = process.env.TFBIN || "terraform";
+const VALUES = { tok: "TOK", tok2: "TOK2", num: 7 };
+
+const LITERALS: Record<string, string> = {
+  empty: "",
+  plain: "abc",
+  backslashN: "a\\nb",
+  windowsPath: "C:\\dir",
+  backslashEnd: "end\\",
+  quote: 'say "hi"',
+  iamVariable: "${aws:username}",
+  directive: "%{if true}x%{endif}",
+  escapedDollar: "$${",
+  escapedPercent: "%%{",
+  tripleDollar: "$$${x}",
+  dollar: "$",
+  dollarEnd: "a$",
+  dollarDollar: "$$",
+  percentEnd: "a%",
+  unbalancedDollar: "x${",
+  unbalancedEscaped: "x$${",
+  unbalancedPercent: "x%{",
+  openBrace: "{",
+  closeBrace: "}x",
+  tab: "a\tb",
+  newline: "a\nb",
+  carriageReturn: "a\rb",
+  carriageReturnEnd: "a\r",
+  crlf: "a\r\nb",
+  crBeforeInterpolation: "a\r${b}",
+  crBeforeDirective: "\r%{x}",
+  nul: "x\u0000y",
+  unicode: "héllo – ☃ 😀",
+  html: "<a&b>",
+  lineSeparator: "x\u2028y",
+  numberLookalike: "1e5",
+};
+
+interface Tokens {
+  readonly tok: any;
+  readonly tok2: any;
+  readonly num: any;
+}
+
+/** how a literal `l` and the tokens are combined into one string */
+const ARRANGEMENTS: Record<string, (l: string, t: Tokens) => string> = {
+  alone: (l) => l,
+  before: (l, t) => `${l}${t.tok}`,
+  after: (l, t) => `${t.tok}${l}`,
+  around: (l, t) => `${l}${t.tok}${l}`,
+  twice: (l, t) => `${t.tok}${l}${t.tok}`,
+  adjacent: (l, t) => `${l}${t.tok}${t.tok2}${l}`,
+};
+
+interface Position {
+  readonly K: any;
+  readonly type: string;
+  readonly attr: string;
+  readonly props: (s: string, t: Tokens) => any;
+  /** the attribute value Terraform must produce, from the CloudFormation props with values for tokens */
+  readonly want: (p: any) => any;
+  /** documents are JSON: compared parsed (jsonencode reorders keys and escapes <>&, see docs/from-cfn.md) */
+  readonly json?: boolean;
+}
+
+const POSITIONS: Record<string, Position> = {
+  plain: { K: CcRole, type: "awscc_iam_role", attr: "description", props: (s) => ({ Description: s }), want: (p) => p.Description },
+  listElement: {
+    K: CcRole, type: "awscc_iam_role", attr: "managed_policy_arns",
+    props: (s, t) => ({ ManagedPolicyArns: ["lit", s, t.tok] }), want: (p) => p.ManagedPolicyArns,
+  },
+  tag: {
+    K: CcRole, type: "awscc_iam_role", attr: "tags",
+    props: (s) => ({ Tags: [{ Key: s, Value: s }] }), want: (p) => p.Tags.map((x: any) => ({ key: x.Key, value: x.Value })),
+  },
+  map: {
+    K: CcParameter, type: "awscc_ssm_parameter", attr: "tags",
+    props: (s, t) => ({ Name: "/p", Type: "String", Value: "v", Tags: { [s]: s, other: t.tok } }), want: (p) => p.Tags,
+  },
+  jsonString: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document",
+    props: (s) => ({ AssumeRolePolicyDocument: `{"k":"${s}"}` }), want: (p) => p.AssumeRolePolicyDocument,
+  },
+  documentValue: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document", json: true,
+    props: (s, t) => ({ AssumeRolePolicyDocument: { Value: s, List: ["lit", s], Ref: t.tok } }), want: (p) => p.AssumeRolePolicyDocument,
+  },
+  documentKey: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document", json: true,
+    props: (s, t) => ({ AssumeRolePolicyDocument: { [s]: "v", Ref: t.tok } }), want: (p) => p.AssumeRolePolicyDocument,
+  },
+  nestedDocument: {
+    K: CcRole, type: "awscc_iam_role", attr: "policies", json: true,
+    props: (s, t) => ({ Policies: [{ PolicyName: "p", PolicyDocument: { Statement: [{ Condition: { [s]: { [s]: [s, t.num] } } }] } }] }),
+    want: (p) => p.Policies.map((x: any) => ({ policy_document: x.PolicyDocument, policy_name: x.PolicyName })),
+  },
+};
+
+/** a document without any token: CloudFormation's exact bytes (JSON.stringify), compared as strings */
+const STATIC_DOCUMENT: Position = {
+  K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document",
+  props: (s) => ({ AssumeRolePolicyDocument: { [s]: s, list: [s] } }), want: (p) => JSON.stringify(p.AssumeRolePolicyDocument),
+};
+
+interface Case {
+  readonly name: string;
+  readonly type: string;
+  readonly id: string;
+  readonly attr: string;
+  readonly want: any;
+  readonly json?: boolean;
+}
+
+class TerraformRejected extends Error {}
+
+/**
+ * The values Terraform computes for `outputs`, in one run. When Terraform rejects the file (a
+ * rendering it cannot parse), the outputs are bisected so each rejected one is reported by name
+ * with Terraform's error as its value.
+ */
+function evaluate(outputs: Record<string, any>, variables: any): Record<string, any> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "from-cfn-tf-"));
+  const tf = (...args: string[]) => {
+    try {
+      return execFileSync(BIN, args, { cwd: dir, encoding: "utf8", env: { ...process.env, TF_IN_AUTOMATION: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+    } catch (e: any) {
+      if (e.code === "ENOENT") throw new Error(`${BIN} is not on PATH: this suite needs a terraform (or TFBIN=tofu) binary and fails rather than skip`);
+      if (args[0] === "apply") throw new TerraformRejected(String(e.stderr).split("\n").filter((l) => /Error:/.test(l)).join(" / "));
+      throw new Error(`${BIN} ${args[0]} failed:\n${e.stderr ?? e.message}`);
+    }
+  };
+  const vars = Object.entries(VALUES).filter(([k]) => k in variables).flatMap(([k, v]) => ["-var", `${k}=${v}`]);
+  const once = (names: string[]): Record<string, any> => {
+    fs.writeFileSync(path.join(dir, "main.tf.json"), JSON.stringify({ variable: variables, output: Object.fromEntries(names.map((n) => [n, outputs[n]])) }));
+    try {
+      tf("apply", "-auto-approve", "-input=false", "-no-color", ...vars);
+    } catch (e) {
+      if (!(e instanceof TerraformRejected)) throw e;
+      if (names.length === 1) return { [names[0]]: `<terraform rejected it: ${e.message}>` };
+      const half = Math.ceil(names.length / 2);
+      return { ...once(names.slice(0, half)), ...once(names.slice(half)) };
+    }
+    return Object.fromEntries(Object.entries<any>(JSON.parse(tf("output", "-json"))).map(([k, v]) => [k, v.value]));
+  };
+  try {
+    tf("init", "-input=false", "-no-color");
+    return once(Object.keys(outputs));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/** every case rendered into one stack and judged by one terraform run */
+function run(build: (add: (name: string, pos: Position, s: (t: Tokens) => string, options?: any) => void) => void): void {
+  const stack = new TerraformStack(Testing.app(), "s");
+  const live: Tokens = {
+    tok: new TerraformVariable(stack, "tok", { type: "string" }).stringValue,
+    tok2: new TerraformVariable(stack, "tok2", { type: "string" }).stringValue,
+    num: new TerraformVariable(stack, "num", { type: "number" }).numberValue,
+  };
+  const cases: Case[] = [];
+  const throws: string[] = [];
+  build((name, pos, s, options) => {
+    const id = `c${cases.length + throws.length}`;
+    try {
+      pos.K._fromCfn(stack, id, pos.props(s(live), live), options);
+    } catch (e: any) {
+      throws.push(`${name}: ${e.message}`);
+      return;
+    }
+    cases.push({ name, type: pos.type, id, attr: pos.attr, want: pos.want(pos.props(s(VALUES), VALUES)), json: pos.json });
+  });
+  expect(throws).toEqual([]);
+  const synth = JSON.parse(Testing.synth(stack));
+  const rendered = (c: Case) => synth.resource[c.type][c.id][c.attr];
+  const got = evaluate(Object.fromEntries(cases.map((c) => [c.name, { value: rendered(c) }])), synth.variable);
+  // a JSON document (alone, or as `policy_document` of nested policies) compares as parsed JSON
+  const parse = (v: any): any => {
+    if (typeof v === "string") {
+      try {
+        return JSON.parse(v);
+      } catch {
+        return `<not JSON: ${v}>`;
+      }
+    }
+    if (Array.isArray(v)) return v.map(parse);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "policy_document" ? parse(x) : x]));
+    return v;
+  };
+  const canonical = (v: any): string =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`
+      : Array.isArray(v) ? `[${v.map(canonical).join(",")}]` : JSON.stringify(v);
+  const wrong = cases
+    .filter((c) => {
+      const g = got[c.name];
+      return canonical(c.json ? parse(g) : g) !== canonical(c.json ? parse(c.want) : c.want);
+    })
+    .map((c) => ({ case: c.name, rendered: rendered(c), got: got[c.name], want: c.want }));
+  expect(wrong).toEqual([]);
+}
+
+const safeName = (s: string) => s.replace(/[^A-Za-z0-9_]/g, "_");
+
+describe("literal text reaches Terraform byte for byte next to tokens, in every position", () => {
+  it("literal x arrangement x position", () => {
+    run((add) => {
+      for (const [lit, l] of Object.entries(LITERALS)) {
+        for (const [arr, combine] of Object.entries(ARRANGEMENTS)) {
+          for (const [posName, pos] of Object.entries(POSITIONS)) {
+            add(safeName(`${posName}__${arr}__${lit}`), pos, (t) => combine(l, t));
+          }
+        }
+        add(safeName(`staticDocument__${lit}`), STATIC_DOCUMENT, () => l);
+      }
+      // a number token concatenated into a string is a token too, also right after `-` or a digit
+      // (where cdktn's own number-token pattern takes in the neighbour and misses it)
+      for (const [posName, pos] of Object.entries(POSITIONS)) {
+        add(`${posName}__number_in_string`, pos, (t) => `port-${t.num}/a$${t.num}1-${t.num}.${t.tok}`);
+        add(`${posName}__number_twice`, pos, (t) => `${t.num}${t.num}`);
+      }
+      // a document whose only token is in a key
+      add("documentKeyOnly", { ...POSITIONS.documentKey, props: (s) => ({ AssumeRolePolicyDocument: { [s]: { k: "v" } } }) }, (t) => `${t.tok}:sub`);
+    });
+  }, 120_000);
+
+  it("a token-bearing document keeps its JSON value, not its bytes: Terraform's jsonencode sorts keys and escapes <>& U+2028 U+2029", () => {
+    const stack = new TerraformStack(Testing.app(), "s");
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    const doc = (t: string) => ({ Version: "2012-10-17", Statement: [{ Sid: "<a&b>  ", Resource: t, Big: 1e21 }] });
+    CcRole._fromCfn(stack, "R", { AssumeRolePolicyDocument: doc(tok) });
+    const synth = JSON.parse(Testing.synth(stack));
+    const got = evaluate({ doc: { value: synth.resource.awscc_iam_role.R.assume_role_policy_document } }, synth.variable).doc;
+    expect(JSON.parse(got)).toEqual(doc("TOK"));
+    // the documented limit, pinned so a change in Terraform's encoder is noticed
+    expect(got).toBe('{"Statement":[{"Big":1000000000000000000000,"Resource":"TOK","Sid":"\\u003ca\\u0026b\\u003e\\u2028\\u2029"}],"Version":"2012-10-17"}');
+    expect(got).not.toBe(JSON.stringify(doc("TOK")));
+  });
+
+  it("escapeInterpolation: false hands ${ and %{ to Terraform in every position, and still keeps quotes and backslashes", () => {
+    // the caller pre-escaped: `$${x}` must come out as `${x}`, `%%{` as `%{`; everything else is literal
+    const PRE_ESCAPED: Record<string, [given: string, meant: string]> = {
+      escapedInterpolation: ["$${aws:username}", "${aws:username}"],
+      escapedDirective: ["%%{x}", "%{x}"],
+      quote: ['say "hi"', 'say "hi"'],
+      backslash: ["C:\\dir\\n", "C:\\dir\\n"],
+      dollarEnd: ["a$", "a$"],
+    };
+    const optOut = { escapeInterpolation: false };
+    run((add) => {
+      for (const [lit, [given, meant]] of Object.entries(PRE_ESCAPED)) {
+        // rendered from `given`, expected from `meant` (the expectation is built with VALUES for the tokens)
+        const text = (t: Tokens) => (t === VALUES ? meant : given);
+        for (const [arr, combine] of Object.entries(ARRANGEMENTS)) {
+          for (const [posName, pos] of Object.entries(POSITIONS)) {
+            add(safeName(`optout__${posName}__${arr}__${lit}`), pos, (t) => combine(text(t), t), optOut);
+          }
+        }
+        add(safeName(`optout__staticDocument__${lit}`), STATIC_DOCUMENT, text, optOut);
+      }
+    });
+  }, 120_000);
+});

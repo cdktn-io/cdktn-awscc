@@ -13,21 +13,29 @@
  * are skipped are `undefined` and `null` (no data). Tokens and IResolvables are passed through
  * untouched in every position, whole struct and list included.
  *
- * Literal text is escaped for Terraform by default (`escapeInterpolation`): `${`/`%{` in string
- * leaves, and every literal inside a token-bearing JSON document (HCL quoting), see `RawLiteral`.
+ * Literal text reaches Terraform unchanged and tokens stay live (see `text()`): a whole literal is
+ * template-escaped, a string mixing literal text with tokens becomes ONE `join("", [...])`
+ * expression whose literal parts are HCL-quoted, and a token-bearing JSON document is built as an
+ * HCL expression with quoted keys and values. docs/from-cfn.md lists the rules and the one limit
+ * (Terraform's `jsonencode` re-serializes token-bearing documents).
  */
 import * as cdktn from 'cdktn';
 
 /** Options of {@link cfnToConfig}. */
 export interface FromCfnOptions {
   /**
-   * Encodes an object/array that awscc models as a JSON string. Default: `Fn.jsonencode` when the
-   * value contains tokens, else `JSON.stringify` (the exact bytes CloudFormation would store).
+   * Encodes an object/array that awscc models as a JSON string. Default: `JSON.stringify` when the
+   * value holds no token (the exact bytes CloudFormation would store); otherwise Terraform's
+   * `jsonencode` over an HCL expression of the document, which yields the same JSON VALUE but not
+   * the same bytes (keys sorted, `<` `>` `&` U+2028 U+2029 escaped as `\u....`, numbers re-printed).
+   * A replacement receives the raw value and owns all of its escaping.
    */
   readonly encodeJson?: (value: any) => any;
   /**
-   * Escape a literal `${` / `%{` in plain string values and statically encoded JSON documents so
-   * Terraform does not interpolate them. Default: true. Strings holding tokens are left alone.
+   * Default true: every `${` and `%{` in literal text reaches Terraform as those characters. False:
+   * literal text is a Terraform template, so a caller that already wrote `$${` / `%%{` (or wants
+   * Terraform to interpolate) gets that; only `${`/`%{` handling changes, quotes, backslashes and
+   * control characters stay literal and tokens stay live in every position either way.
    */
   readonly escapeInterpolation?: boolean;
 }
@@ -108,30 +116,70 @@ function describe(v: unknown): string {
   return `${typeof v} ${JSON.stringify(v)}`;
 }
 
+/** a token anywhere in a document: values, keys, and number tokens concatenated into strings */
 function containsToken(v: any): boolean {
+  if (typeof v === 'string') return fragments(v).some((f) => !f.literal);
   if (cdktn.Token.isUnresolved(v)) return true;
   if (Array.isArray(v)) return v.some(containsToken);
-  if (isPlainObject(v)) return Object.values(v).some(containsToken);
+  if (isPlainObject(v)) return Object.entries(v).some(([k, x]) => containsToken(k) || containsToken(x));
   return false;
 }
 
-/** a cdktn string-token marker; splitting on it separates the literal parts of a mixed string from its tokens */
+/** a cdktn string-token marker */
 const TF_MARKER = /(\$\{TfToken\[[^\]]+\]\})/;
+/**
+ * cdktn's own pattern for a number token concatenated into a string. The match can take in literal
+ * neighbours (`port-` + `-8.1e+298` matches as `--8.1e+298`, which cdktn then misses), so the token
+ * is looked for inside each match.
+ */
+const NUMBER_TOKEN = /[-|\d|.+]+(e[-|\d|.|e|E|+]+)/g;
 const escapeTemplate = (s: string): string => s.replace(/\$\{/g, () => '$${').replace(/%\{/g, () => '%%{'); // function replacers: `$$` in a replacement string means one `$`
+/** text cdktn would print raw between quotes inside an expression, where it would not survive */
+const NEEDS_QUOTING = /[\\"\u0000-\u001f]|\$\{|%\{/;
+
+/** the literal text and the tokens (string markers, and number tokens concatenated in) of a string, in order */
+function fragments(s: string): Array<{ readonly literal: boolean; readonly text: string }> {
+  const out: Array<{ literal: boolean; text: string }> = [];
+  const literal = (text: string) => text !== '' && out.push({ literal: true, text });
+  s.split(TF_MARKER).forEach((part, i) => {
+    if (i % 2) return out.push({ literal: false, text: part }); // split() with a capturing group: odd indexes are the markers
+    let from = 0;
+    for (const m of part.matchAll(NUMBER_TOKEN)) {
+      // every number token inside the match: the longest substring printed exactly as an encoded token double
+      for (let a = m.index!; a < m.index! + m[0].length; a++) {
+        for (let b = m.index! + m[0].length; b > a; b--) {
+          const sub = part.slice(a, b);
+          const n = String(Number(sub)) === sub ? cdktn.Tokenization.reverseNumber(Number(sub)) : undefined;
+          if (!n) continue;
+          literal(part.slice(from, a));
+          out.push({ literal: false, text: cdktn.Token.asString(n) });
+          from = b;
+          a = b - 1;
+          break;
+        }
+      }
+    }
+    return literal(part.slice(from));
+  });
+  return out;
+}
+
+/** a literal without tokens that cdktn prints between quotes unchanged, as a document key or value */
+const isPlainText = (s: string): boolean => !NEEDS_QUOTING.test(s) && fragments(s).every((f) => f.literal);
 
 /**
- * A literal string as cdktn must render it. Plain template position: only `$${` / `%%{`. Inside an
- * expression (`Fn.jsonencode(...)`, where cdktn would print the raw text between quotes): an HCL
- * quoted string, so `"`, `\` and control characters survive.
+ * Literal text as an HCL quoted string (`"`, `\` and control characters escaped; with `escape`,
+ * `${`/`%{` too). Only ever used inside an expression (a `join`/`jsonencode`/`zipmap` argument).
  */
 class RawLiteral implements cdktn.IResolvable {
   public readonly creationStack: string[] = [];
-  constructor(private readonly text: string) {}
+  constructor(private readonly text: string, private readonly escape: boolean) {}
   public resolve(context: cdktn.IResolveContext): any {
-    if (!context.suppressBraces) return escapeTemplate(this.text);
+    const template = (s: string) => (this.escape ? escapeTemplate(s) : s);
+    if (!context.suppressBraces) return template(this.text); // not reached by fromCfn: a template position
     const esc: Record<string, string> = { '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t' };
     const q = this.text.replace(/[\\"\u0000-\u001f]/g, (c) => esc[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-    return `"${escapeTemplate(q)}"`;
+    return `"${template(q)}"`;
   }
   public toString(): string {
     return this.text;
@@ -139,20 +187,42 @@ class RawLiteral implements cdktn.IResolvable {
 }
 
 /**
- * Strings inside a token-bearing document, rendered as HCL expressions. A whole literal becomes one
- * RawLiteral. A string mixing tokens and literals becomes `join("", [...])` over its parts: cdktn
- * would otherwise print it as one quoted template with the literal parts raw (unescaped `"`, `\`, `%{`).
+ * A string as cdktn must receive it so Terraform gets its literal text unchanged and its tokens live.
+ * - A whole literal: in a template position (`inExpression` false; every string of cdk.tf.json,
+ *   map keys included, is a template) `${`/`%{` are escaped; inside an expression it is HCL-quoted
+ *   unless cdktn's own quoting already keeps it.
+ * - Exactly one token: unchanged.
+ * - Anything else (literal text with tokens, or several tokens): `join("", [...])`, each literal part
+ *   an HCL-quoted string and each token an expression. In a template a literal part would combine
+ *   with its neighbour (`a$` + `${x}` reads as the `$${` escape; a literal `${` makes cdktn drop the
+ *   next token's braces; a bare CR stops Terraform evaluating the rest), and cdktn reads two adjacent
+ *   number tokens as one.
  */
-function protectDocument(v: any): any {
-  if (typeof v === 'string') {
-    const parts = v.split(TF_MARKER);
-    if (parts.length === 1) return /[\\"\u0000-\u001f]|\$\{|%\{/.test(v) ? cdktn.Token.asString(new RawLiteral(v)) : v;
-    // split() with a capturing group: odd indexes are the token markers
-    const pieces = parts.flatMap((p, i) => (i % 2 ? [p] : p === '' ? [] : [cdktn.Token.asString(new RawLiteral(p))]));
-    return pieces.length === 1 ? pieces[0] : cdktn.Fn.join('', pieces);
+function text(s: string, escape: boolean, inExpression: boolean): string {
+  const parts = fragments(s);
+  const literals = parts.filter((p) => p.literal).length;
+  if (literals === parts.length) {
+    if (!inExpression) return escape ? escapeTemplate(s) : s;
+    return isPlainText(s) ? s : cdktn.Token.asString(new RawLiteral(s, escape));
   }
-  if (Array.isArray(v)) return v.map(protectDocument);
-  if (isPlainObject(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, protectDocument(x)]));
+  if (parts.length === 1) return parts[0].text; // exactly one token (a number token as its string token)
+  return cdktn.Fn.join('', parts.map((p) => (p.literal ? cdktn.Token.asString(new RawLiteral(p.text, escape)) : p.text)));
+}
+
+/**
+ * A token-bearing document as the HCL expression `jsonencode` receives. Strings go through `text()`.
+ * An object whose keys are all plain text stays an object (cdktn prints `"key" = value`); any other
+ * key would be printed raw (a token in a key even resolves to a bare reference and its value to
+ * null), so that object becomes `zipmap([keys], [values])` with each key rendered like a value.
+ */
+function protectDocument(v: any, escape: boolean): any {
+  if (typeof v === 'string') return text(v, escape, true);
+  if (Array.isArray(v)) return v.map((x) => (x === undefined ? null : protectDocument(x, escape))); // as JSON.stringify
+  if (isPlainObject(v)) {
+    const entries = Object.entries(v).filter(([, x]) => x !== undefined); // as JSON.stringify
+    if (entries.every(([k]) => isPlainText(k))) return Object.fromEntries(entries.map(([k, x]) => [k, protectDocument(x, escape)]));
+    return cdktn.Fn.zipmap(entries.map(([k]) => text(k, escape, true)), entries.map(([, x]) => protectDocument(x, escape)));
+  }
   return v;
 }
 
@@ -196,11 +266,13 @@ class Interp {
     return this.fail(path, 'a string that concatenates tokens cannot stand for a whole struct, list, map, number or boolean');
   }
 
-  /** a literal string leaf: `${` and `%{` would be interpolated by Terraform, so they are escaped unless opted out */
+  private get escape(): boolean {
+    return this.options.escapeInterpolation !== false;
+  }
+
+  /** a string leaf, list element or map key (a template position), see `text()` */
   private lit(s: string): string {
-    if (this.options.escapeInterpolation === false) return s;
-    // a mixed string keeps its tokens and escapes only the literal parts between them
-    return s.split(TF_MARKER).map((p, i) => (i % 2 ? p : escapeTemplate(p))).join('');
+    return text(s, this.escape, false);
   }
 
   private value(t: Type, v: any, path: string): any {
@@ -232,7 +304,7 @@ class Interp {
         if (typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) || isPlainObject(v)) {
           if (this.options.encodeJson) return this.options.encodeJson(v);
           if (!containsToken(v)) return this.lit(JSON.stringify(v));
-          return cdktn.Fn.jsonencode(this.options.escapeInterpolation === false ? v : protectDocument(v));
+          return cdktn.Fn.jsonencode(protectDocument(v, this.escape));
         }
         return this.fail(path, `expected JSON-serializable data, got ${describe(v)}`);
       case '@':
@@ -257,7 +329,7 @@ class Interp {
         return Object.fromEntries(
           Object.entries(v)
             .filter(([, x]) => x !== undefined && x !== null)
-            // keys are data, never renamed; Terraform reads JSON object keys as templates, so `${`/`%{` in them is escaped too
+            // keys are data, never renamed; Terraform reads JSON object keys as templates, so they get the same treatment
             .map(([k, x]) => [this.lit(k), this.value(t.e, x, `${path}.${k}`)]),
         );
       case '!':
