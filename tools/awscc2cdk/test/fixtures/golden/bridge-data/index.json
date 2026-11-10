@@ -7,33 +7,33 @@
     },
     "coercions": {
       "byKind": {
-        "json-string": 12,
+        "json-string": 14,
         "list": 9,
         "map": 0,
         "set": 5
       },
-      "resourcesWithCoercions": 10,
-      "total": 26
+      "resourcesWithCoercions": 12,
+      "total": 28
     },
     "properties": {
-      "entries": 84,
+      "entries": 88,
       "nestedMapped": 39,
       "nestedTotal": 40,
-      "topLevelMapped": 46,
-      "topLevelTotal": 87
+      "topLevelMapped": 50,
+      "topLevelTotal": 91
     },
     "ref": {
       "composite": 5,
       "conditional": 1,
       "overridden": 1,
-      "resolved": 13,
+      "resolved": 15,
       "unresolved": 0,
       "unresolvedByReason": {}
     },
     "resources": {
-      "awscc": 14,
-      "matched": 14,
-      "overrides": 1,
+      "awscc": 16,
+      "matched": 16,
+      "overrides": 3,
       "unmatchedAwscc": 0
     }
   },
@@ -44,7 +44,9 @@
     "aws-ec2": "aws-ec2.json",
     "aws-events": "aws-events.json",
     "aws-glue": "aws-glue.json",
-    "aws-iam": "aws-iam.json"
+    "aws-iam": "aws-iam.json",
+    "aws-sns": "aws-sns.json",
+    "aws-sqs": "aws-sqs.json"
   },
   "types": {
     "AWS::ApiGateway::Resource": {
@@ -197,6 +199,90 @@
       "module": "aws-iam",
       "state": "generated",
       "tfType": "awscc_iam_user_policy"
+    },
+    "AWS::SNS::TopicInlinePolicy": {
+      "binding": "aws_sns.CcTopicInlinePolicy",
+      "className": "CcTopicInlinePolicy",
+      "module": "aws-sns",
+      "state": "generated",
+      "tfType": "awscc_sns_topic_inline_policy"
+    },
+    "AWS::SNS::TopicPolicy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document"
+      },
+      "kind": "decompose",
+      "module": "aws-sns",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      },
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "note": "no awscc resource for this type; one document fans out to one AWS::SNS::TopicInlinePolicy per topic ARN, as AWS::IAM::Policy does per principal",
+      "state": "override",
+      "targets": [
+        {
+          "childCfnType": "AWS::SNS::TopicInlinePolicy",
+          "principalKey": "topic_arn",
+          "property": "Topics",
+          "tfType": "awscc_sns_topic_inline_policy"
+        }
+      ]
+    },
+    "AWS::SQS::QueueInlinePolicy": {
+      "binding": "aws_sqs.CcQueueInlinePolicy",
+      "className": "CcQueueInlinePolicy",
+      "module": "aws-sqs",
+      "state": "generated",
+      "tfType": "awscc_sqs_queue_inline_policy"
+    },
+    "AWS::SQS::QueuePolicy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document"
+      },
+      "kind": "decompose",
+      "module": "aws-sqs",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      },
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "note": "no awscc resource for this type; one document fans out to one AWS::SQS::QueueInlinePolicy per queue URL, as AWS::IAM::Policy does per principal",
+      "state": "override",
+      "targets": [
+        {
+          "childCfnType": "AWS::SQS::QueueInlinePolicy",
+          "principalKey": "queue",
+          "property": "Queues",
+          "tfType": "awscc_sqs_queue_inline_policy"
+        }
+      ]
     }
   }
 }

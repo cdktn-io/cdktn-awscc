@@ -1,0 +1,67 @@
+{
+  "awsccProviderVersion": "1.99.0",
+  "formatVersion": 1,
+  "module": "aws-sns",
+  "overrides": {
+    "AWS::SNS::TopicPolicy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document"
+      },
+      "kind": "decompose",
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      },
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "note": "no awscc resource for this type; one document fans out to one AWS::SNS::TopicInlinePolicy per topic ARN, as AWS::IAM::Policy does per principal",
+      "targets": [
+        {
+          "childCfnType": "AWS::SNS::TopicInlinePolicy",
+          "principalKey": "topic_arn",
+          "property": "Topics",
+          "tfType": "awscc_sns_topic_inline_policy"
+        }
+      ]
+    }
+  },
+  "resources": {
+    "AWS::SNS::TopicInlinePolicy": {
+      "attributes": {},
+      "binding": "aws_sns.CcTopicInlinePolicy",
+      "className": "CcTopicInlinePolicy",
+      "coercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "module": "aws-sns",
+      "properties": {
+        "PolicyDocument": "policy_document",
+        "TopicArn": "topic_arn"
+      },
+      "ref": {
+        "attributes": [
+          "topic_arn"
+        ],
+        "composite": false,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_sns_topic_inline_policy"
+    }
+  }
+}

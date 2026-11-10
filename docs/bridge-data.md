@@ -36,7 +36,8 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   `json-string` also covers empty CFN structs that awscc types as strings (e.g. S3 `SimplePrefix`): `jsonencode({})`
   is expected but not verified against provider behavior.
 - Curated truth lives apart from generated truth in `tools/awscc2cdk/src/bridge/overrides.json`: `types`
-  (`decompose` | `aws-provider` | `cfncompat`; seeded with `AWS::IAM::Policy`) and `refs`. An override that
+  (`decompose` | `aws-provider` | `cfncompat`; today `decompose` for `IAM::Policy`, `SQS::QueuePolicy`,
+  `SNS::TopicPolicy`) and `refs`. An override that
   shadows a generated type fails the run: delete it.
   A `decompose` override lists `targets` (`property` holding the principals, child `tfType`, `principalKey` = the child
   attribute each principal goes into, `childCfnType` = the generated entry whose `properties`/`coercions` describe the

@@ -36,6 +36,54 @@
         ],
         "reason": "GetAtt Id is the policy's own stable id; each child has its own, none is the parent's (docs/iam-policy-decomposition.md)"
       }
+    },
+    "AWS::SQS::QueuePolicy": {
+      "kind": "decompose",
+      "targets": [
+        {
+          "property": "Queues",
+          "tfType": "awscc_sqs_queue_inline_policy",
+          "principalKey": "queue",
+          "childCfnType": "AWS::SQS::QueueInlinePolicy"
+        }
+      ],
+      "note": "no awscc resource for this type; one document fans out to one AWS::SQS::QueueInlinePolicy per queue URL, as AWS::IAM::Policy does per principal",
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      }
+    },
+    "AWS::SNS::TopicPolicy": {
+      "kind": "decompose",
+      "targets": [
+        {
+          "property": "Topics",
+          "tfType": "awscc_sns_topic_inline_policy",
+          "principalKey": "topic_arn",
+          "childCfnType": "AWS::SNS::TopicInlinePolicy"
+        }
+      ],
+      "note": "no awscc resource for this type; one document fans out to one AWS::SNS::TopicInlinePolicy per topic ARN, as AWS::IAM::Policy does per principal",
+      "copiedProperties": [
+        "PolicyDocument"
+      ],
+      "noRef": {
+        "reason": "CloudFormation documents no Ref return value for this type"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the parent's provider-assigned id; each child has its own, none is the parent's"
+      }
     }
   },
   "refs": {

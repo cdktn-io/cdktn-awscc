@@ -34,6 +34,9 @@ RESOURCES = {
     "awscc_codepipeline_custom_action_type": ["category", "custom_action_type_id", "id", "provider_name", "version"],
     # cfnRefIdentifier [EventBusName, Name] is composite with an optional part: Ref is conditional
     "awscc_events_rule": ["arn", "event_bus_name", "id", "name"],
+    # decompose children of AWS::SQS::QueuePolicy / AWS::SNS::TopicPolicy
+    "awscc_sqs_queue_inline_policy": None,
+    "awscc_sns_topic_inline_policy": None,
     "awscc_iam_group_policy": None,
     "awscc_iam_instance_profile": ["arn", "id", "instance_profile_name", "roles"],
     "awscc_iam_managed_policy": [

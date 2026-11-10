@@ -729,6 +729,44 @@
       }
      },
      "version": 1
+    },
+    "awscc_sns_topic_inline_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "topic_arn": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_sqs_queue_inline_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "queue": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
     }
    }
   }

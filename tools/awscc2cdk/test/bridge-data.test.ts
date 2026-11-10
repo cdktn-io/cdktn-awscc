@@ -77,7 +77,7 @@ describe("CfnTypeIndex", () => {
     // and a consumer could no longer tell "unsupported" from "supported".
     const { types } = build().index;
     expect(types["AWS::IAM::NoSuchThing"]).toBeUndefined();
-    expect(types["AWS::SQS::QueuePolicy"]).toBeUndefined(); // real CFN type, no awscc resource, no override
+    expect(types["AWS::IAM::UserToGroupAddition"]).toBeUndefined(); // real CFN type, no awscc resource, no override
   });
 
   it("curated override lives only in the override section of its module file, never in resources", () => {
@@ -107,6 +107,21 @@ describe("CfnTypeIndex", () => {
     expect(policy.ref).toEqual({ property: "PolicyName", attributes: ["policy_name"], resolveAgainst: "any-child" });
     expect(policy.noRef).toBeUndefined();
     expect(policy.noGetAtt?.names).toEqual(["Id"]);
+  });
+
+  it.each([
+    // CFN: Queues are queue URLs (awscc `queue`: "The URL of the SQS queue"), Topics are topic ARNs.
+    ["aws-sqs", "AWS::SQS::QueuePolicy", ["Queues", "awscc_sqs_queue_inline_policy", "queue", "AWS::SQS::QueueInlinePolicy"]],
+    ["aws-sns", "AWS::SNS::TopicPolicy", ["Topics", "awscc_sns_topic_inline_policy", "topic_arn", "AWS::SNS::TopicInlinePolicy"]],
+  ])("%s %s decomposes to one inline policy per element; json-string document; no Ref (CFN documents none) and no GetAtt Id", (mod, cfnType, target) => {
+    expect(build().index.types[cfnType]).toMatchObject({ state: "override", kind: "decompose", module: mod });
+    const o = build().modules[mod].overrides[cfnType];
+    expect(o.targets?.map((t) => [t.property, t.tfType, t.principalKey, t.childCfnType])).toEqual([target]);
+    expect(o.copiedPropertyKeys).toEqual({ PolicyDocument: "policy_document" });
+    expect(o.copiedCoercions).toEqual([{ path: "PolicyDocument", kind: "json-string" }]);
+    expect(o.ref).toBeUndefined();
+    expect(o.noRef).toBeDefined();
+    expect(o.noGetAtt?.names).toEqual(["Id"]);
   });
 
   it("decompose children disagreeing on a copied property is rejected, not papered over", () => {
