@@ -3,7 +3,7 @@
  * `pnpm bridge-data <outDir> [--schema <path>]` — writes the sidecar bridge data (one JSON file per
  * module plus `index.json`) for a non-CloudFormation synthesis backend, from the pinned awscc schema
  * (`schemas/schema.json`) and the pinned `@aws-cdk/aws-service-spec`. Does not touch `generated/`.
- * The output directory is not committed (see README.md ("Sidecar bridge data")).
+ * The output directory is not committed (format: docs/bridge-data.md).
  */
 import * as fs from "node:fs";
 import * as path from "node:path";

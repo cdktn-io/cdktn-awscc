@@ -12,9 +12,9 @@ jest.mock("../src/grouped/cfn-recovery", () => ({
 }));
 
 it("flags a json-string inside a union-typed CFN array/map element (not only plain array/map)", () => {
-  // Regression: the element type was only read when the CFN type was literally `array`/`map`, so a
-  // union containing one made the tf `list(string)` / `map(string)` element look same-kind and the
-  // json-string coercion vanished.
+  // Regression: reading the element type only when the CFN type is literally `array`/`map` makes a
+  // union containing one look same-kind against a tf `list(string)` / `map(string)` element, and the
+  // json-string coercion is lost.
   const attrs = { docs: { type: ["list", "string"] }, labels: { type: ["map", "string"] } };
   expect(buildResourceCoercions({} as any, "AWS::X::Y", attrs)).toEqual([
     { path: "Docs", kind: "list" },

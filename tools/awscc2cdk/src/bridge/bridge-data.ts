@@ -4,11 +4,10 @@
  * Sidecar "bridge data": everything a non-CloudFormation synthesis backend needs to render a
  * resolved CFN L1 resource as an awscc terraform resource, as plain JSON (one file per module plus
  * an index). The consumer receives CFN-shaped data and writes tf.json; it never instantiates the
- * `Cc*` classes. Format documented in `README.md ("Sidecar bridge data")`.
+ * `Cc*` classes. Format documented in `docs/bridge-data.md`.
  *
- * Independent of the `emitCfnPropertyMap` statics: those keep working unchanged; this path reuses
- * the same builders (`buildResourceCfnPropertyMap` / `buildResourceCfnAttributeMap`) so the two can
- * never disagree.
+ * Independent of the `emitCfnPropertyMap` statics, but built with the same builders
+ * (`buildResourceCfnPropertyMap` / `buildResourceCfnAttributeMap`) so the two can never disagree.
  */
 import * as fs from "node:fs";
 import * as path from "node:path";

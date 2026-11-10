@@ -4,9 +4,9 @@
  * Ref table: what CloudFormation `Ref` returns for a resource, expressed as terraform attribute
  * name(s). Derived from the identifier `@aws-cdk/aws-service-spec` records for `{ Ref }`
  * (`cfnRefIdentifier`, falling back to the Cloud Control `primaryIdentifier` it defaults to),
- * mapped through the same property/attribute maps the bindings carry. Anything that cannot be mapped is recorded `unresolved` with the reason — never guessed
- * (in particular never silently replaced by awscc's computed `id`, which is used only when the
- * primaryIdentifier is exactly `[Id]`, where it is the same value).
+ * mapped through the same property/attribute maps the bindings carry. Anything that cannot be
+ * mapped is recorded `unresolved` with the reason, never guessed; in particular awscc's computed
+ * `id` is used only when the primaryIdentifier is exactly `[Id]`, where it is the same value.
  */
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import { CFN_ID_NAME, idValueAttribute } from "../grouped/cfn-id-rename";
@@ -65,11 +65,9 @@ export function buildResourceRef(
   const attributes: string[] = [];
   const missing: string[] = [];
   for (const part of identifier) {
-    // A writable property wins over a read-only attribute of the same name (plan-time-known input).
-    // The property map is flat-merged across nested structs, so only trust a hit that is actually
-    // a top-level attribute of this resource.
-    // CFN `Id` is the one name resolved explicitly: awscc's own `id` is the Cloud Control identifier
-    // and the flat-merged property map may carry a nested struct's `id` under the same key.
+    // A writable property wins over a same-named read-only attribute, but only if it is top-level:
+    // the property map is flat-merged across nested structs. CFN `Id` is resolved explicitly, since
+    // awscc's `id` is the Cloud Control identifier and a nested struct's `Id` may share the key.
     const prop = propertyMap[part];
     const tf =
       part === CFN_ID_NAME

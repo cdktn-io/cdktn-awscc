@@ -80,7 +80,7 @@ full("bridge data over the full awscc schema", () => {
   it.each([
     ["aws-ec2", "AWS::EC2::EIP", ["public_ip"], false], // Ref = public IP (VPC: allocation id is GetAtt AllocationId)
     ["aws-ecs", "AWS::ECS::Service", ["service_arn"], false], // Ref = service ARN
-    ["aws-events", "AWS::Events::Rule", ["event_bus_name", "name"], true], // the spec's cfnRefIdentifier; CFN docs only say "event rule ID" (see README: conditional on bus)
+    ["aws-events", "AWS::Events::Rule", ["event_bus_name", "name"], true], // the spec's cfnRefIdentifier; CFN docs only say "event rule ID" (see docs/bridge-data.md: conditional on bus)
     ["aws-apigateway", "AWS::ApiGateway::Resource", ["resource_id"], false], // Ref = resource id only
     ["aws-apigatewayv2", "AWS::ApiGatewayV2::Route", ["route_id"], false],
     ["aws-lambda", "AWS::Lambda::Permission", ["function_name", "permission_id"], true], // `Id` is permission_id, not awscc's `id`

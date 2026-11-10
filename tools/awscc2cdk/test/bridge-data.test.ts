@@ -1,5 +1,5 @@
 /**
- * Sidecar bridge data (`src/bridge/*`, README.md ("Sidecar bridge data")): the JSON a non-CloudFormation synthesis
+ * Sidecar bridge data (`src/bridge/*`, docs/bridge-data.md): the JSON a non-CloudFormation synthesis
  * backend consumes to render a CFN L1 resource as an awscc resource. Contract tests on a small
  * trimmed fixture (`fixtures/bridge-mini.schema.json`, produced by `fixtures/extract-bridge-fixture.py`
  * from ten real awscc resources, descriptions stripped) against the real service-spec database. The full-schema half lives in
@@ -92,10 +92,9 @@ describe("CfnTypeIndex", () => {
   });
 
   it("AWS::IAM::Policy override carries what a fan-out renderer needs: principal key per target, child type, copied property keys/coercions, no Ref", () => {
-    // Protects the spike's fanOut data (FINDINGS.md section 5): Roles[i] -> role_name on the
-    // RolePolicy child, PolicyName/PolicyDocument copied with the child's tf keys, PolicyDocument
-    // coerced to a JSON string, and an explicit "no faithful Ref" marker. Regression: reverting to
-    // {property, tfType} leaves the consumer to guess the child key and the document coercion.
+    // The spike's fanOut data (FINDINGS.md section 5): Roles[i] -> role_name on the RolePolicy child,
+    // PolicyName/PolicyDocument copied with the child's tf keys and coercion, an explicit "no faithful
+    // Ref" marker. Without these the consumer would guess the child key and the document coercion.
     const policy = build().modules["aws-iam"].overrides["AWS::IAM::Policy"];
     expect(policy.targets?.map((t) => [t.property, t.principalKey, t.childCfnType])).toEqual([
       ["Roles", "role_name", "AWS::IAM::RolePolicy"],

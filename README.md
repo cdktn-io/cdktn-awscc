@@ -115,49 +115,9 @@ touching `main` directly.
 
 ## Sidecar bridge data
 
-`pnpm bridge-data <outDir>` writes everything a non-CloudFormation synthesis backend needs to render a
-resolved CFN L1 resource as an awscc resource, as JSON: `<module>.json` per module plus `index.json`.
-It never touches `generated/`; the output directory is not committed (`bridge-data/` is gitignored, and
-`tools/awscc2cdk/test/fixtures/golden/bridge-data/` is the committed format contract). Output is
-deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersion`.
-
-- `index.json`: `types` maps each CFN type to `{state: "generated", tfType, module, className, binding}` or
-  `{state: "override", module, kind, ...}`; a CFN type **absent from `types` is unsupported**. Also `coverage`
-  counts (Ref resolved/composite/unresolved, coercions by kind, property/attribute map coverage), printed by the CLI.
-- `<module>.json`: per CFN type `properties` (CFN name to tf key), `attributes` (`Fn::GetAtt` name to tf
-  attribute or dotted path), `ref`, and `coercions`; plus `overrides` for override types in that module.
-- `ref` is `{status: "resolved", attributes: [...], composite, source}` from the identifier the spec records for
-  `{ Ref }` (`source: "cfnRefIdentifier"`, else the Cloud Control `primaryIdentifier` it defaults to; the two differ
-  for ~57 types, e.g. `EC2::EIP`, `ApiGateway::Resource`). `composite` means CFN joins the ordered parts with `|`.
-  `{status: "unresolved", reason}` when the spec has no identifier or the awscc schema has no matching attribute.
-  Unresolved is never guessed. In particular a CFN `Id` maps to awscc's renamed `<resource>_id` (`security_group_id`),
-  never to awscc's own `id`, which is the Cloud Control identifier (already `|`-joined for composites); this
-  applies to the `properties` and `attributes` maps too. The one exception is a resource whose spec
-  `primaryIdentifier` is exactly `[Id]` with no `<resource>_id`: there `id` is the same value, so Ref and `GetAtt Id`
-  use it (`Glue::Connection`). Irregular tf names (`CodePipeline::CustomActionType` `Provider` -> `provider_name`) are
-  resolved by a curated entry in `overrides.json` `refs`.
-  Known limit: a `composite` Ref is not conditional. `Events::Rule` is `[event_bus_name, name]` per the spec's
-  `cfnRefIdentifier`, but the CFN docs only say Ref returns the "event rule ID" (their example is a bare name), so the
-  bus part may be absent for rules on the default bus; a consumer should verify before always joining.
-- Flag-on note: `emitCfnPropertyMap` output changed on this branch for the `Cc*` `CFN_PROPERTY_NAME_MAP` /
-  `CFN_ATTRIBUTE_NAME_MAP` statics (top-level `Id` maps to `<resource>_id`, or `id` only for a single-`Id` identifier,
-  or is dropped). Flags-off output and `generated/` are unchanged.
-- `coercions` entries `{path, kind}`: `json-string` (tf string, CFN structured: serialize), `list`/`set`/`map`
-  (the awscc collection kind at that path); `cfn` is added when the CFN side is not `array`/`map` respectively.
-  Paths use CFN names: `.` object, `[]` list/set elements, `{}` map values (`Policies[].PolicyDocument`).
-  `json-string` also covers empty CFN structs that awscc types as strings (e.g. S3 `SimplePrefix`): `jsonencode({})`
-  is expected but not verified against provider behavior.
-- Curated truth lives apart from generated truth in `tools/awscc2cdk/src/bridge/overrides.json`: `types`
-  (`decompose` | `aws-provider` | `cfncompat`; seeded with `AWS::IAM::Policy`) and `refs`. An override that
-  shadows a generated type fails the run: delete it.
-  A `decompose` override lists `targets` (`property` holding the principals, child `tfType`, `principalKey` = the child
-  attribute each principal goes into, `childCfnType` = the generated entry whose `properties`/`coercions` describe the
-  child) and `copiedProperties`; the generator checks these against the children and adds `copiedPropertyKeys` and
-  `copiedCoercions`. `noRef` marks a type with no faithful `Ref`/`GetAtt Id` target.
-- `coverage.properties` reports top-level and nested (per struct level) mapped/total CFN properties. The CLI fails if
-  `schemas/schema.json` is not the version in `schemas/PROVIDER_VERSION` (`pnpm schema:fetch`).
-- The test fixture `fixtures/bridge-mini.schema.json` is produced by `fixtures/extract-bridge-fixture.py`
-  (edit its resource/attribute list, rerun, then `UPDATE_GOLDEN=1 pnpm jest bridge-data.test`).
+`pnpm bridge-data <outDir>` writes, as JSON, what a non-CloudFormation synthesis backend needs to render a
+resolved CFN L1 resource as an awscc resource (CFN type index, property/attribute maps, Ref table, coercions,
+curated overrides). Format and semantics: [docs/bridge-data.md](docs/bridge-data.md).
 
 ## Build gates
 
