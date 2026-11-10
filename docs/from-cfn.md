@@ -71,14 +71,17 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
   "no settable attribute" (`0` entries).
 - `undefined` and `null` carry no data and are skipped (as object values; as list elements they are an error).
 - Tokens and IResolvables stay live at any position: whole struct, whole list, list elements, scalars. They pass
-  through untouched, except a `Lazy` in a string position or a document, whose produced text is rendered like a
-  literal (see "Literal text and tokens").
+  through untouched, except a `Lazy` in a string position, a JSON attribute or a document, whose produced value is
+  rendered like a value given directly (see "Literal text and tokens").
   A string that is exactly one token in a struct, list, map, number or boolean position becomes that token's
   IResolvable; a string concatenating tokens there is an error.
 - Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `JSON.stringify` when the
   value holds no token, else Terraform's `jsonencode` (see "Literal text and tokens").
 - A whole-struct IResolvable or `Lazy` passes through unvalidated: it must produce the terraform (snake_case) shape.
 - `NaN` and `Infinity` in a number position are errors (they would render as `null`).
+- A `__proto__` key (`JSON.parse` makes it an own key) in a map or a token-bearing document is an error: cdktn
+  copies resolved objects with `result[key] = value`, which sets the prototype and drops the entry. A static
+  document keeps it (`JSON.stringify`).
 - `_hydrateFromCfn` merges: the generated `_hydrate` assigns only the keys that are present, so values set earlier
   through setters, or by an earlier hydrate, survive. A key present in both: the later write wins.
 - An encoded list token (`Token.asList`) in a list-of-struct position is reversed to the list's IResolvable. `null`
@@ -98,7 +101,7 @@ raw between quotes, so `fromCfn` decides the rendering itself (`text()` in the r
 | anything else: literal text with tokens, or several tokens | `${join("", ["lit", var.x, "lit"])}`: each literal part an HCL-quoted string, each token an expression |
 | whole literal inside a token-bearing document | as is when cdktn's quoting keeps it, else an HCL-quoted string (`"`, `\`, control characters, `${`, `%{` escaped) |
 | exactly one token inside a token-bearing document | `tostring(var.x)`, so a number or bool token in a string stays a JSON string |
-| produced by a `Lazy` (`Lazy.stringValue`, `Lazy.anyValue` in a string position or document, or such a token inside a string) | the same rules, applied when the Lazy resolves |
+| produced by a `Lazy` (`Lazy.stringValue`, `Lazy.anyValue` in a string position, a JSON attribute or a document, or such a token inside a string) | the same rules, applied when the Lazy resolves |
 | holding an unpaired UTF-16 surrogate | `CfnShapeError` (no UTF-8 form exists; Terraform would get U+FFFD). A static document is the exception: `JSON.stringify` writes it as the escape `\udc00`, byte for byte |
 
 The `join` form is used for EVERY mixed string, because in a template a literal part combines with its neighbour:
@@ -117,9 +120,15 @@ otherwise write the JSON number or boolean. A raw number token (not in a string)
 
 A `Lazy` is CloudFormation data too: its produced text would otherwise reach Terraform as cdktn's plain template
 concatenation (`'a$' + tok` turns the token into text) or, inside a document, as raw HCL. `fromCfn` wraps every Lazy
-it finds in a string position or a document so the produced value is rendered by the rules above when it resolves;
-an error in it (a lone surrogate) raises `CfnShapeError` at synth, with the property path. Other IResolvables are
-passed through untouched: their resolved text is HCL by contract (a reference resolves to `var.x`).
+it finds in a string position, a JSON attribute or a document so the produced value is rendered by the rules above
+when it resolves: a produced string like a string given directly, a produced object or array in a JSON attribute
+like a document given directly (`JSON.stringify`, or `jsonencode` when it holds a token). Inside a document the
+produced value is rendered by `fromCfn` into the finished HCL expression text, because cdktn renders a resolvable's
+resolved object or array by escaping its already-resolved strings a second time (`$${` would become `$$${`). An error
+in it (a lone surrogate, a `__proto__` key) raises `CfnShapeError` at synth, with the property path. Other
+IResolvables are passed through untouched: their resolved text is HCL by contract (a reference resolves to `var.x`).
+Not wrapped, so a literal `${` they produce is interpolated: `Lazy.listValue` in a list position, and a Lazy or
+IResolvable standing for a whole struct or map.
 
 Known loud limits (an error, never a silent change): literal text shaped exactly like a cdktn token marker
 (`${TfToken[...]}`) is taken for a token and fails at synth with "Unrecognized Token Key"; a list token concatenated
@@ -135,11 +144,12 @@ parses the document) see the same value; a consumer comparing bytes does not. A 
 caller's own `$${` comes out as `${` and a `${x}` is interpolated; quoting, `join` and `zipmap` stay. A custom
 `encodeJson` receives the raw value and owns all of its escaping.
 
-`from-cfn.terraform.test.ts` evaluates the matrix (32 literals x 9 arrangements around tokens, three of them through
-a `Lazy`, x 8 positions, plus number and bool tokens, `undefined` in documents, the opt-out and the `jsonencode`
-limit) with the real binary in one run per test (about 20 seconds, most of it cdktn capturing a stack trace per
-token; `TFBIN` selects another binary such as `tofu`; a missing binary fails the suite). Documents are compared as
-parsed JSON, other attributes as the strings the provider schema converts them to. `from-cfn.test.ts` pins the
+`from-cfn.terraform.test.ts` evaluates the matrix (32 literals x 10 arrangements around tokens, four of them through
+a `Lazy`, x 11 positions, three of them a `Lazy.anyValue` producing a whole JSON attribute or an object and an array
+inside a document, plus number and bool tokens, `undefined` in documents, the opt-out and the `jsonencode` limit)
+with the real binary in one run per test (about 35 seconds, most of it cdktn capturing a stack trace per token;
+`TFBIN` selects another binary such as `tofu`; a missing binary fails the suite). Documents must be JSON strings and
+are compared as parsed JSON, other attributes as the strings the provider schema converts them to. `from-cfn.test.ts` pins the
 rendered text of each rule.
 
 ## Using it from a bridge (instead of setter hydration)
@@ -162,7 +172,7 @@ res._hydrateFromCfn(withStackTags(K._CFN_SHAPE, bag)); // throws CfnShapeError n
 ## Size
 
 awscc 1.109.0, 1,722 classes: the 2,322 tracked files of `generated/` go from 87,897,312 (2,321 files) to
-90,205,311 bytes (+2,307,999, +2.63%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
+90,212,065 bytes (+2,314,753, +2.63%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
 0.5 MB of that). The tables themselves are 827 KB (0.94%); the rest is glue per class (the
-`_fromCfn`/`_hydrate`/`_hydrateFromCfn` members, one import) plus the 18 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
+`_fromCfn`/`_hydrate`/`_hydrateFromCfn` members, one import) plus the 25 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
 name is what keeps it there: the first, naive format (explicit names, no sharing) was +3.5 MB (+4.0%).
