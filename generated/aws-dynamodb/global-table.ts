@@ -73,7 +73,7 @@ export interface CcGlobalTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#vector_indexes CcGlobalTable#vector_indexes}
     */
-    readonly vectorIndexes?: CcGlobalTable.VectorIndexesProperty[] | cdktn.IResolvable;
+    readonly vectorIndexes?: CcGlobalTable.VectorIndexProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#warm_throughput CcGlobalTable#warm_throughput}
     */
@@ -438,11 +438,11 @@ export class CcGlobalTable extends cdktn.TerraformResource {
     }
 
     // vector_indexes - computed: true, optional: true, required: false
-    private _vectorIndexes = new CcGlobalTable.VectorIndexesPropertyList(this, "vector_indexes", true);
+    private _vectorIndexes = new CcGlobalTable.VectorIndexPropertyList(this, "vector_indexes", true);
     public get vectorIndexes() {
         return this._vectorIndexes;
     }
-    public putVectorIndexes(value: CcGlobalTable.VectorIndexesProperty[] | cdktn.IResolvable) {
+    public putVectorIndexes(value: CcGlobalTable.VectorIndexProperty[] | cdktn.IResolvable) {
         this._vectorIndexes.internalValue = value;
     }
     public resetVectorIndexes() {
@@ -523,7 +523,7 @@ export class CcGlobalTable extends cdktn.TerraformResource {
             table_name: cdktn.stringToTerraform(this._tableName),
             table_type: cdktn.stringToTerraform(this._tableType),
             time_to_live_specification: ccGlobalTableTimeToLiveSpecificationPropertyToTerraform(this._timeToLiveSpecification.internalValue),
-            vector_indexes: cdktn.listMapper(ccGlobalTableVectorIndexesPropertyToTerraform, false)(this._vectorIndexes.internalValue),
+            vector_indexes: cdktn.listMapper(ccGlobalTableVectorIndexPropertyToTerraform, false)(this._vectorIndexes.internalValue),
             warm_throughput: ccGlobalTableWarmThroughputPropertyToTerraform(this._warmThroughput.internalValue),
             write_on_demand_throughput_settings: ccGlobalTableWriteOnDemandThroughputSettingsPropertyToTerraform(this._writeOnDemandThroughputSettings.internalValue),
             write_provisioned_throughput_settings: ccGlobalTableWriteProvisionedThroughputSettingsPropertyToTerraform(this._writeProvisionedThroughputSettings.internalValue),
@@ -629,10 +629,10 @@ export class CcGlobalTable extends cdktn.TerraformResource {
                 storageClassType: "CcGlobalTable.TimeToLiveSpecificationProperty",
             },
             vector_indexes: {
-                value: cdktn.listMapperHcl(ccGlobalTableVectorIndexesPropertyToHclTerraform, false)(this._vectorIndexes.internalValue),
+                value: cdktn.listMapperHcl(ccGlobalTableVectorIndexPropertyToHclTerraform, false)(this._vectorIndexes.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcGlobalTable.VectorIndexesPropertyList",
+                storageClassType: "CcGlobalTable.VectorIndexPropertyList",
             },
             warm_throughput: {
                 value: ccGlobalTableWarmThroughputPropertyToHclTerraform(this._warmThroughput.internalValue),
@@ -2360,7 +2360,7 @@ export function ccGlobalTableVectorIndexesProjectionPropertyToHclTerraform(struc
 }
 
 
-export function ccGlobalTableSearchSchemaPropertyToTerraform(struct?: CcGlobalTable.SearchSchemaProperty | cdktn.IResolvable): any {
+export function ccGlobalTableSearchSchemaElementPropertyToTerraform(struct?: CcGlobalTable.SearchSchemaElementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2372,7 +2372,7 @@ export function ccGlobalTableSearchSchemaPropertyToTerraform(struct?: CcGlobalTa
 }
 
 
-export function ccGlobalTableSearchSchemaPropertyToHclTerraform(struct?: CcGlobalTable.SearchSchemaProperty | cdktn.IResolvable): any {
+export function ccGlobalTableSearchSchemaElementPropertyToHclTerraform(struct?: CcGlobalTable.SearchSchemaElementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2427,7 +2427,7 @@ export function ccGlobalTableVectorAttributePropertyToHclTerraform(struct?: CcGl
 }
 
 
-export function ccGlobalTableVectorIndexesPropertyToTerraform(struct?: CcGlobalTable.VectorIndexesProperty | cdktn.IResolvable): any {
+export function ccGlobalTableVectorIndexPropertyToTerraform(struct?: CcGlobalTable.VectorIndexProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2437,13 +2437,13 @@ export function ccGlobalTableVectorIndexesPropertyToTerraform(struct?: CcGlobalT
         distance_function: cdktn.stringToTerraform(struct!.distanceFunction),
         index_name: cdktn.stringToTerraform(struct!.indexName),
         projection: ccGlobalTableVectorIndexesProjectionPropertyToTerraform(struct!.projection),
-        search_schema: cdktn.listMapper(ccGlobalTableSearchSchemaPropertyToTerraform, false)(struct!.searchSchema),
+        search_schema: cdktn.listMapper(ccGlobalTableSearchSchemaElementPropertyToTerraform, false)(struct!.searchSchema),
         vector_attribute: ccGlobalTableVectorAttributePropertyToTerraform(struct!.vectorAttribute),
     }
 }
 
 
-export function ccGlobalTableVectorIndexesPropertyToHclTerraform(struct?: CcGlobalTable.VectorIndexesProperty | cdktn.IResolvable): any {
+export function ccGlobalTableVectorIndexPropertyToHclTerraform(struct?: CcGlobalTable.VectorIndexProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2474,10 +2474,10 @@ export function ccGlobalTableVectorIndexesPropertyToHclTerraform(struct?: CcGlob
             storageClassType: "VectorIndexesProjectionProperty",
         },
         search_schema: {
-            value: cdktn.listMapperHcl(ccGlobalTableSearchSchemaPropertyToHclTerraform, false)(struct!.searchSchema),
+            value: cdktn.listMapperHcl(ccGlobalTableSearchSchemaElementPropertyToHclTerraform, false)(struct!.searchSchema),
             isBlock: true,
             type: "set",
-            storageClassType: "SearchSchemaPropertyList",
+            storageClassType: "SearchSchemaElementPropertyList",
         },
         vector_attribute: {
             value: ccGlobalTableVectorAttributePropertyToHclTerraform(struct!.vectorAttribute),
@@ -7257,7 +7257,7 @@ export class VectorIndexesProjectionPropertyOutputReference extends cdktn.Comple
         return this._projectionType;
     }
 }
-export interface SearchSchemaProperty {
+export interface SearchSchemaElementProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#attribute_name CcGlobalTable#attribute_name}
     */
@@ -7267,7 +7267,7 @@ export interface SearchSchemaProperty {
     */
     readonly searchSchemaElementType?: string;
 }
-export class SearchSchemaPropertyOutputReference extends cdktn.ComplexObject {
+export class SearchSchemaElementPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7281,7 +7281,7 @@ export class SearchSchemaPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SearchSchemaProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SearchSchemaElementProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7298,7 +7298,7 @@ export class SearchSchemaPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SearchSchemaProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SearchSchemaElementProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -7350,8 +7350,8 @@ export class SearchSchemaPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SearchSchemaPropertyList extends cdktn.ComplexList {
-    public internalValue? : SearchSchemaProperty[] | cdktn.IResolvable
+export class SearchSchemaElementPropertyList extends cdktn.ComplexList {
+    public internalValue? : SearchSchemaElementProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -7365,8 +7365,8 @@ export class SearchSchemaPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SearchSchemaPropertyOutputReference {
-        return new SearchSchemaPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SearchSchemaElementPropertyOutputReference {
+        return new SearchSchemaElementPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface VectorAttributeProperty {
@@ -7433,7 +7433,7 @@ export class VectorAttributePropertyOutputReference extends cdktn.ComplexObject 
         return this._attributeName;
     }
 }
-export interface VectorIndexesProperty {
+export interface VectorIndexProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#dimensions CcGlobalTable#dimensions}
     */
@@ -7453,13 +7453,13 @@ export interface VectorIndexesProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#search_schema CcGlobalTable#search_schema}
     */
-    readonly searchSchema?: SearchSchemaProperty[] | cdktn.IResolvable;
+    readonly searchSchema?: SearchSchemaElementProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#vector_attribute CcGlobalTable#vector_attribute}
     */
     readonly vectorAttribute?: VectorAttributeProperty;
 }
-export class VectorIndexesPropertyOutputReference extends cdktn.ComplexObject {
+export class VectorIndexPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7473,7 +7473,7 @@ export class VectorIndexesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): VectorIndexesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): VectorIndexProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7506,7 +7506,7 @@ export class VectorIndexesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VectorIndexesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: VectorIndexProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -7598,11 +7598,11 @@ export class VectorIndexesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // search_schema - computed: true, optional: true, required: false
-    private _searchSchema = new SearchSchemaPropertyList(this, "search_schema", true);
+    private _searchSchema = new SearchSchemaElementPropertyList(this, "search_schema", true);
     public get searchSchema() {
         return this._searchSchema;
     }
-    public putSearchSchema(value: SearchSchemaProperty[] | cdktn.IResolvable) {
+    public putSearchSchema(value: SearchSchemaElementProperty[] | cdktn.IResolvable) {
         this._searchSchema.internalValue = value;
     }
     public resetSearchSchema() {
@@ -7630,8 +7630,8 @@ export class VectorIndexesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class VectorIndexesPropertyList extends cdktn.ComplexList {
-    public internalValue? : VectorIndexesProperty[] | cdktn.IResolvable
+export class VectorIndexPropertyList extends cdktn.ComplexList {
+    public internalValue? : VectorIndexProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -7645,8 +7645,8 @@ export class VectorIndexesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): VectorIndexesPropertyOutputReference {
-        return new VectorIndexesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): VectorIndexPropertyOutputReference {
+        return new VectorIndexPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface WarmThroughputProperty {

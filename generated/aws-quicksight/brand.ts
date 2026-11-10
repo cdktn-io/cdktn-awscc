@@ -21,7 +21,7 @@ export interface CcBrandProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#tags CcBrand#tags}
     */
-    readonly tags?: CcBrand.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcBrand.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -143,11 +143,11 @@ export class CcBrand extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcBrand.TagsPropertyList(this, "tags", false);
+    private _tags = new CcBrand.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcBrand.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcBrand.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -176,7 +176,7 @@ export class CcBrand extends cdktn.TerraformResource {
         return {
             brand_definition: ccBrandBrandDefinitionPropertyToTerraform(this._brandDefinition.internalValue),
             brand_id: cdktn.stringToTerraform(this._brandId),
-            tags: cdktn.listMapper(ccBrandTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccBrandTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -195,10 +195,10 @@ export class CcBrand extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccBrandTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccBrandTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcBrand.TagsPropertyList",
+                storageClassType: "CcBrand.TagPropertyList",
             },
         };
 
@@ -207,7 +207,7 @@ export class CcBrand extends cdktn.TerraformResource {
     }
 }
 
-export function ccBrandAccentPropertyToTerraform(struct?: CcBrand.AccentProperty | cdktn.IResolvable): any {
+export function ccBrandPalettePropertyToTerraform(struct?: CcBrand.PaletteProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -219,7 +219,7 @@ export function ccBrandAccentPropertyToTerraform(struct?: CcBrand.AccentProperty
 }
 
 
-export function ccBrandAccentPropertyToHclTerraform(struct?: CcBrand.AccentProperty | cdktn.IResolvable): any {
+export function ccBrandPalettePropertyToHclTerraform(struct?: CcBrand.PaletteProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -546,7 +546,7 @@ export function ccBrandBrandColorPalettePropertyToTerraform(struct?: CcBrand.Bra
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        accent: ccBrandAccentPropertyToTerraform(struct!.accent),
+        accent: ccBrandPalettePropertyToTerraform(struct!.accent),
         danger: ccBrandDangerPropertyToTerraform(struct!.danger),
         dimension: ccBrandDimensionPropertyToTerraform(struct!.dimension),
         info: ccBrandInfoPropertyToTerraform(struct!.info),
@@ -566,10 +566,10 @@ export function ccBrandBrandColorPalettePropertyToHclTerraform(struct?: CcBrand.
     }
     const attrs = {
         accent: {
-            value: ccBrandAccentPropertyToHclTerraform(struct!.accent),
+            value: ccBrandPalettePropertyToHclTerraform(struct!.accent),
             isBlock: true,
             type: "struct",
-            storageClassType: "AccentProperty",
+            storageClassType: "PaletteProperty",
         },
         danger: {
             value: ccBrandDangerPropertyToHclTerraform(struct!.danger),
@@ -848,7 +848,7 @@ export function ccBrandBrandDefinitionPropertyToHclTerraform(struct?: CcBrand.Br
 }
 
 
-export function ccBrandTagsPropertyToTerraform(struct?: CcBrand.TagsProperty | cdktn.IResolvable): any {
+export function ccBrandTagPropertyToTerraform(struct?: CcBrand.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -860,7 +860,7 @@ export function ccBrandTagsPropertyToTerraform(struct?: CcBrand.TagsProperty | c
 }
 
 
-export function ccBrandTagsPropertyToHclTerraform(struct?: CcBrand.TagsProperty | cdktn.IResolvable): any {
+export function ccBrandTagPropertyToHclTerraform(struct?: CcBrand.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -886,7 +886,7 @@ export function ccBrandTagsPropertyToHclTerraform(struct?: CcBrand.TagsProperty 
 
 
 export namespace CcBrand {
-export interface AccentProperty {
+export interface PaletteProperty {
     /**
     * The background color.
     *
@@ -900,7 +900,7 @@ export interface AccentProperty {
     */
     readonly foreground?: string;
 }
-export class AccentPropertyOutputReference extends cdktn.ComplexObject {
+export class PalettePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -912,7 +912,7 @@ export class AccentPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AccentProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PaletteProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -929,7 +929,7 @@ export class AccentPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AccentProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PaletteProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1738,7 +1738,7 @@ export interface BrandColorPaletteProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#accent CcBrand#accent}
     */
-    readonly accent?: AccentProperty;
+    readonly accent?: PaletteProperty;
     /**
     * The palette colors.
     *
@@ -1879,11 +1879,11 @@ export class BrandColorPalettePropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // accent - computed: true, optional: true, required: false
-    private _accent = new AccentPropertyOutputReference(this, "accent");
+    private _accent = new PalettePropertyOutputReference(this, "accent");
     public get accent() {
         return this._accent;
     }
-    public putAccent(value: AccentProperty) {
+    public putAccent(value: PaletteProperty) {
         this._accent.internalValue = value;
     }
     public resetAccent() {
@@ -2586,7 +2586,7 @@ export class BrandDefinitionPropertyOutputReference extends cdktn.ComplexObject 
         return this._description;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Tag key.
     *
@@ -2600,7 +2600,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2614,7 +2614,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2631,7 +2631,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2683,8 +2683,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2698,8 +2698,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

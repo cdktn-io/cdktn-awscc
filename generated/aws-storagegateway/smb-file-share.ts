@@ -5,161 +5,161 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
-export interface CcSmbFileShareProps extends cdktn.TerraformMetaArguments {
+export interface CcSMBFileShareProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether clients see only the files and folders they may access.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#access_based_enumeration CcSmbFileShare#access_based_enumeration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#access_based_enumeration CcSMBFileShare#access_based_enumeration}
     */
     readonly accessBasedEnumeration?: boolean | cdktn.IResolvable;
     /**
     * Users and groups granted administrative privileges on the SMB share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#admin_user_list CcSmbFileShare#admin_user_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#admin_user_list CcSMBFileShare#admin_user_list}
     */
     readonly adminUserList?: string[];
     /**
     * The ARN of the CloudWatch log group that receives the share's audit logs. Removing this property from a template detaches audit logging: the update sends the empty string, which the service treats as the reset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#audit_destination_arn CcSmbFileShare#audit_destination_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#audit_destination_arn CcSMBFileShare#audit_destination_arn}
     */
     readonly auditDestinationArn?: string;
     /**
     * The authentication the SMB share uses. The service accepts ActiveDirectory and GuestAccess; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#authentication CcSmbFileShare#authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#authentication CcSMBFileShare#authentication}
     */
     readonly authentication?: string;
     /**
     * The Region of the S3 bucket, required when the bucket is reached through a VPC endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#bucket_region CcSmbFileShare#bucket_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#bucket_region CcSMBFileShare#bucket_region}
     */
     readonly bucketRegion?: string;
     /**
     * Refresh cache information for the file share. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#cache_attributes CcSmbFileShare#cache_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#cache_attributes CcSMBFileShare#cache_attributes}
     */
-    readonly cacheAttributes?: CcSmbFileShare.CacheAttributesProperty;
+    readonly cacheAttributes?: CcSMBFileShare.CacheAttributesProperty;
     /**
     * Whether the SMB share is case sensitive or defers to the client.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#case_sensitivity CcSmbFileShare#case_sensitivity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#case_sensitivity CcSMBFileShare#case_sensitivity}
     */
     readonly caseSensitivity?: string;
     /**
     * The S3 storage class for new objects. The service accepts S3_STANDARD, S3_INTELLIGENT_TIERING, S3_STANDARD_IA and S3_ONEZONE_IA; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#default_storage_class CcSmbFileShare#default_storage_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#default_storage_class CcSMBFileShare#default_storage_class}
     */
     readonly defaultStorageClass?: string;
     /**
     * The server-side encryption the gateway applies to objects it writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#encryption_type CcSmbFileShare#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#encryption_type CcSMBFileShare#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * The name of the file share, which defaults to the bucket name when omitted. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#file_share_name CcSmbFileShare#file_share_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#file_share_name CcSMBFileShare#file_share_name}
     */
     readonly fileShareName?: string;
     /**
     * The ARN of the S3 File Gateway that hosts the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#gateway_arn CcSmbFileShare#gateway_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#gateway_arn CcSMBFileShare#gateway_arn}
     */
     readonly gatewayArn: string;
     /**
     * Whether the gateway infers the MIME type of uploaded objects from their extension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#guess_mime_type_enabled CcSmbFileShare#guess_mime_type_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#guess_mime_type_enabled CcSMBFileShare#guess_mime_type_enabled}
     */
     readonly guessMimeTypeEnabled?: boolean | cdktn.IResolvable;
     /**
     * Users and groups denied access to the SMB share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#invalid_user_list CcSmbFileShare#invalid_user_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#invalid_user_list CcSMBFileShare#invalid_user_list}
     */
     readonly invalidUserList?: string[];
     /**
     * Deprecated by the service in favour of EncryptionType; true selects KMS encryption. Retained because it remains readable and settable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#kms_encrypted CcSmbFileShare#kms_encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#kms_encrypted CcSMBFileShare#kms_encrypted}
     */
     readonly kmsEncrypted?: boolean | cdktn.IResolvable;
     /**
     * The KMS key used for encryption, when EncryptionType selects KMS. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#kms_key CcSmbFileShare#kms_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#kms_key CcSMBFileShare#kms_key}
     */
     readonly kmsKey?: string;
     /**
     * The ARN of the S3 bucket, or bucket prefix, the share exposes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#location_arn CcSmbFileShare#location_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#location_arn CcSMBFileShare#location_arn}
     */
     readonly locationArn: string;
     /**
     * The upload-notification settling period, as a JSON document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#notification_policy CcSmbFileShare#notification_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#notification_policy CcSMBFileShare#notification_policy}
     */
     readonly notificationPolicy?: string;
     /**
     * The canned S3 ACL applied to objects the gateway writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#object_acl CcSmbFileShare#object_acl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#object_acl CcSMBFileShare#object_acl}
     */
     readonly objectAcl?: string;
     /**
     * Whether the SMB share grants opportunistic locks. Removing this property from a template leaves the live value unchanged rather than restoring the created default, because that default depends on the gateway's software version -- opportunistic locking is enabled by default only on appliances at 1.19.0.0 or above -- and the version is not part of this resource. Set the value explicitly rather than relying on removal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#oplocks_enabled CcSmbFileShare#oplocks_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#oplocks_enabled CcSMBFileShare#oplocks_enabled}
     */
     readonly oplocksEnabled?: boolean | cdktn.IResolvable;
     /**
     * Whether clients may write to the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#read_only CcSmbFileShare#read_only}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#read_only CcSMBFileShare#read_only}
     */
     readonly readOnly?: boolean | cdktn.IResolvable;
     /**
     * Whether the bucket is a Requester Pays bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#requester_pays CcSmbFileShare#requester_pays}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#requester_pays CcSMBFileShare#requester_pays}
     */
     readonly requesterPays?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the IAM role the gateway assumes when it accesses the S3 location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#role CcSmbFileShare#role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#role CcSMBFileShare#role}
     */
     readonly role: string;
     /**
     * Whether the SMB share uses Windows ACLs rather than POSIX permissions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#smbacl_enabled CcSmbFileShare#smbacl_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#smbacl_enabled CcSMBFileShare#smbacl_enabled}
     */
     readonly smbaclEnabled?: boolean | cdktn.IResolvable;
     /**
     * Tags assigned to the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#tags CcSmbFileShare#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#tags CcSMBFileShare#tags}
     */
-    readonly tags?: CcSmbFileShare.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSMBFileShare.TagProperty[] | cdktn.IResolvable;
     /**
     * Users and groups permitted to access the SMB share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#valid_user_list CcSmbFileShare#valid_user_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#valid_user_list CcSMBFileShare#valid_user_list}
     */
     readonly validUserList?: string[];
     /**
     * The DNS name of the S3 VPC endpoint the gateway uses to reach the bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#vpc_endpoint_dns_name CcSmbFileShare#vpc_endpoint_dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#vpc_endpoint_dns_name CcSMBFileShare#vpc_endpoint_dns_name}
     */
     readonly vpcEndpointDnsName?: string;
 }
@@ -167,7 +167,7 @@ export interface CcSmbFileShareProps extends cdktn.TerraformMetaArguments {
 /**
 * Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share awscc_storagegateway_smb_file_share}
 */
-export class CcSmbFileShare extends cdktn.TerraformResource {
+export class CcSMBFileShare extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -178,11 +178,11 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcSmbFileShare resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcSMBFileShare resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcSmbFileShare to import
-    * @param importFromId The id of the existing CcSmbFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcSmbFileShare to import is found
+    * @param importToId The construct id used in the generated config for the CcSMBFileShare to import
+    * @param importFromId The id of the existing CcSMBFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcSMBFileShare to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_smb_file_share", importId: importFromId, provider });
@@ -197,9 +197,9 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcSmbFileShareProps
+    * @param options CcSMBFileShareProps
     */
-    public constructor(scope: Construct, id: string, config: CcSmbFileShareProps) {
+    public constructor(scope: Construct, id: string, config: CcSMBFileShareProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_storagegateway_smb_file_share',
             terraformGeneratorMetadata: {
@@ -327,11 +327,11 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
     }
 
     // cache_attributes - computed: true, optional: true, required: false
-    private _cacheAttributes = new CcSmbFileShare.CacheAttributesPropertyOutputReference(this, "cache_attributes");
+    private _cacheAttributes = new CcSMBFileShare.CacheAttributesPropertyOutputReference(this, "cache_attributes");
     public get cacheAttributes() {
         return this._cacheAttributes;
     }
-    public putCacheAttributes(value: CcSmbFileShare.CacheAttributesProperty) {
+    public putCacheAttributes(value: CcSMBFileShare.CacheAttributesProperty) {
         this._cacheAttributes.internalValue = value;
     }
     public resetCacheAttributes() {
@@ -631,11 +631,11 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSmbFileShare.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSMBFileShare.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSmbFileShare.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSMBFileShare.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -689,7 +689,7 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
             audit_destination_arn: cdktn.stringToTerraform(this._auditDestinationArn),
             authentication: cdktn.stringToTerraform(this._authentication),
             bucket_region: cdktn.stringToTerraform(this._bucketRegion),
-            cache_attributes: ccSmbFileShareCacheAttributesPropertyToTerraform(this._cacheAttributes.internalValue),
+            cache_attributes: ccSMBFileShareCacheAttributesPropertyToTerraform(this._cacheAttributes.internalValue),
             case_sensitivity: cdktn.stringToTerraform(this._caseSensitivity),
             default_storage_class: cdktn.stringToTerraform(this._defaultStorageClass),
             encryption_type: cdktn.stringToTerraform(this._encryptionType),
@@ -707,7 +707,7 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
             requester_pays: cdktn.booleanToTerraform(this._requesterPays),
             role: cdktn.stringToTerraform(this._role),
             smbacl_enabled: cdktn.booleanToTerraform(this._smbaclEnabled),
-            tags: cdktn.listMapper(ccSmbFileShareTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSMBFileShareTagPropertyToTerraform, false)(this._tags.internalValue),
             valid_user_list: cdktn.listMapper(cdktn.stringToTerraform, false)(this._validUserList),
             vpc_endpoint_dns_name: cdktn.stringToTerraform(this._vpcEndpointDnsName),
         };
@@ -746,10 +746,10 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             cache_attributes: {
-                value: ccSmbFileShareCacheAttributesPropertyToHclTerraform(this._cacheAttributes.internalValue),
+                value: ccSMBFileShareCacheAttributesPropertyToHclTerraform(this._cacheAttributes.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcSmbFileShare.CacheAttributesProperty",
+                storageClassType: "CcSMBFileShare.CacheAttributesProperty",
             },
             case_sensitivity: {
                 value: cdktn.stringToHclTerraform(this._caseSensitivity),
@@ -854,10 +854,10 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
                 storageClassType: "boolean",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSmbFileShareTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSMBFileShareTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSmbFileShare.TagsPropertyList",
+                storageClassType: "CcSMBFileShare.TagPropertyList",
             },
             valid_user_list: {
                 value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._validUserList),
@@ -878,7 +878,7 @@ export class CcSmbFileShare extends cdktn.TerraformResource {
     }
 }
 
-export function ccSmbFileShareCacheAttributesPropertyToTerraform(struct?: CcSmbFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
+export function ccSMBFileShareCacheAttributesPropertyToTerraform(struct?: CcSMBFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -889,7 +889,7 @@ export function ccSmbFileShareCacheAttributesPropertyToTerraform(struct?: CcSmbF
 }
 
 
-export function ccSmbFileShareCacheAttributesPropertyToHclTerraform(struct?: CcSmbFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
+export function ccSMBFileShareCacheAttributesPropertyToHclTerraform(struct?: CcSMBFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -908,7 +908,7 @@ export function ccSmbFileShareCacheAttributesPropertyToHclTerraform(struct?: CcS
 }
 
 
-export function ccSmbFileShareTagsPropertyToTerraform(struct?: CcSmbFileShare.TagsProperty | cdktn.IResolvable): any {
+export function ccSMBFileShareTagPropertyToTerraform(struct?: CcSMBFileShare.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -920,7 +920,7 @@ export function ccSmbFileShareTagsPropertyToTerraform(struct?: CcSmbFileShare.Ta
 }
 
 
-export function ccSmbFileShareTagsPropertyToHclTerraform(struct?: CcSmbFileShare.TagsProperty | cdktn.IResolvable): any {
+export function ccSMBFileShareTagPropertyToHclTerraform(struct?: CcSMBFileShare.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -945,12 +945,12 @@ export function ccSmbFileShareTagsPropertyToHclTerraform(struct?: CcSmbFileShare
 }
 
 
-export namespace CcSmbFileShare {
+export namespace CcSMBFileShare {
 export interface CacheAttributesProperty {
     /**
     * How long the directory contents cached by the gateway are considered valid.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#cache_stale_timeout_in_seconds CcSmbFileShare#cache_stale_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#cache_stale_timeout_in_seconds CcSMBFileShare#cache_stale_timeout_in_seconds}
     */
     readonly cacheStaleTimeoutInSeconds?: number;
 }
@@ -1012,17 +1012,17 @@ export class CacheAttributesPropertyOutputReference extends cdktn.ComplexObject 
         return this._cacheStaleTimeoutInSeconds;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#key CcSmbFileShare#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#key CcSMBFileShare#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#value CcSmbFileShare#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_smb_file_share#value CcSMBFileShare#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1036,7 +1036,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1053,7 +1053,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1105,8 +1105,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1120,8 +1120,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -1174,7 +1174,7 @@ export function ccEndpointConfigCoreDumpConfigPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccEndpointConfigInstancePoolsPropertyToTerraform(struct?: CcEndpointConfig.InstancePoolsProperty | cdktn.IResolvable): any {
+export function ccEndpointConfigInstancePoolPropertyToTerraform(struct?: CcEndpointConfig.InstancePoolProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1187,7 +1187,7 @@ export function ccEndpointConfigInstancePoolsPropertyToTerraform(struct?: CcEndp
 }
 
 
-export function ccEndpointConfigInstancePoolsPropertyToHclTerraform(struct?: CcEndpointConfig.InstancePoolsProperty | cdktn.IResolvable): any {
+export function ccEndpointConfigInstancePoolPropertyToHclTerraform(struct?: CcEndpointConfig.InstancePoolProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1444,7 +1444,7 @@ export function ccEndpointConfigProductionVariantPropertyToTerraform(struct?: Cc
         inference_ami_version: cdktn.stringToTerraform(struct!.inferenceAmiVersion),
         initial_instance_count: cdktn.numberToTerraform(struct!.initialInstanceCount),
         initial_variant_weight: cdktn.numberToTerraform(struct!.initialVariantWeight),
-        instance_pools: cdktn.listMapper(ccEndpointConfigInstancePoolsPropertyToTerraform, false)(struct!.instancePools),
+        instance_pools: cdktn.listMapper(ccEndpointConfigInstancePoolPropertyToTerraform, false)(struct!.instancePools),
         instance_type: cdktn.stringToTerraform(struct!.instanceType),
         managed_instance_scaling: ccEndpointConfigManagedInstanceScalingPropertyToTerraform(struct!.managedInstanceScaling),
         model_data_download_timeout_in_seconds: cdktn.numberToTerraform(struct!.modelDataDownloadTimeoutInSeconds),
@@ -1507,10 +1507,10 @@ export function ccEndpointConfigProductionVariantPropertyToHclTerraform(struct?:
             storageClassType: "number",
         },
         instance_pools: {
-            value: cdktn.listMapperHcl(ccEndpointConfigInstancePoolsPropertyToHclTerraform, false)(struct!.instancePools),
+            value: cdktn.listMapperHcl(ccEndpointConfigInstancePoolPropertyToHclTerraform, false)(struct!.instancePools),
             isBlock: true,
             type: "list",
-            storageClassType: "InstancePoolsPropertyList",
+            storageClassType: "InstancePoolPropertyList",
         },
         instance_type: {
             value: cdktn.stringToHclTerraform(struct!.instanceType),
@@ -1647,7 +1647,7 @@ export function ccEndpointConfigShadowProductionVariantsCoreDumpConfigPropertyTo
 }
 
 
-export function ccEndpointConfigShadowProductionVariantsInstancePoolsPropertyToTerraform(struct?: CcEndpointConfig.ShadowProductionVariantsInstancePoolsProperty | cdktn.IResolvable): any {
+export function ccEndpointConfigInstancePoolsPropertyToTerraform(struct?: CcEndpointConfig.InstancePoolsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1660,7 +1660,7 @@ export function ccEndpointConfigShadowProductionVariantsInstancePoolsPropertyToT
 }
 
 
-export function ccEndpointConfigShadowProductionVariantsInstancePoolsPropertyToHclTerraform(struct?: CcEndpointConfig.ShadowProductionVariantsInstancePoolsProperty | cdktn.IResolvable): any {
+export function ccEndpointConfigInstancePoolsPropertyToHclTerraform(struct?: CcEndpointConfig.InstancePoolsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1917,7 +1917,7 @@ export function ccEndpointConfigShadowProductionVariantsPropertyToTerraform(stru
         inference_ami_version: cdktn.stringToTerraform(struct!.inferenceAmiVersion),
         initial_instance_count: cdktn.numberToTerraform(struct!.initialInstanceCount),
         initial_variant_weight: cdktn.numberToTerraform(struct!.initialVariantWeight),
-        instance_pools: cdktn.listMapper(ccEndpointConfigShadowProductionVariantsInstancePoolsPropertyToTerraform, false)(struct!.instancePools),
+        instance_pools: cdktn.listMapper(ccEndpointConfigInstancePoolsPropertyToTerraform, false)(struct!.instancePools),
         instance_type: cdktn.stringToTerraform(struct!.instanceType),
         managed_instance_scaling: ccEndpointConfigShadowProductionVariantsManagedInstanceScalingPropertyToTerraform(struct!.managedInstanceScaling),
         model_data_download_timeout_in_seconds: cdktn.numberToTerraform(struct!.modelDataDownloadTimeoutInSeconds),
@@ -1980,10 +1980,10 @@ export function ccEndpointConfigShadowProductionVariantsPropertyToHclTerraform(s
             storageClassType: "number",
         },
         instance_pools: {
-            value: cdktn.listMapperHcl(ccEndpointConfigShadowProductionVariantsInstancePoolsPropertyToHclTerraform, false)(struct!.instancePools),
+            value: cdktn.listMapperHcl(ccEndpointConfigInstancePoolsPropertyToHclTerraform, false)(struct!.instancePools),
             isBlock: true,
             type: "list",
-            storageClassType: "ShadowProductionVariantsInstancePoolsPropertyList",
+            storageClassType: "InstancePoolsPropertyList",
         },
         instance_type: {
             value: cdktn.stringToHclTerraform(struct!.instanceType),
@@ -4179,7 +4179,7 @@ export class CoreDumpConfigPropertyOutputReference extends cdktn.ComplexObject {
         return this._kmsKeyId;
     }
 }
-export interface InstancePoolsProperty {
+export interface InstancePoolProperty {
     /**
     * The ML compute instance type for the instance pool.
     *
@@ -4199,7 +4199,7 @@ export interface InstancePoolsProperty {
     */
     readonly priority?: number;
 }
-export class InstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
+export class InstancePoolPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4213,7 +4213,7 @@ export class InstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InstancePoolsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InstancePoolProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4234,7 +4234,7 @@ export class InstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InstancePoolsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InstancePoolProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4304,8 +4304,8 @@ export class InstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class InstancePoolsPropertyList extends cdktn.ComplexList {
-    public internalValue? : InstancePoolsProperty[] | cdktn.IResolvable
+export class InstancePoolPropertyList extends cdktn.ComplexList {
+    public internalValue? : InstancePoolProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -4319,8 +4319,8 @@ export class InstancePoolsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InstancePoolsPropertyOutputReference {
-        return new InstancePoolsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InstancePoolPropertyOutputReference {
+        return new InstancePoolPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ScaleInPolicyProperty {
@@ -4953,7 +4953,7 @@ export interface ProductionVariantProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
     */
-    readonly instancePools?: InstancePoolsProperty[] | cdktn.IResolvable;
+    readonly instancePools?: InstancePoolProperty[] | cdktn.IResolvable;
     /**
     * The ML compute instance type.
     *
@@ -5262,11 +5262,11 @@ export class ProductionVariantPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // instance_pools - computed: true, optional: true, required: false
-    private _instancePools = new InstancePoolsPropertyList(this, "instance_pools", false);
+    private _instancePools = new InstancePoolPropertyList(this, "instance_pools", false);
     public get instancePools() {
         return this._instancePools;
     }
-    public putInstancePools(value: InstancePoolsProperty[] | cdktn.IResolvable) {
+    public putInstancePools(value: InstancePoolProperty[] | cdktn.IResolvable) {
         this._instancePools.internalValue = value;
     }
     public resetInstancePools() {
@@ -5626,7 +5626,7 @@ export class ShadowProductionVariantsCoreDumpConfigPropertyOutputReference exten
         return this._kmsKeyId;
     }
 }
-export interface ShadowProductionVariantsInstancePoolsProperty {
+export interface InstancePoolsProperty {
     /**
     * The ML compute instance type for the instance pool.
     *
@@ -5646,7 +5646,7 @@ export interface ShadowProductionVariantsInstancePoolsProperty {
     */
     readonly priority?: number;
 }
-export class ShadowProductionVariantsInstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
+export class InstancePoolsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5660,7 +5660,7 @@ export class ShadowProductionVariantsInstancePoolsPropertyOutputReference extend
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ShadowProductionVariantsInstancePoolsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InstancePoolsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5681,7 +5681,7 @@ export class ShadowProductionVariantsInstancePoolsPropertyOutputReference extend
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ShadowProductionVariantsInstancePoolsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InstancePoolsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5751,8 +5751,8 @@ export class ShadowProductionVariantsInstancePoolsPropertyOutputReference extend
     }
 }
 
-export class ShadowProductionVariantsInstancePoolsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ShadowProductionVariantsInstancePoolsProperty[] | cdktn.IResolvable
+export class InstancePoolsPropertyList extends cdktn.ComplexList {
+    public internalValue? : InstancePoolsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -5766,8 +5766,8 @@ export class ShadowProductionVariantsInstancePoolsPropertyList extends cdktn.Com
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ShadowProductionVariantsInstancePoolsPropertyOutputReference {
-        return new ShadowProductionVariantsInstancePoolsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InstancePoolsPropertyOutputReference {
+        return new InstancePoolsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ShadowProductionVariantsManagedInstanceScalingScaleInPolicyProperty {
@@ -6400,7 +6400,7 @@ export interface ShadowProductionVariantsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
     */
-    readonly instancePools?: ShadowProductionVariantsInstancePoolsProperty[] | cdktn.IResolvable;
+    readonly instancePools?: InstancePoolsProperty[] | cdktn.IResolvable;
     /**
     * The ML compute instance type.
     *
@@ -6709,11 +6709,11 @@ export class ShadowProductionVariantsPropertyOutputReference extends cdktn.Compl
     }
 
     // instance_pools - computed: true, optional: true, required: false
-    private _instancePools = new ShadowProductionVariantsInstancePoolsPropertyList(this, "instance_pools", false);
+    private _instancePools = new InstancePoolsPropertyList(this, "instance_pools", false);
     public get instancePools() {
         return this._instancePools;
     }
-    public putInstancePools(value: ShadowProductionVariantsInstancePoolsProperty[] | cdktn.IResolvable) {
+    public putInstancePools(value: InstancePoolsProperty[] | cdktn.IResolvable) {
         this._instancePools.internalValue = value;
     }
     public resetInstancePools() {

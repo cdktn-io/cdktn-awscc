@@ -17,7 +17,7 @@ export interface CcTaskProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_task#tags CcTask#tags}
     */
-    readonly tags?: CcTask.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcTask.TagProperty[] | cdktn.IResolvable;
     /**
     * The task execution configuration.
     *
@@ -126,11 +126,11 @@ export class CcTask extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcTask.TagsPropertyList(this, "tags", false);
+    private _tags = new CcTask.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcTask.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcTask.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -192,7 +192,7 @@ export class CcTask extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             description: cdktn.stringToTerraform(this._description),
-            tags: cdktn.listMapper(ccTaskTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccTaskTagPropertyToTerraform, false)(this._tags.internalValue),
             task_configuration: ccTaskTaskConfigurationPropertyToTerraform(this._taskConfiguration.internalValue),
             task_name: cdktn.stringToTerraform(this._taskName),
             workspace_name: cdktn.stringToTerraform(this._workspaceName),
@@ -208,10 +208,10 @@ export class CcTask extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccTaskTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccTaskTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcTask.TagsPropertyList",
+                storageClassType: "CcTask.TagPropertyList",
             },
             task_configuration: {
                 value: ccTaskTaskConfigurationPropertyToHclTerraform(this._taskConfiguration.internalValue),
@@ -238,7 +238,7 @@ export class CcTask extends cdktn.TerraformResource {
     }
 }
 
-export function ccTaskTagsPropertyToTerraform(struct?: CcTask.TagsProperty | cdktn.IResolvable): any {
+export function ccTaskTagPropertyToTerraform(struct?: CcTask.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -250,7 +250,7 @@ export function ccTaskTagsPropertyToTerraform(struct?: CcTask.TagsProperty | cdk
 }
 
 
-export function ccTaskTagsPropertyToHclTerraform(struct?: CcTask.TagsProperty | cdktn.IResolvable): any {
+export function ccTaskTagPropertyToHclTerraform(struct?: CcTask.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -312,7 +312,7 @@ export function ccTaskEphemeralStorageConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccTaskS3AccessPointPropertyToTerraform(struct?: CcTask.S3AccessPointProperty | cdktn.IResolvable): any {
+export function ccTaskS3AccessPointSourcePropertyToTerraform(struct?: CcTask.S3AccessPointSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -324,7 +324,7 @@ export function ccTaskS3AccessPointPropertyToTerraform(struct?: CcTask.S3AccessP
 }
 
 
-export function ccTaskS3AccessPointPropertyToHclTerraform(struct?: CcTask.S3AccessPointProperty | cdktn.IResolvable): any {
+export function ccTaskS3AccessPointSourcePropertyToHclTerraform(struct?: CcTask.S3AccessPointSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -349,28 +349,28 @@ export function ccTaskS3AccessPointPropertyToHclTerraform(struct?: CcTask.S3Acce
 }
 
 
-export function ccTaskSourcePropertyToTerraform(struct?: CcTask.SourceProperty | cdktn.IResolvable): any {
+export function ccTaskMountSourcePropertyToTerraform(struct?: CcTask.MountSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_access_point: ccTaskS3AccessPointPropertyToTerraform(struct!.s3AccessPoint),
+        s3_access_point: ccTaskS3AccessPointSourcePropertyToTerraform(struct!.s3AccessPoint),
     }
 }
 
 
-export function ccTaskSourcePropertyToHclTerraform(struct?: CcTask.SourceProperty | cdktn.IResolvable): any {
+export function ccTaskMountSourcePropertyToHclTerraform(struct?: CcTask.MountSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_access_point: {
-            value: ccTaskS3AccessPointPropertyToHclTerraform(struct!.s3AccessPoint),
+            value: ccTaskS3AccessPointSourcePropertyToHclTerraform(struct!.s3AccessPoint),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3AccessPointProperty",
+            storageClassType: "S3AccessPointSourceProperty",
         },
     };
 
@@ -379,7 +379,7 @@ export function ccTaskSourcePropertyToHclTerraform(struct?: CcTask.SourcePropert
 }
 
 
-export function ccTaskMountsPropertyToTerraform(struct?: CcTask.MountsProperty | cdktn.IResolvable): any {
+export function ccTaskMountPropertyToTerraform(struct?: CcTask.MountProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -387,13 +387,13 @@ export function ccTaskMountsPropertyToTerraform(struct?: CcTask.MountsProperty |
     return {
         name: cdktn.stringToTerraform(struct!.name),
         relative_path: cdktn.stringToTerraform(struct!.relativePath),
-        source: ccTaskSourcePropertyToTerraform(struct!.source),
+        source: ccTaskMountSourcePropertyToTerraform(struct!.source),
         storage_type: cdktn.stringToTerraform(struct!.storageType),
     }
 }
 
 
-export function ccTaskMountsPropertyToHclTerraform(struct?: CcTask.MountsProperty | cdktn.IResolvable): any {
+export function ccTaskMountPropertyToHclTerraform(struct?: CcTask.MountProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -412,10 +412,10 @@ export function ccTaskMountsPropertyToHclTerraform(struct?: CcTask.MountsPropert
             storageClassType: "string",
         },
         source: {
-            value: ccTaskSourcePropertyToHclTerraform(struct!.source),
+            value: ccTaskMountSourcePropertyToHclTerraform(struct!.source),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceProperty",
+            storageClassType: "MountSourceProperty",
         },
         storage_type: {
             value: cdktn.stringToHclTerraform(struct!.storageType),
@@ -440,7 +440,7 @@ export function ccTaskContainerTaskConfigurationPropertyToTerraform(struct?: CcT
         ecr_uri: cdktn.stringToTerraform(struct!.ecrUri),
         environment_variables: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.environmentVariables),
         ephemeral_storage_configuration: ccTaskEphemeralStorageConfigurationPropertyToTerraform(struct!.ephemeralStorageConfiguration),
-        mounts: cdktn.listMapper(ccTaskMountsPropertyToTerraform, false)(struct!.mounts),
+        mounts: cdktn.listMapper(ccTaskMountPropertyToTerraform, false)(struct!.mounts),
         processing_type: cdktn.stringToTerraform(struct!.processingType),
         processing_unit: cdktn.stringToTerraform(struct!.processingUnit),
         task_execution_role: cdktn.stringToTerraform(struct!.taskExecutionRole),
@@ -480,10 +480,10 @@ export function ccTaskContainerTaskConfigurationPropertyToHclTerraform(struct?: 
             storageClassType: "EphemeralStorageConfigurationProperty",
         },
         mounts: {
-            value: cdktn.listMapperHcl(ccTaskMountsPropertyToHclTerraform, false)(struct!.mounts),
+            value: cdktn.listMapperHcl(ccTaskMountPropertyToHclTerraform, false)(struct!.mounts),
             isBlock: true,
             type: "list",
-            storageClassType: "MountsPropertyList",
+            storageClassType: "MountPropertyList",
         },
         processing_type: {
             value: cdktn.stringToHclTerraform(struct!.processingType),
@@ -547,7 +547,7 @@ export function ccTaskTaskConfigurationPropertyToHclTerraform(struct?: CcTask.Ta
 
 
 export namespace CcTask {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -561,7 +561,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -575,7 +575,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -592,7 +592,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -644,8 +644,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -659,8 +659,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface EphemeralStorageConfigurationProperty {
@@ -757,7 +757,7 @@ export class EphemeralStorageConfigurationPropertyOutputReference extends cdktn.
         return this._storageSizeInGiB;
     }
 }
-export interface S3AccessPointProperty {
+export interface S3AccessPointSourceProperty {
     /**
     * The Amazon Resource Name (ARN) of the Amazon S3 access point. The mount reads objects from the bucket associated with this access point. Access is governed by the access point policy and the task execution role's IAM permissions.
     *
@@ -771,7 +771,7 @@ export interface S3AccessPointProperty {
     */
     readonly prefix?: string;
 }
-export class S3AccessPointPropertyOutputReference extends cdktn.ComplexObject {
+export class S3AccessPointSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -783,7 +783,7 @@ export class S3AccessPointPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3AccessPointProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3AccessPointSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -800,7 +800,7 @@ export class S3AccessPointPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3AccessPointProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3AccessPointSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -851,15 +851,15 @@ export class S3AccessPointPropertyOutputReference extends cdktn.ComplexObject {
         return this._prefix;
     }
 }
-export interface SourceProperty {
+export interface MountSourceProperty {
     /**
     * Configures a mount that reads from an Amazon S3 access point.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_task#s3_access_point CcTask#s3_access_point}
     */
-    readonly s3AccessPoint?: S3AccessPointProperty;
+    readonly s3AccessPoint?: S3AccessPointSourceProperty;
 }
-export class SourcePropertyOutputReference extends cdktn.ComplexObject {
+export class MountSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -871,7 +871,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MountSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -884,7 +884,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MountSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -902,11 +902,11 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // s3_access_point - computed: true, optional: true, required: false
-    private _s3AccessPoint = new S3AccessPointPropertyOutputReference(this, "s3_access_point");
+    private _s3AccessPoint = new S3AccessPointSourcePropertyOutputReference(this, "s3_access_point");
     public get s3AccessPoint() {
         return this._s3AccessPoint;
     }
-    public putS3AccessPoint(value: S3AccessPointProperty) {
+    public putS3AccessPoint(value: S3AccessPointSourceProperty) {
         this._s3AccessPoint.internalValue = value;
     }
     public resetS3AccessPoint() {
@@ -917,7 +917,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._s3AccessPoint.internalValue;
     }
 }
-export interface MountsProperty {
+export interface MountProperty {
     /**
     * A unique name for the mount within the task.
     *
@@ -935,7 +935,7 @@ export interface MountsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_task#source CcTask#source}
     */
-    readonly source?: SourceProperty;
+    readonly source?: MountSourceProperty;
     /**
     * The type of storage used for the mount inside the container.
     *
@@ -943,7 +943,7 @@ export interface MountsProperty {
     */
     readonly storageType?: string;
 }
-export class MountsPropertyOutputReference extends cdktn.ComplexObject {
+export class MountPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -957,7 +957,7 @@ export class MountsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MountsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MountProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -982,7 +982,7 @@ export class MountsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MountsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MountProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1038,11 +1038,11 @@ export class MountsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // source - computed: true, optional: true, required: false
-    private _source = new SourcePropertyOutputReference(this, "source");
+    private _source = new MountSourcePropertyOutputReference(this, "source");
     public get source() {
         return this._source;
     }
-    public putSource(value: SourceProperty) {
+    public putSource(value: MountSourceProperty) {
         this._source.internalValue = value;
     }
     public resetSource() {
@@ -1070,8 +1070,8 @@ export class MountsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class MountsPropertyList extends cdktn.ComplexList {
-    public internalValue? : MountsProperty[] | cdktn.IResolvable
+export class MountPropertyList extends cdktn.ComplexList {
+    public internalValue? : MountProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1085,8 +1085,8 @@ export class MountsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MountsPropertyOutputReference {
-        return new MountsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MountPropertyOutputReference {
+        return new MountPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ContainerTaskConfigurationProperty {
@@ -1119,7 +1119,7 @@ export interface ContainerTaskConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_task#mounts CcTask#mounts}
     */
-    readonly mounts?: MountsProperty[] | cdktn.IResolvable;
+    readonly mounts?: MountProperty[] | cdktn.IResolvable;
     /**
     * The processing type for compute resources.
     *
@@ -1297,11 +1297,11 @@ export class ContainerTaskConfigurationPropertyOutputReference extends cdktn.Com
     }
 
     // mounts - computed: true, optional: true, required: false
-    private _mounts = new MountsPropertyList(this, "mounts", false);
+    private _mounts = new MountPropertyList(this, "mounts", false);
     public get mounts() {
         return this._mounts;
     }
-    public putMounts(value: MountsProperty[] | cdktn.IResolvable) {
+    public putMounts(value: MountProperty[] | cdktn.IResolvable) {
         this._mounts.internalValue = value;
     }
     public resetMounts() {

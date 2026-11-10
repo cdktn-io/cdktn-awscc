@@ -17,7 +17,7 @@ export interface CcRedshiftIdcApplicationProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#authorized_token_issuer_list CcRedshiftIdcApplication#authorized_token_issuer_list}
     */
-    readonly authorizedTokenIssuerList?: CcRedshiftIdcApplication.AuthorizedTokenIssuerListProperty[] | cdktn.IResolvable;
+    readonly authorizedTokenIssuerList?: CcRedshiftIdcApplication.AuthorizedTokenIssuerProperty[] | cdktn.IResolvable;
     /**
     * The IAM role ARN for the Amazon Redshift IAM Identity Center application instance. It has the required permissions to be assumed and invoke the IDC Identity Center API.
     *
@@ -53,7 +53,7 @@ export interface CcRedshiftIdcApplicationProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#service_integrations CcRedshiftIdcApplication#service_integrations}
     */
-    readonly serviceIntegrations?: CcRedshiftIdcApplication.ServiceIntegrationsProperty[] | cdktn.IResolvable;
+    readonly serviceIntegrations?: CcRedshiftIdcApplication.ServiceIntegrationsUnionProperty[] | cdktn.IResolvable;
     /**
     * A list of tag keys that Redshift Identity Center applications copy to IAM Identity Center.
     *
@@ -65,7 +65,7 @@ export interface CcRedshiftIdcApplicationProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#tags CcRedshiftIdcApplication#tags}
     */
-    readonly tags?: CcRedshiftIdcApplication.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcRedshiftIdcApplication.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -151,11 +151,11 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
     }
 
     // authorized_token_issuer_list - computed: true, optional: true, required: false
-    private _authorizedTokenIssuerList = new CcRedshiftIdcApplication.AuthorizedTokenIssuerListPropertyList(this, "authorized_token_issuer_list", false);
+    private _authorizedTokenIssuerList = new CcRedshiftIdcApplication.AuthorizedTokenIssuerPropertyList(this, "authorized_token_issuer_list", false);
     public get authorizedTokenIssuerList() {
         return this._authorizedTokenIssuerList;
     }
-    public putAuthorizedTokenIssuerList(value: CcRedshiftIdcApplication.AuthorizedTokenIssuerListProperty[] | cdktn.IResolvable) {
+    public putAuthorizedTokenIssuerList(value: CcRedshiftIdcApplication.AuthorizedTokenIssuerProperty[] | cdktn.IResolvable) {
         this._authorizedTokenIssuerList.internalValue = value;
     }
     public resetAuthorizedTokenIssuerList() {
@@ -255,11 +255,11 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
     }
 
     // service_integrations - computed: true, optional: true, required: false
-    private _serviceIntegrations = new CcRedshiftIdcApplication.ServiceIntegrationsPropertyList(this, "service_integrations", false);
+    private _serviceIntegrations = new CcRedshiftIdcApplication.ServiceIntegrationsUnionPropertyList(this, "service_integrations", false);
     public get serviceIntegrations() {
         return this._serviceIntegrations;
     }
-    public putServiceIntegrations(value: CcRedshiftIdcApplication.ServiceIntegrationsProperty[] | cdktn.IResolvable) {
+    public putServiceIntegrations(value: CcRedshiftIdcApplication.ServiceIntegrationsUnionProperty[] | cdktn.IResolvable) {
         this._serviceIntegrations.internalValue = value;
     }
     public resetServiceIntegrations() {
@@ -287,11 +287,11 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcRedshiftIdcApplication.TagsPropertyList(this, "tags", true);
+    private _tags = new CcRedshiftIdcApplication.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcRedshiftIdcApplication.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcRedshiftIdcApplication.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -309,15 +309,15 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             application_type: cdktn.stringToTerraform(this._applicationType),
-            authorized_token_issuer_list: cdktn.listMapper(ccRedshiftIdcApplicationAuthorizedTokenIssuerListPropertyToTerraform, false)(this._authorizedTokenIssuerList.internalValue),
+            authorized_token_issuer_list: cdktn.listMapper(ccRedshiftIdcApplicationAuthorizedTokenIssuerPropertyToTerraform, false)(this._authorizedTokenIssuerList.internalValue),
             iam_role_arn: cdktn.stringToTerraform(this._iamRoleArn),
             idc_display_name: cdktn.stringToTerraform(this._idcDisplayName),
             idc_instance_arn: cdktn.stringToTerraform(this._idcInstanceArn),
             identity_namespace: cdktn.stringToTerraform(this._identityNamespace),
             redshift_idc_application_name: cdktn.stringToTerraform(this._redshiftIdcApplicationName),
-            service_integrations: cdktn.listMapper(ccRedshiftIdcApplicationServiceIntegrationsPropertyToTerraform, false)(this._serviceIntegrations.internalValue),
+            service_integrations: cdktn.listMapper(ccRedshiftIdcApplicationServiceIntegrationsUnionPropertyToTerraform, false)(this._serviceIntegrations.internalValue),
             sso_tag_keys: cdktn.listMapper(cdktn.stringToTerraform, false)(this._ssoTagKeys),
-            tags: cdktn.listMapper(ccRedshiftIdcApplicationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccRedshiftIdcApplicationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -330,10 +330,10 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             authorized_token_issuer_list: {
-                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationAuthorizedTokenIssuerListPropertyToHclTerraform, false)(this._authorizedTokenIssuerList.internalValue),
+                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationAuthorizedTokenIssuerPropertyToHclTerraform, false)(this._authorizedTokenIssuerList.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcRedshiftIdcApplication.AuthorizedTokenIssuerListPropertyList",
+                storageClassType: "CcRedshiftIdcApplication.AuthorizedTokenIssuerPropertyList",
             },
             iam_role_arn: {
                 value: cdktn.stringToHclTerraform(this._iamRoleArn),
@@ -366,10 +366,10 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             service_integrations: {
-                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationServiceIntegrationsPropertyToHclTerraform, false)(this._serviceIntegrations.internalValue),
+                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationServiceIntegrationsUnionPropertyToHclTerraform, false)(this._serviceIntegrations.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcRedshiftIdcApplication.ServiceIntegrationsPropertyList",
+                storageClassType: "CcRedshiftIdcApplication.ServiceIntegrationsUnionPropertyList",
             },
             sso_tag_keys: {
                 value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._ssoTagKeys),
@@ -378,10 +378,10 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
                 storageClassType: "stringList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccRedshiftIdcApplicationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcRedshiftIdcApplication.TagsPropertyList",
+                storageClassType: "CcRedshiftIdcApplication.TagPropertyList",
             },
         };
 
@@ -390,7 +390,7 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
     }
 }
 
-export function ccRedshiftIdcApplicationAuthorizedTokenIssuerListPropertyToTerraform(struct?: CcRedshiftIdcApplication.AuthorizedTokenIssuerListProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationAuthorizedTokenIssuerPropertyToTerraform(struct?: CcRedshiftIdcApplication.AuthorizedTokenIssuerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -402,7 +402,7 @@ export function ccRedshiftIdcApplicationAuthorizedTokenIssuerListPropertyToTerra
 }
 
 
-export function ccRedshiftIdcApplicationAuthorizedTokenIssuerListPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.AuthorizedTokenIssuerListProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationAuthorizedTokenIssuerPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.AuthorizedTokenIssuerProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -457,7 +457,7 @@ export function ccRedshiftIdcApplicationLakeFormationQueryPropertyToHclTerraform
 }
 
 
-export function ccRedshiftIdcApplicationLakeFormationPropertyToTerraform(struct?: CcRedshiftIdcApplication.LakeFormationProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationLakeFormationScopeUnionPropertyToTerraform(struct?: CcRedshiftIdcApplication.LakeFormationScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -468,7 +468,7 @@ export function ccRedshiftIdcApplicationLakeFormationPropertyToTerraform(struct?
 }
 
 
-export function ccRedshiftIdcApplicationLakeFormationPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.LakeFormationProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationLakeFormationScopeUnionPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.LakeFormationScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -517,7 +517,7 @@ export function ccRedshiftIdcApplicationConnectPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccRedshiftIdcApplicationRedshiftPropertyToTerraform(struct?: CcRedshiftIdcApplication.RedshiftProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationRedshiftScopeUnionPropertyToTerraform(struct?: CcRedshiftIdcApplication.RedshiftScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -528,7 +528,7 @@ export function ccRedshiftIdcApplicationRedshiftPropertyToTerraform(struct?: CcR
 }
 
 
-export function ccRedshiftIdcApplicationRedshiftPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.RedshiftProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationRedshiftScopeUnionPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.RedshiftScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -577,7 +577,7 @@ export function ccRedshiftIdcApplicationReadWriteAccessPropertyToHclTerraform(st
 }
 
 
-export function ccRedshiftIdcApplicationS3AccessGrantsPropertyToTerraform(struct?: CcRedshiftIdcApplication.S3AccessGrantsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationS3AccessGrantsScopeUnionPropertyToTerraform(struct?: CcRedshiftIdcApplication.S3AccessGrantsScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -588,7 +588,7 @@ export function ccRedshiftIdcApplicationS3AccessGrantsPropertyToTerraform(struct
 }
 
 
-export function ccRedshiftIdcApplicationS3AccessGrantsPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.S3AccessGrantsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationS3AccessGrantsScopeUnionPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.S3AccessGrantsScopeUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -607,42 +607,42 @@ export function ccRedshiftIdcApplicationS3AccessGrantsPropertyToHclTerraform(str
 }
 
 
-export function ccRedshiftIdcApplicationServiceIntegrationsPropertyToTerraform(struct?: CcRedshiftIdcApplication.ServiceIntegrationsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationServiceIntegrationsUnionPropertyToTerraform(struct?: CcRedshiftIdcApplication.ServiceIntegrationsUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        lake_formation: cdktn.listMapper(ccRedshiftIdcApplicationLakeFormationPropertyToTerraform, false)(struct!.lakeFormation),
-        redshift: cdktn.listMapper(ccRedshiftIdcApplicationRedshiftPropertyToTerraform, false)(struct!.redshift),
-        s3_access_grants: cdktn.listMapper(ccRedshiftIdcApplicationS3AccessGrantsPropertyToTerraform, false)(struct!.s3AccessGrants),
+        lake_formation: cdktn.listMapper(ccRedshiftIdcApplicationLakeFormationScopeUnionPropertyToTerraform, false)(struct!.lakeFormation),
+        redshift: cdktn.listMapper(ccRedshiftIdcApplicationRedshiftScopeUnionPropertyToTerraform, false)(struct!.redshift),
+        s3_access_grants: cdktn.listMapper(ccRedshiftIdcApplicationS3AccessGrantsScopeUnionPropertyToTerraform, false)(struct!.s3AccessGrants),
     }
 }
 
 
-export function ccRedshiftIdcApplicationServiceIntegrationsPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.ServiceIntegrationsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationServiceIntegrationsUnionPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.ServiceIntegrationsUnionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         lake_formation: {
-            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationLakeFormationPropertyToHclTerraform, false)(struct!.lakeFormation),
+            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationLakeFormationScopeUnionPropertyToHclTerraform, false)(struct!.lakeFormation),
             isBlock: true,
             type: "list",
-            storageClassType: "LakeFormationPropertyList",
+            storageClassType: "LakeFormationScopeUnionPropertyList",
         },
         redshift: {
-            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationRedshiftPropertyToHclTerraform, false)(struct!.redshift),
+            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationRedshiftScopeUnionPropertyToHclTerraform, false)(struct!.redshift),
             isBlock: true,
             type: "list",
-            storageClassType: "RedshiftPropertyList",
+            storageClassType: "RedshiftScopeUnionPropertyList",
         },
         s3_access_grants: {
-            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationS3AccessGrantsPropertyToHclTerraform, false)(struct!.s3AccessGrants),
+            value: cdktn.listMapperHcl(ccRedshiftIdcApplicationS3AccessGrantsScopeUnionPropertyToHclTerraform, false)(struct!.s3AccessGrants),
             isBlock: true,
             type: "list",
-            storageClassType: "S3AccessGrantsPropertyList",
+            storageClassType: "S3AccessGrantsScopeUnionPropertyList",
         },
     };
 
@@ -651,7 +651,7 @@ export function ccRedshiftIdcApplicationServiceIntegrationsPropertyToHclTerrafor
 }
 
 
-export function ccRedshiftIdcApplicationTagsPropertyToTerraform(struct?: CcRedshiftIdcApplication.TagsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationTagPropertyToTerraform(struct?: CcRedshiftIdcApplication.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -663,7 +663,7 @@ export function ccRedshiftIdcApplicationTagsPropertyToTerraform(struct?: CcRedsh
 }
 
 
-export function ccRedshiftIdcApplicationTagsPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.TagsProperty | cdktn.IResolvable): any {
+export function ccRedshiftIdcApplicationTagPropertyToHclTerraform(struct?: CcRedshiftIdcApplication.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -689,7 +689,7 @@ export function ccRedshiftIdcApplicationTagsPropertyToHclTerraform(struct?: CcRe
 
 
 export namespace CcRedshiftIdcApplication {
-export interface AuthorizedTokenIssuerListProperty {
+export interface AuthorizedTokenIssuerProperty {
     /**
     * The list of audiences for the authorized token issuer.
     *
@@ -703,7 +703,7 @@ export interface AuthorizedTokenIssuerListProperty {
     */
     readonly trustedTokenIssuerArn?: string;
 }
-export class AuthorizedTokenIssuerListPropertyOutputReference extends cdktn.ComplexObject {
+export class AuthorizedTokenIssuerPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -717,7 +717,7 @@ export class AuthorizedTokenIssuerListPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AuthorizedTokenIssuerListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AuthorizedTokenIssuerProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -734,7 +734,7 @@ export class AuthorizedTokenIssuerListPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AuthorizedTokenIssuerListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AuthorizedTokenIssuerProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -786,8 +786,8 @@ export class AuthorizedTokenIssuerListPropertyOutputReference extends cdktn.Comp
     }
 }
 
-export class AuthorizedTokenIssuerListPropertyList extends cdktn.ComplexList {
-    public internalValue? : AuthorizedTokenIssuerListProperty[] | cdktn.IResolvable
+export class AuthorizedTokenIssuerPropertyList extends cdktn.ComplexList {
+    public internalValue? : AuthorizedTokenIssuerProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -801,8 +801,8 @@ export class AuthorizedTokenIssuerListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AuthorizedTokenIssuerListPropertyOutputReference {
-        return new AuthorizedTokenIssuerListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AuthorizedTokenIssuerPropertyOutputReference {
+        return new AuthorizedTokenIssuerPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface LakeFormationQueryProperty {
@@ -871,7 +871,7 @@ export class LakeFormationQueryPropertyOutputReference extends cdktn.ComplexObje
         return this._authorization;
     }
 }
-export interface LakeFormationProperty {
+export interface LakeFormationScopeUnionProperty {
     /**
     * The Lake Formation scope.
     *
@@ -879,7 +879,7 @@ export interface LakeFormationProperty {
     */
     readonly lakeFormationQuery?: LakeFormationQueryProperty;
 }
-export class LakeFormationPropertyOutputReference extends cdktn.ComplexObject {
+export class LakeFormationScopeUnionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -893,7 +893,7 @@ export class LakeFormationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): LakeFormationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): LakeFormationScopeUnionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -906,7 +906,7 @@ export class LakeFormationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: LakeFormationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: LakeFormationScopeUnionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -940,8 +940,8 @@ export class LakeFormationPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class LakeFormationPropertyList extends cdktn.ComplexList {
-    public internalValue? : LakeFormationProperty[] | cdktn.IResolvable
+export class LakeFormationScopeUnionPropertyList extends cdktn.ComplexList {
+    public internalValue? : LakeFormationScopeUnionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -955,8 +955,8 @@ export class LakeFormationPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): LakeFormationPropertyOutputReference {
-        return new LakeFormationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): LakeFormationScopeUnionPropertyOutputReference {
+        return new LakeFormationScopeUnionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ConnectProperty {
@@ -1025,7 +1025,7 @@ export class ConnectPropertyOutputReference extends cdktn.ComplexObject {
         return this._authorization;
     }
 }
-export interface RedshiftProperty {
+export interface RedshiftScopeUnionProperty {
     /**
     * The Amazon Redshift connect integration scope.
     *
@@ -1033,7 +1033,7 @@ export interface RedshiftProperty {
     */
     readonly connect?: ConnectProperty;
 }
-export class RedshiftPropertyOutputReference extends cdktn.ComplexObject {
+export class RedshiftScopeUnionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1047,7 +1047,7 @@ export class RedshiftPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RedshiftProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RedshiftScopeUnionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1060,7 +1060,7 @@ export class RedshiftPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RedshiftProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RedshiftScopeUnionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1094,8 +1094,8 @@ export class RedshiftPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class RedshiftPropertyList extends cdktn.ComplexList {
-    public internalValue? : RedshiftProperty[] | cdktn.IResolvable
+export class RedshiftScopeUnionPropertyList extends cdktn.ComplexList {
+    public internalValue? : RedshiftScopeUnionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1109,8 +1109,8 @@ export class RedshiftPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RedshiftPropertyOutputReference {
-        return new RedshiftPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RedshiftScopeUnionPropertyOutputReference {
+        return new RedshiftScopeUnionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ReadWriteAccessProperty {
@@ -1179,7 +1179,7 @@ export class ReadWriteAccessPropertyOutputReference extends cdktn.ComplexObject 
         return this._authorization;
     }
 }
-export interface S3AccessGrantsProperty {
+export interface S3AccessGrantsScopeUnionProperty {
     /**
     * The S3 Access Grants scope.
     *
@@ -1187,7 +1187,7 @@ export interface S3AccessGrantsProperty {
     */
     readonly readWriteAccess?: ReadWriteAccessProperty;
 }
-export class S3AccessGrantsPropertyOutputReference extends cdktn.ComplexObject {
+export class S3AccessGrantsScopeUnionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1201,7 +1201,7 @@ export class S3AccessGrantsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): S3AccessGrantsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3AccessGrantsScopeUnionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1214,7 +1214,7 @@ export class S3AccessGrantsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3AccessGrantsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3AccessGrantsScopeUnionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1248,8 +1248,8 @@ export class S3AccessGrantsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class S3AccessGrantsPropertyList extends cdktn.ComplexList {
-    public internalValue? : S3AccessGrantsProperty[] | cdktn.IResolvable
+export class S3AccessGrantsScopeUnionPropertyList extends cdktn.ComplexList {
+    public internalValue? : S3AccessGrantsScopeUnionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1263,31 +1263,31 @@ export class S3AccessGrantsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): S3AccessGrantsPropertyOutputReference {
-        return new S3AccessGrantsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): S3AccessGrantsScopeUnionPropertyOutputReference {
+        return new S3AccessGrantsScopeUnionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ServiceIntegrationsProperty {
+export interface ServiceIntegrationsUnionProperty {
     /**
     * A list of scopes set up for Lake Formation integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#lake_formation CcRedshiftIdcApplication#lake_formation}
     */
-    readonly lakeFormation?: LakeFormationProperty[] | cdktn.IResolvable;
+    readonly lakeFormation?: LakeFormationScopeUnionProperty[] | cdktn.IResolvable;
     /**
     * A list of scopes set up for Amazon Redshift integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#redshift CcRedshiftIdcApplication#redshift}
     */
-    readonly redshift?: RedshiftProperty[] | cdktn.IResolvable;
+    readonly redshift?: RedshiftScopeUnionProperty[] | cdktn.IResolvable;
     /**
     * A list of scopes set up for S3 Access Grants integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_redshift_idc_application#s3_access_grants CcRedshiftIdcApplication#s3_access_grants}
     */
-    readonly s3AccessGrants?: S3AccessGrantsProperty[] | cdktn.IResolvable;
+    readonly s3AccessGrants?: S3AccessGrantsScopeUnionProperty[] | cdktn.IResolvable;
 }
-export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObject {
+export class ServiceIntegrationsUnionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1301,7 +1301,7 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ServiceIntegrationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ServiceIntegrationsUnionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1322,7 +1322,7 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ServiceIntegrationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ServiceIntegrationsUnionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1344,11 +1344,11 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // lake_formation - computed: true, optional: true, required: false
-    private _lakeFormation = new LakeFormationPropertyList(this, "lake_formation", false);
+    private _lakeFormation = new LakeFormationScopeUnionPropertyList(this, "lake_formation", false);
     public get lakeFormation() {
         return this._lakeFormation;
     }
-    public putLakeFormation(value: LakeFormationProperty[] | cdktn.IResolvable) {
+    public putLakeFormation(value: LakeFormationScopeUnionProperty[] | cdktn.IResolvable) {
         this._lakeFormation.internalValue = value;
     }
     public resetLakeFormation() {
@@ -1360,11 +1360,11 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // redshift - computed: true, optional: true, required: false
-    private _redshift = new RedshiftPropertyList(this, "redshift", false);
+    private _redshift = new RedshiftScopeUnionPropertyList(this, "redshift", false);
     public get redshift() {
         return this._redshift;
     }
-    public putRedshift(value: RedshiftProperty[] | cdktn.IResolvable) {
+    public putRedshift(value: RedshiftScopeUnionProperty[] | cdktn.IResolvable) {
         this._redshift.internalValue = value;
     }
     public resetRedshift() {
@@ -1376,11 +1376,11 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // s3_access_grants - computed: true, optional: true, required: false
-    private _s3AccessGrants = new S3AccessGrantsPropertyList(this, "s3_access_grants", false);
+    private _s3AccessGrants = new S3AccessGrantsScopeUnionPropertyList(this, "s3_access_grants", false);
     public get s3AccessGrants() {
         return this._s3AccessGrants;
     }
-    public putS3AccessGrants(value: S3AccessGrantsProperty[] | cdktn.IResolvable) {
+    public putS3AccessGrants(value: S3AccessGrantsScopeUnionProperty[] | cdktn.IResolvable) {
         this._s3AccessGrants.internalValue = value;
     }
     public resetS3AccessGrants() {
@@ -1392,8 +1392,8 @@ export class ServiceIntegrationsPropertyOutputReference extends cdktn.ComplexObj
     }
 }
 
-export class ServiceIntegrationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ServiceIntegrationsProperty[] | cdktn.IResolvable
+export class ServiceIntegrationsUnionPropertyList extends cdktn.ComplexList {
+    public internalValue? : ServiceIntegrationsUnionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1407,11 +1407,11 @@ export class ServiceIntegrationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ServiceIntegrationsPropertyOutputReference {
-        return new ServiceIntegrationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ServiceIntegrationsUnionPropertyOutputReference {
+        return new ServiceIntegrationsUnionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -1425,7 +1425,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1439,7 +1439,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1456,7 +1456,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1508,8 +1508,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1523,8 +1523,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

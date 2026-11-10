@@ -23,7 +23,7 @@ export interface CcProcurementPortalPreferenceProps extends cdktn.TerraformMetaA
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/invoicing_procurement_portal_preference#contacts CcProcurementPortalPreference#contacts}
     */
-    readonly contacts: CcProcurementPortalPreference.ContactsProperty[] | cdktn.IResolvable;
+    readonly contacts: CcProcurementPortalPreference.ContactProperty[] | cdktn.IResolvable;
     /**
     * Indicates whether e-invoice delivery is enabled for this procurement portal preference.
     *
@@ -65,7 +65,7 @@ export interface CcProcurementPortalPreferenceProps extends cdktn.TerraformMetaA
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/invoicing_procurement_portal_preference#selector CcProcurementPortalPreference#selector}
     */
-    readonly selector?: CcProcurementPortalPreference.SelectorProperty;
+    readonly selector?: CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty;
     /**
     * The domain identifier for the supplier in the procurement portal.
     *
@@ -83,7 +83,7 @@ export interface CcProcurementPortalPreferenceProps extends cdktn.TerraformMetaA
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/invoicing_procurement_portal_preference#tags CcProcurementPortalPreference#tags}
     */
-    readonly tags?: CcProcurementPortalPreference.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcProcurementPortalPreference.TagProperty[] | cdktn.IResolvable;
     /**
     * Configuration settings for the test environment of the procurement portal.
     *
@@ -194,11 +194,11 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     }
 
     // contacts - computed: false, optional: false, required: true
-    private _contacts = new CcProcurementPortalPreference.ContactsPropertyList(this, "contacts", false);
+    private _contacts = new CcProcurementPortalPreference.ContactPropertyList(this, "contacts", false);
     public get contacts() {
         return this._contacts;
     }
-    public putContacts(value: CcProcurementPortalPreference.ContactsProperty[] | cdktn.IResolvable) {
+    public putContacts(value: CcProcurementPortalPreference.ContactProperty[] | cdktn.IResolvable) {
         this._contacts.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -329,11 +329,11 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     }
 
     // selector - computed: true, optional: true, required: false
-    private _selector = new CcProcurementPortalPreference.SelectorPropertyOutputReference(this, "selector");
+    private _selector = new CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorPropertyOutputReference(this, "selector");
     public get selector() {
         return this._selector;
     }
-    public putSelector(value: CcProcurementPortalPreference.SelectorProperty) {
+    public putSelector(value: CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty) {
         this._selector.internalValue = value;
     }
     public resetSelector() {
@@ -371,11 +371,11 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcProcurementPortalPreference.TagsPropertyList(this, "tags", false);
+    private _tags = new CcProcurementPortalPreference.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcProcurementPortalPreference.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcProcurementPortalPreference.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -415,17 +415,17 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
         return {
             buyer_domain: cdktn.stringToTerraform(this._buyerDomain),
             buyer_identifier: cdktn.stringToTerraform(this._buyerIdentifier),
-            contacts: cdktn.listMapper(ccProcurementPortalPreferenceContactsPropertyToTerraform, false)(this._contacts.internalValue),
+            contacts: cdktn.listMapper(ccProcurementPortalPreferenceContactPropertyToTerraform, false)(this._contacts.internalValue),
             einvoice_delivery_enabled: cdktn.booleanToTerraform(this._einvoiceDeliveryEnabled),
             einvoice_delivery_preference: ccProcurementPortalPreferenceEinvoiceDeliveryPreferencePropertyToTerraform(this._einvoiceDeliveryPreference.internalValue),
             procurement_portal_instance_endpoint: cdktn.stringToTerraform(this._procurementPortalInstanceEndpoint),
             procurement_portal_name: cdktn.stringToTerraform(this._procurementPortalName),
             procurement_portal_shared_secret: cdktn.stringToTerraform(this._procurementPortalSharedSecret),
             purchase_order_retrieval_enabled: cdktn.booleanToTerraform(this._purchaseOrderRetrievalEnabled),
-            selector: ccProcurementPortalPreferenceSelectorPropertyToTerraform(this._selector.internalValue),
+            selector: ccProcurementPortalPreferenceProcurementPortalPreferenceSelectorPropertyToTerraform(this._selector.internalValue),
             supplier_domain: cdktn.stringToTerraform(this._supplierDomain),
             supplier_identifier: cdktn.stringToTerraform(this._supplierIdentifier),
-            tags: cdktn.listMapper(ccProcurementPortalPreferenceTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccProcurementPortalPreferenceTagPropertyToTerraform, false)(this._tags.internalValue),
             test_env_preference: ccProcurementPortalPreferenceTestEnvPreferencePropertyToTerraform(this._testEnvPreference.internalValue),
         };
     }
@@ -445,10 +445,10 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             contacts: {
-                value: cdktn.listMapperHcl(ccProcurementPortalPreferenceContactsPropertyToHclTerraform, false)(this._contacts.internalValue),
+                value: cdktn.listMapperHcl(ccProcurementPortalPreferenceContactPropertyToHclTerraform, false)(this._contacts.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcProcurementPortalPreference.ContactsPropertyList",
+                storageClassType: "CcProcurementPortalPreference.ContactPropertyList",
             },
             einvoice_delivery_enabled: {
                 value: cdktn.booleanToHclTerraform(this._einvoiceDeliveryEnabled),
@@ -487,10 +487,10 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
                 storageClassType: "boolean",
             },
             selector: {
-                value: ccProcurementPortalPreferenceSelectorPropertyToHclTerraform(this._selector.internalValue),
+                value: ccProcurementPortalPreferenceProcurementPortalPreferenceSelectorPropertyToHclTerraform(this._selector.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcProcurementPortalPreference.SelectorProperty",
+                storageClassType: "CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty",
             },
             supplier_domain: {
                 value: cdktn.stringToHclTerraform(this._supplierDomain),
@@ -505,10 +505,10 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccProcurementPortalPreferenceTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccProcurementPortalPreferenceTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcProcurementPortalPreference.TagsPropertyList",
+                storageClassType: "CcProcurementPortalPreference.TagPropertyList",
             },
             test_env_preference: {
                 value: ccProcurementPortalPreferenceTestEnvPreferencePropertyToHclTerraform(this._testEnvPreference.internalValue),
@@ -523,7 +523,7 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
     }
 }
 
-export function ccProcurementPortalPreferenceContactsPropertyToTerraform(struct?: CcProcurementPortalPreference.ContactsProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceContactPropertyToTerraform(struct?: CcProcurementPortalPreference.ContactProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -535,7 +535,7 @@ export function ccProcurementPortalPreferenceContactsPropertyToTerraform(struct?
 }
 
 
-export function ccProcurementPortalPreferenceContactsPropertyToHclTerraform(struct?: CcProcurementPortalPreference.ContactsProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceContactPropertyToHclTerraform(struct?: CcProcurementPortalPreference.ContactProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -560,7 +560,7 @@ export function ccProcurementPortalPreferenceContactsPropertyToHclTerraform(stru
 }
 
 
-export function ccProcurementPortalPreferencePurchaseOrderDataSourcesPropertyToTerraform(struct?: CcProcurementPortalPreference.PurchaseOrderDataSourcesProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferencePurchaseOrderDataSourcePropertyToTerraform(struct?: CcProcurementPortalPreference.PurchaseOrderDataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -572,7 +572,7 @@ export function ccProcurementPortalPreferencePurchaseOrderDataSourcesPropertyToT
 }
 
 
-export function ccProcurementPortalPreferencePurchaseOrderDataSourcesPropertyToHclTerraform(struct?: CcProcurementPortalPreference.PurchaseOrderDataSourcesProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferencePurchaseOrderDataSourcePropertyToHclTerraform(struct?: CcProcurementPortalPreference.PurchaseOrderDataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -608,7 +608,7 @@ export function ccProcurementPortalPreferenceEinvoiceDeliveryPreferencePropertyT
         einvoice_delivery_attachment_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.einvoiceDeliveryAttachmentTypes),
         einvoice_delivery_document_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.einvoiceDeliveryDocumentTypes),
         protocol: cdktn.stringToTerraform(struct!.protocol),
-        purchase_order_data_sources: cdktn.listMapper(ccProcurementPortalPreferencePurchaseOrderDataSourcesPropertyToTerraform, false)(struct!.purchaseOrderDataSources),
+        purchase_order_data_sources: cdktn.listMapper(ccProcurementPortalPreferencePurchaseOrderDataSourcePropertyToTerraform, false)(struct!.purchaseOrderDataSources),
     }
 }
 
@@ -650,10 +650,10 @@ export function ccProcurementPortalPreferenceEinvoiceDeliveryPreferencePropertyT
             storageClassType: "string",
         },
         purchase_order_data_sources: {
-            value: cdktn.listMapperHcl(ccProcurementPortalPreferencePurchaseOrderDataSourcesPropertyToHclTerraform, false)(struct!.purchaseOrderDataSources),
+            value: cdktn.listMapperHcl(ccProcurementPortalPreferencePurchaseOrderDataSourcePropertyToHclTerraform, false)(struct!.purchaseOrderDataSources),
             isBlock: true,
             type: "list",
-            storageClassType: "PurchaseOrderDataSourcesPropertyList",
+            storageClassType: "PurchaseOrderDataSourcePropertyList",
         },
     };
 
@@ -662,7 +662,7 @@ export function ccProcurementPortalPreferenceEinvoiceDeliveryPreferencePropertyT
 }
 
 
-export function ccProcurementPortalPreferenceSelectorPropertyToTerraform(struct?: CcProcurementPortalPreference.SelectorProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceProcurementPortalPreferenceSelectorPropertyToTerraform(struct?: CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -673,7 +673,7 @@ export function ccProcurementPortalPreferenceSelectorPropertyToTerraform(struct?
 }
 
 
-export function ccProcurementPortalPreferenceSelectorPropertyToHclTerraform(struct?: CcProcurementPortalPreference.SelectorProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceProcurementPortalPreferenceSelectorPropertyToHclTerraform(struct?: CcProcurementPortalPreference.ProcurementPortalPreferenceSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -692,7 +692,7 @@ export function ccProcurementPortalPreferenceSelectorPropertyToHclTerraform(stru
 }
 
 
-export function ccProcurementPortalPreferenceTagsPropertyToTerraform(struct?: CcProcurementPortalPreference.TagsProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceTagPropertyToTerraform(struct?: CcProcurementPortalPreference.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -704,7 +704,7 @@ export function ccProcurementPortalPreferenceTagsPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccProcurementPortalPreferenceTagsPropertyToHclTerraform(struct?: CcProcurementPortalPreference.TagsProperty | cdktn.IResolvable): any {
+export function ccProcurementPortalPreferenceTagPropertyToHclTerraform(struct?: CcProcurementPortalPreference.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -795,7 +795,7 @@ export function ccProcurementPortalPreferenceTestEnvPreferencePropertyToHclTerra
 
 
 export namespace CcProcurementPortalPreference {
-export interface ContactsProperty {
+export interface ContactProperty {
     /**
     * The email address of the contact person or role.
     *
@@ -809,7 +809,7 @@ export interface ContactsProperty {
     */
     readonly name?: string;
 }
-export class ContactsPropertyOutputReference extends cdktn.ComplexObject {
+export class ContactPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -823,7 +823,7 @@ export class ContactsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ContactsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContactProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -840,7 +840,7 @@ export class ContactsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ContactsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContactProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -892,8 +892,8 @@ export class ContactsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ContactsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ContactsProperty[] | cdktn.IResolvable
+export class ContactPropertyList extends cdktn.ComplexList {
+    public internalValue? : ContactProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -907,11 +907,11 @@ export class ContactsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ContactsPropertyOutputReference {
-        return new ContactsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ContactPropertyOutputReference {
+        return new ContactPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface PurchaseOrderDataSourcesProperty {
+export interface PurchaseOrderDataSourceProperty {
     /**
     * The type of e-invoice document that requires purchase order data.
     *
@@ -925,7 +925,7 @@ export interface PurchaseOrderDataSourcesProperty {
     */
     readonly purchaseOrderDataSourceType?: string;
 }
-export class PurchaseOrderDataSourcesPropertyOutputReference extends cdktn.ComplexObject {
+export class PurchaseOrderDataSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -939,7 +939,7 @@ export class PurchaseOrderDataSourcesPropertyOutputReference extends cdktn.Compl
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PurchaseOrderDataSourcesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PurchaseOrderDataSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -956,7 +956,7 @@ export class PurchaseOrderDataSourcesPropertyOutputReference extends cdktn.Compl
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PurchaseOrderDataSourcesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PurchaseOrderDataSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1008,8 +1008,8 @@ export class PurchaseOrderDataSourcesPropertyOutputReference extends cdktn.Compl
     }
 }
 
-export class PurchaseOrderDataSourcesPropertyList extends cdktn.ComplexList {
-    public internalValue? : PurchaseOrderDataSourcesProperty[] | cdktn.IResolvable
+export class PurchaseOrderDataSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : PurchaseOrderDataSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1023,8 +1023,8 @@ export class PurchaseOrderDataSourcesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PurchaseOrderDataSourcesPropertyOutputReference {
-        return new PurchaseOrderDataSourcesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PurchaseOrderDataSourcePropertyOutputReference {
+        return new PurchaseOrderDataSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface EinvoiceDeliveryPreferenceProperty {
@@ -1063,7 +1063,7 @@ export interface EinvoiceDeliveryPreferenceProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/invoicing_procurement_portal_preference#purchase_order_data_sources CcProcurementPortalPreference#purchase_order_data_sources}
     */
-    readonly purchaseOrderDataSources?: PurchaseOrderDataSourcesProperty[] | cdktn.IResolvable;
+    readonly purchaseOrderDataSources?: PurchaseOrderDataSourceProperty[] | cdktn.IResolvable;
 }
 export class EinvoiceDeliveryPreferencePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1218,11 +1218,11 @@ export class EinvoiceDeliveryPreferencePropertyOutputReference extends cdktn.Com
     }
 
     // purchase_order_data_sources - computed: true, optional: true, required: false
-    private _purchaseOrderDataSources = new PurchaseOrderDataSourcesPropertyList(this, "purchase_order_data_sources", false);
+    private _purchaseOrderDataSources = new PurchaseOrderDataSourcePropertyList(this, "purchase_order_data_sources", false);
     public get purchaseOrderDataSources() {
         return this._purchaseOrderDataSources;
     }
-    public putPurchaseOrderDataSources(value: PurchaseOrderDataSourcesProperty[] | cdktn.IResolvable) {
+    public putPurchaseOrderDataSources(value: PurchaseOrderDataSourceProperty[] | cdktn.IResolvable) {
         this._purchaseOrderDataSources.internalValue = value;
     }
     public resetPurchaseOrderDataSources() {
@@ -1233,7 +1233,7 @@ export class EinvoiceDeliveryPreferencePropertyOutputReference extends cdktn.Com
         return this._purchaseOrderDataSources.internalValue;
     }
 }
-export interface SelectorProperty {
+export interface ProcurementPortalPreferenceSelectorProperty {
     /**
     * The Amazon Resource Name (ARN) of invoice unit identifiers to which this preference applies.
     *
@@ -1241,7 +1241,7 @@ export interface SelectorProperty {
     */
     readonly invoiceUnitArns?: string[];
 }
-export class SelectorPropertyOutputReference extends cdktn.ComplexObject {
+export class ProcurementPortalPreferenceSelectorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1253,7 +1253,7 @@ export class SelectorPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SelectorProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProcurementPortalPreferenceSelectorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1266,7 +1266,7 @@ export class SelectorPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SelectorProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProcurementPortalPreferenceSelectorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1299,7 +1299,7 @@ export class SelectorPropertyOutputReference extends cdktn.ComplexObject {
         return this._invoiceUnitArns;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -1313,7 +1313,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1327,7 +1327,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1344,7 +1344,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1396,8 +1396,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1411,8 +1411,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface TestEnvPreferenceProperty {

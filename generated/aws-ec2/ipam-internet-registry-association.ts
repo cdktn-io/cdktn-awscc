@@ -35,7 +35,7 @@ export interface CcIpamInternetRegistryAssociationProps extends cdktn.TerraformM
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ipam_internet_registry_association#tags CcIpamInternetRegistryAssociation#tags}
     */
-    readonly tags?: CcIpamInternetRegistryAssociation.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcIpamInternetRegistryAssociation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -190,11 +190,11 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcIpamInternetRegistryAssociation.TagsPropertyList(this, "tags", true);
+    private _tags = new CcIpamInternetRegistryAssociation.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcIpamInternetRegistryAssociation.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcIpamInternetRegistryAssociation.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -215,7 +215,7 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
             ipam_id: cdktn.stringToTerraform(this._ipamId),
             organization_handle: cdktn.stringToTerraform(this._organizationHandle),
             rir: cdktn.stringToTerraform(this._rir),
-            tags: cdktn.listMapper(ccIpamInternetRegistryAssociationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccIpamInternetRegistryAssociationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -246,10 +246,10 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccIpamInternetRegistryAssociationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccIpamInternetRegistryAssociationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcIpamInternetRegistryAssociation.TagsPropertyList",
+                storageClassType: "CcIpamInternetRegistryAssociation.TagPropertyList",
             },
         };
 
@@ -258,7 +258,7 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
     }
 }
 
-export function ccIpamInternetRegistryAssociationTagsPropertyToTerraform(struct?: CcIpamInternetRegistryAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccIpamInternetRegistryAssociationTagPropertyToTerraform(struct?: CcIpamInternetRegistryAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -270,7 +270,7 @@ export function ccIpamInternetRegistryAssociationTagsPropertyToTerraform(struct?
 }
 
 
-export function ccIpamInternetRegistryAssociationTagsPropertyToHclTerraform(struct?: CcIpamInternetRegistryAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccIpamInternetRegistryAssociationTagPropertyToHclTerraform(struct?: CcIpamInternetRegistryAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -296,7 +296,7 @@ export function ccIpamInternetRegistryAssociationTagsPropertyToHclTerraform(stru
 
 
 export namespace CcIpamInternetRegistryAssociation {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -310,7 +310,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -324,7 +324,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -341,7 +341,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -393,8 +393,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -408,8 +408,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -17,7 +17,7 @@ export interface CcInputSecurityGroupProps extends cdktn.TerraformMetaArguments 
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input_security_group#whitelist_rules CcInputSecurityGroup#whitelist_rules}
     */
-    readonly whitelistRules?: CcInputSecurityGroup.InputWhitelistRuleCidrProperty[] | cdktn.IResolvable;
+    readonly whitelistRules?: CcInputSecurityGroup.InputWhitelistRuleProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -115,11 +115,11 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
     }
 
     // whitelist_rules - computed: true, optional: true, required: false
-    private _whitelistRules = new CcInputSecurityGroup.InputWhitelistRuleCidrPropertyList(this, "whitelist_rules", false);
+    private _whitelistRules = new CcInputSecurityGroup.InputWhitelistRulePropertyList(this, "whitelist_rules", false);
     public get whitelistRules() {
         return this._whitelistRules;
     }
-    public putWhitelistRules(value: CcInputSecurityGroup.InputWhitelistRuleCidrProperty[] | cdktn.IResolvable) {
+    public putWhitelistRules(value: CcInputSecurityGroup.InputWhitelistRuleProperty[] | cdktn.IResolvable) {
         this._whitelistRules.internalValue = value;
     }
     public resetWhitelistRules() {
@@ -137,7 +137,7 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
-            whitelist_rules: cdktn.listMapper(ccInputSecurityGroupInputWhitelistRuleCidrPropertyToTerraform, false)(this._whitelistRules.internalValue),
+            whitelist_rules: cdktn.listMapper(ccInputSecurityGroupInputWhitelistRulePropertyToTerraform, false)(this._whitelistRules.internalValue),
         };
     }
 
@@ -150,10 +150,10 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
                 storageClassType: "stringMap",
             },
             whitelist_rules: {
-                value: cdktn.listMapperHcl(ccInputSecurityGroupInputWhitelistRuleCidrPropertyToHclTerraform, false)(this._whitelistRules.internalValue),
+                value: cdktn.listMapperHcl(ccInputSecurityGroupInputWhitelistRulePropertyToHclTerraform, false)(this._whitelistRules.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInputSecurityGroup.InputWhitelistRuleCidrPropertyList",
+                storageClassType: "CcInputSecurityGroup.InputWhitelistRulePropertyList",
             },
         };
 
@@ -162,7 +162,7 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
     }
 }
 
-export function ccInputSecurityGroupInputWhitelistRuleCidrPropertyToTerraform(struct?: CcInputSecurityGroup.InputWhitelistRuleCidrProperty | cdktn.IResolvable): any {
+export function ccInputSecurityGroupInputWhitelistRulePropertyToTerraform(struct?: CcInputSecurityGroup.InputWhitelistRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -173,7 +173,7 @@ export function ccInputSecurityGroupInputWhitelistRuleCidrPropertyToTerraform(st
 }
 
 
-export function ccInputSecurityGroupInputWhitelistRuleCidrPropertyToHclTerraform(struct?: CcInputSecurityGroup.InputWhitelistRuleCidrProperty | cdktn.IResolvable): any {
+export function ccInputSecurityGroupInputWhitelistRulePropertyToHclTerraform(struct?: CcInputSecurityGroup.InputWhitelistRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -193,7 +193,7 @@ export function ccInputSecurityGroupInputWhitelistRuleCidrPropertyToHclTerraform
 
 
 export namespace CcInputSecurityGroup {
-export interface InputWhitelistRuleCidrProperty {
+export interface InputWhitelistRuleProperty {
     /**
     * The IPv4 CIDR that's whitelisted.
     *
@@ -201,7 +201,7 @@ export interface InputWhitelistRuleCidrProperty {
     */
     readonly cidr?: string;
 }
-export class InputWhitelistRuleCidrPropertyOutputReference extends cdktn.ComplexObject {
+export class InputWhitelistRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -215,7 +215,7 @@ export class InputWhitelistRuleCidrPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InputWhitelistRuleCidrProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InputWhitelistRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -228,7 +228,7 @@ export class InputWhitelistRuleCidrPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputWhitelistRuleCidrProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InputWhitelistRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -262,8 +262,8 @@ export class InputWhitelistRuleCidrPropertyOutputReference extends cdktn.Complex
     }
 }
 
-export class InputWhitelistRuleCidrPropertyList extends cdktn.ComplexList {
-    public internalValue? : InputWhitelistRuleCidrProperty[] | cdktn.IResolvable
+export class InputWhitelistRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : InputWhitelistRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -277,8 +277,8 @@ export class InputWhitelistRuleCidrPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InputWhitelistRuleCidrPropertyOutputReference {
-        return new InputWhitelistRuleCidrPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InputWhitelistRulePropertyOutputReference {
+        return new InputWhitelistRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

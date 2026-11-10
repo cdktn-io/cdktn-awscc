@@ -23,7 +23,7 @@ export interface CcSecondaryNetworkProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#tags CcSecondaryNetwork#tags}
     */
-    readonly tags?: CcSecondaryNetwork.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSecondaryNetwork.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -138,11 +138,11 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSecondaryNetwork.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSecondaryNetwork.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSecondaryNetwork.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSecondaryNetwork.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -161,7 +161,7 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
         return {
             ipv_4_cidr_block: cdktn.stringToTerraform(this._ipv4CidrBlock),
             network_type: cdktn.stringToTerraform(this._networkType),
-            tags: cdktn.listMapper(ccSecondaryNetworkTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSecondaryNetworkTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -180,10 +180,10 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSecondaryNetworkTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSecondaryNetworkTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSecondaryNetwork.TagsPropertyList",
+                storageClassType: "CcSecondaryNetwork.TagPropertyList",
             },
         };
 
@@ -213,7 +213,7 @@ export function ccSecondaryNetworkIpv4CidrBlockAssociationsPropertyToHclTerrafor
 }
 
 
-export function ccSecondaryNetworkTagsPropertyToTerraform(struct?: CcSecondaryNetwork.TagsProperty | cdktn.IResolvable): any {
+export function ccSecondaryNetworkTagPropertyToTerraform(struct?: CcSecondaryNetwork.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -225,7 +225,7 @@ export function ccSecondaryNetworkTagsPropertyToTerraform(struct?: CcSecondaryNe
 }
 
 
-export function ccSecondaryNetworkTagsPropertyToHclTerraform(struct?: CcSecondaryNetwork.TagsProperty | cdktn.IResolvable): any {
+export function ccSecondaryNetworkTagPropertyToHclTerraform(struct?: CcSecondaryNetwork.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -315,7 +315,7 @@ export class Ipv4CidrBlockAssociationsPropertyList extends cdktn.ComplexList {
         return new Ipv4CidrBlockAssociationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -329,7 +329,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -343,7 +343,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -360,7 +360,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -412,8 +412,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -427,8 +427,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

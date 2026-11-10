@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_networkmonitor"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Networkmonitor"
+      "namespace": "Io.Cdktn.AwsCc.NetworkMonitor"
     },
     "java": {
       "package": "io.cdktn.awscc.services.networkmonitor"

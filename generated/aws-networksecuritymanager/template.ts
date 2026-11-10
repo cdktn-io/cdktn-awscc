@@ -11,7 +11,7 @@ export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_template#associated_rule_list CcTemplate#associated_rule_list}
     */
-    readonly associatedRuleList?: CcTemplate.AssociatedRuleListProperty[] | cdktn.IResolvable;
+    readonly associatedRuleList?: CcTemplate.AssociatedRuleProperty[] | cdktn.IResolvable;
     /**
     * The type of firewall.
     *
@@ -23,7 +23,7 @@ export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_template#tags CcTemplate#tags}
     */
-    readonly tags?: CcTemplate.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcTemplate.TagProperty[] | cdktn.IResolvable;
     /**
     * A description of the template.
     *
@@ -100,11 +100,11 @@ export class CcTemplate extends cdktn.TerraformResource {
     // ==========
 
     // associated_rule_list - computed: true, optional: true, required: false
-    private _associatedRuleList = new CcTemplate.AssociatedRuleListPropertyList(this, "associated_rule_list", false);
+    private _associatedRuleList = new CcTemplate.AssociatedRulePropertyList(this, "associated_rule_list", false);
     public get associatedRuleList() {
         return this._associatedRuleList;
     }
-    public putAssociatedRuleList(value: CcTemplate.AssociatedRuleListProperty[] | cdktn.IResolvable) {
+    public putAssociatedRuleList(value: CcTemplate.AssociatedRuleProperty[] | cdktn.IResolvable) {
         this._associatedRuleList.internalValue = value;
     }
     public resetAssociatedRuleList() {
@@ -142,11 +142,11 @@ export class CcTemplate extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcTemplate.TagsPropertyList(this, "tags", true);
+    private _tags = new CcTemplate.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcTemplate.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcTemplate.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -212,9 +212,9 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            associated_rule_list: cdktn.listMapper(ccTemplateAssociatedRuleListPropertyToTerraform, false)(this._associatedRuleList.internalValue),
+            associated_rule_list: cdktn.listMapper(ccTemplateAssociatedRulePropertyToTerraform, false)(this._associatedRuleList.internalValue),
             firewall_type: cdktn.stringToTerraform(this._firewallType),
-            tags: cdktn.listMapper(ccTemplateTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccTemplateTagPropertyToTerraform, false)(this._tags.internalValue),
             template_description: cdktn.stringToTerraform(this._templateDescription),
             template_name: cdktn.stringToTerraform(this._templateName),
         };
@@ -223,10 +223,10 @@ export class CcTemplate extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             associated_rule_list: {
-                value: cdktn.listMapperHcl(ccTemplateAssociatedRuleListPropertyToHclTerraform, false)(this._associatedRuleList.internalValue),
+                value: cdktn.listMapperHcl(ccTemplateAssociatedRulePropertyToHclTerraform, false)(this._associatedRuleList.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcTemplate.AssociatedRuleListPropertyList",
+                storageClassType: "CcTemplate.AssociatedRulePropertyList",
             },
             firewall_type: {
                 value: cdktn.stringToHclTerraform(this._firewallType),
@@ -235,10 +235,10 @@ export class CcTemplate extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccTemplateTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccTemplateTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcTemplate.TagsPropertyList",
+                storageClassType: "CcTemplate.TagPropertyList",
             },
             template_description: {
                 value: cdktn.stringToHclTerraform(this._templateDescription),
@@ -259,7 +259,7 @@ export class CcTemplate extends cdktn.TerraformResource {
     }
 }
 
-export function ccTemplateAssociatedRuleListPropertyToTerraform(struct?: CcTemplate.AssociatedRuleListProperty | cdktn.IResolvable): any {
+export function ccTemplateAssociatedRulePropertyToTerraform(struct?: CcTemplate.AssociatedRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -270,7 +270,7 @@ export function ccTemplateAssociatedRuleListPropertyToTerraform(struct?: CcTempl
 }
 
 
-export function ccTemplateAssociatedRuleListPropertyToHclTerraform(struct?: CcTemplate.AssociatedRuleListProperty | cdktn.IResolvable): any {
+export function ccTemplateAssociatedRulePropertyToHclTerraform(struct?: CcTemplate.AssociatedRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -289,7 +289,7 @@ export function ccTemplateAssociatedRuleListPropertyToHclTerraform(struct?: CcTe
 }
 
 
-export function ccTemplateTagsPropertyToTerraform(struct?: CcTemplate.TagsProperty | cdktn.IResolvable): any {
+export function ccTemplateTagPropertyToTerraform(struct?: CcTemplate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -301,7 +301,7 @@ export function ccTemplateTagsPropertyToTerraform(struct?: CcTemplate.TagsProper
 }
 
 
-export function ccTemplateTagsPropertyToHclTerraform(struct?: CcTemplate.TagsProperty | cdktn.IResolvable): any {
+export function ccTemplateTagPropertyToHclTerraform(struct?: CcTemplate.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -327,7 +327,7 @@ export function ccTemplateTagsPropertyToHclTerraform(struct?: CcTemplate.TagsPro
 
 
 export namespace CcTemplate {
-export interface AssociatedRuleListProperty {
+export interface AssociatedRuleProperty {
     /**
     * ARN of the associated rule.
     *
@@ -335,7 +335,7 @@ export interface AssociatedRuleListProperty {
     */
     readonly ruleArn?: string;
 }
-export class AssociatedRuleListPropertyOutputReference extends cdktn.ComplexObject {
+export class AssociatedRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -349,7 +349,7 @@ export class AssociatedRuleListPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AssociatedRuleListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AssociatedRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -362,7 +362,7 @@ export class AssociatedRuleListPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AssociatedRuleListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AssociatedRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -396,8 +396,8 @@ export class AssociatedRuleListPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class AssociatedRuleListPropertyList extends cdktn.ComplexList {
-    public internalValue? : AssociatedRuleListProperty[] | cdktn.IResolvable
+export class AssociatedRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : AssociatedRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -411,11 +411,11 @@ export class AssociatedRuleListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AssociatedRuleListPropertyOutputReference {
-        return new AssociatedRuleListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AssociatedRulePropertyOutputReference {
+        return new AssociatedRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_template#key CcTemplate#key}
     */
@@ -425,7 +425,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -439,7 +439,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -456,7 +456,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -508,8 +508,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -523,8 +523,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_pricingplanmanager"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Pricingplanmanager"
+      "namespace": "Io.Cdktn.AwsCc.PricingPlanManager"
     },
     "java": {
       "package": "io.cdktn.awscc.services.pricingplanmanager"

@@ -52,8 +52,9 @@ Two deviations from the list in plan §7, both measured against awscc 1.98.0:
   `STRUCT_SHARDING_THRESHOLD` (400) and gets an `index-structs/` folder. The test asserts the
   observed behaviour: lex_bot shards, firehose does not.
 
-Pinned spec: `@aws-cdk/aws-service-spec@0.1.206` / `@aws-cdk/service-spec-types@0.0.272`
-(1,747 CFN resources). Both are exact-pinned in `package.json`; do not float them.
+Pinned spec: `@aws-cdk/aws-service-spec@0.1.222` / `@aws-cdk/service-spec-types@0.0.288`
+(1,882 CFN resources), exactly what aws-cdk-lib v2.275.0 pins (was 0.1.206 / 0.0.272, 1,747).
+Both are exact-pinned in `package.json`; do not float them, and move them only with that aws-cdk-lib.
 
 ## Public API the implementer must expose
 

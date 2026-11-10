@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_supportauthz"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Supportauthz"
+      "namespace": "Io.Cdktn.AwsCc.SupportAuthZ"
     },
     "java": {
       "package": "io.cdktn.awscc.services.supportauthz"

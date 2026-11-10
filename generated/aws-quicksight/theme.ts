@@ -369,7 +369,7 @@ export function ccThemeDataColorPalettePropertyToHclTerraform(struct?: CcTheme.D
 }
 
 
-export function ccThemeConfigurationSheetBackgroundPropertyToTerraform(struct?: CcTheme.ConfigurationSheetBackgroundProperty | cdktn.IResolvable): any {
+export function ccThemeSheetBackgroundStylePropertyToTerraform(struct?: CcTheme.SheetBackgroundStyleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -381,7 +381,7 @@ export function ccThemeConfigurationSheetBackgroundPropertyToTerraform(struct?: 
 }
 
 
-export function ccThemeConfigurationSheetBackgroundPropertyToHclTerraform(struct?: CcTheme.ConfigurationSheetBackgroundProperty | cdktn.IResolvable): any {
+export function ccThemeSheetBackgroundStylePropertyToHclTerraform(struct?: CcTheme.SheetBackgroundStyleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -604,7 +604,7 @@ export function ccThemeSheetStylePropertyToTerraform(struct?: CcTheme.SheetStyle
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        background: ccThemeConfigurationSheetBackgroundPropertyToTerraform(struct!.background),
+        background: ccThemeSheetBackgroundStylePropertyToTerraform(struct!.background),
         tile: ccThemeTileStylePropertyToTerraform(struct!.tile),
         tile_layout: ccThemeTileLayoutStylePropertyToTerraform(struct!.tileLayout),
     }
@@ -618,10 +618,10 @@ export function ccThemeSheetStylePropertyToHclTerraform(struct?: CcTheme.SheetSt
     }
     const attrs = {
         background: {
-            value: ccThemeConfigurationSheetBackgroundPropertyToHclTerraform(struct!.background),
+            value: ccThemeSheetBackgroundStylePropertyToHclTerraform(struct!.background),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationSheetBackgroundProperty",
+            storageClassType: "SheetBackgroundStyleProperty",
         },
         tile: {
             value: ccThemeTileStylePropertyToHclTerraform(struct!.tile),
@@ -642,7 +642,7 @@ export function ccThemeSheetStylePropertyToHclTerraform(struct?: CcTheme.SheetSt
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyToTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty | cdktn.IResolvable): any {
+export function ccThemeFontSizePropertyToTerraform(struct?: CcTheme.FontSizeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -653,7 +653,7 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSize
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyToHclTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty | cdktn.IResolvable): any {
+export function ccThemeFontSizePropertyToHclTerraform(struct?: CcTheme.FontSizeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -672,7 +672,7 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSize
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyToTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty | cdktn.IResolvable): any {
+export function ccThemeFontWeightPropertyToTerraform(struct?: CcTheme.FontWeightProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -683,7 +683,7 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeig
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyToHclTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty | cdktn.IResolvable): any {
+export function ccThemeFontWeightPropertyToHclTerraform(struct?: CcTheme.FontWeightProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -702,7 +702,7 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeig
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationPropertyToTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeFontConfigurationPropertyToTerraform(struct?: CcTheme.FontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -711,14 +711,14 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationProperty
         font_color: cdktn.stringToTerraform(struct!.fontColor),
         font_decoration: cdktn.stringToTerraform(struct!.fontDecoration),
         font_family: cdktn.stringToTerraform(struct!.fontFamily),
-        font_size: ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyToTerraform(struct!.fontSize),
+        font_size: ccThemeFontSizePropertyToTerraform(struct!.fontSize),
         font_style: cdktn.stringToTerraform(struct!.fontStyle),
-        font_weight: ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyToTerraform(struct!.fontWeight),
+        font_weight: ccThemeFontWeightPropertyToTerraform(struct!.fontWeight),
     }
 }
 
 
-export function ccThemeConfigurationTypographyAxisLabelFontConfigurationPropertyToHclTerraform(struct?: CcTheme.ConfigurationTypographyAxisLabelFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeFontConfigurationPropertyToHclTerraform(struct?: CcTheme.FontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -743,10 +743,10 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationProperty
             storageClassType: "string",
         },
         font_size: {
-            value: ccThemeConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyToHclTerraform(struct!.fontSize),
+            value: ccThemeFontSizePropertyToHclTerraform(struct!.fontSize),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty",
+            storageClassType: "FontSizeProperty",
         },
         font_style: {
             value: cdktn.stringToHclTerraform(struct!.fontStyle),
@@ -755,10 +755,10 @@ export function ccThemeConfigurationTypographyAxisLabelFontConfigurationProperty
             storageClassType: "string",
         },
         font_weight: {
-            value: ccThemeConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyToHclTerraform(struct!.fontWeight),
+            value: ccThemeFontWeightPropertyToHclTerraform(struct!.fontWeight),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty",
+            storageClassType: "FontWeightProperty",
         },
     };
 
@@ -1422,7 +1422,7 @@ export function ccThemeConfigurationTypographyVisualSubtitleFontConfigurationFon
 }
 
 
-export function ccThemeConfigurationTypographyVisualSubtitleFontConfigurationPropertyToTerraform(struct?: CcTheme.ConfigurationTypographyVisualSubtitleFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeVisualSubtitleFontConfigurationPropertyToTerraform(struct?: CcTheme.VisualSubtitleFontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1435,7 +1435,7 @@ export function ccThemeConfigurationTypographyVisualSubtitleFontConfigurationPro
 }
 
 
-export function ccThemeConfigurationTypographyVisualSubtitleFontConfigurationPropertyToHclTerraform(struct?: CcTheme.ConfigurationTypographyVisualSubtitleFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeVisualSubtitleFontConfigurationPropertyToHclTerraform(struct?: CcTheme.VisualSubtitleFontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1591,7 +1591,7 @@ export function ccThemeConfigurationTypographyVisualTitleFontConfigurationFontCo
 }
 
 
-export function ccThemeConfigurationTypographyVisualTitleFontConfigurationPropertyToTerraform(struct?: CcTheme.ConfigurationTypographyVisualTitleFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeVisualTitleFontConfigurationPropertyToTerraform(struct?: CcTheme.VisualTitleFontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1604,7 +1604,7 @@ export function ccThemeConfigurationTypographyVisualTitleFontConfigurationProper
 }
 
 
-export function ccThemeConfigurationTypographyVisualTitleFontConfigurationPropertyToHclTerraform(struct?: CcTheme.ConfigurationTypographyVisualTitleFontConfigurationProperty | cdktn.IResolvable): any {
+export function ccThemeVisualTitleFontConfigurationPropertyToHclTerraform(struct?: CcTheme.VisualTitleFontConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1641,14 +1641,14 @@ export function ccThemeTypographyPropertyToTerraform(struct?: CcTheme.Typography
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        axis_label_font_configuration: ccThemeConfigurationTypographyAxisLabelFontConfigurationPropertyToTerraform(struct!.axisLabelFontConfiguration),
+        axis_label_font_configuration: ccThemeFontConfigurationPropertyToTerraform(struct!.axisLabelFontConfiguration),
         axis_title_font_configuration: ccThemeConfigurationTypographyAxisTitleFontConfigurationPropertyToTerraform(struct!.axisTitleFontConfiguration),
         data_label_font_configuration: ccThemeConfigurationTypographyDataLabelFontConfigurationPropertyToTerraform(struct!.dataLabelFontConfiguration),
         font_families: cdktn.listMapper(ccThemeFontPropertyToTerraform, false)(struct!.fontFamilies),
         legend_title_font_configuration: ccThemeConfigurationTypographyLegendTitleFontConfigurationPropertyToTerraform(struct!.legendTitleFontConfiguration),
         legend_value_font_configuration: ccThemeConfigurationTypographyLegendValueFontConfigurationPropertyToTerraform(struct!.legendValueFontConfiguration),
-        visual_subtitle_font_configuration: ccThemeConfigurationTypographyVisualSubtitleFontConfigurationPropertyToTerraform(struct!.visualSubtitleFontConfiguration),
-        visual_title_font_configuration: ccThemeConfigurationTypographyVisualTitleFontConfigurationPropertyToTerraform(struct!.visualTitleFontConfiguration),
+        visual_subtitle_font_configuration: ccThemeVisualSubtitleFontConfigurationPropertyToTerraform(struct!.visualSubtitleFontConfiguration),
+        visual_title_font_configuration: ccThemeVisualTitleFontConfigurationPropertyToTerraform(struct!.visualTitleFontConfiguration),
     }
 }
 
@@ -1660,10 +1660,10 @@ export function ccThemeTypographyPropertyToHclTerraform(struct?: CcTheme.Typogra
     }
     const attrs = {
         axis_label_font_configuration: {
-            value: ccThemeConfigurationTypographyAxisLabelFontConfigurationPropertyToHclTerraform(struct!.axisLabelFontConfiguration),
+            value: ccThemeFontConfigurationPropertyToHclTerraform(struct!.axisLabelFontConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationTypographyAxisLabelFontConfigurationProperty",
+            storageClassType: "FontConfigurationProperty",
         },
         axis_title_font_configuration: {
             value: ccThemeConfigurationTypographyAxisTitleFontConfigurationPropertyToHclTerraform(struct!.axisTitleFontConfiguration),
@@ -1696,16 +1696,16 @@ export function ccThemeTypographyPropertyToHclTerraform(struct?: CcTheme.Typogra
             storageClassType: "ConfigurationTypographyLegendValueFontConfigurationProperty",
         },
         visual_subtitle_font_configuration: {
-            value: ccThemeConfigurationTypographyVisualSubtitleFontConfigurationPropertyToHclTerraform(struct!.visualSubtitleFontConfiguration),
+            value: ccThemeVisualSubtitleFontConfigurationPropertyToHclTerraform(struct!.visualSubtitleFontConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationTypographyVisualSubtitleFontConfigurationProperty",
+            storageClassType: "VisualSubtitleFontConfigurationProperty",
         },
         visual_title_font_configuration: {
-            value: ccThemeConfigurationTypographyVisualTitleFontConfigurationPropertyToHclTerraform(struct!.visualTitleFontConfiguration),
+            value: ccThemeVisualTitleFontConfigurationPropertyToHclTerraform(struct!.visualTitleFontConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationTypographyVisualTitleFontConfigurationProperty",
+            storageClassType: "VisualTitleFontConfigurationProperty",
         },
     };
 
@@ -1995,7 +1995,7 @@ export function ccThemeVersionConfigurationDataColorPalettePropertyToHclTerrafor
 }
 
 
-export function ccThemeVersionConfigurationSheetBackgroundPropertyToTerraform(struct?: CcTheme.VersionConfigurationSheetBackgroundProperty): any {
+export function ccThemeBackgroundPropertyToTerraform(struct?: CcTheme.BackgroundProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2005,7 +2005,7 @@ export function ccThemeVersionConfigurationSheetBackgroundPropertyToTerraform(st
 }
 
 
-export function ccThemeVersionConfigurationSheetBackgroundPropertyToHclTerraform(struct?: CcTheme.VersionConfigurationSheetBackgroundProperty): any {
+export function ccThemeBackgroundPropertyToHclTerraform(struct?: CcTheme.BackgroundProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2184,7 +2184,7 @@ export function ccThemeVersionConfigurationTypographyAxisLabelFontConfigurationF
 }
 
 
-export function ccThemeVersionConfigurationTypographyAxisLabelFontConfigurationPropertyToTerraform(struct?: CcTheme.VersionConfigurationTypographyAxisLabelFontConfigurationProperty): any {
+export function ccThemeAxisLabelFontConfigurationPropertyToTerraform(struct?: CcTheme.AxisLabelFontConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2194,7 +2194,7 @@ export function ccThemeVersionConfigurationTypographyAxisLabelFontConfigurationP
 }
 
 
-export function ccThemeVersionConfigurationTypographyAxisLabelFontConfigurationPropertyToHclTerraform(struct?: CcTheme.VersionConfigurationTypographyAxisLabelFontConfigurationProperty): any {
+export function ccThemeAxisLabelFontConfigurationPropertyToHclTerraform(struct?: CcTheme.AxisLabelFontConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2875,7 +2875,7 @@ export class DataColorPalettePropertyOutputReference extends cdktn.ComplexObject
         return this._minMaxGradient;
     }
 }
-export interface ConfigurationSheetBackgroundProperty {
+export interface SheetBackgroundStyleProperty {
     /**
     * String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)
     *
@@ -2887,7 +2887,7 @@ export interface ConfigurationSheetBackgroundProperty {
     */
     readonly gradient?: string;
 }
-export class ConfigurationSheetBackgroundPropertyOutputReference extends cdktn.ComplexObject {
+export class SheetBackgroundStylePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2899,7 +2899,7 @@ export class ConfigurationSheetBackgroundPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationSheetBackgroundProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SheetBackgroundStyleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2916,7 +2916,7 @@ export class ConfigurationSheetBackgroundPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationSheetBackgroundProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SheetBackgroundStyleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3466,7 +3466,7 @@ export interface SheetStyleProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#background CcTheme#background}
     */
-    readonly background?: ConfigurationSheetBackgroundProperty;
+    readonly background?: SheetBackgroundStyleProperty;
     /**
     * <p>Display options related to tiles on a sheet.</p>
     *
@@ -3535,11 +3535,11 @@ export class SheetStylePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // background - computed: true, optional: true, required: false
-    private _background = new ConfigurationSheetBackgroundPropertyOutputReference(this, "background");
+    private _background = new SheetBackgroundStylePropertyOutputReference(this, "background");
     public get background() {
         return this._background;
     }
-    public putBackground(value: ConfigurationSheetBackgroundProperty) {
+    public putBackground(value: SheetBackgroundStyleProperty) {
         this._background.internalValue = value;
     }
     public resetBackground() {
@@ -3582,7 +3582,7 @@ export class SheetStylePropertyOutputReference extends cdktn.ComplexObject {
         return this._tileLayout.internalValue;
     }
 }
-export interface ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty {
+export interface FontSizeProperty {
     /**
     * <p>The font size that you want to use in px.</p>
     *
@@ -3590,7 +3590,7 @@ export interface ConfigurationTypographyAxisLabelFontConfigurationFontSizeProper
     */
     readonly absolute?: string;
 }
-export class ConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyOutputReference extends cdktn.ComplexObject {
+export class FontSizePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3602,7 +3602,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyOu
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FontSizeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3615,7 +3615,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyOu
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FontSizeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3648,13 +3648,13 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyOu
         return this._absolute;
     }
 }
-export interface ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty {
+export interface FontWeightProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
-export class ConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyOutputReference extends cdktn.ComplexObject {
+export class FontWeightPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3666,7 +3666,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FontWeightProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3679,7 +3679,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FontWeightProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3712,7 +3712,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty
         return this._name;
     }
 }
-export interface ConfigurationTypographyAxisLabelFontConfigurationProperty {
+export interface FontConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
@@ -3730,7 +3730,7 @@ export interface ConfigurationTypographyAxisLabelFontConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
-    readonly fontSize?: ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty;
+    readonly fontSize?: FontSizeProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
@@ -3738,9 +3738,9 @@ export interface ConfigurationTypographyAxisLabelFontConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
-    readonly fontWeight?: ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty;
+    readonly fontWeight?: FontWeightProperty;
 }
-export class ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class FontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3752,7 +3752,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputRefe
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationTypographyAxisLabelFontConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FontConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3785,7 +3785,7 @@ export class ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputRefe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationTypographyAxisLabelFontConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FontConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3861,11 +3861,11 @@ export class ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputRefe
     }
 
     // font_size - computed: true, optional: true, required: false
-    private _fontSize = new ConfigurationTypographyAxisLabelFontConfigurationFontSizePropertyOutputReference(this, "font_size");
+    private _fontSize = new FontSizePropertyOutputReference(this, "font_size");
     public get fontSize() {
         return this._fontSize;
     }
-    public putFontSize(value: ConfigurationTypographyAxisLabelFontConfigurationFontSizeProperty) {
+    public putFontSize(value: FontSizeProperty) {
         this._fontSize.internalValue = value;
     }
     public resetFontSize() {
@@ -3893,11 +3893,11 @@ export class ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputRefe
     }
 
     // font_weight - computed: true, optional: true, required: false
-    private _fontWeight = new ConfigurationTypographyAxisLabelFontConfigurationFontWeightPropertyOutputReference(this, "font_weight");
+    private _fontWeight = new FontWeightPropertyOutputReference(this, "font_weight");
     public get fontWeight() {
         return this._fontWeight;
     }
-    public putFontWeight(value: ConfigurationTypographyAxisLabelFontConfigurationFontWeightProperty) {
+    public putFontWeight(value: FontWeightProperty) {
         this._fontWeight.internalValue = value;
     }
     public resetFontWeight() {
@@ -5624,7 +5624,7 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigura
         return this._fontWeight.internalValue;
     }
 }
-export interface ConfigurationTypographyVisualSubtitleFontConfigurationProperty {
+export interface VisualSubtitleFontConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
     */
@@ -5638,7 +5638,7 @@ export interface ConfigurationTypographyVisualSubtitleFontConfigurationProperty 
     */
     readonly textTransform?: string;
 }
-export class ConfigurationTypographyVisualSubtitleFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class VisualSubtitleFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5650,7 +5650,7 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationPropertyOutpu
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationTypographyVisualSubtitleFontConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): VisualSubtitleFontConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5671,7 +5671,7 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationPropertyOutpu
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationTypographyVisualSubtitleFontConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: VisualSubtitleFontConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6066,7 +6066,7 @@ export class ConfigurationTypographyVisualTitleFontConfigurationFontConfiguratio
         return this._fontWeight.internalValue;
     }
 }
-export interface ConfigurationTypographyVisualTitleFontConfigurationProperty {
+export interface VisualTitleFontConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
     */
@@ -6080,7 +6080,7 @@ export interface ConfigurationTypographyVisualTitleFontConfigurationProperty {
     */
     readonly textTransform?: string;
 }
-export class ConfigurationTypographyVisualTitleFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class VisualTitleFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6092,7 +6092,7 @@ export class ConfigurationTypographyVisualTitleFontConfigurationPropertyOutputRe
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationTypographyVisualTitleFontConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): VisualTitleFontConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6113,7 +6113,7 @@ export class ConfigurationTypographyVisualTitleFontConfigurationPropertyOutputRe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationTypographyVisualTitleFontConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: VisualTitleFontConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6186,7 +6186,7 @@ export interface TypographyProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#axis_label_font_configuration CcTheme#axis_label_font_configuration}
     */
-    readonly axisLabelFontConfiguration?: ConfigurationTypographyAxisLabelFontConfigurationProperty;
+    readonly axisLabelFontConfiguration?: FontConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#axis_title_font_configuration CcTheme#axis_title_font_configuration}
     */
@@ -6210,11 +6210,11 @@ export interface TypographyProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#visual_subtitle_font_configuration CcTheme#visual_subtitle_font_configuration}
     */
-    readonly visualSubtitleFontConfiguration?: ConfigurationTypographyVisualSubtitleFontConfigurationProperty;
+    readonly visualSubtitleFontConfiguration?: VisualSubtitleFontConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#visual_title_font_configuration CcTheme#visual_title_font_configuration}
     */
-    readonly visualTitleFontConfiguration?: ConfigurationTypographyVisualTitleFontConfigurationProperty;
+    readonly visualTitleFontConfiguration?: VisualTitleFontConfigurationProperty;
 }
 export class TypographyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -6301,11 +6301,11 @@ export class TypographyPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // axis_label_font_configuration - computed: true, optional: true, required: false
-    private _axisLabelFontConfiguration = new ConfigurationTypographyAxisLabelFontConfigurationPropertyOutputReference(this, "axis_label_font_configuration");
+    private _axisLabelFontConfiguration = new FontConfigurationPropertyOutputReference(this, "axis_label_font_configuration");
     public get axisLabelFontConfiguration() {
         return this._axisLabelFontConfiguration;
     }
-    public putAxisLabelFontConfiguration(value: ConfigurationTypographyAxisLabelFontConfigurationProperty) {
+    public putAxisLabelFontConfiguration(value: FontConfigurationProperty) {
         this._axisLabelFontConfiguration.internalValue = value;
     }
     public resetAxisLabelFontConfiguration() {
@@ -6397,11 +6397,11 @@ export class TypographyPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // visual_subtitle_font_configuration - computed: true, optional: true, required: false
-    private _visualSubtitleFontConfiguration = new ConfigurationTypographyVisualSubtitleFontConfigurationPropertyOutputReference(this, "visual_subtitle_font_configuration");
+    private _visualSubtitleFontConfiguration = new VisualSubtitleFontConfigurationPropertyOutputReference(this, "visual_subtitle_font_configuration");
     public get visualSubtitleFontConfiguration() {
         return this._visualSubtitleFontConfiguration;
     }
-    public putVisualSubtitleFontConfiguration(value: ConfigurationTypographyVisualSubtitleFontConfigurationProperty) {
+    public putVisualSubtitleFontConfiguration(value: VisualSubtitleFontConfigurationProperty) {
         this._visualSubtitleFontConfiguration.internalValue = value;
     }
     public resetVisualSubtitleFontConfiguration() {
@@ -6413,11 +6413,11 @@ export class TypographyPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // visual_title_font_configuration - computed: true, optional: true, required: false
-    private _visualTitleFontConfiguration = new ConfigurationTypographyVisualTitleFontConfigurationPropertyOutputReference(this, "visual_title_font_configuration");
+    private _visualTitleFontConfiguration = new VisualTitleFontConfigurationPropertyOutputReference(this, "visual_title_font_configuration");
     public get visualTitleFontConfiguration() {
         return this._visualTitleFontConfiguration;
     }
-    public putVisualTitleFontConfiguration(value: ConfigurationTypographyVisualTitleFontConfigurationProperty) {
+    public putVisualTitleFontConfiguration(value: VisualTitleFontConfigurationProperty) {
         this._visualTitleFontConfiguration.internalValue = value;
     }
     public resetVisualTitleFontConfiguration() {
@@ -7367,9 +7367,9 @@ export class VersionConfigurationDataColorPalettePropertyOutputReference extends
         return this.getListAttribute('min_max_gradient');
     }
 }
-export interface VersionConfigurationSheetBackgroundProperty {
+export interface BackgroundProperty {
 }
-export class VersionConfigurationSheetBackgroundPropertyOutputReference extends cdktn.ComplexObject {
+export class BackgroundPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -7380,13 +7380,13 @@ export class VersionConfigurationSheetBackgroundPropertyOutputReference extends 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VersionConfigurationSheetBackgroundProperty | undefined {
+    public get internalValue(): BackgroundProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VersionConfigurationSheetBackgroundProperty | undefined) {
+    public set internalValue(value: BackgroundProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -7632,7 +7632,7 @@ export class SheetPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // background - computed: true, optional: false, required: false
-    private _background = new VersionConfigurationSheetBackgroundPropertyOutputReference(this, "background");
+    private _background = new BackgroundPropertyOutputReference(this, "background");
     public get background() {
         return this._background;
     }
@@ -7715,9 +7715,9 @@ export class VersionConfigurationTypographyAxisLabelFontConfigurationFontWeightP
         return this.getStringAttribute('name');
     }
 }
-export interface VersionConfigurationTypographyAxisLabelFontConfigurationProperty {
+export interface AxisLabelFontConfigurationProperty {
 }
-export class VersionConfigurationTypographyAxisLabelFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class AxisLabelFontConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -7728,13 +7728,13 @@ export class VersionConfigurationTypographyAxisLabelFontConfigurationPropertyOut
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VersionConfigurationTypographyAxisLabelFontConfigurationProperty | undefined {
+    public get internalValue(): AxisLabelFontConfigurationProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VersionConfigurationTypographyAxisLabelFontConfigurationProperty | undefined) {
+    public set internalValue(value: AxisLabelFontConfigurationProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -8702,7 +8702,7 @@ export class VersionConfigurationTypographyPropertyOutputReference extends cdktn
     }
 
     // axis_label_font_configuration - computed: true, optional: false, required: false
-    private _axisLabelFontConfiguration = new VersionConfigurationTypographyAxisLabelFontConfigurationPropertyOutputReference(this, "axis_label_font_configuration");
+    private _axisLabelFontConfiguration = new AxisLabelFontConfigurationPropertyOutputReference(this, "axis_label_font_configuration");
     public get axisLabelFontConfiguration() {
         return this._axisLabelFontConfiguration;
     }

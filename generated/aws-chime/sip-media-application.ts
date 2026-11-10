@@ -17,7 +17,7 @@ export interface CcSipMediaApplicationProps extends cdktn.TerraformMetaArguments
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_sip_media_application#endpoints CcSipMediaApplication#endpoints}
     */
-    readonly endpoints: CcSipMediaApplication.EndpointsProperty[] | cdktn.IResolvable;
+    readonly endpoints: CcSipMediaApplication.SipMediaApplicationEndpointProperty[] | cdktn.IResolvable;
     /**
     * The name of the SIP media application.
     *
@@ -29,7 +29,7 @@ export interface CcSipMediaApplicationProps extends cdktn.TerraformMetaArguments
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_sip_media_application#tags CcSipMediaApplication#tags}
     */
-    readonly tags?: CcSipMediaApplication.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSipMediaApplication.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -111,11 +111,11 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
     }
 
     // endpoints - computed: false, optional: false, required: true
-    private _endpoints = new CcSipMediaApplication.EndpointsPropertyList(this, "endpoints", false);
+    private _endpoints = new CcSipMediaApplication.SipMediaApplicationEndpointPropertyList(this, "endpoints", false);
     public get endpoints() {
         return this._endpoints;
     }
-    public putEndpoints(value: CcSipMediaApplication.EndpointsProperty[] | cdktn.IResolvable) {
+    public putEndpoints(value: CcSipMediaApplication.SipMediaApplicationEndpointProperty[] | cdktn.IResolvable) {
         this._endpoints.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -152,11 +152,11 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSipMediaApplication.TagsPropertyList(this, "tags", false);
+    private _tags = new CcSipMediaApplication.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSipMediaApplication.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSipMediaApplication.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -179,9 +179,9 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             aws_region: cdktn.stringToTerraform(this._awsRegion),
-            endpoints: cdktn.listMapper(ccSipMediaApplicationEndpointsPropertyToTerraform, false)(this._endpoints.internalValue),
+            endpoints: cdktn.listMapper(ccSipMediaApplicationSipMediaApplicationEndpointPropertyToTerraform, false)(this._endpoints.internalValue),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccSipMediaApplicationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSipMediaApplicationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -194,10 +194,10 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             endpoints: {
-                value: cdktn.listMapperHcl(ccSipMediaApplicationEndpointsPropertyToHclTerraform, false)(this._endpoints.internalValue),
+                value: cdktn.listMapperHcl(ccSipMediaApplicationSipMediaApplicationEndpointPropertyToHclTerraform, false)(this._endpoints.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcSipMediaApplication.EndpointsPropertyList",
+                storageClassType: "CcSipMediaApplication.SipMediaApplicationEndpointPropertyList",
             },
             name: {
                 value: cdktn.stringToHclTerraform(this._name),
@@ -206,10 +206,10 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSipMediaApplicationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSipMediaApplicationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcSipMediaApplication.TagsPropertyList",
+                storageClassType: "CcSipMediaApplication.TagPropertyList",
             },
         };
 
@@ -218,7 +218,7 @@ export class CcSipMediaApplication extends cdktn.TerraformResource {
     }
 }
 
-export function ccSipMediaApplicationEndpointsPropertyToTerraform(struct?: CcSipMediaApplication.EndpointsProperty | cdktn.IResolvable): any {
+export function ccSipMediaApplicationSipMediaApplicationEndpointPropertyToTerraform(struct?: CcSipMediaApplication.SipMediaApplicationEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -229,7 +229,7 @@ export function ccSipMediaApplicationEndpointsPropertyToTerraform(struct?: CcSip
 }
 
 
-export function ccSipMediaApplicationEndpointsPropertyToHclTerraform(struct?: CcSipMediaApplication.EndpointsProperty | cdktn.IResolvable): any {
+export function ccSipMediaApplicationSipMediaApplicationEndpointPropertyToHclTerraform(struct?: CcSipMediaApplication.SipMediaApplicationEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -248,7 +248,7 @@ export function ccSipMediaApplicationEndpointsPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccSipMediaApplicationTagsPropertyToTerraform(struct?: CcSipMediaApplication.TagsProperty | cdktn.IResolvable): any {
+export function ccSipMediaApplicationTagPropertyToTerraform(struct?: CcSipMediaApplication.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -260,7 +260,7 @@ export function ccSipMediaApplicationTagsPropertyToTerraform(struct?: CcSipMedia
 }
 
 
-export function ccSipMediaApplicationTagsPropertyToHclTerraform(struct?: CcSipMediaApplication.TagsProperty | cdktn.IResolvable): any {
+export function ccSipMediaApplicationTagPropertyToHclTerraform(struct?: CcSipMediaApplication.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -286,7 +286,7 @@ export function ccSipMediaApplicationTagsPropertyToHclTerraform(struct?: CcSipMe
 
 
 export namespace CcSipMediaApplication {
-export interface EndpointsProperty {
+export interface SipMediaApplicationEndpointProperty {
     /**
     * Valid Amazon Resource Name (ARN) of the Lambda function.
     *
@@ -294,7 +294,7 @@ export interface EndpointsProperty {
     */
     readonly lambdaArn: string;
 }
-export class EndpointsPropertyOutputReference extends cdktn.ComplexObject {
+export class SipMediaApplicationEndpointPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -308,7 +308,7 @@ export class EndpointsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EndpointsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SipMediaApplicationEndpointProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -321,7 +321,7 @@ export class EndpointsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EndpointsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SipMediaApplicationEndpointProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -352,8 +352,8 @@ export class EndpointsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class EndpointsPropertyList extends cdktn.ComplexList {
-    public internalValue? : EndpointsProperty[] | cdktn.IResolvable
+export class SipMediaApplicationEndpointPropertyList extends cdktn.ComplexList {
+    public internalValue? : SipMediaApplicationEndpointProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -367,11 +367,11 @@ export class EndpointsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EndpointsPropertyOutputReference {
-        return new EndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SipMediaApplicationEndpointPropertyOutputReference {
+        return new SipMediaApplicationEndpointPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -385,7 +385,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -399,7 +399,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -416,7 +416,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -468,8 +468,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -483,8 +483,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -106,7 +106,7 @@ export interface CcScalableTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/applicationautoscaling_scalable_target#tags CcScalableTarget#tags}
     */
-    readonly tags?: CcScalableTarget.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcScalableTarget.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -298,11 +298,11 @@ export class CcScalableTarget extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcScalableTarget.TagsPropertyList(this, "tags", true);
+    private _tags = new CcScalableTarget.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcScalableTarget.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcScalableTarget.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -327,7 +327,7 @@ export class CcScalableTarget extends cdktn.TerraformResource {
             scheduled_actions: cdktn.listMapper(ccScalableTargetScheduledActionPropertyToTerraform, false)(this._scheduledActions.internalValue),
             service_namespace: cdktn.stringToTerraform(this._serviceNamespace),
             suspended_state: ccScalableTargetSuspendedStatePropertyToTerraform(this._suspendedState.internalValue),
-            tags: cdktn.listMapper(ccScalableTargetTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccScalableTargetTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -382,10 +382,10 @@ export class CcScalableTarget extends cdktn.TerraformResource {
                 storageClassType: "CcScalableTarget.SuspendedStateProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccScalableTargetTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccScalableTargetTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcScalableTarget.TagsPropertyList",
+                storageClassType: "CcScalableTarget.TagPropertyList",
             },
         };
 
@@ -540,7 +540,7 @@ export function ccScalableTargetSuspendedStatePropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccScalableTargetTagsPropertyToTerraform(struct?: CcScalableTarget.TagsProperty | cdktn.IResolvable): any {
+export function ccScalableTargetTagPropertyToTerraform(struct?: CcScalableTarget.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -552,7 +552,7 @@ export function ccScalableTargetTagsPropertyToTerraform(struct?: CcScalableTarge
 }
 
 
-export function ccScalableTargetTagsPropertyToHclTerraform(struct?: CcScalableTarget.TagsProperty | cdktn.IResolvable): any {
+export function ccScalableTargetTagPropertyToHclTerraform(struct?: CcScalableTarget.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1030,7 +1030,7 @@ export class SuspendedStatePropertyOutputReference extends cdktn.ComplexObject {
         return this._scheduledScalingSuspended;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/applicationautoscaling_scalable_target#key CcScalableTarget#key}
     */
@@ -1040,7 +1040,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1054,7 +1054,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1071,7 +1071,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1123,8 +1123,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1138,8 +1138,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

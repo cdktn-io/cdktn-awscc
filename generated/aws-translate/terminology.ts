@@ -35,7 +35,7 @@ export interface CcTerminologyProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/translate_terminology#tags CcTerminology#tags}
     */
-    readonly tags?: CcTerminology.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcTerminology.TagsItemsProperty[] | cdktn.IResolvable;
     /**
     * The terminology data for the custom terminology being imported.
     *
@@ -208,11 +208,11 @@ export class CcTerminology extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcTerminology.TagsPropertyList(this, "tags", false);
+    private _tags = new CcTerminology.TagsItemsPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcTerminology.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcTerminology.TagsItemsProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -259,7 +259,7 @@ export class CcTerminology extends cdktn.TerraformResource {
             encryption_key: ccTerminologyEncryptionKeyPropertyToTerraform(this._encryptionKey.internalValue),
             merge_strategy: cdktn.stringToTerraform(this._mergeStrategy),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccTerminologyTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccTerminologyTagsItemsPropertyToTerraform, false)(this._tags.internalValue),
             terminology_data: ccTerminologyTerminologyDataPropertyToTerraform(this._terminologyData.internalValue),
         };
     }
@@ -291,10 +291,10 @@ export class CcTerminology extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccTerminologyTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccTerminologyTagsItemsPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcTerminology.TagsPropertyList",
+                storageClassType: "CcTerminology.TagsItemsPropertyList",
             },
             terminology_data: {
                 value: ccTerminologyTerminologyDataPropertyToHclTerraform(this._terminologyData.internalValue),
@@ -346,7 +346,7 @@ export function ccTerminologyEncryptionKeyPropertyToHclTerraform(struct?: CcTerm
 }
 
 
-export function ccTerminologyTagsPropertyToTerraform(struct?: CcTerminology.TagsProperty | cdktn.IResolvable): any {
+export function ccTerminologyTagsItemsPropertyToTerraform(struct?: CcTerminology.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -358,7 +358,7 @@ export function ccTerminologyTagsPropertyToTerraform(struct?: CcTerminology.Tags
 }
 
 
-export function ccTerminologyTagsPropertyToHclTerraform(struct?: CcTerminology.TagsProperty | cdktn.IResolvable): any {
+export function ccTerminologyTagsItemsPropertyToHclTerraform(struct?: CcTerminology.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -525,7 +525,7 @@ export class EncryptionKeyPropertyOutputReference extends cdktn.ComplexObject {
         return this._type;
     }
 }
-export interface TagsProperty {
+export interface TagsItemsProperty {
     /**
     * The key of the tag.
     *
@@ -539,7 +539,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -553,7 +553,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -570,7 +570,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -622,8 +622,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -637,8 +637,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagsItemsPropertyOutputReference {
+        return new TagsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface TerminologyDataProperty {

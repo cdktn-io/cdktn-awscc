@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_appfabric"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Appfabric"
+      "namespace": "Io.Cdktn.AwsCc.AppFabric"
     },
     "java": {
       "package": "io.cdktn.awscc.services.appfabric"

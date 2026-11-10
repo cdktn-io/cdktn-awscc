@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_healthagent"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Healthagent"
+      "namespace": "Io.Cdktn.AwsCc.HealthAgent"
     },
     "java": {
       "package": "io.cdktn.awscc.services.healthagent"

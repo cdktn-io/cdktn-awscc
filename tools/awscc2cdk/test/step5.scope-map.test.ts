@@ -17,30 +17,16 @@ import {
   vendoredDocPath,
 } from "./helpers/paths";
 
-/** aws/aws-cdk main, 2026-08-28 */
-const SCOPE_MAP_SHA = "6808bb7e04d64a903a73ad56a7879c75019a5908";
-const SCOPE_MAP_ENTRIES = 302;
-const ADDED_SINCE_a9e6639d = [
-  "aws-artifact",
-  "aws-backupsearch",
-  "aws-cognitosync",
-  "aws-networkflowmonitor",
-  "aws-scn",
-  "aws-states",
-  "aws-storagegateway",
-  "aws-thinclient",
-  "aws-transcribe",
-  "aws-usernotifications",
-  "aws-wellarchitected",
-];
+/** aws/aws-cdk tag v2.275.0: the aws-cdk-lib the bridge serves (same spec pin, aws-service-spec 0.1.222) */
+const SCOPE_MAP_SHA = "de532360ea9203cfe43029d3f33083932576fba5";
+const SCOPE_MAP_ENTRIES = 319;
 
 /**
- * The CFN namespaces awscc 1.99.0 uses that the refreshed aws-cdk-lib scope map does not list, with
- * the module `modulePartsFromNamespace(namespace)` derives for each. Eight under 1.98.0 (not seven:
- * the refresh *removed* `aws-dataexchange` from the map, so AWS::DataExchange needs auto-extending
- * too); 1.99.0 adds four more — AWS::IoTSecureTunneling, AWS::MGN, AWS::Textract, AWS::Translate.
+ * The CFN namespaces the earlier copy (main @ 6808bb7e, 302 entries) did not list, so awscc 1.109.0
+ * needed them auto-extended. aws-cdk-lib v2.275.0 lists every one, under the same module name the
+ * auto-extend rule derived, so moving to it renames no module.
  */
-const AUTO_EXTENDED: Record<string, string> = {
+const FORMERLY_AUTO_EXTENDED: Record<string, string> = {
   "AWS::AccountAccess": "aws-accountaccess",
   "AWS::AgentRegistry": "aws-agentregistry",
   "AWS::CloudHSM": "aws-cloudhsm",
@@ -55,6 +41,12 @@ const AUTO_EXTENDED: Record<string, string> = {
   "AWS::Wickr": "aws-wickr",
 };
 
+/** Namespaces no aws-cdk-lib scope map lists, to exercise spec2cdk's auto-extend rule. */
+const AUTO_EXTENDED: Record<string, string> = {
+  "AWS::FutureService": "aws-futureservice",
+  "AWS::IoTFutureThing": "aws-iotfuturething",
+};
+
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;
 
 let scopeMap: Record<string, any>;
@@ -65,17 +57,14 @@ beforeAll(async () => {
   scopeMapModule = await import(path.join(toolRoot, "src", "scope-map"));
 });
 
-describe("the vendored scope map is refreshed to aws/aws-cdk main", () => {
+describe("the vendored scope map is aws-cdk-lib v2.275.0's", () => {
   it(`has ${SCOPE_MAP_ENTRIES} entries`, () => {
     expect(Object.keys(scopeMap).length).toBe(SCOPE_MAP_ENTRIES);
   });
 
-  it("contains the 11 modules added since a9e6639d", () => {
-    expect(ADDED_SINCE_a9e6639d.filter((m) => !(m in scopeMap))).toEqual([]);
-  });
-
-  it("no longer contains aws-dataexchange", () => {
-    expect("aws-dataexchange" in scopeMap).toBe(false);
+  it.each(Object.entries(FORMERLY_AUTO_EXTENDED))("lists %s under the module auto-extend gave it, %s", (namespace, moduleDir) => {
+    expect(scopeMap[moduleDir]?.scopes).toEqual([{ namespace }]);
+    expect(scopeMapModule.autoExtendedNamespaces([`${namespace}::Anything`])).toEqual([]);
   });
 
   it("records the origin commit in VENDORED.md", () => {
@@ -133,12 +122,12 @@ describe("auto-extend: an unmapped CFN namespace gets modulePartsFromNamespace(n
 });
 
 describe("generated/scope-map.effective.json", () => {
-  it("is committed and equals the vendored map plus the 8 auto-extended entries", () => {
+  it("is committed and equals the vendored map: awscc 1.109.0 needs no auto-extended entry", () => {
     expect(fs.existsSync(effectiveScopeMapPath)).toBe(true);
     const eff = JSON.parse(fs.readFileSync(effectiveScopeMapPath, "utf8"));
     const extended = Object.entries(eff).filter(([, v]: any) => v?.autoExtended === true);
-    expect(Object.fromEntries(extended.map(([k, v]: any) => [v.scopes[0].namespace, k]))).toEqual(AUTO_EXTENDED);
-    expect(Object.keys(eff).length).toBe(SCOPE_MAP_ENTRIES + Object.keys(AUTO_EXTENDED).length);
+    expect(extended).toEqual([]);
+    expect(Object.keys(eff).length).toBe(SCOPE_MAP_ENTRIES);
     for (const key of Object.keys(scopeMap)) {
       expect([key, eff[key]]).toEqual([key, scopeMap[key]]);
     }
@@ -159,18 +148,48 @@ full("over the full awscc schema (RUN_FULL=1)", () => {
     expect(moduleLess).toEqual([]);
   });
 
-  it("needs auto-extending for exactly the 12 namespaces above", () => {
+  it("needs no auto-extending", () => {
     const namespaces = report.matched.map((e: any) => e.cfnType.split("::").slice(0, 2).join("::"));
-    expect(scopeMapModule.autoExtendedNamespaces(report.matched.map((e: any) => e.cfnType)).sort()).toEqual(
-      Object.keys(AUTO_EXTENDED).sort(),
-    );
+    expect(scopeMapModule.autoExtendedNamespaces(report.matched.map((e: any) => e.cfnType))).toEqual([]);
     expect(new Set(namespaces).size).toBeGreaterThan(200);
   });
 
-  // The pinned aws-service-spec (0.1.206) lags awscc: 5 resources under 1.99.0, 160 under 1.109.0
-  // (155 of 1.109.0's 190 new resources are CFN registry types newer than the spec). They still emit,
-  // from their awscc names, but carry no CFN property/attribute map. Pinned so either bump shows here.
-  it("has exactly 160 unmatched awscc resources", () => {
-    expect(report.unmatched).toHaveLength(160);
+  // aws-service-spec 0.1.222 (aws-cdk-lib v2.275.0's pin) has no CFN type for these: 30 registry types
+  // newer than the spec, plus awscc_dynamodb_backup, whose AWS::DynamoDB::Backup the spec dropped
+  // (aws-cdk #38864). They emit from their awscc names, with no CFN property/attribute map. Was 160 at 0.1.206.
+  it("has exactly these 31 unmatched awscc resources", () => {
+    expect(report.unmatched).toEqual([
+      "awscc_appfabric_app_bundle",
+      "awscc_appfabric_ingestion",
+      "awscc_backup_backup_access_point",
+      "awscc_bcmpricingcalculator_bill_estimate",
+      "awscc_bedrock_retrieval_instruction",
+      "awscc_cloudwatch_access_profile",
+      "awscc_cloudwatch_domain",
+      "awscc_cloudwatch_domain_access_grant_for_organization",
+      "awscc_cloudwatch_domain_for_organization",
+      "awscc_cloudwatch_omni_dashboard",
+      "awscc_cloudwatch_space",
+      "awscc_datasync_storage_system",
+      "awscc_directconnect_resiliency_group",
+      "awscc_dynamodb_backup",
+      "awscc_ec2_snapshot",
+      "awscc_ec2_transit_gateway_attachment_nat_configuration",
+      "awscc_ecs_gateway",
+      "awscc_ecs_gateway_cluster_associations",
+      "awscc_iot_ota_update",
+      "awscc_mediaconnect_destination_endpoint",
+      "awscc_mediaconnect_source_endpoint",
+      "awscc_mgn_application",
+      "awscc_mgn_replication_configuration_template",
+      "awscc_mgn_wave",
+      "awscc_networkmonitor_probe",
+      "awscc_osis_pipeline_endpoint",
+      "awscc_personalize_recommender",
+      "awscc_route53resolver_firewall_config",
+      "awscc_sagemaker_compute_quota",
+      "awscc_securityagent_private_connection",
+      "awscc_securityhub_action_target",
+    ]);
   });
 });

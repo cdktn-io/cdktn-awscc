@@ -1154,7 +1154,7 @@ export function ccFleetEc2EbsVolumePropertyToHclTerraform(struct?: CcFleet.Ec2Eb
 }
 
 
-export function ccFleetSoftwareAddOnsPropertyToTerraform(struct?: CcFleet.SoftwareAddOnsProperty | cdktn.IResolvable): any {
+export function ccFleetFleetSoftwareAddOnPropertyToTerraform(struct?: CcFleet.FleetSoftwareAddOnProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1165,7 +1165,7 @@ export function ccFleetSoftwareAddOnsPropertyToTerraform(struct?: CcFleet.Softwa
 }
 
 
-export function ccFleetSoftwareAddOnsPropertyToHclTerraform(struct?: CcFleet.SoftwareAddOnsProperty | cdktn.IResolvable): any {
+export function ccFleetFleetSoftwareAddOnPropertyToHclTerraform(struct?: CcFleet.FleetSoftwareAddOnProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1236,7 +1236,7 @@ export function ccFleetServiceManagedEc2InstanceCapabilitiesPropertyToTerraform(
         memory_mi_b: ccFleetMemoryMiBPropertyToTerraform(struct!.memoryMiB),
         os_family: cdktn.stringToTerraform(struct!.osFamily),
         root_ebs_volume: ccFleetEc2EbsVolumePropertyToTerraform(struct!.rootEbsVolume),
-        software_add_ons: cdktn.listMapper(ccFleetSoftwareAddOnsPropertyToTerraform, false)(struct!.softwareAddOns),
+        software_add_ons: cdktn.listMapper(ccFleetFleetSoftwareAddOnPropertyToTerraform, false)(struct!.softwareAddOns),
         v_cpu_count: ccFleetVCpuCountPropertyToTerraform(struct!.vCpuCount),
     }
 }
@@ -1303,10 +1303,10 @@ export function ccFleetServiceManagedEc2InstanceCapabilitiesPropertyToHclTerrafo
             storageClassType: "Ec2EbsVolumeProperty",
         },
         software_add_ons: {
-            value: cdktn.listMapperHcl(ccFleetSoftwareAddOnsPropertyToHclTerraform, false)(struct!.softwareAddOns),
+            value: cdktn.listMapperHcl(ccFleetFleetSoftwareAddOnPropertyToHclTerraform, false)(struct!.softwareAddOns),
             isBlock: true,
             type: "list",
-            storageClassType: "SoftwareAddOnsPropertyList",
+            storageClassType: "FleetSoftwareAddOnPropertyList",
         },
         v_cpu_count: {
             value: ccFleetVCpuCountPropertyToHclTerraform(struct!.vCpuCount),
@@ -3809,13 +3809,13 @@ export class Ec2EbsVolumePropertyOutputReference extends cdktn.ComplexObject {
         return this._throughputMiB;
     }
 }
-export interface SoftwareAddOnsProperty {
+export interface FleetSoftwareAddOnProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_fleet#name CcFleet#name}
     */
     readonly name?: string;
 }
-export class SoftwareAddOnsPropertyOutputReference extends cdktn.ComplexObject {
+export class FleetSoftwareAddOnPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3829,7 +3829,7 @@ export class SoftwareAddOnsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SoftwareAddOnsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FleetSoftwareAddOnProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3842,7 +3842,7 @@ export class SoftwareAddOnsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SoftwareAddOnsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FleetSoftwareAddOnProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3876,8 +3876,8 @@ export class SoftwareAddOnsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SoftwareAddOnsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SoftwareAddOnsProperty[] | cdktn.IResolvable
+export class FleetSoftwareAddOnPropertyList extends cdktn.ComplexList {
+    public internalValue? : FleetSoftwareAddOnProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3891,8 +3891,8 @@ export class SoftwareAddOnsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SoftwareAddOnsPropertyOutputReference {
-        return new SoftwareAddOnsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FleetSoftwareAddOnPropertyOutputReference {
+        return new FleetSoftwareAddOnPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface VCpuCountProperty {
@@ -4025,7 +4025,7 @@ export interface ServiceManagedEc2InstanceCapabilitiesProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_fleet#software_add_ons CcFleet#software_add_ons}
     */
-    readonly softwareAddOns?: SoftwareAddOnsProperty[] | cdktn.IResolvable;
+    readonly softwareAddOns?: FleetSoftwareAddOnProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_fleet#v_cpu_count CcFleet#v_cpu_count}
     */
@@ -4278,11 +4278,11 @@ export class ServiceManagedEc2InstanceCapabilitiesPropertyOutputReference extend
     }
 
     // software_add_ons - computed: true, optional: true, required: false
-    private _softwareAddOns = new SoftwareAddOnsPropertyList(this, "software_add_ons", false);
+    private _softwareAddOns = new FleetSoftwareAddOnPropertyList(this, "software_add_ons", false);
     public get softwareAddOns() {
         return this._softwareAddOns;
     }
-    public putSoftwareAddOns(value: SoftwareAddOnsProperty[] | cdktn.IResolvable) {
+    public putSoftwareAddOns(value: FleetSoftwareAddOnProperty[] | cdktn.IResolvable) {
         this._softwareAddOns.internalValue = value;
     }
     public resetSoftwareAddOns() {

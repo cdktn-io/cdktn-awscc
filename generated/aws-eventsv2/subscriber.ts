@@ -89,7 +89,7 @@ export interface CcSubscriberProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_subscriber#tags CcSubscriber#tags}
     */
-    readonly tags?: CcSubscriber.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSubscriber.TagProperty[] | cdktn.IResolvable;
     /**
     * Configuration for transforming events before delivery to the target.
     *
@@ -401,11 +401,11 @@ export class CcSubscriber extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSubscriber.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSubscriber.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSubscriber.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSubscriber.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -467,7 +467,7 @@ export class CcSubscriber extends cdktn.TerraformResource {
             retry_policy: ccSubscriberRetryPolicyPropertyToTerraform(this._retryPolicy.internalValue),
             starting_position: cdktn.stringToTerraform(this._startingPosition),
             state: cdktn.stringToTerraform(this._state),
-            tags: cdktn.listMapper(ccSubscriberTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSubscriberTagPropertyToTerraform, false)(this._tags.internalValue),
             transformer: ccSubscriberTransformerPropertyToTerraform(this._transformer.internalValue),
             type: cdktn.stringToTerraform(this._type),
         };
@@ -554,10 +554,10 @@ export class CcSubscriber extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSubscriberTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSubscriberTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSubscriber.TagsPropertyList",
+                storageClassType: "CcSubscriber.TagPropertyList",
             },
             transformer: {
                 value: ccSubscriberTransformerPropertyToHclTerraform(this._transformer.internalValue),
@@ -615,7 +615,7 @@ export function ccSubscriberBatchConfigurationPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccSubscriberFiltersPropertyToTerraform(struct?: CcSubscriber.FiltersProperty | cdktn.IResolvable): any {
+export function ccSubscriberFilterPropertyToTerraform(struct?: CcSubscriber.FilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -627,7 +627,7 @@ export function ccSubscriberFiltersPropertyToTerraform(struct?: CcSubscriber.Fil
 }
 
 
-export function ccSubscriberFiltersPropertyToHclTerraform(struct?: CcSubscriber.FiltersProperty | cdktn.IResolvable): any {
+export function ccSubscriberFilterPropertyToHclTerraform(struct?: CcSubscriber.FilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -658,7 +658,7 @@ export function ccSubscriberFilterConfigurationPropertyToTerraform(struct?: CcSu
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        filters: cdktn.listMapper(ccSubscriberFiltersPropertyToTerraform, false)(struct!.filters),
+        filters: cdktn.listMapper(ccSubscriberFilterPropertyToTerraform, false)(struct!.filters),
         language: cdktn.stringToTerraform(struct!.language),
     }
 }
@@ -671,10 +671,10 @@ export function ccSubscriberFilterConfigurationPropertyToHclTerraform(struct?: C
     }
     const attrs = {
         filters: {
-            value: cdktn.listMapperHcl(ccSubscriberFiltersPropertyToHclTerraform, false)(struct!.filters),
+            value: cdktn.listMapperHcl(ccSubscriberFilterPropertyToHclTerraform, false)(struct!.filters),
             isBlock: true,
             type: "list",
-            storageClassType: "FiltersPropertyList",
+            storageClassType: "FilterPropertyList",
         },
         language: {
             value: cdktn.stringToHclTerraform(struct!.language),
@@ -719,7 +719,7 @@ export function ccSubscriberDeduplicationConfigurationPropertyToHclTerraform(str
 }
 
 
-export function ccSubscriberSystemMetadataPropertyToTerraform(struct?: CcSubscriber.SystemMetadataProperty | cdktn.IResolvable): any {
+export function ccSubscriberEventBusV2SystemMetadataPropertyToTerraform(struct?: CcSubscriber.EventBusV2SystemMetadataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -731,7 +731,7 @@ export function ccSubscriberSystemMetadataPropertyToTerraform(struct?: CcSubscri
 }
 
 
-export function ccSubscriberSystemMetadataPropertyToHclTerraform(struct?: CcSubscriber.SystemMetadataProperty | cdktn.IResolvable): any {
+export function ccSubscriberEventBusV2SystemMetadataPropertyToHclTerraform(struct?: CcSubscriber.EventBusV2SystemMetadataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -764,7 +764,7 @@ export function ccSubscriberEventBusV2ParametersPropertyToTerraform(struct?: CcS
     return {
         deduplication_configuration: ccSubscriberDeduplicationConfigurationPropertyToTerraform(struct!.deduplicationConfiguration),
         metadata: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.metadata),
-        system_metadata: ccSubscriberSystemMetadataPropertyToTerraform(struct!.systemMetadata),
+        system_metadata: ccSubscriberEventBusV2SystemMetadataPropertyToTerraform(struct!.systemMetadata),
     }
 }
 
@@ -788,10 +788,10 @@ export function ccSubscriberEventBusV2ParametersPropertyToHclTerraform(struct?: 
             storageClassType: "stringMap",
         },
         system_metadata: {
-            value: ccSubscriberSystemMetadataPropertyToHclTerraform(struct!.systemMetadata),
+            value: ccSubscriberEventBusV2SystemMetadataPropertyToHclTerraform(struct!.systemMetadata),
             isBlock: true,
             type: "struct",
-            storageClassType: "SystemMetadataProperty",
+            storageClassType: "EventBusV2SystemMetadataProperty",
         },
     };
 
@@ -946,7 +946,7 @@ export function ccSubscriberLambdaParametersPropertyToHclTerraform(struct?: CcSu
 }
 
 
-export function ccSubscriberInvokeConfigurationSnsParametersMessageAttributesPropertyToTerraform(struct?: CcSubscriber.InvokeConfigurationSnsParametersMessageAttributesProperty | cdktn.IResolvable): any {
+export function ccSubscriberMessageAttributeValuePropertyToTerraform(struct?: CcSubscriber.MessageAttributeValueProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -959,7 +959,7 @@ export function ccSubscriberInvokeConfigurationSnsParametersMessageAttributesPro
 }
 
 
-export function ccSubscriberInvokeConfigurationSnsParametersMessageAttributesPropertyToHclTerraform(struct?: CcSubscriber.InvokeConfigurationSnsParametersMessageAttributesProperty | cdktn.IResolvable): any {
+export function ccSubscriberMessageAttributeValuePropertyToHclTerraform(struct?: CcSubscriber.MessageAttributeValueProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -996,7 +996,7 @@ export function ccSubscriberSnsParametersPropertyToTerraform(struct?: CcSubscrib
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        message_attributes: cdktn.hashMapper(ccSubscriberInvokeConfigurationSnsParametersMessageAttributesPropertyToTerraform)(struct!.messageAttributes),
+        message_attributes: cdktn.hashMapper(ccSubscriberMessageAttributeValuePropertyToTerraform)(struct!.messageAttributes),
         message_deduplication_id: cdktn.stringToTerraform(struct!.messageDeduplicationId),
         message_group_id: cdktn.stringToTerraform(struct!.messageGroupId),
         message_structure: cdktn.stringToTerraform(struct!.messageStructure),
@@ -1012,10 +1012,10 @@ export function ccSubscriberSnsParametersPropertyToHclTerraform(struct?: CcSubsc
     }
     const attrs = {
         message_attributes: {
-            value: cdktn.hashMapperHcl(ccSubscriberInvokeConfigurationSnsParametersMessageAttributesPropertyToHclTerraform)(struct!.messageAttributes),
+            value: cdktn.hashMapperHcl(ccSubscriberMessageAttributeValuePropertyToHclTerraform)(struct!.messageAttributes),
             isBlock: true,
             type: "map",
-            storageClassType: "InvokeConfigurationSnsParametersMessageAttributesPropertyMap",
+            storageClassType: "MessageAttributeValuePropertyMap",
         },
         message_deduplication_id: {
             value: cdktn.stringToHclTerraform(struct!.messageDeduplicationId),
@@ -1048,7 +1048,7 @@ export function ccSubscriberSnsParametersPropertyToHclTerraform(struct?: CcSubsc
 }
 
 
-export function ccSubscriberInvokeConfigurationSqsParametersMessageAttributesPropertyToTerraform(struct?: CcSubscriber.InvokeConfigurationSqsParametersMessageAttributesProperty | cdktn.IResolvable): any {
+export function ccSubscriberMessageAttributesPropertyToTerraform(struct?: CcSubscriber.MessageAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1061,7 +1061,7 @@ export function ccSubscriberInvokeConfigurationSqsParametersMessageAttributesPro
 }
 
 
-export function ccSubscriberInvokeConfigurationSqsParametersMessageAttributesPropertyToHclTerraform(struct?: CcSubscriber.InvokeConfigurationSqsParametersMessageAttributesProperty | cdktn.IResolvable): any {
+export function ccSubscriberMessageAttributesPropertyToHclTerraform(struct?: CcSubscriber.MessageAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1143,7 +1143,7 @@ export function ccSubscriberSqsParametersPropertyToTerraform(struct?: CcSubscrib
     }
     return {
         delay_seconds: cdktn.stringToTerraform(struct!.delaySeconds),
-        message_attributes: cdktn.hashMapper(ccSubscriberInvokeConfigurationSqsParametersMessageAttributesPropertyToTerraform)(struct!.messageAttributes),
+        message_attributes: cdktn.hashMapper(ccSubscriberMessageAttributesPropertyToTerraform)(struct!.messageAttributes),
         message_deduplication_id: cdktn.stringToTerraform(struct!.messageDeduplicationId),
         message_group_id: cdktn.stringToTerraform(struct!.messageGroupId),
         message_system_attributes: cdktn.hashMapper(ccSubscriberMessageSystemAttributesPropertyToTerraform)(struct!.messageSystemAttributes),
@@ -1164,10 +1164,10 @@ export function ccSubscriberSqsParametersPropertyToHclTerraform(struct?: CcSubsc
             storageClassType: "string",
         },
         message_attributes: {
-            value: cdktn.hashMapperHcl(ccSubscriberInvokeConfigurationSqsParametersMessageAttributesPropertyToHclTerraform)(struct!.messageAttributes),
+            value: cdktn.hashMapperHcl(ccSubscriberMessageAttributesPropertyToHclTerraform)(struct!.messageAttributes),
             isBlock: true,
             type: "map",
-            storageClassType: "InvokeConfigurationSqsParametersMessageAttributesPropertyMap",
+            storageClassType: "MessageAttributesPropertyMap",
         },
         message_deduplication_id: {
             value: cdktn.stringToHclTerraform(struct!.messageDeduplicationId),
@@ -1530,7 +1530,7 @@ export function ccSubscriberRetryPolicyPropertyToHclTerraform(struct?: CcSubscri
 }
 
 
-export function ccSubscriberTagsPropertyToTerraform(struct?: CcSubscriber.TagsProperty | cdktn.IResolvable): any {
+export function ccSubscriberTagPropertyToTerraform(struct?: CcSubscriber.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1542,7 +1542,7 @@ export function ccSubscriberTagsPropertyToTerraform(struct?: CcSubscriber.TagsPr
 }
 
 
-export function ccSubscriberTagsPropertyToHclTerraform(struct?: CcSubscriber.TagsProperty | cdktn.IResolvable): any {
+export function ccSubscriberTagPropertyToHclTerraform(struct?: CcSubscriber.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1729,7 +1729,7 @@ export class BatchConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this._maxBatchWindowInSeconds;
     }
 }
-export interface FiltersProperty {
+export interface FilterProperty {
     /**
     * The event pattern, as a JSON string.
     *
@@ -1743,7 +1743,7 @@ export interface FiltersProperty {
     */
     readonly scope?: string;
 }
-export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1757,7 +1757,7 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): FiltersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1774,7 +1774,7 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FiltersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1826,8 +1826,8 @@ export class FiltersPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class FiltersPropertyList extends cdktn.ComplexList {
-    public internalValue? : FiltersProperty[] | cdktn.IResolvable
+export class FilterPropertyList extends cdktn.ComplexList {
+    public internalValue? : FilterProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1841,8 +1841,8 @@ export class FiltersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): FiltersPropertyOutputReference {
-        return new FiltersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FilterPropertyOutputReference {
+        return new FilterPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface FilterConfigurationProperty {
@@ -1851,7 +1851,7 @@ export interface FilterConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_subscriber#filters CcSubscriber#filters}
     */
-    readonly filters?: FiltersProperty[] | cdktn.IResolvable;
+    readonly filters?: FilterProperty[] | cdktn.IResolvable;
     /**
     * The filter language. The default is EVENT_BRIDGE_PATTERN.
     *
@@ -1908,11 +1908,11 @@ export class FilterConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // filters - computed: true, optional: true, required: false
-    private _filters = new FiltersPropertyList(this, "filters", false);
+    private _filters = new FilterPropertyList(this, "filters", false);
     public get filters() {
         return this._filters;
     }
-    public putFilters(value: FiltersProperty[] | cdktn.IResolvable) {
+    public putFilters(value: FilterProperty[] | cdktn.IResolvable) {
         this._filters.internalValue = value;
     }
     public resetFilters() {
@@ -2005,7 +2005,7 @@ export class DeduplicationConfigurationPropertyOutputReference extends cdktn.Com
         return this._deduplicationType;
     }
 }
-export interface SystemMetadataProperty {
+export interface EventBusV2SystemMetadataProperty {
     /**
     * The deduplication ID for FIFO deduplication on the downstream event bus. Accepts a literal value or a JSONata expression.
     *
@@ -2019,7 +2019,7 @@ export interface SystemMetadataProperty {
     */
     readonly eventGroupId?: string;
 }
-export class SystemMetadataPropertyOutputReference extends cdktn.ComplexObject {
+export class EventBusV2SystemMetadataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2031,7 +2031,7 @@ export class SystemMetadataPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SystemMetadataProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EventBusV2SystemMetadataProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2048,7 +2048,7 @@ export class SystemMetadataPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SystemMetadataProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EventBusV2SystemMetadataProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2117,7 +2117,7 @@ export interface EventBusV2ParametersProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_subscriber#system_metadata CcSubscriber#system_metadata}
     */
-    readonly systemMetadata?: SystemMetadataProperty;
+    readonly systemMetadata?: EventBusV2SystemMetadataProperty;
 }
 export class EventBusV2ParametersPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2206,11 +2206,11 @@ export class EventBusV2ParametersPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // system_metadata - computed: true, optional: true, required: false
-    private _systemMetadata = new SystemMetadataPropertyOutputReference(this, "system_metadata");
+    private _systemMetadata = new EventBusV2SystemMetadataPropertyOutputReference(this, "system_metadata");
     public get systemMetadata() {
         return this._systemMetadata;
     }
-    public putSystemMetadata(value: SystemMetadataProperty) {
+    public putSystemMetadata(value: EventBusV2SystemMetadataProperty) {
         this._systemMetadata.internalValue = value;
     }
     public resetSystemMetadata() {
@@ -2643,7 +2643,7 @@ export class LambdaParametersPropertyOutputReference extends cdktn.ComplexObject
         return this._tenantId;
     }
 }
-export interface InvokeConfigurationSnsParametersMessageAttributesProperty {
+export interface MessageAttributeValueProperty {
     /**
     * The attribute value for the Binary data type, Base64-encoded.
     *
@@ -2663,7 +2663,7 @@ export interface InvokeConfigurationSnsParametersMessageAttributesProperty {
     */
     readonly stringValue?: string;
 }
-export class InvokeConfigurationSnsParametersMessageAttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class MessageAttributeValuePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2676,7 +2676,7 @@ export class InvokeConfigurationSnsParametersMessageAttributesPropertyOutputRefe
         super(terraformResource, terraformAttribute, false, complexObjectKey);
     }
 
-    public get internalValue(): InvokeConfigurationSnsParametersMessageAttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MessageAttributeValueProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2697,7 +2697,7 @@ export class InvokeConfigurationSnsParametersMessageAttributesPropertyOutputRefe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InvokeConfigurationSnsParametersMessageAttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MessageAttributeValueProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2767,8 +2767,8 @@ export class InvokeConfigurationSnsParametersMessageAttributesPropertyOutputRefe
     }
 }
 
-export class InvokeConfigurationSnsParametersMessageAttributesPropertyMap extends cdktn.ComplexMap {
-    public internalValue? : { [key: string]: InvokeConfigurationSnsParametersMessageAttributesProperty } | cdktn.IResolvable
+export class MessageAttributeValuePropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: MessageAttributeValueProperty } | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2781,8 +2781,8 @@ export class InvokeConfigurationSnsParametersMessageAttributesPropertyMap extend
     /**
     * @param key the key of the item to return
     */
-    public get(key: string): InvokeConfigurationSnsParametersMessageAttributesPropertyOutputReference {
-        return new InvokeConfigurationSnsParametersMessageAttributesPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    public get(key: string): MessageAttributeValuePropertyOutputReference {
+        return new MessageAttributeValuePropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
 export interface SnsParametersProperty {
@@ -2791,7 +2791,7 @@ export interface SnsParametersProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
     */
-    readonly messageAttributes?: { [key: string]: InvokeConfigurationSnsParametersMessageAttributesProperty } | cdktn.IResolvable;
+    readonly messageAttributes?: { [key: string]: MessageAttributeValueProperty } | cdktn.IResolvable;
     /**
     * The message deduplication ID to use when the target is a FIFO topic. Accepts a literal value or a JSONata expression.
     *
@@ -2884,11 +2884,11 @@ export class SnsParametersPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // message_attributes - computed: true, optional: true, required: false
-    private _messageAttributes = new InvokeConfigurationSnsParametersMessageAttributesPropertyMap(this, "message_attributes");
+    private _messageAttributes = new MessageAttributeValuePropertyMap(this, "message_attributes");
     public get messageAttributes() {
         return this._messageAttributes;
     }
-    public putMessageAttributes(value: { [key: string]: InvokeConfigurationSnsParametersMessageAttributesProperty } | cdktn.IResolvable) {
+    public putMessageAttributes(value: { [key: string]: MessageAttributeValueProperty } | cdktn.IResolvable) {
         this._messageAttributes.internalValue = value;
     }
     public resetMessageAttributes() {
@@ -2963,7 +2963,7 @@ export class SnsParametersPropertyOutputReference extends cdktn.ComplexObject {
         return this._subject;
     }
 }
-export interface InvokeConfigurationSqsParametersMessageAttributesProperty {
+export interface MessageAttributesProperty {
     /**
     * The attribute value for the Binary data type, Base64-encoded.
     *
@@ -2983,7 +2983,7 @@ export interface InvokeConfigurationSqsParametersMessageAttributesProperty {
     */
     readonly stringValue?: string;
 }
-export class InvokeConfigurationSqsParametersMessageAttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class MessageAttributesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2996,7 +2996,7 @@ export class InvokeConfigurationSqsParametersMessageAttributesPropertyOutputRefe
         super(terraformResource, terraformAttribute, false, complexObjectKey);
     }
 
-    public get internalValue(): InvokeConfigurationSqsParametersMessageAttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MessageAttributesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3017,7 +3017,7 @@ export class InvokeConfigurationSqsParametersMessageAttributesPropertyOutputRefe
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InvokeConfigurationSqsParametersMessageAttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MessageAttributesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3087,8 +3087,8 @@ export class InvokeConfigurationSqsParametersMessageAttributesPropertyOutputRefe
     }
 }
 
-export class InvokeConfigurationSqsParametersMessageAttributesPropertyMap extends cdktn.ComplexMap {
-    public internalValue? : { [key: string]: InvokeConfigurationSqsParametersMessageAttributesProperty } | cdktn.IResolvable
+export class MessageAttributesPropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: MessageAttributesProperty } | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3101,8 +3101,8 @@ export class InvokeConfigurationSqsParametersMessageAttributesPropertyMap extend
     /**
     * @param key the key of the item to return
     */
-    public get(key: string): InvokeConfigurationSqsParametersMessageAttributesPropertyOutputReference {
-        return new InvokeConfigurationSqsParametersMessageAttributesPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    public get(key: string): MessageAttributesPropertyOutputReference {
+        return new MessageAttributesPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
 export interface MessageSystemAttributesProperty {
@@ -3259,7 +3259,7 @@ export interface SqsParametersProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
     */
-    readonly messageAttributes?: { [key: string]: InvokeConfigurationSqsParametersMessageAttributesProperty } | cdktn.IResolvable;
+    readonly messageAttributes?: { [key: string]: MessageAttributesProperty } | cdktn.IResolvable;
     /**
     * The message deduplication ID to use when the target is a FIFO queue. Accepts a literal value or a JSONata expression.
     *
@@ -3362,11 +3362,11 @@ export class SqsParametersPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // message_attributes - computed: true, optional: true, required: false
-    private _messageAttributes = new InvokeConfigurationSqsParametersMessageAttributesPropertyMap(this, "message_attributes");
+    private _messageAttributes = new MessageAttributesPropertyMap(this, "message_attributes");
     public get messageAttributes() {
         return this._messageAttributes;
     }
-    public putMessageAttributes(value: { [key: string]: InvokeConfigurationSqsParametersMessageAttributesProperty } | cdktn.IResolvable) {
+    public putMessageAttributes(value: { [key: string]: MessageAttributesProperty } | cdktn.IResolvable) {
         this._messageAttributes.internalValue = value;
     }
     public resetMessageAttributes() {
@@ -4385,7 +4385,7 @@ export class RetryPolicyPropertyOutputReference extends cdktn.ComplexObject {
         return this._retryStrategy;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key. For each resource, each tag key must be unique and each key can have only one value; keys are case sensitive. A key cannot begin or end with a whitespace character; whitespace inside the key is allowed.
     *
@@ -4399,7 +4399,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4413,7 +4413,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4430,7 +4430,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4482,8 +4482,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -4497,8 +4497,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface JsonataConfigurationProperty {

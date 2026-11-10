@@ -47,7 +47,7 @@ export interface CcFirewallProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall#nat_gateway_mappings CcFirewall#nat_gateway_mappings}
     */
-    readonly natGatewayMappings?: CcFirewall.NatGatewayMappingsProperty[] | cdktn.IResolvable;
+    readonly natGatewayMappings?: CcFirewall.NatGatewayMappingProperty[] | cdktn.IResolvable;
     /**
     * Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
     *
@@ -304,11 +304,11 @@ export class CcFirewall extends cdktn.TerraformResource {
     }
 
     // nat_gateway_mappings - computed: true, optional: true, required: false
-    private _natGatewayMappings = new CcFirewall.NatGatewayMappingsPropertyList(this, "nat_gateway_mappings", true);
+    private _natGatewayMappings = new CcFirewall.NatGatewayMappingPropertyList(this, "nat_gateway_mappings", true);
     public get natGatewayMappings() {
         return this._natGatewayMappings;
     }
-    public putNatGatewayMappings(value: CcFirewall.NatGatewayMappingsProperty[] | cdktn.IResolvable) {
+    public putNatGatewayMappings(value: CcFirewall.NatGatewayMappingProperty[] | cdktn.IResolvable) {
         this._natGatewayMappings.internalValue = value;
     }
     public resetNatGatewayMappings() {
@@ -471,7 +471,7 @@ export class CcFirewall extends cdktn.TerraformResource {
             firewall_name: cdktn.stringToTerraform(this._firewallName),
             firewall_policy_arn: cdktn.stringToTerraform(this._firewallPolicyArn),
             firewall_policy_change_protection: cdktn.booleanToTerraform(this._firewallPolicyChangeProtection),
-            nat_gateway_mappings: cdktn.listMapper(ccFirewallNatGatewayMappingsPropertyToTerraform, false)(this._natGatewayMappings.internalValue),
+            nat_gateway_mappings: cdktn.listMapper(ccFirewallNatGatewayMappingPropertyToTerraform, false)(this._natGatewayMappings.internalValue),
             no_source_preservation: cdktn.booleanToTerraform(this._noSourcePreservation),
             proxy_settings: ccFirewallProxySettingsPropertyToTerraform(this._proxySettings.internalValue),
             subnet_change_protection: cdktn.booleanToTerraform(this._subnetChangeProtection),
@@ -534,10 +534,10 @@ export class CcFirewall extends cdktn.TerraformResource {
                 storageClassType: "boolean",
             },
             nat_gateway_mappings: {
-                value: cdktn.listMapperHcl(ccFirewallNatGatewayMappingsPropertyToHclTerraform, false)(this._natGatewayMappings.internalValue),
+                value: cdktn.listMapperHcl(ccFirewallNatGatewayMappingPropertyToHclTerraform, false)(this._natGatewayMappings.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcFirewall.NatGatewayMappingsPropertyList",
+                storageClassType: "CcFirewall.NatGatewayMappingPropertyList",
             },
             no_source_preservation: {
                 value: cdktn.booleanToHclTerraform(this._noSourcePreservation),
@@ -624,7 +624,7 @@ export function ccFirewallAvailabilityZoneMappingPropertyToHclTerraform(struct?:
 }
 
 
-export function ccFirewallNatGatewayMappingsPropertyToTerraform(struct?: CcFirewall.NatGatewayMappingsProperty | cdktn.IResolvable): any {
+export function ccFirewallNatGatewayMappingPropertyToTerraform(struct?: CcFirewall.NatGatewayMappingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -635,7 +635,7 @@ export function ccFirewallNatGatewayMappingsPropertyToTerraform(struct?: CcFirew
 }
 
 
-export function ccFirewallNatGatewayMappingsPropertyToHclTerraform(struct?: CcFirewall.NatGatewayMappingsProperty | cdktn.IResolvable): any {
+export function ccFirewallNatGatewayMappingPropertyToHclTerraform(struct?: CcFirewall.NatGatewayMappingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -654,7 +654,7 @@ export function ccFirewallNatGatewayMappingsPropertyToHclTerraform(struct?: CcFi
 }
 
 
-export function ccFirewallListenerPropertiesPropertyToTerraform(struct?: CcFirewall.ListenerPropertiesProperty | cdktn.IResolvable): any {
+export function ccFirewallListenerPropertyPropertyToTerraform(struct?: CcFirewall.ListenerPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -666,7 +666,7 @@ export function ccFirewallListenerPropertiesPropertyToTerraform(struct?: CcFirew
 }
 
 
-export function ccFirewallListenerPropertiesPropertyToHclTerraform(struct?: CcFirewall.ListenerPropertiesProperty | cdktn.IResolvable): any {
+export function ccFirewallListenerPropertyPropertyToHclTerraform(struct?: CcFirewall.ListenerPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -697,7 +697,7 @@ export function ccFirewallProxySettingsPropertyToTerraform(struct?: CcFirewall.P
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        listener_properties: cdktn.listMapper(ccFirewallListenerPropertiesPropertyToTerraform, false)(struct!.listenerProperties),
+        listener_properties: cdktn.listMapper(ccFirewallListenerPropertyPropertyToTerraform, false)(struct!.listenerProperties),
     }
 }
 
@@ -709,10 +709,10 @@ export function ccFirewallProxySettingsPropertyToHclTerraform(struct?: CcFirewal
     }
     const attrs = {
         listener_properties: {
-            value: cdktn.listMapperHcl(ccFirewallListenerPropertiesPropertyToHclTerraform, false)(struct!.listenerProperties),
+            value: cdktn.listMapperHcl(ccFirewallListenerPropertyPropertyToHclTerraform, false)(struct!.listenerProperties),
             isBlock: true,
             type: "list",
-            storageClassType: "ListenerPropertiesPropertyList",
+            storageClassType: "ListenerPropertyPropertyList",
         },
     };
 
@@ -958,7 +958,7 @@ export class AvailabilityZoneMappingPropertyList extends cdktn.ComplexList {
         return new AvailabilityZoneMappingPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface NatGatewayMappingsProperty {
+export interface NatGatewayMappingProperty {
     /**
     * The unique identifier of a NAT gateway.
     *
@@ -966,7 +966,7 @@ export interface NatGatewayMappingsProperty {
     */
     readonly natGatewayId?: string;
 }
-export class NatGatewayMappingsPropertyOutputReference extends cdktn.ComplexObject {
+export class NatGatewayMappingPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -980,7 +980,7 @@ export class NatGatewayMappingsPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NatGatewayMappingsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NatGatewayMappingProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -993,7 +993,7 @@ export class NatGatewayMappingsPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NatGatewayMappingsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NatGatewayMappingProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1027,8 +1027,8 @@ export class NatGatewayMappingsPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class NatGatewayMappingsPropertyList extends cdktn.ComplexList {
-    public internalValue? : NatGatewayMappingsProperty[] | cdktn.IResolvable
+export class NatGatewayMappingPropertyList extends cdktn.ComplexList {
+    public internalValue? : NatGatewayMappingProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1042,11 +1042,11 @@ export class NatGatewayMappingsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NatGatewayMappingsPropertyOutputReference {
-        return new NatGatewayMappingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NatGatewayMappingPropertyOutputReference {
+        return new NatGatewayMappingPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ListenerPropertiesProperty {
+export interface ListenerPropertyProperty {
     /**
     * The port the proxy listener accepts traffic on.
     *
@@ -1060,7 +1060,7 @@ export interface ListenerPropertiesProperty {
     */
     readonly type?: string;
 }
-export class ListenerPropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class ListenerPropertyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1074,7 +1074,7 @@ export class ListenerPropertiesPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ListenerPropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ListenerPropertyProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1091,7 +1091,7 @@ export class ListenerPropertiesPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ListenerPropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ListenerPropertyProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1143,8 +1143,8 @@ export class ListenerPropertiesPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class ListenerPropertiesPropertyList extends cdktn.ComplexList {
-    public internalValue? : ListenerPropertiesProperty[] | cdktn.IResolvable
+export class ListenerPropertyPropertyList extends cdktn.ComplexList {
+    public internalValue? : ListenerPropertyProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1158,15 +1158,15 @@ export class ListenerPropertiesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ListenerPropertiesPropertyOutputReference {
-        return new ListenerPropertiesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ListenerPropertyPropertyOutputReference {
+        return new ListenerPropertyPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ProxySettingsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall#listener_properties CcFirewall#listener_properties}
     */
-    readonly listenerProperties?: ListenerPropertiesProperty[] | cdktn.IResolvable;
+    readonly listenerProperties?: ListenerPropertyProperty[] | cdktn.IResolvable;
 }
 export class ProxySettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1211,11 +1211,11 @@ export class ProxySettingsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // listener_properties - computed: true, optional: true, required: false
-    private _listenerProperties = new ListenerPropertiesPropertyList(this, "listener_properties", false);
+    private _listenerProperties = new ListenerPropertyPropertyList(this, "listener_properties", false);
     public get listenerProperties() {
         return this._listenerProperties;
     }
-    public putListenerProperties(value: ListenerPropertiesProperty[] | cdktn.IResolvable) {
+    public putListenerProperties(value: ListenerPropertyProperty[] | cdktn.IResolvable) {
         this._listenerProperties.internalValue = value;
     }
     public resetListenerProperties() {

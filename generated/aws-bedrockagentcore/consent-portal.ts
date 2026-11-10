@@ -25,13 +25,13 @@ export interface CcConsentPortalProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_consent_portal#sources CcConsentPortal#sources}
     */
-    readonly sources: CcConsentPortal.SourcesProperty[] | cdktn.IResolvable;
+    readonly sources: CcConsentPortal.ConsentPortalSourceProperty[] | cdktn.IResolvable;
     /**
     * Tags to assign to the consent portal
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_consent_portal#tags CcConsentPortal#tags}
     */
-    readonly tags?: CcConsentPortal.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcConsentPortal.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -177,11 +177,11 @@ export class CcConsentPortal extends cdktn.TerraformResource {
     }
 
     // sources - computed: false, optional: false, required: true
-    private _sources = new CcConsentPortal.SourcesPropertyList(this, "sources", false);
+    private _sources = new CcConsentPortal.ConsentPortalSourcePropertyList(this, "sources", false);
     public get sources() {
         return this._sources;
     }
-    public putSources(value: CcConsentPortal.SourcesProperty[] | cdktn.IResolvable) {
+    public putSources(value: CcConsentPortal.ConsentPortalSourceProperty[] | cdktn.IResolvable) {
         this._sources.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -195,11 +195,11 @@ export class CcConsentPortal extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcConsentPortal.TagsPropertyList(this, "tags", false);
+    private _tags = new CcConsentPortal.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcConsentPortal.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcConsentPortal.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -225,8 +225,8 @@ export class CcConsentPortal extends cdktn.TerraformResource {
             execution_role_arn: cdktn.stringToTerraform(this._executionRoleArn),
             idp_config: ccConsentPortalIdpConfigPropertyToTerraform(this._idpConfig.internalValue),
             name: cdktn.stringToTerraform(this._name),
-            sources: cdktn.listMapper(ccConsentPortalSourcesPropertyToTerraform, false)(this._sources.internalValue),
-            tags: cdktn.listMapper(ccConsentPortalTagsPropertyToTerraform, false)(this._tags.internalValue),
+            sources: cdktn.listMapper(ccConsentPortalConsentPortalSourcePropertyToTerraform, false)(this._sources.internalValue),
+            tags: cdktn.listMapper(ccConsentPortalTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -257,16 +257,16 @@ export class CcConsentPortal extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             sources: {
-                value: cdktn.listMapperHcl(ccConsentPortalSourcesPropertyToHclTerraform, false)(this._sources.internalValue),
+                value: cdktn.listMapperHcl(ccConsentPortalConsentPortalSourcePropertyToHclTerraform, false)(this._sources.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcConsentPortal.SourcesPropertyList",
+                storageClassType: "CcConsentPortal.ConsentPortalSourcePropertyList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccConsentPortalTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccConsentPortalTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcConsentPortal.TagsPropertyList",
+                storageClassType: "CcConsentPortal.TagPropertyList",
             },
         };
 
@@ -319,7 +319,7 @@ export function ccConsentPortalIdpConfigPropertyToHclTerraform(struct?: CcConsen
 }
 
 
-export function ccConsentPortalSourcesPropertyToTerraform(struct?: CcConsentPortal.SourcesProperty | cdktn.IResolvable): any {
+export function ccConsentPortalConsentPortalSourcePropertyToTerraform(struct?: CcConsentPortal.ConsentPortalSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -331,7 +331,7 @@ export function ccConsentPortalSourcesPropertyToTerraform(struct?: CcConsentPort
 }
 
 
-export function ccConsentPortalSourcesPropertyToHclTerraform(struct?: CcConsentPortal.SourcesProperty | cdktn.IResolvable): any {
+export function ccConsentPortalConsentPortalSourcePropertyToHclTerraform(struct?: CcConsentPortal.ConsentPortalSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -356,7 +356,7 @@ export function ccConsentPortalSourcesPropertyToHclTerraform(struct?: CcConsentP
 }
 
 
-export function ccConsentPortalTagsPropertyToTerraform(struct?: CcConsentPortal.TagsProperty | cdktn.IResolvable): any {
+export function ccConsentPortalTagPropertyToTerraform(struct?: CcConsentPortal.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -368,7 +368,7 @@ export function ccConsentPortalTagsPropertyToTerraform(struct?: CcConsentPortal.
 }
 
 
-export function ccConsentPortalTagsPropertyToHclTerraform(struct?: CcConsentPortal.TagsProperty | cdktn.IResolvable): any {
+export function ccConsentPortalTagPropertyToHclTerraform(struct?: CcConsentPortal.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -506,7 +506,7 @@ export class IdpConfigPropertyOutputReference extends cdktn.ComplexObject {
         return this._scopes;
     }
 }
-export interface SourcesProperty {
+export interface ConsentPortalSourceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_consent_portal#identifier CcConsentPortal#identifier}
     */
@@ -516,7 +516,7 @@ export interface SourcesProperty {
     */
     readonly type: string;
 }
-export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
+export class ConsentPortalSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -530,7 +530,7 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SourcesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConsentPortalSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -547,7 +547,7 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConsentPortalSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -593,8 +593,8 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SourcesPropertyList extends cdktn.ComplexList {
-    public internalValue? : SourcesProperty[] | cdktn.IResolvable
+export class ConsentPortalSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : ConsentPortalSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -608,11 +608,11 @@ export class SourcesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SourcesPropertyOutputReference {
-        return new SourcesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ConsentPortalSourcePropertyOutputReference {
+        return new ConsentPortalSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_consent_portal#key CcConsentPortal#key}
     */
@@ -622,7 +622,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -636,7 +636,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -653,7 +653,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -705,8 +705,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -720,8 +720,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

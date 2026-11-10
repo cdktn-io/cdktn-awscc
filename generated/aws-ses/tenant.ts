@@ -23,7 +23,7 @@ export interface CcTenantProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ses_tenant#suppression_attributes CcTenant#suppression_attributes}
     */
-    readonly suppressionAttributes?: CcTenant.SuppressionAttributesProperty;
+    readonly suppressionAttributes?: CcTenant.TenantSuppressionAttributesProperty;
     /**
     * The tags (keys and values) associated with the tenant.
     *
@@ -142,11 +142,11 @@ export class CcTenant extends cdktn.TerraformResource {
     }
 
     // suppression_attributes - computed: true, optional: true, required: false
-    private _suppressionAttributes = new CcTenant.SuppressionAttributesPropertyOutputReference(this, "suppression_attributes");
+    private _suppressionAttributes = new CcTenant.TenantSuppressionAttributesPropertyOutputReference(this, "suppression_attributes");
     public get suppressionAttributes() {
         return this._suppressionAttributes;
     }
-    public putSuppressionAttributes(value: CcTenant.SuppressionAttributesProperty) {
+    public putSuppressionAttributes(value: CcTenant.TenantSuppressionAttributesProperty) {
         this._suppressionAttributes.internalValue = value;
     }
     public resetSuppressionAttributes() {
@@ -194,7 +194,7 @@ export class CcTenant extends cdktn.TerraformResource {
         return {
             reputation_entity: ccTenantReputationEntityPropertyToTerraform(this._reputationEntity.internalValue),
             resource_associations: cdktn.listMapper(ccTenantResourceAssociationPropertyToTerraform, false)(this._resourceAssociations.internalValue),
-            suppression_attributes: ccTenantSuppressionAttributesPropertyToTerraform(this._suppressionAttributes.internalValue),
+            suppression_attributes: ccTenantTenantSuppressionAttributesPropertyToTerraform(this._suppressionAttributes.internalValue),
             tags: cdktn.listMapper(ccTenantTagPropertyToTerraform, false)(this._tags.internalValue),
             tenant_name: cdktn.stringToTerraform(this._tenantName),
         };
@@ -215,10 +215,10 @@ export class CcTenant extends cdktn.TerraformResource {
                 storageClassType: "CcTenant.ResourceAssociationPropertyList",
             },
             suppression_attributes: {
-                value: ccTenantSuppressionAttributesPropertyToHclTerraform(this._suppressionAttributes.internalValue),
+                value: ccTenantTenantSuppressionAttributesPropertyToHclTerraform(this._suppressionAttributes.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcTenant.SuppressionAttributesProperty",
+                storageClassType: "CcTenant.TenantSuppressionAttributesProperty",
             },
             tags: {
                 value: cdktn.listMapperHcl(ccTenantTagPropertyToHclTerraform, false)(this._tags.internalValue),
@@ -239,7 +239,7 @@ export class CcTenant extends cdktn.TerraformResource {
     }
 }
 
-export function ccTenantPolicyPropertyToTerraform(struct?: CcTenant.PolicyProperty | cdktn.IResolvable): any {
+export function ccTenantReputationPolicyPropertyToTerraform(struct?: CcTenant.ReputationPolicyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -250,7 +250,7 @@ export function ccTenantPolicyPropertyToTerraform(struct?: CcTenant.PolicyProper
 }
 
 
-export function ccTenantPolicyPropertyToHclTerraform(struct?: CcTenant.PolicyProperty | cdktn.IResolvable): any {
+export function ccTenantReputationPolicyPropertyToHclTerraform(struct?: CcTenant.ReputationPolicyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -275,7 +275,7 @@ export function ccTenantReputationEntityPropertyToTerraform(struct?: CcTenant.Re
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        policy: ccTenantPolicyPropertyToTerraform(struct!.policy),
+        policy: ccTenantReputationPolicyPropertyToTerraform(struct!.policy),
     }
 }
 
@@ -287,10 +287,10 @@ export function ccTenantReputationEntityPropertyToHclTerraform(struct?: CcTenant
     }
     const attrs = {
         policy: {
-            value: ccTenantPolicyPropertyToHclTerraform(struct!.policy),
+            value: ccTenantReputationPolicyPropertyToHclTerraform(struct!.policy),
             isBlock: true,
             type: "struct",
-            storageClassType: "PolicyProperty",
+            storageClassType: "ReputationPolicyProperty",
         },
     };
 
@@ -329,7 +329,7 @@ export function ccTenantResourceAssociationPropertyToHclTerraform(struct?: CcTen
 }
 
 
-export function ccTenantSuppressionAttributesPropertyToTerraform(struct?: CcTenant.SuppressionAttributesProperty | cdktn.IResolvable): any {
+export function ccTenantTenantSuppressionAttributesPropertyToTerraform(struct?: CcTenant.TenantSuppressionAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -341,7 +341,7 @@ export function ccTenantSuppressionAttributesPropertyToTerraform(struct?: CcTena
 }
 
 
-export function ccTenantSuppressionAttributesPropertyToHclTerraform(struct?: CcTenant.SuppressionAttributesProperty | cdktn.IResolvable): any {
+export function ccTenantTenantSuppressionAttributesPropertyToHclTerraform(struct?: CcTenant.TenantSuppressionAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -404,7 +404,7 @@ export function ccTenantTagPropertyToHclTerraform(struct?: CcTenant.TagProperty 
 
 
 export namespace CcTenant {
-export interface PolicyProperty {
+export interface ReputationPolicyProperty {
     /**
     * The ARN of an SES-managed reputation policy.
     *
@@ -412,7 +412,7 @@ export interface PolicyProperty {
     */
     readonly reputationEntityPolicy?: string;
 }
-export class PolicyPropertyOutputReference extends cdktn.ComplexObject {
+export class ReputationPolicyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -424,7 +424,7 @@ export class PolicyPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): PolicyProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ReputationPolicyProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -437,7 +437,7 @@ export class PolicyPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PolicyProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ReputationPolicyProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -476,7 +476,7 @@ export interface ReputationEntityProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ses_tenant#policy CcTenant#policy}
     */
-    readonly policy?: PolicyProperty;
+    readonly policy?: ReputationPolicyProperty;
 }
 export class ReputationEntityPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -521,11 +521,11 @@ export class ReputationEntityPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // policy - computed: true, optional: true, required: false
-    private _policy = new PolicyPropertyOutputReference(this, "policy");
+    private _policy = new ReputationPolicyPropertyOutputReference(this, "policy");
     public get policy() {
         return this._policy;
     }
-    public putPolicy(value: PolicyProperty) {
+    public putPolicy(value: ReputationPolicyProperty) {
         this._policy.internalValue = value;
     }
     public resetPolicy() {
@@ -624,7 +624,7 @@ export class ResourceAssociationPropertyList extends cdktn.ComplexList {
         return new ResourceAssociationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SuppressionAttributesProperty {
+export interface TenantSuppressionAttributesProperty {
     /**
     * The reasons that cause messages to be added to the suppression list.
     *
@@ -638,7 +638,7 @@ export interface SuppressionAttributesProperty {
     */
     readonly suppressionScope?: string;
 }
-export class SuppressionAttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class TenantSuppressionAttributesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -650,7 +650,7 @@ export class SuppressionAttributesPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SuppressionAttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TenantSuppressionAttributesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -667,7 +667,7 @@ export class SuppressionAttributesPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SuppressionAttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TenantSuppressionAttributesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

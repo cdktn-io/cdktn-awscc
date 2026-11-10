@@ -13,13 +13,13 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   attribute or dotted path), `ref`, and `coercions`; plus `overrides` for override types in that module.
 - `ref` is `{status: "resolved", attributes: [...], composite, source}` from the identifier the spec records for
   `{ Ref }` (`source: "cfnRefIdentifier"`, else the Cloud Control `primaryIdentifier` it defaults to; the two differ
-  for ~57 types, e.g. `EC2::EIP`, `ApiGateway::Resource`). `composite` means CFN joins the ordered parts with `|`.
+  for 42 of the 57 types that record one, e.g. `EC2::EIP`, `ApiGateway::Resource`). `composite` means CFN joins the ordered parts with `|`.
   `{status: "unresolved", reason}` when the spec has no identifier or the awscc schema has no matching attribute.
   Unresolved is never guessed. In particular a CFN `Id` maps to awscc's renamed `<resource>_id` (`security_group_id`),
   never to awscc's own `id`, which is the Cloud Control identifier (already `|`-joined for composites); this
   applies to the `properties` and `attributes` maps too. The one exception is a resource whose spec
   `primaryIdentifier` is exactly `[Id]` with no `<resource>_id`: there `id` is the same value, so Ref and `GetAtt Id`
-  use it (`Glue::Connection`). Irregular tf names (`CodePipeline::CustomActionType` `Provider` -> `provider_name`) are
+  use it (`IoTEvents::AlarmModel`). Irregular tf names (`CodePipeline::CustomActionType` `Provider` -> `provider_name`) are
   resolved by a curated entry in `overrides.json` `refs`.
   `{status: "conditional", reason: "optional-part-in-cfn-ref", attributes, optionalParts}` when the spec's
   `cfnRefIdentifier` is composite and names an optional CFN property: CloudFormation may omit that part

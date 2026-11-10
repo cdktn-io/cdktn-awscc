@@ -23,13 +23,13 @@ export interface CcCallAnalyticsCategoryProps extends cdktn.TerraformMetaArgumen
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#rules CcCallAnalyticsCategory#rules}
     */
-    readonly rules: CcCallAnalyticsCategory.RulesProperty[] | cdktn.IResolvable;
+    readonly rules: CcCallAnalyticsCategory.RuleProperty[] | cdktn.IResolvable;
     /**
     * Tags associated with the Call Analytics category.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#tags CcCallAnalyticsCategory#tags}
     */
-    readonly tags?: CcCallAnalyticsCategory.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcCallAnalyticsCategory.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -142,11 +142,11 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
     }
 
     // rules - computed: false, optional: false, required: true
-    private _rules = new CcCallAnalyticsCategory.RulesPropertyList(this, "rules", false);
+    private _rules = new CcCallAnalyticsCategory.RulePropertyList(this, "rules", false);
     public get rules() {
         return this._rules;
     }
-    public putRules(value: CcCallAnalyticsCategory.RulesProperty[] | cdktn.IResolvable) {
+    public putRules(value: CcCallAnalyticsCategory.RuleProperty[] | cdktn.IResolvable) {
         this._rules.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -155,11 +155,11 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcCallAnalyticsCategory.TagsPropertyList(this, "tags", false);
+    private _tags = new CcCallAnalyticsCategory.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcCallAnalyticsCategory.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcCallAnalyticsCategory.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -178,8 +178,8 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
         return {
             category_name: cdktn.stringToTerraform(this._categoryName),
             input_type: cdktn.stringToTerraform(this._inputType),
-            rules: cdktn.listMapper(ccCallAnalyticsCategoryRulesPropertyToTerraform, false)(this._rules.internalValue),
-            tags: cdktn.listMapper(ccCallAnalyticsCategoryTagsPropertyToTerraform, false)(this._tags.internalValue),
+            rules: cdktn.listMapper(ccCallAnalyticsCategoryRulePropertyToTerraform, false)(this._rules.internalValue),
+            tags: cdktn.listMapper(ccCallAnalyticsCategoryTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -198,16 +198,16 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             rules: {
-                value: cdktn.listMapperHcl(ccCallAnalyticsCategoryRulesPropertyToHclTerraform, false)(this._rules.internalValue),
+                value: cdktn.listMapperHcl(ccCallAnalyticsCategoryRulePropertyToHclTerraform, false)(this._rules.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcCallAnalyticsCategory.RulesPropertyList",
+                storageClassType: "CcCallAnalyticsCategory.RulePropertyList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccCallAnalyticsCategoryTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccCallAnalyticsCategoryTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcCallAnalyticsCategory.TagsPropertyList",
+                storageClassType: "CcCallAnalyticsCategory.TagPropertyList",
             },
         };
 
@@ -216,7 +216,7 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
     }
 }
 
-export function ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangePropertyToTerraform(struct?: CcCallAnalyticsCategory.RulesInterruptionFilterAbsoluteTimeRangeProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryAbsoluteTimeRangePropertyToTerraform(struct?: CcCallAnalyticsCategory.AbsoluteTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -230,7 +230,7 @@ export function ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangeP
 }
 
 
-export function ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangePropertyToHclTerraform(struct?: CcCallAnalyticsCategory.RulesInterruptionFilterAbsoluteTimeRangeProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryAbsoluteTimeRangePropertyToHclTerraform(struct?: CcCallAnalyticsCategory.AbsoluteTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -267,7 +267,7 @@ export function ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangeP
 }
 
 
-export function ccCallAnalyticsCategoryRulesInterruptionFilterRelativeTimeRangePropertyToTerraform(struct?: CcCallAnalyticsCategory.RulesInterruptionFilterRelativeTimeRangeProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryRelativeTimeRangePropertyToTerraform(struct?: CcCallAnalyticsCategory.RelativeTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -281,7 +281,7 @@ export function ccCallAnalyticsCategoryRulesInterruptionFilterRelativeTimeRangeP
 }
 
 
-export function ccCallAnalyticsCategoryRulesInterruptionFilterRelativeTimeRangePropertyToHclTerraform(struct?: CcCallAnalyticsCategory.RulesInterruptionFilterRelativeTimeRangeProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryRelativeTimeRangePropertyToHclTerraform(struct?: CcCallAnalyticsCategory.RelativeTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -324,10 +324,10 @@ export function ccCallAnalyticsCategoryInterruptionFilterPropertyToTerraform(str
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        absolute_time_range: ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangePropertyToTerraform(struct!.absoluteTimeRange),
+        absolute_time_range: ccCallAnalyticsCategoryAbsoluteTimeRangePropertyToTerraform(struct!.absoluteTimeRange),
         negate: cdktn.booleanToTerraform(struct!.negate),
         participant_role: cdktn.stringToTerraform(struct!.participantRole),
-        relative_time_range: ccCallAnalyticsCategoryRulesInterruptionFilterRelativeTimeRangePropertyToTerraform(struct!.relativeTimeRange),
+        relative_time_range: ccCallAnalyticsCategoryRelativeTimeRangePropertyToTerraform(struct!.relativeTimeRange),
         threshold: cdktn.numberToTerraform(struct!.threshold),
     }
 }
@@ -340,10 +340,10 @@ export function ccCallAnalyticsCategoryInterruptionFilterPropertyToHclTerraform(
     }
     const attrs = {
         absolute_time_range: {
-            value: ccCallAnalyticsCategoryRulesInterruptionFilterAbsoluteTimeRangePropertyToHclTerraform(struct!.absoluteTimeRange),
+            value: ccCallAnalyticsCategoryAbsoluteTimeRangePropertyToHclTerraform(struct!.absoluteTimeRange),
             isBlock: true,
             type: "struct",
-            storageClassType: "RulesInterruptionFilterAbsoluteTimeRangeProperty",
+            storageClassType: "AbsoluteTimeRangeProperty",
         },
         negate: {
             value: cdktn.booleanToHclTerraform(struct!.negate),
@@ -358,10 +358,10 @@ export function ccCallAnalyticsCategoryInterruptionFilterPropertyToHclTerraform(
             storageClassType: "string",
         },
         relative_time_range: {
-            value: ccCallAnalyticsCategoryRulesInterruptionFilterRelativeTimeRangePropertyToHclTerraform(struct!.relativeTimeRange),
+            value: ccCallAnalyticsCategoryRelativeTimeRangePropertyToHclTerraform(struct!.relativeTimeRange),
             isBlock: true,
             type: "struct",
-            storageClassType: "RulesInterruptionFilterRelativeTimeRangeProperty",
+            storageClassType: "RelativeTimeRangeProperty",
         },
         threshold: {
             value: cdktn.numberToHclTerraform(struct!.threshold),
@@ -856,7 +856,7 @@ export function ccCallAnalyticsCategoryTranscriptFilterPropertyToHclTerraform(st
 }
 
 
-export function ccCallAnalyticsCategoryRulesPropertyToTerraform(struct?: CcCallAnalyticsCategory.RulesProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryRulePropertyToTerraform(struct?: CcCallAnalyticsCategory.RuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -870,7 +870,7 @@ export function ccCallAnalyticsCategoryRulesPropertyToTerraform(struct?: CcCallA
 }
 
 
-export function ccCallAnalyticsCategoryRulesPropertyToHclTerraform(struct?: CcCallAnalyticsCategory.RulesProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryRulePropertyToHclTerraform(struct?: CcCallAnalyticsCategory.RuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -907,7 +907,7 @@ export function ccCallAnalyticsCategoryRulesPropertyToHclTerraform(struct?: CcCa
 }
 
 
-export function ccCallAnalyticsCategoryTagsPropertyToTerraform(struct?: CcCallAnalyticsCategory.TagsProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryTagPropertyToTerraform(struct?: CcCallAnalyticsCategory.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -919,7 +919,7 @@ export function ccCallAnalyticsCategoryTagsPropertyToTerraform(struct?: CcCallAn
 }
 
 
-export function ccCallAnalyticsCategoryTagsPropertyToHclTerraform(struct?: CcCallAnalyticsCategory.TagsProperty | cdktn.IResolvable): any {
+export function ccCallAnalyticsCategoryTagPropertyToHclTerraform(struct?: CcCallAnalyticsCategory.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -945,7 +945,7 @@ export function ccCallAnalyticsCategoryTagsPropertyToHclTerraform(struct?: CcCal
 
 
 export namespace CcCallAnalyticsCategory {
-export interface RulesInterruptionFilterAbsoluteTimeRangeProperty {
+export interface AbsoluteTimeRangeProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
     */
@@ -963,7 +963,7 @@ export interface RulesInterruptionFilterAbsoluteTimeRangeProperty {
     */
     readonly startTime?: number;
 }
-export class RulesInterruptionFilterAbsoluteTimeRangePropertyOutputReference extends cdktn.ComplexObject {
+export class AbsoluteTimeRangePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -975,7 +975,7 @@ export class RulesInterruptionFilterAbsoluteTimeRangePropertyOutputReference ext
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RulesInterruptionFilterAbsoluteTimeRangeProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AbsoluteTimeRangeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1000,7 +1000,7 @@ export class RulesInterruptionFilterAbsoluteTimeRangePropertyOutputReference ext
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RulesInterruptionFilterAbsoluteTimeRangeProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AbsoluteTimeRangeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1087,7 +1087,7 @@ export class RulesInterruptionFilterAbsoluteTimeRangePropertyOutputReference ext
         return this._startTime;
     }
 }
-export interface RulesInterruptionFilterRelativeTimeRangeProperty {
+export interface RelativeTimeRangeProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
     */
@@ -1105,7 +1105,7 @@ export interface RulesInterruptionFilterRelativeTimeRangeProperty {
     */
     readonly startPercentage?: number;
 }
-export class RulesInterruptionFilterRelativeTimeRangePropertyOutputReference extends cdktn.ComplexObject {
+export class RelativeTimeRangePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1117,7 +1117,7 @@ export class RulesInterruptionFilterRelativeTimeRangePropertyOutputReference ext
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RulesInterruptionFilterRelativeTimeRangeProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RelativeTimeRangeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1142,7 +1142,7 @@ export class RulesInterruptionFilterRelativeTimeRangePropertyOutputReference ext
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RulesInterruptionFilterRelativeTimeRangeProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RelativeTimeRangeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1233,7 +1233,7 @@ export interface InterruptionFilterProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
     */
-    readonly absoluteTimeRange?: RulesInterruptionFilterAbsoluteTimeRangeProperty;
+    readonly absoluteTimeRange?: AbsoluteTimeRangeProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
     */
@@ -1245,7 +1245,7 @@ export interface InterruptionFilterProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
     */
-    readonly relativeTimeRange?: RulesInterruptionFilterRelativeTimeRangeProperty;
+    readonly relativeTimeRange?: RelativeTimeRangeProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#threshold CcCallAnalyticsCategory#threshold}
     */
@@ -1318,11 +1318,11 @@ export class InterruptionFilterPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // absolute_time_range - computed: true, optional: true, required: false
-    private _absoluteTimeRange = new RulesInterruptionFilterAbsoluteTimeRangePropertyOutputReference(this, "absolute_time_range");
+    private _absoluteTimeRange = new AbsoluteTimeRangePropertyOutputReference(this, "absolute_time_range");
     public get absoluteTimeRange() {
         return this._absoluteTimeRange;
     }
-    public putAbsoluteTimeRange(value: RulesInterruptionFilterAbsoluteTimeRangeProperty) {
+    public putAbsoluteTimeRange(value: AbsoluteTimeRangeProperty) {
         this._absoluteTimeRange.internalValue = value;
     }
     public resetAbsoluteTimeRange() {
@@ -1366,11 +1366,11 @@ export class InterruptionFilterPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // relative_time_range - computed: true, optional: true, required: false
-    private _relativeTimeRange = new RulesInterruptionFilterRelativeTimeRangePropertyOutputReference(this, "relative_time_range");
+    private _relativeTimeRange = new RelativeTimeRangePropertyOutputReference(this, "relative_time_range");
     public get relativeTimeRange() {
         return this._relativeTimeRange;
     }
-    public putRelativeTimeRange(value: RulesInterruptionFilterRelativeTimeRangeProperty) {
+    public putRelativeTimeRange(value: RelativeTimeRangeProperty) {
         this._relativeTimeRange.internalValue = value;
     }
     public resetRelativeTimeRange() {
@@ -2753,7 +2753,7 @@ export class TranscriptFilterPropertyOutputReference extends cdktn.ComplexObject
         return this._transcriptFilterType;
     }
 }
-export interface RulesProperty {
+export interface RuleProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#interruption_filter CcCallAnalyticsCategory#interruption_filter}
     */
@@ -2771,7 +2771,7 @@ export interface RulesProperty {
     */
     readonly transcriptFilter?: TranscriptFilterProperty;
 }
-export class RulesPropertyOutputReference extends cdktn.ComplexObject {
+export class RulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2785,7 +2785,7 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2810,7 +2810,7 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2898,8 +2898,8 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class RulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : RulesProperty[] | cdktn.IResolvable
+export class RulePropertyList extends cdktn.ComplexList {
+    public internalValue? : RuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2913,11 +2913,11 @@ export class RulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RulesPropertyOutputReference {
-        return new RulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RulePropertyOutputReference {
+        return new RulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#key CcCallAnalyticsCategory#key}
     */
@@ -2927,7 +2927,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2941,7 +2941,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2958,7 +2958,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3010,8 +3010,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3025,8 +3025,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

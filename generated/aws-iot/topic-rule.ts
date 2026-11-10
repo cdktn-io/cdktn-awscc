@@ -859,7 +859,7 @@ export function ccTopicRuleHttpActionPropertyToHclTerraform(struct?: CcTopicRule
 }
 
 
-export function ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToTerraform(struct?: CcTopicRule.TopicRulePayloadActionsInfluxDbBatchConfigProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDBBatchConfigPropertyToTerraform(struct?: CcTopicRule.InfluxDBBatchConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -873,7 +873,7 @@ export function ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToT
 }
 
 
-export function ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToHclTerraform(struct?: CcTopicRule.TopicRulePayloadActionsInfluxDbBatchConfigProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDBBatchConfigPropertyToHclTerraform(struct?: CcTopicRule.InfluxDBBatchConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -910,13 +910,13 @@ export function ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToH
 }
 
 
-export function ccTopicRuleTopicRulePayloadActionsInfluxDbPropertyToTerraform(struct?: CcTopicRule.TopicRulePayloadActionsInfluxDbProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDBActionPropertyToTerraform(struct?: CcTopicRule.InfluxDBActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        batch_config: ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToTerraform(struct!.batchConfig),
+        batch_config: ccTopicRuleInfluxDBBatchConfigPropertyToTerraform(struct!.batchConfig),
         database_name: cdktn.stringToTerraform(struct!.databaseName),
         destination_arn: cdktn.stringToTerraform(struct!.destinationArn),
         organization: cdktn.stringToTerraform(struct!.organization),
@@ -928,17 +928,17 @@ export function ccTopicRuleTopicRulePayloadActionsInfluxDbPropertyToTerraform(st
 }
 
 
-export function ccTopicRuleTopicRulePayloadActionsInfluxDbPropertyToHclTerraform(struct?: CcTopicRule.TopicRulePayloadActionsInfluxDbProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDBActionPropertyToHclTerraform(struct?: CcTopicRule.InfluxDBActionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         batch_config: {
-            value: ccTopicRuleTopicRulePayloadActionsInfluxDbBatchConfigPropertyToHclTerraform(struct!.batchConfig),
+            value: ccTopicRuleInfluxDBBatchConfigPropertyToHclTerraform(struct!.batchConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "TopicRulePayloadActionsInfluxDbBatchConfigProperty",
+            storageClassType: "InfluxDBBatchConfigProperty",
         },
         database_name: {
             value: cdktn.stringToHclTerraform(struct!.databaseName),
@@ -2129,7 +2129,7 @@ export function ccTopicRuleActionPropertyToTerraform(struct?: CcTopicRule.Action
         elasticsearch: ccTopicRuleElasticsearchActionPropertyToTerraform(struct!.elasticsearch),
         firehose: ccTopicRuleFirehoseActionPropertyToTerraform(struct!.firehose),
         http: ccTopicRuleHttpActionPropertyToTerraform(struct!.http),
-        influx_db: ccTopicRuleTopicRulePayloadActionsInfluxDbPropertyToTerraform(struct!.influxDb),
+        influx_db: ccTopicRuleInfluxDBActionPropertyToTerraform(struct!.influxDb),
         iot_analytics: ccTopicRuleIotAnalyticsActionPropertyToTerraform(struct!.iotAnalytics),
         iot_events: ccTopicRuleIotEventsActionPropertyToTerraform(struct!.iotEvents),
         iot_site_wise: ccTopicRuleIotSiteWiseActionPropertyToTerraform(struct!.iotSiteWise),
@@ -2203,10 +2203,10 @@ export function ccTopicRuleActionPropertyToHclTerraform(struct?: CcTopicRule.Act
             storageClassType: "HttpActionProperty",
         },
         influx_db: {
-            value: ccTopicRuleTopicRulePayloadActionsInfluxDbPropertyToHclTerraform(struct!.influxDb),
+            value: ccTopicRuleInfluxDBActionPropertyToHclTerraform(struct!.influxDb),
             isBlock: true,
             type: "struct",
-            storageClassType: "TopicRulePayloadActionsInfluxDbProperty",
+            storageClassType: "InfluxDBActionProperty",
         },
         iot_analytics: {
             value: ccTopicRuleIotAnalyticsActionPropertyToHclTerraform(struct!.iotAnalytics),
@@ -2999,7 +2999,7 @@ export function ccTopicRuleTopicRulePayloadErrorActionInfluxDbBatchConfigPropert
 }
 
 
-export function ccTopicRuleTopicRulePayloadErrorActionInfluxDbPropertyToTerraform(struct?: CcTopicRule.TopicRulePayloadErrorActionInfluxDbProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDbPropertyToTerraform(struct?: CcTopicRule.InfluxDbProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -3017,7 +3017,7 @@ export function ccTopicRuleTopicRulePayloadErrorActionInfluxDbPropertyToTerrafor
 }
 
 
-export function ccTopicRuleTopicRulePayloadErrorActionInfluxDbPropertyToHclTerraform(struct?: CcTopicRule.TopicRulePayloadErrorActionInfluxDbProperty | cdktn.IResolvable): any {
+export function ccTopicRuleInfluxDbPropertyToHclTerraform(struct?: CcTopicRule.InfluxDbProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4218,7 +4218,7 @@ export function ccTopicRuleErrorActionPropertyToTerraform(struct?: CcTopicRule.E
         elasticsearch: ccTopicRuleElasticsearchPropertyToTerraform(struct!.elasticsearch),
         firehose: ccTopicRuleFirehosePropertyToTerraform(struct!.firehose),
         http: ccTopicRuleHttpPropertyToTerraform(struct!.http),
-        influx_db: ccTopicRuleTopicRulePayloadErrorActionInfluxDbPropertyToTerraform(struct!.influxDb),
+        influx_db: ccTopicRuleInfluxDbPropertyToTerraform(struct!.influxDb),
         iot_analytics: ccTopicRuleIotAnalyticsPropertyToTerraform(struct!.iotAnalytics),
         iot_events: ccTopicRuleIotEventsPropertyToTerraform(struct!.iotEvents),
         iot_site_wise: ccTopicRuleIotSiteWisePropertyToTerraform(struct!.iotSiteWise),
@@ -4292,10 +4292,10 @@ export function ccTopicRuleErrorActionPropertyToHclTerraform(struct?: CcTopicRul
             storageClassType: "HttpProperty",
         },
         influx_db: {
-            value: ccTopicRuleTopicRulePayloadErrorActionInfluxDbPropertyToHclTerraform(struct!.influxDb),
+            value: ccTopicRuleInfluxDbPropertyToHclTerraform(struct!.influxDb),
             isBlock: true,
             type: "struct",
-            storageClassType: "TopicRulePayloadErrorActionInfluxDbProperty",
+            storageClassType: "InfluxDbProperty",
         },
         iot_analytics: {
             value: ccTopicRuleIotAnalyticsPropertyToHclTerraform(struct!.iotAnalytics),
@@ -6385,7 +6385,7 @@ export class HttpActionPropertyOutputReference extends cdktn.ComplexObject {
         return this._url;
     }
 }
-export interface TopicRulePayloadActionsInfluxDbBatchConfigProperty {
+export interface InfluxDBBatchConfigProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#batch_across_topics CcTopicRule#batch_across_topics}
     */
@@ -6403,7 +6403,7 @@ export interface TopicRulePayloadActionsInfluxDbBatchConfigProperty {
     */
     readonly maxBatchSizeBytes?: number;
 }
-export class TopicRulePayloadActionsInfluxDbBatchConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class InfluxDBBatchConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6415,7 +6415,7 @@ export class TopicRulePayloadActionsInfluxDbBatchConfigPropertyOutputReference e
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TopicRulePayloadActionsInfluxDbBatchConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InfluxDBBatchConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6440,7 +6440,7 @@ export class TopicRulePayloadActionsInfluxDbBatchConfigPropertyOutputReference e
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TopicRulePayloadActionsInfluxDbBatchConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InfluxDBBatchConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6527,11 +6527,11 @@ export class TopicRulePayloadActionsInfluxDbBatchConfigPropertyOutputReference e
         return this._maxBatchSizeBytes;
     }
 }
-export interface TopicRulePayloadActionsInfluxDbProperty {
+export interface InfluxDBActionProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#batch_config CcTopicRule#batch_config}
     */
-    readonly batchConfig?: TopicRulePayloadActionsInfluxDbBatchConfigProperty;
+    readonly batchConfig?: InfluxDBBatchConfigProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#database_name CcTopicRule#database_name}
     */
@@ -6561,7 +6561,7 @@ export interface TopicRulePayloadActionsInfluxDbProperty {
     */
     readonly timestampUnit?: string;
 }
-export class TopicRulePayloadActionsInfluxDbPropertyOutputReference extends cdktn.ComplexObject {
+export class InfluxDBActionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6573,7 +6573,7 @@ export class TopicRulePayloadActionsInfluxDbPropertyOutputReference extends cdkt
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TopicRulePayloadActionsInfluxDbProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InfluxDBActionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6614,7 +6614,7 @@ export class TopicRulePayloadActionsInfluxDbPropertyOutputReference extends cdkt
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TopicRulePayloadActionsInfluxDbProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InfluxDBActionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6646,11 +6646,11 @@ export class TopicRulePayloadActionsInfluxDbPropertyOutputReference extends cdkt
     }
 
     // batch_config - computed: true, optional: true, required: false
-    private _batchConfig = new TopicRulePayloadActionsInfluxDbBatchConfigPropertyOutputReference(this, "batch_config");
+    private _batchConfig = new InfluxDBBatchConfigPropertyOutputReference(this, "batch_config");
     public get batchConfig() {
         return this._batchConfig;
     }
-    public putBatchConfig(value: TopicRulePayloadActionsInfluxDbBatchConfigProperty) {
+    public putBatchConfig(value: InfluxDBBatchConfigProperty) {
         this._batchConfig.internalValue = value;
     }
     public resetBatchConfig() {
@@ -9966,7 +9966,7 @@ export interface ActionProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#influx_db CcTopicRule#influx_db}
     */
-    readonly influxDb?: TopicRulePayloadActionsInfluxDbProperty;
+    readonly influxDb?: InfluxDBActionProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#iot_analytics CcTopicRule#iot_analytics}
     */
@@ -10329,11 +10329,11 @@ export class ActionPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // influx_db - computed: true, optional: true, required: false
-    private _influxDb = new TopicRulePayloadActionsInfluxDbPropertyOutputReference(this, "influx_db");
+    private _influxDb = new InfluxDBActionPropertyOutputReference(this, "influx_db");
     public get influxDb() {
         return this._influxDb;
     }
-    public putInfluxDb(value: TopicRulePayloadActionsInfluxDbProperty) {
+    public putInfluxDb(value: InfluxDBActionProperty) {
         this._influxDb.internalValue = value;
     }
     public resetInfluxDb() {
@@ -12549,7 +12549,7 @@ export class TopicRulePayloadErrorActionInfluxDbBatchConfigPropertyOutputReferen
         return this._maxBatchSizeBytes;
     }
 }
-export interface TopicRulePayloadErrorActionInfluxDbProperty {
+export interface InfluxDbProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#batch_config CcTopicRule#batch_config}
     */
@@ -12583,7 +12583,7 @@ export interface TopicRulePayloadErrorActionInfluxDbProperty {
     */
     readonly timestampUnit?: string;
 }
-export class TopicRulePayloadErrorActionInfluxDbPropertyOutputReference extends cdktn.ComplexObject {
+export class InfluxDbPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -12595,7 +12595,7 @@ export class TopicRulePayloadErrorActionInfluxDbPropertyOutputReference extends 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TopicRulePayloadErrorActionInfluxDbProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InfluxDbProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -12636,7 +12636,7 @@ export class TopicRulePayloadErrorActionInfluxDbPropertyOutputReference extends 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TopicRulePayloadErrorActionInfluxDbProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InfluxDbProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -15988,7 +15988,7 @@ export interface ErrorActionProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#influx_db CcTopicRule#influx_db}
     */
-    readonly influxDb?: TopicRulePayloadErrorActionInfluxDbProperty;
+    readonly influxDb?: InfluxDbProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#iot_analytics CcTopicRule#iot_analytics}
     */
@@ -16349,11 +16349,11 @@ export class ErrorActionPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // influx_db - computed: true, optional: true, required: false
-    private _influxDb = new TopicRulePayloadErrorActionInfluxDbPropertyOutputReference(this, "influx_db");
+    private _influxDb = new InfluxDbPropertyOutputReference(this, "influx_db");
     public get influxDb() {
         return this._influxDb;
     }
-    public putInfluxDb(value: TopicRulePayloadErrorActionInfluxDbProperty) {
+    public putInfluxDb(value: InfluxDbProperty) {
         this._influxDb.internalValue = value;
     }
     public resetInfluxDb() {

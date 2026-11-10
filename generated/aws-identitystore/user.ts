@@ -11,7 +11,7 @@ export interface CcUserProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/identitystore_user#addresses CcUser#addresses}
     */
-    readonly addresses?: CcUser.AddressesProperty[] | cdktn.IResolvable;
+    readonly addresses?: CcUser.AddressesItemsProperty[] | cdktn.IResolvable;
     /**
     * The user's birthdate in YYYY-MM-DD format.
     *
@@ -29,7 +29,7 @@ export interface CcUserProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/identitystore_user#emails CcUser#emails}
     */
-    readonly emails?: CcUser.EmailsProperty[] | cdktn.IResolvable;
+    readonly emails?: CcUser.EmailsItemsProperty[] | cdktn.IResolvable;
     /**
     * The globally unique identifier for the identity store.
     *
@@ -59,13 +59,13 @@ export interface CcUserProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/identitystore_user#phone_numbers CcUser#phone_numbers}
     */
-    readonly phoneNumbers?: CcUser.PhoneNumbersProperty[] | cdktn.IResolvable;
+    readonly phoneNumbers?: CcUser.PhoneNumbersItemsProperty[] | cdktn.IResolvable;
     /**
     * A list of photos associated with the user.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/identitystore_user#photos CcUser#photos}
     */
-    readonly photos?: CcUser.PhotosProperty[] | cdktn.IResolvable;
+    readonly photos?: CcUser.PhotosItemsProperty[] | cdktn.IResolvable;
     /**
     * The preferred language of the user.
     *
@@ -83,7 +83,7 @@ export interface CcUserProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/identitystore_user#roles CcUser#roles}
     */
-    readonly roles?: CcUser.RolesProperty[] | cdktn.IResolvable;
+    readonly roles?: CcUser.RolesItemsProperty[] | cdktn.IResolvable;
     /**
     * The time zone for the user.
     *
@@ -191,11 +191,11 @@ export class CcUser extends cdktn.TerraformResource {
     // ==========
 
     // addresses - computed: true, optional: true, required: false
-    private _addresses = new CcUser.AddressesPropertyList(this, "addresses", false);
+    private _addresses = new CcUser.AddressesItemsPropertyList(this, "addresses", false);
     public get addresses() {
         return this._addresses;
     }
-    public putAddresses(value: CcUser.AddressesProperty[] | cdktn.IResolvable) {
+    public putAddresses(value: CcUser.AddressesItemsProperty[] | cdktn.IResolvable) {
         this._addresses.internalValue = value;
     }
     public resetAddresses() {
@@ -254,11 +254,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // emails - computed: true, optional: true, required: false
-    private _emails = new CcUser.EmailsPropertyList(this, "emails", false);
+    private _emails = new CcUser.EmailsItemsPropertyList(this, "emails", false);
     public get emails() {
         return this._emails;
     }
-    public putEmails(value: CcUser.EmailsProperty[] | cdktn.IResolvable) {
+    public putEmails(value: CcUser.EmailsItemsProperty[] | cdktn.IResolvable) {
         this._emails.internalValue = value;
     }
     public resetEmails() {
@@ -336,11 +336,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // phone_numbers - computed: true, optional: true, required: false
-    private _phoneNumbers = new CcUser.PhoneNumbersPropertyList(this, "phone_numbers", false);
+    private _phoneNumbers = new CcUser.PhoneNumbersItemsPropertyList(this, "phone_numbers", false);
     public get phoneNumbers() {
         return this._phoneNumbers;
     }
-    public putPhoneNumbers(value: CcUser.PhoneNumbersProperty[] | cdktn.IResolvable) {
+    public putPhoneNumbers(value: CcUser.PhoneNumbersItemsProperty[] | cdktn.IResolvable) {
         this._phoneNumbers.internalValue = value;
     }
     public resetPhoneNumbers() {
@@ -352,11 +352,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // photos - computed: true, optional: true, required: false
-    private _photos = new CcUser.PhotosPropertyList(this, "photos", false);
+    private _photos = new CcUser.PhotosItemsPropertyList(this, "photos", false);
     public get photos() {
         return this._photos;
     }
-    public putPhotos(value: CcUser.PhotosProperty[] | cdktn.IResolvable) {
+    public putPhotos(value: CcUser.PhotosItemsProperty[] | cdktn.IResolvable) {
         this._photos.internalValue = value;
     }
     public resetPhotos() {
@@ -400,11 +400,11 @@ export class CcUser extends cdktn.TerraformResource {
     }
 
     // roles - computed: true, optional: true, required: false
-    private _roles = new CcUser.RolesPropertyList(this, "roles", false);
+    private _roles = new CcUser.RolesItemsPropertyList(this, "roles", false);
     public get roles() {
         return this._roles;
     }
-    public putRoles(value: CcUser.RolesProperty[] | cdktn.IResolvable) {
+    public putRoles(value: CcUser.RolesItemsProperty[] | cdktn.IResolvable) {
         this._roles.internalValue = value;
     }
     public resetRoles() {
@@ -521,19 +521,19 @@ export class CcUser extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            addresses: cdktn.listMapper(ccUserAddressesPropertyToTerraform, false)(this._addresses.internalValue),
+            addresses: cdktn.listMapper(ccUserAddressesItemsPropertyToTerraform, false)(this._addresses.internalValue),
             birthdate: cdktn.stringToTerraform(this._birthdate),
             display_name: cdktn.stringToTerraform(this._displayName),
-            emails: cdktn.listMapper(ccUserEmailsPropertyToTerraform, false)(this._emails.internalValue),
+            emails: cdktn.listMapper(ccUserEmailsItemsPropertyToTerraform, false)(this._emails.internalValue),
             identity_store_id: cdktn.stringToTerraform(this._identityStoreId),
             locale: cdktn.stringToTerraform(this._locale),
             name: ccUserNamePropertyToTerraform(this._name.internalValue),
             nick_name: cdktn.stringToTerraform(this._nickName),
-            phone_numbers: cdktn.listMapper(ccUserPhoneNumbersPropertyToTerraform, false)(this._phoneNumbers.internalValue),
-            photos: cdktn.listMapper(ccUserPhotosPropertyToTerraform, false)(this._photos.internalValue),
+            phone_numbers: cdktn.listMapper(ccUserPhoneNumbersItemsPropertyToTerraform, false)(this._phoneNumbers.internalValue),
+            photos: cdktn.listMapper(ccUserPhotosItemsPropertyToTerraform, false)(this._photos.internalValue),
             preferred_language: cdktn.stringToTerraform(this._preferredLanguage),
             profile_url: cdktn.stringToTerraform(this._profileUrl),
-            roles: cdktn.listMapper(ccUserRolesPropertyToTerraform, false)(this._roles.internalValue),
+            roles: cdktn.listMapper(ccUserRolesItemsPropertyToTerraform, false)(this._roles.internalValue),
             timezone: cdktn.stringToTerraform(this._timezone),
             title: cdktn.stringToTerraform(this._title),
             user_name: cdktn.stringToTerraform(this._userName),
@@ -545,10 +545,10 @@ export class CcUser extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             addresses: {
-                value: cdktn.listMapperHcl(ccUserAddressesPropertyToHclTerraform, false)(this._addresses.internalValue),
+                value: cdktn.listMapperHcl(ccUserAddressesItemsPropertyToHclTerraform, false)(this._addresses.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.AddressesPropertyList",
+                storageClassType: "CcUser.AddressesItemsPropertyList",
             },
             birthdate: {
                 value: cdktn.stringToHclTerraform(this._birthdate),
@@ -563,10 +563,10 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             emails: {
-                value: cdktn.listMapperHcl(ccUserEmailsPropertyToHclTerraform, false)(this._emails.internalValue),
+                value: cdktn.listMapperHcl(ccUserEmailsItemsPropertyToHclTerraform, false)(this._emails.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.EmailsPropertyList",
+                storageClassType: "CcUser.EmailsItemsPropertyList",
             },
             identity_store_id: {
                 value: cdktn.stringToHclTerraform(this._identityStoreId),
@@ -593,16 +593,16 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             phone_numbers: {
-                value: cdktn.listMapperHcl(ccUserPhoneNumbersPropertyToHclTerraform, false)(this._phoneNumbers.internalValue),
+                value: cdktn.listMapperHcl(ccUserPhoneNumbersItemsPropertyToHclTerraform, false)(this._phoneNumbers.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.PhoneNumbersPropertyList",
+                storageClassType: "CcUser.PhoneNumbersItemsPropertyList",
             },
             photos: {
-                value: cdktn.listMapperHcl(ccUserPhotosPropertyToHclTerraform, false)(this._photos.internalValue),
+                value: cdktn.listMapperHcl(ccUserPhotosItemsPropertyToHclTerraform, false)(this._photos.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.PhotosPropertyList",
+                storageClassType: "CcUser.PhotosItemsPropertyList",
             },
             preferred_language: {
                 value: cdktn.stringToHclTerraform(this._preferredLanguage),
@@ -617,10 +617,10 @@ export class CcUser extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             roles: {
-                value: cdktn.listMapperHcl(ccUserRolesPropertyToHclTerraform, false)(this._roles.internalValue),
+                value: cdktn.listMapperHcl(ccUserRolesItemsPropertyToHclTerraform, false)(this._roles.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcUser.RolesPropertyList",
+                storageClassType: "CcUser.RolesItemsPropertyList",
             },
             timezone: {
                 value: cdktn.stringToHclTerraform(this._timezone),
@@ -659,7 +659,7 @@ export class CcUser extends cdktn.TerraformResource {
     }
 }
 
-export function ccUserAddressesPropertyToTerraform(struct?: CcUser.AddressesProperty | cdktn.IResolvable): any {
+export function ccUserAddressesItemsPropertyToTerraform(struct?: CcUser.AddressesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -677,7 +677,7 @@ export function ccUserAddressesPropertyToTerraform(struct?: CcUser.AddressesProp
 }
 
 
-export function ccUserAddressesPropertyToHclTerraform(struct?: CcUser.AddressesProperty | cdktn.IResolvable): any {
+export function ccUserAddressesItemsPropertyToHclTerraform(struct?: CcUser.AddressesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -738,7 +738,7 @@ export function ccUserAddressesPropertyToHclTerraform(struct?: CcUser.AddressesP
 }
 
 
-export function ccUserEmailsPropertyToTerraform(struct?: CcUser.EmailsProperty | cdktn.IResolvable): any {
+export function ccUserEmailsItemsPropertyToTerraform(struct?: CcUser.EmailsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -751,7 +751,7 @@ export function ccUserEmailsPropertyToTerraform(struct?: CcUser.EmailsProperty |
 }
 
 
-export function ccUserEmailsPropertyToHclTerraform(struct?: CcUser.EmailsProperty | cdktn.IResolvable): any {
+export function ccUserEmailsItemsPropertyToHclTerraform(struct?: CcUser.EmailsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -847,7 +847,7 @@ export function ccUserNamePropertyToHclTerraform(struct?: CcUser.NameProperty | 
 }
 
 
-export function ccUserPhoneNumbersPropertyToTerraform(struct?: CcUser.PhoneNumbersProperty | cdktn.IResolvable): any {
+export function ccUserPhoneNumbersItemsPropertyToTerraform(struct?: CcUser.PhoneNumbersItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -860,7 +860,7 @@ export function ccUserPhoneNumbersPropertyToTerraform(struct?: CcUser.PhoneNumbe
 }
 
 
-export function ccUserPhoneNumbersPropertyToHclTerraform(struct?: CcUser.PhoneNumbersProperty | cdktn.IResolvable): any {
+export function ccUserPhoneNumbersItemsPropertyToHclTerraform(struct?: CcUser.PhoneNumbersItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -891,7 +891,7 @@ export function ccUserPhoneNumbersPropertyToHclTerraform(struct?: CcUser.PhoneNu
 }
 
 
-export function ccUserPhotosPropertyToTerraform(struct?: CcUser.PhotosProperty | cdktn.IResolvable): any {
+export function ccUserPhotosItemsPropertyToTerraform(struct?: CcUser.PhotosItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -905,7 +905,7 @@ export function ccUserPhotosPropertyToTerraform(struct?: CcUser.PhotosProperty |
 }
 
 
-export function ccUserPhotosPropertyToHclTerraform(struct?: CcUser.PhotosProperty | cdktn.IResolvable): any {
+export function ccUserPhotosItemsPropertyToHclTerraform(struct?: CcUser.PhotosItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -942,7 +942,7 @@ export function ccUserPhotosPropertyToHclTerraform(struct?: CcUser.PhotosPropert
 }
 
 
-export function ccUserRolesPropertyToTerraform(struct?: CcUser.RolesProperty | cdktn.IResolvable): any {
+export function ccUserRolesItemsPropertyToTerraform(struct?: CcUser.RolesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -955,7 +955,7 @@ export function ccUserRolesPropertyToTerraform(struct?: CcUser.RolesProperty | c
 }
 
 
-export function ccUserRolesPropertyToHclTerraform(struct?: CcUser.RolesProperty | cdktn.IResolvable): any {
+export function ccUserRolesItemsPropertyToHclTerraform(struct?: CcUser.RolesItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -987,7 +987,7 @@ export function ccUserRolesPropertyToHclTerraform(struct?: CcUser.RolesProperty 
 
 
 export namespace CcUser {
-export interface AddressesProperty {
+export interface AddressesItemsProperty {
     /**
     * The country of the address.
     *
@@ -1037,7 +1037,7 @@ export interface AddressesProperty {
     */
     readonly type?: string;
 }
-export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
+export class AddressesItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1051,7 +1051,7 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AddressesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AddressesItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1092,7 +1092,7 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AddressesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AddressesItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1252,8 +1252,8 @@ export class AddressesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class AddressesPropertyList extends cdktn.ComplexList {
-    public internalValue? : AddressesProperty[] | cdktn.IResolvable
+export class AddressesItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : AddressesItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1267,11 +1267,11 @@ export class AddressesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AddressesPropertyOutputReference {
-        return new AddressesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AddressesItemsPropertyOutputReference {
+        return new AddressesItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface EmailsProperty {
+export interface EmailsItemsProperty {
     /**
     * Whether this is the primary email address.
     *
@@ -1291,7 +1291,7 @@ export interface EmailsProperty {
     */
     readonly value?: string;
 }
-export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
+export class EmailsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1305,7 +1305,7 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EmailsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EmailsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1326,7 +1326,7 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EmailsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EmailsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1396,8 +1396,8 @@ export class EmailsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class EmailsPropertyList extends cdktn.ComplexList {
-    public internalValue? : EmailsProperty[] | cdktn.IResolvable
+export class EmailsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : EmailsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1411,8 +1411,8 @@ export class EmailsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EmailsPropertyOutputReference {
-        return new EmailsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EmailsItemsPropertyOutputReference {
+        return new EmailsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface NameProperty {
@@ -1621,7 +1621,7 @@ export class NamePropertyOutputReference extends cdktn.ComplexObject {
         return this._middleName;
     }
 }
-export interface PhoneNumbersProperty {
+export interface PhoneNumbersItemsProperty {
     /**
     * Whether this is the primary phone number.
     *
@@ -1641,7 +1641,7 @@ export interface PhoneNumbersProperty {
     */
     readonly value?: string;
 }
-export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
+export class PhoneNumbersItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1655,7 +1655,7 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PhoneNumbersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PhoneNumbersItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1676,7 +1676,7 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PhoneNumbersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PhoneNumbersItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1746,8 +1746,8 @@ export class PhoneNumbersPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class PhoneNumbersPropertyList extends cdktn.ComplexList {
-    public internalValue? : PhoneNumbersProperty[] | cdktn.IResolvable
+export class PhoneNumbersItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : PhoneNumbersItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1761,11 +1761,11 @@ export class PhoneNumbersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PhoneNumbersPropertyOutputReference {
-        return new PhoneNumbersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PhoneNumbersItemsPropertyOutputReference {
+        return new PhoneNumbersItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface PhotosProperty {
+export interface PhotosItemsProperty {
     /**
     * A display name for the photo.
     *
@@ -1791,7 +1791,7 @@ export interface PhotosProperty {
     */
     readonly value?: string;
 }
-export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
+export class PhotosItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1805,7 +1805,7 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PhotosProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PhotosItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1830,7 +1830,7 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PhotosProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PhotosItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1918,8 +1918,8 @@ export class PhotosPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class PhotosPropertyList extends cdktn.ComplexList {
-    public internalValue? : PhotosProperty[] | cdktn.IResolvable
+export class PhotosItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : PhotosItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1933,11 +1933,11 @@ export class PhotosPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PhotosPropertyOutputReference {
-        return new PhotosPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PhotosItemsPropertyOutputReference {
+        return new PhotosItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface RolesProperty {
+export interface RolesItemsProperty {
     /**
     * Whether this is the primary role.
     *
@@ -1957,7 +1957,7 @@ export interface RolesProperty {
     */
     readonly value?: string;
 }
-export class RolesPropertyOutputReference extends cdktn.ComplexObject {
+export class RolesItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1971,7 +1971,7 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RolesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RolesItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1992,7 +1992,7 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RolesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RolesItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2062,8 +2062,8 @@ export class RolesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class RolesPropertyList extends cdktn.ComplexList {
-    public internalValue? : RolesProperty[] | cdktn.IResolvable
+export class RolesItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : RolesItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2077,8 +2077,8 @@ export class RolesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RolesPropertyOutputReference {
-        return new RolesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RolesItemsPropertyOutputReference {
+        return new RolesItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

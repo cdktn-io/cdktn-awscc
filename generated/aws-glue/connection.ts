@@ -338,7 +338,7 @@ export function ccConnectionOAuth2CredentialsPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct?: CcConnection.OAuth2PropertiesInputProperty | cdktn.IResolvable): any {
+export function ccConnectionOAuth2PropertiesPropertyToTerraform(struct?: CcConnection.OAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -354,7 +354,7 @@ export function ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct?: CcConnection.OAuth2PropertiesInputProperty | cdktn.IResolvable): any {
+export function ccConnectionOAuth2PropertiesPropertyToHclTerraform(struct?: CcConnection.OAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -403,7 +403,7 @@ export function ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct?:
 }
 
 
-export function ccConnectionAuthenticationConfigurationInputPropertyToTerraform(struct?: CcConnection.AuthenticationConfigurationInputProperty | cdktn.IResolvable): any {
+export function ccConnectionAuthenticationConfigurationPropertyToTerraform(struct?: CcConnection.AuthenticationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -413,13 +413,13 @@ export function ccConnectionAuthenticationConfigurationInputPropertyToTerraform(
         basic_authentication_credentials: ccConnectionBasicAuthenticationCredentialsPropertyToTerraform(struct!.basicAuthenticationCredentials),
         custom_authentication_credentials: cdktn.stringToTerraform(struct!.customAuthenticationCredentials),
         kms_key_arn: cdktn.stringToTerraform(struct!.kmsKeyArn),
-        o_auth_2_properties: ccConnectionOAuth2PropertiesInputPropertyToTerraform(struct!.oAuth2Properties),
+        o_auth_2_properties: ccConnectionOAuth2PropertiesPropertyToTerraform(struct!.oAuth2Properties),
         secret_arn: cdktn.stringToTerraform(struct!.secretArn),
     }
 }
 
 
-export function ccConnectionAuthenticationConfigurationInputPropertyToHclTerraform(struct?: CcConnection.AuthenticationConfigurationInputProperty | cdktn.IResolvable): any {
+export function ccConnectionAuthenticationConfigurationPropertyToHclTerraform(struct?: CcConnection.AuthenticationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -450,10 +450,10 @@ export function ccConnectionAuthenticationConfigurationInputPropertyToHclTerrafo
             storageClassType: "string",
         },
         o_auth_2_properties: {
-            value: ccConnectionOAuth2PropertiesInputPropertyToHclTerraform(struct!.oAuth2Properties),
+            value: ccConnectionOAuth2PropertiesPropertyToHclTerraform(struct!.oAuth2Properties),
             isBlock: true,
             type: "struct",
-            storageClassType: "OAuth2PropertiesInputProperty",
+            storageClassType: "OAuth2PropertiesProperty",
         },
         secret_arn: {
             value: cdktn.stringToHclTerraform(struct!.secretArn),
@@ -519,7 +519,7 @@ export function ccConnectionConnectionInputPropertyToTerraform(struct?: CcConnec
     }
     return {
         athena_properties: cdktn.stringToTerraform(struct!.athenaProperties),
-        authentication_configuration: ccConnectionAuthenticationConfigurationInputPropertyToTerraform(struct!.authenticationConfiguration),
+        authentication_configuration: ccConnectionAuthenticationConfigurationPropertyToTerraform(struct!.authenticationConfiguration),
         connection_properties: cdktn.stringToTerraform(struct!.connectionProperties),
         connection_type: cdktn.stringToTerraform(struct!.connectionType),
         description: cdktn.stringToTerraform(struct!.description),
@@ -547,10 +547,10 @@ export function ccConnectionConnectionInputPropertyToHclTerraform(struct?: CcCon
             storageClassType: "string",
         },
         authentication_configuration: {
-            value: ccConnectionAuthenticationConfigurationInputPropertyToHclTerraform(struct!.authenticationConfiguration),
+            value: ccConnectionAuthenticationConfigurationPropertyToHclTerraform(struct!.authenticationConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "AuthenticationConfigurationInputProperty",
+            storageClassType: "AuthenticationConfigurationProperty",
         },
         connection_properties: {
             value: cdktn.stringToHclTerraform(struct!.connectionProperties),
@@ -1052,7 +1052,7 @@ export class OAuth2CredentialsPropertyOutputReference extends cdktn.ComplexObjec
         return this._userManagedClientApplicationClientSecret;
     }
 }
-export interface OAuth2PropertiesInputProperty {
+export interface OAuth2PropertiesProperty {
     /**
     * The set of properties required for the the OAuth2 AUTHORIZATION_CODE grant type workflow.
     *
@@ -1090,7 +1090,7 @@ export interface OAuth2PropertiesInputProperty {
     */
     readonly tokenUrlParametersMap?: string;
 }
-export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexObject {
+export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1102,7 +1102,7 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): OAuth2PropertiesInputProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OAuth2PropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1135,7 +1135,7 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OAuth2PropertiesInputProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OAuth2PropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1258,7 +1258,7 @@ export class OAuth2PropertiesInputPropertyOutputReference extends cdktn.ComplexO
         return this._tokenUrlParametersMap;
     }
 }
-export interface AuthenticationConfigurationInputProperty {
+export interface AuthenticationConfigurationProperty {
     /**
     * A structure containing the authentication configuration in the CreateConnection request.
     *
@@ -1288,7 +1288,7 @@ export interface AuthenticationConfigurationInputProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection#o_auth_2_properties CcConnection#o_auth_2_properties}
     */
-    readonly oAuth2Properties?: OAuth2PropertiesInputProperty;
+    readonly oAuth2Properties?: OAuth2PropertiesProperty;
     /**
     * The secret manager ARN to store credentials in the CreateConnection request.
     *
@@ -1296,7 +1296,7 @@ export interface AuthenticationConfigurationInputProperty {
     */
     readonly secretArn?: string;
 }
-export class AuthenticationConfigurationInputPropertyOutputReference extends cdktn.ComplexObject {
+export class AuthenticationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1308,7 +1308,7 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AuthenticationConfigurationInputProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AuthenticationConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1341,7 +1341,7 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AuthenticationConfigurationInputProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AuthenticationConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1433,11 +1433,11 @@ export class AuthenticationConfigurationInputPropertyOutputReference extends cdk
     }
 
     // o_auth_2_properties - computed: true, optional: true, required: false
-    private _oAuth2Properties = new OAuth2PropertiesInputPropertyOutputReference(this, "o_auth_2_properties");
+    private _oAuth2Properties = new OAuth2PropertiesPropertyOutputReference(this, "o_auth_2_properties");
     public get oAuth2Properties() {
         return this._oAuth2Properties;
     }
-    public putOAuth2Properties(value: OAuth2PropertiesInputProperty) {
+    public putOAuth2Properties(value: OAuth2PropertiesProperty) {
         this._oAuth2Properties.internalValue = value;
     }
     public resetOAuth2Properties() {
@@ -1598,7 +1598,7 @@ export interface ConnectionInputProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection#authentication_configuration CcConnection#authentication_configuration}
     */
-    readonly authenticationConfiguration?: AuthenticationConfigurationInputProperty;
+    readonly authenticationConfiguration?: AuthenticationConfigurationProperty;
     /**
     * A map of key-value pairs used as parameters for this connection.
     *
@@ -1783,11 +1783,11 @@ export class ConnectionInputPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // authentication_configuration - computed: true, optional: true, required: false
-    private _authenticationConfiguration = new AuthenticationConfigurationInputPropertyOutputReference(this, "authentication_configuration");
+    private _authenticationConfiguration = new AuthenticationConfigurationPropertyOutputReference(this, "authentication_configuration");
     public get authenticationConfiguration() {
         return this._authenticationConfiguration;
     }
-    public putAuthenticationConfiguration(value: AuthenticationConfigurationInputProperty) {
+    public putAuthenticationConfiguration(value: AuthenticationConfigurationProperty) {
         this._authenticationConfiguration.internalValue = value;
     }
     public resetAuthenticationConfiguration() {

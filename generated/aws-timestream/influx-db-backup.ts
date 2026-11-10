@@ -5,37 +5,37 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
-export interface CcInfluxDbBackupProps extends cdktn.TerraformMetaArguments {
+export interface CcInfluxDBBackupProps extends cdktn.TerraformMetaArguments {
     /**
     * The id of the DB instance or DB cluster to back up.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#db_resource_id CcInfluxDbBackup#db_resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#db_resource_id CcInfluxDBBackup#db_resource_id}
     */
     readonly dbResourceId: string;
     /**
     * The name of the backup. Must be unique within the account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#name CcInfluxDbBackup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#name CcInfluxDBBackup#name}
     */
     readonly name: string;
     /**
     * The number of days to retain the backup. Valid values are 1 to 3650.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#retention_days CcInfluxDbBackup#retention_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#retention_days CcInfluxDBBackup#retention_days}
     */
     readonly retentionDays?: number;
     /**
     * A list of key-value pairs to associate with the backup.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#tags CcInfluxDbBackup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#tags CcInfluxDBBackup#tags}
     */
-    readonly tags?: CcInfluxDbBackup.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcInfluxDBBackup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
 * Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup awscc_timestream_influx_db_backup}
 */
-export class CcInfluxDbBackup extends cdktn.TerraformResource {
+export class CcInfluxDBBackup extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -46,11 +46,11 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcInfluxDbBackup resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcInfluxDBBackup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcInfluxDbBackup to import
-    * @param importFromId The id of the existing CcInfluxDbBackup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcInfluxDbBackup to import is found
+    * @param importToId The construct id used in the generated config for the CcInfluxDBBackup to import
+    * @param importFromId The id of the existing CcInfluxDBBackup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcInfluxDBBackup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_timestream_influx_db_backup", importId: importFromId, provider });
@@ -65,9 +65,9 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcInfluxDbBackupProps
+    * @param options CcInfluxDBBackupProps
     */
-    public constructor(scope: Construct, id: string, config: CcInfluxDbBackupProps) {
+    public constructor(scope: Construct, id: string, config: CcInfluxDBBackupProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_timestream_influx_db_backup',
             terraformGeneratorMetadata: {
@@ -103,7 +103,7 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     }
 
     // cluster_configuration - computed: true, optional: false, required: false
-    private _clusterConfiguration = new CcInfluxDbBackup.ClusterConfigurationPropertyOutputReference(this, "cluster_configuration");
+    private _clusterConfiguration = new CcInfluxDBBackup.ClusterConfigurationPropertyOutputReference(this, "cluster_configuration");
     public get clusterConfiguration() {
         return this._clusterConfiguration;
     }
@@ -182,13 +182,13 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     }
 
     // log_delivery_configuration - computed: true, optional: false, required: false
-    private _logDeliveryConfiguration = new CcInfluxDbBackup.LogDeliveryConfigurationPropertyOutputReference(this, "log_delivery_configuration");
+    private _logDeliveryConfiguration = new CcInfluxDBBackup.LogDeliveryConfigurationPropertyOutputReference(this, "log_delivery_configuration");
     public get logDeliveryConfiguration() {
         return this._logDeliveryConfiguration;
     }
 
     // maintenance_schedule - computed: true, optional: false, required: false
-    private _maintenanceSchedule = new CcInfluxDbBackup.MaintenanceSchedulePropertyOutputReference(this, "maintenance_schedule");
+    private _maintenanceSchedule = new CcInfluxDBBackup.MaintenanceSchedulePropertyOutputReference(this, "maintenance_schedule");
     public get maintenanceSchedule() {
         return this._maintenanceSchedule;
     }
@@ -243,11 +243,11 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcInfluxDbBackup.TagsPropertyList(this, "tags", true);
+    private _tags = new CcInfluxDBBackup.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcInfluxDbBackup.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcInfluxDBBackup.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -282,7 +282,7 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
             db_resource_id: cdktn.stringToTerraform(this._dbResourceId),
             name: cdktn.stringToTerraform(this._name),
             retention_days: cdktn.numberToTerraform(this._retentionDays),
-            tags: cdktn.listMapper(ccInfluxDbBackupTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccInfluxDBBackupTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -307,10 +307,10 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
                 storageClassType: "number",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccInfluxDbBackupTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccInfluxDBBackupTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcInfluxDbBackup.TagsPropertyList",
+                storageClassType: "CcInfluxDBBackup.TagPropertyList",
             },
         };
 
@@ -319,7 +319,7 @@ export class CcInfluxDbBackup extends cdktn.TerraformResource {
     }
 }
 
-export function ccInfluxDbBackupClusterConfigurationPropertyToTerraform(struct?: CcInfluxDbBackup.ClusterConfigurationProperty): any {
+export function ccInfluxDBBackupClusterConfigurationPropertyToTerraform(struct?: CcInfluxDBBackup.ClusterConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -329,7 +329,7 @@ export function ccInfluxDbBackupClusterConfigurationPropertyToTerraform(struct?:
 }
 
 
-export function ccInfluxDbBackupClusterConfigurationPropertyToHclTerraform(struct?: CcInfluxDbBackup.ClusterConfigurationProperty): any {
+export function ccInfluxDBBackupClusterConfigurationPropertyToHclTerraform(struct?: CcInfluxDBBackup.ClusterConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -340,7 +340,7 @@ export function ccInfluxDbBackupClusterConfigurationPropertyToHclTerraform(struc
 }
 
 
-export function ccInfluxDbBackupS3ConfigurationPropertyToTerraform(struct?: CcInfluxDbBackup.S3ConfigurationProperty): any {
+export function ccInfluxDBBackupS3ConfigurationPropertyToTerraform(struct?: CcInfluxDBBackup.S3ConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -350,7 +350,7 @@ export function ccInfluxDbBackupS3ConfigurationPropertyToTerraform(struct?: CcIn
 }
 
 
-export function ccInfluxDbBackupS3ConfigurationPropertyToHclTerraform(struct?: CcInfluxDbBackup.S3ConfigurationProperty): any {
+export function ccInfluxDBBackupS3ConfigurationPropertyToHclTerraform(struct?: CcInfluxDBBackup.S3ConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -361,7 +361,7 @@ export function ccInfluxDbBackupS3ConfigurationPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccInfluxDbBackupLogDeliveryConfigurationPropertyToTerraform(struct?: CcInfluxDbBackup.LogDeliveryConfigurationProperty): any {
+export function ccInfluxDBBackupLogDeliveryConfigurationPropertyToTerraform(struct?: CcInfluxDBBackup.LogDeliveryConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -371,7 +371,7 @@ export function ccInfluxDbBackupLogDeliveryConfigurationPropertyToTerraform(stru
 }
 
 
-export function ccInfluxDbBackupLogDeliveryConfigurationPropertyToHclTerraform(struct?: CcInfluxDbBackup.LogDeliveryConfigurationProperty): any {
+export function ccInfluxDBBackupLogDeliveryConfigurationPropertyToHclTerraform(struct?: CcInfluxDBBackup.LogDeliveryConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -382,7 +382,7 @@ export function ccInfluxDbBackupLogDeliveryConfigurationPropertyToHclTerraform(s
 }
 
 
-export function ccInfluxDbBackupMaintenanceSchedulePropertyToTerraform(struct?: CcInfluxDbBackup.MaintenanceScheduleProperty): any {
+export function ccInfluxDBBackupMaintenanceSchedulePropertyToTerraform(struct?: CcInfluxDBBackup.MaintenanceScheduleProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -392,7 +392,7 @@ export function ccInfluxDbBackupMaintenanceSchedulePropertyToTerraform(struct?: 
 }
 
 
-export function ccInfluxDbBackupMaintenanceSchedulePropertyToHclTerraform(struct?: CcInfluxDbBackup.MaintenanceScheduleProperty): any {
+export function ccInfluxDBBackupMaintenanceSchedulePropertyToHclTerraform(struct?: CcInfluxDBBackup.MaintenanceScheduleProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -403,7 +403,7 @@ export function ccInfluxDbBackupMaintenanceSchedulePropertyToHclTerraform(struct
 }
 
 
-export function ccInfluxDbBackupTagsPropertyToTerraform(struct?: CcInfluxDbBackup.TagsProperty | cdktn.IResolvable): any {
+export function ccInfluxDBBackupTagPropertyToTerraform(struct?: CcInfluxDBBackup.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -415,7 +415,7 @@ export function ccInfluxDbBackupTagsPropertyToTerraform(struct?: CcInfluxDbBacku
 }
 
 
-export function ccInfluxDbBackupTagsPropertyToHclTerraform(struct?: CcInfluxDbBackup.TagsProperty | cdktn.IResolvable): any {
+export function ccInfluxDBBackupTagPropertyToHclTerraform(struct?: CcInfluxDBBackup.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -440,7 +440,7 @@ export function ccInfluxDbBackupTagsPropertyToHclTerraform(struct?: CcInfluxDbBa
 }
 
 
-export namespace CcInfluxDbBackup {
+export namespace CcInfluxDBBackup {
 export interface ClusterConfigurationProperty {
 }
 export class ClusterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
@@ -594,21 +594,21 @@ export class MaintenanceSchedulePropertyOutputReference extends cdktn.ComplexObj
         return this.getStringAttribute('timezone');
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#key CcInfluxDbBackup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#key CcInfluxDBBackup#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#value CcInfluxDbBackup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/timestream_influx_db_backup#value CcInfluxDBBackup#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -622,7 +622,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -639,7 +639,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -691,8 +691,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -706,8 +706,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

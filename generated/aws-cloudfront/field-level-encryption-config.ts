@@ -213,7 +213,7 @@ export class CcFieldLevelEncryptionConfig extends cdktn.TerraformResource {
     }
 }
 
-export function ccFieldLevelEncryptionConfigContentTypeProfilesPropertyToTerraform(struct?: CcFieldLevelEncryptionConfig.ContentTypeProfilesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionConfigContentTypeProfilePropertyToTerraform(struct?: CcFieldLevelEncryptionConfig.ContentTypeProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -226,7 +226,7 @@ export function ccFieldLevelEncryptionConfigContentTypeProfilesPropertyToTerrafo
 }
 
 
-export function ccFieldLevelEncryptionConfigContentTypeProfilesPropertyToHclTerraform(struct?: CcFieldLevelEncryptionConfig.ContentTypeProfilesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionConfigContentTypeProfilePropertyToHclTerraform(struct?: CcFieldLevelEncryptionConfig.ContentTypeProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -263,7 +263,7 @@ export function ccFieldLevelEncryptionConfigContentTypeProfileConfigPropertyToTe
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        content_type_profiles: cdktn.listMapper(ccFieldLevelEncryptionConfigContentTypeProfilesPropertyToTerraform, false)(struct!.contentTypeProfiles),
+        content_type_profiles: cdktn.listMapper(ccFieldLevelEncryptionConfigContentTypeProfilePropertyToTerraform, false)(struct!.contentTypeProfiles),
         forward_when_content_type_is_unknown: cdktn.booleanToTerraform(struct!.forwardWhenContentTypeIsUnknown),
     }
 }
@@ -276,10 +276,10 @@ export function ccFieldLevelEncryptionConfigContentTypeProfileConfigPropertyToHc
     }
     const attrs = {
         content_type_profiles: {
-            value: cdktn.listMapperHcl(ccFieldLevelEncryptionConfigContentTypeProfilesPropertyToHclTerraform, false)(struct!.contentTypeProfiles),
+            value: cdktn.listMapperHcl(ccFieldLevelEncryptionConfigContentTypeProfilePropertyToHclTerraform, false)(struct!.contentTypeProfiles),
             isBlock: true,
             type: "list",
-            storageClassType: "ContentTypeProfilesPropertyList",
+            storageClassType: "ContentTypeProfilePropertyList",
         },
         forward_when_content_type_is_unknown: {
             value: cdktn.booleanToHclTerraform(struct!.forwardWhenContentTypeIsUnknown),
@@ -294,7 +294,7 @@ export function ccFieldLevelEncryptionConfigContentTypeProfileConfigPropertyToHc
 }
 
 
-export function ccFieldLevelEncryptionConfigQueryArgProfilesPropertyToTerraform(struct?: CcFieldLevelEncryptionConfig.QueryArgProfilesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionConfigQueryArgProfilePropertyToTerraform(struct?: CcFieldLevelEncryptionConfig.QueryArgProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -306,7 +306,7 @@ export function ccFieldLevelEncryptionConfigQueryArgProfilesPropertyToTerraform(
 }
 
 
-export function ccFieldLevelEncryptionConfigQueryArgProfilesPropertyToHclTerraform(struct?: CcFieldLevelEncryptionConfig.QueryArgProfilesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionConfigQueryArgProfilePropertyToHclTerraform(struct?: CcFieldLevelEncryptionConfig.QueryArgProfileProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -338,7 +338,7 @@ export function ccFieldLevelEncryptionConfigQueryArgProfileConfigPropertyToTerra
     }
     return {
         forward_when_query_arg_profile_is_unknown: cdktn.booleanToTerraform(struct!.forwardWhenQueryArgProfileIsUnknown),
-        query_arg_profiles: cdktn.listMapper(ccFieldLevelEncryptionConfigQueryArgProfilesPropertyToTerraform, false)(struct!.queryArgProfiles),
+        query_arg_profiles: cdktn.listMapper(ccFieldLevelEncryptionConfigQueryArgProfilePropertyToTerraform, false)(struct!.queryArgProfiles),
     }
 }
 
@@ -356,10 +356,10 @@ export function ccFieldLevelEncryptionConfigQueryArgProfileConfigPropertyToHclTe
             storageClassType: "boolean",
         },
         query_arg_profiles: {
-            value: cdktn.listMapperHcl(ccFieldLevelEncryptionConfigQueryArgProfilesPropertyToHclTerraform, false)(struct!.queryArgProfiles),
+            value: cdktn.listMapperHcl(ccFieldLevelEncryptionConfigQueryArgProfilePropertyToHclTerraform, false)(struct!.queryArgProfiles),
             isBlock: true,
             type: "list",
-            storageClassType: "QueryArgProfilesPropertyList",
+            storageClassType: "QueryArgProfilePropertyList",
         },
     };
 
@@ -369,7 +369,7 @@ export function ccFieldLevelEncryptionConfigQueryArgProfileConfigPropertyToHclTe
 
 
 export namespace CcFieldLevelEncryptionConfig {
-export interface ContentTypeProfilesProperty {
+export interface ContentTypeProfileProperty {
     /**
     * The content type CloudFront encrypts. The service accepts only application/x-www-form-urlencoded.
     *
@@ -389,7 +389,7 @@ export interface ContentTypeProfilesProperty {
     */
     readonly profileId: string;
 }
-export class ContentTypeProfilesPropertyOutputReference extends cdktn.ComplexObject {
+export class ContentTypeProfilePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -403,7 +403,7 @@ export class ContentTypeProfilesPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ContentTypeProfilesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContentTypeProfileProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -424,7 +424,7 @@ export class ContentTypeProfilesPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ContentTypeProfilesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContentTypeProfileProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -485,8 +485,8 @@ export class ContentTypeProfilesPropertyOutputReference extends cdktn.ComplexObj
     }
 }
 
-export class ContentTypeProfilesPropertyList extends cdktn.ComplexList {
-    public internalValue? : ContentTypeProfilesProperty[] | cdktn.IResolvable
+export class ContentTypeProfilePropertyList extends cdktn.ComplexList {
+    public internalValue? : ContentTypeProfileProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -500,8 +500,8 @@ export class ContentTypeProfilesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ContentTypeProfilesPropertyOutputReference {
-        return new ContentTypeProfilesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ContentTypeProfilePropertyOutputReference {
+        return new ContentTypeProfilePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ContentTypeProfileConfigProperty {
@@ -510,7 +510,7 @@ export interface ContentTypeProfileConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_field_level_encryption_config#content_type_profiles CcFieldLevelEncryptionConfig#content_type_profiles}
     */
-    readonly contentTypeProfiles: ContentTypeProfilesProperty[] | cdktn.IResolvable;
+    readonly contentTypeProfiles: ContentTypeProfileProperty[] | cdktn.IResolvable;
     /**
     * Whether CloudFront forwards a request when the content type names a profile that does not exist.
     *
@@ -567,11 +567,11 @@ export class ContentTypeProfileConfigPropertyOutputReference extends cdktn.Compl
     }
 
     // content_type_profiles - computed: false, optional: false, required: true
-    private _contentTypeProfiles = new ContentTypeProfilesPropertyList(this, "content_type_profiles", false);
+    private _contentTypeProfiles = new ContentTypeProfilePropertyList(this, "content_type_profiles", false);
     public get contentTypeProfiles() {
         return this._contentTypeProfiles;
     }
-    public putContentTypeProfiles(value: ContentTypeProfilesProperty[] | cdktn.IResolvable) {
+    public putContentTypeProfiles(value: ContentTypeProfileProperty[] | cdktn.IResolvable) {
         this._contentTypeProfiles.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -592,7 +592,7 @@ export class ContentTypeProfileConfigPropertyOutputReference extends cdktn.Compl
         return this._forwardWhenContentTypeIsUnknown;
     }
 }
-export interface QueryArgProfilesProperty {
+export interface QueryArgProfileProperty {
     /**
     * The identifier of the field-level encryption profile CloudFront uses for this query argument.
     *
@@ -606,7 +606,7 @@ export interface QueryArgProfilesProperty {
     */
     readonly queryArg: string;
 }
-export class QueryArgProfilesPropertyOutputReference extends cdktn.ComplexObject {
+export class QueryArgProfilePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -620,7 +620,7 @@ export class QueryArgProfilesPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): QueryArgProfilesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): QueryArgProfileProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -637,7 +637,7 @@ export class QueryArgProfilesPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: QueryArgProfilesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: QueryArgProfileProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -683,8 +683,8 @@ export class QueryArgProfilesPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class QueryArgProfilesPropertyList extends cdktn.ComplexList {
-    public internalValue? : QueryArgProfilesProperty[] | cdktn.IResolvable
+export class QueryArgProfilePropertyList extends cdktn.ComplexList {
+    public internalValue? : QueryArgProfileProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -698,8 +698,8 @@ export class QueryArgProfilesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): QueryArgProfilesPropertyOutputReference {
-        return new QueryArgProfilesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): QueryArgProfilePropertyOutputReference {
+        return new QueryArgProfilePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface QueryArgProfileConfigProperty {
@@ -714,7 +714,7 @@ export interface QueryArgProfileConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_field_level_encryption_config#query_arg_profiles CcFieldLevelEncryptionConfig#query_arg_profiles}
     */
-    readonly queryArgProfiles: QueryArgProfilesProperty[] | cdktn.IResolvable;
+    readonly queryArgProfiles: QueryArgProfileProperty[] | cdktn.IResolvable;
 }
 export class QueryArgProfileConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -778,11 +778,11 @@ export class QueryArgProfileConfigPropertyOutputReference extends cdktn.ComplexO
     }
 
     // query_arg_profiles - computed: false, optional: false, required: true
-    private _queryArgProfiles = new QueryArgProfilesPropertyList(this, "query_arg_profiles", false);
+    private _queryArgProfiles = new QueryArgProfilePropertyList(this, "query_arg_profiles", false);
     public get queryArgProfiles() {
         return this._queryArgProfiles;
     }
-    public putQueryArgProfiles(value: QueryArgProfilesProperty[] | cdktn.IResolvable) {
+    public putQueryArgProfiles(value: QueryArgProfileProperty[] | cdktn.IResolvable) {
         this._queryArgProfiles.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.

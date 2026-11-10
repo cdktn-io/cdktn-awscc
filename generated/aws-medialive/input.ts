@@ -11,7 +11,7 @@ export interface CcInputProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#destinations CcInput#destinations}
     */
-    readonly destinations?: CcInput.InputDestinationRequestProperty[] | cdktn.IResolvable;
+    readonly destinations?: CcInput.InputDestinationProperty[] | cdktn.IResolvable;
     /**
     * Settings for the input devices.
     *
@@ -36,13 +36,13 @@ export interface CcInputProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#media_connect_flows CcInput#media_connect_flows}
     */
-    readonly mediaConnectFlows?: CcInput.MediaConnectFlowRequestProperty[] | cdktn.IResolvable;
+    readonly mediaConnectFlows?: CcInput.MediaConnectFlowProperty[] | cdktn.IResolvable;
     /**
     * Multicast Input settings.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#multicast_settings CcInput#multicast_settings}
     */
-    readonly multicastSettings?: CcInput.MulticastSettingsCreateRequestProperty;
+    readonly multicastSettings?: CcInput.MulticastSettingsProperty;
     /**
     * The user-assigned name (This is a mutable value).
     *
@@ -78,13 +78,13 @@ export interface CcInputProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#sources CcInput#sources}
     */
-    readonly sources?: CcInput.InputSourceRequestProperty[] | cdktn.IResolvable;
+    readonly sources?: CcInput.InputSourceProperty[] | cdktn.IResolvable;
     /**
     * The settings associated with an SRT input.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#srt_settings CcInput#srt_settings}
     */
-    readonly srtSettings?: CcInput.SrtSettingsRequestProperty;
+    readonly srtSettings?: CcInput.SrtSettingsProperty;
     /**
     * A collection of key-value pairs.
     *
@@ -196,11 +196,11 @@ export class CcInput extends cdktn.TerraformResource {
     }
 
     // destinations - computed: true, optional: true, required: false
-    private _destinations = new CcInput.InputDestinationRequestPropertyList(this, "destinations", false);
+    private _destinations = new CcInput.InputDestinationPropertyList(this, "destinations", false);
     public get destinations() {
         return this._destinations;
     }
-    public putDestinations(value: CcInput.InputDestinationRequestProperty[] | cdktn.IResolvable) {
+    public putDestinations(value: CcInput.InputDestinationProperty[] | cdktn.IResolvable) {
         this._destinations.internalValue = value;
     }
     public resetDestinations() {
@@ -285,11 +285,11 @@ export class CcInput extends cdktn.TerraformResource {
     }
 
     // media_connect_flows - computed: true, optional: true, required: false
-    private _mediaConnectFlows = new CcInput.MediaConnectFlowRequestPropertyList(this, "media_connect_flows", false);
+    private _mediaConnectFlows = new CcInput.MediaConnectFlowPropertyList(this, "media_connect_flows", false);
     public get mediaConnectFlows() {
         return this._mediaConnectFlows;
     }
-    public putMediaConnectFlows(value: CcInput.MediaConnectFlowRequestProperty[] | cdktn.IResolvable) {
+    public putMediaConnectFlows(value: CcInput.MediaConnectFlowProperty[] | cdktn.IResolvable) {
         this._mediaConnectFlows.internalValue = value;
     }
     public resetMediaConnectFlows() {
@@ -301,11 +301,11 @@ export class CcInput extends cdktn.TerraformResource {
     }
 
     // multicast_settings - computed: true, optional: true, required: false
-    private _multicastSettings = new CcInput.MulticastSettingsCreateRequestPropertyOutputReference(this, "multicast_settings");
+    private _multicastSettings = new CcInput.MulticastSettingsPropertyOutputReference(this, "multicast_settings");
     public get multicastSettings() {
         return this._multicastSettings;
     }
-    public putMulticastSettings(value: CcInput.MulticastSettingsCreateRequestProperty) {
+    public putMulticastSettings(value: CcInput.MulticastSettingsProperty) {
         this._multicastSettings.internalValue = value;
     }
     public resetMulticastSettings() {
@@ -407,11 +407,11 @@ export class CcInput extends cdktn.TerraformResource {
     }
 
     // sources - computed: true, optional: true, required: false
-    private _sources = new CcInput.InputSourceRequestPropertyList(this, "sources", false);
+    private _sources = new CcInput.InputSourcePropertyList(this, "sources", false);
     public get sources() {
         return this._sources;
     }
-    public putSources(value: CcInput.InputSourceRequestProperty[] | cdktn.IResolvable) {
+    public putSources(value: CcInput.InputSourceProperty[] | cdktn.IResolvable) {
         this._sources.internalValue = value;
     }
     public resetSources() {
@@ -423,11 +423,11 @@ export class CcInput extends cdktn.TerraformResource {
     }
 
     // srt_settings - computed: true, optional: true, required: false
-    private _srtSettings = new CcInput.SrtSettingsRequestPropertyOutputReference(this, "srt_settings");
+    private _srtSettings = new CcInput.SrtSettingsPropertyOutputReference(this, "srt_settings");
     public get srtSettings() {
         return this._srtSettings;
     }
-    public putSrtSettings(value: CcInput.SrtSettingsRequestProperty) {
+    public putSrtSettings(value: CcInput.SrtSettingsProperty) {
         this._srtSettings.internalValue = value;
     }
     public resetSrtSettings() {
@@ -497,19 +497,19 @@ export class CcInput extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            destinations: cdktn.listMapper(ccInputInputDestinationRequestPropertyToTerraform, false)(this._destinations.internalValue),
+            destinations: cdktn.listMapper(ccInputInputDestinationPropertyToTerraform, false)(this._destinations.internalValue),
             input_devices: cdktn.listMapper(ccInputInputDeviceSettingsPropertyToTerraform, false)(this._inputDevices.internalValue),
             input_network_location: cdktn.stringToTerraform(this._inputNetworkLocation),
             input_security_groups: cdktn.listMapper(cdktn.stringToTerraform, false)(this._inputSecurityGroups),
-            media_connect_flows: cdktn.listMapper(ccInputMediaConnectFlowRequestPropertyToTerraform, false)(this._mediaConnectFlows.internalValue),
-            multicast_settings: ccInputMulticastSettingsCreateRequestPropertyToTerraform(this._multicastSettings.internalValue),
+            media_connect_flows: cdktn.listMapper(ccInputMediaConnectFlowPropertyToTerraform, false)(this._mediaConnectFlows.internalValue),
+            multicast_settings: ccInputMulticastSettingsPropertyToTerraform(this._multicastSettings.internalValue),
             name: cdktn.stringToTerraform(this._name),
             role_arn: cdktn.stringToTerraform(this._roleArn),
             router_settings: ccInputRouterSettingsPropertyToTerraform(this._routerSettings.internalValue),
             sdi_sources: cdktn.listMapper(cdktn.stringToTerraform, false)(this._sdiSources),
             smpte_2110_receiver_group_settings: ccInputSmpte2110ReceiverGroupSettingsPropertyToTerraform(this._smpte2110ReceiverGroupSettings.internalValue),
-            sources: cdktn.listMapper(ccInputInputSourceRequestPropertyToTerraform, false)(this._sources.internalValue),
-            srt_settings: ccInputSrtSettingsRequestPropertyToTerraform(this._srtSettings.internalValue),
+            sources: cdktn.listMapper(ccInputInputSourcePropertyToTerraform, false)(this._sources.internalValue),
+            srt_settings: ccInputSrtSettingsPropertyToTerraform(this._srtSettings.internalValue),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
             type: cdktn.stringToTerraform(this._type),
             vpc: ccInputInputVpcRequestPropertyToTerraform(this._vpc.internalValue),
@@ -519,10 +519,10 @@ export class CcInput extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             destinations: {
-                value: cdktn.listMapperHcl(ccInputInputDestinationRequestPropertyToHclTerraform, false)(this._destinations.internalValue),
+                value: cdktn.listMapperHcl(ccInputInputDestinationPropertyToHclTerraform, false)(this._destinations.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInput.InputDestinationRequestPropertyList",
+                storageClassType: "CcInput.InputDestinationPropertyList",
             },
             input_devices: {
                 value: cdktn.listMapperHcl(ccInputInputDeviceSettingsPropertyToHclTerraform, false)(this._inputDevices.internalValue),
@@ -543,16 +543,16 @@ export class CcInput extends cdktn.TerraformResource {
                 storageClassType: "stringList",
             },
             media_connect_flows: {
-                value: cdktn.listMapperHcl(ccInputMediaConnectFlowRequestPropertyToHclTerraform, false)(this._mediaConnectFlows.internalValue),
+                value: cdktn.listMapperHcl(ccInputMediaConnectFlowPropertyToHclTerraform, false)(this._mediaConnectFlows.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInput.MediaConnectFlowRequestPropertyList",
+                storageClassType: "CcInput.MediaConnectFlowPropertyList",
             },
             multicast_settings: {
-                value: ccInputMulticastSettingsCreateRequestPropertyToHclTerraform(this._multicastSettings.internalValue),
+                value: ccInputMulticastSettingsPropertyToHclTerraform(this._multicastSettings.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcInput.MulticastSettingsCreateRequestProperty",
+                storageClassType: "CcInput.MulticastSettingsProperty",
             },
             name: {
                 value: cdktn.stringToHclTerraform(this._name),
@@ -585,16 +585,16 @@ export class CcInput extends cdktn.TerraformResource {
                 storageClassType: "CcInput.Smpte2110ReceiverGroupSettingsProperty",
             },
             sources: {
-                value: cdktn.listMapperHcl(ccInputInputSourceRequestPropertyToHclTerraform, false)(this._sources.internalValue),
+                value: cdktn.listMapperHcl(ccInputInputSourcePropertyToHclTerraform, false)(this._sources.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInput.InputSourceRequestPropertyList",
+                storageClassType: "CcInput.InputSourcePropertyList",
             },
             srt_settings: {
-                value: ccInputSrtSettingsRequestPropertyToHclTerraform(this._srtSettings.internalValue),
+                value: ccInputSrtSettingsPropertyToHclTerraform(this._srtSettings.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcInput.SrtSettingsRequestProperty",
+                storageClassType: "CcInput.SrtSettingsProperty",
             },
             tags: {
                 value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(this._tags),
@@ -621,7 +621,7 @@ export class CcInput extends cdktn.TerraformResource {
     }
 }
 
-export function ccInputInputRequestDestinationRoutePropertyToTerraform(struct?: CcInput.InputRequestDestinationRouteProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationRoutePropertyToTerraform(struct?: CcInput.InputDestinationRouteProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -633,7 +633,7 @@ export function ccInputInputRequestDestinationRoutePropertyToTerraform(struct?: 
 }
 
 
-export function ccInputInputRequestDestinationRoutePropertyToHclTerraform(struct?: CcInput.InputRequestDestinationRouteProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationRoutePropertyToHclTerraform(struct?: CcInput.InputDestinationRouteProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -658,7 +658,7 @@ export function ccInputInputRequestDestinationRoutePropertyToHclTerraform(struct
 }
 
 
-export function ccInputVpcPropertyToTerraform(struct?: CcInput.VpcProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationVpcPropertyToTerraform(struct?: CcInput.InputDestinationVpcProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -670,7 +670,7 @@ export function ccInputVpcPropertyToTerraform(struct?: CcInput.VpcProperty | cdk
 }
 
 
-export function ccInputVpcPropertyToHclTerraform(struct?: CcInput.VpcProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationVpcPropertyToHclTerraform(struct?: CcInput.InputDestinationVpcProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -695,7 +695,7 @@ export function ccInputVpcPropertyToHclTerraform(struct?: CcInput.VpcProperty | 
 }
 
 
-export function ccInputInputDestinationRequestPropertyToTerraform(struct?: CcInput.InputDestinationRequestProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationPropertyToTerraform(struct?: CcInput.InputDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -703,17 +703,17 @@ export function ccInputInputDestinationRequestPropertyToTerraform(struct?: CcInp
     return {
         ip: cdktn.stringToTerraform(struct!.ip),
         network: cdktn.stringToTerraform(struct!.network),
-        network_routes: cdktn.listMapper(ccInputInputRequestDestinationRoutePropertyToTerraform, false)(struct!.networkRoutes),
+        network_routes: cdktn.listMapper(ccInputInputDestinationRoutePropertyToTerraform, false)(struct!.networkRoutes),
         port: cdktn.stringToTerraform(struct!.port),
         static_ip_address: cdktn.stringToTerraform(struct!.staticIpAddress),
         stream_name: cdktn.stringToTerraform(struct!.streamName),
         url: cdktn.stringToTerraform(struct!.url),
-        vpc: ccInputVpcPropertyToTerraform(struct!.vpc),
+        vpc: ccInputInputDestinationVpcPropertyToTerraform(struct!.vpc),
     }
 }
 
 
-export function ccInputInputDestinationRequestPropertyToHclTerraform(struct?: CcInput.InputDestinationRequestProperty | cdktn.IResolvable): any {
+export function ccInputInputDestinationPropertyToHclTerraform(struct?: CcInput.InputDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -732,10 +732,10 @@ export function ccInputInputDestinationRequestPropertyToHclTerraform(struct?: Cc
             storageClassType: "string",
         },
         network_routes: {
-            value: cdktn.listMapperHcl(ccInputInputRequestDestinationRoutePropertyToHclTerraform, false)(struct!.networkRoutes),
+            value: cdktn.listMapperHcl(ccInputInputDestinationRoutePropertyToHclTerraform, false)(struct!.networkRoutes),
             isBlock: true,
             type: "list",
-            storageClassType: "InputRequestDestinationRoutePropertyList",
+            storageClassType: "InputDestinationRoutePropertyList",
         },
         port: {
             value: cdktn.stringToHclTerraform(struct!.port),
@@ -762,10 +762,10 @@ export function ccInputInputDestinationRequestPropertyToHclTerraform(struct?: Cc
             storageClassType: "string",
         },
         vpc: {
-            value: ccInputVpcPropertyToHclTerraform(struct!.vpc),
+            value: ccInputInputDestinationVpcPropertyToHclTerraform(struct!.vpc),
             isBlock: true,
             type: "struct",
-            storageClassType: "VpcProperty",
+            storageClassType: "InputDestinationVpcProperty",
         },
     };
 
@@ -804,7 +804,7 @@ export function ccInputInputDeviceSettingsPropertyToHclTerraform(struct?: CcInpu
 }
 
 
-export function ccInputMediaConnectFlowRequestPropertyToTerraform(struct?: CcInput.MediaConnectFlowRequestProperty | cdktn.IResolvable): any {
+export function ccInputMediaConnectFlowPropertyToTerraform(struct?: CcInput.MediaConnectFlowProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -815,7 +815,7 @@ export function ccInputMediaConnectFlowRequestPropertyToTerraform(struct?: CcInp
 }
 
 
-export function ccInputMediaConnectFlowRequestPropertyToHclTerraform(struct?: CcInput.MediaConnectFlowRequestProperty | cdktn.IResolvable): any {
+export function ccInputMediaConnectFlowPropertyToHclTerraform(struct?: CcInput.MediaConnectFlowProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -834,7 +834,7 @@ export function ccInputMediaConnectFlowRequestPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccInputMulticastSourceCreateRequestPropertyToTerraform(struct?: CcInput.MulticastSourceCreateRequestProperty | cdktn.IResolvable): any {
+export function ccInputMulticastSourcePropertyToTerraform(struct?: CcInput.MulticastSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -846,7 +846,7 @@ export function ccInputMulticastSourceCreateRequestPropertyToTerraform(struct?: 
 }
 
 
-export function ccInputMulticastSourceCreateRequestPropertyToHclTerraform(struct?: CcInput.MulticastSourceCreateRequestProperty | cdktn.IResolvable): any {
+export function ccInputMulticastSourcePropertyToHclTerraform(struct?: CcInput.MulticastSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -871,28 +871,28 @@ export function ccInputMulticastSourceCreateRequestPropertyToHclTerraform(struct
 }
 
 
-export function ccInputMulticastSettingsCreateRequestPropertyToTerraform(struct?: CcInput.MulticastSettingsCreateRequestProperty | cdktn.IResolvable): any {
+export function ccInputMulticastSettingsPropertyToTerraform(struct?: CcInput.MulticastSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        sources: cdktn.listMapper(ccInputMulticastSourceCreateRequestPropertyToTerraform, false)(struct!.sources),
+        sources: cdktn.listMapper(ccInputMulticastSourcePropertyToTerraform, false)(struct!.sources),
     }
 }
 
 
-export function ccInputMulticastSettingsCreateRequestPropertyToHclTerraform(struct?: CcInput.MulticastSettingsCreateRequestProperty | cdktn.IResolvable): any {
+export function ccInputMulticastSettingsPropertyToHclTerraform(struct?: CcInput.MulticastSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         sources: {
-            value: cdktn.listMapperHcl(ccInputMulticastSourceCreateRequestPropertyToHclTerraform, false)(struct!.sources),
+            value: cdktn.listMapperHcl(ccInputMulticastSourcePropertyToHclTerraform, false)(struct!.sources),
             isBlock: true,
             type: "list",
-            storageClassType: "MulticastSourceCreateRequestPropertyList",
+            storageClassType: "MulticastSourcePropertyList",
         },
     };
 
@@ -1197,7 +1197,7 @@ export function ccInputSmpte2110ReceiverGroupSettingsPropertyToHclTerraform(stru
 }
 
 
-export function ccInputInputSourceRequestPropertyToTerraform(struct?: CcInput.InputSourceRequestProperty | cdktn.IResolvable): any {
+export function ccInputInputSourcePropertyToTerraform(struct?: CcInput.InputSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1210,7 +1210,7 @@ export function ccInputInputSourceRequestPropertyToTerraform(struct?: CcInput.In
 }
 
 
-export function ccInputInputSourceRequestPropertyToHclTerraform(struct?: CcInput.InputSourceRequestProperty | cdktn.IResolvable): any {
+export function ccInputInputSourcePropertyToHclTerraform(struct?: CcInput.InputSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1241,7 +1241,7 @@ export function ccInputInputSourceRequestPropertyToHclTerraform(struct?: CcInput
 }
 
 
-export function ccInputSrtCallerDecryptionRequestPropertyToTerraform(struct?: CcInput.SrtCallerDecryptionRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtCallerDecryptionPropertyToTerraform(struct?: CcInput.SrtCallerDecryptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1253,7 +1253,7 @@ export function ccInputSrtCallerDecryptionRequestPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccInputSrtCallerDecryptionRequestPropertyToHclTerraform(struct?: CcInput.SrtCallerDecryptionRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtCallerDecryptionPropertyToHclTerraform(struct?: CcInput.SrtCallerDecryptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1278,13 +1278,13 @@ export function ccInputSrtCallerDecryptionRequestPropertyToHclTerraform(struct?:
 }
 
 
-export function ccInputSrtCallerSourceRequestPropertyToTerraform(struct?: CcInput.SrtCallerSourceRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtCallerSourcePropertyToTerraform(struct?: CcInput.SrtCallerSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        decryption: ccInputSrtCallerDecryptionRequestPropertyToTerraform(struct!.decryption),
+        decryption: ccInputSrtCallerDecryptionPropertyToTerraform(struct!.decryption),
         minimum_latency: cdktn.numberToTerraform(struct!.minimumLatency),
         srt_listener_address: cdktn.stringToTerraform(struct!.srtListenerAddress),
         srt_listener_port: cdktn.stringToTerraform(struct!.srtListenerPort),
@@ -1293,17 +1293,17 @@ export function ccInputSrtCallerSourceRequestPropertyToTerraform(struct?: CcInpu
 }
 
 
-export function ccInputSrtCallerSourceRequestPropertyToHclTerraform(struct?: CcInput.SrtCallerSourceRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtCallerSourcePropertyToHclTerraform(struct?: CcInput.SrtCallerSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         decryption: {
-            value: ccInputSrtCallerDecryptionRequestPropertyToHclTerraform(struct!.decryption),
+            value: ccInputSrtCallerDecryptionPropertyToHclTerraform(struct!.decryption),
             isBlock: true,
             type: "struct",
-            storageClassType: "SrtCallerDecryptionRequestProperty",
+            storageClassType: "SrtCallerDecryptionProperty",
         },
         minimum_latency: {
             value: cdktn.numberToHclTerraform(struct!.minimumLatency),
@@ -1336,7 +1336,7 @@ export function ccInputSrtCallerSourceRequestPropertyToHclTerraform(struct?: CcI
 }
 
 
-export function ccInputSrtListenerDecryptionRequestPropertyToTerraform(struct?: CcInput.SrtListenerDecryptionRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtListenerDecryptionPropertyToTerraform(struct?: CcInput.SrtListenerDecryptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1348,7 +1348,7 @@ export function ccInputSrtListenerDecryptionRequestPropertyToTerraform(struct?: 
 }
 
 
-export function ccInputSrtListenerDecryptionRequestPropertyToHclTerraform(struct?: CcInput.SrtListenerDecryptionRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtListenerDecryptionPropertyToHclTerraform(struct?: CcInput.SrtListenerDecryptionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1373,30 +1373,30 @@ export function ccInputSrtListenerDecryptionRequestPropertyToHclTerraform(struct
 }
 
 
-export function ccInputSrtListenerSettingsRequestPropertyToTerraform(struct?: CcInput.SrtListenerSettingsRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtListenerSettingsPropertyToTerraform(struct?: CcInput.SrtListenerSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        decryption: ccInputSrtListenerDecryptionRequestPropertyToTerraform(struct!.decryption),
+        decryption: ccInputSrtListenerDecryptionPropertyToTerraform(struct!.decryption),
         minimum_latency: cdktn.numberToTerraform(struct!.minimumLatency),
         stream_id: cdktn.stringToTerraform(struct!.streamId),
     }
 }
 
 
-export function ccInputSrtListenerSettingsRequestPropertyToHclTerraform(struct?: CcInput.SrtListenerSettingsRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtListenerSettingsPropertyToHclTerraform(struct?: CcInput.SrtListenerSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         decryption: {
-            value: ccInputSrtListenerDecryptionRequestPropertyToHclTerraform(struct!.decryption),
+            value: ccInputSrtListenerDecryptionPropertyToHclTerraform(struct!.decryption),
             isBlock: true,
             type: "struct",
-            storageClassType: "SrtListenerDecryptionRequestProperty",
+            storageClassType: "SrtListenerDecryptionProperty",
         },
         minimum_latency: {
             value: cdktn.numberToHclTerraform(struct!.minimumLatency),
@@ -1417,35 +1417,35 @@ export function ccInputSrtListenerSettingsRequestPropertyToHclTerraform(struct?:
 }
 
 
-export function ccInputSrtSettingsRequestPropertyToTerraform(struct?: CcInput.SrtSettingsRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtSettingsPropertyToTerraform(struct?: CcInput.SrtSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        srt_caller_sources: cdktn.listMapper(ccInputSrtCallerSourceRequestPropertyToTerraform, false)(struct!.srtCallerSources),
-        srt_listener_settings: ccInputSrtListenerSettingsRequestPropertyToTerraform(struct!.srtListenerSettings),
+        srt_caller_sources: cdktn.listMapper(ccInputSrtCallerSourcePropertyToTerraform, false)(struct!.srtCallerSources),
+        srt_listener_settings: ccInputSrtListenerSettingsPropertyToTerraform(struct!.srtListenerSettings),
     }
 }
 
 
-export function ccInputSrtSettingsRequestPropertyToHclTerraform(struct?: CcInput.SrtSettingsRequestProperty | cdktn.IResolvable): any {
+export function ccInputSrtSettingsPropertyToHclTerraform(struct?: CcInput.SrtSettingsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         srt_caller_sources: {
-            value: cdktn.listMapperHcl(ccInputSrtCallerSourceRequestPropertyToHclTerraform, false)(struct!.srtCallerSources),
+            value: cdktn.listMapperHcl(ccInputSrtCallerSourcePropertyToHclTerraform, false)(struct!.srtCallerSources),
             isBlock: true,
             type: "list",
-            storageClassType: "SrtCallerSourceRequestPropertyList",
+            storageClassType: "SrtCallerSourcePropertyList",
         },
         srt_listener_settings: {
-            value: ccInputSrtListenerSettingsRequestPropertyToHclTerraform(struct!.srtListenerSettings),
+            value: ccInputSrtListenerSettingsPropertyToHclTerraform(struct!.srtListenerSettings),
             isBlock: true,
             type: "struct",
-            storageClassType: "SrtListenerSettingsRequestProperty",
+            storageClassType: "SrtListenerSettingsProperty",
         },
     };
 
@@ -1492,7 +1492,7 @@ export function ccInputInputVpcRequestPropertyToHclTerraform(struct?: CcInput.In
 
 
 export namespace CcInput {
-export interface InputRequestDestinationRouteProperty {
+export interface InputDestinationRouteProperty {
     /**
     * The CIDR of the route.
     *
@@ -1506,7 +1506,7 @@ export interface InputRequestDestinationRouteProperty {
     */
     readonly gateway?: string;
 }
-export class InputRequestDestinationRoutePropertyOutputReference extends cdktn.ComplexObject {
+export class InputDestinationRoutePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1520,7 +1520,7 @@ export class InputRequestDestinationRoutePropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InputRequestDestinationRouteProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InputDestinationRouteProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1537,7 +1537,7 @@ export class InputRequestDestinationRoutePropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputRequestDestinationRouteProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InputDestinationRouteProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1589,8 +1589,8 @@ export class InputRequestDestinationRoutePropertyOutputReference extends cdktn.C
     }
 }
 
-export class InputRequestDestinationRoutePropertyList extends cdktn.ComplexList {
-    public internalValue? : InputRequestDestinationRouteProperty[] | cdktn.IResolvable
+export class InputDestinationRoutePropertyList extends cdktn.ComplexList {
+    public internalValue? : InputDestinationRouteProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1604,11 +1604,11 @@ export class InputRequestDestinationRoutePropertyList extends cdktn.ComplexList 
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InputRequestDestinationRoutePropertyOutputReference {
-        return new InputRequestDestinationRoutePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InputDestinationRoutePropertyOutputReference {
+        return new InputDestinationRoutePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface VpcProperty {
+export interface InputDestinationVpcProperty {
     /**
     * The availability zone of the Input destination.
     *
@@ -1622,7 +1622,7 @@ export interface VpcProperty {
     */
     readonly networkInterfaceId?: string;
 }
-export class VpcPropertyOutputReference extends cdktn.ComplexObject {
+export class InputDestinationVpcPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1634,7 +1634,7 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VpcProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InputDestinationVpcProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1651,7 +1651,7 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VpcProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InputDestinationVpcProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1702,7 +1702,7 @@ export class VpcPropertyOutputReference extends cdktn.ComplexObject {
         return this._networkInterfaceId;
     }
 }
-export interface InputDestinationRequestProperty {
+export interface InputDestinationProperty {
     /**
     * The system-generated static IP address of endpoint.
     * It remains fixed for the lifetime of the input.
@@ -1722,7 +1722,7 @@ export interface InputDestinationRequestProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#network_routes CcInput#network_routes}
     */
-    readonly networkRoutes?: InputRequestDestinationRouteProperty[] | cdktn.IResolvable;
+    readonly networkRoutes?: InputDestinationRouteProperty[] | cdktn.IResolvable;
     /**
     * The port number for the input.
     *
@@ -1753,9 +1753,9 @@ export interface InputDestinationRequestProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#vpc CcInput#vpc}
     */
-    readonly vpc?: VpcProperty;
+    readonly vpc?: InputDestinationVpcProperty;
 }
-export class InputDestinationRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class InputDestinationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1769,7 +1769,7 @@ export class InputDestinationRequestPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InputDestinationRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InputDestinationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1810,7 +1810,7 @@ export class InputDestinationRequestPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputDestinationRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InputDestinationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1874,11 +1874,11 @@ export class InputDestinationRequestPropertyOutputReference extends cdktn.Comple
     }
 
     // network_routes - computed: true, optional: true, required: false
-    private _networkRoutes = new InputRequestDestinationRoutePropertyList(this, "network_routes", false);
+    private _networkRoutes = new InputDestinationRoutePropertyList(this, "network_routes", false);
     public get networkRoutes() {
         return this._networkRoutes;
     }
-    public putNetworkRoutes(value: InputRequestDestinationRouteProperty[] | cdktn.IResolvable) {
+    public putNetworkRoutes(value: InputDestinationRouteProperty[] | cdktn.IResolvable) {
         this._networkRoutes.internalValue = value;
     }
     public resetNetworkRoutes() {
@@ -1954,11 +1954,11 @@ export class InputDestinationRequestPropertyOutputReference extends cdktn.Comple
     }
 
     // vpc - computed: true, optional: true, required: false
-    private _vpc = new VpcPropertyOutputReference(this, "vpc");
+    private _vpc = new InputDestinationVpcPropertyOutputReference(this, "vpc");
     public get vpc() {
         return this._vpc;
     }
-    public putVpc(value: VpcProperty) {
+    public putVpc(value: InputDestinationVpcProperty) {
         this._vpc.internalValue = value;
     }
     public resetVpc() {
@@ -1970,8 +1970,8 @@ export class InputDestinationRequestPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class InputDestinationRequestPropertyList extends cdktn.ComplexList {
-    public internalValue? : InputDestinationRequestProperty[] | cdktn.IResolvable
+export class InputDestinationPropertyList extends cdktn.ComplexList {
+    public internalValue? : InputDestinationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1985,8 +1985,8 @@ export class InputDestinationRequestPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InputDestinationRequestPropertyOutputReference {
-        return new InputDestinationRequestPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InputDestinationPropertyOutputReference {
+        return new InputDestinationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface InputDeviceSettingsProperty {
@@ -2080,7 +2080,7 @@ export class InputDeviceSettingsPropertyList extends cdktn.ComplexList {
         return new InputDeviceSettingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface MediaConnectFlowRequestProperty {
+export interface MediaConnectFlowProperty {
     /**
     * The unique ARN of the MediaConnect Flow being used as a source.
     *
@@ -2088,7 +2088,7 @@ export interface MediaConnectFlowRequestProperty {
     */
     readonly flowArn?: string;
 }
-export class MediaConnectFlowRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class MediaConnectFlowPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2102,7 +2102,7 @@ export class MediaConnectFlowRequestPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MediaConnectFlowRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MediaConnectFlowProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2115,7 +2115,7 @@ export class MediaConnectFlowRequestPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MediaConnectFlowRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MediaConnectFlowProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2149,8 +2149,8 @@ export class MediaConnectFlowRequestPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class MediaConnectFlowRequestPropertyList extends cdktn.ComplexList {
-    public internalValue? : MediaConnectFlowRequestProperty[] | cdktn.IResolvable
+export class MediaConnectFlowPropertyList extends cdktn.ComplexList {
+    public internalValue? : MediaConnectFlowProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2164,11 +2164,11 @@ export class MediaConnectFlowRequestPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MediaConnectFlowRequestPropertyOutputReference {
-        return new MediaConnectFlowRequestPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MediaConnectFlowPropertyOutputReference {
+        return new MediaConnectFlowPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface MulticastSourceCreateRequestProperty {
+export interface MulticastSourceProperty {
     /**
     * This represents the ip address of the device sending the multicast stream.
     *
@@ -2182,7 +2182,7 @@ export interface MulticastSourceCreateRequestProperty {
     */
     readonly url?: string;
 }
-export class MulticastSourceCreateRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class MulticastSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2196,7 +2196,7 @@ export class MulticastSourceCreateRequestPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MulticastSourceCreateRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MulticastSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2213,7 +2213,7 @@ export class MulticastSourceCreateRequestPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MulticastSourceCreateRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MulticastSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2265,8 +2265,8 @@ export class MulticastSourceCreateRequestPropertyOutputReference extends cdktn.C
     }
 }
 
-export class MulticastSourceCreateRequestPropertyList extends cdktn.ComplexList {
-    public internalValue? : MulticastSourceCreateRequestProperty[] | cdktn.IResolvable
+export class MulticastSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : MulticastSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2280,19 +2280,19 @@ export class MulticastSourceCreateRequestPropertyList extends cdktn.ComplexList 
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MulticastSourceCreateRequestPropertyOutputReference {
-        return new MulticastSourceCreateRequestPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MulticastSourcePropertyOutputReference {
+        return new MulticastSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface MulticastSettingsCreateRequestProperty {
+export interface MulticastSettingsProperty {
     /**
     * Placeholder documentation for __listOfMulticastSource
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#sources CcInput#sources}
     */
-    readonly sources?: MulticastSourceCreateRequestProperty[] | cdktn.IResolvable;
+    readonly sources?: MulticastSourceProperty[] | cdktn.IResolvable;
 }
-export class MulticastSettingsCreateRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class MulticastSettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2304,7 +2304,7 @@ export class MulticastSettingsCreateRequestPropertyOutputReference extends cdktn
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MulticastSettingsCreateRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MulticastSettingsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2317,7 +2317,7 @@ export class MulticastSettingsCreateRequestPropertyOutputReference extends cdktn
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MulticastSettingsCreateRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MulticastSettingsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2335,11 +2335,11 @@ export class MulticastSettingsCreateRequestPropertyOutputReference extends cdktn
     }
 
     // sources - computed: true, optional: true, required: false
-    private _sources = new MulticastSourceCreateRequestPropertyList(this, "sources", false);
+    private _sources = new MulticastSourcePropertyList(this, "sources", false);
     public get sources() {
         return this._sources;
     }
-    public putSources(value: MulticastSourceCreateRequestProperty[] | cdktn.IResolvable) {
+    public putSources(value: MulticastSourceProperty[] | cdktn.IResolvable) {
         this._sources.internalValue = value;
     }
     public resetSources() {
@@ -3191,7 +3191,7 @@ export class Smpte2110ReceiverGroupSettingsPropertyOutputReference extends cdktn
         return this._smpte2110ReceiverGroups.internalValue;
     }
 }
-export interface InputSourceRequestProperty {
+export interface InputSourceProperty {
     /**
     * The key used to extract the password from EC2 Parameter store.
     *
@@ -3212,7 +3212,7 @@ export interface InputSourceRequestProperty {
     */
     readonly username?: string;
 }
-export class InputSourceRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class InputSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3226,7 +3226,7 @@ export class InputSourceRequestPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InputSourceRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InputSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3247,7 +3247,7 @@ export class InputSourceRequestPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputSourceRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InputSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3317,8 +3317,8 @@ export class InputSourceRequestPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class InputSourceRequestPropertyList extends cdktn.ComplexList {
-    public internalValue? : InputSourceRequestProperty[] | cdktn.IResolvable
+export class InputSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : InputSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3332,11 +3332,11 @@ export class InputSourceRequestPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InputSourceRequestPropertyOutputReference {
-        return new InputSourceRequestPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InputSourcePropertyOutputReference {
+        return new InputSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SrtCallerDecryptionRequestProperty {
+export interface SrtCallerDecryptionProperty {
     /**
     * The algorithm used to encrypt content.
     *
@@ -3350,7 +3350,7 @@ export interface SrtCallerDecryptionRequestProperty {
     */
     readonly passphraseSecretArn?: string;
 }
-export class SrtCallerDecryptionRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtCallerDecryptionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3362,7 +3362,7 @@ export class SrtCallerDecryptionRequestPropertyOutputReference extends cdktn.Com
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtCallerDecryptionRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtCallerDecryptionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3379,7 +3379,7 @@ export class SrtCallerDecryptionRequestPropertyOutputReference extends cdktn.Com
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtCallerDecryptionRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtCallerDecryptionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3430,13 +3430,13 @@ export class SrtCallerDecryptionRequestPropertyOutputReference extends cdktn.Com
         return this._passphraseSecretArn;
     }
 }
-export interface SrtCallerSourceRequestProperty {
+export interface SrtCallerSourceProperty {
     /**
     * The decryption settings for the SRT caller source. Present only if the source has decryption enabled.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#decryption CcInput#decryption}
     */
-    readonly decryption?: SrtCallerDecryptionRequestProperty;
+    readonly decryption?: SrtCallerDecryptionProperty;
     /**
     * The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT.
     *
@@ -3462,7 +3462,7 @@ export interface SrtCallerSourceRequestProperty {
     */
     readonly streamId?: string;
 }
-export class SrtCallerSourceRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtCallerSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3476,7 +3476,7 @@ export class SrtCallerSourceRequestPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SrtCallerSourceRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtCallerSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3505,7 +3505,7 @@ export class SrtCallerSourceRequestPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtCallerSourceRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtCallerSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3531,11 +3531,11 @@ export class SrtCallerSourceRequestPropertyOutputReference extends cdktn.Complex
     }
 
     // decryption - computed: true, optional: true, required: false
-    private _decryption = new SrtCallerDecryptionRequestPropertyOutputReference(this, "decryption");
+    private _decryption = new SrtCallerDecryptionPropertyOutputReference(this, "decryption");
     public get decryption() {
         return this._decryption;
     }
-    public putDecryption(value: SrtCallerDecryptionRequestProperty) {
+    public putDecryption(value: SrtCallerDecryptionProperty) {
         this._decryption.internalValue = value;
     }
     public resetDecryption() {
@@ -3611,8 +3611,8 @@ export class SrtCallerSourceRequestPropertyOutputReference extends cdktn.Complex
     }
 }
 
-export class SrtCallerSourceRequestPropertyList extends cdktn.ComplexList {
-    public internalValue? : SrtCallerSourceRequestProperty[] | cdktn.IResolvable
+export class SrtCallerSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : SrtCallerSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3626,11 +3626,11 @@ export class SrtCallerSourceRequestPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SrtCallerSourceRequestPropertyOutputReference {
-        return new SrtCallerSourceRequestPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SrtCallerSourcePropertyOutputReference {
+        return new SrtCallerSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SrtListenerDecryptionRequestProperty {
+export interface SrtListenerDecryptionProperty {
     /**
     * The algorithm used to encrypt content.
     *
@@ -3644,7 +3644,7 @@ export interface SrtListenerDecryptionRequestProperty {
     */
     readonly passphraseSecretArn?: string;
 }
-export class SrtListenerDecryptionRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtListenerDecryptionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3656,7 +3656,7 @@ export class SrtListenerDecryptionRequestPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtListenerDecryptionRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtListenerDecryptionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3673,7 +3673,7 @@ export class SrtListenerDecryptionRequestPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtListenerDecryptionRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtListenerDecryptionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3724,13 +3724,13 @@ export class SrtListenerDecryptionRequestPropertyOutputReference extends cdktn.C
         return this._passphraseSecretArn;
     }
 }
-export interface SrtListenerSettingsRequestProperty {
+export interface SrtListenerSettingsProperty {
     /**
     * The decryption settings for the SRT listener source. Present only if the source has decryption enabled.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#decryption CcInput#decryption}
     */
-    readonly decryption?: SrtListenerDecryptionRequestProperty;
+    readonly decryption?: SrtListenerDecryptionProperty;
     /**
     * The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT.
     *
@@ -3744,7 +3744,7 @@ export interface SrtListenerSettingsRequestProperty {
     */
     readonly streamId?: string;
 }
-export class SrtListenerSettingsRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtListenerSettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3756,7 +3756,7 @@ export class SrtListenerSettingsRequestPropertyOutputReference extends cdktn.Com
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtListenerSettingsRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtListenerSettingsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3777,7 +3777,7 @@ export class SrtListenerSettingsRequestPropertyOutputReference extends cdktn.Com
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtListenerSettingsRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtListenerSettingsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3799,11 +3799,11 @@ export class SrtListenerSettingsRequestPropertyOutputReference extends cdktn.Com
     }
 
     // decryption - computed: true, optional: true, required: false
-    private _decryption = new SrtListenerDecryptionRequestPropertyOutputReference(this, "decryption");
+    private _decryption = new SrtListenerDecryptionPropertyOutputReference(this, "decryption");
     public get decryption() {
         return this._decryption;
     }
-    public putDecryption(value: SrtListenerDecryptionRequestProperty) {
+    public putDecryption(value: SrtListenerDecryptionProperty) {
         this._decryption.internalValue = value;
     }
     public resetDecryption() {
@@ -3846,21 +3846,21 @@ export class SrtListenerSettingsRequestPropertyOutputReference extends cdktn.Com
         return this._streamId;
     }
 }
-export interface SrtSettingsRequestProperty {
+export interface SrtSettingsProperty {
     /**
     * Placeholder documentation for __listOfSrtCallerSource
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#srt_caller_sources CcInput#srt_caller_sources}
     */
-    readonly srtCallerSources?: SrtCallerSourceRequestProperty[] | cdktn.IResolvable;
+    readonly srtCallerSources?: SrtCallerSourceProperty[] | cdktn.IResolvable;
     /**
     * Settings for an SRT listener input. Configured only when the input uses the SRT_LISTENER input type.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_input#srt_listener_settings CcInput#srt_listener_settings}
     */
-    readonly srtListenerSettings?: SrtListenerSettingsRequestProperty;
+    readonly srtListenerSettings?: SrtListenerSettingsProperty;
 }
-export class SrtSettingsRequestPropertyOutputReference extends cdktn.ComplexObject {
+export class SrtSettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3872,7 +3872,7 @@ export class SrtSettingsRequestPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SrtSettingsRequestProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SrtSettingsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3889,7 +3889,7 @@ export class SrtSettingsRequestPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SrtSettingsRequestProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SrtSettingsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3909,11 +3909,11 @@ export class SrtSettingsRequestPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // srt_caller_sources - computed: true, optional: true, required: false
-    private _srtCallerSources = new SrtCallerSourceRequestPropertyList(this, "srt_caller_sources", false);
+    private _srtCallerSources = new SrtCallerSourcePropertyList(this, "srt_caller_sources", false);
     public get srtCallerSources() {
         return this._srtCallerSources;
     }
-    public putSrtCallerSources(value: SrtCallerSourceRequestProperty[] | cdktn.IResolvable) {
+    public putSrtCallerSources(value: SrtCallerSourceProperty[] | cdktn.IResolvable) {
         this._srtCallerSources.internalValue = value;
     }
     public resetSrtCallerSources() {
@@ -3925,11 +3925,11 @@ export class SrtSettingsRequestPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // srt_listener_settings - computed: true, optional: true, required: false
-    private _srtListenerSettings = new SrtListenerSettingsRequestPropertyOutputReference(this, "srt_listener_settings");
+    private _srtListenerSettings = new SrtListenerSettingsPropertyOutputReference(this, "srt_listener_settings");
     public get srtListenerSettings() {
         return this._srtListenerSettings;
     }
-    public putSrtListenerSettings(value: SrtListenerSettingsRequestProperty) {
+    public putSrtListenerSettings(value: SrtListenerSettingsProperty) {
         this._srtListenerSettings.internalValue = value;
     }
     public resetSrtListenerSettings() {

@@ -750,7 +750,7 @@ export function ccDataSourceDayOfMonthPropertyToHclTerraform(struct?: CcDataSour
 }
 
 
-export function ccDataSourceMonthlyPropertyToTerraform(struct?: CcDataSource.MonthlyProperty | cdktn.IResolvable): any {
+export function ccDataSourceMonthlySchedulePropertyToTerraform(struct?: CcDataSource.MonthlyScheduleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -761,7 +761,7 @@ export function ccDataSourceMonthlyPropertyToTerraform(struct?: CcDataSource.Mon
 }
 
 
-export function ccDataSourceMonthlyPropertyToHclTerraform(struct?: CcDataSource.MonthlyProperty | cdktn.IResolvable): any {
+export function ccDataSourceMonthlySchedulePropertyToHclTerraform(struct?: CcDataSource.MonthlyScheduleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -780,7 +780,7 @@ export function ccDataSourceMonthlyPropertyToHclTerraform(struct?: CcDataSource.
 }
 
 
-export function ccDataSourceWeeklyPropertyToTerraform(struct?: CcDataSource.WeeklyProperty | cdktn.IResolvable): any {
+export function ccDataSourceWeeklySchedulePropertyToTerraform(struct?: CcDataSource.WeeklyScheduleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -791,7 +791,7 @@ export function ccDataSourceWeeklyPropertyToTerraform(struct?: CcDataSource.Week
 }
 
 
-export function ccDataSourceWeeklyPropertyToHclTerraform(struct?: CcDataSource.WeeklyProperty | cdktn.IResolvable): any {
+export function ccDataSourceWeeklySchedulePropertyToHclTerraform(struct?: CcDataSource.WeeklyScheduleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -817,8 +817,8 @@ export function ccDataSourceSyncSchedulePropertyToTerraform(struct?: CcDataSourc
     }
     return {
         daily: cdktn.stringToTerraform(struct!.daily),
-        monthly: ccDataSourceMonthlyPropertyToTerraform(struct!.monthly),
-        weekly: ccDataSourceWeeklyPropertyToTerraform(struct!.weekly),
+        monthly: ccDataSourceMonthlySchedulePropertyToTerraform(struct!.monthly),
+        weekly: ccDataSourceWeeklySchedulePropertyToTerraform(struct!.weekly),
     }
 }
 
@@ -836,16 +836,16 @@ export function ccDataSourceSyncSchedulePropertyToHclTerraform(struct?: CcDataSo
             storageClassType: "string",
         },
         monthly: {
-            value: ccDataSourceMonthlyPropertyToHclTerraform(struct!.monthly),
+            value: ccDataSourceMonthlySchedulePropertyToHclTerraform(struct!.monthly),
             isBlock: true,
             type: "struct",
-            storageClassType: "MonthlyProperty",
+            storageClassType: "MonthlyScheduleProperty",
         },
         weekly: {
-            value: ccDataSourceWeeklyPropertyToHclTerraform(struct!.weekly),
+            value: ccDataSourceWeeklySchedulePropertyToHclTerraform(struct!.weekly),
             isBlock: true,
             type: "struct",
-            storageClassType: "WeeklyProperty",
+            storageClassType: "WeeklyScheduleProperty",
         },
     };
 
@@ -3557,7 +3557,7 @@ export class DayOfMonthPropertyOutputReference extends cdktn.ComplexObject {
         return this._lastDayOfMonth;
     }
 }
-export interface MonthlyProperty {
+export interface MonthlyScheduleProperty {
     /**
     * Day of the month on which a monthly refresh runs. Exactly one variant is set: an explicit day number, or the last calendar day of the month.
     *
@@ -3565,7 +3565,7 @@ export interface MonthlyProperty {
     */
     readonly dayOfMonth?: DayOfMonthProperty;
 }
-export class MonthlyPropertyOutputReference extends cdktn.ComplexObject {
+export class MonthlySchedulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3577,7 +3577,7 @@ export class MonthlyPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MonthlyProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MonthlyScheduleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3590,7 +3590,7 @@ export class MonthlyPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MonthlyProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MonthlyScheduleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3623,7 +3623,7 @@ export class MonthlyPropertyOutputReference extends cdktn.ComplexObject {
         return this._dayOfMonth.internalValue;
     }
 }
-export interface WeeklyProperty {
+export interface WeeklyScheduleProperty {
     /**
     * Day of the week.
     *
@@ -3631,7 +3631,7 @@ export interface WeeklyProperty {
     */
     readonly dayOfWeek?: string;
 }
-export class WeeklyPropertyOutputReference extends cdktn.ComplexObject {
+export class WeeklySchedulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3643,7 +3643,7 @@ export class WeeklyPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): WeeklyProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): WeeklyScheduleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3656,7 +3656,7 @@ export class WeeklyPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: WeeklyProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: WeeklyScheduleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3701,13 +3701,13 @@ export interface SyncScheduleProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_data_source#monthly CcDataSource#monthly}
     */
-    readonly monthly?: MonthlyProperty;
+    readonly monthly?: MonthlyScheduleProperty;
     /**
     * A weekly refresh on a specified day of the week.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_data_source#weekly CcDataSource#weekly}
     */
-    readonly weekly?: WeeklyProperty;
+    readonly weekly?: WeeklyScheduleProperty;
 }
 export class SyncSchedulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -3780,11 +3780,11 @@ export class SyncSchedulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // monthly - computed: true, optional: true, required: false
-    private _monthly = new MonthlyPropertyOutputReference(this, "monthly");
+    private _monthly = new MonthlySchedulePropertyOutputReference(this, "monthly");
     public get monthly() {
         return this._monthly;
     }
-    public putMonthly(value: MonthlyProperty) {
+    public putMonthly(value: MonthlyScheduleProperty) {
         this._monthly.internalValue = value;
     }
     public resetMonthly() {
@@ -3796,11 +3796,11 @@ export class SyncSchedulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // weekly - computed: true, optional: true, required: false
-    private _weekly = new WeeklyPropertyOutputReference(this, "weekly");
+    private _weekly = new WeeklySchedulePropertyOutputReference(this, "weekly");
     public get weekly() {
         return this._weekly;
     }
-    public putWeekly(value: WeeklyProperty) {
+    public putWeekly(value: WeeklyScheduleProperty) {
         this._weekly.internalValue = value;
     }
     public resetWeekly() {

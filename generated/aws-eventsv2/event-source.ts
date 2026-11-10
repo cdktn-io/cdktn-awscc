@@ -11,7 +11,7 @@ export interface CcEventSourceProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_source#configuration CcEventSource#configuration}
     */
-    readonly configuration: CcEventSource.ConfigurationProperty;
+    readonly configuration: CcEventSource.EventSourceConfigurationProperty;
     /**
     * A description of the event source. Control characters and Unicode line separators are not allowed.
     *
@@ -35,7 +35,7 @@ export interface CcEventSourceProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_source#tags CcEventSource#tags}
     */
-    readonly tags?: CcEventSource.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcEventSource.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -100,11 +100,11 @@ export class CcEventSource extends cdktn.TerraformResource {
     // ==========
 
     // configuration - computed: false, optional: false, required: true
-    private _configuration = new CcEventSource.ConfigurationPropertyOutputReference(this, "configuration");
+    private _configuration = new CcEventSource.EventSourceConfigurationPropertyOutputReference(this, "configuration");
     public get configuration() {
         return this._configuration;
     }
-    public putConfiguration(value: CcEventSource.ConfigurationProperty) {
+    public putConfiguration(value: CcEventSource.EventSourceConfigurationProperty) {
         this._configuration.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -185,11 +185,11 @@ export class CcEventSource extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcEventSource.TagsPropertyList(this, "tags", true);
+    private _tags = new CcEventSource.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcEventSource.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcEventSource.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -206,21 +206,21 @@ export class CcEventSource extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            configuration: ccEventSourceConfigurationPropertyToTerraform(this._configuration.internalValue),
+            configuration: ccEventSourceEventSourceConfigurationPropertyToTerraform(this._configuration.internalValue),
             description: cdktn.stringToTerraform(this._description),
             event_bus_arn: cdktn.stringToTerraform(this._eventBusArn),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccEventSourceTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccEventSourceTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             configuration: {
-                value: ccEventSourceConfigurationPropertyToHclTerraform(this._configuration.internalValue),
+                value: ccEventSourceEventSourceConfigurationPropertyToHclTerraform(this._configuration.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcEventSource.ConfigurationProperty",
+                storageClassType: "CcEventSource.EventSourceConfigurationProperty",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -241,10 +241,10 @@ export class CcEventSource extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccEventSourceTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccEventSourceTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcEventSource.TagsPropertyList",
+                storageClassType: "CcEventSource.TagPropertyList",
             },
         };
 
@@ -253,7 +253,7 @@ export class CcEventSource extends cdktn.TerraformResource {
     }
 }
 
-export function ccEventSourceConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyToTerraform(struct?: CcEventSource.ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty | cdktn.IResolvable): any {
+export function ccEventSourceOnFailureConfigurationPropertyToTerraform(struct?: CcEventSource.OnFailureConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -264,7 +264,7 @@ export function ccEventSourceConfigurationAwsServiceEventsConfigurationOnFailure
 }
 
 
-export function ccEventSourceConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyToHclTerraform(struct?: CcEventSource.ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty | cdktn.IResolvable): any {
+export function ccEventSourceOnFailureConfigurationPropertyToHclTerraform(struct?: CcEventSource.OnFailureConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -290,7 +290,7 @@ export function ccEventSourceAwsServiceEventsConfigurationPropertyToTerraform(st
     }
     return {
         aws_service: cdktn.stringToTerraform(struct!.awsService),
-        on_failure_configuration: ccEventSourceConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyToTerraform(struct!.onFailureConfiguration),
+        on_failure_configuration: ccEventSourceOnFailureConfigurationPropertyToTerraform(struct!.onFailureConfiguration),
         pattern: cdktn.stringToTerraform(struct!.pattern),
     }
 }
@@ -309,10 +309,10 @@ export function ccEventSourceAwsServiceEventsConfigurationPropertyToHclTerraform
             storageClassType: "string",
         },
         on_failure_configuration: {
-            value: ccEventSourceConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyToHclTerraform(struct!.onFailureConfiguration),
+            value: ccEventSourceOnFailureConfigurationPropertyToHclTerraform(struct!.onFailureConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty",
+            storageClassType: "OnFailureConfigurationProperty",
         },
         pattern: {
             value: cdktn.stringToHclTerraform(struct!.pattern),
@@ -408,7 +408,7 @@ export function ccEventSourcePartnerEventsConfigurationPropertyToHclTerraform(st
 }
 
 
-export function ccEventSourceConfigurationPropertyToTerraform(struct?: CcEventSource.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccEventSourceEventSourceConfigurationPropertyToTerraform(struct?: CcEventSource.EventSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -420,7 +420,7 @@ export function ccEventSourceConfigurationPropertyToTerraform(struct?: CcEventSo
 }
 
 
-export function ccEventSourceConfigurationPropertyToHclTerraform(struct?: CcEventSource.ConfigurationProperty | cdktn.IResolvable): any {
+export function ccEventSourceEventSourceConfigurationPropertyToHclTerraform(struct?: CcEventSource.EventSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -445,7 +445,7 @@ export function ccEventSourceConfigurationPropertyToHclTerraform(struct?: CcEven
 }
 
 
-export function ccEventSourceTagsPropertyToTerraform(struct?: CcEventSource.TagsProperty | cdktn.IResolvable): any {
+export function ccEventSourceTagPropertyToTerraform(struct?: CcEventSource.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -457,7 +457,7 @@ export function ccEventSourceTagsPropertyToTerraform(struct?: CcEventSource.Tags
 }
 
 
-export function ccEventSourceTagsPropertyToHclTerraform(struct?: CcEventSource.TagsProperty | cdktn.IResolvable): any {
+export function ccEventSourceTagPropertyToHclTerraform(struct?: CcEventSource.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -483,7 +483,7 @@ export function ccEventSourceTagsPropertyToHclTerraform(struct?: CcEventSource.T
 
 
 export namespace CcEventSource {
-export interface ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty {
+export interface OnFailureConfigurationProperty {
     /**
     * The ARN of the Amazon SQS standard queue that receives events that could not be forwarded. FIFO queues are not supported.
     *
@@ -491,7 +491,7 @@ export interface ConfigurationAwsServiceEventsConfigurationOnFailureConfiguratio
     */
     readonly arn?: string;
 }
-export class ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class OnFailureConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -503,7 +503,7 @@ export class ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPro
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OnFailureConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -516,7 +516,7 @@ export class ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPro
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OnFailureConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -561,7 +561,7 @@ export interface AwsServiceEventsConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_source#on_failure_configuration CcEventSource#on_failure_configuration}
     */
-    readonly onFailureConfiguration?: ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty;
+    readonly onFailureConfiguration?: OnFailureConfigurationProperty;
     /**
     * A filter pattern, as a JSON string, that defines which events from the specified AWS service are forwarded to the event bus. Do not include source, account, or region as top-level fields. If you do not specify a pattern, all events from the service are forwarded.
     *
@@ -640,11 +640,11 @@ export class AwsServiceEventsConfigurationPropertyOutputReference extends cdktn.
     }
 
     // on_failure_configuration - computed: true, optional: true, required: false
-    private _onFailureConfiguration = new ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationPropertyOutputReference(this, "on_failure_configuration");
+    private _onFailureConfiguration = new OnFailureConfigurationPropertyOutputReference(this, "on_failure_configuration");
     public get onFailureConfiguration() {
         return this._onFailureConfiguration;
     }
-    public putOnFailureConfiguration(value: ConfigurationAwsServiceEventsConfigurationOnFailureConfigurationProperty) {
+    public putOnFailureConfiguration(value: OnFailureConfigurationProperty) {
         this._onFailureConfiguration.internalValue = value;
     }
     public resetOnFailureConfiguration() {
@@ -887,7 +887,7 @@ export class PartnerEventsConfigurationPropertyOutputReference extends cdktn.Com
         return this._pattern;
     }
 }
-export interface ConfigurationProperty {
+export interface EventSourceConfigurationProperty {
     /**
     * Configuration for forwarding a single AWS service's events.
     *
@@ -901,7 +901,7 @@ export interface ConfigurationProperty {
     */
     readonly partnerEventsConfiguration?: PartnerEventsConfigurationProperty;
 }
-export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class EventSourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -913,7 +913,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EventSourceConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -930,7 +930,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EventSourceConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -981,7 +981,7 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
         return this._partnerEventsConfiguration.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key. Unique per resource; keys are case sensitive. No leading or trailing whitespace (interior whitespace is allowed).
     *
@@ -995,7 +995,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1009,7 +1009,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1026,7 +1026,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1078,8 +1078,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1093,8 +1093,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

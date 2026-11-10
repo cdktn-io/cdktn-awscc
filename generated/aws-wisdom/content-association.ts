@@ -11,7 +11,7 @@ export interface CcContentAssociationProps extends cdktn.TerraformMetaArguments 
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content_association#association CcContentAssociation#association}
     */
-    readonly association: CcContentAssociation.AssociationProperty;
+    readonly association: CcContentAssociation.ContentAssociationContentsProperty;
     /**
     * The type of association.
     *
@@ -35,7 +35,7 @@ export interface CcContentAssociationProps extends cdktn.TerraformMetaArguments 
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content_association#tags CcContentAssociation#tags}
     */
-    readonly tags?: CcContentAssociation.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcContentAssociation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -100,11 +100,11 @@ export class CcContentAssociation extends cdktn.TerraformResource {
     // ==========
 
     // association - computed: false, optional: false, required: true
-    private _association = new CcContentAssociation.AssociationPropertyOutputReference(this, "association");
+    private _association = new CcContentAssociation.ContentAssociationContentsPropertyOutputReference(this, "association");
     public get association() {
         return this._association;
     }
-    public putAssociation(value: CcContentAssociation.AssociationProperty) {
+    public putAssociation(value: CcContentAssociation.ContentAssociationContentsProperty) {
         this._association.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -177,11 +177,11 @@ export class CcContentAssociation extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcContentAssociation.TagsPropertyList(this, "tags", false);
+    private _tags = new CcContentAssociation.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcContentAssociation.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcContentAssociation.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -198,21 +198,21 @@ export class CcContentAssociation extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            association: ccContentAssociationAssociationPropertyToTerraform(this._association.internalValue),
+            association: ccContentAssociationContentAssociationContentsPropertyToTerraform(this._association.internalValue),
             association_type: cdktn.stringToTerraform(this._associationType),
             content_id: cdktn.stringToTerraform(this._contentId),
             knowledge_base_id: cdktn.stringToTerraform(this._knowledgeBaseId),
-            tags: cdktn.listMapper(ccContentAssociationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccContentAssociationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             association: {
-                value: ccContentAssociationAssociationPropertyToHclTerraform(this._association.internalValue),
+                value: ccContentAssociationContentAssociationContentsPropertyToHclTerraform(this._association.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcContentAssociation.AssociationProperty",
+                storageClassType: "CcContentAssociation.ContentAssociationContentsProperty",
             },
             association_type: {
                 value: cdktn.stringToHclTerraform(this._associationType),
@@ -233,10 +233,10 @@ export class CcContentAssociation extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccContentAssociationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccContentAssociationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcContentAssociation.TagsPropertyList",
+                storageClassType: "CcContentAssociation.TagPropertyList",
             },
         };
 
@@ -245,7 +245,7 @@ export class CcContentAssociation extends cdktn.TerraformResource {
     }
 }
 
-export function ccContentAssociationAmazonConnectGuideAssociationPropertyToTerraform(struct?: CcContentAssociation.AmazonConnectGuideAssociationProperty | cdktn.IResolvable): any {
+export function ccContentAssociationAmazonConnectGuideAssociationDataPropertyToTerraform(struct?: CcContentAssociation.AmazonConnectGuideAssociationDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -256,7 +256,7 @@ export function ccContentAssociationAmazonConnectGuideAssociationPropertyToTerra
 }
 
 
-export function ccContentAssociationAmazonConnectGuideAssociationPropertyToHclTerraform(struct?: CcContentAssociation.AmazonConnectGuideAssociationProperty | cdktn.IResolvable): any {
+export function ccContentAssociationAmazonConnectGuideAssociationDataPropertyToHclTerraform(struct?: CcContentAssociation.AmazonConnectGuideAssociationDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -275,28 +275,28 @@ export function ccContentAssociationAmazonConnectGuideAssociationPropertyToHclTe
 }
 
 
-export function ccContentAssociationAssociationPropertyToTerraform(struct?: CcContentAssociation.AssociationProperty | cdktn.IResolvable): any {
+export function ccContentAssociationContentAssociationContentsPropertyToTerraform(struct?: CcContentAssociation.ContentAssociationContentsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        amazon_connect_guide_association: ccContentAssociationAmazonConnectGuideAssociationPropertyToTerraform(struct!.amazonConnectGuideAssociation),
+        amazon_connect_guide_association: ccContentAssociationAmazonConnectGuideAssociationDataPropertyToTerraform(struct!.amazonConnectGuideAssociation),
     }
 }
 
 
-export function ccContentAssociationAssociationPropertyToHclTerraform(struct?: CcContentAssociation.AssociationProperty | cdktn.IResolvable): any {
+export function ccContentAssociationContentAssociationContentsPropertyToHclTerraform(struct?: CcContentAssociation.ContentAssociationContentsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         amazon_connect_guide_association: {
-            value: ccContentAssociationAmazonConnectGuideAssociationPropertyToHclTerraform(struct!.amazonConnectGuideAssociation),
+            value: ccContentAssociationAmazonConnectGuideAssociationDataPropertyToHclTerraform(struct!.amazonConnectGuideAssociation),
             isBlock: true,
             type: "struct",
-            storageClassType: "AmazonConnectGuideAssociationProperty",
+            storageClassType: "AmazonConnectGuideAssociationDataProperty",
         },
     };
 
@@ -305,7 +305,7 @@ export function ccContentAssociationAssociationPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccContentAssociationTagsPropertyToTerraform(struct?: CcContentAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccContentAssociationTagPropertyToTerraform(struct?: CcContentAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -317,7 +317,7 @@ export function ccContentAssociationTagsPropertyToTerraform(struct?: CcContentAs
 }
 
 
-export function ccContentAssociationTagsPropertyToHclTerraform(struct?: CcContentAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccContentAssociationTagPropertyToHclTerraform(struct?: CcContentAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -343,13 +343,13 @@ export function ccContentAssociationTagsPropertyToHclTerraform(struct?: CcConten
 
 
 export namespace CcContentAssociation {
-export interface AmazonConnectGuideAssociationProperty {
+export interface AmazonConnectGuideAssociationDataProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content_association#flow_id CcContentAssociation#flow_id}
     */
     readonly flowId?: string;
 }
-export class AmazonConnectGuideAssociationPropertyOutputReference extends cdktn.ComplexObject {
+export class AmazonConnectGuideAssociationDataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -361,7 +361,7 @@ export class AmazonConnectGuideAssociationPropertyOutputReference extends cdktn.
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AmazonConnectGuideAssociationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AmazonConnectGuideAssociationDataProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -374,7 +374,7 @@ export class AmazonConnectGuideAssociationPropertyOutputReference extends cdktn.
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AmazonConnectGuideAssociationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AmazonConnectGuideAssociationDataProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -407,13 +407,13 @@ export class AmazonConnectGuideAssociationPropertyOutputReference extends cdktn.
         return this._flowId;
     }
 }
-export interface AssociationProperty {
+export interface ContentAssociationContentsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content_association#amazon_connect_guide_association CcContentAssociation#amazon_connect_guide_association}
     */
-    readonly amazonConnectGuideAssociation: AmazonConnectGuideAssociationProperty;
+    readonly amazonConnectGuideAssociation: AmazonConnectGuideAssociationDataProperty;
 }
-export class AssociationPropertyOutputReference extends cdktn.ComplexObject {
+export class ContentAssociationContentsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -425,7 +425,7 @@ export class AssociationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AssociationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContentAssociationContentsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -438,7 +438,7 @@ export class AssociationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AssociationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContentAssociationContentsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -456,11 +456,11 @@ export class AssociationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // amazon_connect_guide_association - computed: false, optional: false, required: true
-    private _amazonConnectGuideAssociation = new AmazonConnectGuideAssociationPropertyOutputReference(this, "amazon_connect_guide_association");
+    private _amazonConnectGuideAssociation = new AmazonConnectGuideAssociationDataPropertyOutputReference(this, "amazon_connect_guide_association");
     public get amazonConnectGuideAssociation() {
         return this._amazonConnectGuideAssociation;
     }
-    public putAmazonConnectGuideAssociation(value: AmazonConnectGuideAssociationProperty) {
+    public putAmazonConnectGuideAssociation(value: AmazonConnectGuideAssociationDataProperty) {
         this._amazonConnectGuideAssociation.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -468,7 +468,7 @@ export class AssociationPropertyOutputReference extends cdktn.ComplexObject {
         return this._amazonConnectGuideAssociation.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content_association#key CcContentAssociation#key}
     */
@@ -478,7 +478,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -492,7 +492,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -509,7 +509,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -561,8 +561,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -576,8 +576,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

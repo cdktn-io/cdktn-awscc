@@ -59,7 +59,7 @@ export interface CcLocationAzureBlobProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datasync_location_azure_blob#federated_identity CcLocationAzureBlob#federated_identity}
     */
-    readonly federatedIdentity?: CcLocationAzureBlob.FederatedIdentityProperty;
+    readonly federatedIdentity?: CcLocationAzureBlob.AzureFederatedIdentityConfigProperty;
     /**
     * The subdirectory in the Azure Blob Container that is used to read data from the Azure Blob Source Location.
     *
@@ -270,11 +270,11 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
     }
 
     // federated_identity - computed: true, optional: true, required: false
-    private _federatedIdentity = new CcLocationAzureBlob.FederatedIdentityPropertyOutputReference(this, "federated_identity");
+    private _federatedIdentity = new CcLocationAzureBlob.AzureFederatedIdentityConfigPropertyOutputReference(this, "federated_identity");
     public get federatedIdentity() {
         return this._federatedIdentity;
     }
-    public putFederatedIdentity(value: CcLocationAzureBlob.FederatedIdentityProperty) {
+    public putFederatedIdentity(value: CcLocationAzureBlob.AzureFederatedIdentityConfigProperty) {
         this._federatedIdentity.internalValue = value;
     }
     public resetFederatedIdentity() {
@@ -352,7 +352,7 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
             azure_blob_type: cdktn.stringToTerraform(this._azureBlobType),
             cmk_secret_config: ccLocationAzureBlobCmkSecretConfigPropertyToTerraform(this._cmkSecretConfig.internalValue),
             custom_secret_config: ccLocationAzureBlobCustomSecretConfigPropertyToTerraform(this._customSecretConfig.internalValue),
-            federated_identity: ccLocationAzureBlobFederatedIdentityPropertyToTerraform(this._federatedIdentity.internalValue),
+            federated_identity: ccLocationAzureBlobAzureFederatedIdentityConfigPropertyToTerraform(this._federatedIdentity.internalValue),
             subdirectory: cdktn.stringToTerraform(this._subdirectory),
             tags: cdktn.listMapper(ccLocationAzureBlobTagPropertyToTerraform, false)(this._tags.internalValue),
         };
@@ -409,10 +409,10 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
                 storageClassType: "CcLocationAzureBlob.CustomSecretConfigProperty",
             },
             federated_identity: {
-                value: ccLocationAzureBlobFederatedIdentityPropertyToHclTerraform(this._federatedIdentity.internalValue),
+                value: ccLocationAzureBlobAzureFederatedIdentityConfigPropertyToHclTerraform(this._federatedIdentity.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcLocationAzureBlob.FederatedIdentityProperty",
+                storageClassType: "CcLocationAzureBlob.AzureFederatedIdentityConfigProperty",
             },
             subdirectory: {
                 value: cdktn.stringToHclTerraform(this._subdirectory),
@@ -530,7 +530,7 @@ export function ccLocationAzureBlobCustomSecretConfigPropertyToHclTerraform(stru
 }
 
 
-export function ccLocationAzureBlobAzureOidcPropertyToTerraform(struct?: CcLocationAzureBlob.AzureOidcProperty | cdktn.IResolvable): any {
+export function ccLocationAzureBlobAzureOidcConfigPropertyToTerraform(struct?: CcLocationAzureBlob.AzureOidcConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -542,7 +542,7 @@ export function ccLocationAzureBlobAzureOidcPropertyToTerraform(struct?: CcLocat
 }
 
 
-export function ccLocationAzureBlobAzureOidcPropertyToHclTerraform(struct?: CcLocationAzureBlob.AzureOidcProperty | cdktn.IResolvable): any {
+export function ccLocationAzureBlobAzureOidcConfigPropertyToHclTerraform(struct?: CcLocationAzureBlob.AzureOidcConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -567,19 +567,19 @@ export function ccLocationAzureBlobAzureOidcPropertyToHclTerraform(struct?: CcLo
 }
 
 
-export function ccLocationAzureBlobFederatedIdentityPropertyToTerraform(struct?: CcLocationAzureBlob.FederatedIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationAzureBlobAzureFederatedIdentityConfigPropertyToTerraform(struct?: CcLocationAzureBlob.AzureFederatedIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         aws_iam_role: cdktn.stringToTerraform(struct!.awsIamRole),
-        azure_oidc: ccLocationAzureBlobAzureOidcPropertyToTerraform(struct!.azureOidc),
+        azure_oidc: ccLocationAzureBlobAzureOidcConfigPropertyToTerraform(struct!.azureOidc),
     }
 }
 
 
-export function ccLocationAzureBlobFederatedIdentityPropertyToHclTerraform(struct?: CcLocationAzureBlob.FederatedIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationAzureBlobAzureFederatedIdentityConfigPropertyToHclTerraform(struct?: CcLocationAzureBlob.AzureFederatedIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -592,10 +592,10 @@ export function ccLocationAzureBlobFederatedIdentityPropertyToHclTerraform(struc
             storageClassType: "string",
         },
         azure_oidc: {
-            value: ccLocationAzureBlobAzureOidcPropertyToHclTerraform(struct!.azureOidc),
+            value: ccLocationAzureBlobAzureOidcConfigPropertyToHclTerraform(struct!.azureOidc),
             isBlock: true,
             type: "struct",
-            storageClassType: "AzureOidcProperty",
+            storageClassType: "AzureOidcConfigProperty",
         },
     };
 
@@ -894,7 +894,7 @@ export class CustomSecretConfigPropertyOutputReference extends cdktn.ComplexObje
         return this._secretArn;
     }
 }
-export interface AzureOidcProperty {
+export interface AzureOidcConfigProperty {
     /**
     * Specifies the client ID of the Microsoft Entra (Azure AD) identity that DataSync uses to obtain an access token.
     *
@@ -908,7 +908,7 @@ export interface AzureOidcProperty {
     */
     readonly tenantId?: string;
 }
-export class AzureOidcPropertyOutputReference extends cdktn.ComplexObject {
+export class AzureOidcConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -920,7 +920,7 @@ export class AzureOidcPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AzureOidcProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AzureOidcConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -937,7 +937,7 @@ export class AzureOidcPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AzureOidcProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AzureOidcConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -988,7 +988,7 @@ export class AzureOidcPropertyOutputReference extends cdktn.ComplexObject {
         return this._tenantId;
     }
 }
-export interface FederatedIdentityProperty {
+export interface AzureFederatedIdentityConfigProperty {
     /**
     * Specifies the ARN of the AWS Identity and Access Management (IAM) role that DataSync assumes to mint the OIDC token used to authenticate with the identity provider.
     *
@@ -1000,9 +1000,9 @@ export interface FederatedIdentityProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datasync_location_azure_blob#azure_oidc CcLocationAzureBlob#azure_oidc}
     */
-    readonly azureOidc?: AzureOidcProperty;
+    readonly azureOidc?: AzureOidcConfigProperty;
 }
-export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObject {
+export class AzureFederatedIdentityConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1014,7 +1014,7 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FederatedIdentityProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AzureFederatedIdentityConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1031,7 +1031,7 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FederatedIdentityProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AzureFederatedIdentityConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1067,11 +1067,11 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // azure_oidc - computed: true, optional: true, required: false
-    private _azureOidc = new AzureOidcPropertyOutputReference(this, "azure_oidc");
+    private _azureOidc = new AzureOidcConfigPropertyOutputReference(this, "azure_oidc");
     public get azureOidc() {
         return this._azureOidc;
     }
-    public putAzureOidc(value: AzureOidcProperty) {
+    public putAzureOidc(value: AzureOidcConfigProperty) {
         this._azureOidc.internalValue = value;
     }
     public resetAzureOidc() {

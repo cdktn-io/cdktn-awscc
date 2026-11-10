@@ -59,13 +59,13 @@ export interface CcLicenseConfigurationProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanager_license_configuration#product_information_list CcLicenseConfiguration#product_information_list}
     */
-    readonly productInformationList?: CcLicenseConfiguration.ProductInformationListProperty[] | cdktn.IResolvable;
+    readonly productInformationList?: CcLicenseConfiguration.ProductInformationProperty[] | cdktn.IResolvable;
     /**
     * Tags to add to the license configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanager_license_configuration#tags CcLicenseConfiguration#tags}
     */
-    readonly tags?: CcLicenseConfiguration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcLicenseConfiguration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -277,11 +277,11 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
     }
 
     // product_information_list - computed: true, optional: true, required: false
-    private _productInformationList = new CcLicenseConfiguration.ProductInformationListPropertyList(this, "product_information_list", false);
+    private _productInformationList = new CcLicenseConfiguration.ProductInformationPropertyList(this, "product_information_list", false);
     public get productInformationList() {
         return this._productInformationList;
     }
-    public putProductInformationList(value: CcLicenseConfiguration.ProductInformationListProperty[] | cdktn.IResolvable) {
+    public putProductInformationList(value: CcLicenseConfiguration.ProductInformationProperty[] | cdktn.IResolvable) {
         this._productInformationList.internalValue = value;
     }
     public resetProductInformationList() {
@@ -298,11 +298,11 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcLicenseConfiguration.TagsPropertyList(this, "tags", true);
+    private _tags = new CcLicenseConfiguration.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcLicenseConfiguration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcLicenseConfiguration.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -327,8 +327,8 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
             license_expiry: cdktn.numberToTerraform(this._licenseExpiry),
             license_rules: cdktn.listMapper(cdktn.stringToTerraform, false)(this._licenseRules),
             name: cdktn.stringToTerraform(this._name),
-            product_information_list: cdktn.listMapper(ccLicenseConfigurationProductInformationListPropertyToTerraform, false)(this._productInformationList.internalValue),
-            tags: cdktn.listMapper(ccLicenseConfigurationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            product_information_list: cdktn.listMapper(ccLicenseConfigurationProductInformationPropertyToTerraform, false)(this._productInformationList.internalValue),
+            tags: cdktn.listMapper(ccLicenseConfigurationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -383,16 +383,16 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             product_information_list: {
-                value: cdktn.listMapperHcl(ccLicenseConfigurationProductInformationListPropertyToHclTerraform, false)(this._productInformationList.internalValue),
+                value: cdktn.listMapperHcl(ccLicenseConfigurationProductInformationPropertyToHclTerraform, false)(this._productInformationList.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcLicenseConfiguration.ProductInformationListPropertyList",
+                storageClassType: "CcLicenseConfiguration.ProductInformationPropertyList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccLicenseConfigurationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccLicenseConfigurationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcLicenseConfiguration.TagsPropertyList",
+                storageClassType: "CcLicenseConfiguration.TagPropertyList",
             },
         };
 
@@ -401,7 +401,7 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
     }
 }
 
-export function ccLicenseConfigurationProductInformationFilterListPropertyToTerraform(struct?: CcLicenseConfiguration.ProductInformationFilterListProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationProductInformationFilterPropertyToTerraform(struct?: CcLicenseConfiguration.ProductInformationFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -414,7 +414,7 @@ export function ccLicenseConfigurationProductInformationFilterListPropertyToTerr
 }
 
 
-export function ccLicenseConfigurationProductInformationFilterListPropertyToHclTerraform(struct?: CcLicenseConfiguration.ProductInformationFilterListProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationProductInformationFilterPropertyToHclTerraform(struct?: CcLicenseConfiguration.ProductInformationFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -445,29 +445,29 @@ export function ccLicenseConfigurationProductInformationFilterListPropertyToHclT
 }
 
 
-export function ccLicenseConfigurationProductInformationListPropertyToTerraform(struct?: CcLicenseConfiguration.ProductInformationListProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationProductInformationPropertyToTerraform(struct?: CcLicenseConfiguration.ProductInformationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        product_information_filter_list: cdktn.listMapper(ccLicenseConfigurationProductInformationFilterListPropertyToTerraform, false)(struct!.productInformationFilterList),
+        product_information_filter_list: cdktn.listMapper(ccLicenseConfigurationProductInformationFilterPropertyToTerraform, false)(struct!.productInformationFilterList),
         resource_type: cdktn.stringToTerraform(struct!.resourceType),
     }
 }
 
 
-export function ccLicenseConfigurationProductInformationListPropertyToHclTerraform(struct?: CcLicenseConfiguration.ProductInformationListProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationProductInformationPropertyToHclTerraform(struct?: CcLicenseConfiguration.ProductInformationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         product_information_filter_list: {
-            value: cdktn.listMapperHcl(ccLicenseConfigurationProductInformationFilterListPropertyToHclTerraform, false)(struct!.productInformationFilterList),
+            value: cdktn.listMapperHcl(ccLicenseConfigurationProductInformationFilterPropertyToHclTerraform, false)(struct!.productInformationFilterList),
             isBlock: true,
             type: "list",
-            storageClassType: "ProductInformationFilterListPropertyList",
+            storageClassType: "ProductInformationFilterPropertyList",
         },
         resource_type: {
             value: cdktn.stringToHclTerraform(struct!.resourceType),
@@ -482,7 +482,7 @@ export function ccLicenseConfigurationProductInformationListPropertyToHclTerrafo
 }
 
 
-export function ccLicenseConfigurationTagsPropertyToTerraform(struct?: CcLicenseConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationTagPropertyToTerraform(struct?: CcLicenseConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -494,7 +494,7 @@ export function ccLicenseConfigurationTagsPropertyToTerraform(struct?: CcLicense
 }
 
 
-export function ccLicenseConfigurationTagsPropertyToHclTerraform(struct?: CcLicenseConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccLicenseConfigurationTagPropertyToHclTerraform(struct?: CcLicenseConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -520,7 +520,7 @@ export function ccLicenseConfigurationTagsPropertyToHclTerraform(struct?: CcLice
 
 
 export namespace CcLicenseConfiguration {
-export interface ProductInformationFilterListProperty {
+export interface ProductInformationFilterProperty {
     /**
     * Logical operator.
     *
@@ -540,7 +540,7 @@ export interface ProductInformationFilterListProperty {
     */
     readonly productInformationFilterValue?: string[];
 }
-export class ProductInformationFilterListPropertyOutputReference extends cdktn.ComplexObject {
+export class ProductInformationFilterPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -554,7 +554,7 @@ export class ProductInformationFilterListPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ProductInformationFilterListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProductInformationFilterProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -575,7 +575,7 @@ export class ProductInformationFilterListPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ProductInformationFilterListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProductInformationFilterProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -645,8 +645,8 @@ export class ProductInformationFilterListPropertyOutputReference extends cdktn.C
     }
 }
 
-export class ProductInformationFilterListPropertyList extends cdktn.ComplexList {
-    public internalValue? : ProductInformationFilterListProperty[] | cdktn.IResolvable
+export class ProductInformationFilterPropertyList extends cdktn.ComplexList {
+    public internalValue? : ProductInformationFilterProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -660,17 +660,17 @@ export class ProductInformationFilterListPropertyList extends cdktn.ComplexList 
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ProductInformationFilterListPropertyOutputReference {
-        return new ProductInformationFilterListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ProductInformationFilterPropertyOutputReference {
+        return new ProductInformationFilterPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ProductInformationListProperty {
+export interface ProductInformationProperty {
     /**
     * A product information filter list.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanager_license_configuration#product_information_filter_list CcLicenseConfiguration#product_information_filter_list}
     */
-    readonly productInformationFilterList?: ProductInformationFilterListProperty[] | cdktn.IResolvable;
+    readonly productInformationFilterList?: ProductInformationFilterProperty[] | cdktn.IResolvable;
     /**
     * Resource type. The possible values are SSM_MANAGED | RDS.
     *
@@ -678,7 +678,7 @@ export interface ProductInformationListProperty {
     */
     readonly resourceType?: string;
 }
-export class ProductInformationListPropertyOutputReference extends cdktn.ComplexObject {
+export class ProductInformationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -692,7 +692,7 @@ export class ProductInformationListPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ProductInformationListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProductInformationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -709,7 +709,7 @@ export class ProductInformationListPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ProductInformationListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProductInformationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -729,11 +729,11 @@ export class ProductInformationListPropertyOutputReference extends cdktn.Complex
     }
 
     // product_information_filter_list - computed: true, optional: true, required: false
-    private _productInformationFilterList = new ProductInformationFilterListPropertyList(this, "product_information_filter_list", false);
+    private _productInformationFilterList = new ProductInformationFilterPropertyList(this, "product_information_filter_list", false);
     public get productInformationFilterList() {
         return this._productInformationFilterList;
     }
-    public putProductInformationFilterList(value: ProductInformationFilterListProperty[] | cdktn.IResolvable) {
+    public putProductInformationFilterList(value: ProductInformationFilterProperty[] | cdktn.IResolvable) {
         this._productInformationFilterList.internalValue = value;
     }
     public resetProductInformationFilterList() {
@@ -761,8 +761,8 @@ export class ProductInformationListPropertyOutputReference extends cdktn.Complex
     }
 }
 
-export class ProductInformationListPropertyList extends cdktn.ComplexList {
-    public internalValue? : ProductInformationListProperty[] | cdktn.IResolvable
+export class ProductInformationPropertyList extends cdktn.ComplexList {
+    public internalValue? : ProductInformationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -776,11 +776,11 @@ export class ProductInformationListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ProductInformationListPropertyOutputReference {
-        return new ProductInformationListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ProductInformationPropertyOutputReference {
+        return new ProductInformationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanager_license_configuration#key CcLicenseConfiguration#key}
     */
@@ -790,7 +790,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -804,7 +804,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -821,7 +821,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -873,8 +873,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -888,8 +888,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

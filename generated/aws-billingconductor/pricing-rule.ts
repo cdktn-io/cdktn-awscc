@@ -463,7 +463,7 @@ export function ccPricingRuleTagPropertyToHclTerraform(struct?: CcPricingRule.Ta
 }
 
 
-export function ccPricingRuleCustomTiersPropertyToTerraform(struct?: CcPricingRule.CustomTiersProperty | cdktn.IResolvable): any {
+export function ccPricingRuleCustomTierPropertyToTerraform(struct?: CcPricingRule.CustomTierProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -476,7 +476,7 @@ export function ccPricingRuleCustomTiersPropertyToTerraform(struct?: CcPricingRu
 }
 
 
-export function ccPricingRuleCustomTiersPropertyToHclTerraform(struct?: CcPricingRule.CustomTiersProperty | cdktn.IResolvable): any {
+export function ccPricingRuleCustomTierPropertyToHclTerraform(struct?: CcPricingRule.CustomTierProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -543,7 +543,7 @@ export function ccPricingRuleTieringPropertyToTerraform(struct?: CcPricingRule.T
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        custom_tiers: cdktn.listMapper(ccPricingRuleCustomTiersPropertyToTerraform, false)(struct!.customTiers),
+        custom_tiers: cdktn.listMapper(ccPricingRuleCustomTierPropertyToTerraform, false)(struct!.customTiers),
         free_tier: ccPricingRuleFreeTierPropertyToTerraform(struct!.freeTier),
     }
 }
@@ -556,10 +556,10 @@ export function ccPricingRuleTieringPropertyToHclTerraform(struct?: CcPricingRul
     }
     const attrs = {
         custom_tiers: {
-            value: cdktn.listMapperHcl(ccPricingRuleCustomTiersPropertyToHclTerraform, false)(struct!.customTiers),
+            value: cdktn.listMapperHcl(ccPricingRuleCustomTierPropertyToHclTerraform, false)(struct!.customTiers),
             isBlock: true,
             type: "list",
-            storageClassType: "CustomTiersPropertyList",
+            storageClassType: "CustomTierPropertyList",
         },
         free_tier: {
             value: ccPricingRuleFreeTierPropertyToHclTerraform(struct!.freeTier),
@@ -687,7 +687,7 @@ export class TagPropertyList extends cdktn.ComplexList {
         return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface CustomTiersProperty {
+export interface CustomTierProperty {
     /**
     * The inclusive beginning of the tier's usage range.
     *
@@ -707,7 +707,7 @@ export interface CustomTiersProperty {
     */
     readonly rateValue?: number;
 }
-export class CustomTiersPropertyOutputReference extends cdktn.ComplexObject {
+export class CustomTierPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -721,7 +721,7 @@ export class CustomTiersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): CustomTiersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CustomTierProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -742,7 +742,7 @@ export class CustomTiersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CustomTiersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CustomTierProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -812,8 +812,8 @@ export class CustomTiersPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class CustomTiersPropertyList extends cdktn.ComplexList {
-    public internalValue? : CustomTiersProperty[] | cdktn.IResolvable
+export class CustomTierPropertyList extends cdktn.ComplexList {
+    public internalValue? : CustomTierProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -827,8 +827,8 @@ export class CustomTiersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): CustomTiersPropertyOutputReference {
-        return new CustomTiersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): CustomTierPropertyOutputReference {
+        return new CustomTierPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface FreeTierProperty {
@@ -901,7 +901,7 @@ export interface TieringProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/billingconductor_pricing_rule#custom_tiers CcPricingRule#custom_tiers}
     */
-    readonly customTiers?: CustomTiersProperty[] | cdktn.IResolvable;
+    readonly customTiers?: CustomTierProperty[] | cdktn.IResolvable;
     /**
     * The possible customizable free tier configurations.
     *
@@ -958,11 +958,11 @@ export class TieringPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // custom_tiers - computed: true, optional: true, required: false
-    private _customTiers = new CustomTiersPropertyList(this, "custom_tiers", false);
+    private _customTiers = new CustomTierPropertyList(this, "custom_tiers", false);
     public get customTiers() {
         return this._customTiers;
     }
-    public putCustomTiers(value: CustomTiersProperty[] | cdktn.IResolvable) {
+    public putCustomTiers(value: CustomTierProperty[] | cdktn.IResolvable) {
         this._customTiers.internalValue = value;
     }
     public resetCustomTiers() {

@@ -556,7 +556,7 @@ export function ccKnowledgeBaseManagedKnowledgeBaseServerSideEncryptionConfigura
 }
 
 
-export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseS3LocationPropertyToTerraform(struct?: CcKnowledgeBase.S3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -567,7 +567,7 @@ export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseCon
 }
 
 
-export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToHclTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseS3LocationPropertyToHclTerraform(struct?: CcKnowledgeBase.S3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -586,29 +586,29 @@ export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseCon
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationsProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageLocationPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_location: ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToTerraform(struct!.s3Location),
+        s3_location: ccKnowledgeBaseS3LocationPropertyToTerraform(struct!.s3Location),
         supplemental_data_storage_location_type: cdktn.stringToTerraform(struct!.supplementalDataStorageLocationType),
     }
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationsProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageLocationPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_location: {
-            value: ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToHclTerraform(struct!.s3Location),
+            value: ccKnowledgeBaseS3LocationPropertyToHclTerraform(struct!.s3Location),
             isBlock: true,
             type: "struct",
-            storageClassType: "KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty",
+            storageClassType: "S3LocationProperty",
         },
         supplemental_data_storage_location_type: {
             value: cdktn.stringToHclTerraform(struct!.supplementalDataStorageLocationType),
@@ -623,28 +623,28 @@ export function ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToHclTerr
 }
 
 
-export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        supplemental_data_storage_locations: cdktn.listMapper(ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToTerraform, false)(struct!.supplementalDataStorageLocations),
+        supplemental_data_storage_locations: cdktn.listMapper(ccKnowledgeBaseSupplementalDataStorageLocationPropertyToTerraform, false)(struct!.supplementalDataStorageLocations),
     }
 }
 
 
-export function ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToHclTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         supplemental_data_storage_locations: {
-            value: cdktn.listMapperHcl(ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToHclTerraform, false)(struct!.supplementalDataStorageLocations),
+            value: cdktn.listMapperHcl(ccKnowledgeBaseSupplementalDataStorageLocationPropertyToHclTerraform, false)(struct!.supplementalDataStorageLocations),
             isBlock: true,
             type: "list",
-            storageClassType: "SupplementalDataStorageLocationsPropertyList",
+            storageClassType: "SupplementalDataStorageLocationPropertyList",
         },
     };
 
@@ -663,7 +663,7 @@ export function ccKnowledgeBaseManagedKnowledgeBaseConfigurationPropertyToTerraf
         embedding_model_configuration: ccKnowledgeBaseEmbeddingModelConfigurationPropertyToTerraform(struct!.embeddingModelConfiguration),
         embedding_model_type: cdktn.stringToTerraform(struct!.embeddingModelType),
         server_side_encryption_configuration: ccKnowledgeBaseManagedKnowledgeBaseServerSideEncryptionConfigurationPropertyToTerraform(struct!.serverSideEncryptionConfiguration),
-        supplemental_data_storage_configuration: ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToTerraform(struct!.supplementalDataStorageConfiguration),
+        supplemental_data_storage_configuration: ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToTerraform(struct!.supplementalDataStorageConfiguration),
     }
 }
 
@@ -699,10 +699,10 @@ export function ccKnowledgeBaseManagedKnowledgeBaseConfigurationPropertyToHclTer
             storageClassType: "ManagedKnowledgeBaseServerSideEncryptionConfigurationProperty",
         },
         supplemental_data_storage_configuration: {
-            value: ccKnowledgeBaseKnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToHclTerraform(struct!.supplementalDataStorageConfiguration),
+            value: ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToHclTerraform(struct!.supplementalDataStorageConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty",
+            storageClassType: "SupplementalDataStorageConfigurationProperty",
         },
     };
 
@@ -1509,7 +1509,7 @@ export function ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConf
 }
 
 
-export function ccKnowledgeBaseS3LocationPropertyToTerraform(struct?: CcKnowledgeBase.S3LocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1520,7 +1520,7 @@ export function ccKnowledgeBaseS3LocationPropertyToTerraform(struct?: CcKnowledg
 }
 
 
-export function ccKnowledgeBaseS3LocationPropertyToHclTerraform(struct?: CcKnowledgeBase.S3LocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToHclTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1539,29 +1539,29 @@ export function ccKnowledgeBaseS3LocationPropertyToHclTerraform(struct?: CcKnowl
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageLocationPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_location: ccKnowledgeBaseS3LocationPropertyToTerraform(struct!.s3Location),
+        s3_location: ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToTerraform(struct!.s3Location),
         supplemental_data_storage_location_type: cdktn.stringToTerraform(struct!.supplementalDataStorageLocationType),
     }
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageLocationPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageLocationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_location: {
-            value: ccKnowledgeBaseS3LocationPropertyToHclTerraform(struct!.s3Location),
+            value: ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyToHclTerraform(struct!.s3Location),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3LocationProperty",
+            storageClassType: "KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty",
         },
         supplemental_data_storage_location_type: {
             value: cdktn.stringToHclTerraform(struct!.supplementalDataStorageLocationType),
@@ -1576,28 +1576,28 @@ export function ccKnowledgeBaseSupplementalDataStorageLocationPropertyToHclTerra
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        supplemental_data_storage_locations: cdktn.listMapper(ccKnowledgeBaseSupplementalDataStorageLocationPropertyToTerraform, false)(struct!.supplementalDataStorageLocations),
+        supplemental_data_storage_locations: cdktn.listMapper(ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToTerraform, false)(struct!.supplementalDataStorageLocations),
     }
 }
 
 
-export function ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToHclTerraform(struct?: CcKnowledgeBase.SupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToHclTerraform(struct?: CcKnowledgeBase.KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         supplemental_data_storage_locations: {
-            value: cdktn.listMapperHcl(ccKnowledgeBaseSupplementalDataStorageLocationPropertyToHclTerraform, false)(struct!.supplementalDataStorageLocations),
+            value: cdktn.listMapperHcl(ccKnowledgeBaseSupplementalDataStorageLocationsPropertyToHclTerraform, false)(struct!.supplementalDataStorageLocations),
             isBlock: true,
             type: "list",
-            storageClassType: "SupplementalDataStorageLocationPropertyList",
+            storageClassType: "SupplementalDataStorageLocationsPropertyList",
         },
     };
 
@@ -1614,7 +1614,7 @@ export function ccKnowledgeBaseVectorKnowledgeBaseConfigurationPropertyToTerrafo
     return {
         embedding_model_arn: cdktn.stringToTerraform(struct!.embeddingModelArn),
         embedding_model_configuration: ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationEmbeddingModelConfigurationPropertyToTerraform(struct!.embeddingModelConfiguration),
-        supplemental_data_storage_configuration: ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToTerraform(struct!.supplementalDataStorageConfiguration),
+        supplemental_data_storage_configuration: ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToTerraform(struct!.supplementalDataStorageConfiguration),
     }
 }
 
@@ -1638,10 +1638,10 @@ export function ccKnowledgeBaseVectorKnowledgeBaseConfigurationPropertyToHclTerr
             storageClassType: "KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationEmbeddingModelConfigurationProperty",
         },
         supplemental_data_storage_configuration: {
-            value: ccKnowledgeBaseSupplementalDataStorageConfigurationPropertyToHclTerraform(struct!.supplementalDataStorageConfiguration),
+            value: ccKnowledgeBaseKnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyToHclTerraform(struct!.supplementalDataStorageConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "SupplementalDataStorageConfigurationProperty",
+            storageClassType: "KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty",
         },
     };
 
@@ -3100,7 +3100,7 @@ export class ManagedKnowledgeBaseServerSideEncryptionConfigurationPropertyOutput
         return this._kmsKeyArn;
     }
 }
-export interface KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty {
+export interface S3LocationProperty {
     /**
     * The location's URI
     *
@@ -3108,7 +3108,7 @@ export interface KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupp
     */
     readonly uri?: string;
 }
-export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyOutputReference extends cdktn.ComplexObject {
+export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3120,7 +3120,7 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3LocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3133,7 +3133,7 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3LocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3166,13 +3166,13 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
         return this._uri;
     }
 }
-export interface SupplementalDataStorageLocationsProperty {
+export interface SupplementalDataStorageLocationProperty {
     /**
     * An Amazon S3 location.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#s3_location CcKnowledgeBase#s3_location}
     */
-    readonly s3Location?: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty;
+    readonly s3Location?: S3LocationProperty;
     /**
     * Supplemental data storage location type.
     *
@@ -3180,7 +3180,7 @@ export interface SupplementalDataStorageLocationsProperty {
     */
     readonly supplementalDataStorageLocationType?: string;
 }
-export class SupplementalDataStorageLocationsPropertyOutputReference extends cdktn.ComplexObject {
+export class SupplementalDataStorageLocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3194,7 +3194,7 @@ export class SupplementalDataStorageLocationsPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SupplementalDataStorageLocationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SupplementalDataStorageLocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3211,7 +3211,7 @@ export class SupplementalDataStorageLocationsPropertyOutputReference extends cdk
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SupplementalDataStorageLocationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SupplementalDataStorageLocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3231,11 +3231,11 @@ export class SupplementalDataStorageLocationsPropertyOutputReference extends cdk
     }
 
     // s3_location - computed: true, optional: true, required: false
-    private _s3Location = new KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyOutputReference(this, "s3_location");
+    private _s3Location = new S3LocationPropertyOutputReference(this, "s3_location");
     public get s3Location() {
         return this._s3Location;
     }
-    public putS3Location(value: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty) {
+    public putS3Location(value: S3LocationProperty) {
         this._s3Location.internalValue = value;
     }
     public resetS3Location() {
@@ -3263,8 +3263,8 @@ export class SupplementalDataStorageLocationsPropertyOutputReference extends cdk
     }
 }
 
-export class SupplementalDataStorageLocationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable
+export class SupplementalDataStorageLocationPropertyList extends cdktn.ComplexList {
+    public internalValue? : SupplementalDataStorageLocationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3278,19 +3278,19 @@ export class SupplementalDataStorageLocationsPropertyList extends cdktn.ComplexL
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SupplementalDataStorageLocationsPropertyOutputReference {
-        return new SupplementalDataStorageLocationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SupplementalDataStorageLocationPropertyOutputReference {
+        return new SupplementalDataStorageLocationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty {
+export interface SupplementalDataStorageConfigurationProperty {
     /**
     * List of supplemental data storage locations.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#supplemental_data_storage_locations CcKnowledgeBase#supplemental_data_storage_locations}
     */
-    readonly supplementalDataStorageLocations?: SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable;
+    readonly supplementalDataStorageLocations?: SupplementalDataStorageLocationProperty[] | cdktn.IResolvable;
 }
-export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class SupplementalDataStorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3302,7 +3302,7 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3315,7 +3315,7 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3333,11 +3333,11 @@ export class KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSuppleme
     }
 
     // supplemental_data_storage_locations - computed: true, optional: true, required: false
-    private _supplementalDataStorageLocations = new SupplementalDataStorageLocationsPropertyList(this, "supplemental_data_storage_locations", false);
+    private _supplementalDataStorageLocations = new SupplementalDataStorageLocationPropertyList(this, "supplemental_data_storage_locations", false);
     public get supplementalDataStorageLocations() {
         return this._supplementalDataStorageLocations;
     }
-    public putSupplementalDataStorageLocations(value: SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable) {
+    public putSupplementalDataStorageLocations(value: SupplementalDataStorageLocationProperty[] | cdktn.IResolvable) {
         this._supplementalDataStorageLocations.internalValue = value;
     }
     public resetSupplementalDataStorageLocations() {
@@ -3378,7 +3378,7 @@ export interface ManagedKnowledgeBaseConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#supplemental_data_storage_configuration CcKnowledgeBase#supplemental_data_storage_configuration}
     */
-    readonly supplementalDataStorageConfiguration?: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty;
+    readonly supplementalDataStorageConfiguration?: SupplementalDataStorageConfigurationProperty;
 }
 export class ManagedKnowledgeBaseConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -3511,11 +3511,11 @@ export class ManagedKnowledgeBaseConfigurationPropertyOutputReference extends cd
     }
 
     // supplemental_data_storage_configuration - computed: true, optional: true, required: false
-    private _supplementalDataStorageConfiguration = new KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyOutputReference(this, "supplemental_data_storage_configuration");
+    private _supplementalDataStorageConfiguration = new SupplementalDataStorageConfigurationPropertyOutputReference(this, "supplemental_data_storage_configuration");
     public get supplementalDataStorageConfiguration() {
         return this._supplementalDataStorageConfiguration;
     }
-    public putSupplementalDataStorageConfiguration(value: KnowledgeBaseConfigurationManagedKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty) {
+    public putSupplementalDataStorageConfiguration(value: SupplementalDataStorageConfigurationProperty) {
         this._supplementalDataStorageConfiguration.internalValue = value;
     }
     public resetSupplementalDataStorageConfiguration() {
@@ -5716,7 +5716,7 @@ export class KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationEmbedding
         return this._bedrockEmbeddingModelConfiguration.internalValue;
     }
 }
-export interface S3LocationProperty {
+export interface KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty {
     /**
     * The location's URI
     *
@@ -5724,7 +5724,7 @@ export interface S3LocationProperty {
     */
     readonly uri?: string;
 }
-export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
+export class KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5736,7 +5736,7 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3LocationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5749,7 +5749,7 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3LocationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5782,13 +5782,13 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
         return this._uri;
     }
 }
-export interface SupplementalDataStorageLocationProperty {
+export interface SupplementalDataStorageLocationsProperty {
     /**
     * An Amazon S3 location.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#s3_location CcKnowledgeBase#s3_location}
     */
-    readonly s3Location?: S3LocationProperty;
+    readonly s3Location?: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty;
     /**
     * Supplemental data storage location type.
     *
@@ -5796,7 +5796,7 @@ export interface SupplementalDataStorageLocationProperty {
     */
     readonly supplementalDataStorageLocationType?: string;
 }
-export class SupplementalDataStorageLocationPropertyOutputReference extends cdktn.ComplexObject {
+export class SupplementalDataStorageLocationsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5810,7 +5810,7 @@ export class SupplementalDataStorageLocationPropertyOutputReference extends cdkt
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SupplementalDataStorageLocationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SupplementalDataStorageLocationsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5827,7 +5827,7 @@ export class SupplementalDataStorageLocationPropertyOutputReference extends cdkt
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SupplementalDataStorageLocationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SupplementalDataStorageLocationsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5847,11 +5847,11 @@ export class SupplementalDataStorageLocationPropertyOutputReference extends cdkt
     }
 
     // s3_location - computed: true, optional: true, required: false
-    private _s3Location = new S3LocationPropertyOutputReference(this, "s3_location");
+    private _s3Location = new KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationPropertyOutputReference(this, "s3_location");
     public get s3Location() {
         return this._s3Location;
     }
-    public putS3Location(value: S3LocationProperty) {
+    public putS3Location(value: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationSupplementalDataStorageLocationsS3LocationProperty) {
         this._s3Location.internalValue = value;
     }
     public resetS3Location() {
@@ -5879,8 +5879,8 @@ export class SupplementalDataStorageLocationPropertyOutputReference extends cdkt
     }
 }
 
-export class SupplementalDataStorageLocationPropertyList extends cdktn.ComplexList {
-    public internalValue? : SupplementalDataStorageLocationProperty[] | cdktn.IResolvable
+export class SupplementalDataStorageLocationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -5894,19 +5894,19 @@ export class SupplementalDataStorageLocationPropertyList extends cdktn.ComplexLi
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SupplementalDataStorageLocationPropertyOutputReference {
-        return new SupplementalDataStorageLocationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SupplementalDataStorageLocationsPropertyOutputReference {
+        return new SupplementalDataStorageLocationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SupplementalDataStorageConfigurationProperty {
+export interface KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty {
     /**
     * List of supplemental data storage locations.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#supplemental_data_storage_locations CcKnowledgeBase#supplemental_data_storage_locations}
     */
-    readonly supplementalDataStorageLocations?: SupplementalDataStorageLocationProperty[] | cdktn.IResolvable;
+    readonly supplementalDataStorageLocations?: SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable;
 }
-export class SupplementalDataStorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5918,7 +5918,7 @@ export class SupplementalDataStorageConfigurationPropertyOutputReference extends
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5931,7 +5931,7 @@ export class SupplementalDataStorageConfigurationPropertyOutputReference extends
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5949,11 +5949,11 @@ export class SupplementalDataStorageConfigurationPropertyOutputReference extends
     }
 
     // supplemental_data_storage_locations - computed: true, optional: true, required: false
-    private _supplementalDataStorageLocations = new SupplementalDataStorageLocationPropertyList(this, "supplemental_data_storage_locations", false);
+    private _supplementalDataStorageLocations = new SupplementalDataStorageLocationsPropertyList(this, "supplemental_data_storage_locations", false);
     public get supplementalDataStorageLocations() {
         return this._supplementalDataStorageLocations;
     }
-    public putSupplementalDataStorageLocations(value: SupplementalDataStorageLocationProperty[] | cdktn.IResolvable) {
+    public putSupplementalDataStorageLocations(value: SupplementalDataStorageLocationsProperty[] | cdktn.IResolvable) {
         this._supplementalDataStorageLocations.internalValue = value;
     }
     public resetSupplementalDataStorageLocations() {
@@ -5982,7 +5982,7 @@ export interface VectorKnowledgeBaseConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_knowledge_base#supplemental_data_storage_configuration CcKnowledgeBase#supplemental_data_storage_configuration}
     */
-    readonly supplementalDataStorageConfiguration?: SupplementalDataStorageConfigurationProperty;
+    readonly supplementalDataStorageConfiguration?: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty;
 }
 export class VectorKnowledgeBaseConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -6071,11 +6071,11 @@ export class VectorKnowledgeBaseConfigurationPropertyOutputReference extends cdk
     }
 
     // supplemental_data_storage_configuration - computed: true, optional: true, required: false
-    private _supplementalDataStorageConfiguration = new SupplementalDataStorageConfigurationPropertyOutputReference(this, "supplemental_data_storage_configuration");
+    private _supplementalDataStorageConfiguration = new KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationPropertyOutputReference(this, "supplemental_data_storage_configuration");
     public get supplementalDataStorageConfiguration() {
         return this._supplementalDataStorageConfiguration;
     }
-    public putSupplementalDataStorageConfiguration(value: SupplementalDataStorageConfigurationProperty) {
+    public putSupplementalDataStorageConfiguration(value: KnowledgeBaseConfigurationVectorKnowledgeBaseConfigurationSupplementalDataStorageConfigurationProperty) {
         this._supplementalDataStorageConfiguration.internalValue = value;
     }
     public resetSupplementalDataStorageConfiguration() {

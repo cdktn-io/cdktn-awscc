@@ -11,7 +11,7 @@ export interface CcMediaInsightsPipelineConfigurationProps extends cdktn.Terrafo
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#elements CcMediaInsightsPipelineConfiguration#elements}
     */
-    readonly elements: CcMediaInsightsPipelineConfiguration.ElementsProperty[] | cdktn.IResolvable;
+    readonly elements: CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementProperty[] | cdktn.IResolvable;
     /**
     * The name of the media insights pipeline configuration.
     *
@@ -33,7 +33,7 @@ export interface CcMediaInsightsPipelineConfigurationProps extends cdktn.Terrafo
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#tags CcMediaInsightsPipelineConfiguration#tags}
     */
-    readonly tags?: CcMediaInsightsPipelineConfiguration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcMediaInsightsPipelineConfiguration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -103,11 +103,11 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
     }
 
     // elements - computed: false, optional: false, required: true
-    private _elements = new CcMediaInsightsPipelineConfiguration.ElementsPropertyList(this, "elements", false);
+    private _elements = new CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementPropertyList(this, "elements", false);
     public get elements() {
         return this._elements;
     }
-    public putElements(value: CcMediaInsightsPipelineConfiguration.ElementsProperty[] | cdktn.IResolvable) {
+    public putElements(value: CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementProperty[] | cdktn.IResolvable) {
         this._elements.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -173,11 +173,11 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcMediaInsightsPipelineConfiguration.TagsPropertyList(this, "tags", false);
+    private _tags = new CcMediaInsightsPipelineConfiguration.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcMediaInsightsPipelineConfiguration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcMediaInsightsPipelineConfiguration.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -199,21 +199,21 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            elements: cdktn.listMapper(ccMediaInsightsPipelineConfigurationElementsPropertyToTerraform, false)(this._elements.internalValue),
+            elements: cdktn.listMapper(ccMediaInsightsPipelineConfigurationMediaInsightsPipelineConfigurationElementPropertyToTerraform, false)(this._elements.internalValue),
             media_insights_pipeline_configuration_name: cdktn.stringToTerraform(this._mediaInsightsPipelineConfigurationName),
             real_time_alert_configuration: ccMediaInsightsPipelineConfigurationRealTimeAlertConfigurationPropertyToTerraform(this._realTimeAlertConfiguration.internalValue),
             resource_access_role_arn: cdktn.stringToTerraform(this._resourceAccessRoleArn),
-            tags: cdktn.listMapper(ccMediaInsightsPipelineConfigurationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccMediaInsightsPipelineConfigurationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             elements: {
-                value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationElementsPropertyToHclTerraform, false)(this._elements.internalValue),
+                value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationMediaInsightsPipelineConfigurationElementPropertyToHclTerraform, false)(this._elements.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcMediaInsightsPipelineConfiguration.ElementsPropertyList",
+                storageClassType: "CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementPropertyList",
             },
             media_insights_pipeline_configuration_name: {
                 value: cdktn.stringToHclTerraform(this._mediaInsightsPipelineConfigurationName),
@@ -234,10 +234,10 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcMediaInsightsPipelineConfiguration.TagsPropertyList",
+                storageClassType: "CcMediaInsightsPipelineConfiguration.TagPropertyList",
             },
         };
 
@@ -627,7 +627,7 @@ export function ccMediaInsightsPipelineConfigurationS3RecordingSinkConfiguration
 }
 
 
-export function ccMediaInsightsPipelineConfigurationElementsPropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.ElementsProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationMediaInsightsPipelineConfigurationElementPropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -642,7 +642,7 @@ export function ccMediaInsightsPipelineConfigurationElementsPropertyToTerraform(
 }
 
 
-export function ccMediaInsightsPipelineConfigurationElementsPropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.ElementsProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationMediaInsightsPipelineConfigurationElementPropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -803,7 +803,7 @@ export function ccMediaInsightsPipelineConfigurationSentimentConfigurationProper
 }
 
 
-export function ccMediaInsightsPipelineConfigurationRulesPropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.RulesProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationRealTimeAlertRulePropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.RealTimeAlertRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -817,7 +817,7 @@ export function ccMediaInsightsPipelineConfigurationRulesPropertyToTerraform(str
 }
 
 
-export function ccMediaInsightsPipelineConfigurationRulesPropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.RulesProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationRealTimeAlertRulePropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.RealTimeAlertRuleProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -861,7 +861,7 @@ export function ccMediaInsightsPipelineConfigurationRealTimeAlertConfigurationPr
     }
     return {
         disabled: cdktn.booleanToTerraform(struct!.disabled),
-        rules: cdktn.listMapper(ccMediaInsightsPipelineConfigurationRulesPropertyToTerraform, false)(struct!.rules),
+        rules: cdktn.listMapper(ccMediaInsightsPipelineConfigurationRealTimeAlertRulePropertyToTerraform, false)(struct!.rules),
     }
 }
 
@@ -879,10 +879,10 @@ export function ccMediaInsightsPipelineConfigurationRealTimeAlertConfigurationPr
             storageClassType: "boolean",
         },
         rules: {
-            value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationRulesPropertyToHclTerraform, false)(struct!.rules),
+            value: cdktn.listMapperHcl(ccMediaInsightsPipelineConfigurationRealTimeAlertRulePropertyToHclTerraform, false)(struct!.rules),
             isBlock: true,
             type: "list",
-            storageClassType: "RulesPropertyList",
+            storageClassType: "RealTimeAlertRulePropertyList",
         },
     };
 
@@ -891,7 +891,7 @@ export function ccMediaInsightsPipelineConfigurationRealTimeAlertConfigurationPr
 }
 
 
-export function ccMediaInsightsPipelineConfigurationTagsPropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationTagPropertyToTerraform(struct?: CcMediaInsightsPipelineConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -903,7 +903,7 @@ export function ccMediaInsightsPipelineConfigurationTagsPropertyToTerraform(stru
 }
 
 
-export function ccMediaInsightsPipelineConfigurationTagsPropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccMediaInsightsPipelineConfigurationTagPropertyToHclTerraform(struct?: CcMediaInsightsPipelineConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2181,7 +2181,7 @@ export class S3RecordingSinkConfigurationPropertyOutputReference extends cdktn.C
         return this._recordingFileFormat;
     }
 }
-export interface ElementsProperty {
+export interface MediaInsightsPipelineConfigurationElementProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#amazon_transcribe_call_analytics_processor_configuration CcMediaInsightsPipelineConfiguration#amazon_transcribe_call_analytics_processor_configuration}
     */
@@ -2205,7 +2205,7 @@ export interface ElementsProperty {
     */
     readonly type: string;
 }
-export class ElementsPropertyOutputReference extends cdktn.ComplexObject {
+export class MediaInsightsPipelineConfigurationElementPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2219,7 +2219,7 @@ export class ElementsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ElementsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MediaInsightsPipelineConfigurationElementProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2248,7 +2248,7 @@ export class ElementsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ElementsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MediaInsightsPipelineConfigurationElementProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2351,8 +2351,8 @@ export class ElementsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ElementsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ElementsProperty[] | cdktn.IResolvable
+export class MediaInsightsPipelineConfigurationElementPropertyList extends cdktn.ComplexList {
+    public internalValue? : MediaInsightsPipelineConfigurationElementProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2366,8 +2366,8 @@ export class ElementsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ElementsPropertyOutputReference {
-        return new ElementsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MediaInsightsPipelineConfigurationElementPropertyOutputReference {
+        return new MediaInsightsPipelineConfigurationElementPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface IssueDetectionConfigurationProperty {
@@ -2680,7 +2680,7 @@ export class SentimentConfigurationPropertyOutputReference extends cdktn.Complex
         return this._timePeriod;
     }
 }
-export interface RulesProperty {
+export interface RealTimeAlertRuleProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#issue_detection_configuration CcMediaInsightsPipelineConfiguration#issue_detection_configuration}
     */
@@ -2700,7 +2700,7 @@ export interface RulesProperty {
     */
     readonly type?: string;
 }
-export class RulesPropertyOutputReference extends cdktn.ComplexObject {
+export class RealTimeAlertRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2714,7 +2714,7 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RulesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RealTimeAlertRuleProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2739,7 +2739,7 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RulesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RealTimeAlertRuleProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2827,8 +2827,8 @@ export class RulesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class RulesPropertyList extends cdktn.ComplexList {
-    public internalValue? : RulesProperty[] | cdktn.IResolvable
+export class RealTimeAlertRulePropertyList extends cdktn.ComplexList {
+    public internalValue? : RealTimeAlertRuleProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2842,8 +2842,8 @@ export class RulesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RulesPropertyOutputReference {
-        return new RulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RealTimeAlertRulePropertyOutputReference {
+        return new RealTimeAlertRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface RealTimeAlertConfigurationProperty {
@@ -2858,7 +2858,7 @@ export interface RealTimeAlertConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#rules CcMediaInsightsPipelineConfiguration#rules}
     */
-    readonly rules?: RulesProperty[] | cdktn.IResolvable;
+    readonly rules?: RealTimeAlertRuleProperty[] | cdktn.IResolvable;
 }
 export class RealTimeAlertConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2925,11 +2925,11 @@ export class RealTimeAlertConfigurationPropertyOutputReference extends cdktn.Com
     }
 
     // rules - computed: true, optional: true, required: false
-    private _rules = new RulesPropertyList(this, "rules", false);
+    private _rules = new RealTimeAlertRulePropertyList(this, "rules", false);
     public get rules() {
         return this._rules;
     }
-    public putRules(value: RulesProperty[] | cdktn.IResolvable) {
+    public putRules(value: RealTimeAlertRuleProperty[] | cdktn.IResolvable) {
         this._rules.internalValue = value;
     }
     public resetRules() {
@@ -2940,7 +2940,7 @@ export class RealTimeAlertConfigurationPropertyOutputReference extends cdktn.Com
         return this._rules.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#key CcMediaInsightsPipelineConfiguration#key}
     */
@@ -2950,7 +2950,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2964,7 +2964,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2981,7 +2981,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3033,8 +3033,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3048,8 +3048,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -388,7 +388,7 @@ export function ccServiceDynatracePropertyToHclTerraform(struct?: CcService.Dyna
 }
 
 
-export function ccServiceAdditionalServiceDetailsGitHubPropertyToTerraform(struct?: CcService.AdditionalServiceDetailsGitHubProperty): any {
+export function ccServiceGitHubPropertyToTerraform(struct?: CcService.GitHubProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -398,7 +398,7 @@ export function ccServiceAdditionalServiceDetailsGitHubPropertyToTerraform(struc
 }
 
 
-export function ccServiceAdditionalServiceDetailsGitHubPropertyToHclTerraform(struct?: CcService.AdditionalServiceDetailsGitHubProperty): any {
+export function ccServiceGitHubPropertyToHclTerraform(struct?: CcService.GitHubProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -767,7 +767,7 @@ export function ccServiceDynatraceServiceDetailsPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccServiceAppVerificationPropertyToTerraform(struct?: CcService.AppVerificationProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubAppVerificationDetailsPropertyToTerraform(struct?: CcService.GitHubAppVerificationDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -781,7 +781,7 @@ export function ccServiceAppVerificationPropertyToTerraform(struct?: CcService.A
 }
 
 
-export function ccServiceAppVerificationPropertyToHclTerraform(struct?: CcService.AppVerificationProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubAppVerificationDetailsPropertyToHclTerraform(struct?: CcService.GitHubAppVerificationDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -818,7 +818,7 @@ export function ccServiceAppVerificationPropertyToHclTerraform(struct?: CcServic
 }
 
 
-export function ccServiceDirectAccessPropertyToTerraform(struct?: CcService.DirectAccessProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubPatDetailsPropertyToTerraform(struct?: CcService.GitHubPatDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -831,7 +831,7 @@ export function ccServiceDirectAccessPropertyToTerraform(struct?: CcService.Dire
 }
 
 
-export function ccServiceDirectAccessPropertyToHclTerraform(struct?: CcService.DirectAccessProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubPatDetailsPropertyToHclTerraform(struct?: CcService.GitHubPatDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -862,35 +862,35 @@ export function ccServiceDirectAccessPropertyToHclTerraform(struct?: CcService.D
 }
 
 
-export function ccServiceServiceDetailsGitHubPropertyToTerraform(struct?: CcService.ServiceDetailsGitHubProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubDetailsPropertyToTerraform(struct?: CcService.GitHubDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        app_verification: ccServiceAppVerificationPropertyToTerraform(struct!.appVerification),
-        direct_access: ccServiceDirectAccessPropertyToTerraform(struct!.directAccess),
+        app_verification: ccServiceGitHubAppVerificationDetailsPropertyToTerraform(struct!.appVerification),
+        direct_access: ccServiceGitHubPatDetailsPropertyToTerraform(struct!.directAccess),
     }
 }
 
 
-export function ccServiceServiceDetailsGitHubPropertyToHclTerraform(struct?: CcService.ServiceDetailsGitHubProperty | cdktn.IResolvable): any {
+export function ccServiceGitHubDetailsPropertyToHclTerraform(struct?: CcService.GitHubDetailsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         app_verification: {
-            value: ccServiceAppVerificationPropertyToHclTerraform(struct!.appVerification),
+            value: ccServiceGitHubAppVerificationDetailsPropertyToHclTerraform(struct!.appVerification),
             isBlock: true,
             type: "struct",
-            storageClassType: "AppVerificationProperty",
+            storageClassType: "GitHubAppVerificationDetailsProperty",
         },
         direct_access: {
-            value: ccServiceDirectAccessPropertyToHclTerraform(struct!.directAccess),
+            value: ccServiceGitHubPatDetailsPropertyToHclTerraform(struct!.directAccess),
             isBlock: true,
             type: "struct",
-            storageClassType: "DirectAccessProperty",
+            storageClassType: "GitHubPatDetailsProperty",
         },
     };
 
@@ -1926,7 +1926,7 @@ export function ccServiceServiceDetailsPropertyToTerraform(struct?: CcService.Se
     return {
         azure_identity: ccServiceAzureIdentityServiceDetailsPropertyToTerraform(struct!.azureIdentity),
         dynatrace: ccServiceDynatraceServiceDetailsPropertyToTerraform(struct!.dynatrace),
-        git_hub: ccServiceServiceDetailsGitHubPropertyToTerraform(struct!.gitHub),
+        git_hub: ccServiceGitHubDetailsPropertyToTerraform(struct!.gitHub),
         git_lab: ccServiceGitLabDetailsPropertyToTerraform(struct!.gitLab),
         mcp_server: ccServiceMCPServerDetailsPropertyToTerraform(struct!.mcpServer),
         mcp_server_grafana: ccServiceMCPServerGrafanaDetailsPropertyToTerraform(struct!.mcpServerGrafana),
@@ -1958,10 +1958,10 @@ export function ccServiceServiceDetailsPropertyToHclTerraform(struct?: CcService
             storageClassType: "DynatraceServiceDetailsProperty",
         },
         git_hub: {
-            value: ccServiceServiceDetailsGitHubPropertyToHclTerraform(struct!.gitHub),
+            value: ccServiceGitHubDetailsPropertyToHclTerraform(struct!.gitHub),
             isBlock: true,
             type: "struct",
-            storageClassType: "ServiceDetailsGitHubProperty",
+            storageClassType: "GitHubDetailsProperty",
         },
         git_lab: {
             value: ccServiceGitLabDetailsPropertyToHclTerraform(struct!.gitLab),
@@ -2137,9 +2137,9 @@ export class DynatracePropertyOutputReference extends cdktn.ComplexObject {
         return this.getStringAttribute('account_urn');
     }
 }
-export interface AdditionalServiceDetailsGitHubProperty {
+export interface GitHubProperty {
 }
-export class AdditionalServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexObject {
+export class GitHubPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -2150,13 +2150,13 @@ export class AdditionalServiceDetailsGitHubPropertyOutputReference extends cdktn
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AdditionalServiceDetailsGitHubProperty | undefined {
+    public get internalValue(): GitHubProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdditionalServiceDetailsGitHubProperty | undefined) {
+    public set internalValue(value: GitHubProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -2611,7 +2611,7 @@ export class AdditionalServiceDetailsPropertyOutputReference extends cdktn.Compl
     }
 
     // git_hub - computed: true, optional: false, required: false
-    private _gitHub = new AdditionalServiceDetailsGitHubPropertyOutputReference(this, "git_hub");
+    private _gitHub = new GitHubPropertyOutputReference(this, "git_hub");
     public get gitHub() {
         return this._gitHub;
     }
@@ -3124,7 +3124,7 @@ export class DynatraceServiceDetailsPropertyOutputReference extends cdktn.Comple
         return this._authorizationConfig.internalValue;
     }
 }
-export interface AppVerificationProperty {
+export interface GitHubAppVerificationDetailsProperty {
     /**
     * Permission variant of the DevOps Agent GitHub App that must already be installed on the organization or account
     *
@@ -3150,7 +3150,7 @@ export interface AppVerificationProperty {
     */
     readonly tokenValue?: string;
 }
-export class AppVerificationPropertyOutputReference extends cdktn.ComplexObject {
+export class GitHubAppVerificationDetailsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3162,7 +3162,7 @@ export class AppVerificationPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AppVerificationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GitHubAppVerificationDetailsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3187,7 +3187,7 @@ export class AppVerificationPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AppVerificationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GitHubAppVerificationDetailsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3274,7 +3274,7 @@ export class AppVerificationPropertyOutputReference extends cdktn.ComplexObject 
         return this._tokenValue;
     }
 }
-export interface DirectAccessProperty {
+export interface GitHubPatDetailsProperty {
     /**
     * GitHub organization to scope the service to. The token must be an active member of the organization and only that organization's repositories are accessible. Omit to register the token's own user account
     *
@@ -3294,7 +3294,7 @@ export interface DirectAccessProperty {
     */
     readonly tokenValue?: string;
 }
-export class DirectAccessPropertyOutputReference extends cdktn.ComplexObject {
+export class GitHubPatDetailsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3306,7 +3306,7 @@ export class DirectAccessPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DirectAccessProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GitHubPatDetailsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3327,7 +3327,7 @@ export class DirectAccessPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DirectAccessProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GitHubPatDetailsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3396,21 +3396,21 @@ export class DirectAccessPropertyOutputReference extends cdktn.ComplexObject {
         return this._tokenValue;
     }
 }
-export interface ServiceDetailsGitHubProperty {
+export interface GitHubDetailsProperty {
     /**
     * The token verifies an existing DevOps Agent GitHub App installation on github.com and is then discarded. Not supported for GitHub Enterprise Server
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/devopsagent_service#app_verification CcService#app_verification}
     */
-    readonly appVerification?: AppVerificationProperty;
+    readonly appVerification?: GitHubAppVerificationDetailsProperty;
     /**
     * The token is stored and used as the long-lived credential for GitHub API access
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/devopsagent_service#direct_access CcService#direct_access}
     */
-    readonly directAccess?: DirectAccessProperty;
+    readonly directAccess?: GitHubPatDetailsProperty;
 }
-export class ServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexObject {
+export class GitHubDetailsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3422,7 +3422,7 @@ export class ServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ServiceDetailsGitHubProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GitHubDetailsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3439,7 +3439,7 @@ export class ServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ServiceDetailsGitHubProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GitHubDetailsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3459,11 +3459,11 @@ export class ServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // app_verification - computed: true, optional: true, required: false
-    private _appVerification = new AppVerificationPropertyOutputReference(this, "app_verification");
+    private _appVerification = new GitHubAppVerificationDetailsPropertyOutputReference(this, "app_verification");
     public get appVerification() {
         return this._appVerification;
     }
-    public putAppVerification(value: AppVerificationProperty) {
+    public putAppVerification(value: GitHubAppVerificationDetailsProperty) {
         this._appVerification.internalValue = value;
     }
     public resetAppVerification() {
@@ -3475,11 +3475,11 @@ export class ServiceDetailsGitHubPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // direct_access - computed: true, optional: true, required: false
-    private _directAccess = new DirectAccessPropertyOutputReference(this, "direct_access");
+    private _directAccess = new GitHubPatDetailsPropertyOutputReference(this, "direct_access");
     public get directAccess() {
         return this._directAccess;
     }
-    public putDirectAccess(value: DirectAccessProperty) {
+    public putDirectAccess(value: GitHubPatDetailsProperty) {
         this._directAccess.internalValue = value;
     }
     public resetDirectAccess() {
@@ -6342,7 +6342,7 @@ export interface ServiceDetailsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/devopsagent_service#git_hub CcService#git_hub}
     */
-    readonly gitHub?: ServiceDetailsGitHubProperty;
+    readonly gitHub?: GitHubDetailsProperty;
     /**
     * GitLab service configuration
     *
@@ -6527,11 +6527,11 @@ export class ServiceDetailsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // git_hub - computed: true, optional: true, required: false
-    private _gitHub = new ServiceDetailsGitHubPropertyOutputReference(this, "git_hub");
+    private _gitHub = new GitHubDetailsPropertyOutputReference(this, "git_hub");
     public get gitHub() {
         return this._gitHub;
     }
-    public putGitHub(value: ServiceDetailsGitHubProperty) {
+    public putGitHub(value: GitHubDetailsProperty) {
         this._gitHub.internalValue = value;
     }
     public resetGitHub() {

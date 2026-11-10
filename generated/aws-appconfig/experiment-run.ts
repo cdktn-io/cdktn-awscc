@@ -35,7 +35,7 @@ export interface CcExperimentRunProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appconfig_experiment_run#tags CcExperimentRun#tags}
     */
-    readonly tags?: CcExperimentRun.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcExperimentRun.TagProperty[] | cdktn.IResolvable;
     /**
     * Treatment overrides for specific entities.
     *
@@ -192,11 +192,11 @@ export class CcExperimentRun extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcExperimentRun.TagsPropertyList(this, "tags", true);
+    private _tags = new CcExperimentRun.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcExperimentRun.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcExperimentRun.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -238,7 +238,7 @@ export class CcExperimentRun extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             experiment_definition_identifier: cdktn.stringToTerraform(this._experimentDefinitionIdentifier),
             exposure_percentage: cdktn.numberToTerraform(this._exposurePercentage),
-            tags: cdktn.listMapper(ccExperimentRunTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccExperimentRunTagPropertyToTerraform, false)(this._tags.internalValue),
             treatment_overrides: ccExperimentRunTreatmentOverridesPropertyToTerraform(this._treatmentOverrides.internalValue),
         };
     }
@@ -270,10 +270,10 @@ export class CcExperimentRun extends cdktn.TerraformResource {
                 storageClassType: "number",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccExperimentRunTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccExperimentRunTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcExperimentRun.TagsPropertyList",
+                storageClassType: "CcExperimentRun.TagPropertyList",
             },
             treatment_overrides: {
                 value: ccExperimentRunTreatmentOverridesPropertyToHclTerraform(this._treatmentOverrides.internalValue),
@@ -288,7 +288,7 @@ export class CcExperimentRun extends cdktn.TerraformResource {
     }
 }
 
-export function ccExperimentRunTagsPropertyToTerraform(struct?: CcExperimentRun.TagsProperty | cdktn.IResolvable): any {
+export function ccExperimentRunTagPropertyToTerraform(struct?: CcExperimentRun.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -300,7 +300,7 @@ export function ccExperimentRunTagsPropertyToTerraform(struct?: CcExperimentRun.
 }
 
 
-export function ccExperimentRunTagsPropertyToHclTerraform(struct?: CcExperimentRun.TagsProperty | cdktn.IResolvable): any {
+export function ccExperimentRunTagPropertyToHclTerraform(struct?: CcExperimentRun.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -356,7 +356,7 @@ export function ccExperimentRunTreatmentOverridesPropertyToHclTerraform(struct?:
 
 
 export namespace CcExperimentRun {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -370,7 +370,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -384,7 +384,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -401,7 +401,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -453,8 +453,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -468,8 +468,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface TreatmentOverridesProperty {

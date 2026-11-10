@@ -594,7 +594,7 @@ export function ccOnlineEvaluationConfigInsightPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccOnlineEvaluationConfigCloudwatchConfigPropertyToTerraform(struct?: CcOnlineEvaluationConfig.CloudwatchConfigProperty | cdktn.IResolvable): any {
+export function ccOnlineEvaluationConfigCloudWatchOutputConfigPropertyToTerraform(struct?: CcOnlineEvaluationConfig.CloudWatchOutputConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -607,7 +607,7 @@ export function ccOnlineEvaluationConfigCloudwatchConfigPropertyToTerraform(stru
 }
 
 
-export function ccOnlineEvaluationConfigCloudwatchConfigPropertyToHclTerraform(struct?: CcOnlineEvaluationConfig.CloudwatchConfigProperty | cdktn.IResolvable): any {
+export function ccOnlineEvaluationConfigCloudWatchOutputConfigPropertyToHclTerraform(struct?: CcOnlineEvaluationConfig.CloudWatchOutputConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -644,7 +644,7 @@ export function ccOnlineEvaluationConfigOutputConfigPropertyToTerraform(struct?:
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        cloudwatch_config: ccOnlineEvaluationConfigCloudwatchConfigPropertyToTerraform(struct!.cloudwatchConfig),
+        cloudwatch_config: ccOnlineEvaluationConfigCloudWatchOutputConfigPropertyToTerraform(struct!.cloudwatchConfig),
     }
 }
 
@@ -656,10 +656,10 @@ export function ccOnlineEvaluationConfigOutputConfigPropertyToHclTerraform(struc
     }
     const attrs = {
         cloudwatch_config: {
-            value: ccOnlineEvaluationConfigCloudwatchConfigPropertyToHclTerraform(struct!.cloudwatchConfig),
+            value: ccOnlineEvaluationConfigCloudWatchOutputConfigPropertyToHclTerraform(struct!.cloudwatchConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "CloudwatchConfigProperty",
+            storageClassType: "CloudWatchOutputConfigProperty",
         },
     };
 
@@ -1322,7 +1322,7 @@ export class InsightPropertyList extends cdktn.ComplexList {
         return new InsightPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface CloudwatchConfigProperty {
+export interface CloudWatchOutputConfigProperty {
     /**
     * The CloudWatch log group name for evaluation results. Omit to use the service-managed default log group.
     *
@@ -1342,7 +1342,7 @@ export interface CloudwatchConfigProperty {
     */
     readonly resultDestination?: string;
 }
-export class CloudwatchConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class CloudWatchOutputConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1354,7 +1354,7 @@ export class CloudwatchConfigPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CloudwatchConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CloudWatchOutputConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1375,7 +1375,7 @@ export class CloudwatchConfigPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CloudwatchConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CloudWatchOutputConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1450,7 +1450,7 @@ export interface OutputConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_online_evaluation_config#cloudwatch_config CcOnlineEvaluationConfig#cloudwatch_config}
     */
-    readonly cloudwatchConfig?: CloudwatchConfigProperty;
+    readonly cloudwatchConfig?: CloudWatchOutputConfigProperty;
 }
 export class OutputConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1495,11 +1495,11 @@ export class OutputConfigPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // cloudwatch_config - computed: true, optional: true, required: false
-    private _cloudwatchConfig = new CloudwatchConfigPropertyOutputReference(this, "cloudwatch_config");
+    private _cloudwatchConfig = new CloudWatchOutputConfigPropertyOutputReference(this, "cloudwatch_config");
     public get cloudwatchConfig() {
         return this._cloudwatchConfig;
     }
-    public putCloudwatchConfig(value: CloudwatchConfigProperty) {
+    public putCloudwatchConfig(value: CloudWatchOutputConfigProperty) {
         this._cloudwatchConfig.internalValue = value;
     }
     public resetCloudwatchConfig() {

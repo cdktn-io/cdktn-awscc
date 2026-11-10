@@ -53,7 +53,7 @@ export interface CcMemoryProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_memory#namespace_keys CcMemory#namespace_keys}
     */
-    readonly namespaceKeys?: CcMemory.NamespaceKeysProperty[] | cdktn.IResolvable;
+    readonly namespaceKeys?: CcMemory.NamespaceKeyEntryProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_memory#stream_delivery_resources CcMemory#stream_delivery_resources}
     */
@@ -264,11 +264,11 @@ export class CcMemory extends cdktn.TerraformResource {
     }
 
     // namespace_keys - computed: true, optional: true, required: false
-    private _namespaceKeys = new CcMemory.NamespaceKeysPropertyList(this, "namespace_keys", false);
+    private _namespaceKeys = new CcMemory.NamespaceKeyEntryPropertyList(this, "namespace_keys", false);
     public get namespaceKeys() {
         return this._namespaceKeys;
     }
-    public putNamespaceKeys(value: CcMemory.NamespaceKeysProperty[] | cdktn.IResolvable) {
+    public putNamespaceKeys(value: CcMemory.NamespaceKeyEntryProperty[] | cdktn.IResolvable) {
         this._namespaceKeys.internalValue = value;
     }
     public resetNamespaceKeys() {
@@ -334,7 +334,7 @@ export class CcMemory extends cdktn.TerraformResource {
             memory_execution_role_arn: cdktn.stringToTerraform(this._memoryExecutionRoleArn),
             memory_strategies: cdktn.listMapper(ccMemoryMemoryStrategyPropertyToTerraform, false)(this._memoryStrategies.internalValue),
             name: cdktn.stringToTerraform(this._name),
-            namespace_keys: cdktn.listMapper(ccMemoryNamespaceKeysPropertyToTerraform, false)(this._namespaceKeys.internalValue),
+            namespace_keys: cdktn.listMapper(ccMemoryNamespaceKeyEntryPropertyToTerraform, false)(this._namespaceKeys.internalValue),
             stream_delivery_resources: ccMemoryStreamDeliveryResourcesPropertyToTerraform(this._streamDeliveryResources.internalValue),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
         };
@@ -385,10 +385,10 @@ export class CcMemory extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             namespace_keys: {
-                value: cdktn.listMapperHcl(ccMemoryNamespaceKeysPropertyToHclTerraform, false)(this._namespaceKeys.internalValue),
+                value: cdktn.listMapperHcl(ccMemoryNamespaceKeyEntryPropertyToHclTerraform, false)(this._namespaceKeys.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcMemory.NamespaceKeysPropertyList",
+                storageClassType: "CcMemory.NamespaceKeyEntryPropertyList",
             },
             stream_delivery_resources: {
                 value: ccMemoryStreamDeliveryResourcesPropertyToHclTerraform(this._streamDeliveryResources.internalValue),
@@ -4106,7 +4106,7 @@ export function ccMemoryMemoryStrategyPropertyToHclTerraform(struct?: CcMemory.M
 }
 
 
-export function ccMemoryNamespaceKeysValidationPropertyToTerraform(struct?: CcMemory.NamespaceKeysValidationProperty | cdktn.IResolvable): any {
+export function ccMemoryNamespaceKeyValidationPropertyToTerraform(struct?: CcMemory.NamespaceKeyValidationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4118,7 +4118,7 @@ export function ccMemoryNamespaceKeysValidationPropertyToTerraform(struct?: CcMe
 }
 
 
-export function ccMemoryNamespaceKeysValidationPropertyToHclTerraform(struct?: CcMemory.NamespaceKeysValidationProperty | cdktn.IResolvable): any {
+export function ccMemoryNamespaceKeyValidationPropertyToHclTerraform(struct?: CcMemory.NamespaceKeyValidationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4143,19 +4143,19 @@ export function ccMemoryNamespaceKeysValidationPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccMemoryNamespaceKeysPropertyToTerraform(struct?: CcMemory.NamespaceKeysProperty | cdktn.IResolvable): any {
+export function ccMemoryNamespaceKeyEntryPropertyToTerraform(struct?: CcMemory.NamespaceKeyEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         key: cdktn.stringToTerraform(struct!.key),
-        validation: ccMemoryNamespaceKeysValidationPropertyToTerraform(struct!.validation),
+        validation: ccMemoryNamespaceKeyValidationPropertyToTerraform(struct!.validation),
     }
 }
 
 
-export function ccMemoryNamespaceKeysPropertyToHclTerraform(struct?: CcMemory.NamespaceKeysProperty | cdktn.IResolvable): any {
+export function ccMemoryNamespaceKeyEntryPropertyToHclTerraform(struct?: CcMemory.NamespaceKeyEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4168,10 +4168,10 @@ export function ccMemoryNamespaceKeysPropertyToHclTerraform(struct?: CcMemory.Na
             storageClassType: "string",
         },
         validation: {
-            value: ccMemoryNamespaceKeysValidationPropertyToHclTerraform(struct!.validation),
+            value: ccMemoryNamespaceKeyValidationPropertyToHclTerraform(struct!.validation),
             isBlock: true,
             type: "struct",
-            storageClassType: "NamespaceKeysValidationProperty",
+            storageClassType: "NamespaceKeyValidationProperty",
         },
     };
 
@@ -14327,7 +14327,7 @@ export class MemoryStrategyPropertyList extends cdktn.ComplexList {
         return new MemoryStrategyPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface NamespaceKeysValidationProperty {
+export interface NamespaceKeyValidationProperty {
     /**
     * List of allowed values for this namespace variable
     *
@@ -14341,7 +14341,7 @@ export interface NamespaceKeysValidationProperty {
     */
     readonly regexPattern?: string;
 }
-export class NamespaceKeysValidationPropertyOutputReference extends cdktn.ComplexObject {
+export class NamespaceKeyValidationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -14353,7 +14353,7 @@ export class NamespaceKeysValidationPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NamespaceKeysValidationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NamespaceKeyValidationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -14370,7 +14370,7 @@ export class NamespaceKeysValidationPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NamespaceKeysValidationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NamespaceKeyValidationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -14421,7 +14421,7 @@ export class NamespaceKeysValidationPropertyOutputReference extends cdktn.Comple
         return this._regexPattern;
     }
 }
-export interface NamespaceKeysProperty {
+export interface NamespaceKeyEntryProperty {
     /**
     * A namespace variable key name. Must start with a lowercase letter and contain only lowercase alphanumeric characters. Cannot be a built-in variable (memoryStrategyId, sessionId, actorId).
     *
@@ -14433,9 +14433,9 @@ export interface NamespaceKeysProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_memory#validation CcMemory#validation}
     */
-    readonly validation?: NamespaceKeysValidationProperty;
+    readonly validation?: NamespaceKeyValidationProperty;
 }
-export class NamespaceKeysPropertyOutputReference extends cdktn.ComplexObject {
+export class NamespaceKeyEntryPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -14449,7 +14449,7 @@ export class NamespaceKeysPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NamespaceKeysProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NamespaceKeyEntryProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -14466,7 +14466,7 @@ export class NamespaceKeysPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NamespaceKeysProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NamespaceKeyEntryProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -14502,11 +14502,11 @@ export class NamespaceKeysPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // validation - computed: true, optional: true, required: false
-    private _validation = new NamespaceKeysValidationPropertyOutputReference(this, "validation");
+    private _validation = new NamespaceKeyValidationPropertyOutputReference(this, "validation");
     public get validation() {
         return this._validation;
     }
-    public putValidation(value: NamespaceKeysValidationProperty) {
+    public putValidation(value: NamespaceKeyValidationProperty) {
         this._validation.internalValue = value;
     }
     public resetValidation() {
@@ -14518,8 +14518,8 @@ export class NamespaceKeysPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class NamespaceKeysPropertyList extends cdktn.ComplexList {
-    public internalValue? : NamespaceKeysProperty[] | cdktn.IResolvable
+export class NamespaceKeyEntryPropertyList extends cdktn.ComplexList {
+    public internalValue? : NamespaceKeyEntryProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -14533,8 +14533,8 @@ export class NamespaceKeysPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NamespaceKeysPropertyOutputReference {
-        return new NamespaceKeysPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NamespaceKeyEntryPropertyOutputReference {
+        return new NamespaceKeyEntryPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ContentConfigurationProperty {

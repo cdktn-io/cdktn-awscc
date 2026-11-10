@@ -1650,7 +1650,7 @@ export function ccClusterClusterOrchestratorEksConfigPropertyToHclTerraform(stru
 }
 
 
-export function ccClusterAccountingDatabasePropertyToTerraform(struct?: CcCluster.AccountingDatabaseProperty | cdktn.IResolvable): any {
+export function ccClusterClusterAccountingDatabasePropertyToTerraform(struct?: CcCluster.ClusterAccountingDatabaseProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1664,7 +1664,7 @@ export function ccClusterAccountingDatabasePropertyToTerraform(struct?: CcCluste
 }
 
 
-export function ccClusterAccountingDatabasePropertyToHclTerraform(struct?: CcCluster.AccountingDatabaseProperty | cdktn.IResolvable): any {
+export function ccClusterClusterAccountingDatabasePropertyToHclTerraform(struct?: CcCluster.ClusterAccountingDatabaseProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1707,7 +1707,7 @@ export function ccClusterClusterOrchestratorSlurmConfigPropertyToTerraform(struc
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        accounting_database: ccClusterAccountingDatabasePropertyToTerraform(struct!.accountingDatabase),
+        accounting_database: ccClusterClusterAccountingDatabasePropertyToTerraform(struct!.accountingDatabase),
         slurm_config_strategy: cdktn.stringToTerraform(struct!.slurmConfigStrategy),
     }
 }
@@ -1720,10 +1720,10 @@ export function ccClusterClusterOrchestratorSlurmConfigPropertyToHclTerraform(st
     }
     const attrs = {
         accounting_database: {
-            value: ccClusterAccountingDatabasePropertyToHclTerraform(struct!.accountingDatabase),
+            value: ccClusterClusterAccountingDatabasePropertyToHclTerraform(struct!.accountingDatabase),
             isBlock: true,
             type: "struct",
-            storageClassType: "AccountingDatabaseProperty",
+            storageClassType: "ClusterAccountingDatabaseProperty",
         },
         slurm_config_strategy: {
             value: cdktn.stringToHclTerraform(struct!.slurmConfigStrategy),
@@ -5690,7 +5690,7 @@ export class ClusterOrchestratorEksConfigPropertyOutputReference extends cdktn.C
         return this._clusterArn;
     }
 }
-export interface AccountingDatabaseProperty {
+export interface ClusterAccountingDatabaseProperty {
     /**
     * Hostname or endpoint of the accounting database, such as an RDS endpoint.
     *
@@ -5716,7 +5716,7 @@ export interface AccountingDatabaseProperty {
     */
     readonly secretArn?: string;
 }
-export class AccountingDatabasePropertyOutputReference extends cdktn.ComplexObject {
+export class ClusterAccountingDatabasePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5728,7 +5728,7 @@ export class AccountingDatabasePropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AccountingDatabaseProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ClusterAccountingDatabaseProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5753,7 +5753,7 @@ export class AccountingDatabasePropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AccountingDatabaseProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ClusterAccountingDatabaseProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5846,7 +5846,7 @@ export interface ClusterOrchestratorSlurmConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_cluster#accounting_database CcCluster#accounting_database}
     */
-    readonly accountingDatabase?: AccountingDatabaseProperty;
+    readonly accountingDatabase?: ClusterAccountingDatabaseProperty;
     /**
     * The strategy for managing Slurm configuration on the cluster.
     *
@@ -5903,11 +5903,11 @@ export class ClusterOrchestratorSlurmConfigPropertyOutputReference extends cdktn
     }
 
     // accounting_database - computed: true, optional: true, required: false
-    private _accountingDatabase = new AccountingDatabasePropertyOutputReference(this, "accounting_database");
+    private _accountingDatabase = new ClusterAccountingDatabasePropertyOutputReference(this, "accounting_database");
     public get accountingDatabase() {
         return this._accountingDatabase;
     }
-    public putAccountingDatabase(value: AccountingDatabaseProperty) {
+    public putAccountingDatabase(value: ClusterAccountingDatabaseProperty) {
         this._accountingDatabase.internalValue = value;
     }
     public resetAccountingDatabase() {

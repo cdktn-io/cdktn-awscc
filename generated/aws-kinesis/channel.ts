@@ -47,13 +47,13 @@ export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#stream_configuration_list CcChannel#stream_configuration_list}
     */
-    readonly streamConfigurationList: CcChannel.StreamConfigurationListProperty[] | cdktn.IResolvable;
+    readonly streamConfigurationList: CcChannel.StreamConfigurationProperty[] | cdktn.IResolvable;
     /**
     * An arbitrary set of tags (key-value pairs) to associate with the Kinesis channel.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#tags CcChannel#tags}
     */
-    readonly tags?: CcChannel.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcChannel.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -236,11 +236,11 @@ export class CcChannel extends cdktn.TerraformResource {
     }
 
     // stream_configuration_list - computed: false, optional: false, required: true
-    private _streamConfigurationList = new CcChannel.StreamConfigurationListPropertyList(this, "stream_configuration_list", false);
+    private _streamConfigurationList = new CcChannel.StreamConfigurationPropertyList(this, "stream_configuration_list", false);
     public get streamConfigurationList() {
         return this._streamConfigurationList;
     }
-    public putStreamConfigurationList(value: CcChannel.StreamConfigurationListProperty[] | cdktn.IResolvable) {
+    public putStreamConfigurationList(value: CcChannel.StreamConfigurationProperty[] | cdktn.IResolvable) {
         this._streamConfigurationList.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -249,11 +249,11 @@ export class CcChannel extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcChannel.TagsPropertyList(this, "tags", false);
+    private _tags = new CcChannel.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcChannel.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcChannel.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -276,8 +276,8 @@ export class CcChannel extends cdktn.TerraformResource {
             s3_destination_configuration: ccChannelS3DestinationConfigurationPropertyToTerraform(this._s3DestinationConfiguration.internalValue),
             s3_tables_destination_configuration: ccChannelS3TablesDestinationConfigurationPropertyToTerraform(this._s3TablesDestinationConfiguration.internalValue),
             service_execution_role_arn: cdktn.stringToTerraform(this._serviceExecutionRoleArn),
-            stream_configuration_list: cdktn.listMapper(ccChannelStreamConfigurationListPropertyToTerraform, false)(this._streamConfigurationList.internalValue),
-            tags: cdktn.listMapper(ccChannelTagsPropertyToTerraform, false)(this._tags.internalValue),
+            stream_configuration_list: cdktn.listMapper(ccChannelStreamConfigurationPropertyToTerraform, false)(this._streamConfigurationList.internalValue),
+            tags: cdktn.listMapper(ccChannelTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -320,16 +320,16 @@ export class CcChannel extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             stream_configuration_list: {
-                value: cdktn.listMapperHcl(ccChannelStreamConfigurationListPropertyToHclTerraform, false)(this._streamConfigurationList.internalValue),
+                value: cdktn.listMapperHcl(ccChannelStreamConfigurationPropertyToHclTerraform, false)(this._streamConfigurationList.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcChannel.StreamConfigurationListPropertyList",
+                storageClassType: "CcChannel.StreamConfigurationPropertyList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccChannelTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccChannelTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcChannel.TagsPropertyList",
+                storageClassType: "CcChannel.TagPropertyList",
             },
         };
 
@@ -375,7 +375,7 @@ export function ccChannelEncryptionConfigurationPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccChannelCloudwatchLogsPropertyToTerraform(struct?: CcChannel.CloudwatchLogsProperty | cdktn.IResolvable): any {
+export function ccChannelCloudWatchLogsConfigurationPropertyToTerraform(struct?: CcChannel.CloudWatchLogsConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -388,7 +388,7 @@ export function ccChannelCloudwatchLogsPropertyToTerraform(struct?: CcChannel.Cl
 }
 
 
-export function ccChannelCloudwatchLogsPropertyToHclTerraform(struct?: CcChannel.CloudwatchLogsProperty | cdktn.IResolvable): any {
+export function ccChannelCloudWatchLogsConfigurationPropertyToHclTerraform(struct?: CcChannel.CloudWatchLogsConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -425,7 +425,7 @@ export function ccChannelLoggingConfigurationPropertyToTerraform(struct?: CcChan
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        cloudwatch_logs: ccChannelCloudwatchLogsPropertyToTerraform(struct!.cloudwatchLogs),
+        cloudwatch_logs: ccChannelCloudWatchLogsConfigurationPropertyToTerraform(struct!.cloudwatchLogs),
     }
 }
 
@@ -437,10 +437,10 @@ export function ccChannelLoggingConfigurationPropertyToHclTerraform(struct?: CcC
     }
     const attrs = {
         cloudwatch_logs: {
-            value: ccChannelCloudwatchLogsPropertyToHclTerraform(struct!.cloudwatchLogs),
+            value: ccChannelCloudWatchLogsConfigurationPropertyToHclTerraform(struct!.cloudwatchLogs),
             isBlock: true,
             type: "struct",
-            storageClassType: "CloudwatchLogsProperty",
+            storageClassType: "CloudWatchLogsConfigurationProperty",
         },
     };
 
@@ -449,7 +449,7 @@ export function ccChannelLoggingConfigurationPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccChannelS3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyToTerraform(struct?: CcChannel.S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable): any {
+export function ccChannelDeadLetterQueueS3ConfigurationPropertyToTerraform(struct?: CcChannel.DeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -462,7 +462,7 @@ export function ccChannelS3DestinationConfigurationDeadLetterQueueS3Configuratio
 }
 
 
-export function ccChannelS3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyToHclTerraform(struct?: CcChannel.S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable): any {
+export function ccChannelDeadLetterQueueS3ConfigurationPropertyToHclTerraform(struct?: CcChannel.DeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -493,7 +493,7 @@ export function ccChannelS3DestinationConfigurationDeadLetterQueueS3Configuratio
 }
 
 
-export function ccChannelStorageConfigurationPropertyToTerraform(struct?: CcChannel.StorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccChannelS3StorageConfigurationPropertyToTerraform(struct?: CcChannel.S3StorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -508,7 +508,7 @@ export function ccChannelStorageConfigurationPropertyToTerraform(struct?: CcChan
 }
 
 
-export function ccChannelStorageConfigurationPropertyToHclTerraform(struct?: CcChannel.StorageConfigurationProperty | cdktn.IResolvable): any {
+export function ccChannelS3StorageConfigurationPropertyToHclTerraform(struct?: CcChannel.S3StorageConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -558,8 +558,8 @@ export function ccChannelS3DestinationConfigurationPropertyToTerraform(struct?: 
     }
     return {
         data_freshness_in_seconds: cdktn.numberToTerraform(struct!.dataFreshnessInSeconds),
-        dead_letter_queue_s3_configuration: ccChannelS3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyToTerraform(struct!.deadLetterQueueS3Configuration),
-        storage_configuration: ccChannelStorageConfigurationPropertyToTerraform(struct!.storageConfiguration),
+        dead_letter_queue_s3_configuration: ccChannelDeadLetterQueueS3ConfigurationPropertyToTerraform(struct!.deadLetterQueueS3Configuration),
+        storage_configuration: ccChannelS3StorageConfigurationPropertyToTerraform(struct!.storageConfiguration),
     }
 }
 
@@ -577,16 +577,16 @@ export function ccChannelS3DestinationConfigurationPropertyToHclTerraform(struct
             storageClassType: "number",
         },
         dead_letter_queue_s3_configuration: {
-            value: ccChannelS3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyToHclTerraform(struct!.deadLetterQueueS3Configuration),
+            value: ccChannelDeadLetterQueueS3ConfigurationPropertyToHclTerraform(struct!.deadLetterQueueS3Configuration),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty",
+            storageClassType: "DeadLetterQueueS3ConfigurationProperty",
         },
         storage_configuration: {
-            value: ccChannelStorageConfigurationPropertyToHclTerraform(struct!.storageConfiguration),
+            value: ccChannelS3StorageConfigurationPropertyToHclTerraform(struct!.storageConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "StorageConfigurationProperty",
+            storageClassType: "S3StorageConfigurationProperty",
         },
     };
 
@@ -639,7 +639,7 @@ export function ccChannelS3TablesDestinationConfigurationDeadLetterQueueS3Config
 }
 
 
-export function ccChannelPartitionFieldsPropertyToTerraform(struct?: CcChannel.PartitionFieldsProperty | cdktn.IResolvable): any {
+export function ccChannelPartitionFieldPropertyToTerraform(struct?: CcChannel.PartitionFieldProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -651,7 +651,7 @@ export function ccChannelPartitionFieldsPropertyToTerraform(struct?: CcChannel.P
 }
 
 
-export function ccChannelPartitionFieldsPropertyToHclTerraform(struct?: CcChannel.PartitionFieldsProperty | cdktn.IResolvable): any {
+export function ccChannelPartitionFieldPropertyToHclTerraform(struct?: CcChannel.PartitionFieldProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -682,7 +682,7 @@ export function ccChannelPartitionSpecPropertyToTerraform(struct?: CcChannel.Par
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        partition_fields: cdktn.listMapper(ccChannelPartitionFieldsPropertyToTerraform, false)(struct!.partitionFields),
+        partition_fields: cdktn.listMapper(ccChannelPartitionFieldPropertyToTerraform, false)(struct!.partitionFields),
     }
 }
 
@@ -694,10 +694,10 @@ export function ccChannelPartitionSpecPropertyToHclTerraform(struct?: CcChannel.
     }
     const attrs = {
         partition_fields: {
-            value: cdktn.listMapperHcl(ccChannelPartitionFieldsPropertyToHclTerraform, false)(struct!.partitionFields),
+            value: cdktn.listMapperHcl(ccChannelPartitionFieldPropertyToHclTerraform, false)(struct!.partitionFields),
             isBlock: true,
             type: "list",
-            storageClassType: "PartitionFieldsPropertyList",
+            storageClassType: "PartitionFieldPropertyList",
         },
     };
 
@@ -706,7 +706,7 @@ export function ccChannelPartitionSpecPropertyToHclTerraform(struct?: CcChannel.
 }
 
 
-export function ccChannelS3TablesConfigurationListPropertyToTerraform(struct?: CcChannel.S3TablesConfigurationListProperty | cdktn.IResolvable): any {
+export function ccChannelS3TableConfigurationPropertyToTerraform(struct?: CcChannel.S3TableConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -721,7 +721,7 @@ export function ccChannelS3TablesConfigurationListPropertyToTerraform(struct?: C
 }
 
 
-export function ccChannelS3TablesConfigurationListPropertyToHclTerraform(struct?: CcChannel.S3TablesConfigurationListProperty | cdktn.IResolvable): any {
+export function ccChannelS3TableConfigurationPropertyToHclTerraform(struct?: CcChannel.S3TableConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -772,7 +772,7 @@ export function ccChannelS3TablesDestinationConfigurationPropertyToTerraform(str
     return {
         data_freshness_in_seconds: cdktn.numberToTerraform(struct!.dataFreshnessInSeconds),
         dead_letter_queue_s3_configuration: ccChannelS3TablesDestinationConfigurationDeadLetterQueueS3ConfigurationPropertyToTerraform(struct!.deadLetterQueueS3Configuration),
-        s3_tables_configuration_list: cdktn.listMapper(ccChannelS3TablesConfigurationListPropertyToTerraform, false)(struct!.s3TablesConfigurationList),
+        s3_tables_configuration_list: cdktn.listMapper(ccChannelS3TableConfigurationPropertyToTerraform, false)(struct!.s3TablesConfigurationList),
     }
 }
 
@@ -796,10 +796,10 @@ export function ccChannelS3TablesDestinationConfigurationPropertyToHclTerraform(
             storageClassType: "S3TablesDestinationConfigurationDeadLetterQueueS3ConfigurationProperty",
         },
         s3_tables_configuration_list: {
-            value: cdktn.listMapperHcl(ccChannelS3TablesConfigurationListPropertyToHclTerraform, false)(struct!.s3TablesConfigurationList),
+            value: cdktn.listMapperHcl(ccChannelS3TableConfigurationPropertyToHclTerraform, false)(struct!.s3TablesConfigurationList),
             isBlock: true,
             type: "list",
-            storageClassType: "S3TablesConfigurationListPropertyList",
+            storageClassType: "S3TableConfigurationPropertyList",
         },
     };
 
@@ -845,7 +845,7 @@ export function ccChannelRecordConfigurationPropertyToHclTerraform(struct?: CcCh
 }
 
 
-export function ccChannelStreamConfigurationListPropertyToTerraform(struct?: CcChannel.StreamConfigurationListProperty | cdktn.IResolvable): any {
+export function ccChannelStreamConfigurationPropertyToTerraform(struct?: CcChannel.StreamConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -857,7 +857,7 @@ export function ccChannelStreamConfigurationListPropertyToTerraform(struct?: CcC
 }
 
 
-export function ccChannelStreamConfigurationListPropertyToHclTerraform(struct?: CcChannel.StreamConfigurationListProperty | cdktn.IResolvable): any {
+export function ccChannelStreamConfigurationPropertyToHclTerraform(struct?: CcChannel.StreamConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -882,7 +882,7 @@ export function ccChannelStreamConfigurationListPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccChannelTagsPropertyToTerraform(struct?: CcChannel.TagsProperty | cdktn.IResolvable): any {
+export function ccChannelTagPropertyToTerraform(struct?: CcChannel.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -894,7 +894,7 @@ export function ccChannelTagsPropertyToTerraform(struct?: CcChannel.TagsProperty
 }
 
 
-export function ccChannelTagsPropertyToHclTerraform(struct?: CcChannel.TagsProperty | cdktn.IResolvable): any {
+export function ccChannelTagPropertyToHclTerraform(struct?: CcChannel.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1014,7 +1014,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
         return this._keyId;
     }
 }
-export interface CloudwatchLogsProperty {
+export interface CloudWatchLogsConfigurationProperty {
     /**
     * Whether CloudWatch Logs delivery is enabled.
     *
@@ -1034,7 +1034,7 @@ export interface CloudwatchLogsProperty {
     */
     readonly logStreamName?: string;
 }
-export class CloudwatchLogsPropertyOutputReference extends cdktn.ComplexObject {
+export class CloudWatchLogsConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1046,7 +1046,7 @@ export class CloudwatchLogsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CloudwatchLogsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CloudWatchLogsConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1067,7 +1067,7 @@ export class CloudwatchLogsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CloudwatchLogsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CloudWatchLogsConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1142,7 +1142,7 @@ export interface LoggingConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#cloudwatch_logs CcChannel#cloudwatch_logs}
     */
-    readonly cloudwatchLogs?: CloudwatchLogsProperty;
+    readonly cloudwatchLogs?: CloudWatchLogsConfigurationProperty;
 }
 export class LoggingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1187,11 +1187,11 @@ export class LoggingConfigurationPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // cloudwatch_logs - computed: true, optional: true, required: false
-    private _cloudwatchLogs = new CloudwatchLogsPropertyOutputReference(this, "cloudwatch_logs");
+    private _cloudwatchLogs = new CloudWatchLogsConfigurationPropertyOutputReference(this, "cloudwatch_logs");
     public get cloudwatchLogs() {
         return this._cloudwatchLogs;
     }
-    public putCloudwatchLogs(value: CloudwatchLogsProperty) {
+    public putCloudwatchLogs(value: CloudWatchLogsConfigurationProperty) {
         this._cloudwatchLogs.internalValue = value;
     }
     public resetCloudwatchLogs() {
@@ -1202,7 +1202,7 @@ export class LoggingConfigurationPropertyOutputReference extends cdktn.ComplexOb
         return this._cloudwatchLogs.internalValue;
     }
 }
-export interface S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty {
+export interface DeadLetterQueueS3ConfigurationProperty {
     /**
     * The ARN of the S3 bucket for storing failed records.
     *
@@ -1222,7 +1222,7 @@ export interface S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropert
     */
     readonly expectedBucketOwner?: string;
 }
-export class S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class DeadLetterQueueS3ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1234,7 +1234,7 @@ export class S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyOut
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1255,7 +1255,7 @@ export class S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyOut
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DeadLetterQueueS3ConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1324,7 +1324,7 @@ export class S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyOut
         return this._expectedBucketOwner;
     }
 }
-export interface StorageConfigurationProperty {
+export interface S3StorageConfigurationProperty {
     /**
     * The ARN of the S3 bucket for record delivery. Different channels can deliver to the same bucket. Buckets can be cross-account but must be in the same region as the channel.
     *
@@ -1356,7 +1356,7 @@ export interface StorageConfigurationProperty {
     */
     readonly storageClass?: string;
 }
-export class StorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class S3StorageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1368,7 +1368,7 @@ export class StorageConfigurationPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): StorageConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3StorageConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1397,7 +1397,7 @@ export class StorageConfigurationPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: StorageConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3StorageConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1514,13 +1514,13 @@ export interface S3DestinationConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#dead_letter_queue_s3_configuration CcChannel#dead_letter_queue_s3_configuration}
     */
-    readonly deadLetterQueueS3Configuration?: S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty;
+    readonly deadLetterQueueS3Configuration?: DeadLetterQueueS3ConfigurationProperty;
     /**
     * S3 storage configuration including the destination bucket, output key template, storage class, and compression type.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#storage_configuration CcChannel#storage_configuration}
     */
-    readonly storageConfiguration?: StorageConfigurationProperty;
+    readonly storageConfiguration?: S3StorageConfigurationProperty;
 }
 export class S3DestinationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1593,11 +1593,11 @@ export class S3DestinationConfigurationPropertyOutputReference extends cdktn.Com
     }
 
     // dead_letter_queue_s3_configuration - computed: true, optional: true, required: false
-    private _deadLetterQueueS3Configuration = new S3DestinationConfigurationDeadLetterQueueS3ConfigurationPropertyOutputReference(this, "dead_letter_queue_s3_configuration");
+    private _deadLetterQueueS3Configuration = new DeadLetterQueueS3ConfigurationPropertyOutputReference(this, "dead_letter_queue_s3_configuration");
     public get deadLetterQueueS3Configuration() {
         return this._deadLetterQueueS3Configuration;
     }
-    public putDeadLetterQueueS3Configuration(value: S3DestinationConfigurationDeadLetterQueueS3ConfigurationProperty) {
+    public putDeadLetterQueueS3Configuration(value: DeadLetterQueueS3ConfigurationProperty) {
         this._deadLetterQueueS3Configuration.internalValue = value;
     }
     public resetDeadLetterQueueS3Configuration() {
@@ -1609,11 +1609,11 @@ export class S3DestinationConfigurationPropertyOutputReference extends cdktn.Com
     }
 
     // storage_configuration - computed: true, optional: true, required: false
-    private _storageConfiguration = new StorageConfigurationPropertyOutputReference(this, "storage_configuration");
+    private _storageConfiguration = new S3StorageConfigurationPropertyOutputReference(this, "storage_configuration");
     public get storageConfiguration() {
         return this._storageConfiguration;
     }
-    public putStorageConfiguration(value: StorageConfigurationProperty) {
+    public putStorageConfiguration(value: S3StorageConfigurationProperty) {
         this._storageConfiguration.internalValue = value;
     }
     public resetStorageConfiguration() {
@@ -1746,7 +1746,7 @@ export class S3TablesDestinationConfigurationDeadLetterQueueS3ConfigurationPrope
         return this._expectedBucketOwner;
     }
 }
-export interface PartitionFieldsProperty {
+export interface PartitionFieldProperty {
     /**
     * The name of the source column on which the transform is applied.
     *
@@ -1760,7 +1760,7 @@ export interface PartitionFieldsProperty {
     */
     readonly transform?: string;
 }
-export class PartitionFieldsPropertyOutputReference extends cdktn.ComplexObject {
+export class PartitionFieldPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1774,7 +1774,7 @@ export class PartitionFieldsPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PartitionFieldsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PartitionFieldProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1791,7 +1791,7 @@ export class PartitionFieldsPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PartitionFieldsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PartitionFieldProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1843,8 +1843,8 @@ export class PartitionFieldsPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class PartitionFieldsPropertyList extends cdktn.ComplexList {
-    public internalValue? : PartitionFieldsProperty[] | cdktn.IResolvable
+export class PartitionFieldPropertyList extends cdktn.ComplexList {
+    public internalValue? : PartitionFieldProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1858,8 +1858,8 @@ export class PartitionFieldsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PartitionFieldsPropertyOutputReference {
-        return new PartitionFieldsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PartitionFieldPropertyOutputReference {
+        return new PartitionFieldPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface PartitionSpecProperty {
@@ -1868,7 +1868,7 @@ export interface PartitionSpecProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#partition_fields CcChannel#partition_fields}
     */
-    readonly partitionFields?: PartitionFieldsProperty[] | cdktn.IResolvable;
+    readonly partitionFields?: PartitionFieldProperty[] | cdktn.IResolvable;
 }
 export class PartitionSpecPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1913,11 +1913,11 @@ export class PartitionSpecPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // partition_fields - computed: true, optional: true, required: false
-    private _partitionFields = new PartitionFieldsPropertyList(this, "partition_fields", false);
+    private _partitionFields = new PartitionFieldPropertyList(this, "partition_fields", false);
     public get partitionFields() {
         return this._partitionFields;
     }
-    public putPartitionFields(value: PartitionFieldsProperty[] | cdktn.IResolvable) {
+    public putPartitionFields(value: PartitionFieldProperty[] | cdktn.IResolvable) {
         this._partitionFields.internalValue = value;
     }
     public resetPartitionFields() {
@@ -1928,7 +1928,7 @@ export class PartitionSpecPropertyOutputReference extends cdktn.ComplexObject {
         return this._partitionFields.internalValue;
     }
 }
-export interface S3TablesConfigurationListProperty {
+export interface S3TableConfigurationProperty {
     /**
     * The compression algorithm applied to objects delivered to the S3 Tables destination.
     *
@@ -1960,7 +1960,7 @@ export interface S3TablesConfigurationListProperty {
     */
     readonly tableName?: string;
 }
-export class S3TablesConfigurationListPropertyOutputReference extends cdktn.ComplexObject {
+export class S3TableConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1974,7 +1974,7 @@ export class S3TablesConfigurationListPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): S3TablesConfigurationListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3TableConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2003,7 +2003,7 @@ export class S3TablesConfigurationListPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3TablesConfigurationListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3TableConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2109,8 +2109,8 @@ export class S3TablesConfigurationListPropertyOutputReference extends cdktn.Comp
     }
 }
 
-export class S3TablesConfigurationListPropertyList extends cdktn.ComplexList {
-    public internalValue? : S3TablesConfigurationListProperty[] | cdktn.IResolvable
+export class S3TableConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : S3TableConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2124,8 +2124,8 @@ export class S3TablesConfigurationListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): S3TablesConfigurationListPropertyOutputReference {
-        return new S3TablesConfigurationListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): S3TableConfigurationPropertyOutputReference {
+        return new S3TableConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface S3TablesDestinationConfigurationProperty {
@@ -2146,7 +2146,7 @@ export interface S3TablesDestinationConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesis_channel#s3_tables_configuration_list CcChannel#s3_tables_configuration_list}
     */
-    readonly s3TablesConfigurationList?: S3TablesConfigurationListProperty[] | cdktn.IResolvable;
+    readonly s3TablesConfigurationList?: S3TableConfigurationProperty[] | cdktn.IResolvable;
 }
 export class S3TablesDestinationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2235,11 +2235,11 @@ export class S3TablesDestinationConfigurationPropertyOutputReference extends cdk
     }
 
     // s3_tables_configuration_list - computed: true, optional: true, required: false
-    private _s3TablesConfigurationList = new S3TablesConfigurationListPropertyList(this, "s3_tables_configuration_list", false);
+    private _s3TablesConfigurationList = new S3TableConfigurationPropertyList(this, "s3_tables_configuration_list", false);
     public get s3TablesConfigurationList() {
         return this._s3TablesConfigurationList;
     }
-    public putS3TablesConfigurationList(value: S3TablesConfigurationListProperty[] | cdktn.IResolvable) {
+    public putS3TablesConfigurationList(value: S3TableConfigurationProperty[] | cdktn.IResolvable) {
         this._s3TablesConfigurationList.internalValue = value;
     }
     public resetS3TablesConfigurationList() {
@@ -2341,7 +2341,7 @@ export class RecordConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return this._recordFormatType;
     }
 }
-export interface StreamConfigurationListProperty {
+export interface StreamConfigurationProperty {
     /**
     * The configuration that describes how records on the source stream are encoded.
     *
@@ -2355,7 +2355,7 @@ export interface StreamConfigurationListProperty {
     */
     readonly streamArn: string;
 }
-export class StreamConfigurationListPropertyOutputReference extends cdktn.ComplexObject {
+export class StreamConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2369,7 +2369,7 @@ export class StreamConfigurationListPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): StreamConfigurationListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StreamConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2386,7 +2386,7 @@ export class StreamConfigurationListPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: StreamConfigurationListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StreamConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2432,8 +2432,8 @@ export class StreamConfigurationListPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class StreamConfigurationListPropertyList extends cdktn.ComplexList {
-    public internalValue? : StreamConfigurationListProperty[] | cdktn.IResolvable
+export class StreamConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : StreamConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2447,11 +2447,11 @@ export class StreamConfigurationListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): StreamConfigurationListPropertyOutputReference {
-        return new StreamConfigurationListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): StreamConfigurationPropertyOutputReference {
+        return new StreamConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
@@ -2465,7 +2465,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2479,7 +2479,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2496,7 +2496,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2548,8 +2548,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2563,8 +2563,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

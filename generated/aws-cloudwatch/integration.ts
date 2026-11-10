@@ -11,7 +11,7 @@ export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_integration#credential CcIntegration#credential}
     */
-    readonly credential?: CcIntegration.CredentialProperty;
+    readonly credential?: CcIntegration.IntegrationCredentialProperty;
     /**
     * Type-specific configuration attributes (max 50 entries). EXTERNAL_AGENT requires 'catalogId'. On update, supplied attributes merge into the existing map; omitting a key does not remove it.
     *
@@ -41,7 +41,7 @@ export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_integration#tags CcIntegration#tags}
     */
-    readonly tags?: CcIntegration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcIntegration.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -112,11 +112,11 @@ export class CcIntegration extends cdktn.TerraformResource {
     }
 
     // credential - computed: true, optional: true, required: false
-    private _credential = new CcIntegration.CredentialPropertyOutputReference(this, "credential");
+    private _credential = new CcIntegration.IntegrationCredentialPropertyOutputReference(this, "credential");
     public get credential() {
         return this._credential;
     }
-    public putCredential(value: CcIntegration.CredentialProperty) {
+    public putCredential(value: CcIntegration.IntegrationCredentialProperty) {
         this._credential.internalValue = value;
     }
     public resetCredential() {
@@ -206,11 +206,11 @@ export class CcIntegration extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcIntegration.TagsPropertyList(this, "tags", true);
+    private _tags = new CcIntegration.TagsItemsPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcIntegration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcIntegration.TagsItemsProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -232,22 +232,22 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            credential: ccIntegrationCredentialPropertyToTerraform(this._credential.internalValue),
+            credential: ccIntegrationIntegrationCredentialPropertyToTerraform(this._credential.internalValue),
             integration_attributes: cdktn.hashMapper(cdktn.stringToTerraform)(this._integrationAttributes),
             integration_type: cdktn.stringToTerraform(this._integrationType),
             name: cdktn.stringToTerraform(this._name),
             role_arn: cdktn.stringToTerraform(this._roleArn),
-            tags: cdktn.listMapper(ccIntegrationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccIntegrationTagsItemsPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             credential: {
-                value: ccIntegrationCredentialPropertyToHclTerraform(this._credential.internalValue),
+                value: ccIntegrationIntegrationCredentialPropertyToHclTerraform(this._credential.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcIntegration.CredentialProperty",
+                storageClassType: "CcIntegration.IntegrationCredentialProperty",
             },
             integration_attributes: {
                 value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(this._integrationAttributes),
@@ -274,10 +274,10 @@ export class CcIntegration extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccIntegrationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccIntegrationTagsItemsPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcIntegration.TagsPropertyList",
+                storageClassType: "CcIntegration.TagsItemsPropertyList",
             },
         };
 
@@ -316,7 +316,7 @@ export function ccIntegrationApiKeyCredentialPropertyToHclTerraform(struct?: CcI
 }
 
 
-export function ccIntegrationCredentialPropertyToTerraform(struct?: CcIntegration.CredentialProperty | cdktn.IResolvable): any {
+export function ccIntegrationIntegrationCredentialPropertyToTerraform(struct?: CcIntegration.IntegrationCredentialProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -327,7 +327,7 @@ export function ccIntegrationCredentialPropertyToTerraform(struct?: CcIntegratio
 }
 
 
-export function ccIntegrationCredentialPropertyToHclTerraform(struct?: CcIntegration.CredentialProperty | cdktn.IResolvable): any {
+export function ccIntegrationIntegrationCredentialPropertyToHclTerraform(struct?: CcIntegration.IntegrationCredentialProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -346,7 +346,7 @@ export function ccIntegrationCredentialPropertyToHclTerraform(struct?: CcIntegra
 }
 
 
-export function ccIntegrationTagsPropertyToTerraform(struct?: CcIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccIntegrationTagsItemsPropertyToTerraform(struct?: CcIntegration.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -358,7 +358,7 @@ export function ccIntegrationTagsPropertyToTerraform(struct?: CcIntegration.Tags
 }
 
 
-export function ccIntegrationTagsPropertyToHclTerraform(struct?: CcIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccIntegrationTagsItemsPropertyToHclTerraform(struct?: CcIntegration.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -448,7 +448,7 @@ export class ApiKeyCredentialPropertyOutputReference extends cdktn.ComplexObject
         return this._apiKeyValue;
     }
 }
-export interface CredentialProperty {
+export interface IntegrationCredentialProperty {
     /**
     * API-key credential material that can be rotated in place on update.
     *
@@ -456,7 +456,7 @@ export interface CredentialProperty {
     */
     readonly apiKeyCredential?: ApiKeyCredentialProperty;
 }
-export class CredentialPropertyOutputReference extends cdktn.ComplexObject {
+export class IntegrationCredentialPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -468,7 +468,7 @@ export class CredentialPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CredentialProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): IntegrationCredentialProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -481,7 +481,7 @@ export class CredentialPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CredentialProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: IntegrationCredentialProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -514,7 +514,7 @@ export class CredentialPropertyOutputReference extends cdktn.ComplexObject {
         return this._apiKeyCredential.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagsItemsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_integration#key CcIntegration#key}
     */
@@ -524,7 +524,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -538,7 +538,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -555,7 +555,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -607,8 +607,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -622,8 +622,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagsItemsPropertyOutputReference {
+        return new TagsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

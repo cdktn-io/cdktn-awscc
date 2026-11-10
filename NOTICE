@@ -38,7 +38,7 @@ Copyright 2018-2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
 Licensed under the Apache License, Version 2.0.
 
 Vendored from https://github.com/aws/aws-cdk at commit `a9e6639df5ed1cbed0f247d3d18bc3db1eaf5ee1`
-(scope-map.json refreshed separately from `main` at `6808bb7e04d64a903a73ad56a7879c75019a5908` —
+(scope-map.json taken separately from tag `v2.275.0` at `de532360ea9203cfe43029d3f33083932576fba5` —
 see tools/awscc2cdk/src/vendored/VENDORED.md for why):
 
 * `tools/awscc2cdk/src/vendored/spec2cdk/` — `naming/conventions.ts`, `module-topology.ts`,

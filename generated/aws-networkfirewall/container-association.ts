@@ -17,7 +17,7 @@ export interface CcContainerAssociationProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_container_association#container_monitoring_configurations CcContainerAssociation#container_monitoring_configurations}
     */
-    readonly containerMonitoringConfigurations: CcContainerAssociation.ContainerMonitoringConfigurationsProperty[] | cdktn.IResolvable;
+    readonly containerMonitoringConfigurations: CcContainerAssociation.ContainerMonitoringConfigurationProperty[] | cdktn.IResolvable;
     /**
     * A description of the container association.
     *
@@ -29,7 +29,7 @@ export interface CcContainerAssociationProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_container_association#tags CcContainerAssociation#tags}
     */
-    readonly tags?: CcContainerAssociation.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcContainerAssociation.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of containers to monitor. You can't change the container type after creation.
     *
@@ -118,11 +118,11 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
     }
 
     // container_monitoring_configurations - computed: false, optional: false, required: true
-    private _containerMonitoringConfigurations = new CcContainerAssociation.ContainerMonitoringConfigurationsPropertyList(this, "container_monitoring_configurations", true);
+    private _containerMonitoringConfigurations = new CcContainerAssociation.ContainerMonitoringConfigurationPropertyList(this, "container_monitoring_configurations", true);
     public get containerMonitoringConfigurations() {
         return this._containerMonitoringConfigurations;
     }
-    public putContainerMonitoringConfigurations(value: CcContainerAssociation.ContainerMonitoringConfigurationsProperty[] | cdktn.IResolvable) {
+    public putContainerMonitoringConfigurations(value: CcContainerAssociation.ContainerMonitoringConfigurationProperty[] | cdktn.IResolvable) {
         this._containerMonitoringConfigurations.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -162,11 +162,11 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcContainerAssociation.TagsPropertyList(this, "tags", true);
+    private _tags = new CcContainerAssociation.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcContainerAssociation.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcContainerAssociation.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -197,9 +197,9 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             container_association_name: cdktn.stringToTerraform(this._containerAssociationName),
-            container_monitoring_configurations: cdktn.listMapper(ccContainerAssociationContainerMonitoringConfigurationsPropertyToTerraform, false)(this._containerMonitoringConfigurations.internalValue),
+            container_monitoring_configurations: cdktn.listMapper(ccContainerAssociationContainerMonitoringConfigurationPropertyToTerraform, false)(this._containerMonitoringConfigurations.internalValue),
             description: cdktn.stringToTerraform(this._description),
-            tags: cdktn.listMapper(ccContainerAssociationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccContainerAssociationTagPropertyToTerraform, false)(this._tags.internalValue),
             type: cdktn.stringToTerraform(this._type),
         };
     }
@@ -213,10 +213,10 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             container_monitoring_configurations: {
-                value: cdktn.listMapperHcl(ccContainerAssociationContainerMonitoringConfigurationsPropertyToHclTerraform, false)(this._containerMonitoringConfigurations.internalValue),
+                value: cdktn.listMapperHcl(ccContainerAssociationContainerMonitoringConfigurationPropertyToHclTerraform, false)(this._containerMonitoringConfigurations.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcContainerAssociation.ContainerMonitoringConfigurationsPropertyList",
+                storageClassType: "CcContainerAssociation.ContainerMonitoringConfigurationPropertyList",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -225,10 +225,10 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccContainerAssociationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccContainerAssociationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcContainerAssociation.TagsPropertyList",
+                storageClassType: "CcContainerAssociation.TagPropertyList",
             },
             type: {
                 value: cdktn.stringToHclTerraform(this._type),
@@ -243,7 +243,7 @@ export class CcContainerAssociation extends cdktn.TerraformResource {
     }
 }
 
-export function ccContainerAssociationAttributeFiltersPropertyToTerraform(struct?: CcContainerAssociation.AttributeFiltersProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationContainerAttributePropertyToTerraform(struct?: CcContainerAssociation.ContainerAttributeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -255,7 +255,7 @@ export function ccContainerAssociationAttributeFiltersPropertyToTerraform(struct
 }
 
 
-export function ccContainerAssociationAttributeFiltersPropertyToHclTerraform(struct?: CcContainerAssociation.AttributeFiltersProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationContainerAttributePropertyToHclTerraform(struct?: CcContainerAssociation.ContainerAttributeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -280,29 +280,29 @@ export function ccContainerAssociationAttributeFiltersPropertyToHclTerraform(str
 }
 
 
-export function ccContainerAssociationContainerMonitoringConfigurationsPropertyToTerraform(struct?: CcContainerAssociation.ContainerMonitoringConfigurationsProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationContainerMonitoringConfigurationPropertyToTerraform(struct?: CcContainerAssociation.ContainerMonitoringConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        attribute_filters: cdktn.listMapper(ccContainerAssociationAttributeFiltersPropertyToTerraform, false)(struct!.attributeFilters),
+        attribute_filters: cdktn.listMapper(ccContainerAssociationContainerAttributePropertyToTerraform, false)(struct!.attributeFilters),
         cluster_arn: cdktn.stringToTerraform(struct!.clusterArn),
     }
 }
 
 
-export function ccContainerAssociationContainerMonitoringConfigurationsPropertyToHclTerraform(struct?: CcContainerAssociation.ContainerMonitoringConfigurationsProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationContainerMonitoringConfigurationPropertyToHclTerraform(struct?: CcContainerAssociation.ContainerMonitoringConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         attribute_filters: {
-            value: cdktn.listMapperHcl(ccContainerAssociationAttributeFiltersPropertyToHclTerraform, false)(struct!.attributeFilters),
+            value: cdktn.listMapperHcl(ccContainerAssociationContainerAttributePropertyToHclTerraform, false)(struct!.attributeFilters),
             isBlock: true,
             type: "set",
-            storageClassType: "AttributeFiltersPropertyList",
+            storageClassType: "ContainerAttributePropertyList",
         },
         cluster_arn: {
             value: cdktn.stringToHclTerraform(struct!.clusterArn),
@@ -317,7 +317,7 @@ export function ccContainerAssociationContainerMonitoringConfigurationsPropertyT
 }
 
 
-export function ccContainerAssociationTagsPropertyToTerraform(struct?: CcContainerAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationTagPropertyToTerraform(struct?: CcContainerAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -329,7 +329,7 @@ export function ccContainerAssociationTagsPropertyToTerraform(struct?: CcContain
 }
 
 
-export function ccContainerAssociationTagsPropertyToHclTerraform(struct?: CcContainerAssociation.TagsProperty | cdktn.IResolvable): any {
+export function ccContainerAssociationTagPropertyToHclTerraform(struct?: CcContainerAssociation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -355,7 +355,7 @@ export function ccContainerAssociationTagsPropertyToHclTerraform(struct?: CcCont
 
 
 export namespace CcContainerAssociation {
-export interface AttributeFiltersProperty {
+export interface ContainerAttributeProperty {
     /**
     * The attribute key to filter on.
     *
@@ -369,7 +369,7 @@ export interface AttributeFiltersProperty {
     */
     readonly value?: string;
 }
-export class AttributeFiltersPropertyOutputReference extends cdktn.ComplexObject {
+export class ContainerAttributePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -383,7 +383,7 @@ export class AttributeFiltersPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AttributeFiltersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContainerAttributeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -400,7 +400,7 @@ export class AttributeFiltersPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AttributeFiltersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContainerAttributeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -452,8 +452,8 @@ export class AttributeFiltersPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class AttributeFiltersPropertyList extends cdktn.ComplexList {
-    public internalValue? : AttributeFiltersProperty[] | cdktn.IResolvable
+export class ContainerAttributePropertyList extends cdktn.ComplexList {
+    public internalValue? : ContainerAttributeProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -467,17 +467,17 @@ export class AttributeFiltersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AttributeFiltersPropertyOutputReference {
-        return new AttributeFiltersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ContainerAttributePropertyOutputReference {
+        return new ContainerAttributePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ContainerMonitoringConfigurationsProperty {
+export interface ContainerMonitoringConfigurationProperty {
     /**
     * Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_container_association#attribute_filters CcContainerAssociation#attribute_filters}
     */
-    readonly attributeFilters?: AttributeFiltersProperty[] | cdktn.IResolvable;
+    readonly attributeFilters?: ContainerAttributeProperty[] | cdktn.IResolvable;
     /**
     * The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
     *
@@ -485,7 +485,7 @@ export interface ContainerMonitoringConfigurationsProperty {
     */
     readonly clusterArn: string;
 }
-export class ContainerMonitoringConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class ContainerMonitoringConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -499,7 +499,7 @@ export class ContainerMonitoringConfigurationsPropertyOutputReference extends cd
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ContainerMonitoringConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContainerMonitoringConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -516,7 +516,7 @@ export class ContainerMonitoringConfigurationsPropertyOutputReference extends cd
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ContainerMonitoringConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContainerMonitoringConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -536,11 +536,11 @@ export class ContainerMonitoringConfigurationsPropertyOutputReference extends cd
     }
 
     // attribute_filters - computed: true, optional: true, required: false
-    private _attributeFilters = new AttributeFiltersPropertyList(this, "attribute_filters", true);
+    private _attributeFilters = new ContainerAttributePropertyList(this, "attribute_filters", true);
     public get attributeFilters() {
         return this._attributeFilters;
     }
-    public putAttributeFilters(value: AttributeFiltersProperty[] | cdktn.IResolvable) {
+    public putAttributeFilters(value: ContainerAttributeProperty[] | cdktn.IResolvable) {
         this._attributeFilters.internalValue = value;
     }
     public resetAttributeFilters() {
@@ -565,8 +565,8 @@ export class ContainerMonitoringConfigurationsPropertyOutputReference extends cd
     }
 }
 
-export class ContainerMonitoringConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ContainerMonitoringConfigurationsProperty[] | cdktn.IResolvable
+export class ContainerMonitoringConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : ContainerMonitoringConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -580,11 +580,11 @@ export class ContainerMonitoringConfigurationsPropertyList extends cdktn.Complex
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ContainerMonitoringConfigurationsPropertyOutputReference {
-        return new ContainerMonitoringConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ContainerMonitoringConfigurationPropertyOutputReference {
+        return new ContainerMonitoringConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The part of the key:value pair that defines a tag. Tag keys are case-sensitive.
     *
@@ -598,7 +598,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -612,7 +612,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -629,7 +629,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -681,8 +681,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -696,8 +696,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

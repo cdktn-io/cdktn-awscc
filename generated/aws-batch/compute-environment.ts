@@ -1162,7 +1162,7 @@ export function ccComputeEnvironmentEcsSettingsPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccComputeEnvironmentAccessEntryPropertyToTerraform(struct?: CcComputeEnvironment.AccessEntryProperty | cdktn.IResolvable): any {
+export function ccComputeEnvironmentEksAccessEntryPropertyToTerraform(struct?: CcComputeEnvironment.EksAccessEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1173,7 +1173,7 @@ export function ccComputeEnvironmentAccessEntryPropertyToTerraform(struct?: CcCo
 }
 
 
-export function ccComputeEnvironmentAccessEntryPropertyToHclTerraform(struct?: CcComputeEnvironment.AccessEntryProperty | cdktn.IResolvable): any {
+export function ccComputeEnvironmentEksAccessEntryPropertyToHclTerraform(struct?: CcComputeEnvironment.EksAccessEntryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1198,7 +1198,7 @@ export function ccComputeEnvironmentEksConfigurationPropertyToTerraform(struct?:
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        access_entry: ccComputeEnvironmentAccessEntryPropertyToTerraform(struct!.accessEntry),
+        access_entry: ccComputeEnvironmentEksAccessEntryPropertyToTerraform(struct!.accessEntry),
         eks_cluster_arn: cdktn.stringToTerraform(struct!.eksClusterArn),
         kubernetes_namespace: cdktn.stringToTerraform(struct!.kubernetesNamespace),
     }
@@ -1212,10 +1212,10 @@ export function ccComputeEnvironmentEksConfigurationPropertyToHclTerraform(struc
     }
     const attrs = {
         access_entry: {
-            value: ccComputeEnvironmentAccessEntryPropertyToHclTerraform(struct!.accessEntry),
+            value: ccComputeEnvironmentEksAccessEntryPropertyToHclTerraform(struct!.accessEntry),
             isBlock: true,
             type: "struct",
-            storageClassType: "AccessEntryProperty",
+            storageClassType: "EksAccessEntryProperty",
         },
         eks_cluster_arn: {
             value: cdktn.stringToHclTerraform(struct!.eksClusterArn),
@@ -3390,7 +3390,7 @@ export class EcsSettingsPropertyOutputReference extends cdktn.ComplexObject {
         return this._containerInsights;
     }
 }
-export interface AccessEntryProperty {
+export interface EksAccessEntryProperty {
     /**
     * The desired state of the EKS access entry managed by AWS Batch. When omitted, AWS Batch applies INHERIT_FROM_CLUSTER.
     *
@@ -3398,7 +3398,7 @@ export interface AccessEntryProperty {
     */
     readonly desiredState?: string;
 }
-export class AccessEntryPropertyOutputReference extends cdktn.ComplexObject {
+export class EksAccessEntryPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3410,7 +3410,7 @@ export class AccessEntryPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AccessEntryProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksAccessEntryProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3423,7 +3423,7 @@ export class AccessEntryPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AccessEntryProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksAccessEntryProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3467,7 +3467,7 @@ export interface EksConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_compute_environment#access_entry CcComputeEnvironment#access_entry}
     */
-    readonly accessEntry?: AccessEntryProperty;
+    readonly accessEntry?: EksAccessEntryProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_compute_environment#eks_cluster_arn CcComputeEnvironment#eks_cluster_arn}
     */
@@ -3532,11 +3532,11 @@ export class EksConfigurationPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // access_entry - computed: true, optional: true, required: false
-    private _accessEntry = new AccessEntryPropertyOutputReference(this, "access_entry");
+    private _accessEntry = new EksAccessEntryPropertyOutputReference(this, "access_entry");
     public get accessEntry() {
         return this._accessEntry;
     }
-    public putAccessEntry(value: AccessEntryProperty) {
+    public putAccessEntry(value: EksAccessEntryProperty) {
         this._accessEntry.internalValue = value;
     }
     public resetAccessEntry() {

@@ -501,7 +501,7 @@ export function ccEC2FleetFleetLaunchTemplateSpecificationRequestPropertyToHclTe
 }
 
 
-export function ccEC2FleetStandbyAvailabilityZonesPropertyToTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZonesProperty | cdktn.IResolvable): any {
+export function ccEC2FleetStandbyAvailabilityZonePropertyToTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZoneProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -513,7 +513,7 @@ export function ccEC2FleetStandbyAvailabilityZonesPropertyToTerraform(struct?: C
 }
 
 
-export function ccEC2FleetStandbyAvailabilityZonesPropertyToHclTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZonesProperty | cdktn.IResolvable): any {
+export function ccEC2FleetStandbyAvailabilityZonePropertyToHclTerraform(struct?: CcEC2Fleet.StandbyAvailabilityZoneProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -545,7 +545,7 @@ export function ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToTerraform(
     }
     return {
         configuration_type: cdktn.stringToTerraform(struct!.configurationType),
-        standby_availability_zones: cdktn.listMapper(ccEC2FleetStandbyAvailabilityZonesPropertyToTerraform, false)(struct!.standbyAvailabilityZones),
+        standby_availability_zones: cdktn.listMapper(ccEC2FleetStandbyAvailabilityZonePropertyToTerraform, false)(struct!.standbyAvailabilityZones),
     }
 }
 
@@ -563,10 +563,10 @@ export function ccEC2FleetMultiAvailabilityZoneConfigurationPropertyToHclTerrafo
             storageClassType: "string",
         },
         standby_availability_zones: {
-            value: cdktn.listMapperHcl(ccEC2FleetStandbyAvailabilityZonesPropertyToHclTerraform, false)(struct!.standbyAvailabilityZones),
+            value: cdktn.listMapperHcl(ccEC2FleetStandbyAvailabilityZonePropertyToHclTerraform, false)(struct!.standbyAvailabilityZones),
             isBlock: true,
             type: "list",
-            storageClassType: "StandbyAvailabilityZonesPropertyList",
+            storageClassType: "StandbyAvailabilityZonePropertyList",
         },
     };
 
@@ -1934,7 +1934,7 @@ export function ccEC2FleetOnDemandOptionsRequestPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccEC2FleetCapacityReservationTargetPropertyToTerraform(struct?: CcEC2Fleet.CapacityReservationTargetProperty | cdktn.IResolvable): any {
+export function ccEC2FleetCapacityReservationTargetRequestPropertyToTerraform(struct?: CcEC2Fleet.CapacityReservationTargetRequestProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1946,7 +1946,7 @@ export function ccEC2FleetCapacityReservationTargetPropertyToTerraform(struct?: 
 }
 
 
-export function ccEC2FleetCapacityReservationTargetPropertyToHclTerraform(struct?: CcEC2Fleet.CapacityReservationTargetProperty | cdktn.IResolvable): any {
+export function ccEC2FleetCapacityReservationTargetRequestPropertyToHclTerraform(struct?: CcEC2Fleet.CapacityReservationTargetRequestProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1971,7 +1971,7 @@ export function ccEC2FleetCapacityReservationTargetPropertyToHclTerraform(struct
 }
 
 
-export function ccEC2FleetReservedCapacityFallbackOptionsPropertyToTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsProperty | cdktn.IResolvable): any {
+export function ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1982,7 +1982,7 @@ export function ccEC2FleetReservedCapacityFallbackOptionsPropertyToTerraform(str
 }
 
 
-export function ccEC2FleetReservedCapacityFallbackOptionsPropertyToHclTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsProperty | cdktn.IResolvable): any {
+export function ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToHclTerraform(struct?: CcEC2Fleet.ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2008,9 +2008,9 @@ export function ccEC2FleetReservedCapacityOptionsRequestPropertyToTerraform(stru
     }
     return {
         allocation_strategy: cdktn.stringToTerraform(struct!.allocationStrategy),
-        capacity_reservation_target: ccEC2FleetCapacityReservationTargetPropertyToTerraform(struct!.capacityReservationTarget),
+        capacity_reservation_target: ccEC2FleetCapacityReservationTargetRequestPropertyToTerraform(struct!.capacityReservationTarget),
         reservation_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.reservationTypes),
-        reserved_capacity_fallback_options: ccEC2FleetReservedCapacityFallbackOptionsPropertyToTerraform(struct!.reservedCapacityFallbackOptions),
+        reserved_capacity_fallback_options: ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToTerraform(struct!.reservedCapacityFallbackOptions),
     }
 }
 
@@ -2028,10 +2028,10 @@ export function ccEC2FleetReservedCapacityOptionsRequestPropertyToHclTerraform(s
             storageClassType: "string",
         },
         capacity_reservation_target: {
-            value: ccEC2FleetCapacityReservationTargetPropertyToHclTerraform(struct!.capacityReservationTarget),
+            value: ccEC2FleetCapacityReservationTargetRequestPropertyToHclTerraform(struct!.capacityReservationTarget),
             isBlock: true,
             type: "struct",
-            storageClassType: "CapacityReservationTargetProperty",
+            storageClassType: "CapacityReservationTargetRequestProperty",
         },
         reservation_types: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.reservationTypes),
@@ -2040,10 +2040,10 @@ export function ccEC2FleetReservedCapacityOptionsRequestPropertyToHclTerraform(s
             storageClassType: "stringList",
         },
         reserved_capacity_fallback_options: {
-            value: ccEC2FleetReservedCapacityFallbackOptionsPropertyToHclTerraform(struct!.reservedCapacityFallbackOptions),
+            value: ccEC2FleetReservedCapacityFallbackOptionsRequestPropertyToHclTerraform(struct!.reservedCapacityFallbackOptions),
             isBlock: true,
             type: "struct",
-            storageClassType: "ReservedCapacityFallbackOptionsProperty",
+            storageClassType: "ReservedCapacityFallbackOptionsRequestProperty",
         },
     };
 
@@ -2473,7 +2473,7 @@ export class FleetLaunchTemplateSpecificationRequestPropertyOutputReference exte
         return this._version;
     }
 }
-export interface StandbyAvailabilityZonesProperty {
+export interface StandbyAvailabilityZoneProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#availability_zone CcEC2Fleet#availability_zone}
     */
@@ -2483,7 +2483,7 @@ export interface StandbyAvailabilityZonesProperty {
     */
     readonly availabilityZoneId?: string;
 }
-export class StandbyAvailabilityZonesPropertyOutputReference extends cdktn.ComplexObject {
+export class StandbyAvailabilityZonePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2497,7 +2497,7 @@ export class StandbyAvailabilityZonesPropertyOutputReference extends cdktn.Compl
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): StandbyAvailabilityZonesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StandbyAvailabilityZoneProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2514,7 +2514,7 @@ export class StandbyAvailabilityZonesPropertyOutputReference extends cdktn.Compl
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: StandbyAvailabilityZonesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StandbyAvailabilityZoneProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2566,8 +2566,8 @@ export class StandbyAvailabilityZonesPropertyOutputReference extends cdktn.Compl
     }
 }
 
-export class StandbyAvailabilityZonesPropertyList extends cdktn.ComplexList {
-    public internalValue? : StandbyAvailabilityZonesProperty[] | cdktn.IResolvable
+export class StandbyAvailabilityZonePropertyList extends cdktn.ComplexList {
+    public internalValue? : StandbyAvailabilityZoneProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2581,8 +2581,8 @@ export class StandbyAvailabilityZonesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): StandbyAvailabilityZonesPropertyOutputReference {
-        return new StandbyAvailabilityZonesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): StandbyAvailabilityZonePropertyOutputReference {
+        return new StandbyAvailabilityZonePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface MultiAvailabilityZoneConfigurationProperty {
@@ -2593,7 +2593,7 @@ export interface MultiAvailabilityZoneConfigurationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#standby_availability_zones CcEC2Fleet#standby_availability_zones}
     */
-    readonly standbyAvailabilityZones?: StandbyAvailabilityZonesProperty[] | cdktn.IResolvable;
+    readonly standbyAvailabilityZones?: StandbyAvailabilityZoneProperty[] | cdktn.IResolvable;
 }
 export class MultiAvailabilityZoneConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2660,11 +2660,11 @@ export class MultiAvailabilityZoneConfigurationPropertyOutputReference extends c
     }
 
     // standby_availability_zones - computed: true, optional: true, required: false
-    private _standbyAvailabilityZones = new StandbyAvailabilityZonesPropertyList(this, "standby_availability_zones", false);
+    private _standbyAvailabilityZones = new StandbyAvailabilityZonePropertyList(this, "standby_availability_zones", false);
     public get standbyAvailabilityZones() {
         return this._standbyAvailabilityZones;
     }
-    public putStandbyAvailabilityZones(value: StandbyAvailabilityZonesProperty[] | cdktn.IResolvable) {
+    public putStandbyAvailabilityZones(value: StandbyAvailabilityZoneProperty[] | cdktn.IResolvable) {
         this._standbyAvailabilityZones.internalValue = value;
     }
     public resetStandbyAvailabilityZones() {
@@ -6691,7 +6691,7 @@ export class OnDemandOptionsRequestPropertyOutputReference extends cdktn.Complex
         return this._singleInstanceType;
     }
 }
-export interface CapacityReservationTargetProperty {
+export interface CapacityReservationTargetRequestProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#capacity_reservation_ids CcEC2Fleet#capacity_reservation_ids}
     */
@@ -6701,7 +6701,7 @@ export interface CapacityReservationTargetProperty {
     */
     readonly capacityReservationResourceGroupArns?: string[];
 }
-export class CapacityReservationTargetPropertyOutputReference extends cdktn.ComplexObject {
+export class CapacityReservationTargetRequestPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6713,7 +6713,7 @@ export class CapacityReservationTargetPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CapacityReservationTargetProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CapacityReservationTargetRequestProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6730,7 +6730,7 @@ export class CapacityReservationTargetPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CapacityReservationTargetProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CapacityReservationTargetRequestProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6781,13 +6781,13 @@ export class CapacityReservationTargetPropertyOutputReference extends cdktn.Comp
         return this._capacityReservationResourceGroupArns;
     }
 }
-export interface ReservedCapacityFallbackOptionsProperty {
+export interface ReservedCapacityFallbackOptionsRequestProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#market_types CcEC2Fleet#market_types}
     */
     readonly marketTypes?: string[];
 }
-export class ReservedCapacityFallbackOptionsPropertyOutputReference extends cdktn.ComplexObject {
+export class ReservedCapacityFallbackOptionsRequestPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6799,7 +6799,7 @@ export class ReservedCapacityFallbackOptionsPropertyOutputReference extends cdkt
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ReservedCapacityFallbackOptionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6812,7 +6812,7 @@ export class ReservedCapacityFallbackOptionsPropertyOutputReference extends cdkt
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ReservedCapacityFallbackOptionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ReservedCapacityFallbackOptionsRequestProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6853,7 +6853,7 @@ export interface ReservedCapacityOptionsRequestProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#capacity_reservation_target CcEC2Fleet#capacity_reservation_target}
     */
-    readonly capacityReservationTarget?: CapacityReservationTargetProperty;
+    readonly capacityReservationTarget?: CapacityReservationTargetRequestProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#reservation_types CcEC2Fleet#reservation_types}
     */
@@ -6861,7 +6861,7 @@ export interface ReservedCapacityOptionsRequestProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#reserved_capacity_fallback_options CcEC2Fleet#reserved_capacity_fallback_options}
     */
-    readonly reservedCapacityFallbackOptions?: ReservedCapacityFallbackOptionsProperty;
+    readonly reservedCapacityFallbackOptions?: ReservedCapacityFallbackOptionsRequestProperty;
 }
 export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -6940,11 +6940,11 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
     }
 
     // capacity_reservation_target - computed: true, optional: true, required: false
-    private _capacityReservationTarget = new CapacityReservationTargetPropertyOutputReference(this, "capacity_reservation_target");
+    private _capacityReservationTarget = new CapacityReservationTargetRequestPropertyOutputReference(this, "capacity_reservation_target");
     public get capacityReservationTarget() {
         return this._capacityReservationTarget;
     }
-    public putCapacityReservationTarget(value: CapacityReservationTargetProperty) {
+    public putCapacityReservationTarget(value: CapacityReservationTargetRequestProperty) {
         this._capacityReservationTarget.internalValue = value;
     }
     public resetCapacityReservationTarget() {
@@ -6972,11 +6972,11 @@ export class ReservedCapacityOptionsRequestPropertyOutputReference extends cdktn
     }
 
     // reserved_capacity_fallback_options - computed: true, optional: true, required: false
-    private _reservedCapacityFallbackOptions = new ReservedCapacityFallbackOptionsPropertyOutputReference(this, "reserved_capacity_fallback_options");
+    private _reservedCapacityFallbackOptions = new ReservedCapacityFallbackOptionsRequestPropertyOutputReference(this, "reserved_capacity_fallback_options");
     public get reservedCapacityFallbackOptions() {
         return this._reservedCapacityFallbackOptions;
     }
-    public putReservedCapacityFallbackOptions(value: ReservedCapacityFallbackOptionsProperty) {
+    public putReservedCapacityFallbackOptions(value: ReservedCapacityFallbackOptionsRequestProperty) {
         this._reservedCapacityFallbackOptions.internalValue = value;
     }
     public resetReservedCapacityFallbackOptions() {

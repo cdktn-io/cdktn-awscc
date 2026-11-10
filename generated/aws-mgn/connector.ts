@@ -17,7 +17,7 @@ export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mgn_connector#ssm_command_config CcConnector#ssm_command_config}
     */
-    readonly ssmCommandConfig?: CcConnector.SsmCommandConfigProperty;
+    readonly ssmCommandConfig?: CcConnector.ConnectorSsmCommandConfigProperty;
     /**
     * The SSM instance ID associated with this connector.
     *
@@ -29,7 +29,7 @@ export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mgn_connector#tags CcConnector#tags}
     */
-    readonly tags?: CcConnector.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -121,11 +121,11 @@ export class CcConnector extends cdktn.TerraformResource {
     }
 
     // ssm_command_config - computed: true, optional: true, required: false
-    private _ssmCommandConfig = new CcConnector.SsmCommandConfigPropertyOutputReference(this, "ssm_command_config");
+    private _ssmCommandConfig = new CcConnector.ConnectorSsmCommandConfigPropertyOutputReference(this, "ssm_command_config");
     public get ssmCommandConfig() {
         return this._ssmCommandConfig;
     }
-    public putSsmCommandConfig(value: CcConnector.SsmCommandConfigProperty) {
+    public putSsmCommandConfig(value: CcConnector.ConnectorSsmCommandConfigProperty) {
         this._ssmCommandConfig.internalValue = value;
     }
     public resetSsmCommandConfig() {
@@ -150,11 +150,11 @@ export class CcConnector extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcConnector.TagsPropertyList(this, "tags", true);
+    private _tags = new CcConnector.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcConnector.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcConnector.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -172,9 +172,9 @@ export class CcConnector extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             name: cdktn.stringToTerraform(this._name),
-            ssm_command_config: ccConnectorSsmCommandConfigPropertyToTerraform(this._ssmCommandConfig.internalValue),
+            ssm_command_config: ccConnectorConnectorSsmCommandConfigPropertyToTerraform(this._ssmCommandConfig.internalValue),
             ssm_instance_id: cdktn.stringToTerraform(this._ssmInstanceId),
-            tags: cdktn.listMapper(ccConnectorTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccConnectorTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -187,10 +187,10 @@ export class CcConnector extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             ssm_command_config: {
-                value: ccConnectorSsmCommandConfigPropertyToHclTerraform(this._ssmCommandConfig.internalValue),
+                value: ccConnectorConnectorSsmCommandConfigPropertyToHclTerraform(this._ssmCommandConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcConnector.SsmCommandConfigProperty",
+                storageClassType: "CcConnector.ConnectorSsmCommandConfigProperty",
             },
             ssm_instance_id: {
                 value: cdktn.stringToHclTerraform(this._ssmInstanceId),
@@ -199,10 +199,10 @@ export class CcConnector extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccConnectorTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccConnectorTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcConnector.TagsPropertyList",
+                storageClassType: "CcConnector.TagPropertyList",
             },
         };
 
@@ -211,7 +211,7 @@ export class CcConnector extends cdktn.TerraformResource {
     }
 }
 
-export function ccConnectorSsmCommandConfigPropertyToTerraform(struct?: CcConnector.SsmCommandConfigProperty | cdktn.IResolvable): any {
+export function ccConnectorConnectorSsmCommandConfigPropertyToTerraform(struct?: CcConnector.ConnectorSsmCommandConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -225,7 +225,7 @@ export function ccConnectorSsmCommandConfigPropertyToTerraform(struct?: CcConnec
 }
 
 
-export function ccConnectorSsmCommandConfigPropertyToHclTerraform(struct?: CcConnector.SsmCommandConfigProperty | cdktn.IResolvable): any {
+export function ccConnectorConnectorSsmCommandConfigPropertyToHclTerraform(struct?: CcConnector.ConnectorSsmCommandConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -262,7 +262,7 @@ export function ccConnectorSsmCommandConfigPropertyToHclTerraform(struct?: CcCon
 }
 
 
-export function ccConnectorTagsPropertyToTerraform(struct?: CcConnector.TagsProperty | cdktn.IResolvable): any {
+export function ccConnectorTagPropertyToTerraform(struct?: CcConnector.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -274,7 +274,7 @@ export function ccConnectorTagsPropertyToTerraform(struct?: CcConnector.TagsProp
 }
 
 
-export function ccConnectorTagsPropertyToHclTerraform(struct?: CcConnector.TagsProperty | cdktn.IResolvable): any {
+export function ccConnectorTagPropertyToHclTerraform(struct?: CcConnector.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -300,7 +300,7 @@ export function ccConnectorTagsPropertyToHclTerraform(struct?: CcConnector.TagsP
 
 
 export namespace CcConnector {
-export interface SsmCommandConfigProperty {
+export interface ConnectorSsmCommandConfigProperty {
     /**
     * The CloudWatch Logs group name for SSM command output.
     *
@@ -326,7 +326,7 @@ export interface SsmCommandConfigProperty {
     */
     readonly s3OutputEnabled?: boolean | cdktn.IResolvable;
 }
-export class SsmCommandConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class ConnectorSsmCommandConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -338,7 +338,7 @@ export class SsmCommandConfigPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SsmCommandConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConnectorSsmCommandConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -363,7 +363,7 @@ export class SsmCommandConfigPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SsmCommandConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConnectorSsmCommandConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -450,7 +450,7 @@ export class SsmCommandConfigPropertyOutputReference extends cdktn.ComplexObject
         return this._s3OutputEnabled;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -464,7 +464,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -478,7 +478,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -495,7 +495,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -547,8 +547,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -562,8 +562,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

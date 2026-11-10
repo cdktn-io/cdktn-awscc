@@ -841,7 +841,7 @@ export function ccRegistryRecordAgentSkillsDefinitionDescriptorPropertyToHclTerr
 }
 
 
-export function ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAguiSourceFromUrlProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordSourceOnlyDescriptorSourceFromUrlPropertyToTerraform(struct?: CcRegistryRecord.SourceOnlyDescriptorSourceFromUrlProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -852,7 +852,7 @@ export function ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToTerraform(
 }
 
 
-export function ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAguiSourceFromUrlProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordSourceOnlyDescriptorSourceFromUrlPropertyToHclTerraform(struct?: CcRegistryRecord.SourceOnlyDescriptorSourceFromUrlProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -871,28 +871,28 @@ export function ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToHclTerrafo
 }
 
 
-export function ccRegistryRecordDescriptorsAguiSourcePropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAguiSourceProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordSourceOnlyDescriptorSourcePropertyToTerraform(struct?: CcRegistryRecord.SourceOnlyDescriptorSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        from_url: ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToTerraform(struct!.fromUrl),
+        from_url: ccRegistryRecordSourceOnlyDescriptorSourceFromUrlPropertyToTerraform(struct!.fromUrl),
     }
 }
 
 
-export function ccRegistryRecordDescriptorsAguiSourcePropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAguiSourceProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordSourceOnlyDescriptorSourcePropertyToHclTerraform(struct?: CcRegistryRecord.SourceOnlyDescriptorSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         from_url: {
-            value: ccRegistryRecordDescriptorsAguiSourceFromUrlPropertyToHclTerraform(struct!.fromUrl),
+            value: ccRegistryRecordSourceOnlyDescriptorSourceFromUrlPropertyToHclTerraform(struct!.fromUrl),
             isBlock: true,
             type: "struct",
-            storageClassType: "DescriptorsAguiSourceFromUrlProperty",
+            storageClassType: "SourceOnlyDescriptorSourceFromUrlProperty",
         },
     };
 
@@ -901,28 +901,28 @@ export function ccRegistryRecordDescriptorsAguiSourcePropertyToHclTerraform(stru
 }
 
 
-export function ccRegistryRecordAguiPropertyToTerraform(struct?: CcRegistryRecord.AguiProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordAgUiDescriptorPropertyToTerraform(struct?: CcRegistryRecord.AgUiDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        source: ccRegistryRecordDescriptorsAguiSourcePropertyToTerraform(struct!.source),
+        source: ccRegistryRecordSourceOnlyDescriptorSourcePropertyToTerraform(struct!.source),
     }
 }
 
 
-export function ccRegistryRecordAguiPropertyToHclTerraform(struct?: CcRegistryRecord.AguiProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordAgUiDescriptorPropertyToHclTerraform(struct?: CcRegistryRecord.AgUiDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         source: {
-            value: ccRegistryRecordDescriptorsAguiSourcePropertyToHclTerraform(struct!.source),
+            value: ccRegistryRecordSourceOnlyDescriptorSourcePropertyToHclTerraform(struct!.source),
             isBlock: true,
             type: "struct",
-            storageClassType: "DescriptorsAguiSourceProperty",
+            storageClassType: "SourceOnlyDescriptorSourceProperty",
         },
     };
 
@@ -1021,7 +1021,7 @@ export function ccRegistryRecordDescriptorsHttpSourcePropertyToHclTerraform(stru
 }
 
 
-export function ccRegistryRecordHttpPropertyToTerraform(struct?: CcRegistryRecord.HttpProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordHttpDescriptorPropertyToTerraform(struct?: CcRegistryRecord.HttpDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1032,7 +1032,7 @@ export function ccRegistryRecordHttpPropertyToTerraform(struct?: CcRegistryRecor
 }
 
 
-export function ccRegistryRecordHttpPropertyToHclTerraform(struct?: CcRegistryRecord.HttpProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordHttpDescriptorPropertyToHclTerraform(struct?: CcRegistryRecord.HttpDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1413,9 +1413,9 @@ export function ccRegistryRecordDescriptorsPropertyToTerraform(struct?: CcRegist
     return {
         a2_a_agent_card: ccRegistryRecordA2aAgentCardDescriptorPropertyToTerraform(struct!.a2AAgentCard),
         agent_skills_definition: ccRegistryRecordAgentSkillsDefinitionDescriptorPropertyToTerraform(struct!.agentSkillsDefinition),
-        agui: ccRegistryRecordAguiPropertyToTerraform(struct!.agui),
+        agui: ccRegistryRecordAgUiDescriptorPropertyToTerraform(struct!.agui),
         custom: ccRegistryRecordCustomDescriptorPropertyToTerraform(struct!.custom),
-        http: ccRegistryRecordHttpPropertyToTerraform(struct!.http),
+        http: ccRegistryRecordHttpDescriptorPropertyToTerraform(struct!.http),
         mcp_server: ccRegistryRecordMcpServerDescriptorPropertyToTerraform(struct!.mcpServer),
     }
 }
@@ -1440,10 +1440,10 @@ export function ccRegistryRecordDescriptorsPropertyToHclTerraform(struct?: CcReg
             storageClassType: "AgentSkillsDefinitionDescriptorProperty",
         },
         agui: {
-            value: ccRegistryRecordAguiPropertyToHclTerraform(struct!.agui),
+            value: ccRegistryRecordAgUiDescriptorPropertyToHclTerraform(struct!.agui),
             isBlock: true,
             type: "struct",
-            storageClassType: "AguiProperty",
+            storageClassType: "AgUiDescriptorProperty",
         },
         custom: {
             value: ccRegistryRecordCustomDescriptorPropertyToHclTerraform(struct!.custom),
@@ -1452,10 +1452,10 @@ export function ccRegistryRecordDescriptorsPropertyToHclTerraform(struct?: CcReg
             storageClassType: "CustomDescriptorProperty",
         },
         http: {
-            value: ccRegistryRecordHttpPropertyToHclTerraform(struct!.http),
+            value: ccRegistryRecordHttpDescriptorPropertyToHclTerraform(struct!.http),
             isBlock: true,
             type: "struct",
-            storageClassType: "HttpProperty",
+            storageClassType: "HttpDescriptorProperty",
         },
         mcp_server: {
             value: ccRegistryRecordMcpServerDescriptorPropertyToHclTerraform(struct!.mcpServer),
@@ -2710,7 +2710,7 @@ export class AgentSkillsDefinitionDescriptorPropertyOutputReference extends cdkt
         return this._dataSchemaVersion;
     }
 }
-export interface DescriptorsAguiSourceFromUrlProperty {
+export interface SourceOnlyDescriptorSourceFromUrlProperty {
     /**
     * URL source for descriptor content.
     *
@@ -2718,7 +2718,7 @@ export interface DescriptorsAguiSourceFromUrlProperty {
     */
     readonly url?: string;
 }
-export class DescriptorsAguiSourceFromUrlPropertyOutputReference extends cdktn.ComplexObject {
+export class SourceOnlyDescriptorSourceFromUrlPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2730,7 +2730,7 @@ export class DescriptorsAguiSourceFromUrlPropertyOutputReference extends cdktn.C
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DescriptorsAguiSourceFromUrlProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SourceOnlyDescriptorSourceFromUrlProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2743,7 +2743,7 @@ export class DescriptorsAguiSourceFromUrlPropertyOutputReference extends cdktn.C
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DescriptorsAguiSourceFromUrlProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SourceOnlyDescriptorSourceFromUrlProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2776,15 +2776,15 @@ export class DescriptorsAguiSourceFromUrlPropertyOutputReference extends cdktn.C
         return this._url;
     }
 }
-export interface DescriptorsAguiSourceProperty {
+export interface SourceOnlyDescriptorSourceProperty {
     /**
     * URL-based source configuration for a source-only descriptor.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
-    readonly fromUrl?: DescriptorsAguiSourceFromUrlProperty;
+    readonly fromUrl?: SourceOnlyDescriptorSourceFromUrlProperty;
 }
-export class DescriptorsAguiSourcePropertyOutputReference extends cdktn.ComplexObject {
+export class SourceOnlyDescriptorSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2796,7 +2796,7 @@ export class DescriptorsAguiSourcePropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DescriptorsAguiSourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SourceOnlyDescriptorSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2809,7 +2809,7 @@ export class DescriptorsAguiSourcePropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DescriptorsAguiSourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SourceOnlyDescriptorSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2827,11 +2827,11 @@ export class DescriptorsAguiSourcePropertyOutputReference extends cdktn.ComplexO
     }
 
     // from_url - computed: true, optional: true, required: false
-    private _fromUrl = new DescriptorsAguiSourceFromUrlPropertyOutputReference(this, "from_url");
+    private _fromUrl = new SourceOnlyDescriptorSourceFromUrlPropertyOutputReference(this, "from_url");
     public get fromUrl() {
         return this._fromUrl;
     }
-    public putFromUrl(value: DescriptorsAguiSourceFromUrlProperty) {
+    public putFromUrl(value: SourceOnlyDescriptorSourceFromUrlProperty) {
         this._fromUrl.internalValue = value;
     }
     public resetFromUrl() {
@@ -2842,15 +2842,15 @@ export class DescriptorsAguiSourcePropertyOutputReference extends cdktn.ComplexO
         return this._fromUrl.internalValue;
     }
 }
-export interface AguiProperty {
+export interface AgUiDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
-    readonly source?: DescriptorsAguiSourceProperty;
+    readonly source?: SourceOnlyDescriptorSourceProperty;
 }
-export class AguiPropertyOutputReference extends cdktn.ComplexObject {
+export class AgUiDescriptorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2862,7 +2862,7 @@ export class AguiPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AguiProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AgUiDescriptorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2875,7 +2875,7 @@ export class AguiPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AguiProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AgUiDescriptorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2893,11 +2893,11 @@ export class AguiPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // source - computed: true, optional: true, required: false
-    private _source = new DescriptorsAguiSourcePropertyOutputReference(this, "source");
+    private _source = new SourceOnlyDescriptorSourcePropertyOutputReference(this, "source");
     public get source() {
         return this._source;
     }
-    public putSource(value: DescriptorsAguiSourceProperty) {
+    public putSource(value: SourceOnlyDescriptorSourceProperty) {
         this._source.internalValue = value;
     }
     public resetSource() {
@@ -3106,7 +3106,7 @@ export class DescriptorsHttpSourcePropertyOutputReference extends cdktn.ComplexO
         return this._fromUrl.internalValue;
     }
 }
-export interface HttpProperty {
+export interface HttpDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
@@ -3114,7 +3114,7 @@ export interface HttpProperty {
     */
     readonly source?: DescriptorsHttpSourceProperty;
 }
-export class HttpPropertyOutputReference extends cdktn.ComplexObject {
+export class HttpDescriptorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3126,7 +3126,7 @@ export class HttpPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HttpProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HttpDescriptorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3139,7 +3139,7 @@ export class HttpPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HttpProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HttpDescriptorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4138,7 +4138,7 @@ export interface DescriptorsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#agui CcRegistryRecord#agui}
     */
-    readonly agui?: AguiProperty;
+    readonly agui?: AgUiDescriptorProperty;
     /**
     * The custom descriptor, populated when the record type is CUSTOM.
     *
@@ -4150,7 +4150,7 @@ export interface DescriptorsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#http CcRegistryRecord#http}
     */
-    readonly http?: HttpProperty;
+    readonly http?: HttpDescriptorProperty;
     /**
     * The MCP server descriptor, populated when the record type is MCP.
     *
@@ -4263,11 +4263,11 @@ export class DescriptorsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // agui - computed: true, optional: true, required: false
-    private _agui = new AguiPropertyOutputReference(this, "agui");
+    private _agui = new AgUiDescriptorPropertyOutputReference(this, "agui");
     public get agui() {
         return this._agui;
     }
-    public putAgui(value: AguiProperty) {
+    public putAgui(value: AgUiDescriptorProperty) {
         this._agui.internalValue = value;
     }
     public resetAgui() {
@@ -4295,11 +4295,11 @@ export class DescriptorsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // http - computed: true, optional: true, required: false
-    private _http = new HttpPropertyOutputReference(this, "http");
+    private _http = new HttpDescriptorPropertyOutputReference(this, "http");
     public get http() {
         return this._http;
     }
-    public putHttp(value: HttpProperty) {
+    public putHttp(value: HttpDescriptorProperty) {
         this._http.internalValue = value;
     }
     public resetHttp() {

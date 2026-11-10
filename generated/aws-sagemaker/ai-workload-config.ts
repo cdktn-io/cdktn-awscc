@@ -5,37 +5,37 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
-export interface CcAiWorkloadConfigProps extends cdktn.TerraformMetaArguments {
+export interface CcAIWorkloadConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the AI workload configuration. The name must be unique within your AWS account in the current AWS Region. Only lowercase letters and digits are accepted: DeleteAIWorkloadConfig lowercases the name before looking it up, so a name containing an uppercase letter produces a configuration that can be created and read but never deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#ai_workload_config_name CcAiWorkloadConfig#ai_workload_config_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#ai_workload_config_name CcAIWorkloadConfig#ai_workload_config_name}
     */
     readonly aiWorkloadConfigName: string;
     /**
     * The benchmark tool configuration and workload specification.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#ai_workload_configs CcAiWorkloadConfig#ai_workload_configs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#ai_workload_configs CcAIWorkloadConfig#ai_workload_configs}
     */
-    readonly aiWorkloadConfigs?: CcAiWorkloadConfig.AiWorkloadConfigsProperty;
+    readonly aiWorkloadConfigs?: CcAIWorkloadConfig.AIWorkloadConfigsProperty;
     /**
     * The dataset configuration for the workload. Specify input data channels with their data sources for benchmark workloads.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#dataset_config CcAiWorkloadConfig#dataset_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#dataset_config CcAIWorkloadConfig#dataset_config}
     */
-    readonly datasetConfig?: CcAiWorkloadConfig.DatasetConfigProperty;
+    readonly datasetConfig?: CcAIWorkloadConfig.AIDatasetConfigProperty;
     /**
     * The metadata that you apply to the AI workload configuration to help you categorize and organize it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#tags CcAiWorkloadConfig#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#tags CcAIWorkloadConfig#tags}
     */
-    readonly tags?: CcAiWorkloadConfig.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcAIWorkloadConfig.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
 * Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config awscc_sagemaker_ai_workload_config}
 */
-export class CcAiWorkloadConfig extends cdktn.TerraformResource {
+export class CcAIWorkloadConfig extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -46,11 +46,11 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcAiWorkloadConfig resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcAIWorkloadConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcAiWorkloadConfig to import
-    * @param importFromId The id of the existing CcAiWorkloadConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcAiWorkloadConfig to import is found
+    * @param importToId The construct id used in the generated config for the CcAIWorkloadConfig to import
+    * @param importFromId The id of the existing CcAIWorkloadConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcAIWorkloadConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_ai_workload_config", importId: importFromId, provider });
@@ -65,9 +65,9 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcAiWorkloadConfigProps
+    * @param options CcAIWorkloadConfigProps
     */
-    public constructor(scope: Construct, id: string, config: CcAiWorkloadConfigProps) {
+    public constructor(scope: Construct, id: string, config: CcAIWorkloadConfigProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_sagemaker_ai_workload_config',
             terraformGeneratorMetadata: {
@@ -111,11 +111,11 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     }
 
     // ai_workload_configs - computed: true, optional: true, required: false
-    private _aiWorkloadConfigs = new CcAiWorkloadConfig.AiWorkloadConfigsPropertyOutputReference(this, "ai_workload_configs");
+    private _aiWorkloadConfigs = new CcAIWorkloadConfig.AIWorkloadConfigsPropertyOutputReference(this, "ai_workload_configs");
     public get aiWorkloadConfigs() {
         return this._aiWorkloadConfigs;
     }
-    public putAiWorkloadConfigs(value: CcAiWorkloadConfig.AiWorkloadConfigsProperty) {
+    public putAiWorkloadConfigs(value: CcAIWorkloadConfig.AIWorkloadConfigsProperty) {
         this._aiWorkloadConfigs.internalValue = value;
     }
     public resetAiWorkloadConfigs() {
@@ -132,11 +132,11 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     }
 
     // dataset_config - computed: true, optional: true, required: false
-    private _datasetConfig = new CcAiWorkloadConfig.DatasetConfigPropertyOutputReference(this, "dataset_config");
+    private _datasetConfig = new CcAIWorkloadConfig.AIDatasetConfigPropertyOutputReference(this, "dataset_config");
     public get datasetConfig() {
         return this._datasetConfig;
     }
-    public putDatasetConfig(value: CcAiWorkloadConfig.DatasetConfigProperty) {
+    public putDatasetConfig(value: CcAIWorkloadConfig.AIDatasetConfigProperty) {
         this._datasetConfig.internalValue = value;
     }
     public resetDatasetConfig() {
@@ -153,11 +153,11 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcAiWorkloadConfig.TagsPropertyList(this, "tags", true);
+    private _tags = new CcAIWorkloadConfig.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcAiWorkloadConfig.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcAIWorkloadConfig.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -175,9 +175,9 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             ai_workload_config_name: cdktn.stringToTerraform(this._aiWorkloadConfigName),
-            ai_workload_configs: ccAiWorkloadConfigAiWorkloadConfigsPropertyToTerraform(this._aiWorkloadConfigs.internalValue),
-            dataset_config: ccAiWorkloadConfigDatasetConfigPropertyToTerraform(this._datasetConfig.internalValue),
-            tags: cdktn.listMapper(ccAiWorkloadConfigTagsPropertyToTerraform, false)(this._tags.internalValue),
+            ai_workload_configs: ccAIWorkloadConfigAIWorkloadConfigsPropertyToTerraform(this._aiWorkloadConfigs.internalValue),
+            dataset_config: ccAIWorkloadConfigAIDatasetConfigPropertyToTerraform(this._datasetConfig.internalValue),
+            tags: cdktn.listMapper(ccAIWorkloadConfigTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -190,22 +190,22 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             ai_workload_configs: {
-                value: ccAiWorkloadConfigAiWorkloadConfigsPropertyToHclTerraform(this._aiWorkloadConfigs.internalValue),
+                value: ccAIWorkloadConfigAIWorkloadConfigsPropertyToHclTerraform(this._aiWorkloadConfigs.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcAiWorkloadConfig.AiWorkloadConfigsProperty",
+                storageClassType: "CcAIWorkloadConfig.AIWorkloadConfigsProperty",
             },
             dataset_config: {
-                value: ccAiWorkloadConfigDatasetConfigPropertyToHclTerraform(this._datasetConfig.internalValue),
+                value: ccAIWorkloadConfigAIDatasetConfigPropertyToHclTerraform(this._datasetConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcAiWorkloadConfig.DatasetConfigProperty",
+                storageClassType: "CcAIWorkloadConfig.AIDatasetConfigProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccAiWorkloadConfigTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccAIWorkloadConfigTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcAiWorkloadConfig.TagsPropertyList",
+                storageClassType: "CcAIWorkloadConfig.TagPropertyList",
             },
         };
 
@@ -214,7 +214,7 @@ export class CcAiWorkloadConfig extends cdktn.TerraformResource {
     }
 }
 
-export function ccAiWorkloadConfigWorkloadSpecPropertyToTerraform(struct?: CcAiWorkloadConfig.WorkloadSpecProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigWorkloadSpecPropertyToTerraform(struct?: CcAIWorkloadConfig.WorkloadSpecProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -225,7 +225,7 @@ export function ccAiWorkloadConfigWorkloadSpecPropertyToTerraform(struct?: CcAiW
 }
 
 
-export function ccAiWorkloadConfigWorkloadSpecPropertyToHclTerraform(struct?: CcAiWorkloadConfig.WorkloadSpecProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigWorkloadSpecPropertyToHclTerraform(struct?: CcAIWorkloadConfig.WorkloadSpecProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -244,25 +244,25 @@ export function ccAiWorkloadConfigWorkloadSpecPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccAiWorkloadConfigAiWorkloadConfigsPropertyToTerraform(struct?: CcAiWorkloadConfig.AiWorkloadConfigsProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadConfigsPropertyToTerraform(struct?: CcAIWorkloadConfig.AIWorkloadConfigsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        workload_spec: ccAiWorkloadConfigWorkloadSpecPropertyToTerraform(struct!.workloadSpec),
+        workload_spec: ccAIWorkloadConfigWorkloadSpecPropertyToTerraform(struct!.workloadSpec),
     }
 }
 
 
-export function ccAiWorkloadConfigAiWorkloadConfigsPropertyToHclTerraform(struct?: CcAiWorkloadConfig.AiWorkloadConfigsProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadConfigsPropertyToHclTerraform(struct?: CcAIWorkloadConfig.AIWorkloadConfigsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         workload_spec: {
-            value: ccAiWorkloadConfigWorkloadSpecPropertyToHclTerraform(struct!.workloadSpec),
+            value: ccAIWorkloadConfigWorkloadSpecPropertyToHclTerraform(struct!.workloadSpec),
             isBlock: true,
             type: "struct",
             storageClassType: "WorkloadSpecProperty",
@@ -274,7 +274,7 @@ export function ccAiWorkloadConfigAiWorkloadConfigsPropertyToHclTerraform(struct
 }
 
 
-export function ccAiWorkloadConfigS3DataSourcePropertyToTerraform(struct?: CcAiWorkloadConfig.S3DataSourceProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadS3DataSourcePropertyToTerraform(struct?: CcAIWorkloadConfig.AIWorkloadS3DataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -285,7 +285,7 @@ export function ccAiWorkloadConfigS3DataSourcePropertyToTerraform(struct?: CcAiW
 }
 
 
-export function ccAiWorkloadConfigS3DataSourcePropertyToHclTerraform(struct?: CcAiWorkloadConfig.S3DataSourceProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadS3DataSourcePropertyToHclTerraform(struct?: CcAIWorkloadConfig.AIWorkloadS3DataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -304,28 +304,28 @@ export function ccAiWorkloadConfigS3DataSourcePropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccAiWorkloadConfigDataSourcePropertyToTerraform(struct?: CcAiWorkloadConfig.DataSourceProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadDataSourcePropertyToTerraform(struct?: CcAIWorkloadConfig.AIWorkloadDataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        s3_data_source: ccAiWorkloadConfigS3DataSourcePropertyToTerraform(struct!.s3DataSource),
+        s3_data_source: ccAIWorkloadConfigAIWorkloadS3DataSourcePropertyToTerraform(struct!.s3DataSource),
     }
 }
 
 
-export function ccAiWorkloadConfigDataSourcePropertyToHclTerraform(struct?: CcAiWorkloadConfig.DataSourceProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadDataSourcePropertyToHclTerraform(struct?: CcAIWorkloadConfig.AIWorkloadDataSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         s3_data_source: {
-            value: ccAiWorkloadConfigS3DataSourcePropertyToHclTerraform(struct!.s3DataSource),
+            value: ccAIWorkloadConfigAIWorkloadS3DataSourcePropertyToHclTerraform(struct!.s3DataSource),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3DataSourceProperty",
+            storageClassType: "AIWorkloadS3DataSourceProperty",
         },
     };
 
@@ -334,19 +334,19 @@ export function ccAiWorkloadConfigDataSourcePropertyToHclTerraform(struct?: CcAi
 }
 
 
-export function ccAiWorkloadConfigInputDataConfigPropertyToTerraform(struct?: CcAiWorkloadConfig.InputDataConfigProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadInputDataConfigPropertyToTerraform(struct?: CcAIWorkloadConfig.AIWorkloadInputDataConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         channel_name: cdktn.stringToTerraform(struct!.channelName),
-        data_source: ccAiWorkloadConfigDataSourcePropertyToTerraform(struct!.dataSource),
+        data_source: ccAIWorkloadConfigAIWorkloadDataSourcePropertyToTerraform(struct!.dataSource),
     }
 }
 
 
-export function ccAiWorkloadConfigInputDataConfigPropertyToHclTerraform(struct?: CcAiWorkloadConfig.InputDataConfigProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIWorkloadInputDataConfigPropertyToHclTerraform(struct?: CcAIWorkloadConfig.AIWorkloadInputDataConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -359,10 +359,10 @@ export function ccAiWorkloadConfigInputDataConfigPropertyToHclTerraform(struct?:
             storageClassType: "string",
         },
         data_source: {
-            value: ccAiWorkloadConfigDataSourcePropertyToHclTerraform(struct!.dataSource),
+            value: ccAIWorkloadConfigAIWorkloadDataSourcePropertyToHclTerraform(struct!.dataSource),
             isBlock: true,
             type: "struct",
-            storageClassType: "DataSourceProperty",
+            storageClassType: "AIWorkloadDataSourceProperty",
         },
     };
 
@@ -371,28 +371,28 @@ export function ccAiWorkloadConfigInputDataConfigPropertyToHclTerraform(struct?:
 }
 
 
-export function ccAiWorkloadConfigDatasetConfigPropertyToTerraform(struct?: CcAiWorkloadConfig.DatasetConfigProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIDatasetConfigPropertyToTerraform(struct?: CcAIWorkloadConfig.AIDatasetConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        input_data_config: cdktn.listMapper(ccAiWorkloadConfigInputDataConfigPropertyToTerraform, false)(struct!.inputDataConfig),
+        input_data_config: cdktn.listMapper(ccAIWorkloadConfigAIWorkloadInputDataConfigPropertyToTerraform, false)(struct!.inputDataConfig),
     }
 }
 
 
-export function ccAiWorkloadConfigDatasetConfigPropertyToHclTerraform(struct?: CcAiWorkloadConfig.DatasetConfigProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigAIDatasetConfigPropertyToHclTerraform(struct?: CcAIWorkloadConfig.AIDatasetConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         input_data_config: {
-            value: cdktn.listMapperHcl(ccAiWorkloadConfigInputDataConfigPropertyToHclTerraform, false)(struct!.inputDataConfig),
+            value: cdktn.listMapperHcl(ccAIWorkloadConfigAIWorkloadInputDataConfigPropertyToHclTerraform, false)(struct!.inputDataConfig),
             isBlock: true,
             type: "list",
-            storageClassType: "InputDataConfigPropertyList",
+            storageClassType: "AIWorkloadInputDataConfigPropertyList",
         },
     };
 
@@ -401,7 +401,7 @@ export function ccAiWorkloadConfigDatasetConfigPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccAiWorkloadConfigTagsPropertyToTerraform(struct?: CcAiWorkloadConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigTagPropertyToTerraform(struct?: CcAIWorkloadConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -413,7 +413,7 @@ export function ccAiWorkloadConfigTagsPropertyToTerraform(struct?: CcAiWorkloadC
 }
 
 
-export function ccAiWorkloadConfigTagsPropertyToHclTerraform(struct?: CcAiWorkloadConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccAIWorkloadConfigTagPropertyToHclTerraform(struct?: CcAIWorkloadConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -438,12 +438,12 @@ export function ccAiWorkloadConfigTagsPropertyToHclTerraform(struct?: CcAiWorklo
 }
 
 
-export namespace CcAiWorkloadConfig {
+export namespace CcAIWorkloadConfig {
 export interface WorkloadSpecProperty {
     /**
     * An inline YAML or JSON string that defines benchmark parameters. The service validates the document against its own benchmark schema: it must declare a benchmark object whose type member matches the pattern ^(aiperf)$.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#inline CcAiWorkloadConfig#inline}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#inline CcAIWorkloadConfig#inline}
     */
     readonly inline?: string;
 }
@@ -505,15 +505,15 @@ export class WorkloadSpecPropertyOutputReference extends cdktn.ComplexObject {
         return this._inline;
     }
 }
-export interface AiWorkloadConfigsProperty {
+export interface AIWorkloadConfigsProperty {
     /**
     * The workload specification that defines benchmark parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#workload_spec CcAiWorkloadConfig#workload_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#workload_spec CcAIWorkloadConfig#workload_spec}
     */
     readonly workloadSpec?: WorkloadSpecProperty;
 }
-export class AiWorkloadConfigsPropertyOutputReference extends cdktn.ComplexObject {
+export class AIWorkloadConfigsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -525,7 +525,7 @@ export class AiWorkloadConfigsPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AiWorkloadConfigsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIWorkloadConfigsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -538,7 +538,7 @@ export class AiWorkloadConfigsPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AiWorkloadConfigsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIWorkloadConfigsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -571,15 +571,15 @@ export class AiWorkloadConfigsPropertyOutputReference extends cdktn.ComplexObjec
         return this._workloadSpec.internalValue;
     }
 }
-export interface S3DataSourceProperty {
+export interface AIWorkloadS3DataSourceProperty {
     /**
     * The Amazon S3 URI of the data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#s3_uri CcAiWorkloadConfig#s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#s3_uri CcAIWorkloadConfig#s3_uri}
     */
     readonly s3Uri?: string;
 }
-export class S3DataSourcePropertyOutputReference extends cdktn.ComplexObject {
+export class AIWorkloadS3DataSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -591,7 +591,7 @@ export class S3DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3DataSourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIWorkloadS3DataSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -604,7 +604,7 @@ export class S3DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3DataSourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIWorkloadS3DataSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -637,15 +637,15 @@ export class S3DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._s3Uri;
     }
 }
-export interface DataSourceProperty {
+export interface AIWorkloadDataSourceProperty {
     /**
     * The Amazon S3 data source configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#s3_data_source CcAiWorkloadConfig#s3_data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#s3_data_source CcAIWorkloadConfig#s3_data_source}
     */
-    readonly s3DataSource?: S3DataSourceProperty;
+    readonly s3DataSource?: AIWorkloadS3DataSourceProperty;
 }
-export class DataSourcePropertyOutputReference extends cdktn.ComplexObject {
+export class AIWorkloadDataSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -657,7 +657,7 @@ export class DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DataSourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIWorkloadDataSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -670,7 +670,7 @@ export class DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DataSourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIWorkloadDataSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -688,11 +688,11 @@ export class DataSourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // s3_data_source - computed: true, optional: true, required: false
-    private _s3DataSource = new S3DataSourcePropertyOutputReference(this, "s3_data_source");
+    private _s3DataSource = new AIWorkloadS3DataSourcePropertyOutputReference(this, "s3_data_source");
     public get s3DataSource() {
         return this._s3DataSource;
     }
-    public putS3DataSource(value: S3DataSourceProperty) {
+    public putS3DataSource(value: AIWorkloadS3DataSourceProperty) {
         this._s3DataSource.internalValue = value;
     }
     public resetS3DataSource() {
@@ -703,21 +703,21 @@ export class DataSourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._s3DataSource.internalValue;
     }
 }
-export interface InputDataConfigProperty {
+export interface AIWorkloadInputDataConfigProperty {
     /**
     * The logical name for the data channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#channel_name CcAiWorkloadConfig#channel_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#channel_name CcAIWorkloadConfig#channel_name}
     */
     readonly channelName?: string;
     /**
     * The data source for this channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#data_source CcAiWorkloadConfig#data_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#data_source CcAIWorkloadConfig#data_source}
     */
-    readonly dataSource?: DataSourceProperty;
+    readonly dataSource?: AIWorkloadDataSourceProperty;
 }
-export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class AIWorkloadInputDataConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -731,7 +731,7 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): InputDataConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIWorkloadInputDataConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -748,7 +748,7 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputDataConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIWorkloadInputDataConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -784,11 +784,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // data_source - computed: true, optional: true, required: false
-    private _dataSource = new DataSourcePropertyOutputReference(this, "data_source");
+    private _dataSource = new AIWorkloadDataSourcePropertyOutputReference(this, "data_source");
     public get dataSource() {
         return this._dataSource;
     }
-    public putDataSource(value: DataSourceProperty) {
+    public putDataSource(value: AIWorkloadDataSourceProperty) {
         this._dataSource.internalValue = value;
     }
     public resetDataSource() {
@@ -800,8 +800,8 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class InputDataConfigPropertyList extends cdktn.ComplexList {
-    public internalValue? : InputDataConfigProperty[] | cdktn.IResolvable
+export class AIWorkloadInputDataConfigPropertyList extends cdktn.ComplexList {
+    public internalValue? : AIWorkloadInputDataConfigProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -815,19 +815,19 @@ export class InputDataConfigPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): InputDataConfigPropertyOutputReference {
-        return new InputDataConfigPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AIWorkloadInputDataConfigPropertyOutputReference {
+        return new AIWorkloadInputDataConfigPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface DatasetConfigProperty {
+export interface AIDatasetConfigProperty {
     /**
     * An array of input data channel configurations for the workload.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#input_data_config CcAiWorkloadConfig#input_data_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#input_data_config CcAIWorkloadConfig#input_data_config}
     */
-    readonly inputDataConfig?: InputDataConfigProperty[] | cdktn.IResolvable;
+    readonly inputDataConfig?: AIWorkloadInputDataConfigProperty[] | cdktn.IResolvable;
 }
-export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class AIDatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -839,7 +839,7 @@ export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DatasetConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AIDatasetConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -852,7 +852,7 @@ export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DatasetConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AIDatasetConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -870,11 +870,11 @@ export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // input_data_config - computed: true, optional: true, required: false
-    private _inputDataConfig = new InputDataConfigPropertyList(this, "input_data_config", false);
+    private _inputDataConfig = new AIWorkloadInputDataConfigPropertyList(this, "input_data_config", false);
     public get inputDataConfig() {
         return this._inputDataConfig;
     }
-    public putInputDataConfig(value: InputDataConfigProperty[] | cdktn.IResolvable) {
+    public putInputDataConfig(value: AIWorkloadInputDataConfigProperty[] | cdktn.IResolvable) {
         this._inputDataConfig.internalValue = value;
     }
     public resetInputDataConfig() {
@@ -885,21 +885,21 @@ export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
         return this._inputDataConfig.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key. Tag keys must be unique per resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#key CcAiWorkloadConfig#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#key CcAIWorkloadConfig#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#value CcAiWorkloadConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_ai_workload_config#value CcAIWorkloadConfig#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -913,7 +913,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -930,7 +930,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -982,8 +982,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -997,8 +997,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

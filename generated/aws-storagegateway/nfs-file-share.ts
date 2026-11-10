@@ -5,131 +5,131 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
-export interface CcNfsFileShareProps extends cdktn.TerraformMetaArguments {
+export interface CcNFSFileShareProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the CloudWatch log group that receives the share's audit logs. Removing this property from a template detaches audit logging: the update sends the empty string, which the service treats as the reset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#audit_destination_arn CcNfsFileShare#audit_destination_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#audit_destination_arn CcNFSFileShare#audit_destination_arn}
     */
     readonly auditDestinationArn?: string;
     /**
     * The Region of the S3 bucket, required when the bucket is reached through a VPC endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#bucket_region CcNfsFileShare#bucket_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#bucket_region CcNFSFileShare#bucket_region}
     */
     readonly bucketRegion?: string;
     /**
     * Refresh cache information for the file share. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#cache_attributes CcNfsFileShare#cache_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#cache_attributes CcNFSFileShare#cache_attributes}
     */
-    readonly cacheAttributes?: CcNfsFileShare.CacheAttributesProperty;
+    readonly cacheAttributes?: CcNFSFileShare.CacheAttributesProperty;
     /**
     * The IPv4 or IPv6 addresses and CIDR blocks permitted to mount the NFS share. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#client_list CcNfsFileShare#client_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#client_list CcNFSFileShare#client_list}
     */
     readonly clientList?: string[];
     /**
     * The S3 storage class for new objects. The service accepts S3_STANDARD, S3_INTELLIGENT_TIERING, S3_STANDARD_IA and S3_ONEZONE_IA; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#default_storage_class CcNfsFileShare#default_storage_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#default_storage_class CcNFSFileShare#default_storage_class}
     */
     readonly defaultStorageClass?: string;
     /**
     * The server-side encryption the gateway applies to objects it writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#encryption_type CcNfsFileShare#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#encryption_type CcNFSFileShare#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * The name of the file share, which defaults to the bucket name when omitted. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#file_share_name CcNfsFileShare#file_share_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#file_share_name CcNFSFileShare#file_share_name}
     */
     readonly fileShareName?: string;
     /**
     * The ARN of the S3 File Gateway that hosts the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#gateway_arn CcNfsFileShare#gateway_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#gateway_arn CcNFSFileShare#gateway_arn}
     */
     readonly gatewayArn: string;
     /**
     * Whether the gateway infers the MIME type of uploaded objects from their extension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#guess_mime_type_enabled CcNfsFileShare#guess_mime_type_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#guess_mime_type_enabled CcNFSFileShare#guess_mime_type_enabled}
     */
     readonly guessMimeTypeEnabled?: boolean | cdktn.IResolvable;
     /**
     * Deprecated by the service in favour of EncryptionType; true selects KMS encryption. Retained because it remains readable and settable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#kms_encrypted CcNfsFileShare#kms_encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#kms_encrypted CcNFSFileShare#kms_encrypted}
     */
     readonly kmsEncrypted?: boolean | cdktn.IResolvable;
     /**
     * The KMS key used for encryption, when EncryptionType selects KMS. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#kms_key CcNfsFileShare#kms_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#kms_key CcNFSFileShare#kms_key}
     */
     readonly kmsKey?: string;
     /**
     * The ARN of the S3 bucket, or bucket prefix, the share exposes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#location_arn CcNfsFileShare#location_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#location_arn CcNFSFileShare#location_arn}
     */
     readonly locationArn: string;
     /**
     * Default values for the file and directory permissions of an NFS share. Removing this property from a template leaves the live values unchanged rather than clearing them, because the service has no reset for it: a create that omits the object leaves it absent, but the update path merges member by member keyed on the same internal sentinel that reports absence, so no request can restore that state. Set the members you want rather than relying on removal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#nfs_file_share_defaults CcNfsFileShare#nfs_file_share_defaults}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#nfs_file_share_defaults CcNFSFileShare#nfs_file_share_defaults}
     */
-    readonly nfsFileShareDefaults?: CcNfsFileShare.NfsFileShareDefaultsProperty;
+    readonly nfsFileShareDefaults?: CcNFSFileShare.NFSFileShareDefaultsProperty;
     /**
     * The upload-notification settling period, as a JSON document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#notification_policy CcNfsFileShare#notification_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#notification_policy CcNFSFileShare#notification_policy}
     */
     readonly notificationPolicy?: string;
     /**
     * The canned S3 ACL applied to objects the gateway writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#object_acl CcNfsFileShare#object_acl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#object_acl CcNFSFileShare#object_acl}
     */
     readonly objectAcl?: string;
     /**
     * Whether clients may write to the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#read_only CcNfsFileShare#read_only}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#read_only CcNFSFileShare#read_only}
     */
     readonly readOnly?: boolean | cdktn.IResolvable;
     /**
     * Whether the bucket is a Requester Pays bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#requester_pays CcNfsFileShare#requester_pays}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#requester_pays CcNFSFileShare#requester_pays}
     */
     readonly requesterPays?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the IAM role the gateway assumes when it accesses the S3 location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#role CcNfsFileShare#role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#role CcNFSFileShare#role}
     */
     readonly role: string;
     /**
     * How the NFS share maps client user IDs. The service accepts RootSquash, NoSquash and AllSquash; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#squash CcNfsFileShare#squash}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#squash CcNFSFileShare#squash}
     */
     readonly squash?: string;
     /**
     * Tags assigned to the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#tags CcNfsFileShare#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#tags CcNFSFileShare#tags}
     */
-    readonly tags?: CcNfsFileShare.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcNFSFileShare.TagProperty[] | cdktn.IResolvable;
     /**
     * The DNS name of the S3 VPC endpoint the gateway uses to reach the bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#vpc_endpoint_dns_name CcNfsFileShare#vpc_endpoint_dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#vpc_endpoint_dns_name CcNFSFileShare#vpc_endpoint_dns_name}
     */
     readonly vpcEndpointDnsName?: string;
 }
@@ -137,7 +137,7 @@ export interface CcNfsFileShareProps extends cdktn.TerraformMetaArguments {
 /**
 * Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share awscc_storagegateway_nfs_file_share}
 */
-export class CcNfsFileShare extends cdktn.TerraformResource {
+export class CcNFSFileShare extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -148,11 +148,11 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcNfsFileShare resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcNFSFileShare resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcNfsFileShare to import
-    * @param importFromId The id of the existing CcNfsFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcNfsFileShare to import is found
+    * @param importToId The construct id used in the generated config for the CcNFSFileShare to import
+    * @param importFromId The id of the existing CcNFSFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcNFSFileShare to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_nfs_file_share", importId: importFromId, provider });
@@ -167,9 +167,9 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcNfsFileShareProps
+    * @param options CcNFSFileShareProps
     */
-    public constructor(scope: Construct, id: string, config: CcNfsFileShareProps) {
+    public constructor(scope: Construct, id: string, config: CcNFSFileShareProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_storagegateway_nfs_file_share',
             terraformGeneratorMetadata: {
@@ -244,11 +244,11 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     }
 
     // cache_attributes - computed: true, optional: true, required: false
-    private _cacheAttributes = new CcNfsFileShare.CacheAttributesPropertyOutputReference(this, "cache_attributes");
+    private _cacheAttributes = new CcNFSFileShare.CacheAttributesPropertyOutputReference(this, "cache_attributes");
     public get cacheAttributes() {
         return this._cacheAttributes;
     }
-    public putCacheAttributes(value: CcNfsFileShare.CacheAttributesProperty) {
+    public putCacheAttributes(value: CcNFSFileShare.CacheAttributesProperty) {
         this._cacheAttributes.internalValue = value;
     }
     public resetCacheAttributes() {
@@ -418,11 +418,11 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     }
 
     // nfs_file_share_defaults - computed: true, optional: true, required: false
-    private _nfsFileShareDefaults = new CcNfsFileShare.NfsFileShareDefaultsPropertyOutputReference(this, "nfs_file_share_defaults");
+    private _nfsFileShareDefaults = new CcNFSFileShare.NFSFileShareDefaultsPropertyOutputReference(this, "nfs_file_share_defaults");
     public get nfsFileShareDefaults() {
         return this._nfsFileShareDefaults;
     }
-    public putNfsFileShareDefaults(value: CcNfsFileShare.NfsFileShareDefaultsProperty) {
+    public putNfsFileShareDefaults(value: CcNFSFileShare.NFSFileShareDefaultsProperty) {
         this._nfsFileShareDefaults.internalValue = value;
     }
     public resetNfsFileShareDefaults() {
@@ -532,11 +532,11 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcNfsFileShare.TagsPropertyList(this, "tags", true);
+    private _tags = new CcNFSFileShare.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcNfsFileShare.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcNFSFileShare.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -571,7 +571,7 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
         return {
             audit_destination_arn: cdktn.stringToTerraform(this._auditDestinationArn),
             bucket_region: cdktn.stringToTerraform(this._bucketRegion),
-            cache_attributes: ccNfsFileShareCacheAttributesPropertyToTerraform(this._cacheAttributes.internalValue),
+            cache_attributes: ccNFSFileShareCacheAttributesPropertyToTerraform(this._cacheAttributes.internalValue),
             client_list: cdktn.listMapper(cdktn.stringToTerraform, false)(this._clientList),
             default_storage_class: cdktn.stringToTerraform(this._defaultStorageClass),
             encryption_type: cdktn.stringToTerraform(this._encryptionType),
@@ -581,14 +581,14 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
             kms_encrypted: cdktn.booleanToTerraform(this._kmsEncrypted),
             kms_key: cdktn.stringToTerraform(this._kmsKey),
             location_arn: cdktn.stringToTerraform(this._locationArn),
-            nfs_file_share_defaults: ccNfsFileShareNfsFileShareDefaultsPropertyToTerraform(this._nfsFileShareDefaults.internalValue),
+            nfs_file_share_defaults: ccNFSFileShareNFSFileShareDefaultsPropertyToTerraform(this._nfsFileShareDefaults.internalValue),
             notification_policy: cdktn.stringToTerraform(this._notificationPolicy),
             object_acl: cdktn.stringToTerraform(this._objectAcl),
             read_only: cdktn.booleanToTerraform(this._readOnly),
             requester_pays: cdktn.booleanToTerraform(this._requesterPays),
             role: cdktn.stringToTerraform(this._role),
             squash: cdktn.stringToTerraform(this._squash),
-            tags: cdktn.listMapper(ccNfsFileShareTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccNFSFileShareTagPropertyToTerraform, false)(this._tags.internalValue),
             vpc_endpoint_dns_name: cdktn.stringToTerraform(this._vpcEndpointDnsName),
         };
     }
@@ -608,10 +608,10 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             cache_attributes: {
-                value: ccNfsFileShareCacheAttributesPropertyToHclTerraform(this._cacheAttributes.internalValue),
+                value: ccNFSFileShareCacheAttributesPropertyToHclTerraform(this._cacheAttributes.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcNfsFileShare.CacheAttributesProperty",
+                storageClassType: "CcNFSFileShare.CacheAttributesProperty",
             },
             client_list: {
                 value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._clientList),
@@ -668,10 +668,10 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             nfs_file_share_defaults: {
-                value: ccNfsFileShareNfsFileShareDefaultsPropertyToHclTerraform(this._nfsFileShareDefaults.internalValue),
+                value: ccNFSFileShareNFSFileShareDefaultsPropertyToHclTerraform(this._nfsFileShareDefaults.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcNfsFileShare.NfsFileShareDefaultsProperty",
+                storageClassType: "CcNFSFileShare.NFSFileShareDefaultsProperty",
             },
             notification_policy: {
                 value: cdktn.stringToHclTerraform(this._notificationPolicy),
@@ -710,10 +710,10 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccNfsFileShareTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccNFSFileShareTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcNfsFileShare.TagsPropertyList",
+                storageClassType: "CcNFSFileShare.TagPropertyList",
             },
             vpc_endpoint_dns_name: {
                 value: cdktn.stringToHclTerraform(this._vpcEndpointDnsName),
@@ -728,7 +728,7 @@ export class CcNfsFileShare extends cdktn.TerraformResource {
     }
 }
 
-export function ccNfsFileShareCacheAttributesPropertyToTerraform(struct?: CcNfsFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareCacheAttributesPropertyToTerraform(struct?: CcNFSFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -739,7 +739,7 @@ export function ccNfsFileShareCacheAttributesPropertyToTerraform(struct?: CcNfsF
 }
 
 
-export function ccNfsFileShareCacheAttributesPropertyToHclTerraform(struct?: CcNfsFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareCacheAttributesPropertyToHclTerraform(struct?: CcNFSFileShare.CacheAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -758,7 +758,7 @@ export function ccNfsFileShareCacheAttributesPropertyToHclTerraform(struct?: CcN
 }
 
 
-export function ccNfsFileShareNfsFileShareDefaultsPropertyToTerraform(struct?: CcNfsFileShare.NfsFileShareDefaultsProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareNFSFileShareDefaultsPropertyToTerraform(struct?: CcNFSFileShare.NFSFileShareDefaultsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -772,7 +772,7 @@ export function ccNfsFileShareNfsFileShareDefaultsPropertyToTerraform(struct?: C
 }
 
 
-export function ccNfsFileShareNfsFileShareDefaultsPropertyToHclTerraform(struct?: CcNfsFileShare.NfsFileShareDefaultsProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareNFSFileShareDefaultsPropertyToHclTerraform(struct?: CcNFSFileShare.NFSFileShareDefaultsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -809,7 +809,7 @@ export function ccNfsFileShareNfsFileShareDefaultsPropertyToHclTerraform(struct?
 }
 
 
-export function ccNfsFileShareTagsPropertyToTerraform(struct?: CcNfsFileShare.TagsProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareTagPropertyToTerraform(struct?: CcNFSFileShare.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -821,7 +821,7 @@ export function ccNfsFileShareTagsPropertyToTerraform(struct?: CcNfsFileShare.Ta
 }
 
 
-export function ccNfsFileShareTagsPropertyToHclTerraform(struct?: CcNfsFileShare.TagsProperty | cdktn.IResolvable): any {
+export function ccNFSFileShareTagPropertyToHclTerraform(struct?: CcNFSFileShare.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -846,12 +846,12 @@ export function ccNfsFileShareTagsPropertyToHclTerraform(struct?: CcNfsFileShare
 }
 
 
-export namespace CcNfsFileShare {
+export namespace CcNFSFileShare {
 export interface CacheAttributesProperty {
     /**
     * How long the directory contents cached by the gateway are considered valid.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#cache_stale_timeout_in_seconds CcNfsFileShare#cache_stale_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#cache_stale_timeout_in_seconds CcNFSFileShare#cache_stale_timeout_in_seconds}
     */
     readonly cacheStaleTimeoutInSeconds?: number;
 }
@@ -913,33 +913,33 @@ export class CacheAttributesPropertyOutputReference extends cdktn.ComplexObject 
         return this._cacheStaleTimeoutInSeconds;
     }
 }
-export interface NfsFileShareDefaultsProperty {
+export interface NFSFileShareDefaultsProperty {
     /**
     * The Unix directory mode in the form nnnn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#directory_mode CcNfsFileShare#directory_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#directory_mode CcNFSFileShare#directory_mode}
     */
     readonly directoryMode?: string;
     /**
     * The Unix file mode in the form nnnn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#file_mode CcNfsFileShare#file_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#file_mode CcNFSFileShare#file_mode}
     */
     readonly fileMode?: string;
     /**
     * The default group ID for files in the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#group_id CcNfsFileShare#group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#group_id CcNFSFileShare#group_id}
     */
     readonly groupId?: number;
     /**
     * The default owner ID for files in the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#owner_id CcNfsFileShare#owner_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#owner_id CcNFSFileShare#owner_id}
     */
     readonly ownerId?: number;
 }
-export class NfsFileShareDefaultsPropertyOutputReference extends cdktn.ComplexObject {
+export class NFSFileShareDefaultsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -951,7 +951,7 @@ export class NfsFileShareDefaultsPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NfsFileShareDefaultsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NFSFileShareDefaultsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -976,7 +976,7 @@ export class NfsFileShareDefaultsPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NfsFileShareDefaultsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NFSFileShareDefaultsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1063,17 +1063,17 @@ export class NfsFileShareDefaultsPropertyOutputReference extends cdktn.ComplexOb
         return this._ownerId;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#key CcNfsFileShare#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#key CcNFSFileShare#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#value CcNfsFileShare#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_nfs_file_share#value CcNFSFileShare#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1087,7 +1087,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1104,7 +1104,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1156,8 +1156,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1171,8 +1171,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

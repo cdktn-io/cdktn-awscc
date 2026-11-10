@@ -11,7 +11,7 @@ export interface CcOTelEnrichmentProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#exclude_filters CcOTelEnrichment#exclude_filters}
     */
-    readonly excludeFilters?: CcOTelEnrichment.ExcludeFiltersProperty[] | cdktn.IResolvable;
+    readonly excludeFilters?: CcOTelEnrichment.OTelEnrichmentMetricSelectorProperty[] | cdktn.IResolvable;
     /**
     * Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction.
     *
@@ -84,11 +84,11 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
     }
 
     // exclude_filters - computed: true, optional: true, required: false
-    private _excludeFilters = new CcOTelEnrichment.ExcludeFiltersPropertyList(this, "exclude_filters", true);
+    private _excludeFilters = new CcOTelEnrichment.OTelEnrichmentMetricSelectorPropertyList(this, "exclude_filters", true);
     public get excludeFilters() {
         return this._excludeFilters;
     }
-    public putExcludeFilters(value: CcOTelEnrichment.ExcludeFiltersProperty[] | cdktn.IResolvable) {
+    public putExcludeFilters(value: CcOTelEnrichment.OTelEnrichmentMetricSelectorProperty[] | cdktn.IResolvable) {
         this._excludeFilters.internalValue = value;
     }
     public resetExcludeFilters() {
@@ -131,7 +131,7 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            exclude_filters: cdktn.listMapper(ccOTelEnrichmentExcludeFiltersPropertyToTerraform, false)(this._excludeFilters.internalValue),
+            exclude_filters: cdktn.listMapper(ccOTelEnrichmentOTelEnrichmentMetricSelectorPropertyToTerraform, false)(this._excludeFilters.internalValue),
             include_filters: cdktn.listMapper(ccOTelEnrichmentIncludeFiltersPropertyToTerraform, false)(this._includeFilters.internalValue),
         };
     }
@@ -139,10 +139,10 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             exclude_filters: {
-                value: cdktn.listMapperHcl(ccOTelEnrichmentExcludeFiltersPropertyToHclTerraform, false)(this._excludeFilters.internalValue),
+                value: cdktn.listMapperHcl(ccOTelEnrichmentOTelEnrichmentMetricSelectorPropertyToHclTerraform, false)(this._excludeFilters.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcOTelEnrichment.ExcludeFiltersPropertyList",
+                storageClassType: "CcOTelEnrichment.OTelEnrichmentMetricSelectorPropertyList",
             },
             include_filters: {
                 value: cdktn.listMapperHcl(ccOTelEnrichmentIncludeFiltersPropertyToHclTerraform, false)(this._includeFilters.internalValue),
@@ -157,7 +157,7 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
     }
 }
 
-export function ccOTelEnrichmentExcludeFiltersPropertyToTerraform(struct?: CcOTelEnrichment.ExcludeFiltersProperty | cdktn.IResolvable): any {
+export function ccOTelEnrichmentOTelEnrichmentMetricSelectorPropertyToTerraform(struct?: CcOTelEnrichment.OTelEnrichmentMetricSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -169,7 +169,7 @@ export function ccOTelEnrichmentExcludeFiltersPropertyToTerraform(struct?: CcOTe
 }
 
 
-export function ccOTelEnrichmentExcludeFiltersPropertyToHclTerraform(struct?: CcOTelEnrichment.ExcludeFiltersProperty | cdktn.IResolvable): any {
+export function ccOTelEnrichmentOTelEnrichmentMetricSelectorPropertyToHclTerraform(struct?: CcOTelEnrichment.OTelEnrichmentMetricSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -232,7 +232,7 @@ export function ccOTelEnrichmentIncludeFiltersPropertyToHclTerraform(struct?: Cc
 
 
 export namespace CcOTelEnrichment {
-export interface ExcludeFiltersProperty {
+export interface OTelEnrichmentMetricSelectorProperty {
     /**
     * Absent or empty means every metric in this namespace, in whichever direction this selector appears. Present means only these metric names.
     *
@@ -246,7 +246,7 @@ export interface ExcludeFiltersProperty {
     */
     readonly namespace?: string;
 }
-export class ExcludeFiltersPropertyOutputReference extends cdktn.ComplexObject {
+export class OTelEnrichmentMetricSelectorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -260,7 +260,7 @@ export class ExcludeFiltersPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ExcludeFiltersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OTelEnrichmentMetricSelectorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -277,7 +277,7 @@ export class ExcludeFiltersPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ExcludeFiltersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OTelEnrichmentMetricSelectorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -329,8 +329,8 @@ export class ExcludeFiltersPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ExcludeFiltersPropertyList extends cdktn.ComplexList {
-    public internalValue? : ExcludeFiltersProperty[] | cdktn.IResolvable
+export class OTelEnrichmentMetricSelectorPropertyList extends cdktn.ComplexList {
+    public internalValue? : OTelEnrichmentMetricSelectorProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -344,8 +344,8 @@ export class ExcludeFiltersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ExcludeFiltersPropertyOutputReference {
-        return new ExcludeFiltersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): OTelEnrichmentMetricSelectorPropertyOutputReference {
+        return new OTelEnrichmentMetricSelectorPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface IncludeFiltersProperty {

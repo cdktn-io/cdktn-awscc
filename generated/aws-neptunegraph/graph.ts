@@ -395,7 +395,7 @@ export class CcGraph extends cdktn.TerraformResource {
     }
 }
 
-export function ccGraphNeptunePropertyToTerraform(struct?: CcGraph.NeptuneProperty | cdktn.IResolvable): any {
+export function ccGraphNeptuneImportOptionsPropertyToTerraform(struct?: CcGraph.NeptuneImportOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -409,7 +409,7 @@ export function ccGraphNeptunePropertyToTerraform(struct?: CcGraph.NeptuneProper
 }
 
 
-export function ccGraphNeptunePropertyToHclTerraform(struct?: CcGraph.NeptuneProperty | cdktn.IResolvable): any {
+export function ccGraphNeptuneImportOptionsPropertyToHclTerraform(struct?: CcGraph.NeptuneImportOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -452,7 +452,7 @@ export function ccGraphImportOptionsPropertyToTerraform(struct?: CcGraph.ImportO
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        neptune: ccGraphNeptunePropertyToTerraform(struct!.neptune),
+        neptune: ccGraphNeptuneImportOptionsPropertyToTerraform(struct!.neptune),
     }
 }
 
@@ -464,10 +464,10 @@ export function ccGraphImportOptionsPropertyToHclTerraform(struct?: CcGraph.Impo
     }
     const attrs = {
         neptune: {
-            value: ccGraphNeptunePropertyToHclTerraform(struct!.neptune),
+            value: ccGraphNeptuneImportOptionsPropertyToHclTerraform(struct!.neptune),
             isBlock: true,
             type: "struct",
-            storageClassType: "NeptuneProperty",
+            storageClassType: "NeptuneImportOptionsProperty",
         },
     };
 
@@ -630,7 +630,7 @@ export function ccGraphVectorSearchConfigurationPropertyToHclTerraform(struct?: 
 
 
 export namespace CcGraph {
-export interface NeptuneProperty {
+export interface NeptuneImportOptionsProperty {
     /**
     * Neptune Analytics supports label-less vertices and no labels are assigned unless one is explicitly provided. Neptune assigns default labels when none is explicitly provided. When importing the data into Neptune Analytics, the default vertex labels can be omitted by setting preserveDefaultVertexLabels to false. Note that if the vertex only has default labels, and has no other properties or edges, then the vertex will effectively not get imported into Neptune Analytics when preserveDefaultVertexLabels is set to false.
     *
@@ -656,7 +656,7 @@ export interface NeptuneProperty {
     */
     readonly s3ExportPath?: string;
 }
-export class NeptunePropertyOutputReference extends cdktn.ComplexObject {
+export class NeptuneImportOptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -668,7 +668,7 @@ export class NeptunePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NeptuneProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NeptuneImportOptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -693,7 +693,7 @@ export class NeptunePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NeptuneProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NeptuneImportOptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -786,7 +786,7 @@ export interface ImportOptionsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/neptunegraph_graph#neptune CcGraph#neptune}
     */
-    readonly neptune?: NeptuneProperty;
+    readonly neptune?: NeptuneImportOptionsProperty;
 }
 export class ImportOptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -831,11 +831,11 @@ export class ImportOptionsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // neptune - computed: true, optional: true, required: false
-    private _neptune = new NeptunePropertyOutputReference(this, "neptune");
+    private _neptune = new NeptuneImportOptionsPropertyOutputReference(this, "neptune");
     public get neptune() {
         return this._neptune;
     }
-    public putNeptune(value: NeptuneProperty) {
+    public putNeptune(value: NeptuneImportOptionsProperty) {
         this._neptune.internalValue = value;
     }
     public resetNeptune() {

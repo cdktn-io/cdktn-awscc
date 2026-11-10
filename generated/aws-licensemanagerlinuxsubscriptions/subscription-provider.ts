@@ -23,7 +23,7 @@ export interface CcSubscriptionProviderProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanagerlinuxsubscriptions_subscription_provider#tags CcSubscriptionProvider#tags}
     */
-    readonly tags?: CcSubscriptionProvider.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSubscriptionProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -137,11 +137,11 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSubscriptionProvider.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSubscriptionProvider.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSubscriptionProvider.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSubscriptionProvider.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -160,7 +160,7 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
         return {
             secret_arn: cdktn.stringToTerraform(this._secretArn),
             subscription_provider_source: cdktn.stringToTerraform(this._subscriptionProviderSource),
-            tags: cdktn.listMapper(ccSubscriptionProviderTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSubscriptionProviderTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -179,10 +179,10 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSubscriptionProviderTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSubscriptionProviderTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSubscriptionProvider.TagsPropertyList",
+                storageClassType: "CcSubscriptionProvider.TagPropertyList",
             },
         };
 
@@ -191,7 +191,7 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
     }
 }
 
-export function ccSubscriptionProviderTagsPropertyToTerraform(struct?: CcSubscriptionProvider.TagsProperty | cdktn.IResolvable): any {
+export function ccSubscriptionProviderTagPropertyToTerraform(struct?: CcSubscriptionProvider.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -203,7 +203,7 @@ export function ccSubscriptionProviderTagsPropertyToTerraform(struct?: CcSubscri
 }
 
 
-export function ccSubscriptionProviderTagsPropertyToHclTerraform(struct?: CcSubscriptionProvider.TagsProperty | cdktn.IResolvable): any {
+export function ccSubscriptionProviderTagPropertyToHclTerraform(struct?: CcSubscriptionProvider.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -229,7 +229,7 @@ export function ccSubscriptionProviderTagsPropertyToHclTerraform(struct?: CcSubs
 
 
 export namespace CcSubscriptionProvider {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.
     *
@@ -243,7 +243,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -257,7 +257,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -274,7 +274,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -326,8 +326,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -341,8 +341,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

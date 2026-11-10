@@ -327,7 +327,7 @@ export function ccApplicationVersionBuildConfigurationPropertyToHclTerraform(str
 }
 
 
-export function ccApplicationVersionBuildPropertyToTerraform(struct?: CcApplicationVersion.BuildProperty | cdktn.IResolvable): any {
+export function ccApplicationVersionImageBuildConfigurationPropertyToTerraform(struct?: CcApplicationVersion.ImageBuildConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -344,7 +344,7 @@ export function ccApplicationVersionBuildPropertyToTerraform(struct?: CcApplicat
 }
 
 
-export function ccApplicationVersionBuildPropertyToHclTerraform(struct?: CcApplicationVersion.BuildProperty | cdktn.IResolvable): any {
+export function ccApplicationVersionImageBuildConfigurationPropertyToHclTerraform(struct?: CcApplicationVersion.ImageBuildConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -399,7 +399,7 @@ export function ccApplicationVersionBuildPropertyToHclTerraform(struct?: CcAppli
 }
 
 
-export function ccApplicationVersionSourcePropertyToTerraform(struct?: CcApplicationVersion.SourceProperty | cdktn.IResolvable): any {
+export function ccApplicationVersionImageSourcePropertyToTerraform(struct?: CcApplicationVersion.ImageSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -410,7 +410,7 @@ export function ccApplicationVersionSourcePropertyToTerraform(struct?: CcApplica
 }
 
 
-export function ccApplicationVersionSourcePropertyToHclTerraform(struct?: CcApplicationVersion.SourceProperty | cdktn.IResolvable): any {
+export function ccApplicationVersionImageSourcePropertyToHclTerraform(struct?: CcApplicationVersion.ImageSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -435,8 +435,8 @@ export function ccApplicationVersionImageConfigurationPropertyToTerraform(struct
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        build: ccApplicationVersionBuildPropertyToTerraform(struct!.buildAttribute),
-        source: ccApplicationVersionSourcePropertyToTerraform(struct!.source),
+        build: ccApplicationVersionImageBuildConfigurationPropertyToTerraform(struct!.buildAttribute),
+        source: ccApplicationVersionImageSourcePropertyToTerraform(struct!.source),
     }
 }
 
@@ -448,16 +448,16 @@ export function ccApplicationVersionImageConfigurationPropertyToHclTerraform(str
     }
     const attrs = {
         build: {
-            value: ccApplicationVersionBuildPropertyToHclTerraform(struct!.buildAttribute),
+            value: ccApplicationVersionImageBuildConfigurationPropertyToHclTerraform(struct!.buildAttribute),
             isBlock: true,
             type: "struct",
-            storageClassType: "BuildProperty",
+            storageClassType: "ImageBuildConfigurationProperty",
         },
         source: {
-            value: ccApplicationVersionSourcePropertyToHclTerraform(struct!.source),
+            value: ccApplicationVersionImageSourcePropertyToHclTerraform(struct!.source),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceProperty",
+            storageClassType: "ImageSourceProperty",
         },
     };
 
@@ -682,7 +682,7 @@ export class BuildConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this._timeoutInMinutes;
     }
 }
-export interface BuildProperty {
+export interface ImageBuildConfigurationProperty {
     /**
     * The target architecture for the built container image.
     *
@@ -726,7 +726,7 @@ export interface BuildProperty {
     */
     readonly type?: string;
 }
-export class BuildPropertyOutputReference extends cdktn.ComplexObject {
+export class ImageBuildConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -738,7 +738,7 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): BuildProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ImageBuildConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -775,7 +775,7 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: BuildProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ImageBuildConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -916,7 +916,7 @@ export class BuildPropertyOutputReference extends cdktn.ComplexObject {
         return this._type;
     }
 }
-export interface SourceProperty {
+export interface ImageSourceProperty {
     /**
     * The URI of the container image, e.g. an ECR image URI.
     *
@@ -924,7 +924,7 @@ export interface SourceProperty {
     */
     readonly uri?: string;
 }
-export class SourcePropertyOutputReference extends cdktn.ComplexObject {
+export class ImageSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -936,7 +936,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ImageSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -949,7 +949,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ImageSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -988,13 +988,13 @@ export interface ImageConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/elasticbeanstalk_application_version#build CcApplicationVersion#build}
     */
-    readonly buildAttribute?: BuildProperty;
+    readonly buildAttribute?: ImageBuildConfigurationProperty;
     /**
     * The container image source for this version, as an ECR image URI.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/elasticbeanstalk_application_version#source CcApplicationVersion#source}
     */
-    readonly source?: SourceProperty;
+    readonly source?: ImageSourceProperty;
 }
 export class ImageConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1045,11 +1045,11 @@ export class ImageConfigurationPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // build - computed: true, optional: true, required: false
-    private _build = new BuildPropertyOutputReference(this, "build");
+    private _build = new ImageBuildConfigurationPropertyOutputReference(this, "build");
     public get buildAttribute() {
         return this._build;
     }
-    public putBuildAttribute(value: BuildProperty) {
+    public putBuildAttribute(value: ImageBuildConfigurationProperty) {
         this._build.internalValue = value;
     }
     public resetBuildAttribute() {
@@ -1061,11 +1061,11 @@ export class ImageConfigurationPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // source - computed: true, optional: true, required: false
-    private _source = new SourcePropertyOutputReference(this, "source");
+    private _source = new ImageSourcePropertyOutputReference(this, "source");
     public get source() {
         return this._source;
     }
-    public putSource(value: SourceProperty) {
+    public putSource(value: ImageSourceProperty) {
         this._source.internalValue = value;
     }
     public resetSource() {

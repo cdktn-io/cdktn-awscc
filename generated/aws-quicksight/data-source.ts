@@ -748,7 +748,7 @@ export function ccDataSourceAlternateDataSourceParametersDatabricksParametersOAu
 }
 
 
-export function ccDataSourceAlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyToTerraform(struct?: CcDataSource.AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty | cdktn.IResolvable): any {
+export function ccDataSourceOAuthParametersPropertyToTerraform(struct?: CcDataSource.OAuthParametersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -762,7 +762,7 @@ export function ccDataSourceAlternateDataSourceParametersDatabricksParametersOAu
 }
 
 
-export function ccDataSourceAlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyToHclTerraform(struct?: CcDataSource.AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty | cdktn.IResolvable): any {
+export function ccDataSourceOAuthParametersPropertyToHclTerraform(struct?: CcDataSource.OAuthParametersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -807,7 +807,7 @@ export function ccDataSourceDatabricksParametersPropertyToTerraform(struct?: CcD
     return {
         authentication_type: cdktn.stringToTerraform(struct!.authenticationType),
         host: cdktn.stringToTerraform(struct!.host),
-        o_auth_parameters: ccDataSourceAlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyToTerraform(struct!.oAuthParameters),
+        o_auth_parameters: ccDataSourceOAuthParametersPropertyToTerraform(struct!.oAuthParameters),
         port: cdktn.numberToTerraform(struct!.port),
         sql_endpoint_path: cdktn.stringToTerraform(struct!.sqlEndpointPath),
     }
@@ -833,10 +833,10 @@ export function ccDataSourceDatabricksParametersPropertyToHclTerraform(struct?: 
             storageClassType: "string",
         },
         o_auth_parameters: {
-            value: ccDataSourceAlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyToHclTerraform(struct!.oAuthParameters),
+            value: ccDataSourceOAuthParametersPropertyToHclTerraform(struct!.oAuthParameters),
             isBlock: true,
             type: "struct",
-            storageClassType: "AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty",
+            storageClassType: "OAuthParametersProperty",
         },
         port: {
             value: cdktn.numberToHclTerraform(struct!.port),
@@ -1401,7 +1401,7 @@ export function ccDataSourceAlternateDataSourceParametersSnowflakeParametersOAut
 }
 
 
-export function ccDataSourceOAuthParametersPropertyToTerraform(struct?: CcDataSource.OAuthParametersProperty | cdktn.IResolvable): any {
+export function ccDataSourceAlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyToTerraform(struct?: CcDataSource.AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1415,7 +1415,7 @@ export function ccDataSourceOAuthParametersPropertyToTerraform(struct?: CcDataSo
 }
 
 
-export function ccDataSourceOAuthParametersPropertyToHclTerraform(struct?: CcDataSource.OAuthParametersProperty | cdktn.IResolvable): any {
+export function ccDataSourceAlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyToHclTerraform(struct?: CcDataSource.AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1462,7 +1462,7 @@ export function ccDataSourceSnowflakeParametersPropertyToTerraform(struct?: CcDa
         database: cdktn.stringToTerraform(struct!.database),
         database_access_control_role: cdktn.stringToTerraform(struct!.databaseAccessControlRole),
         host: cdktn.stringToTerraform(struct!.host),
-        o_auth_parameters: ccDataSourceOAuthParametersPropertyToTerraform(struct!.oAuthParameters),
+        o_auth_parameters: ccDataSourceAlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyToTerraform(struct!.oAuthParameters),
         warehouse: cdktn.stringToTerraform(struct!.warehouse),
     }
 }
@@ -1499,10 +1499,10 @@ export function ccDataSourceSnowflakeParametersPropertyToHclTerraform(struct?: C
             storageClassType: "string",
         },
         o_auth_parameters: {
-            value: ccDataSourceOAuthParametersPropertyToHclTerraform(struct!.oAuthParameters),
+            value: ccDataSourceAlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyToHclTerraform(struct!.oAuthParameters),
             isBlock: true,
             type: "struct",
-            storageClassType: "OAuthParametersProperty",
+            storageClassType: "AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty",
         },
         warehouse: {
             value: cdktn.stringToHclTerraform(struct!.warehouse),
@@ -6074,7 +6074,7 @@ export class AlternateDataSourceParametersDatabricksParametersOAuthParametersIde
         return this._vpcConnectionArn;
     }
 }
-export interface AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty {
+export interface OAuthParametersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_data_source#identity_provider_resource_uri CcDataSource#identity_provider_resource_uri}
     */
@@ -6094,7 +6094,7 @@ export interface AlternateDataSourceParametersDatabricksParametersOAuthParameter
     */
     readonly tokenProviderUrl?: string;
 }
-export class AlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyOutputReference extends cdktn.ComplexObject {
+export class OAuthParametersPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -6106,7 +6106,7 @@ export class AlternateDataSourceParametersDatabricksParametersOAuthParametersPro
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OAuthParametersProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -6131,7 +6131,7 @@ export class AlternateDataSourceParametersDatabricksParametersOAuthParametersPro
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OAuthParametersProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6232,7 +6232,7 @@ export interface DatabricksParametersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_data_source#o_auth_parameters CcDataSource#o_auth_parameters}
     */
-    readonly oAuthParameters?: AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty;
+    readonly oAuthParameters?: OAuthParametersProperty;
     /**
     * <p>The port for the Databricks data source.</p>
     *
@@ -6345,11 +6345,11 @@ export class DatabricksParametersPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // o_auth_parameters - computed: true, optional: true, required: false
-    private _oAuthParameters = new AlternateDataSourceParametersDatabricksParametersOAuthParametersPropertyOutputReference(this, "o_auth_parameters");
+    private _oAuthParameters = new OAuthParametersPropertyOutputReference(this, "o_auth_parameters");
     public get oAuthParameters() {
         return this._oAuthParameters;
     }
-    public putOAuthParameters(value: AlternateDataSourceParametersDatabricksParametersOAuthParametersProperty) {
+    public putOAuthParameters(value: OAuthParametersProperty) {
         this._oAuthParameters.internalValue = value;
     }
     public resetOAuthParameters() {
@@ -7865,7 +7865,7 @@ export class AlternateDataSourceParametersSnowflakeParametersOAuthParametersIden
         return this._vpcConnectionArn;
     }
 }
-export interface OAuthParametersProperty {
+export interface AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_data_source#identity_provider_resource_uri CcDataSource#identity_provider_resource_uri}
     */
@@ -7885,7 +7885,7 @@ export interface OAuthParametersProperty {
     */
     readonly tokenProviderUrl?: string;
 }
-export class OAuthParametersPropertyOutputReference extends cdktn.ComplexObject {
+export class AlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7897,7 +7897,7 @@ export class OAuthParametersPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): OAuthParametersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7922,7 +7922,7 @@ export class OAuthParametersPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OAuthParametersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -8033,7 +8033,7 @@ export interface SnowflakeParametersProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_data_source#o_auth_parameters CcDataSource#o_auth_parameters}
     */
-    readonly oAuthParameters?: OAuthParametersProperty;
+    readonly oAuthParameters?: AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty;
     /**
     * <p>Warehouse.</p>
     *
@@ -8178,11 +8178,11 @@ export class SnowflakeParametersPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // o_auth_parameters - computed: true, optional: true, required: false
-    private _oAuthParameters = new OAuthParametersPropertyOutputReference(this, "o_auth_parameters");
+    private _oAuthParameters = new AlternateDataSourceParametersSnowflakeParametersOAuthParametersPropertyOutputReference(this, "o_auth_parameters");
     public get oAuthParameters() {
         return this._oAuthParameters;
     }
-    public putOAuthParameters(value: OAuthParametersProperty) {
+    public putOAuthParameters(value: AlternateDataSourceParametersSnowflakeParametersOAuthParametersProperty) {
         this._oAuthParameters.internalValue = value;
     }
     public resetOAuthParameters() {

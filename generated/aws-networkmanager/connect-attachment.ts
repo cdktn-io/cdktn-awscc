@@ -382,7 +382,7 @@ export function ccConnectAttachmentConnectAttachmentOptionsPropertyToHclTerrafor
 }
 
 
-export function ccConnectAttachmentTagPropertyToTerraform(struct?: CcConnectAttachment.TagProperty): any {
+export function ccConnectAttachmentProposedNetworkFunctionGroupChangeTagsPropertyToTerraform(struct?: CcConnectAttachment.ProposedNetworkFunctionGroupChangeTagsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -392,7 +392,7 @@ export function ccConnectAttachmentTagPropertyToTerraform(struct?: CcConnectAtta
 }
 
 
-export function ccConnectAttachmentTagPropertyToHclTerraform(struct?: CcConnectAttachment.TagProperty): any {
+export function ccConnectAttachmentProposedNetworkFunctionGroupChangeTagsPropertyToHclTerraform(struct?: CcConnectAttachment.ProposedNetworkFunctionGroupChangeTagsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -424,7 +424,7 @@ export function ccConnectAttachmentProposedNetworkFunctionGroupChangePropertyToH
 }
 
 
-export function ccConnectAttachmentProposedSegmentChangeTagsPropertyToTerraform(struct?: CcConnectAttachment.ProposedSegmentChangeTagsProperty): any {
+export function ccConnectAttachmentTagPropertyToTerraform(struct?: CcConnectAttachment.TagProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -434,7 +434,7 @@ export function ccConnectAttachmentProposedSegmentChangeTagsPropertyToTerraform(
 }
 
 
-export function ccConnectAttachmentProposedSegmentChangeTagsPropertyToHclTerraform(struct?: CcConnectAttachment.ProposedSegmentChangeTagsProperty): any {
+export function ccConnectAttachmentTagPropertyToHclTerraform(struct?: CcConnectAttachment.TagProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -570,6 +570,109 @@ export class ConnectAttachmentOptionsPropertyOutputReference extends cdktn.Compl
         return this._protocol;
     }
 }
+export interface ProposedNetworkFunctionGroupChangeTagsProperty {
+}
+export class ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): ProposedNetworkFunctionGroupChangeTagsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedNetworkFunctionGroupChangeTagsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // key - computed: true, optional: false, required: false
+    public get key() {
+        return this.getStringAttribute('key');
+    }
+
+    // value - computed: true, optional: false, required: false
+    public get value() {
+        return this.getStringAttribute('value');
+    }
+}
+
+export class ProposedNetworkFunctionGroupChangeTagsPropertyList extends cdktn.ComplexList {
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference {
+        return new ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ProposedNetworkFunctionGroupChangeProperty {
+}
+export class ProposedNetworkFunctionGroupChangePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProposedNetworkFunctionGroupChangeProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProposedNetworkFunctionGroupChangeProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // attachment_policy_rule_number - computed: true, optional: false, required: false
+    public get attachmentPolicyRuleNumber() {
+        return this.getNumberAttribute('attachment_policy_rule_number');
+    }
+
+    // network_function_group_name - computed: true, optional: false, required: false
+    public get networkFunctionGroupName() {
+        return this.getStringAttribute('network_function_group_name');
+    }
+
+    // tags - computed: true, optional: false, required: false
+    private _tags = new ProposedNetworkFunctionGroupChangeTagsPropertyList(this, "tags", true);
+    public get tags() {
+        return this._tags;
+    }
+}
 export interface TagProperty {
 }
 export class TagPropertyOutputReference extends cdktn.ComplexObject {
@@ -629,109 +732,6 @@ export class TagPropertyList extends cdktn.ComplexList {
         return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ProposedNetworkFunctionGroupChangeProperty {
-}
-export class ProposedNetworkFunctionGroupChangePropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
-        super(terraformResource, terraformAttribute, false);
-    }
-
-    public get internalValue(): ProposedNetworkFunctionGroupChangeProperty | undefined {
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: ProposedNetworkFunctionGroupChangeProperty | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-        }
-    }
-
-    // attachment_policy_rule_number - computed: true, optional: false, required: false
-    public get attachmentPolicyRuleNumber() {
-        return this.getNumberAttribute('attachment_policy_rule_number');
-    }
-
-    // network_function_group_name - computed: true, optional: false, required: false
-    public get networkFunctionGroupName() {
-        return this.getStringAttribute('network_function_group_name');
-    }
-
-    // tags - computed: true, optional: false, required: false
-    private _tags = new TagPropertyList(this, "tags", true);
-    public get tags() {
-        return this._tags;
-    }
-}
-export interface ProposedSegmentChangeTagsProperty {
-}
-export class ProposedSegmentChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
-    private isEmptyObject = false;
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param complexObjectIndex the index of this item in the list
-    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
-        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
-    }
-
-    public get internalValue(): ProposedSegmentChangeTagsProperty | undefined {
-        let hasAnyValues = this.isEmptyObject;
-        const internalValueResult: any = {};
-        return hasAnyValues ? internalValueResult : undefined;
-    }
-
-    public set internalValue(value: ProposedSegmentChangeTagsProperty | undefined) {
-        if (value === undefined) {
-            this.isEmptyObject = false;
-        }
-        else {
-            this.isEmptyObject = Object.keys(value).length === 0;
-        }
-    }
-
-    // key - computed: true, optional: false, required: false
-    public get key() {
-        return this.getStringAttribute('key');
-    }
-
-    // value - computed: true, optional: false, required: false
-    public get value() {
-        return this.getStringAttribute('value');
-    }
-}
-
-export class ProposedSegmentChangeTagsPropertyList extends cdktn.ComplexList {
-
-    /**
-    * @param terraformResource The parent resource
-    * @param terraformAttribute The attribute on the parent resource this class is referencing
-    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
-    */
-    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
-        super(terraformResource, terraformAttribute, wrapsSet);
-    }
-
-    /**
-    * @param index the index of the item to return
-    */
-    public get(index: number): ProposedSegmentChangeTagsPropertyOutputReference {
-        return new ProposedSegmentChangeTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
-    }
-}
 export interface ProposedSegmentChangeProperty {
 }
 export class ProposedSegmentChangePropertyOutputReference extends cdktn.ComplexObject {
@@ -771,7 +771,7 @@ export class ProposedSegmentChangePropertyOutputReference extends cdktn.ComplexO
     }
 
     // tags - computed: true, optional: false, required: false
-    private _tags = new ProposedSegmentChangeTagsPropertyList(this, "tags", true);
+    private _tags = new TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }

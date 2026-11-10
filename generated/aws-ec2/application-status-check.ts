@@ -29,7 +29,7 @@ export interface CcApplicationStatusCheckProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#health_check_paths CcApplicationStatusCheck#health_check_paths}
     */
-    readonly healthCheckPaths?: CcApplicationStatusCheck.HealthCheckPathsProperty[] | cdktn.IResolvable;
+    readonly healthCheckPaths?: CcApplicationStatusCheck.HealthCheckPathProperty[] | cdktn.IResolvable;
     /**
     * Seconds to wait after instance launch before beginning health checks.
     *
@@ -89,7 +89,7 @@ export interface CcApplicationStatusCheckProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#tags CcApplicationStatusCheck#tags}
     */
-    readonly tags?: CcApplicationStatusCheck.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcApplicationStatusCheck.TagProperty[] | cdktn.IResolvable;
     /**
     * The timeout, in seconds, for each health check probe.
     *
@@ -233,11 +233,11 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
     }
 
     // health_check_paths - computed: true, optional: true, required: false
-    private _healthCheckPaths = new CcApplicationStatusCheck.HealthCheckPathsPropertyList(this, "health_check_paths", false);
+    private _healthCheckPaths = new CcApplicationStatusCheck.HealthCheckPathPropertyList(this, "health_check_paths", false);
     public get healthCheckPaths() {
         return this._healthCheckPaths;
     }
-    public putHealthCheckPaths(value: CcApplicationStatusCheck.HealthCheckPathsProperty[] | cdktn.IResolvable) {
+    public putHealthCheckPaths(value: CcApplicationStatusCheck.HealthCheckPathProperty[] | cdktn.IResolvable) {
         this._healthCheckPaths.internalValue = value;
     }
     public resetHealthCheckPaths() {
@@ -392,11 +392,11 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcApplicationStatusCheck.TagsPropertyList(this, "tags", true);
+    private _tags = new CcApplicationStatusCheck.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcApplicationStatusCheck.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcApplicationStatusCheck.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -432,7 +432,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
             aggregation: cdktn.stringToTerraform(this._aggregation),
             device_index: cdktn.numberToTerraform(this._deviceIndex),
             failure_threshold: cdktn.numberToTerraform(this._failureThreshold),
-            health_check_paths: cdktn.listMapper(ccApplicationStatusCheckHealthCheckPathsPropertyToTerraform, false)(this._healthCheckPaths.internalValue),
+            health_check_paths: cdktn.listMapper(ccApplicationStatusCheckHealthCheckPathPropertyToTerraform, false)(this._healthCheckPaths.internalValue),
             initialization_grace_period_seconds: cdktn.numberToTerraform(this._initializationGracePeriodSeconds),
             interval: cdktn.numberToTerraform(this._interval),
             ip_scope: cdktn.stringToTerraform(this._ipScope),
@@ -442,7 +442,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
             protocol: cdktn.stringToTerraform(this._protocol),
             status_code_matcher: cdktn.stringToTerraform(this._statusCodeMatcher),
             success_threshold: cdktn.numberToTerraform(this._successThreshold),
-            tags: cdktn.listMapper(ccApplicationStatusCheckTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccApplicationStatusCheckTagPropertyToTerraform, false)(this._tags.internalValue),
             timeout: cdktn.numberToTerraform(this._timeout),
         };
     }
@@ -468,10 +468,10 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
                 storageClassType: "number",
             },
             health_check_paths: {
-                value: cdktn.listMapperHcl(ccApplicationStatusCheckHealthCheckPathsPropertyToHclTerraform, false)(this._healthCheckPaths.internalValue),
+                value: cdktn.listMapperHcl(ccApplicationStatusCheckHealthCheckPathPropertyToHclTerraform, false)(this._healthCheckPaths.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcApplicationStatusCheck.HealthCheckPathsPropertyList",
+                storageClassType: "CcApplicationStatusCheck.HealthCheckPathPropertyList",
             },
             initialization_grace_period_seconds: {
                 value: cdktn.numberToHclTerraform(this._initializationGracePeriodSeconds),
@@ -528,10 +528,10 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
                 storageClassType: "number",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccApplicationStatusCheckTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccApplicationStatusCheckTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcApplicationStatusCheck.TagsPropertyList",
+                storageClassType: "CcApplicationStatusCheck.TagPropertyList",
             },
             timeout: {
                 value: cdktn.numberToHclTerraform(this._timeout),
@@ -546,7 +546,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
     }
 }
 
-export function ccApplicationStatusCheckDestinationsPropertyToTerraform(struct?: CcApplicationStatusCheck.DestinationsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathDestinationPropertyToTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -558,7 +558,7 @@ export function ccApplicationStatusCheckDestinationsPropertyToTerraform(struct?:
 }
 
 
-export function ccApplicationStatusCheckDestinationsPropertyToHclTerraform(struct?: CcApplicationStatusCheck.DestinationsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathDestinationPropertyToHclTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -583,7 +583,7 @@ export function ccApplicationStatusCheckDestinationsPropertyToHclTerraform(struc
 }
 
 
-export function ccApplicationStatusCheckSourcePropertyToTerraform(struct?: CcApplicationStatusCheck.SourceProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathSourcePropertyToTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -595,7 +595,7 @@ export function ccApplicationStatusCheckSourcePropertyToTerraform(struct?: CcApp
 }
 
 
-export function ccApplicationStatusCheckSourcePropertyToHclTerraform(struct?: CcApplicationStatusCheck.SourceProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathSourcePropertyToHclTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -620,35 +620,35 @@ export function ccApplicationStatusCheckSourcePropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccApplicationStatusCheckHealthCheckPathsPropertyToTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathPropertyToTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        destinations: cdktn.listMapper(ccApplicationStatusCheckDestinationsPropertyToTerraform, false)(struct!.destinations),
-        source: ccApplicationStatusCheckSourcePropertyToTerraform(struct!.source),
+        destinations: cdktn.listMapper(ccApplicationStatusCheckHealthCheckPathDestinationPropertyToTerraform, false)(struct!.destinations),
+        source: ccApplicationStatusCheckHealthCheckPathSourcePropertyToTerraform(struct!.source),
     }
 }
 
 
-export function ccApplicationStatusCheckHealthCheckPathsPropertyToHclTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckHealthCheckPathPropertyToHclTerraform(struct?: CcApplicationStatusCheck.HealthCheckPathProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         destinations: {
-            value: cdktn.listMapperHcl(ccApplicationStatusCheckDestinationsPropertyToHclTerraform, false)(struct!.destinations),
+            value: cdktn.listMapperHcl(ccApplicationStatusCheckHealthCheckPathDestinationPropertyToHclTerraform, false)(struct!.destinations),
             isBlock: true,
             type: "list",
-            storageClassType: "DestinationsPropertyList",
+            storageClassType: "HealthCheckPathDestinationPropertyList",
         },
         source: {
-            value: ccApplicationStatusCheckSourcePropertyToHclTerraform(struct!.source),
+            value: ccApplicationStatusCheckHealthCheckPathSourcePropertyToHclTerraform(struct!.source),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourceProperty",
+            storageClassType: "HealthCheckPathSourceProperty",
         },
     };
 
@@ -657,7 +657,7 @@ export function ccApplicationStatusCheckHealthCheckPathsPropertyToHclTerraform(s
 }
 
 
-export function ccApplicationStatusCheckTagsPropertyToTerraform(struct?: CcApplicationStatusCheck.TagsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckTagPropertyToTerraform(struct?: CcApplicationStatusCheck.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -669,7 +669,7 @@ export function ccApplicationStatusCheckTagsPropertyToTerraform(struct?: CcAppli
 }
 
 
-export function ccApplicationStatusCheckTagsPropertyToHclTerraform(struct?: CcApplicationStatusCheck.TagsProperty | cdktn.IResolvable): any {
+export function ccApplicationStatusCheckTagPropertyToHclTerraform(struct?: CcApplicationStatusCheck.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -695,7 +695,7 @@ export function ccApplicationStatusCheckTagsPropertyToHclTerraform(struct?: CcAp
 
 
 export namespace CcApplicationStatusCheck {
-export interface DestinationsProperty {
+export interface HealthCheckPathDestinationProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
     */
@@ -705,7 +705,7 @@ export interface DestinationsProperty {
     */
     readonly subnetId?: string;
 }
-export class DestinationsPropertyOutputReference extends cdktn.ComplexObject {
+export class HealthCheckPathDestinationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -719,7 +719,7 @@ export class DestinationsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): DestinationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HealthCheckPathDestinationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -736,7 +736,7 @@ export class DestinationsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DestinationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HealthCheckPathDestinationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -788,8 +788,8 @@ export class DestinationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class DestinationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : DestinationsProperty[] | cdktn.IResolvable
+export class HealthCheckPathDestinationPropertyList extends cdktn.ComplexList {
+    public internalValue? : HealthCheckPathDestinationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -803,11 +803,11 @@ export class DestinationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): DestinationsPropertyOutputReference {
-        return new DestinationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): HealthCheckPathDestinationPropertyOutputReference {
+        return new HealthCheckPathDestinationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SourceProperty {
+export interface HealthCheckPathSourceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
     */
@@ -817,7 +817,7 @@ export interface SourceProperty {
     */
     readonly subnetId?: string;
 }
-export class SourcePropertyOutputReference extends cdktn.ComplexObject {
+export class HealthCheckPathSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -829,7 +829,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HealthCheckPathSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -846,7 +846,7 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HealthCheckPathSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -897,17 +897,17 @@ export class SourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._subnetId;
     }
 }
-export interface HealthCheckPathsProperty {
+export interface HealthCheckPathProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#destinations CcApplicationStatusCheck#destinations}
     */
-    readonly destinations?: DestinationsProperty[] | cdktn.IResolvable;
+    readonly destinations?: HealthCheckPathDestinationProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#source CcApplicationStatusCheck#source}
     */
-    readonly source?: SourceProperty;
+    readonly source?: HealthCheckPathSourceProperty;
 }
-export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject {
+export class HealthCheckPathPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -921,7 +921,7 @@ export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): HealthCheckPathsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): HealthCheckPathProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -938,7 +938,7 @@ export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HealthCheckPathsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: HealthCheckPathProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -958,11 +958,11 @@ export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // destinations - computed: true, optional: true, required: false
-    private _destinations = new DestinationsPropertyList(this, "destinations", false);
+    private _destinations = new HealthCheckPathDestinationPropertyList(this, "destinations", false);
     public get destinations() {
         return this._destinations;
     }
-    public putDestinations(value: DestinationsProperty[] | cdktn.IResolvable) {
+    public putDestinations(value: HealthCheckPathDestinationProperty[] | cdktn.IResolvable) {
         this._destinations.internalValue = value;
     }
     public resetDestinations() {
@@ -974,11 +974,11 @@ export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // source - computed: true, optional: true, required: false
-    private _source = new SourcePropertyOutputReference(this, "source");
+    private _source = new HealthCheckPathSourcePropertyOutputReference(this, "source");
     public get source() {
         return this._source;
     }
-    public putSource(value: SourceProperty) {
+    public putSource(value: HealthCheckPathSourceProperty) {
         this._source.internalValue = value;
     }
     public resetSource() {
@@ -990,8 +990,8 @@ export class HealthCheckPathsPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class HealthCheckPathsPropertyList extends cdktn.ComplexList {
-    public internalValue? : HealthCheckPathsProperty[] | cdktn.IResolvable
+export class HealthCheckPathPropertyList extends cdktn.ComplexList {
+    public internalValue? : HealthCheckPathProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1005,11 +1005,11 @@ export class HealthCheckPathsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): HealthCheckPathsPropertyOutputReference {
-        return new HealthCheckPathsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): HealthCheckPathPropertyOutputReference {
+        return new HealthCheckPathPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_application_status_check#key CcApplicationStatusCheck#key}
     */
@@ -1019,7 +1019,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1033,7 +1033,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1050,7 +1050,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1102,8 +1102,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1117,8 +1117,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

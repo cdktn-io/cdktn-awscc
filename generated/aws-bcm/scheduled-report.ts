@@ -41,13 +41,13 @@ export interface CcScheduledReportProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcm_scheduled_report#tags CcScheduledReport#tags}
     */
-    readonly tags?: CcScheduledReport.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcScheduledReport.TagProperty[] | cdktn.IResolvable;
     /**
     * The date range override applied to widgets in the scheduled report.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcm_scheduled_report#widget_date_range_override CcScheduledReport#widget_date_range_override}
     */
-    readonly widgetDateRangeOverride?: CcScheduledReport.WidgetDateRangeOverrideProperty;
+    readonly widgetDateRangeOverride?: CcScheduledReport.DateTimeRangeProperty;
     /**
     * The list of widget identifiers included in the scheduled report. If not specified, all widgets in the dashboard are included.
     *
@@ -210,11 +210,11 @@ export class CcScheduledReport extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcScheduledReport.TagsPropertyList(this, "tags", false);
+    private _tags = new CcScheduledReport.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcScheduledReport.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcScheduledReport.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -231,11 +231,11 @@ export class CcScheduledReport extends cdktn.TerraformResource {
     }
 
     // widget_date_range_override - computed: true, optional: true, required: false
-    private _widgetDateRangeOverride = new CcScheduledReport.WidgetDateRangeOverridePropertyOutputReference(this, "widget_date_range_override");
+    private _widgetDateRangeOverride = new CcScheduledReport.DateTimeRangePropertyOutputReference(this, "widget_date_range_override");
     public get widgetDateRangeOverride() {
         return this._widgetDateRangeOverride;
     }
-    public putWidgetDateRangeOverride(value: CcScheduledReport.WidgetDateRangeOverrideProperty) {
+    public putWidgetDateRangeOverride(value: CcScheduledReport.DateTimeRangeProperty) {
         this._widgetDateRangeOverride.internalValue = value;
     }
     public resetWidgetDateRangeOverride() {
@@ -273,8 +273,8 @@ export class CcScheduledReport extends cdktn.TerraformResource {
             name: cdktn.stringToTerraform(this._name),
             schedule_config: ccScheduledReportScheduleConfigPropertyToTerraform(this._scheduleConfig.internalValue),
             scheduled_report_execution_role_arn: cdktn.stringToTerraform(this._scheduledReportExecutionRoleArn),
-            tags: cdktn.listMapper(ccScheduledReportTagsPropertyToTerraform, false)(this._tags.internalValue),
-            widget_date_range_override: ccScheduledReportWidgetDateRangeOverridePropertyToTerraform(this._widgetDateRangeOverride.internalValue),
+            tags: cdktn.listMapper(ccScheduledReportTagPropertyToTerraform, false)(this._tags.internalValue),
+            widget_date_range_override: ccScheduledReportDateTimeRangePropertyToTerraform(this._widgetDateRangeOverride.internalValue),
             widget_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(this._widgetIds),
         };
     }
@@ -312,16 +312,16 @@ export class CcScheduledReport extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccScheduledReportTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccScheduledReportTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcScheduledReport.TagsPropertyList",
+                storageClassType: "CcScheduledReport.TagPropertyList",
             },
             widget_date_range_override: {
-                value: ccScheduledReportWidgetDateRangeOverridePropertyToHclTerraform(this._widgetDateRangeOverride.internalValue),
+                value: ccScheduledReportDateTimeRangePropertyToHclTerraform(this._widgetDateRangeOverride.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcScheduledReport.WidgetDateRangeOverrideProperty",
+                storageClassType: "CcScheduledReport.DateTimeRangeProperty",
             },
             widget_ids: {
                 value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._widgetIds),
@@ -445,7 +445,7 @@ export function ccScheduledReportScheduleConfigPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccScheduledReportTagsPropertyToTerraform(struct?: CcScheduledReport.TagsProperty | cdktn.IResolvable): any {
+export function ccScheduledReportTagPropertyToTerraform(struct?: CcScheduledReport.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -457,7 +457,7 @@ export function ccScheduledReportTagsPropertyToTerraform(struct?: CcScheduledRep
 }
 
 
-export function ccScheduledReportTagsPropertyToHclTerraform(struct?: CcScheduledReport.TagsProperty | cdktn.IResolvable): any {
+export function ccScheduledReportTagPropertyToHclTerraform(struct?: CcScheduledReport.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -482,7 +482,7 @@ export function ccScheduledReportTagsPropertyToHclTerraform(struct?: CcScheduled
 }
 
 
-export function ccScheduledReportEndTimePropertyToTerraform(struct?: CcScheduledReport.EndTimeProperty | cdktn.IResolvable): any {
+export function ccScheduledReportDateTimeValuePropertyToTerraform(struct?: CcScheduledReport.DateTimeValueProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -494,7 +494,7 @@ export function ccScheduledReportEndTimePropertyToTerraform(struct?: CcScheduled
 }
 
 
-export function ccScheduledReportEndTimePropertyToHclTerraform(struct?: CcScheduledReport.EndTimeProperty | cdktn.IResolvable): any {
+export function ccScheduledReportDateTimeValuePropertyToHclTerraform(struct?: CcScheduledReport.DateTimeValueProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -556,29 +556,29 @@ export function ccScheduledReportStartTimePropertyToHclTerraform(struct?: CcSche
 }
 
 
-export function ccScheduledReportWidgetDateRangeOverridePropertyToTerraform(struct?: CcScheduledReport.WidgetDateRangeOverrideProperty | cdktn.IResolvable): any {
+export function ccScheduledReportDateTimeRangePropertyToTerraform(struct?: CcScheduledReport.DateTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        end_time: ccScheduledReportEndTimePropertyToTerraform(struct!.endTime),
+        end_time: ccScheduledReportDateTimeValuePropertyToTerraform(struct!.endTime),
         start_time: ccScheduledReportStartTimePropertyToTerraform(struct!.startTime),
     }
 }
 
 
-export function ccScheduledReportWidgetDateRangeOverridePropertyToHclTerraform(struct?: CcScheduledReport.WidgetDateRangeOverrideProperty | cdktn.IResolvable): any {
+export function ccScheduledReportDateTimeRangePropertyToHclTerraform(struct?: CcScheduledReport.DateTimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         end_time: {
-            value: ccScheduledReportEndTimePropertyToHclTerraform(struct!.endTime),
+            value: ccScheduledReportDateTimeValuePropertyToHclTerraform(struct!.endTime),
             isBlock: true,
             type: "struct",
-            storageClassType: "EndTimeProperty",
+            storageClassType: "DateTimeValueProperty",
         },
         start_time: {
             value: ccScheduledReportStartTimePropertyToHclTerraform(struct!.startTime),
@@ -876,7 +876,7 @@ export class ScheduleConfigPropertyOutputReference extends cdktn.ComplexObject {
         return this._state;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -890,7 +890,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -904,7 +904,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -921,7 +921,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -973,8 +973,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -988,11 +988,11 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface EndTimeProperty {
+export interface DateTimeValueProperty {
     /**
     * Whether Value is an absolute date or a duration relative to now.
     *
@@ -1006,7 +1006,7 @@ export interface EndTimeProperty {
     */
     readonly value?: string;
 }
-export class EndTimePropertyOutputReference extends cdktn.ComplexObject {
+export class DateTimeValuePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1018,7 +1018,7 @@ export class EndTimePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EndTimeProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DateTimeValueProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1035,7 +1035,7 @@ export class EndTimePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EndTimeProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DateTimeValueProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1180,13 +1180,13 @@ export class StartTimePropertyOutputReference extends cdktn.ComplexObject {
         return this._value;
     }
 }
-export interface WidgetDateRangeOverrideProperty {
+export interface DateTimeRangeProperty {
     /**
     * The end of the range.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcm_scheduled_report#end_time CcScheduledReport#end_time}
     */
-    readonly endTime?: EndTimeProperty;
+    readonly endTime?: DateTimeValueProperty;
     /**
     * The start of the range.
     *
@@ -1194,7 +1194,7 @@ export interface WidgetDateRangeOverrideProperty {
     */
     readonly startTime?: StartTimeProperty;
 }
-export class WidgetDateRangeOverridePropertyOutputReference extends cdktn.ComplexObject {
+export class DateTimeRangePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1206,7 +1206,7 @@ export class WidgetDateRangeOverridePropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): WidgetDateRangeOverrideProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DateTimeRangeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1223,7 +1223,7 @@ export class WidgetDateRangeOverridePropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: WidgetDateRangeOverrideProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DateTimeRangeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1243,11 +1243,11 @@ export class WidgetDateRangeOverridePropertyOutputReference extends cdktn.Comple
     }
 
     // end_time - computed: true, optional: true, required: false
-    private _endTime = new EndTimePropertyOutputReference(this, "end_time");
+    private _endTime = new DateTimeValuePropertyOutputReference(this, "end_time");
     public get endTime() {
         return this._endTime;
     }
-    public putEndTime(value: EndTimeProperty) {
+    public putEndTime(value: DateTimeValueProperty) {
         this._endTime.internalValue = value;
     }
     public resetEndTime() {

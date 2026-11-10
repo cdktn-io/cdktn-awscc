@@ -11,7 +11,7 @@ export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_pipeline#computations CcPipeline#computations}
     */
-    readonly computations: CcPipeline.ComputationsProperty[] | cdktn.IResolvable;
+    readonly computations: CcPipeline.ComputeNodeProperty[] | cdktn.IResolvable;
     /**
     * A description of the pipeline.
     *
@@ -35,7 +35,7 @@ export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_pipeline#tags CcPipeline#tags}
     */
-    readonly tags?: CcPipeline.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcPipeline.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the workspace.
     *
@@ -107,11 +107,11 @@ export class CcPipeline extends cdktn.TerraformResource {
     // ==========
 
     // computations - computed: false, optional: false, required: true
-    private _computations = new CcPipeline.ComputationsPropertyList(this, "computations", false);
+    private _computations = new CcPipeline.ComputeNodePropertyList(this, "computations", false);
     public get computations() {
         return this._computations;
     }
-    public putComputations(value: CcPipeline.ComputationsProperty[] | cdktn.IResolvable) {
+    public putComputations(value: CcPipeline.ComputeNodeProperty[] | cdktn.IResolvable) {
         this._computations.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -180,11 +180,11 @@ export class CcPipeline extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcPipeline.TagsPropertyList(this, "tags", false);
+    private _tags = new CcPipeline.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcPipeline.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcPipeline.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -214,11 +214,11 @@ export class CcPipeline extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            computations: cdktn.listMapper(ccPipelineComputationsPropertyToTerraform, false)(this._computations.internalValue),
+            computations: cdktn.listMapper(ccPipelineComputeNodePropertyToTerraform, false)(this._computations.internalValue),
             description: cdktn.stringToTerraform(this._description),
             environment_variables: cdktn.hashMapper(cdktn.stringToTerraform)(this._environmentVariables),
             pipeline_name: cdktn.stringToTerraform(this._pipelineName),
-            tags: cdktn.listMapper(ccPipelineTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccPipelineTagPropertyToTerraform, false)(this._tags.internalValue),
             workspace_name: cdktn.stringToTerraform(this._workspaceName),
         };
     }
@@ -226,10 +226,10 @@ export class CcPipeline extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             computations: {
-                value: cdktn.listMapperHcl(ccPipelineComputationsPropertyToHclTerraform, false)(this._computations.internalValue),
+                value: cdktn.listMapperHcl(ccPipelineComputeNodePropertyToHclTerraform, false)(this._computations.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcPipeline.ComputationsPropertyList",
+                storageClassType: "CcPipeline.ComputeNodePropertyList",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -250,10 +250,10 @@ export class CcPipeline extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccPipelineTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccPipelineTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcPipeline.TagsPropertyList",
+                storageClassType: "CcPipeline.TagPropertyList",
             },
             workspace_name: {
                 value: cdktn.stringToHclTerraform(this._workspaceName),
@@ -268,7 +268,7 @@ export class CcPipeline extends cdktn.TerraformResource {
     }
 }
 
-export function ccPipelineComputationsPropertyToTerraform(struct?: CcPipeline.ComputationsProperty | cdktn.IResolvable): any {
+export function ccPipelineComputeNodePropertyToTerraform(struct?: CcPipeline.ComputeNodeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -282,7 +282,7 @@ export function ccPipelineComputationsPropertyToTerraform(struct?: CcPipeline.Co
 }
 
 
-export function ccPipelineComputationsPropertyToHclTerraform(struct?: CcPipeline.ComputationsProperty | cdktn.IResolvable): any {
+export function ccPipelineComputeNodePropertyToHclTerraform(struct?: CcPipeline.ComputeNodeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -319,7 +319,7 @@ export function ccPipelineComputationsPropertyToHclTerraform(struct?: CcPipeline
 }
 
 
-export function ccPipelineTagsPropertyToTerraform(struct?: CcPipeline.TagsProperty | cdktn.IResolvable): any {
+export function ccPipelineTagPropertyToTerraform(struct?: CcPipeline.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -331,7 +331,7 @@ export function ccPipelineTagsPropertyToTerraform(struct?: CcPipeline.TagsProper
 }
 
 
-export function ccPipelineTagsPropertyToHclTerraform(struct?: CcPipeline.TagsProperty | cdktn.IResolvable): any {
+export function ccPipelineTagPropertyToHclTerraform(struct?: CcPipeline.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -357,7 +357,7 @@ export function ccPipelineTagsPropertyToHclTerraform(struct?: CcPipeline.TagsPro
 
 
 export namespace CcPipeline {
-export interface ComputationsProperty {
+export interface ComputeNodeProperty {
     /**
     * The unique name for this compute node within the pipeline.
     *
@@ -383,7 +383,7 @@ export interface ComputationsProperty {
     */
     readonly taskName: string;
 }
-export class ComputationsPropertyOutputReference extends cdktn.ComplexObject {
+export class ComputeNodePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -397,7 +397,7 @@ export class ComputationsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ComputationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ComputeNodeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -422,7 +422,7 @@ export class ComputationsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ComputationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ComputeNodeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -504,8 +504,8 @@ export class ComputationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ComputationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ComputationsProperty[] | cdktn.IResolvable
+export class ComputeNodePropertyList extends cdktn.ComplexList {
+    public internalValue? : ComputeNodeProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -519,11 +519,11 @@ export class ComputationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ComputationsPropertyOutputReference {
-        return new ComputationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ComputeNodePropertyOutputReference {
+        return new ComputeNodePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -537,7 +537,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -551,7 +551,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -568,7 +568,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -620,8 +620,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -635,8 +635,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

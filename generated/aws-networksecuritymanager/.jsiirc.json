@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_networksecuritymanager"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Networksecuritymanager"
+      "namespace": "Io.Cdktn.AwsCc.NetworkSecurityManager"
     },
     "java": {
       "package": "io.cdktn.awscc.services.networksecuritymanager"

@@ -29,7 +29,7 @@ export interface CcRcsAgentProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_rcs_agent#tags CcRcsAgent#tags}
     */
-    readonly tags?: CcRcsAgent.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcRcsAgent.TagProperty[] | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the two way channel where inbound messages are delivered.
     *
@@ -220,11 +220,11 @@ export class CcRcsAgent extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcRcsAgent.TagsPropertyList(this, "tags", true);
+    private _tags = new CcRcsAgent.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcRcsAgent.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcRcsAgent.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -362,7 +362,7 @@ export class CcRcsAgent extends cdktn.TerraformResource {
             deletion_protection_enabled: cdktn.booleanToTerraform(this._deletionProtectionEnabled),
             opt_out_list_name: cdktn.stringToTerraform(this._optOutListName),
             self_managed_opt_outs_enabled: cdktn.booleanToTerraform(this._selfManagedOptOutsEnabled),
-            tags: cdktn.listMapper(ccRcsAgentTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccRcsAgentTagPropertyToTerraform, false)(this._tags.internalValue),
             two_way_channel_arn: cdktn.stringToTerraform(this._twoWayChannelArn),
             two_way_channel_role: cdktn.stringToTerraform(this._twoWayChannelRole),
             two_way_enabled: cdktn.booleanToTerraform(this._twoWayEnabled),
@@ -394,10 +394,10 @@ export class CcRcsAgent extends cdktn.TerraformResource {
                 storageClassType: "boolean",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccRcsAgentTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccRcsAgentTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcRcsAgent.TagsPropertyList",
+                storageClassType: "CcRcsAgent.TagPropertyList",
             },
             two_way_channel_arn: {
                 value: cdktn.stringToHclTerraform(this._twoWayChannelArn),
@@ -448,7 +448,7 @@ export class CcRcsAgent extends cdktn.TerraformResource {
     }
 }
 
-export function ccRcsAgentTagsPropertyToTerraform(struct?: CcRcsAgent.TagsProperty | cdktn.IResolvable): any {
+export function ccRcsAgentTagPropertyToTerraform(struct?: CcRcsAgent.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -460,7 +460,7 @@ export function ccRcsAgentTagsPropertyToTerraform(struct?: CcRcsAgent.TagsProper
 }
 
 
-export function ccRcsAgentTagsPropertyToHclTerraform(struct?: CcRcsAgent.TagsProperty | cdktn.IResolvable): any {
+export function ccRcsAgentTagPropertyToHclTerraform(struct?: CcRcsAgent.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -507,7 +507,7 @@ export function ccRcsAgentTestingAgentPropertyToHclTerraform(struct?: CcRcsAgent
 
 
 export namespace CcRcsAgent {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -521,7 +521,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -535,7 +535,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -552,7 +552,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -604,8 +604,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -619,8 +619,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface TestingAgentProperty {

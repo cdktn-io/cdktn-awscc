@@ -472,7 +472,7 @@ export function ccFunctionAwsServiceRequestConfigurationPropertyToHclTerraform(s
 }
 
 
-export function ccFunctionFunctionListPropertyToTerraform(struct?: CcFunction.FunctionListProperty | cdktn.IResolvable): any {
+export function ccFunctionFunctionRefPropertyToTerraform(struct?: CcFunction.FunctionRefProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -485,7 +485,7 @@ export function ccFunctionFunctionListPropertyToTerraform(struct?: CcFunction.Fu
 }
 
 
-export function ccFunctionFunctionListPropertyToHclTerraform(struct?: CcFunction.FunctionListProperty | cdktn.IResolvable): any {
+export function ccFunctionFunctionRefPropertyToHclTerraform(struct?: CcFunction.FunctionRefProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -522,7 +522,7 @@ export function ccFunctionConcurrentExecutorConfigurationPropertyToTerraform(str
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        function_list: cdktn.listMapper(ccFunctionFunctionListPropertyToTerraform, false)(struct!.functionList),
+        function_list: cdktn.listMapper(ccFunctionFunctionRefPropertyToTerraform, false)(struct!.functionList),
         max_concurrency: cdktn.numberToTerraform(struct!.maxConcurrency),
         output: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.output),
         runtime: cdktn.stringToTerraform(struct!.runtime),
@@ -538,10 +538,10 @@ export function ccFunctionConcurrentExecutorConfigurationPropertyToHclTerraform(
     }
     const attrs = {
         function_list: {
-            value: cdktn.listMapperHcl(ccFunctionFunctionListPropertyToHclTerraform, false)(struct!.functionList),
+            value: cdktn.listMapperHcl(ccFunctionFunctionRefPropertyToHclTerraform, false)(struct!.functionList),
             isBlock: true,
             type: "list",
-            storageClassType: "FunctionListPropertyList",
+            storageClassType: "FunctionRefPropertyList",
         },
         max_concurrency: {
             value: cdktn.numberToHclTerraform(struct!.maxConcurrency),
@@ -683,7 +683,7 @@ export function ccFunctionHttpRequestConfigurationPropertyToHclTerraform(struct?
 }
 
 
-export function ccFunctionFunctionRefPropertyToTerraform(struct?: CcFunction.FunctionRefProperty | cdktn.IResolvable): any {
+export function ccFunctionFunctionListPropertyToTerraform(struct?: CcFunction.FunctionListProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -696,7 +696,7 @@ export function ccFunctionFunctionRefPropertyToTerraform(struct?: CcFunction.Fun
 }
 
 
-export function ccFunctionFunctionRefPropertyToHclTerraform(struct?: CcFunction.FunctionRefProperty | cdktn.IResolvable): any {
+export function ccFunctionFunctionListPropertyToHclTerraform(struct?: CcFunction.FunctionListProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -733,7 +733,7 @@ export function ccFunctionSequentialExecutorConfigurationPropertyToTerraform(str
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        function_list: cdktn.listMapper(ccFunctionFunctionRefPropertyToTerraform, false)(struct!.functionList),
+        function_list: cdktn.listMapper(ccFunctionFunctionListPropertyToTerraform, false)(struct!.functionList),
         output: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.output),
         runtime: cdktn.stringToTerraform(struct!.runtime),
         timeout_milliseconds: cdktn.numberToTerraform(struct!.timeoutMilliseconds),
@@ -748,10 +748,10 @@ export function ccFunctionSequentialExecutorConfigurationPropertyToHclTerraform(
     }
     const attrs = {
         function_list: {
-            value: cdktn.listMapperHcl(ccFunctionFunctionRefPropertyToHclTerraform, false)(struct!.functionList),
+            value: cdktn.listMapperHcl(ccFunctionFunctionListPropertyToHclTerraform, false)(struct!.functionList),
             isBlock: true,
             type: "list",
-            storageClassType: "FunctionRefPropertyList",
+            storageClassType: "FunctionListPropertyList",
         },
         output: {
             value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.output),
@@ -1176,7 +1176,7 @@ export class AwsServiceRequestConfigurationPropertyOutputReference extends cdktn
         return this._url;
     }
 }
-export interface FunctionListProperty {
+export interface FunctionRefProperty {
     /**
     * An optional alternate name for the child function within the executor. MediaTailor uses this value as the namespace for the child function's output. If omitted, MediaTailor uses the function identifier. The resolved namespace must be unique across all child functions in the list.
     *
@@ -1196,7 +1196,7 @@ export interface FunctionListProperty {
     */
     readonly runCondition?: string;
 }
-export class FunctionListPropertyOutputReference extends cdktn.ComplexObject {
+export class FunctionRefPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1210,7 +1210,7 @@ export class FunctionListPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): FunctionListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FunctionRefProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1231,7 +1231,7 @@ export class FunctionListPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FunctionListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FunctionRefProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1301,8 +1301,8 @@ export class FunctionListPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class FunctionListPropertyList extends cdktn.ComplexList {
-    public internalValue? : FunctionListProperty[] | cdktn.IResolvable
+export class FunctionRefPropertyList extends cdktn.ComplexList {
+    public internalValue? : FunctionRefProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1316,8 +1316,8 @@ export class FunctionListPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): FunctionListPropertyOutputReference {
-        return new FunctionListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FunctionRefPropertyOutputReference {
+        return new FunctionRefPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ConcurrentExecutorConfigurationProperty {
@@ -1326,7 +1326,7 @@ export interface ConcurrentExecutorConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_function#function_list CcFunction#function_list}
     */
-    readonly functionList?: FunctionListProperty[] | cdktn.IResolvable;
+    readonly functionList?: FunctionRefProperty[] | cdktn.IResolvable;
     /**
     * The maximum number of child functions that MediaTailor runs simultaneously. When the list contains more functions than MaxConcurrency, MediaTailor starts additional functions as running ones complete, so that no more than MaxConcurrency functions run at the same time. Valid values are 1 to 2.
     *
@@ -1419,11 +1419,11 @@ export class ConcurrentExecutorConfigurationPropertyOutputReference extends cdkt
     }
 
     // function_list - computed: true, optional: true, required: false
-    private _functionList = new FunctionListPropertyList(this, "function_list", false);
+    private _functionList = new FunctionRefPropertyList(this, "function_list", false);
     public get functionList() {
         return this._functionList;
     }
-    public putFunctionList(value: FunctionListProperty[] | cdktn.IResolvable) {
+    public putFunctionList(value: FunctionRefProperty[] | cdktn.IResolvable) {
         this._functionList.internalValue = value;
     }
     public resetFunctionList() {
@@ -1826,7 +1826,7 @@ export class HttpRequestConfigurationPropertyOutputReference extends cdktn.Compl
         return this._url;
     }
 }
-export interface FunctionRefProperty {
+export interface FunctionListProperty {
     /**
     * An optional alternate name for the child function within the executor. MediaTailor uses this value as the namespace for the child function's output. If omitted, MediaTailor uses the function identifier. The resolved namespace must be unique across all child functions in the list.
     *
@@ -1846,7 +1846,7 @@ export interface FunctionRefProperty {
     */
     readonly runCondition?: string;
 }
-export class FunctionRefPropertyOutputReference extends cdktn.ComplexObject {
+export class FunctionListPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1860,7 +1860,7 @@ export class FunctionRefPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): FunctionRefProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FunctionListProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1881,7 +1881,7 @@ export class FunctionRefPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FunctionRefProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FunctionListProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1951,8 +1951,8 @@ export class FunctionRefPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class FunctionRefPropertyList extends cdktn.ComplexList {
-    public internalValue? : FunctionRefProperty[] | cdktn.IResolvable
+export class FunctionListPropertyList extends cdktn.ComplexList {
+    public internalValue? : FunctionListProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1966,8 +1966,8 @@ export class FunctionRefPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): FunctionRefPropertyOutputReference {
-        return new FunctionRefPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FunctionListPropertyOutputReference {
+        return new FunctionListPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface SequentialExecutorConfigurationProperty {
@@ -1976,7 +1976,7 @@ export interface SequentialExecutorConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_function#function_list CcFunction#function_list}
     */
-    readonly functionList?: FunctionRefProperty[] | cdktn.IResolvable;
+    readonly functionList?: FunctionListProperty[] | cdktn.IResolvable;
     /**
     * A map of output bindings that controls which bindings the sequence commits to the session state after all steps complete. Each key is a namespaced output path, and each value is an expression that MediaTailor evaluates against the accumulated results of the steps.
     *
@@ -2057,11 +2057,11 @@ export class SequentialExecutorConfigurationPropertyOutputReference extends cdkt
     }
 
     // function_list - computed: true, optional: true, required: false
-    private _functionList = new FunctionRefPropertyList(this, "function_list", false);
+    private _functionList = new FunctionListPropertyList(this, "function_list", false);
     public get functionList() {
         return this._functionList;
     }
-    public putFunctionList(value: FunctionRefProperty[] | cdktn.IResolvable) {
+    public putFunctionList(value: FunctionListProperty[] | cdktn.IResolvable) {
         this._functionList.internalValue = value;
     }
     public resetFunctionList() {

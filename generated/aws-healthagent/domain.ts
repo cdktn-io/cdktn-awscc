@@ -17,7 +17,7 @@ export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/healthagent_domain#tags CcDomain#tags}
     */
-    readonly tags?: CcDomain.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDomain.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -123,11 +123,11 @@ export class CcDomain extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDomain.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDomain.TagsItemsPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDomain.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDomain.TagsItemsProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -145,7 +145,7 @@ export class CcDomain extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccDomainTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccDomainTagsItemsPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -158,10 +158,10 @@ export class CcDomain extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDomainTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDomainTagsItemsPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDomain.TagsPropertyList",
+                storageClassType: "CcDomain.TagsItemsPropertyList",
             },
         };
 
@@ -191,7 +191,7 @@ export function ccDomainEncryptionContextPropertyToHclTerraform(struct?: CcDomai
 }
 
 
-export function ccDomainTagsPropertyToTerraform(struct?: CcDomain.TagsProperty | cdktn.IResolvable): any {
+export function ccDomainTagsItemsPropertyToTerraform(struct?: CcDomain.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -203,7 +203,7 @@ export function ccDomainTagsPropertyToTerraform(struct?: CcDomain.TagsProperty |
 }
 
 
-export function ccDomainTagsPropertyToHclTerraform(struct?: CcDomain.TagsProperty | cdktn.IResolvable): any {
+export function ccDomainTagsItemsPropertyToHclTerraform(struct?: CcDomain.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -262,7 +262,7 @@ export class EncryptionContextPropertyOutputReference extends cdktn.ComplexObjec
         return this.getStringAttribute('encryption_type');
     }
 }
-export interface TagsProperty {
+export interface TagsItemsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/healthagent_domain#key CcDomain#key}
     */
@@ -272,7 +272,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -286,7 +286,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -303,7 +303,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -355,8 +355,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -370,8 +370,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagsItemsPropertyOutputReference {
+        return new TagsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

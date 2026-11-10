@@ -23,7 +23,7 @@ export interface CcMediaPipelineKinesisVideoStreamPoolProps extends cdktn.Terraf
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#tags CcMediaPipelineKinesisVideoStreamPool#tags}
     */
-    readonly tags?: CcMediaPipelineKinesisVideoStreamPool.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcMediaPipelineKinesisVideoStreamPool.TagsItemsProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -137,11 +137,11 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcMediaPipelineKinesisVideoStreamPool.TagsPropertyList(this, "tags", false);
+    private _tags = new CcMediaPipelineKinesisVideoStreamPool.TagsItemsPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcMediaPipelineKinesisVideoStreamPool.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcMediaPipelineKinesisVideoStreamPool.TagsItemsProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -165,7 +165,7 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
         return {
             pool_name: cdktn.stringToTerraform(this._poolName),
             stream_configuration: ccMediaPipelineKinesisVideoStreamPoolStreamConfigurationPropertyToTerraform(this._streamConfiguration.internalValue),
-            tags: cdktn.listMapper(ccMediaPipelineKinesisVideoStreamPoolTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccMediaPipelineKinesisVideoStreamPoolTagsItemsPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -184,10 +184,10 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
                 storageClassType: "CcMediaPipelineKinesisVideoStreamPool.StreamConfigurationProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccMediaPipelineKinesisVideoStreamPoolTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccMediaPipelineKinesisVideoStreamPoolTagsItemsPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcMediaPipelineKinesisVideoStreamPool.TagsPropertyList",
+                storageClassType: "CcMediaPipelineKinesisVideoStreamPool.TagsItemsPropertyList",
             },
         };
 
@@ -233,7 +233,7 @@ export function ccMediaPipelineKinesisVideoStreamPoolStreamConfigurationProperty
 }
 
 
-export function ccMediaPipelineKinesisVideoStreamPoolTagsPropertyToTerraform(struct?: CcMediaPipelineKinesisVideoStreamPool.TagsProperty | cdktn.IResolvable): any {
+export function ccMediaPipelineKinesisVideoStreamPoolTagsItemsPropertyToTerraform(struct?: CcMediaPipelineKinesisVideoStreamPool.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -245,7 +245,7 @@ export function ccMediaPipelineKinesisVideoStreamPoolTagsPropertyToTerraform(str
 }
 
 
-export function ccMediaPipelineKinesisVideoStreamPoolTagsPropertyToHclTerraform(struct?: CcMediaPipelineKinesisVideoStreamPool.TagsProperty | cdktn.IResolvable): any {
+export function ccMediaPipelineKinesisVideoStreamPoolTagsItemsPropertyToHclTerraform(struct?: CcMediaPipelineKinesisVideoStreamPool.TagsItemsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -362,7 +362,7 @@ export class StreamConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return this._region;
     }
 }
-export interface TagsProperty {
+export interface TagsItemsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_pipeline_kinesis_video_stream_pool#key CcMediaPipelineKinesisVideoStreamPool#key}
     */
@@ -372,7 +372,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagsItemsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -386,7 +386,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagsItemsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -403,7 +403,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagsItemsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -455,8 +455,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagsItemsPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagsItemsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -470,8 +470,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagsItemsPropertyOutputReference {
+        return new TagsItemsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

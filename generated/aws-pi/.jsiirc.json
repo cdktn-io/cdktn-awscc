@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_pi"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Pi"
+      "namespace": "Io.Cdktn.AwsCc.PI"
     },
     "java": {
       "package": "io.cdktn.awscc.services.pi"

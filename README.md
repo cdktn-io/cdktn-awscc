@@ -17,7 +17,8 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
 * 297 modules, 1,722 resources (awscc 1.109.0), generated in one pass from `../schemas/schema.json` (an
   `awscc`-provider `terraform providers schema -json` dump) against the pinned
-  `@aws-cdk/aws-service-spec` database. `generated/` is committed, like the sibling provider repos
+  `@aws-cdk/aws-service-spec` database (0.1.222, the one aws-cdk-lib v2.275.0 pins; 1,691 resources map
+  to a CFN type, the other 31 emit from their awscc names). `generated/` is committed, like the sibling provider repos
   commit `src/`.
 
 ## Import table (plan §10)

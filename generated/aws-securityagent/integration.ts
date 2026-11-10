@@ -41,7 +41,7 @@ export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securityagent_integration#tags CcIntegration#tags}
     */
-    readonly tags?: CcIntegration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -206,11 +206,11 @@ export class CcIntegration extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcIntegration.TagsPropertyList(this, "tags", true);
+    private _tags = new CcIntegration.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcIntegration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcIntegration.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -237,7 +237,7 @@ export class CcIntegration extends cdktn.TerraformResource {
             private_connection_name: cdktn.stringToTerraform(this._privateConnectionName),
             provider_input: ccIntegrationProviderInputPropertyToTerraform(this._providerInput.internalValue),
             provider_name: cdktn.stringToTerraform(this._providerName),
-            tags: cdktn.listMapper(ccIntegrationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccIntegrationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -274,10 +274,10 @@ export class CcIntegration extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccIntegrationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccIntegrationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcIntegration.TagsPropertyList",
+                storageClassType: "CcIntegration.TagPropertyList",
             },
         };
 
@@ -286,7 +286,7 @@ export class CcIntegration extends cdktn.TerraformResource {
     }
 }
 
-export function ccIntegrationBitbucketPropertyToTerraform(struct?: CcIntegration.BitbucketProperty | cdktn.IResolvable): any {
+export function ccIntegrationBitbucketInputPropertyToTerraform(struct?: CcIntegration.BitbucketInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -300,7 +300,7 @@ export function ccIntegrationBitbucketPropertyToTerraform(struct?: CcIntegration
 }
 
 
-export function ccIntegrationBitbucketPropertyToHclTerraform(struct?: CcIntegration.BitbucketProperty | cdktn.IResolvable): any {
+export function ccIntegrationBitbucketInputPropertyToHclTerraform(struct?: CcIntegration.BitbucketInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -337,7 +337,7 @@ export function ccIntegrationBitbucketPropertyToHclTerraform(struct?: CcIntegrat
 }
 
 
-export function ccIntegrationConfluencePropertyToTerraform(struct?: CcIntegration.ConfluenceProperty | cdktn.IResolvable): any {
+export function ccIntegrationConfluenceInputPropertyToTerraform(struct?: CcIntegration.ConfluenceInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -351,7 +351,7 @@ export function ccIntegrationConfluencePropertyToTerraform(struct?: CcIntegratio
 }
 
 
-export function ccIntegrationConfluencePropertyToHclTerraform(struct?: CcIntegration.ConfluenceProperty | cdktn.IResolvable): any {
+export function ccIntegrationConfluenceInputPropertyToHclTerraform(struct?: CcIntegration.ConfluenceInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -388,7 +388,7 @@ export function ccIntegrationConfluencePropertyToHclTerraform(struct?: CcIntegra
 }
 
 
-export function ccIntegrationGithubPropertyToTerraform(struct?: CcIntegration.GithubProperty | cdktn.IResolvable): any {
+export function ccIntegrationGitHubInputPropertyToTerraform(struct?: CcIntegration.GitHubInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -403,7 +403,7 @@ export function ccIntegrationGithubPropertyToTerraform(struct?: CcIntegration.Gi
 }
 
 
-export function ccIntegrationGithubPropertyToHclTerraform(struct?: CcIntegration.GithubProperty | cdktn.IResolvable): any {
+export function ccIntegrationGitHubInputPropertyToHclTerraform(struct?: CcIntegration.GitHubInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -446,7 +446,7 @@ export function ccIntegrationGithubPropertyToHclTerraform(struct?: CcIntegration
 }
 
 
-export function ccIntegrationGitlabPropertyToTerraform(struct?: CcIntegration.GitlabProperty | cdktn.IResolvable): any {
+export function ccIntegrationGitLabInputPropertyToTerraform(struct?: CcIntegration.GitLabInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -460,7 +460,7 @@ export function ccIntegrationGitlabPropertyToTerraform(struct?: CcIntegration.Gi
 }
 
 
-export function ccIntegrationGitlabPropertyToHclTerraform(struct?: CcIntegration.GitlabProperty | cdktn.IResolvable): any {
+export function ccIntegrationGitLabInputPropertyToHclTerraform(struct?: CcIntegration.GitLabInputProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -503,10 +503,10 @@ export function ccIntegrationProviderInputPropertyToTerraform(struct?: CcIntegra
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        bitbucket: ccIntegrationBitbucketPropertyToTerraform(struct!.bitbucket),
-        confluence: ccIntegrationConfluencePropertyToTerraform(struct!.confluence),
-        github: ccIntegrationGithubPropertyToTerraform(struct!.github),
-        gitlab: ccIntegrationGitlabPropertyToTerraform(struct!.gitlab),
+        bitbucket: ccIntegrationBitbucketInputPropertyToTerraform(struct!.bitbucket),
+        confluence: ccIntegrationConfluenceInputPropertyToTerraform(struct!.confluence),
+        github: ccIntegrationGitHubInputPropertyToTerraform(struct!.github),
+        gitlab: ccIntegrationGitLabInputPropertyToTerraform(struct!.gitlab),
     }
 }
 
@@ -518,28 +518,28 @@ export function ccIntegrationProviderInputPropertyToHclTerraform(struct?: CcInte
     }
     const attrs = {
         bitbucket: {
-            value: ccIntegrationBitbucketPropertyToHclTerraform(struct!.bitbucket),
+            value: ccIntegrationBitbucketInputPropertyToHclTerraform(struct!.bitbucket),
             isBlock: true,
             type: "struct",
-            storageClassType: "BitbucketProperty",
+            storageClassType: "BitbucketInputProperty",
         },
         confluence: {
-            value: ccIntegrationConfluencePropertyToHclTerraform(struct!.confluence),
+            value: ccIntegrationConfluenceInputPropertyToHclTerraform(struct!.confluence),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfluenceProperty",
+            storageClassType: "ConfluenceInputProperty",
         },
         github: {
-            value: ccIntegrationGithubPropertyToHclTerraform(struct!.github),
+            value: ccIntegrationGitHubInputPropertyToHclTerraform(struct!.github),
             isBlock: true,
             type: "struct",
-            storageClassType: "GithubProperty",
+            storageClassType: "GitHubInputProperty",
         },
         gitlab: {
-            value: ccIntegrationGitlabPropertyToHclTerraform(struct!.gitlab),
+            value: ccIntegrationGitLabInputPropertyToHclTerraform(struct!.gitlab),
             isBlock: true,
             type: "struct",
-            storageClassType: "GitlabProperty",
+            storageClassType: "GitLabInputProperty",
         },
     };
 
@@ -548,7 +548,7 @@ export function ccIntegrationProviderInputPropertyToHclTerraform(struct?: CcInte
 }
 
 
-export function ccIntegrationTagsPropertyToTerraform(struct?: CcIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccIntegrationTagPropertyToTerraform(struct?: CcIntegration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -560,7 +560,7 @@ export function ccIntegrationTagsPropertyToTerraform(struct?: CcIntegration.Tags
 }
 
 
-export function ccIntegrationTagsPropertyToHclTerraform(struct?: CcIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccIntegrationTagPropertyToHclTerraform(struct?: CcIntegration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -586,7 +586,7 @@ export function ccIntegrationTagsPropertyToHclTerraform(struct?: CcIntegration.T
 
 
 export namespace CcIntegration {
-export interface BitbucketProperty {
+export interface BitbucketInputProperty {
     /**
     * The OAuth 2.0 authorization code returned from the consent redirect.
     *
@@ -612,7 +612,7 @@ export interface BitbucketProperty {
     */
     readonly workspace?: string;
 }
-export class BitbucketPropertyOutputReference extends cdktn.ComplexObject {
+export class BitbucketInputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -624,7 +624,7 @@ export class BitbucketPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): BitbucketProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): BitbucketInputProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -649,7 +649,7 @@ export class BitbucketPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: BitbucketProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: BitbucketInputProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -736,7 +736,7 @@ export class BitbucketPropertyOutputReference extends cdktn.ComplexObject {
         return this._workspace;
     }
 }
-export interface ConfluenceProperty {
+export interface ConfluenceInputProperty {
     /**
     * The OAuth 2.0 authorization code returned from the consent redirect.
     *
@@ -762,7 +762,7 @@ export interface ConfluenceProperty {
     */
     readonly state?: string;
 }
-export class ConfluencePropertyOutputReference extends cdktn.ComplexObject {
+export class ConfluenceInputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -774,7 +774,7 @@ export class ConfluencePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfluenceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConfluenceInputProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -799,7 +799,7 @@ export class ConfluencePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfluenceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConfluenceInputProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -886,7 +886,7 @@ export class ConfluencePropertyOutputReference extends cdktn.ComplexObject {
         return this._state;
     }
 }
-export interface GithubProperty {
+export interface GitHubInputProperty {
     /**
     * The OAuth authorization code received from GitHub.
     *
@@ -918,7 +918,7 @@ export interface GithubProperty {
     */
     readonly targetUrl?: string;
 }
-export class GithubPropertyOutputReference extends cdktn.ComplexObject {
+export class GitHubInputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -930,7 +930,7 @@ export class GithubPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): GithubProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GitHubInputProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -959,7 +959,7 @@ export class GithubPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GithubProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GitHubInputProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1064,7 +1064,7 @@ export class GithubPropertyOutputReference extends cdktn.ComplexObject {
         return this._targetUrl;
     }
 }
-export interface GitlabProperty {
+export interface GitLabInputProperty {
     /**
     * The GitLab access token used to authenticate. This can be a personal access token or a group access token.
     *
@@ -1090,7 +1090,7 @@ export interface GitlabProperty {
     */
     readonly tokenType?: string;
 }
-export class GitlabPropertyOutputReference extends cdktn.ComplexObject {
+export class GitLabInputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1102,7 +1102,7 @@ export class GitlabPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): GitlabProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GitLabInputProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1127,7 +1127,7 @@ export class GitlabPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GitlabProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GitLabInputProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1220,25 +1220,25 @@ export interface ProviderInputProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securityagent_integration#bitbucket CcIntegration#bitbucket}
     */
-    readonly bitbucket?: BitbucketProperty;
+    readonly bitbucket?: BitbucketInputProperty;
     /**
     * The input required to create a Confluence integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securityagent_integration#confluence CcIntegration#confluence}
     */
-    readonly confluence?: ConfluenceProperty;
+    readonly confluence?: ConfluenceInputProperty;
     /**
     * The input required to create a GitHub integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securityagent_integration#github CcIntegration#github}
     */
-    readonly github?: GithubProperty;
+    readonly github?: GitHubInputProperty;
     /**
     * The input required to create a GitLab integration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securityagent_integration#gitlab CcIntegration#gitlab}
     */
-    readonly gitlab?: GitlabProperty;
+    readonly gitlab?: GitLabInputProperty;
 }
 export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1301,11 +1301,11 @@ export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // bitbucket - computed: true, optional: true, required: false
-    private _bitbucket = new BitbucketPropertyOutputReference(this, "bitbucket");
+    private _bitbucket = new BitbucketInputPropertyOutputReference(this, "bitbucket");
     public get bitbucket() {
         return this._bitbucket;
     }
-    public putBitbucket(value: BitbucketProperty) {
+    public putBitbucket(value: BitbucketInputProperty) {
         this._bitbucket.internalValue = value;
     }
     public resetBitbucket() {
@@ -1317,11 +1317,11 @@ export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // confluence - computed: true, optional: true, required: false
-    private _confluence = new ConfluencePropertyOutputReference(this, "confluence");
+    private _confluence = new ConfluenceInputPropertyOutputReference(this, "confluence");
     public get confluence() {
         return this._confluence;
     }
-    public putConfluence(value: ConfluenceProperty) {
+    public putConfluence(value: ConfluenceInputProperty) {
         this._confluence.internalValue = value;
     }
     public resetConfluence() {
@@ -1333,11 +1333,11 @@ export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // github - computed: true, optional: true, required: false
-    private _github = new GithubPropertyOutputReference(this, "github");
+    private _github = new GitHubInputPropertyOutputReference(this, "github");
     public get github() {
         return this._github;
     }
-    public putGithub(value: GithubProperty) {
+    public putGithub(value: GitHubInputProperty) {
         this._github.internalValue = value;
     }
     public resetGithub() {
@@ -1349,11 +1349,11 @@ export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // gitlab - computed: true, optional: true, required: false
-    private _gitlab = new GitlabPropertyOutputReference(this, "gitlab");
+    private _gitlab = new GitLabInputPropertyOutputReference(this, "gitlab");
     public get gitlab() {
         return this._gitlab;
     }
-    public putGitlab(value: GitlabProperty) {
+    public putGitlab(value: GitLabInputProperty) {
         this._gitlab.internalValue = value;
     }
     public resetGitlab() {
@@ -1364,7 +1364,7 @@ export class ProviderInputPropertyOutputReference extends cdktn.ComplexObject {
         return this._gitlab.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -1378,7 +1378,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1392,7 +1392,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1409,7 +1409,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1461,8 +1461,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1476,8 +1476,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

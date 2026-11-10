@@ -638,7 +638,7 @@ export function ccFilterEcrImageHashPropertyToHclTerraform(struct?: CcFilter.Ecr
 }
 
 
-export function ccFilterEcrImageInUseCountPropertyToTerraform(struct?: CcFilter.EcrImageInUseCountProperty | cdktn.IResolvable): any {
+export function ccFilterNumberFilterPropertyToTerraform(struct?: CcFilter.NumberFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -650,7 +650,7 @@ export function ccFilterEcrImageInUseCountPropertyToTerraform(struct?: CcFilter.
 }
 
 
-export function ccFilterEcrImageInUseCountPropertyToHclTerraform(struct?: CcFilter.EcrImageInUseCountProperty | cdktn.IResolvable): any {
+export function ccFilterNumberFilterPropertyToHclTerraform(struct?: CcFilter.NumberFilterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -823,7 +823,7 @@ export function ccFilterEcrImageTagsPropertyToHclTerraform(struct?: CcFilter.Ecr
 }
 
 
-export function ccFilterNumberFilterPropertyToTerraform(struct?: CcFilter.NumberFilterProperty | cdktn.IResolvable): any {
+export function ccFilterEpssScorePropertyToTerraform(struct?: CcFilter.EpssScoreProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -835,7 +835,7 @@ export function ccFilterNumberFilterPropertyToTerraform(struct?: CcFilter.Number
 }
 
 
-export function ccFilterNumberFilterPropertyToHclTerraform(struct?: CcFilter.NumberFilterProperty | cdktn.IResolvable): any {
+export function ccFilterEpssScorePropertyToHclTerraform(struct?: CcFilter.EpssScoreProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2184,12 +2184,12 @@ export function ccFilterFilterCriteriaPropertyToTerraform(struct?: CcFilter.Filt
         ec_2_instance_vpc_id: cdktn.listMapper(ccFilterEc2InstanceVpcIdPropertyToTerraform, false)(struct!.ec2InstanceVpcId),
         ecr_image_architecture: cdktn.listMapper(ccFilterEcrImageArchitecturePropertyToTerraform, false)(struct!.ecrImageArchitecture),
         ecr_image_hash: cdktn.listMapper(ccFilterEcrImageHashPropertyToTerraform, false)(struct!.ecrImageHash),
-        ecr_image_in_use_count: cdktn.listMapper(ccFilterEcrImageInUseCountPropertyToTerraform, false)(struct!.ecrImageInUseCount),
+        ecr_image_in_use_count: cdktn.listMapper(ccFilterNumberFilterPropertyToTerraform, false)(struct!.ecrImageInUseCount),
         ecr_image_pushed_at: cdktn.listMapper(ccFilterDateFilterPropertyToTerraform, false)(struct!.ecrImagePushedAt),
         ecr_image_registry: cdktn.listMapper(ccFilterEcrImageRegistryPropertyToTerraform, false)(struct!.ecrImageRegistry),
         ecr_image_repository_name: cdktn.listMapper(ccFilterEcrImageRepositoryNamePropertyToTerraform, false)(struct!.ecrImageRepositoryName),
         ecr_image_tags: cdktn.listMapper(ccFilterEcrImageTagsPropertyToTerraform, false)(struct!.ecrImageTags),
-        epss_score: cdktn.listMapper(ccFilterNumberFilterPropertyToTerraform, false)(struct!.epssScore),
+        epss_score: cdktn.listMapper(ccFilterEpssScorePropertyToTerraform, false)(struct!.epssScore),
         exploit_available: cdktn.listMapper(ccFilterExploitAvailablePropertyToTerraform, false)(struct!.exploitAvailable),
         finding_arn: cdktn.listMapper(ccFilterFindingArnPropertyToTerraform, false)(struct!.findingArn),
         finding_status: cdktn.listMapper(ccFilterFindingStatusPropertyToTerraform, false)(struct!.findingStatus),
@@ -2293,10 +2293,10 @@ export function ccFilterFilterCriteriaPropertyToHclTerraform(struct?: CcFilter.F
             storageClassType: "EcrImageHashPropertyList",
         },
         ecr_image_in_use_count: {
-            value: cdktn.listMapperHcl(ccFilterEcrImageInUseCountPropertyToHclTerraform, false)(struct!.ecrImageInUseCount),
+            value: cdktn.listMapperHcl(ccFilterNumberFilterPropertyToHclTerraform, false)(struct!.ecrImageInUseCount),
             isBlock: true,
             type: "list",
-            storageClassType: "EcrImageInUseCountPropertyList",
+            storageClassType: "NumberFilterPropertyList",
         },
         ecr_image_pushed_at: {
             value: cdktn.listMapperHcl(ccFilterDateFilterPropertyToHclTerraform, false)(struct!.ecrImagePushedAt),
@@ -2323,10 +2323,10 @@ export function ccFilterFilterCriteriaPropertyToHclTerraform(struct?: CcFilter.F
             storageClassType: "EcrImageTagsPropertyList",
         },
         epss_score: {
-            value: cdktn.listMapperHcl(ccFilterNumberFilterPropertyToHclTerraform, false)(struct!.epssScore),
+            value: cdktn.listMapperHcl(ccFilterEpssScorePropertyToHclTerraform, false)(struct!.epssScore),
             isBlock: true,
             type: "list",
-            storageClassType: "NumberFilterPropertyList",
+            storageClassType: "EpssScorePropertyList",
         },
         exploit_available: {
             value: cdktn.listMapperHcl(ccFilterExploitAvailablePropertyToHclTerraform, false)(struct!.exploitAvailable),
@@ -3724,7 +3724,7 @@ export class EcrImageHashPropertyList extends cdktn.ComplexList {
         return new EcrImageHashPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface EcrImageInUseCountProperty {
+export interface NumberFilterProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#lower_inclusive CcFilter#lower_inclusive}
     */
@@ -3734,7 +3734,7 @@ export interface EcrImageInUseCountProperty {
     */
     readonly upperInclusive?: number;
 }
-export class EcrImageInUseCountPropertyOutputReference extends cdktn.ComplexObject {
+export class NumberFilterPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3748,7 +3748,7 @@ export class EcrImageInUseCountPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EcrImageInUseCountProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): NumberFilterProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3765,7 +3765,7 @@ export class EcrImageInUseCountPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EcrImageInUseCountProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: NumberFilterProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3817,8 +3817,8 @@ export class EcrImageInUseCountPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class EcrImageInUseCountPropertyList extends cdktn.ComplexList {
-    public internalValue? : EcrImageInUseCountProperty[] | cdktn.IResolvable
+export class NumberFilterPropertyList extends cdktn.ComplexList {
+    public internalValue? : NumberFilterProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3832,8 +3832,8 @@ export class EcrImageInUseCountPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EcrImageInUseCountPropertyOutputReference {
-        return new EcrImageInUseCountPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): NumberFilterPropertyOutputReference {
+        return new NumberFilterPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface DateFilterProperty {
@@ -4284,7 +4284,7 @@ export class EcrImageTagsPropertyList extends cdktn.ComplexList {
         return new EcrImageTagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface NumberFilterProperty {
+export interface EpssScoreProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#lower_inclusive CcFilter#lower_inclusive}
     */
@@ -4294,7 +4294,7 @@ export interface NumberFilterProperty {
     */
     readonly upperInclusive?: number;
 }
-export class NumberFilterPropertyOutputReference extends cdktn.ComplexObject {
+export class EpssScorePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4308,7 +4308,7 @@ export class NumberFilterPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): NumberFilterProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EpssScoreProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4325,7 +4325,7 @@ export class NumberFilterPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NumberFilterProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EpssScoreProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4377,8 +4377,8 @@ export class NumberFilterPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class NumberFilterPropertyList extends cdktn.ComplexList {
-    public internalValue? : NumberFilterProperty[] | cdktn.IResolvable
+export class EpssScorePropertyList extends cdktn.ComplexList {
+    public internalValue? : EpssScoreProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -4392,8 +4392,8 @@ export class NumberFilterPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): NumberFilterPropertyOutputReference {
-        return new NumberFilterPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EpssScorePropertyOutputReference {
+        return new EpssScorePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ExploitAvailableProperty {
@@ -8258,7 +8258,7 @@ export interface FilterCriteriaProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#ecr_image_in_use_count CcFilter#ecr_image_in_use_count}
     */
-    readonly ecrImageInUseCount?: EcrImageInUseCountProperty[] | cdktn.IResolvable;
+    readonly ecrImageInUseCount?: NumberFilterProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#ecr_image_pushed_at CcFilter#ecr_image_pushed_at}
     */
@@ -8278,7 +8278,7 @@ export interface FilterCriteriaProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#epss_score CcFilter#epss_score}
     */
-    readonly epssScore?: NumberFilterProperty[] | cdktn.IResolvable;
+    readonly epssScore?: EpssScoreProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspectorv2_filter#exploit_available CcFilter#exploit_available}
     */
@@ -8855,11 +8855,11 @@ export class FilterCriteriaPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // ecr_image_in_use_count - computed: true, optional: true, required: false
-    private _ecrImageInUseCount = new EcrImageInUseCountPropertyList(this, "ecr_image_in_use_count", false);
+    private _ecrImageInUseCount = new NumberFilterPropertyList(this, "ecr_image_in_use_count", false);
     public get ecrImageInUseCount() {
         return this._ecrImageInUseCount;
     }
-    public putEcrImageInUseCount(value: EcrImageInUseCountProperty[] | cdktn.IResolvable) {
+    public putEcrImageInUseCount(value: NumberFilterProperty[] | cdktn.IResolvable) {
         this._ecrImageInUseCount.internalValue = value;
     }
     public resetEcrImageInUseCount() {
@@ -8935,11 +8935,11 @@ export class FilterCriteriaPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // epss_score - computed: true, optional: true, required: false
-    private _epssScore = new NumberFilterPropertyList(this, "epss_score", false);
+    private _epssScore = new EpssScorePropertyList(this, "epss_score", false);
     public get epssScore() {
         return this._epssScore;
     }
-    public putEpssScore(value: NumberFilterProperty[] | cdktn.IResolvable) {
+    public putEpssScore(value: EpssScoreProperty[] | cdktn.IResolvable) {
         this._epssScore.internalValue = value;
     }
     public resetEpssScore() {

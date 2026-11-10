@@ -129,7 +129,7 @@ export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
     }
 }
 
-export function ccFieldLevelEncryptionProfileEncryptionEntitiesPropertyToTerraform(struct?: CcFieldLevelEncryptionProfile.EncryptionEntitiesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionProfileEncryptionEntityPropertyToTerraform(struct?: CcFieldLevelEncryptionProfile.EncryptionEntityProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -142,7 +142,7 @@ export function ccFieldLevelEncryptionProfileEncryptionEntitiesPropertyToTerrafo
 }
 
 
-export function ccFieldLevelEncryptionProfileEncryptionEntitiesPropertyToHclTerraform(struct?: CcFieldLevelEncryptionProfile.EncryptionEntitiesProperty | cdktn.IResolvable): any {
+export function ccFieldLevelEncryptionProfileEncryptionEntityPropertyToHclTerraform(struct?: CcFieldLevelEncryptionProfile.EncryptionEntityProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -181,7 +181,7 @@ export function ccFieldLevelEncryptionProfileFieldLevelEncryptionProfileConfigPr
     return {
         caller_reference: cdktn.stringToTerraform(struct!.callerReference),
         comment: cdktn.stringToTerraform(struct!.comment),
-        encryption_entities: cdktn.listMapper(ccFieldLevelEncryptionProfileEncryptionEntitiesPropertyToTerraform, false)(struct!.encryptionEntities),
+        encryption_entities: cdktn.listMapper(ccFieldLevelEncryptionProfileEncryptionEntityPropertyToTerraform, false)(struct!.encryptionEntities),
         name: cdktn.stringToTerraform(struct!.name),
     }
 }
@@ -206,10 +206,10 @@ export function ccFieldLevelEncryptionProfileFieldLevelEncryptionProfileConfigPr
             storageClassType: "string",
         },
         encryption_entities: {
-            value: cdktn.listMapperHcl(ccFieldLevelEncryptionProfileEncryptionEntitiesPropertyToHclTerraform, false)(struct!.encryptionEntities),
+            value: cdktn.listMapperHcl(ccFieldLevelEncryptionProfileEncryptionEntityPropertyToHclTerraform, false)(struct!.encryptionEntities),
             isBlock: true,
             type: "list",
-            storageClassType: "EncryptionEntitiesPropertyList",
+            storageClassType: "EncryptionEntityPropertyList",
         },
         name: {
             value: cdktn.stringToHclTerraform(struct!.name),
@@ -225,7 +225,7 @@ export function ccFieldLevelEncryptionProfileFieldLevelEncryptionProfileConfigPr
 
 
 export namespace CcFieldLevelEncryptionProfile {
-export interface EncryptionEntitiesProperty {
+export interface EncryptionEntityProperty {
     /**
     * The request-body field names to encrypt. A pattern is either a full field name or leading characters followed by a wildcard (*). Patterns are case-sensitive and must not overlap.
     *
@@ -245,7 +245,7 @@ export interface EncryptionEntitiesProperty {
     */
     readonly publicKeyId: string;
 }
-export class EncryptionEntitiesPropertyOutputReference extends cdktn.ComplexObject {
+export class EncryptionEntityPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -259,7 +259,7 @@ export class EncryptionEntitiesPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EncryptionEntitiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EncryptionEntityProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -280,7 +280,7 @@ export class EncryptionEntitiesPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EncryptionEntitiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EncryptionEntityProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -341,8 +341,8 @@ export class EncryptionEntitiesPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class EncryptionEntitiesPropertyList extends cdktn.ComplexList {
-    public internalValue? : EncryptionEntitiesProperty[] | cdktn.IResolvable
+export class EncryptionEntityPropertyList extends cdktn.ComplexList {
+    public internalValue? : EncryptionEntityProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -356,8 +356,8 @@ export class EncryptionEntitiesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EncryptionEntitiesPropertyOutputReference {
-        return new EncryptionEntitiesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EncryptionEntityPropertyOutputReference {
+        return new EncryptionEntityPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface FieldLevelEncryptionProfileConfigProperty {
@@ -378,7 +378,7 @@ export interface FieldLevelEncryptionProfileConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_field_level_encryption_profile#encryption_entities CcFieldLevelEncryptionProfile#encryption_entities}
     */
-    readonly encryptionEntities: EncryptionEntitiesProperty[] | cdktn.IResolvable;
+    readonly encryptionEntities: EncryptionEntityProperty[] | cdktn.IResolvable;
     /**
     * The name of the field-level encryption profile. Names are unique within an AWS account.
     *
@@ -476,11 +476,11 @@ export class FieldLevelEncryptionProfileConfigPropertyOutputReference extends cd
     }
 
     // encryption_entities - computed: false, optional: false, required: true
-    private _encryptionEntities = new EncryptionEntitiesPropertyList(this, "encryption_entities", false);
+    private _encryptionEntities = new EncryptionEntityPropertyList(this, "encryption_entities", false);
     public get encryptionEntities() {
         return this._encryptionEntities;
     }
-    public putEncryptionEntities(value: EncryptionEntitiesProperty[] | cdktn.IResolvable) {
+    public putEncryptionEntities(value: EncryptionEntityProperty[] | cdktn.IResolvable) {
         this._encryptionEntities.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.

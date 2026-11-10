@@ -444,7 +444,7 @@ export function ccRegistryApprovalConfigurationPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccRegistryRecordTypeSchemaOverridesPropertyToTerraform(struct?: CcRegistry.RecordTypeSchemaOverridesProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordTypeSchemaOverridePropertyToTerraform(struct?: CcRegistry.RecordTypeSchemaOverrideProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -456,7 +456,7 @@ export function ccRegistryRecordTypeSchemaOverridesPropertyToTerraform(struct?: 
 }
 
 
-export function ccRegistryRecordTypeSchemaOverridesPropertyToHclTerraform(struct?: CcRegistry.RecordTypeSchemaOverridesProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordTypeSchemaOverridePropertyToHclTerraform(struct?: CcRegistry.RecordTypeSchemaOverrideProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -488,7 +488,7 @@ export function ccRegistryCustomMetadataSchemaConfigurationPropertyToTerraform(s
     }
     return {
         default_schema: cdktn.stringToTerraform(struct!.defaultSchema),
-        record_type_schema_overrides: cdktn.listMapper(ccRegistryRecordTypeSchemaOverridesPropertyToTerraform, false)(struct!.recordTypeSchemaOverrides),
+        record_type_schema_overrides: cdktn.listMapper(ccRegistryRecordTypeSchemaOverridePropertyToTerraform, false)(struct!.recordTypeSchemaOverrides),
     }
 }
 
@@ -506,10 +506,10 @@ export function ccRegistryCustomMetadataSchemaConfigurationPropertyToHclTerrafor
             storageClassType: "string",
         },
         record_type_schema_overrides: {
-            value: cdktn.listMapperHcl(ccRegistryRecordTypeSchemaOverridesPropertyToHclTerraform, false)(struct!.recordTypeSchemaOverrides),
+            value: cdktn.listMapperHcl(ccRegistryRecordTypeSchemaOverridePropertyToHclTerraform, false)(struct!.recordTypeSchemaOverrides),
             isBlock: true,
             type: "list",
-            storageClassType: "RecordTypeSchemaOverridesPropertyList",
+            storageClassType: "RecordTypeSchemaOverridePropertyList",
         },
     };
 
@@ -888,7 +888,7 @@ export class ApprovalConfigurationPropertyOutputReference extends cdktn.ComplexO
         return this._autoApprovalRules;
     }
 }
-export interface RecordTypeSchemaOverridesProperty {
+export interface RecordTypeSchemaOverrideProperty {
     /**
     * The record type that this schema override applies to.
     *
@@ -902,7 +902,7 @@ export interface RecordTypeSchemaOverridesProperty {
     */
     readonly schema?: string;
 }
-export class RecordTypeSchemaOverridesPropertyOutputReference extends cdktn.ComplexObject {
+export class RecordTypeSchemaOverridePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -916,7 +916,7 @@ export class RecordTypeSchemaOverridesPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RecordTypeSchemaOverridesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RecordTypeSchemaOverrideProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -933,7 +933,7 @@ export class RecordTypeSchemaOverridesPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RecordTypeSchemaOverridesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RecordTypeSchemaOverrideProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -985,8 +985,8 @@ export class RecordTypeSchemaOverridesPropertyOutputReference extends cdktn.Comp
     }
 }
 
-export class RecordTypeSchemaOverridesPropertyList extends cdktn.ComplexList {
-    public internalValue? : RecordTypeSchemaOverridesProperty[] | cdktn.IResolvable
+export class RecordTypeSchemaOverridePropertyList extends cdktn.ComplexList {
+    public internalValue? : RecordTypeSchemaOverrideProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1000,8 +1000,8 @@ export class RecordTypeSchemaOverridesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RecordTypeSchemaOverridesPropertyOutputReference {
-        return new RecordTypeSchemaOverridesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RecordTypeSchemaOverridePropertyOutputReference {
+        return new RecordTypeSchemaOverridePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface CustomMetadataSchemaConfigurationProperty {
@@ -1016,7 +1016,7 @@ export interface CustomMetadataSchemaConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry#record_type_schema_overrides CcRegistry#record_type_schema_overrides}
     */
-    readonly recordTypeSchemaOverrides?: RecordTypeSchemaOverridesProperty[] | cdktn.IResolvable;
+    readonly recordTypeSchemaOverrides?: RecordTypeSchemaOverrideProperty[] | cdktn.IResolvable;
 }
 export class CustomMetadataSchemaConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1083,11 +1083,11 @@ export class CustomMetadataSchemaConfigurationPropertyOutputReference extends cd
     }
 
     // record_type_schema_overrides - computed: true, optional: true, required: false
-    private _recordTypeSchemaOverrides = new RecordTypeSchemaOverridesPropertyList(this, "record_type_schema_overrides", false);
+    private _recordTypeSchemaOverrides = new RecordTypeSchemaOverridePropertyList(this, "record_type_schema_overrides", false);
     public get recordTypeSchemaOverrides() {
         return this._recordTypeSchemaOverrides;
     }
-    public putRecordTypeSchemaOverrides(value: RecordTypeSchemaOverridesProperty[] | cdktn.IResolvable) {
+    public putRecordTypeSchemaOverrides(value: RecordTypeSchemaOverrideProperty[] | cdktn.IResolvable) {
         this._recordTypeSchemaOverrides.internalValue = value;
     }
     public resetRecordTypeSchemaOverrides() {

@@ -11,7 +11,7 @@ export interface CcProgramProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
     */
-    readonly adBreaks?: CcProgram.AdBreaksProperty[] | cdktn.IResolvable;
+    readonly adBreaks?: CcProgram.AdBreakProperty[] | cdktn.IResolvable;
     /**
     * The list of AudienceMedia defined in program.
     *
@@ -121,11 +121,11 @@ export class CcProgram extends cdktn.TerraformResource {
     // ==========
 
     // ad_breaks - computed: true, optional: true, required: false
-    private _adBreaks = new CcProgram.AdBreaksPropertyList(this, "ad_breaks", false);
+    private _adBreaks = new CcProgram.AdBreakPropertyList(this, "ad_breaks", false);
     public get adBreaks() {
         return this._adBreaks;
     }
-    public putAdBreaks(value: CcProgram.AdBreaksProperty[] | cdktn.IResolvable) {
+    public putAdBreaks(value: CcProgram.AdBreakProperty[] | cdktn.IResolvable) {
         this._adBreaks.internalValue = value;
     }
     public resetAdBreaks() {
@@ -276,7 +276,7 @@ export class CcProgram extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            ad_breaks: cdktn.listMapper(ccProgramAdBreaksPropertyToTerraform, false)(this._adBreaks.internalValue),
+            ad_breaks: cdktn.listMapper(ccProgramAdBreakPropertyToTerraform, false)(this._adBreaks.internalValue),
             audience_media: cdktn.listMapper(ccProgramAudienceMediaPropertyToTerraform, false)(this._audienceMedia.internalValue),
             channel_name: cdktn.stringToTerraform(this._channelName),
             live_source_name: cdktn.stringToTerraform(this._liveSourceName),
@@ -290,10 +290,10 @@ export class CcProgram extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             ad_breaks: {
-                value: cdktn.listMapperHcl(ccProgramAdBreaksPropertyToHclTerraform, false)(this._adBreaks.internalValue),
+                value: cdktn.listMapperHcl(ccProgramAdBreakPropertyToHclTerraform, false)(this._adBreaks.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcProgram.AdBreaksPropertyList",
+                storageClassType: "CcProgram.AdBreakPropertyList",
             },
             audience_media: {
                 value: cdktn.listMapperHcl(ccProgramAudienceMediaPropertyToHclTerraform, false)(this._audienceMedia.internalValue),
@@ -344,7 +344,7 @@ export class CcProgram extends cdktn.TerraformResource {
     }
 }
 
-export function ccProgramAdBreaksAdBreakMetadataPropertyToTerraform(struct?: CcProgram.AdBreaksAdBreakMetadataProperty | cdktn.IResolvable): any {
+export function ccProgramKeyValuePairPropertyToTerraform(struct?: CcProgram.KeyValuePairProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -356,7 +356,7 @@ export function ccProgramAdBreaksAdBreakMetadataPropertyToTerraform(struct?: CcP
 }
 
 
-export function ccProgramAdBreaksAdBreakMetadataPropertyToHclTerraform(struct?: CcProgram.AdBreaksAdBreakMetadataProperty | cdktn.IResolvable): any {
+export function ccProgramKeyValuePairPropertyToHclTerraform(struct?: CcProgram.KeyValuePairProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -381,7 +381,7 @@ export function ccProgramAdBreaksAdBreakMetadataPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccProgramAdBreaksSlatePropertyToTerraform(struct?: CcProgram.AdBreaksSlateProperty | cdktn.IResolvable): any {
+export function ccProgramSlateSourcePropertyToTerraform(struct?: CcProgram.SlateSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -393,7 +393,7 @@ export function ccProgramAdBreaksSlatePropertyToTerraform(struct?: CcProgram.AdB
 }
 
 
-export function ccProgramAdBreaksSlatePropertyToHclTerraform(struct?: CcProgram.AdBreaksSlateProperty | cdktn.IResolvable): any {
+export function ccProgramSlateSourcePropertyToHclTerraform(struct?: CcProgram.SlateSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -418,7 +418,7 @@ export function ccProgramAdBreaksSlatePropertyToHclTerraform(struct?: CcProgram.
 }
 
 
-export function ccProgramAdBreaksSpliceInsertMessagePropertyToTerraform(struct?: CcProgram.AdBreaksSpliceInsertMessageProperty | cdktn.IResolvable): any {
+export function ccProgramSpliceInsertMessagePropertyToTerraform(struct?: CcProgram.SpliceInsertMessageProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -432,7 +432,7 @@ export function ccProgramAdBreaksSpliceInsertMessagePropertyToTerraform(struct?:
 }
 
 
-export function ccProgramAdBreaksSpliceInsertMessagePropertyToHclTerraform(struct?: CcProgram.AdBreaksSpliceInsertMessageProperty | cdktn.IResolvable): any {
+export function ccProgramSpliceInsertMessagePropertyToHclTerraform(struct?: CcProgram.SpliceInsertMessageProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -469,7 +469,7 @@ export function ccProgramAdBreaksSpliceInsertMessagePropertyToHclTerraform(struc
 }
 
 
-export function ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToTerraform(struct?: CcProgram.AdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable): any {
+export function ccProgramSegmentationDescriptorPropertyToTerraform(struct?: CcProgram.SegmentationDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -487,7 +487,7 @@ export function ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropert
 }
 
 
-export function ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToHclTerraform(struct?: CcProgram.AdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable): any {
+export function ccProgramSegmentationDescriptorPropertyToHclTerraform(struct?: CcProgram.SegmentationDescriptorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -548,28 +548,28 @@ export function ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropert
 }
 
 
-export function ccProgramAdBreaksTimeSignalMessagePropertyToTerraform(struct?: CcProgram.AdBreaksTimeSignalMessageProperty | cdktn.IResolvable): any {
+export function ccProgramTimeSignalMessagePropertyToTerraform(struct?: CcProgram.TimeSignalMessageProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        segmentation_descriptors: cdktn.listMapper(ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToTerraform, false)(struct!.segmentationDescriptors),
+        segmentation_descriptors: cdktn.listMapper(ccProgramSegmentationDescriptorPropertyToTerraform, false)(struct!.segmentationDescriptors),
     }
 }
 
 
-export function ccProgramAdBreaksTimeSignalMessagePropertyToHclTerraform(struct?: CcProgram.AdBreaksTimeSignalMessageProperty | cdktn.IResolvable): any {
+export function ccProgramTimeSignalMessagePropertyToHclTerraform(struct?: CcProgram.TimeSignalMessageProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         segmentation_descriptors: {
-            value: cdktn.listMapperHcl(ccProgramAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToHclTerraform, false)(struct!.segmentationDescriptors),
+            value: cdktn.listMapperHcl(ccProgramSegmentationDescriptorPropertyToHclTerraform, false)(struct!.segmentationDescriptors),
             isBlock: true,
             type: "list",
-            storageClassType: "AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList",
+            storageClassType: "SegmentationDescriptorPropertyList",
         },
     };
 
@@ -578,33 +578,33 @@ export function ccProgramAdBreaksTimeSignalMessagePropertyToHclTerraform(struct?
 }
 
 
-export function ccProgramAdBreaksPropertyToTerraform(struct?: CcProgram.AdBreaksProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreakPropertyToTerraform(struct?: CcProgram.AdBreakProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        ad_break_metadata: cdktn.listMapper(ccProgramAdBreaksAdBreakMetadataPropertyToTerraform, false)(struct!.adBreakMetadata),
+        ad_break_metadata: cdktn.listMapper(ccProgramKeyValuePairPropertyToTerraform, false)(struct!.adBreakMetadata),
         message_type: cdktn.stringToTerraform(struct!.messageType),
         offset_millis: cdktn.numberToTerraform(struct!.offsetMillis),
-        slate: ccProgramAdBreaksSlatePropertyToTerraform(struct!.slate),
-        splice_insert_message: ccProgramAdBreaksSpliceInsertMessagePropertyToTerraform(struct!.spliceInsertMessage),
-        time_signal_message: ccProgramAdBreaksTimeSignalMessagePropertyToTerraform(struct!.timeSignalMessage),
+        slate: ccProgramSlateSourcePropertyToTerraform(struct!.slate),
+        splice_insert_message: ccProgramSpliceInsertMessagePropertyToTerraform(struct!.spliceInsertMessage),
+        time_signal_message: ccProgramTimeSignalMessagePropertyToTerraform(struct!.timeSignalMessage),
     }
 }
 
 
-export function ccProgramAdBreaksPropertyToHclTerraform(struct?: CcProgram.AdBreaksProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreakPropertyToHclTerraform(struct?: CcProgram.AdBreakProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         ad_break_metadata: {
-            value: cdktn.listMapperHcl(ccProgramAdBreaksAdBreakMetadataPropertyToHclTerraform, false)(struct!.adBreakMetadata),
+            value: cdktn.listMapperHcl(ccProgramKeyValuePairPropertyToHclTerraform, false)(struct!.adBreakMetadata),
             isBlock: true,
             type: "list",
-            storageClassType: "AdBreaksAdBreakMetadataPropertyList",
+            storageClassType: "KeyValuePairPropertyList",
         },
         message_type: {
             value: cdktn.stringToHclTerraform(struct!.messageType),
@@ -619,22 +619,22 @@ export function ccProgramAdBreaksPropertyToHclTerraform(struct?: CcProgram.AdBre
             storageClassType: "number",
         },
         slate: {
-            value: ccProgramAdBreaksSlatePropertyToHclTerraform(struct!.slate),
+            value: ccProgramSlateSourcePropertyToHclTerraform(struct!.slate),
             isBlock: true,
             type: "struct",
-            storageClassType: "AdBreaksSlateProperty",
+            storageClassType: "SlateSourceProperty",
         },
         splice_insert_message: {
-            value: ccProgramAdBreaksSpliceInsertMessagePropertyToHclTerraform(struct!.spliceInsertMessage),
+            value: ccProgramSpliceInsertMessagePropertyToHclTerraform(struct!.spliceInsertMessage),
             isBlock: true,
             type: "struct",
-            storageClassType: "AdBreaksSpliceInsertMessageProperty",
+            storageClassType: "SpliceInsertMessageProperty",
         },
         time_signal_message: {
-            value: ccProgramAdBreaksTimeSignalMessagePropertyToHclTerraform(struct!.timeSignalMessage),
+            value: ccProgramTimeSignalMessagePropertyToHclTerraform(struct!.timeSignalMessage),
             isBlock: true,
             type: "struct",
-            storageClassType: "AdBreaksTimeSignalMessageProperty",
+            storageClassType: "TimeSignalMessageProperty",
         },
     };
 
@@ -643,7 +643,7 @@ export function ccProgramAdBreaksPropertyToHclTerraform(struct?: CcProgram.AdBre
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyToTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreakMetadataPropertyToTerraform(struct?: CcProgram.AdBreakMetadataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -655,7 +655,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPrope
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyToHclTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreakMetadataPropertyToHclTerraform(struct?: CcProgram.AdBreakMetadataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -680,7 +680,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPrope
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksSlatePropertyToTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksSlateProperty | cdktn.IResolvable): any {
+export function ccProgramSlatePropertyToTerraform(struct?: CcProgram.SlateProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -692,7 +692,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksSlatePropertyToTerra
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksSlatePropertyToHclTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksSlateProperty | cdktn.IResolvable): any {
+export function ccProgramSlatePropertyToHclTerraform(struct?: CcProgram.SlateProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -768,7 +768,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksSpliceInsertMessageP
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable): any {
+export function ccProgramSegmentationDescriptorsPropertyToTerraform(struct?: CcProgram.SegmentationDescriptorsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -786,7 +786,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessageSeg
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToHclTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable): any {
+export function ccProgramSegmentationDescriptorsPropertyToHclTerraform(struct?: CcProgram.SegmentationDescriptorsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -853,7 +853,7 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessagePro
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        segmentation_descriptors: cdktn.listMapper(ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToTerraform, false)(struct!.segmentationDescriptors),
+        segmentation_descriptors: cdktn.listMapper(ccProgramSegmentationDescriptorsPropertyToTerraform, false)(struct!.segmentationDescriptors),
     }
 }
 
@@ -865,10 +865,10 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessagePro
     }
     const attrs = {
         segmentation_descriptors: {
-            value: cdktn.listMapperHcl(ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyToHclTerraform, false)(struct!.segmentationDescriptors),
+            value: cdktn.listMapperHcl(ccProgramSegmentationDescriptorsPropertyToHclTerraform, false)(struct!.segmentationDescriptors),
             isBlock: true,
             type: "list",
-            storageClassType: "AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList",
+            storageClassType: "SegmentationDescriptorsPropertyList",
         },
     };
 
@@ -877,33 +877,33 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessagePro
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksPropertyToTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreaksPropertyToTerraform(struct?: CcProgram.AdBreaksProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        ad_break_metadata: cdktn.listMapper(ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyToTerraform, false)(struct!.adBreakMetadata),
+        ad_break_metadata: cdktn.listMapper(ccProgramAdBreakMetadataPropertyToTerraform, false)(struct!.adBreakMetadata),
         message_type: cdktn.stringToTerraform(struct!.messageType),
         offset_millis: cdktn.numberToTerraform(struct!.offsetMillis),
-        slate: ccProgramAudienceMediaAlternateMediaAdBreaksSlatePropertyToTerraform(struct!.slate),
+        slate: ccProgramSlatePropertyToTerraform(struct!.slate),
         splice_insert_message: ccProgramAudienceMediaAlternateMediaAdBreaksSpliceInsertMessagePropertyToTerraform(struct!.spliceInsertMessage),
         time_signal_message: ccProgramAudienceMediaAlternateMediaAdBreaksTimeSignalMessagePropertyToTerraform(struct!.timeSignalMessage),
     }
 }
 
 
-export function ccProgramAudienceMediaAlternateMediaAdBreaksPropertyToHclTerraform(struct?: CcProgram.AudienceMediaAlternateMediaAdBreaksProperty | cdktn.IResolvable): any {
+export function ccProgramAdBreaksPropertyToHclTerraform(struct?: CcProgram.AdBreaksProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         ad_break_metadata: {
-            value: cdktn.listMapperHcl(ccProgramAudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyToHclTerraform, false)(struct!.adBreakMetadata),
+            value: cdktn.listMapperHcl(ccProgramAdBreakMetadataPropertyToHclTerraform, false)(struct!.adBreakMetadata),
             isBlock: true,
             type: "list",
-            storageClassType: "AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyList",
+            storageClassType: "AdBreakMetadataPropertyList",
         },
         message_type: {
             value: cdktn.stringToHclTerraform(struct!.messageType),
@@ -918,10 +918,10 @@ export function ccProgramAudienceMediaAlternateMediaAdBreaksPropertyToHclTerrafo
             storageClassType: "number",
         },
         slate: {
-            value: ccProgramAudienceMediaAlternateMediaAdBreaksSlatePropertyToHclTerraform(struct!.slate),
+            value: ccProgramSlatePropertyToHclTerraform(struct!.slate),
             isBlock: true,
             type: "struct",
-            storageClassType: "AudienceMediaAlternateMediaAdBreaksSlateProperty",
+            storageClassType: "SlateProperty",
         },
         splice_insert_message: {
             value: ccProgramAudienceMediaAlternateMediaAdBreaksSpliceInsertMessagePropertyToHclTerraform(struct!.spliceInsertMessage),
@@ -985,7 +985,7 @@ export function ccProgramAlternateMediaPropertyToTerraform(struct?: CcProgram.Al
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        ad_breaks: cdktn.listMapper(ccProgramAudienceMediaAlternateMediaAdBreaksPropertyToTerraform, false)(struct!.adBreaks),
+        ad_breaks: cdktn.listMapper(ccProgramAdBreaksPropertyToTerraform, false)(struct!.adBreaks),
         clip_range: ccProgramAudienceMediaAlternateMediaClipRangePropertyToTerraform(struct!.clipRange),
         duration_millis: cdktn.numberToTerraform(struct!.durationMillis),
         live_source_name: cdktn.stringToTerraform(struct!.liveSourceName),
@@ -1003,10 +1003,10 @@ export function ccProgramAlternateMediaPropertyToHclTerraform(struct?: CcProgram
     }
     const attrs = {
         ad_breaks: {
-            value: cdktn.listMapperHcl(ccProgramAudienceMediaAlternateMediaAdBreaksPropertyToHclTerraform, false)(struct!.adBreaks),
+            value: cdktn.listMapperHcl(ccProgramAdBreaksPropertyToHclTerraform, false)(struct!.adBreaks),
             isBlock: true,
             type: "list",
-            storageClassType: "AudienceMediaAlternateMediaAdBreaksPropertyList",
+            storageClassType: "AdBreaksPropertyList",
         },
         clip_range: {
             value: ccProgramAudienceMediaAlternateMediaClipRangePropertyToHclTerraform(struct!.clipRange),
@@ -1242,7 +1242,7 @@ export function ccProgramScheduleConfigurationPropertyToHclTerraform(struct?: Cc
 
 
 export namespace CcProgram {
-export interface AdBreaksAdBreakMetadataProperty {
+export interface KeyValuePairProperty {
     /**
     * The key.
     *
@@ -1256,7 +1256,7 @@ export interface AdBreaksAdBreakMetadataProperty {
     */
     readonly value?: string;
 }
-export class AdBreaksAdBreakMetadataPropertyOutputReference extends cdktn.ComplexObject {
+export class KeyValuePairPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1270,7 +1270,7 @@ export class AdBreaksAdBreakMetadataPropertyOutputReference extends cdktn.Comple
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AdBreaksAdBreakMetadataProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): KeyValuePairProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1287,7 +1287,7 @@ export class AdBreaksAdBreakMetadataPropertyOutputReference extends cdktn.Comple
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksAdBreakMetadataProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: KeyValuePairProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1339,8 +1339,8 @@ export class AdBreaksAdBreakMetadataPropertyOutputReference extends cdktn.Comple
     }
 }
 
-export class AdBreaksAdBreakMetadataPropertyList extends cdktn.ComplexList {
-    public internalValue? : AdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable
+export class KeyValuePairPropertyList extends cdktn.ComplexList {
+    public internalValue? : KeyValuePairProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1354,11 +1354,11 @@ export class AdBreaksAdBreakMetadataPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AdBreaksAdBreakMetadataPropertyOutputReference {
-        return new AdBreaksAdBreakMetadataPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): KeyValuePairPropertyOutputReference {
+        return new KeyValuePairPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AdBreaksSlateProperty {
+export interface SlateSourceProperty {
     /**
     * The name of the source location where the slate VOD source is stored.
     *
@@ -1372,7 +1372,7 @@ export interface AdBreaksSlateProperty {
     */
     readonly vodSourceName?: string;
 }
-export class AdBreaksSlatePropertyOutputReference extends cdktn.ComplexObject {
+export class SlateSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1384,7 +1384,7 @@ export class AdBreaksSlatePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AdBreaksSlateProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SlateSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1401,7 +1401,7 @@ export class AdBreaksSlatePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksSlateProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SlateSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1452,7 +1452,7 @@ export class AdBreaksSlatePropertyOutputReference extends cdktn.ComplexObject {
         return this._vodSourceName;
     }
 }
-export interface AdBreaksSpliceInsertMessageProperty {
+export interface SpliceInsertMessageProperty {
     /**
     * This is written to splice_insert.avail_num.
     *
@@ -1478,7 +1478,7 @@ export interface AdBreaksSpliceInsertMessageProperty {
     */
     readonly uniqueProgramId?: number;
 }
-export class AdBreaksSpliceInsertMessagePropertyOutputReference extends cdktn.ComplexObject {
+export class SpliceInsertMessagePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1490,7 +1490,7 @@ export class AdBreaksSpliceInsertMessagePropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AdBreaksSpliceInsertMessageProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SpliceInsertMessageProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1515,7 +1515,7 @@ export class AdBreaksSpliceInsertMessagePropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksSpliceInsertMessageProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SpliceInsertMessageProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1602,7 +1602,7 @@ export class AdBreaksSpliceInsertMessagePropertyOutputReference extends cdktn.Co
         return this._uniqueProgramId;
     }
 }
-export interface AdBreaksTimeSignalMessageSegmentationDescriptorsProperty {
+export interface SegmentationDescriptorProperty {
     /**
     * The segment number to assign.
     *
@@ -1652,7 +1652,7 @@ export interface AdBreaksTimeSignalMessageSegmentationDescriptorsProperty {
     */
     readonly subSegmentsExpected?: number;
 }
-export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference extends cdktn.ComplexObject {
+export class SegmentationDescriptorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1666,7 +1666,7 @@ export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputRefer
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SegmentationDescriptorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1707,7 +1707,7 @@ export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputRefer
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SegmentationDescriptorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1867,8 +1867,8 @@ export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputRefer
     }
 }
 
-export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList extends cdktn.ComplexList {
-    public internalValue? : AdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable
+export class SegmentationDescriptorPropertyList extends cdktn.ComplexList {
+    public internalValue? : SegmentationDescriptorProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1882,19 +1882,19 @@ export class AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList extend
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference {
-        return new AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SegmentationDescriptorPropertyOutputReference {
+        return new SegmentationDescriptorPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AdBreaksTimeSignalMessageProperty {
+export interface TimeSignalMessageProperty {
     /**
     * The configurations for the SCTE-35 segmentation_descriptor message(s).
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
     */
-    readonly segmentationDescriptors?: AdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable;
+    readonly segmentationDescriptors?: SegmentationDescriptorProperty[] | cdktn.IResolvable;
 }
-export class AdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.ComplexObject {
+export class TimeSignalMessagePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1906,7 +1906,7 @@ export class AdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AdBreaksTimeSignalMessageProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TimeSignalMessageProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1919,7 +1919,7 @@ export class AdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksTimeSignalMessageProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TimeSignalMessageProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1937,11 +1937,11 @@ export class AdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.Comp
     }
 
     // segmentation_descriptors - computed: true, optional: true, required: false
-    private _segmentationDescriptors = new AdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList(this, "segmentation_descriptors", false);
+    private _segmentationDescriptors = new SegmentationDescriptorPropertyList(this, "segmentation_descriptors", false);
     public get segmentationDescriptors() {
         return this._segmentationDescriptors;
     }
-    public putSegmentationDescriptors(value: AdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable) {
+    public putSegmentationDescriptors(value: SegmentationDescriptorProperty[] | cdktn.IResolvable) {
         this._segmentationDescriptors.internalValue = value;
     }
     public resetSegmentationDescriptors() {
@@ -1952,13 +1952,13 @@ export class AdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.Comp
         return this._segmentationDescriptors.internalValue;
     }
 }
-export interface AdBreaksProperty {
+export interface AdBreakProperty {
     /**
     * Defines a list of key/value pairs that MediaTailor generates within the EXT-X-ASSET tag for SCTE35_ENHANCED output.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
     */
-    readonly adBreakMetadata?: AdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable;
+    readonly adBreakMetadata?: KeyValuePairProperty[] | cdktn.IResolvable;
     /**
     * The SCTE-35 ad insertion type.
     *
@@ -1976,21 +1976,21 @@ export interface AdBreaksProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#slate CcProgram#slate}
     */
-    readonly slate?: AdBreaksSlateProperty;
+    readonly slate?: SlateSourceProperty;
     /**
     * Splice insert message configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#splice_insert_message CcProgram#splice_insert_message}
     */
-    readonly spliceInsertMessage?: AdBreaksSpliceInsertMessageProperty;
+    readonly spliceInsertMessage?: SpliceInsertMessageProperty;
     /**
     * The SCTE-35 time_signal message configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#time_signal_message CcProgram#time_signal_message}
     */
-    readonly timeSignalMessage?: AdBreaksTimeSignalMessageProperty;
+    readonly timeSignalMessage?: TimeSignalMessageProperty;
 }
-export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
+export class AdBreakPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2004,7 +2004,7 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AdBreaksProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AdBreakProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2037,7 +2037,7 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdBreaksProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AdBreakProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2065,11 +2065,11 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // ad_break_metadata - computed: true, optional: true, required: false
-    private _adBreakMetadata = new AdBreaksAdBreakMetadataPropertyList(this, "ad_break_metadata", false);
+    private _adBreakMetadata = new KeyValuePairPropertyList(this, "ad_break_metadata", false);
     public get adBreakMetadata() {
         return this._adBreakMetadata;
     }
-    public putAdBreakMetadata(value: AdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable) {
+    public putAdBreakMetadata(value: KeyValuePairProperty[] | cdktn.IResolvable) {
         this._adBreakMetadata.internalValue = value;
     }
     public resetAdBreakMetadata() {
@@ -2113,11 +2113,11 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // slate - computed: true, optional: true, required: false
-    private _slate = new AdBreaksSlatePropertyOutputReference(this, "slate");
+    private _slate = new SlateSourcePropertyOutputReference(this, "slate");
     public get slate() {
         return this._slate;
     }
-    public putSlate(value: AdBreaksSlateProperty) {
+    public putSlate(value: SlateSourceProperty) {
         this._slate.internalValue = value;
     }
     public resetSlate() {
@@ -2129,11 +2129,11 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // splice_insert_message - computed: true, optional: true, required: false
-    private _spliceInsertMessage = new AdBreaksSpliceInsertMessagePropertyOutputReference(this, "splice_insert_message");
+    private _spliceInsertMessage = new SpliceInsertMessagePropertyOutputReference(this, "splice_insert_message");
     public get spliceInsertMessage() {
         return this._spliceInsertMessage;
     }
-    public putSpliceInsertMessage(value: AdBreaksSpliceInsertMessageProperty) {
+    public putSpliceInsertMessage(value: SpliceInsertMessageProperty) {
         this._spliceInsertMessage.internalValue = value;
     }
     public resetSpliceInsertMessage() {
@@ -2145,11 +2145,11 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // time_signal_message - computed: true, optional: true, required: false
-    private _timeSignalMessage = new AdBreaksTimeSignalMessagePropertyOutputReference(this, "time_signal_message");
+    private _timeSignalMessage = new TimeSignalMessagePropertyOutputReference(this, "time_signal_message");
     public get timeSignalMessage() {
         return this._timeSignalMessage;
     }
-    public putTimeSignalMessage(value: AdBreaksTimeSignalMessageProperty) {
+    public putTimeSignalMessage(value: TimeSignalMessageProperty) {
         this._timeSignalMessage.internalValue = value;
     }
     public resetTimeSignalMessage() {
@@ -2161,8 +2161,8 @@ export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class AdBreaksPropertyList extends cdktn.ComplexList {
-    public internalValue? : AdBreaksProperty[] | cdktn.IResolvable
+export class AdBreakPropertyList extends cdktn.ComplexList {
+    public internalValue? : AdBreakProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2176,11 +2176,11 @@ export class AdBreaksPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AdBreaksPropertyOutputReference {
-        return new AdBreaksPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AdBreakPropertyOutputReference {
+        return new AdBreakPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty {
+export interface AdBreakMetadataProperty {
     /**
     * The key.
     *
@@ -2194,7 +2194,7 @@ export interface AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty {
     */
     readonly value?: string;
 }
-export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputReference extends cdktn.ComplexObject {
+export class AdBreakMetadataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2208,7 +2208,7 @@ export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputRef
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AdBreakMetadataProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2225,7 +2225,7 @@ export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputRef
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AdBreakMetadataProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2277,8 +2277,8 @@ export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputRef
     }
 }
 
-export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyList extends cdktn.ComplexList {
-    public internalValue? : AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable
+export class AdBreakMetadataPropertyList extends cdktn.ComplexList {
+    public internalValue? : AdBreakMetadataProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2292,11 +2292,11 @@ export class AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyList exte
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputReference {
-        return new AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AdBreakMetadataPropertyOutputReference {
+        return new AdBreakMetadataPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AudienceMediaAlternateMediaAdBreaksSlateProperty {
+export interface SlateProperty {
     /**
     * The name of the source location where the slate VOD source is stored.
     *
@@ -2310,7 +2310,7 @@ export interface AudienceMediaAlternateMediaAdBreaksSlateProperty {
     */
     readonly vodSourceName?: string;
 }
-export class AudienceMediaAlternateMediaAdBreaksSlatePropertyOutputReference extends cdktn.ComplexObject {
+export class SlatePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2322,7 +2322,7 @@ export class AudienceMediaAlternateMediaAdBreaksSlatePropertyOutputReference ext
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AudienceMediaAlternateMediaAdBreaksSlateProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SlateProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2339,7 +2339,7 @@ export class AudienceMediaAlternateMediaAdBreaksSlatePropertyOutputReference ext
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AudienceMediaAlternateMediaAdBreaksSlateProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SlateProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2540,7 +2540,7 @@ export class AudienceMediaAlternateMediaAdBreaksSpliceInsertMessagePropertyOutpu
         return this._uniqueProgramId;
     }
 }
-export interface AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty {
+export interface SegmentationDescriptorsProperty {
     /**
     * The segment number to assign.
     *
@@ -2590,7 +2590,7 @@ export interface AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentatio
     */
     readonly subSegmentsExpected?: number;
 }
-export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference extends cdktn.ComplexObject {
+export class SegmentationDescriptorsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2604,7 +2604,7 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDes
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SegmentationDescriptorsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2645,7 +2645,7 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDes
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SegmentationDescriptorsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2805,8 +2805,8 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDes
     }
 }
 
-export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList extends cdktn.ComplexList {
-    public internalValue? : AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable
+export class SegmentationDescriptorsPropertyList extends cdktn.ComplexList {
+    public internalValue? : SegmentationDescriptorsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2820,8 +2820,8 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDes
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference {
-        return new AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): SegmentationDescriptorsPropertyOutputReference {
+        return new SegmentationDescriptorsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AudienceMediaAlternateMediaAdBreaksTimeSignalMessageProperty {
@@ -2830,7 +2830,7 @@ export interface AudienceMediaAlternateMediaAdBreaksTimeSignalMessageProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#segmentation_descriptors CcProgram#segmentation_descriptors}
     */
-    readonly segmentationDescriptors?: AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable;
+    readonly segmentationDescriptors?: SegmentationDescriptorsProperty[] | cdktn.IResolvable;
 }
 export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessagePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2875,11 +2875,11 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessagePropertyOutputR
     }
 
     // segmentation_descriptors - computed: true, optional: true, required: false
-    private _segmentationDescriptors = new AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsPropertyList(this, "segmentation_descriptors", false);
+    private _segmentationDescriptors = new SegmentationDescriptorsPropertyList(this, "segmentation_descriptors", false);
     public get segmentationDescriptors() {
         return this._segmentationDescriptors;
     }
-    public putSegmentationDescriptors(value: AudienceMediaAlternateMediaAdBreaksTimeSignalMessageSegmentationDescriptorsProperty[] | cdktn.IResolvable) {
+    public putSegmentationDescriptors(value: SegmentationDescriptorsProperty[] | cdktn.IResolvable) {
         this._segmentationDescriptors.internalValue = value;
     }
     public resetSegmentationDescriptors() {
@@ -2890,13 +2890,13 @@ export class AudienceMediaAlternateMediaAdBreaksTimeSignalMessagePropertyOutputR
         return this._segmentationDescriptors.internalValue;
     }
 }
-export interface AudienceMediaAlternateMediaAdBreaksProperty {
+export interface AdBreaksProperty {
     /**
     * Defines a list of key/value pairs that MediaTailor generates within the EXT-X-ASSET tag for SCTE35_ENHANCED output.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#ad_break_metadata CcProgram#ad_break_metadata}
     */
-    readonly adBreakMetadata?: AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable;
+    readonly adBreakMetadata?: AdBreakMetadataProperty[] | cdktn.IResolvable;
     /**
     * The SCTE-35 ad insertion type.
     *
@@ -2914,7 +2914,7 @@ export interface AudienceMediaAlternateMediaAdBreaksProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#slate CcProgram#slate}
     */
-    readonly slate?: AudienceMediaAlternateMediaAdBreaksSlateProperty;
+    readonly slate?: SlateProperty;
     /**
     * Splice insert message configuration.
     *
@@ -2928,7 +2928,7 @@ export interface AudienceMediaAlternateMediaAdBreaksProperty {
     */
     readonly timeSignalMessage?: AudienceMediaAlternateMediaAdBreaksTimeSignalMessageProperty;
 }
-export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends cdktn.ComplexObject {
+export class AdBreaksPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2942,7 +2942,7 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AudienceMediaAlternateMediaAdBreaksProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AdBreaksProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2975,7 +2975,7 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AudienceMediaAlternateMediaAdBreaksProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AdBreaksProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3003,11 +3003,11 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends 
     }
 
     // ad_break_metadata - computed: true, optional: true, required: false
-    private _adBreakMetadata = new AudienceMediaAlternateMediaAdBreaksAdBreakMetadataPropertyList(this, "ad_break_metadata", false);
+    private _adBreakMetadata = new AdBreakMetadataPropertyList(this, "ad_break_metadata", false);
     public get adBreakMetadata() {
         return this._adBreakMetadata;
     }
-    public putAdBreakMetadata(value: AudienceMediaAlternateMediaAdBreaksAdBreakMetadataProperty[] | cdktn.IResolvable) {
+    public putAdBreakMetadata(value: AdBreakMetadataProperty[] | cdktn.IResolvable) {
         this._adBreakMetadata.internalValue = value;
     }
     public resetAdBreakMetadata() {
@@ -3051,11 +3051,11 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends 
     }
 
     // slate - computed: true, optional: true, required: false
-    private _slate = new AudienceMediaAlternateMediaAdBreaksSlatePropertyOutputReference(this, "slate");
+    private _slate = new SlatePropertyOutputReference(this, "slate");
     public get slate() {
         return this._slate;
     }
-    public putSlate(value: AudienceMediaAlternateMediaAdBreaksSlateProperty) {
+    public putSlate(value: SlateProperty) {
         this._slate.internalValue = value;
     }
     public resetSlate() {
@@ -3099,8 +3099,8 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyOutputReference extends 
     }
 }
 
-export class AudienceMediaAlternateMediaAdBreaksPropertyList extends cdktn.ComplexList {
-    public internalValue? : AudienceMediaAlternateMediaAdBreaksProperty[] | cdktn.IResolvable
+export class AdBreaksPropertyList extends cdktn.ComplexList {
+    public internalValue? : AdBreaksProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3114,8 +3114,8 @@ export class AudienceMediaAlternateMediaAdBreaksPropertyList extends cdktn.Compl
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AudienceMediaAlternateMediaAdBreaksPropertyOutputReference {
-        return new AudienceMediaAlternateMediaAdBreaksPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AdBreaksPropertyOutputReference {
+        return new AdBreaksPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AudienceMediaAlternateMediaClipRangeProperty {
@@ -3218,7 +3218,7 @@ export interface AlternateMediaProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_program#ad_breaks CcProgram#ad_breaks}
     */
-    readonly adBreaks?: AudienceMediaAlternateMediaAdBreaksProperty[] | cdktn.IResolvable;
+    readonly adBreaks?: AdBreaksProperty[] | cdktn.IResolvable;
     /**
     * Clip range configuration for the VOD source associated with the program.
     *
@@ -3337,11 +3337,11 @@ export class AlternateMediaPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // ad_breaks - computed: true, optional: true, required: false
-    private _adBreaks = new AudienceMediaAlternateMediaAdBreaksPropertyList(this, "ad_breaks", false);
+    private _adBreaks = new AdBreaksPropertyList(this, "ad_breaks", false);
     public get adBreaks() {
         return this._adBreaks;
     }
-    public putAdBreaks(value: AudienceMediaAlternateMediaAdBreaksProperty[] | cdktn.IResolvable) {
+    public putAdBreaks(value: AdBreaksProperty[] | cdktn.IResolvable) {
         this._adBreaks.internalValue = value;
     }
     public resetAdBreaks() {

@@ -11,7 +11,7 @@ export interface CcResourceMetricsConfigurationProps extends cdktn.TerraformMeta
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_resource_metrics_configuration#metric_selections CcResourceMetricsConfiguration#metric_selections}
     */
-    readonly metricSelections?: CcResourceMetricsConfiguration.MetricSelectionsProperty[] | cdktn.IResolvable;
+    readonly metricSelections?: CcResourceMetricsConfiguration.ResourceMetricSelectionProperty[] | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the resource for which the detailed monitoring metrics configuration is managed.
     *
@@ -89,11 +89,11 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
     }
 
     // metric_selections - computed: true, optional: true, required: false
-    private _metricSelections = new CcResourceMetricsConfiguration.MetricSelectionsPropertyList(this, "metric_selections", false);
+    private _metricSelections = new CcResourceMetricsConfiguration.ResourceMetricSelectionPropertyList(this, "metric_selections", false);
     public get metricSelections() {
         return this._metricSelections;
     }
-    public putMetricSelections(value: CcResourceMetricsConfiguration.MetricSelectionsProperty[] | cdktn.IResolvable) {
+    public putMetricSelections(value: CcResourceMetricsConfiguration.ResourceMetricSelectionProperty[] | cdktn.IResolvable) {
         this._metricSelections.internalValue = value;
     }
     public resetMetricSelections() {
@@ -128,7 +128,7 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            metric_selections: cdktn.listMapper(ccResourceMetricsConfigurationMetricSelectionsPropertyToTerraform, false)(this._metricSelections.internalValue),
+            metric_selections: cdktn.listMapper(ccResourceMetricsConfigurationResourceMetricSelectionPropertyToTerraform, false)(this._metricSelections.internalValue),
             resource_arn: cdktn.stringToTerraform(this._resourceArn),
         };
     }
@@ -136,10 +136,10 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             metric_selections: {
-                value: cdktn.listMapperHcl(ccResourceMetricsConfigurationMetricSelectionsPropertyToHclTerraform, false)(this._metricSelections.internalValue),
+                value: cdktn.listMapperHcl(ccResourceMetricsConfigurationResourceMetricSelectionPropertyToHclTerraform, false)(this._metricSelections.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcResourceMetricsConfiguration.MetricSelectionsPropertyList",
+                storageClassType: "CcResourceMetricsConfiguration.ResourceMetricSelectionPropertyList",
             },
             resource_arn: {
                 value: cdktn.stringToHclTerraform(this._resourceArn),
@@ -154,7 +154,7 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
     }
 }
 
-export function ccResourceMetricsConfigurationMetricSelectionsPropertyToTerraform(struct?: CcResourceMetricsConfiguration.MetricSelectionsProperty | cdktn.IResolvable): any {
+export function ccResourceMetricsConfigurationResourceMetricSelectionPropertyToTerraform(struct?: CcResourceMetricsConfiguration.ResourceMetricSelectionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -165,7 +165,7 @@ export function ccResourceMetricsConfigurationMetricSelectionsPropertyToTerrafor
 }
 
 
-export function ccResourceMetricsConfigurationMetricSelectionsPropertyToHclTerraform(struct?: CcResourceMetricsConfiguration.MetricSelectionsProperty | cdktn.IResolvable): any {
+export function ccResourceMetricsConfigurationResourceMetricSelectionPropertyToHclTerraform(struct?: CcResourceMetricsConfiguration.ResourceMetricSelectionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -185,7 +185,7 @@ export function ccResourceMetricsConfigurationMetricSelectionsPropertyToHclTerra
 
 
 export namespace CcResourceMetricsConfiguration {
-export interface MetricSelectionsProperty {
+export interface ResourceMetricSelectionProperty {
     /**
     * The list of metric names to include in detailed monitoring for the resource.
     *
@@ -193,7 +193,7 @@ export interface MetricSelectionsProperty {
     */
     readonly includeMetrics?: string[];
 }
-export class MetricSelectionsPropertyOutputReference extends cdktn.ComplexObject {
+export class ResourceMetricSelectionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -207,7 +207,7 @@ export class MetricSelectionsPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MetricSelectionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ResourceMetricSelectionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -220,7 +220,7 @@ export class MetricSelectionsPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MetricSelectionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ResourceMetricSelectionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -254,8 +254,8 @@ export class MetricSelectionsPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class MetricSelectionsPropertyList extends cdktn.ComplexList {
-    public internalValue? : MetricSelectionsProperty[] | cdktn.IResolvable
+export class ResourceMetricSelectionPropertyList extends cdktn.ComplexList {
+    public internalValue? : ResourceMetricSelectionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -269,8 +269,8 @@ export class MetricSelectionsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MetricSelectionsPropertyOutputReference {
-        return new MetricSelectionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ResourceMetricSelectionPropertyOutputReference {
+        return new ResourceMetricSelectionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

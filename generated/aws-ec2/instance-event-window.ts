@@ -23,13 +23,13 @@ export interface CcInstanceEventWindowProps extends cdktn.TerraformMetaArguments
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_instance_event_window#tags CcInstanceEventWindow#tags}
     */
-    readonly tags?: CcInstanceEventWindow.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcInstanceEventWindow.TagProperty[] | cdktn.IResolvable;
     /**
     * The time ranges of the event window. Exactly one of TimeRanges or CronExpression must be specified.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_instance_event_window#time_ranges CcInstanceEventWindow#time_ranges}
     */
-    readonly timeRanges?: CcInstanceEventWindow.TimeRangesProperty[] | cdktn.IResolvable;
+    readonly timeRanges?: CcInstanceEventWindow.TimeRangeProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -145,11 +145,11 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcInstanceEventWindow.TagsPropertyList(this, "tags", true);
+    private _tags = new CcInstanceEventWindow.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcInstanceEventWindow.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcInstanceEventWindow.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -161,11 +161,11 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
     }
 
     // time_ranges - computed: true, optional: true, required: false
-    private _timeRanges = new CcInstanceEventWindow.TimeRangesPropertyList(this, "time_ranges", false);
+    private _timeRanges = new CcInstanceEventWindow.TimeRangePropertyList(this, "time_ranges", false);
     public get timeRanges() {
         return this._timeRanges;
     }
-    public putTimeRanges(value: CcInstanceEventWindow.TimeRangesProperty[] | cdktn.IResolvable) {
+    public putTimeRanges(value: CcInstanceEventWindow.TimeRangeProperty[] | cdktn.IResolvable) {
         this._timeRanges.internalValue = value;
     }
     public resetTimeRanges() {
@@ -184,8 +184,8 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
         return {
             cron_expression: cdktn.stringToTerraform(this._cronExpression),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccInstanceEventWindowTagsPropertyToTerraform, false)(this._tags.internalValue),
-            time_ranges: cdktn.listMapper(ccInstanceEventWindowTimeRangesPropertyToTerraform, false)(this._timeRanges.internalValue),
+            tags: cdktn.listMapper(ccInstanceEventWindowTagPropertyToTerraform, false)(this._tags.internalValue),
+            time_ranges: cdktn.listMapper(ccInstanceEventWindowTimeRangePropertyToTerraform, false)(this._timeRanges.internalValue),
         };
     }
 
@@ -204,16 +204,16 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccInstanceEventWindowTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccInstanceEventWindowTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcInstanceEventWindow.TagsPropertyList",
+                storageClassType: "CcInstanceEventWindow.TagPropertyList",
             },
             time_ranges: {
-                value: cdktn.listMapperHcl(ccInstanceEventWindowTimeRangesPropertyToHclTerraform, false)(this._timeRanges.internalValue),
+                value: cdktn.listMapperHcl(ccInstanceEventWindowTimeRangePropertyToHclTerraform, false)(this._timeRanges.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInstanceEventWindow.TimeRangesPropertyList",
+                storageClassType: "CcInstanceEventWindow.TimeRangePropertyList",
             },
         };
 
@@ -222,7 +222,7 @@ export class CcInstanceEventWindow extends cdktn.TerraformResource {
     }
 }
 
-export function ccInstanceEventWindowTagsPropertyToTerraform(struct?: CcInstanceEventWindow.TagsProperty | cdktn.IResolvable): any {
+export function ccInstanceEventWindowTagPropertyToTerraform(struct?: CcInstanceEventWindow.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -234,7 +234,7 @@ export function ccInstanceEventWindowTagsPropertyToTerraform(struct?: CcInstance
 }
 
 
-export function ccInstanceEventWindowTagsPropertyToHclTerraform(struct?: CcInstanceEventWindow.TagsProperty | cdktn.IResolvable): any {
+export function ccInstanceEventWindowTagPropertyToHclTerraform(struct?: CcInstanceEventWindow.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -259,7 +259,7 @@ export function ccInstanceEventWindowTagsPropertyToHclTerraform(struct?: CcInsta
 }
 
 
-export function ccInstanceEventWindowTimeRangesPropertyToTerraform(struct?: CcInstanceEventWindow.TimeRangesProperty | cdktn.IResolvable): any {
+export function ccInstanceEventWindowTimeRangePropertyToTerraform(struct?: CcInstanceEventWindow.TimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -273,7 +273,7 @@ export function ccInstanceEventWindowTimeRangesPropertyToTerraform(struct?: CcIn
 }
 
 
-export function ccInstanceEventWindowTimeRangesPropertyToHclTerraform(struct?: CcInstanceEventWindow.TimeRangesProperty | cdktn.IResolvable): any {
+export function ccInstanceEventWindowTimeRangePropertyToHclTerraform(struct?: CcInstanceEventWindow.TimeRangeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -311,7 +311,7 @@ export function ccInstanceEventWindowTimeRangesPropertyToHclTerraform(struct?: C
 
 
 export namespace CcInstanceEventWindow {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -325,7 +325,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -339,7 +339,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -356,7 +356,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -408,8 +408,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -423,11 +423,11 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TimeRangesProperty {
+export interface TimeRangeProperty {
     /**
     * The hour when the time range ends.
     *
@@ -453,7 +453,7 @@ export interface TimeRangesProperty {
     */
     readonly startWeekDay?: string;
 }
-export class TimeRangesPropertyOutputReference extends cdktn.ComplexObject {
+export class TimeRangePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -467,7 +467,7 @@ export class TimeRangesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TimeRangesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TimeRangeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -492,7 +492,7 @@ export class TimeRangesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TimeRangesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TimeRangeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -580,8 +580,8 @@ export class TimeRangesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TimeRangesPropertyList extends cdktn.ComplexList {
-    public internalValue? : TimeRangesProperty[] | cdktn.IResolvable
+export class TimeRangePropertyList extends cdktn.ComplexList {
+    public internalValue? : TimeRangeProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -595,8 +595,8 @@ export class TimeRangesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TimeRangesPropertyOutputReference {
-        return new TimeRangesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TimeRangePropertyOutputReference {
+        return new TimeRangePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

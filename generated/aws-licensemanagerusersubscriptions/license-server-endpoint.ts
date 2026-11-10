@@ -23,7 +23,7 @@ export interface CcLicenseServerEndpointProps extends cdktn.TerraformMetaArgumen
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#tags CcLicenseServerEndpoint#tags}
     */
-    readonly tags?: CcLicenseServerEndpoint.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcLicenseServerEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -157,11 +157,11 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcLicenseServerEndpoint.TagsPropertyList(this, "tags", true);
+    private _tags = new CcLicenseServerEndpoint.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcLicenseServerEndpoint.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcLicenseServerEndpoint.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -180,7 +180,7 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
         return {
             identity_provider_arn: cdktn.stringToTerraform(this._identityProviderArn),
             license_server_settings: ccLicenseServerEndpointLicenseServerSettingsPropertyToTerraform(this._licenseServerSettings.internalValue),
-            tags: cdktn.listMapper(ccLicenseServerEndpointTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccLicenseServerEndpointTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -199,10 +199,10 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
                 storageClassType: "CcLicenseServerEndpoint.LicenseServerSettingsProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccLicenseServerEndpointTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccLicenseServerEndpointTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcLicenseServerEndpoint.TagsPropertyList",
+                storageClassType: "CcLicenseServerEndpoint.TagPropertyList",
             },
         };
 
@@ -241,7 +241,7 @@ export function ccLicenseServerEndpointSecretsManagerCredentialsProviderProperty
 }
 
 
-export function ccLicenseServerEndpointRdsSalCredentialsProviderPropertyToTerraform(struct?: CcLicenseServerEndpoint.RdsSalCredentialsProviderProperty | cdktn.IResolvable): any {
+export function ccLicenseServerEndpointCredentialsProviderPropertyToTerraform(struct?: CcLicenseServerEndpoint.CredentialsProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -252,7 +252,7 @@ export function ccLicenseServerEndpointRdsSalCredentialsProviderPropertyToTerraf
 }
 
 
-export function ccLicenseServerEndpointRdsSalCredentialsProviderPropertyToHclTerraform(struct?: CcLicenseServerEndpoint.RdsSalCredentialsProviderProperty | cdktn.IResolvable): any {
+export function ccLicenseServerEndpointCredentialsProviderPropertyToHclTerraform(struct?: CcLicenseServerEndpoint.CredentialsProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -277,7 +277,7 @@ export function ccLicenseServerEndpointRdsSalSettingsPropertyToTerraform(struct?
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        rds_sal_credentials_provider: ccLicenseServerEndpointRdsSalCredentialsProviderPropertyToTerraform(struct!.rdsSalCredentialsProvider),
+        rds_sal_credentials_provider: ccLicenseServerEndpointCredentialsProviderPropertyToTerraform(struct!.rdsSalCredentialsProvider),
     }
 }
 
@@ -289,10 +289,10 @@ export function ccLicenseServerEndpointRdsSalSettingsPropertyToHclTerraform(stru
     }
     const attrs = {
         rds_sal_credentials_provider: {
-            value: ccLicenseServerEndpointRdsSalCredentialsProviderPropertyToHclTerraform(struct!.rdsSalCredentialsProvider),
+            value: ccLicenseServerEndpointCredentialsProviderPropertyToHclTerraform(struct!.rdsSalCredentialsProvider),
             isBlock: true,
             type: "struct",
-            storageClassType: "RdsSalCredentialsProviderProperty",
+            storageClassType: "CredentialsProviderProperty",
         },
     };
 
@@ -410,7 +410,7 @@ export function ccLicenseServerEndpointServerEndpointPropertyToHclTerraform(stru
 }
 
 
-export function ccLicenseServerEndpointTagsPropertyToTerraform(struct?: CcLicenseServerEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccLicenseServerEndpointTagPropertyToTerraform(struct?: CcLicenseServerEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -422,7 +422,7 @@ export function ccLicenseServerEndpointTagsPropertyToTerraform(struct?: CcLicens
 }
 
 
-export function ccLicenseServerEndpointTagsPropertyToHclTerraform(struct?: CcLicenseServerEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccLicenseServerEndpointTagPropertyToHclTerraform(struct?: CcLicenseServerEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -514,7 +514,7 @@ export class SecretsManagerCredentialsProviderPropertyOutputReference extends cd
         return this._secretId;
     }
 }
-export interface RdsSalCredentialsProviderProperty {
+export interface CredentialsProviderProperty {
     /**
     * Credentials held in AWS Secrets Manager.
     *
@@ -522,7 +522,7 @@ export interface RdsSalCredentialsProviderProperty {
     */
     readonly secretsManagerCredentialsProvider?: SecretsManagerCredentialsProviderProperty;
 }
-export class RdsSalCredentialsProviderPropertyOutputReference extends cdktn.ComplexObject {
+export class CredentialsProviderPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -534,7 +534,7 @@ export class RdsSalCredentialsProviderPropertyOutputReference extends cdktn.Comp
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RdsSalCredentialsProviderProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CredentialsProviderProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -547,7 +547,7 @@ export class RdsSalCredentialsProviderPropertyOutputReference extends cdktn.Comp
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RdsSalCredentialsProviderProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CredentialsProviderProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -586,7 +586,7 @@ export interface RdsSalSettingsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#rds_sal_credentials_provider CcLicenseServerEndpoint#rds_sal_credentials_provider}
     */
-    readonly rdsSalCredentialsProvider?: RdsSalCredentialsProviderProperty;
+    readonly rdsSalCredentialsProvider?: CredentialsProviderProperty;
 }
 export class RdsSalSettingsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -631,11 +631,11 @@ export class RdsSalSettingsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // rds_sal_credentials_provider - computed: true, optional: true, required: false
-    private _rdsSalCredentialsProvider = new RdsSalCredentialsProviderPropertyOutputReference(this, "rds_sal_credentials_provider");
+    private _rdsSalCredentialsProvider = new CredentialsProviderPropertyOutputReference(this, "rds_sal_credentials_provider");
     public get rdsSalCredentialsProvider() {
         return this._rdsSalCredentialsProvider;
     }
-    public putRdsSalCredentialsProvider(value: RdsSalCredentialsProviderProperty) {
+    public putRdsSalCredentialsProvider(value: CredentialsProviderProperty) {
         this._rdsSalCredentialsProvider.internalValue = value;
     }
     public resetRdsSalCredentialsProvider() {
@@ -908,7 +908,7 @@ export class ServerEndpointPropertyOutputReference extends cdktn.ComplexObject {
         return this.getStringAttribute('endpoint');
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -922,7 +922,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -936,7 +936,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -953,7 +953,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1005,8 +1005,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1020,8 +1020,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

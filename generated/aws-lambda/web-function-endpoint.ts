@@ -47,7 +47,7 @@ export interface CcWebFunctionEndpointProps extends cdktn.TerraformMetaArguments
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_endpoint#revision_weights CcWebFunctionEndpoint#revision_weights}
     */
-    readonly revisionWeights?: CcWebFunctionEndpoint.RevisionWeightsProperty[] | cdktn.IResolvable;
+    readonly revisionWeights?: CcWebFunctionEndpoint.RevisionWeightProperty[] | cdktn.IResolvable;
     /**
     * The scaling configuration for the endpoint. Optionally constrains how many concurrent execution environments the endpoint can use, in addition to your account's vCPU quota.
     *
@@ -243,11 +243,11 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
     }
 
     // revision_weights - computed: true, optional: true, required: false
-    private _revisionWeights = new CcWebFunctionEndpoint.RevisionWeightsPropertyList(this, "revision_weights", false);
+    private _revisionWeights = new CcWebFunctionEndpoint.RevisionWeightPropertyList(this, "revision_weights", false);
     public get revisionWeights() {
         return this._revisionWeights;
     }
-    public putRevisionWeights(value: CcWebFunctionEndpoint.RevisionWeightsProperty[] | cdktn.IResolvable) {
+    public putRevisionWeights(value: CcWebFunctionEndpoint.RevisionWeightProperty[] | cdktn.IResolvable) {
         this._revisionWeights.internalValue = value;
     }
     public resetRevisionWeights() {
@@ -327,7 +327,7 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
             endpoint_type: cdktn.stringToTerraform(this._endpointType),
             function_name: cdktn.stringToTerraform(this._functionName),
             regions: cdktn.listMapper(cdktn.stringToTerraform, false)(this._regions),
-            revision_weights: cdktn.listMapper(ccWebFunctionEndpointRevisionWeightsPropertyToTerraform, false)(this._revisionWeights.internalValue),
+            revision_weights: cdktn.listMapper(ccWebFunctionEndpointRevisionWeightPropertyToTerraform, false)(this._revisionWeights.internalValue),
             scaling_config: ccWebFunctionEndpointScalingConfigPropertyToTerraform(this._scalingConfig.internalValue),
             throttle_config: ccWebFunctionEndpointThrottleConfigPropertyToTerraform(this._throttleConfig.internalValue),
         };
@@ -372,10 +372,10 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
                 storageClassType: "stringList",
             },
             revision_weights: {
-                value: cdktn.listMapperHcl(ccWebFunctionEndpointRevisionWeightsPropertyToHclTerraform, false)(this._revisionWeights.internalValue),
+                value: cdktn.listMapperHcl(ccWebFunctionEndpointRevisionWeightPropertyToHclTerraform, false)(this._revisionWeights.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcWebFunctionEndpoint.RevisionWeightsPropertyList",
+                storageClassType: "CcWebFunctionEndpoint.RevisionWeightPropertyList",
             },
             scaling_config: {
                 value: ccWebFunctionEndpointScalingConfigPropertyToHclTerraform(this._scalingConfig.internalValue),
@@ -396,7 +396,7 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
     }
 }
 
-export function ccWebFunctionEndpointRegionalEndpointsRevisionWeightsPropertyToTerraform(struct?: CcWebFunctionEndpoint.RegionalEndpointsRevisionWeightsProperty): any {
+export function ccWebFunctionEndpointRevisionWeightsPropertyToTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -406,7 +406,7 @@ export function ccWebFunctionEndpointRegionalEndpointsRevisionWeightsPropertyToT
 }
 
 
-export function ccWebFunctionEndpointRegionalEndpointsRevisionWeightsPropertyToHclTerraform(struct?: CcWebFunctionEndpoint.RegionalEndpointsRevisionWeightsProperty): any {
+export function ccWebFunctionEndpointRevisionWeightsPropertyToHclTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -480,7 +480,7 @@ export function ccWebFunctionEndpointRegionalEndpointsPropertyToHclTerraform(str
 }
 
 
-export function ccWebFunctionEndpointRevisionWeightsPropertyToTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightsProperty | cdktn.IResolvable): any {
+export function ccWebFunctionEndpointRevisionWeightPropertyToTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -492,7 +492,7 @@ export function ccWebFunctionEndpointRevisionWeightsPropertyToTerraform(struct?:
 }
 
 
-export function ccWebFunctionEndpointRevisionWeightsPropertyToHclTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightsProperty | cdktn.IResolvable): any {
+export function ccWebFunctionEndpointRevisionWeightPropertyToHclTerraform(struct?: CcWebFunctionEndpoint.RevisionWeightProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -578,9 +578,9 @@ export function ccWebFunctionEndpointThrottleConfigPropertyToHclTerraform(struct
 
 
 export namespace CcWebFunctionEndpoint {
-export interface RegionalEndpointsRevisionWeightsProperty {
+export interface RevisionWeightsProperty {
 }
-export class RegionalEndpointsRevisionWeightsPropertyOutputReference extends cdktn.ComplexObject {
+export class RevisionWeightsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -593,13 +593,13 @@ export class RegionalEndpointsRevisionWeightsPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RegionalEndpointsRevisionWeightsProperty | undefined {
+    public get internalValue(): RevisionWeightsProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RegionalEndpointsRevisionWeightsProperty | undefined) {
+    public set internalValue(value: RevisionWeightsProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -619,7 +619,7 @@ export class RegionalEndpointsRevisionWeightsPropertyOutputReference extends cdk
     }
 }
 
-export class RegionalEndpointsRevisionWeightsPropertyList extends cdktn.ComplexList {
+export class RevisionWeightsPropertyList extends cdktn.ComplexList {
 
     /**
     * @param terraformResource The parent resource
@@ -633,8 +633,8 @@ export class RegionalEndpointsRevisionWeightsPropertyList extends cdktn.ComplexL
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RegionalEndpointsRevisionWeightsPropertyOutputReference {
-        return new RegionalEndpointsRevisionWeightsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RevisionWeightsPropertyOutputReference {
+        return new RevisionWeightsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface RegionalEndpointsScalingConfigProperty {
@@ -743,7 +743,7 @@ export class RegionalEndpointsPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // revision_weights - computed: true, optional: false, required: false
-    private _revisionWeights = new RegionalEndpointsRevisionWeightsPropertyList(this, "revision_weights", false);
+    private _revisionWeights = new RevisionWeightsPropertyList(this, "revision_weights", false);
     public get revisionWeights() {
         return this._revisionWeights;
     }
@@ -798,7 +798,7 @@ export class RegionalEndpointsPropertyMap extends cdktn.ComplexMap {
         return new RegionalEndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
-export interface RevisionWeightsProperty {
+export interface RevisionWeightProperty {
     /**
     * The revision identifier.
     *
@@ -812,7 +812,7 @@ export interface RevisionWeightsProperty {
     */
     readonly weight?: number;
 }
-export class RevisionWeightsPropertyOutputReference extends cdktn.ComplexObject {
+export class RevisionWeightPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -826,7 +826,7 @@ export class RevisionWeightsPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): RevisionWeightsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RevisionWeightProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -843,7 +843,7 @@ export class RevisionWeightsPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RevisionWeightsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RevisionWeightProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -895,8 +895,8 @@ export class RevisionWeightsPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class RevisionWeightsPropertyList extends cdktn.ComplexList {
-    public internalValue? : RevisionWeightsProperty[] | cdktn.IResolvable
+export class RevisionWeightPropertyList extends cdktn.ComplexList {
+    public internalValue? : RevisionWeightProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -910,8 +910,8 @@ export class RevisionWeightsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): RevisionWeightsPropertyOutputReference {
-        return new RevisionWeightsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): RevisionWeightPropertyOutputReference {
+        return new RevisionWeightPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ScalingConfigProperty {

@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_eventsv2"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Eventsv2"
+      "namespace": "Io.Cdktn.AwsCc.EventsV2"
     },
     "java": {
       "package": "io.cdktn.awscc.services.eventsv2"

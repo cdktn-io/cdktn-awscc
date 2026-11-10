@@ -25,8 +25,8 @@ import {
 } from "./helpers/paths";
 
 /**
- * awscc 1.109.0: 1562 matched + the 160 resources the pinned aws-service-spec does not know yet
- * (see step5.scope-map.test.ts), which are emitted from their awscc names.
+ * awscc 1.109.0: 1691 matched + the 31 resources the pinned aws-service-spec (0.1.222) does not
+ * know (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
 const RESOURCE_FILES = 1722;
 /** distinct module directories over the effective (auto-extended) scope map */

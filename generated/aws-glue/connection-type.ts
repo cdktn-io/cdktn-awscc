@@ -11,7 +11,7 @@ export interface CcConnectionTypeProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#connection_properties CcConnectionType#connection_properties}
     */
-    readonly connectionProperties?: CcConnectionType.ConnectionPropertiesProperty;
+    readonly connectionProperties?: CcConnectionType.ConnectionPropertiesConfigurationProperty;
     /**
     * The name of the connection type. Must be prefixed with REST-.
     *
@@ -47,7 +47,7 @@ export interface CcConnectionTypeProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#tags CcConnectionType#tags}
     */
-    readonly tags?: CcConnectionType.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcConnectionType.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -114,11 +114,11 @@ export class CcConnectionType extends cdktn.TerraformResource {
     // ==========
 
     // connection_properties - computed: true, optional: true, required: false
-    private _connectionProperties = new CcConnectionType.ConnectionPropertiesPropertyOutputReference(this, "connection_properties");
+    private _connectionProperties = new CcConnectionType.ConnectionPropertiesConfigurationPropertyOutputReference(this, "connection_properties");
     public get connectionProperties() {
         return this._connectionProperties;
     }
-    public putConnectionProperties(value: CcConnectionType.ConnectionPropertiesProperty) {
+    public putConnectionProperties(value: CcConnectionType.ConnectionPropertiesConfigurationProperty) {
         this._connectionProperties.internalValue = value;
     }
     public resetConnectionProperties() {
@@ -214,11 +214,11 @@ export class CcConnectionType extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcConnectionType.TagsPropertyList(this, "tags", false);
+    private _tags = new CcConnectionType.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcConnectionType.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcConnectionType.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -235,23 +235,23 @@ export class CcConnectionType extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            connection_properties: ccConnectionTypeConnectionPropertiesPropertyToTerraform(this._connectionProperties.internalValue),
+            connection_properties: ccConnectionTypeConnectionPropertiesConfigurationPropertyToTerraform(this._connectionProperties.internalValue),
             connection_type: cdktn.stringToTerraform(this._connectionType),
             connector_authentication_configuration: ccConnectionTypeConnectorAuthenticationConfigurationPropertyToTerraform(this._connectorAuthenticationConfiguration.internalValue),
             description: cdktn.stringToTerraform(this._description),
             integration_type: cdktn.stringToTerraform(this._integrationType),
             rest_configuration: ccConnectionTypeRestConfigurationPropertyToTerraform(this._restConfiguration.internalValue),
-            tags: cdktn.listMapper(ccConnectionTypeTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccConnectionTypeTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             connection_properties: {
-                value: ccConnectionTypeConnectionPropertiesPropertyToHclTerraform(this._connectionProperties.internalValue),
+                value: ccConnectionTypeConnectionPropertiesConfigurationPropertyToHclTerraform(this._connectionProperties.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcConnectionType.ConnectionPropertiesProperty",
+                storageClassType: "CcConnectionType.ConnectionPropertiesConfigurationProperty",
             },
             connection_type: {
                 value: cdktn.stringToHclTerraform(this._connectionType),
@@ -284,10 +284,10 @@ export class CcConnectionType extends cdktn.TerraformResource {
                 storageClassType: "CcConnectionType.RestConfigurationProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccConnectionTypeTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccConnectionTypeTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcConnectionType.TagsPropertyList",
+                storageClassType: "CcConnectionType.TagPropertyList",
             },
         };
 
@@ -296,7 +296,7 @@ export class CcConnectionType extends cdktn.TerraformResource {
     }
 }
 
-export function ccConnectionTypeAdditionalRequestParametersPropertyToTerraform(struct?: CcConnectionType.AdditionalRequestParametersProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorPropertyPropertyToTerraform(struct?: CcConnectionType.ConnectorPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -313,7 +313,7 @@ export function ccConnectionTypeAdditionalRequestParametersPropertyToTerraform(s
 }
 
 
-export function ccConnectionTypeAdditionalRequestParametersPropertyToHclTerraform(struct?: CcConnectionType.AdditionalRequestParametersProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorPropertyPropertyToHclTerraform(struct?: CcConnectionType.ConnectorPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -440,29 +440,29 @@ export function ccConnectionTypeUrlPropertyToHclTerraform(struct?: CcConnectionT
 }
 
 
-export function ccConnectionTypeConnectionPropertiesPropertyToTerraform(struct?: CcConnectionType.ConnectionPropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectionPropertiesConfigurationPropertyToTerraform(struct?: CcConnectionType.ConnectionPropertiesConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        additional_request_parameters: cdktn.listMapper(ccConnectionTypeAdditionalRequestParametersPropertyToTerraform, false)(struct!.additionalRequestParameters),
+        additional_request_parameters: cdktn.listMapper(ccConnectionTypeConnectorPropertyPropertyToTerraform, false)(struct!.additionalRequestParameters),
         url: ccConnectionTypeUrlPropertyToTerraform(struct!.url),
     }
 }
 
 
-export function ccConnectionTypeConnectionPropertiesPropertyToHclTerraform(struct?: CcConnectionType.ConnectionPropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectionPropertiesConfigurationPropertyToHclTerraform(struct?: CcConnectionType.ConnectionPropertiesConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         additional_request_parameters: {
-            value: cdktn.listMapperHcl(ccConnectionTypeAdditionalRequestParametersPropertyToHclTerraform, false)(struct!.additionalRequestParameters),
+            value: cdktn.listMapperHcl(ccConnectionTypeConnectorPropertyPropertyToHclTerraform, false)(struct!.additionalRequestParameters),
             isBlock: true,
             type: "list",
-            storageClassType: "AdditionalRequestParametersPropertyList",
+            storageClassType: "ConnectorPropertyPropertyList",
         },
         url: {
             value: ccConnectionTypeUrlPropertyToHclTerraform(struct!.url),
@@ -477,7 +477,7 @@ export function ccConnectionTypeConnectionPropertiesPropertyToHclTerraform(struc
 }
 
 
-export function ccConnectionTypePasswordPropertyToTerraform(struct?: CcConnectionType.PasswordProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeSecretConnectorPropertyPropertyToTerraform(struct?: CcConnectionType.SecretConnectorPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -492,7 +492,7 @@ export function ccConnectionTypePasswordPropertyToTerraform(struct?: CcConnectio
 }
 
 
-export function ccConnectionTypePasswordPropertyToHclTerraform(struct?: CcConnectionType.PasswordProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeSecretConnectorPropertyPropertyToHclTerraform(struct?: CcConnectionType.SecretConnectorPropertyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -599,7 +599,7 @@ export function ccConnectionTypeBasicAuthenticationPropertiesPropertyToTerraform
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        password: ccConnectionTypePasswordPropertyToTerraform(struct!.password),
+        password: ccConnectionTypeSecretConnectorPropertyPropertyToTerraform(struct!.password),
         username: ccConnectionTypeUsernamePropertyToTerraform(struct!.username),
     }
 }
@@ -612,10 +612,10 @@ export function ccConnectionTypeBasicAuthenticationPropertiesPropertyToHclTerraf
     }
     const attrs = {
         password: {
-            value: ccConnectionTypePasswordPropertyToHclTerraform(struct!.password),
+            value: ccConnectionTypeSecretConnectorPropertyPropertyToHclTerraform(struct!.password),
             isBlock: true,
             type: "struct",
-            storageClassType: "PasswordProperty",
+            storageClassType: "SecretConnectorPropertyProperty",
         },
         username: {
             value: ccConnectionTypeUsernamePropertyToHclTerraform(struct!.username),
@@ -1338,7 +1338,7 @@ export function ccConnectionTypeConnectorAuthenticationConfigurationOAuth2Proper
 }
 
 
-export function ccConnectionTypeAuthorizationCodePropertiesPropertyToTerraform(struct?: CcConnectionType.AuthorizationCodePropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorAuthorizationCodePropertiesPropertyToTerraform(struct?: CcConnectionType.ConnectorAuthorizationCodePropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1359,7 +1359,7 @@ export function ccConnectionTypeAuthorizationCodePropertiesPropertyToTerraform(s
 }
 
 
-export function ccConnectionTypeAuthorizationCodePropertiesPropertyToHclTerraform(struct?: CcConnectionType.AuthorizationCodePropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorAuthorizationCodePropertiesPropertyToHclTerraform(struct?: CcConnectionType.ConnectorAuthorizationCodePropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2044,7 +2044,7 @@ export function ccConnectionTypeConnectorAuthenticationConfigurationOAuth2Proper
 }
 
 
-export function ccConnectionTypeJwtBearerPropertiesPropertyToTerraform(struct?: CcConnectionType.JwtBearerPropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeJWTBearerPropertiesPropertyToTerraform(struct?: CcConnectionType.JWTBearerPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2059,7 +2059,7 @@ export function ccConnectionTypeJwtBearerPropertiesPropertyToTerraform(struct?: 
 }
 
 
-export function ccConnectionTypeJwtBearerPropertiesPropertyToHclTerraform(struct?: CcConnectionType.JwtBearerPropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeJWTBearerPropertiesPropertyToHclTerraform(struct?: CcConnectionType.JWTBearerPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2102,31 +2102,31 @@ export function ccConnectionTypeJwtBearerPropertiesPropertyToHclTerraform(struct
 }
 
 
-export function ccConnectionTypeOAuth2PropertiesPropertyToTerraform(struct?: CcConnectionType.OAuth2PropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorOAuth2PropertiesPropertyToTerraform(struct?: CcConnectionType.ConnectorOAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        authorization_code_properties: ccConnectionTypeAuthorizationCodePropertiesPropertyToTerraform(struct!.authorizationCodeProperties),
+        authorization_code_properties: ccConnectionTypeConnectorAuthorizationCodePropertiesPropertyToTerraform(struct!.authorizationCodeProperties),
         client_credentials_properties: ccConnectionTypeClientCredentialsPropertiesPropertyToTerraform(struct!.clientCredentialsProperties),
-        jwt_bearer_properties: ccConnectionTypeJwtBearerPropertiesPropertyToTerraform(struct!.jwtBearerProperties),
+        jwt_bearer_properties: ccConnectionTypeJWTBearerPropertiesPropertyToTerraform(struct!.jwtBearerProperties),
         o_auth_2_grant_type: cdktn.stringToTerraform(struct!.oAuth2GrantType),
     }
 }
 
 
-export function ccConnectionTypeOAuth2PropertiesPropertyToHclTerraform(struct?: CcConnectionType.OAuth2PropertiesProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeConnectorOAuth2PropertiesPropertyToHclTerraform(struct?: CcConnectionType.ConnectorOAuth2PropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         authorization_code_properties: {
-            value: ccConnectionTypeAuthorizationCodePropertiesPropertyToHclTerraform(struct!.authorizationCodeProperties),
+            value: ccConnectionTypeConnectorAuthorizationCodePropertiesPropertyToHclTerraform(struct!.authorizationCodeProperties),
             isBlock: true,
             type: "struct",
-            storageClassType: "AuthorizationCodePropertiesProperty",
+            storageClassType: "ConnectorAuthorizationCodePropertiesProperty",
         },
         client_credentials_properties: {
             value: ccConnectionTypeClientCredentialsPropertiesPropertyToHclTerraform(struct!.clientCredentialsProperties),
@@ -2135,10 +2135,10 @@ export function ccConnectionTypeOAuth2PropertiesPropertyToHclTerraform(struct?: 
             storageClassType: "ClientCredentialsPropertiesProperty",
         },
         jwt_bearer_properties: {
-            value: ccConnectionTypeJwtBearerPropertiesPropertyToHclTerraform(struct!.jwtBearerProperties),
+            value: ccConnectionTypeJWTBearerPropertiesPropertyToHclTerraform(struct!.jwtBearerProperties),
             isBlock: true,
             type: "struct",
-            storageClassType: "JwtBearerPropertiesProperty",
+            storageClassType: "JWTBearerPropertiesProperty",
         },
         o_auth_2_grant_type: {
             value: cdktn.stringToHclTerraform(struct!.oAuth2GrantType),
@@ -2162,7 +2162,7 @@ export function ccConnectionTypeConnectorAuthenticationConfigurationPropertyToTe
         authentication_types: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.authenticationTypes),
         basic_authentication_properties: ccConnectionTypeBasicAuthenticationPropertiesPropertyToTerraform(struct!.basicAuthenticationProperties),
         custom_authentication_properties: ccConnectionTypeCustomAuthenticationPropertiesPropertyToTerraform(struct!.customAuthenticationProperties),
-        o_auth_2_properties: ccConnectionTypeOAuth2PropertiesPropertyToTerraform(struct!.oAuth2Properties),
+        o_auth_2_properties: ccConnectionTypeConnectorOAuth2PropertiesPropertyToTerraform(struct!.oAuth2Properties),
     }
 }
 
@@ -2192,10 +2192,10 @@ export function ccConnectionTypeConnectorAuthenticationConfigurationPropertyToHc
             storageClassType: "CustomAuthenticationPropertiesProperty",
         },
         o_auth_2_properties: {
-            value: ccConnectionTypeOAuth2PropertiesPropertyToHclTerraform(struct!.oAuth2Properties),
+            value: ccConnectionTypeConnectorOAuth2PropertiesPropertyToHclTerraform(struct!.oAuth2Properties),
             isBlock: true,
             type: "struct",
-            storageClassType: "OAuth2PropertiesProperty",
+            storageClassType: "ConnectorOAuth2PropertiesProperty",
         },
     };
 
@@ -2204,7 +2204,7 @@ export function ccConnectionTypeConnectorAuthenticationConfigurationPropertyToHc
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeBetweenConfigurationPropertyToTerraform(struct?: CcConnectionType.BetweenConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2217,7 +2217,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSchemaFilte
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeBetweenConfigurationPropertyToHclTerraform(struct?: CcConnectionType.BetweenConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2254,7 +2254,7 @@ export function ccConnectionTypeFilterOverridesPropertyToTerraform(struct?: CcCo
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        between_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyToTerraform(struct!.betweenConfiguration),
+        between_configuration: ccConnectionTypeBetweenConfigurationPropertyToTerraform(struct!.betweenConfiguration),
         date_time_format: cdktn.stringToTerraform(struct!.dateTimeFormat),
         field_name: cdktn.stringToTerraform(struct!.fieldName),
         operator_mappings: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.operatorMappings),
@@ -2269,10 +2269,10 @@ export function ccConnectionTypeFilterOverridesPropertyToHclTerraform(struct?: C
     }
     const attrs = {
         between_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyToHclTerraform(struct!.betweenConfiguration),
+            value: ccConnectionTypeBetweenConfigurationPropertyToHclTerraform(struct!.betweenConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty",
+            storageClassType: "BetweenConfigurationProperty",
         },
         date_time_format: {
             value: cdktn.stringToHclTerraform(struct!.dateTimeFormat),
@@ -2299,7 +2299,7 @@ export function ccConnectionTypeFilterOverridesPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccConnectionTypeSchemaPropertyToTerraform(struct?: CcConnectionType.SchemaProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFieldDefinitionPropertyToTerraform(struct?: CcConnectionType.FieldDefinitionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2317,7 +2317,7 @@ export function ccConnectionTypeSchemaPropertyToTerraform(struct?: CcConnectionT
 }
 
 
-export function ccConnectionTypeSchemaPropertyToHclTerraform(struct?: CcConnectionType.SchemaProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFieldDefinitionPropertyToHclTerraform(struct?: CcConnectionType.FieldDefinitionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2422,7 +2422,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFilterStringConfigurationPropertyToTerraform(struct?: CcConnectionType.FilterStringConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2435,7 +2435,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFilterStringConfigurationPropertyToHclTerraform(struct?: CcConnectionType.FilterStringConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2466,7 +2466,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFilterConfigurationPropertyToTerraform(struct?: CcConnectionType.FilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2475,14 +2475,14 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
         between_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationBetweenConfigurationPropertyToTerraform(struct!.betweenConfiguration),
         date_time_format: cdktn.stringToTerraform(struct!.dateTimeFormat),
         filter_mode: cdktn.stringToTerraform(struct!.filterMode),
-        filter_string_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyToTerraform(struct!.filterStringConfiguration),
+        filter_string_configuration: ccConnectionTypeFilterStringConfigurationPropertyToTerraform(struct!.filterStringConfiguration),
         operator_mappings: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.operatorMappings),
         strip_quotes: cdktn.booleanToTerraform(struct!.stripQuotes),
     }
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeFilterConfigurationPropertyToHclTerraform(struct?: CcConnectionType.FilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2507,10 +2507,10 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
             storageClassType: "string",
         },
         filter_string_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyToHclTerraform(struct!.filterStringConfiguration),
+            value: ccConnectionTypeFilterStringConfigurationPropertyToHclTerraform(struct!.filterStringConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty",
+            storageClassType: "FilterStringConfigurationProperty",
         },
         operator_mappings: {
             value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.operatorMappings),
@@ -2531,7 +2531,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeResponseExtractionMappingPropertyToTerraform(struct?: CcConnectionType.ResponseExtractionMappingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2543,7 +2543,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeResponseExtractionMappingPropertyToHclTerraform(struct?: CcConnectionType.ResponseExtractionMappingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2568,7 +2568,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeExtractedParameterPropertyToTerraform(struct?: CcConnectionType.ExtractedParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2577,12 +2577,12 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
         default_value: cdktn.stringToTerraform(struct!.defaultValue),
         key: cdktn.stringToTerraform(struct!.key),
         property_location: cdktn.stringToTerraform(struct!.propertyLocation),
-        value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyToTerraform(struct!.value),
+        value: ccConnectionTypeResponseExtractionMappingPropertyToTerraform(struct!.value),
     }
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeExtractedParameterPropertyToHclTerraform(struct?: CcConnectionType.ExtractedParameterProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2607,10 +2607,10 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
             storageClassType: "string",
         },
         value: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyToHclTerraform(struct!.value),
+            value: ccConnectionTypeResponseExtractionMappingPropertyToHclTerraform(struct!.value),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty",
+            storageClassType: "ResponseExtractionMappingProperty",
         },
     };
 
@@ -2707,29 +2707,29 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeCursorConfigurationPropertyToTerraform(struct?: CcConnectionType.CursorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        limit_parameter: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyToTerraform(struct!.limitParameter),
+        limit_parameter: ccConnectionTypeExtractedParameterPropertyToTerraform(struct!.limitParameter),
         next_page: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationNextPagePropertyToTerraform(struct!.nextPage),
     }
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeCursorConfigurationPropertyToHclTerraform(struct?: CcConnectionType.CursorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         limit_parameter: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyToHclTerraform(struct!.limitParameter),
+            value: ccConnectionTypeExtractedParameterPropertyToHclTerraform(struct!.limitParameter),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty",
+            storageClassType: "ExtractedParameterProperty",
         },
         next_page: {
             value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationNextPagePropertyToHclTerraform(struct!.nextPage),
@@ -2920,7 +2920,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeOffsetConfigurationPropertyToTerraform(struct?: CcConnectionType.OffsetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2932,7 +2932,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeOffsetConfigurationPropertyToHclTerraform(struct?: CcConnectionType.OffsetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2957,35 +2957,35 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypePaginationConfigurationPropertyToTerraform(struct?: CcConnectionType.PaginationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        cursor_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyToTerraform(struct!.cursorConfiguration),
-        offset_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyToTerraform(struct!.offsetConfiguration),
+        cursor_configuration: ccConnectionTypeCursorConfigurationPropertyToTerraform(struct!.cursorConfiguration),
+        offset_configuration: ccConnectionTypeOffsetConfigurationPropertyToTerraform(struct!.offsetConfiguration),
     }
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypePaginationConfigurationPropertyToHclTerraform(struct?: CcConnectionType.PaginationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         cursor_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyToHclTerraform(struct!.cursorConfiguration),
+            value: ccConnectionTypeCursorConfigurationPropertyToHclTerraform(struct!.cursorConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty",
+            storageClassType: "CursorConfigurationProperty",
         },
         offset_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyToHclTerraform(struct!.offsetConfiguration),
+            value: ccConnectionTypeOffsetConfigurationPropertyToHclTerraform(struct!.offsetConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty",
+            storageClassType: "OffsetConfigurationProperty",
         },
     };
 
@@ -3066,7 +3066,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyToTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeResponseConfigurationPropertyToTerraform(struct?: CcConnectionType.ResponseConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -3078,7 +3078,7 @@ export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfi
 }
 
 
-export function ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyToHclTerraform(struct?: CcConnectionType.RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeResponseConfigurationPropertyToHclTerraform(struct?: CcConnectionType.ResponseConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -3109,12 +3109,12 @@ export function ccConnectionTypeSourceConfigurationPropertyToTerraform(struct?: 
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        filter_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
-        pagination_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyToTerraform(struct!.paginationConfiguration),
+        filter_configuration: ccConnectionTypeFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
+        pagination_configuration: ccConnectionTypePaginationConfigurationPropertyToTerraform(struct!.paginationConfiguration),
         request_method: cdktn.stringToTerraform(struct!.requestMethod),
         request_parameters: cdktn.listMapper(ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationRequestParametersPropertyToTerraform, false)(struct!.requestParameters),
         request_path: cdktn.stringToTerraform(struct!.requestPath),
-        response_configuration: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyToTerraform(struct!.responseConfiguration),
+        response_configuration: ccConnectionTypeResponseConfigurationPropertyToTerraform(struct!.responseConfiguration),
     }
 }
 
@@ -3126,16 +3126,16 @@ export function ccConnectionTypeSourceConfigurationPropertyToHclTerraform(struct
     }
     const attrs = {
         filter_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
+            value: ccConnectionTypeFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty",
+            storageClassType: "FilterConfigurationProperty",
         },
         pagination_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyToHclTerraform(struct!.paginationConfiguration),
+            value: ccConnectionTypePaginationConfigurationPropertyToHclTerraform(struct!.paginationConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty",
+            storageClassType: "PaginationConfigurationProperty",
         },
         request_method: {
             value: cdktn.stringToHclTerraform(struct!.requestMethod),
@@ -3156,10 +3156,10 @@ export function ccConnectionTypeSourceConfigurationPropertyToHclTerraform(struct
             storageClassType: "string",
         },
         response_configuration: {
-            value: ccConnectionTypeRestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyToHclTerraform(struct!.responseConfiguration),
+            value: ccConnectionTypeResponseConfigurationPropertyToHclTerraform(struct!.responseConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty",
+            storageClassType: "ResponseConfigurationProperty",
         },
     };
 
@@ -3168,29 +3168,29 @@ export function ccConnectionTypeSourceConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccConnectionTypeEntityConfigurationsPropertyToTerraform(struct?: CcConnectionType.EntityConfigurationsProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeEntityConfigurationPropertyToTerraform(struct?: CcConnectionType.EntityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        schema: cdktn.hashMapper(ccConnectionTypeSchemaPropertyToTerraform)(struct!.schema),
+        schema: cdktn.hashMapper(ccConnectionTypeFieldDefinitionPropertyToTerraform)(struct!.schema),
         source_configuration: ccConnectionTypeSourceConfigurationPropertyToTerraform(struct!.sourceConfiguration),
     }
 }
 
 
-export function ccConnectionTypeEntityConfigurationsPropertyToHclTerraform(struct?: CcConnectionType.EntityConfigurationsProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeEntityConfigurationPropertyToHclTerraform(struct?: CcConnectionType.EntityConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         schema: {
-            value: cdktn.hashMapperHcl(ccConnectionTypeSchemaPropertyToHclTerraform)(struct!.schema),
+            value: cdktn.hashMapperHcl(ccConnectionTypeFieldDefinitionPropertyToHclTerraform)(struct!.schema),
             isBlock: true,
             type: "map",
-            storageClassType: "SchemaPropertyMap",
+            storageClassType: "FieldDefinitionPropertyMap",
         },
         source_configuration: {
             value: ccConnectionTypeSourceConfigurationPropertyToHclTerraform(struct!.sourceConfiguration),
@@ -4038,7 +4038,7 @@ export function ccConnectionTypeRestConfigurationPropertyToTerraform(struct?: Cc
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        entity_configurations: cdktn.hashMapper(ccConnectionTypeEntityConfigurationsPropertyToTerraform)(struct!.entityConfigurations),
+        entity_configurations: cdktn.hashMapper(ccConnectionTypeEntityConfigurationPropertyToTerraform)(struct!.entityConfigurations),
         global_source_configuration: ccConnectionTypeGlobalSourceConfigurationPropertyToTerraform(struct!.globalSourceConfiguration),
         validation_endpoint_configuration: ccConnectionTypeValidationEndpointConfigurationPropertyToTerraform(struct!.validationEndpointConfiguration),
     }
@@ -4052,10 +4052,10 @@ export function ccConnectionTypeRestConfigurationPropertyToHclTerraform(struct?:
     }
     const attrs = {
         entity_configurations: {
-            value: cdktn.hashMapperHcl(ccConnectionTypeEntityConfigurationsPropertyToHclTerraform)(struct!.entityConfigurations),
+            value: cdktn.hashMapperHcl(ccConnectionTypeEntityConfigurationPropertyToHclTerraform)(struct!.entityConfigurations),
             isBlock: true,
             type: "map",
-            storageClassType: "EntityConfigurationsPropertyMap",
+            storageClassType: "EntityConfigurationPropertyMap",
         },
         global_source_configuration: {
             value: ccConnectionTypeGlobalSourceConfigurationPropertyToHclTerraform(struct!.globalSourceConfiguration),
@@ -4076,7 +4076,7 @@ export function ccConnectionTypeRestConfigurationPropertyToHclTerraform(struct?:
 }
 
 
-export function ccConnectionTypeTagsPropertyToTerraform(struct?: CcConnectionType.TagsProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeTagPropertyToTerraform(struct?: CcConnectionType.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4088,7 +4088,7 @@ export function ccConnectionTypeTagsPropertyToTerraform(struct?: CcConnectionTyp
 }
 
 
-export function ccConnectionTypeTagsPropertyToHclTerraform(struct?: CcConnectionType.TagsProperty | cdktn.IResolvable): any {
+export function ccConnectionTypeTagPropertyToHclTerraform(struct?: CcConnectionType.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -4114,7 +4114,7 @@ export function ccConnectionTypeTagsPropertyToHclTerraform(struct?: CcConnection
 
 
 export namespace CcConnectionType {
-export interface AdditionalRequestParametersProperty {
+export interface ConnectorPropertyProperty {
     /**
     * A list of allowed values for the property.
     *
@@ -4158,7 +4158,7 @@ export interface AdditionalRequestParametersProperty {
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
-export class AdditionalRequestParametersPropertyOutputReference extends cdktn.ComplexObject {
+export class ConnectorPropertyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4172,7 +4172,7 @@ export class AdditionalRequestParametersPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AdditionalRequestParametersProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConnectorPropertyProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4209,7 +4209,7 @@ export class AdditionalRequestParametersPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AdditionalRequestParametersProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConnectorPropertyProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4351,8 +4351,8 @@ export class AdditionalRequestParametersPropertyOutputReference extends cdktn.Co
     }
 }
 
-export class AdditionalRequestParametersPropertyList extends cdktn.ComplexList {
-    public internalValue? : AdditionalRequestParametersProperty[] | cdktn.IResolvable
+export class ConnectorPropertyPropertyList extends cdktn.ComplexList {
+    public internalValue? : ConnectorPropertyProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -4366,8 +4366,8 @@ export class AdditionalRequestParametersPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AdditionalRequestParametersPropertyOutputReference {
-        return new AdditionalRequestParametersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ConnectorPropertyPropertyOutputReference {
+        return new ConnectorPropertyPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface UrlProperty {
@@ -4604,13 +4604,13 @@ export class UrlPropertyOutputReference extends cdktn.ComplexObject {
         return this._required;
     }
 }
-export interface ConnectionPropertiesProperty {
+export interface ConnectionPropertiesConfigurationProperty {
     /**
     * Key-value pairs of additional request parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#additional_request_parameters CcConnectionType#additional_request_parameters}
     */
-    readonly additionalRequestParameters?: AdditionalRequestParametersProperty[] | cdktn.IResolvable;
+    readonly additionalRequestParameters?: ConnectorPropertyProperty[] | cdktn.IResolvable;
     /**
     * Defines a property configuration for connection types.
     *
@@ -4618,7 +4618,7 @@ export interface ConnectionPropertiesProperty {
     */
     readonly url?: UrlProperty;
 }
-export class ConnectionPropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class ConnectionPropertiesConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4630,7 +4630,7 @@ export class ConnectionPropertiesPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConnectionPropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConnectionPropertiesConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4647,7 +4647,7 @@ export class ConnectionPropertiesPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConnectionPropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConnectionPropertiesConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4667,11 +4667,11 @@ export class ConnectionPropertiesPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // additional_request_parameters - computed: true, optional: true, required: false
-    private _additionalRequestParameters = new AdditionalRequestParametersPropertyList(this, "additional_request_parameters", false);
+    private _additionalRequestParameters = new ConnectorPropertyPropertyList(this, "additional_request_parameters", false);
     public get additionalRequestParameters() {
         return this._additionalRequestParameters;
     }
-    public putAdditionalRequestParameters(value: AdditionalRequestParametersProperty[] | cdktn.IResolvable) {
+    public putAdditionalRequestParameters(value: ConnectorPropertyProperty[] | cdktn.IResolvable) {
         this._additionalRequestParameters.internalValue = value;
     }
     public resetAdditionalRequestParameters() {
@@ -4698,7 +4698,7 @@ export class ConnectionPropertiesPropertyOutputReference extends cdktn.ComplexOb
         return this._url.internalValue;
     }
 }
-export interface PasswordProperty {
+export interface SecretConnectorPropertyProperty {
     /**
     * A key name to use when sending this property in API requests.
     *
@@ -4730,7 +4730,7 @@ export interface PasswordProperty {
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
-export class PasswordPropertyOutputReference extends cdktn.ComplexObject {
+export class SecretConnectorPropertyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4742,7 +4742,7 @@ export class PasswordPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): PasswordProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SecretConnectorPropertyProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4771,7 +4771,7 @@ export class PasswordPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PasswordProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SecretConnectorPropertyProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5060,7 +5060,7 @@ export interface BasicAuthenticationPropertiesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#password CcConnectionType#password}
     */
-    readonly password?: PasswordProperty;
+    readonly password?: SecretConnectorPropertyProperty;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
@@ -5117,11 +5117,11 @@ export class BasicAuthenticationPropertiesPropertyOutputReference extends cdktn.
     }
 
     // password - computed: true, optional: true, required: false
-    private _password = new PasswordPropertyOutputReference(this, "password");
+    private _password = new SecretConnectorPropertyPropertyOutputReference(this, "password");
     public get password() {
         return this._password;
     }
-    public putPassword(value: PasswordProperty) {
+    public putPassword(value: SecretConnectorPropertyProperty) {
         this._password.internalValue = value;
     }
     public resetPassword() {
@@ -7428,7 +7428,7 @@ export class ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCo
         return new ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesTokenUrlParametersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AuthorizationCodePropertiesProperty {
+export interface ConnectorAuthorizationCodePropertiesProperty {
     /**
     * Defines a property configuration for connection types.
     *
@@ -7490,7 +7490,7 @@ export interface AuthorizationCodePropertiesProperty {
     */
     readonly tokenUrlParameters?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesTokenUrlParametersProperty[] | cdktn.IResolvable;
 }
-export class AuthorizationCodePropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class ConnectorAuthorizationCodePropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -7502,7 +7502,7 @@ export class AuthorizationCodePropertiesPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AuthorizationCodePropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConnectorAuthorizationCodePropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -7555,7 +7555,7 @@ export class AuthorizationCodePropertiesPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AuthorizationCodePropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConnectorAuthorizationCodePropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -9744,7 +9744,7 @@ export class ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerProper
         return new ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPropertiesTokenUrlParametersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface JwtBearerPropertiesProperty {
+export interface JWTBearerPropertiesProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
     */
@@ -9770,7 +9770,7 @@ export interface JwtBearerPropertiesProperty {
     */
     readonly tokenUrlParameters?: ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPropertiesTokenUrlParametersProperty[] | cdktn.IResolvable;
 }
-export class JwtBearerPropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class JWTBearerPropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -9782,7 +9782,7 @@ export class JwtBearerPropertiesPropertyOutputReference extends cdktn.ComplexObj
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): JwtBearerPropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): JWTBearerPropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -9811,7 +9811,7 @@ export class JwtBearerPropertiesPropertyOutputReference extends cdktn.ComplexObj
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: JwtBearerPropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: JWTBearerPropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -9916,13 +9916,13 @@ export class JwtBearerPropertiesPropertyOutputReference extends cdktn.ComplexObj
         return this._tokenUrlParameters.internalValue;
     }
 }
-export interface OAuth2PropertiesProperty {
+export interface ConnectorOAuth2PropertiesProperty {
     /**
     * OAuth2 authorization code configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authorization_code_properties CcConnectionType#authorization_code_properties}
     */
-    readonly authorizationCodeProperties?: AuthorizationCodePropertiesProperty;
+    readonly authorizationCodeProperties?: ConnectorAuthorizationCodePropertiesProperty;
     /**
     * OAuth2 client credentials configuration.
     *
@@ -9934,7 +9934,7 @@ export interface OAuth2PropertiesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#jwt_bearer_properties CcConnectionType#jwt_bearer_properties}
     */
-    readonly jwtBearerProperties?: JwtBearerPropertiesProperty;
+    readonly jwtBearerProperties?: JWTBearerPropertiesProperty;
     /**
     * The OAuth2 grant type to use.
     *
@@ -9942,7 +9942,7 @@ export interface OAuth2PropertiesProperty {
     */
     readonly oAuth2GrantType?: string;
 }
-export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class ConnectorOAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -9954,7 +9954,7 @@ export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): OAuth2PropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConnectorOAuth2PropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -9979,7 +9979,7 @@ export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OAuth2PropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConnectorOAuth2PropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -10003,11 +10003,11 @@ export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // authorization_code_properties - computed: true, optional: true, required: false
-    private _authorizationCodeProperties = new AuthorizationCodePropertiesPropertyOutputReference(this, "authorization_code_properties");
+    private _authorizationCodeProperties = new ConnectorAuthorizationCodePropertiesPropertyOutputReference(this, "authorization_code_properties");
     public get authorizationCodeProperties() {
         return this._authorizationCodeProperties;
     }
-    public putAuthorizationCodeProperties(value: AuthorizationCodePropertiesProperty) {
+    public putAuthorizationCodeProperties(value: ConnectorAuthorizationCodePropertiesProperty) {
         this._authorizationCodeProperties.internalValue = value;
     }
     public resetAuthorizationCodeProperties() {
@@ -10035,11 +10035,11 @@ export class OAuth2PropertiesPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // jwt_bearer_properties - computed: true, optional: true, required: false
-    private _jwtBearerProperties = new JwtBearerPropertiesPropertyOutputReference(this, "jwt_bearer_properties");
+    private _jwtBearerProperties = new JWTBearerPropertiesPropertyOutputReference(this, "jwt_bearer_properties");
     public get jwtBearerProperties() {
         return this._jwtBearerProperties;
     }
-    public putJwtBearerProperties(value: JwtBearerPropertiesProperty) {
+    public putJwtBearerProperties(value: JWTBearerPropertiesProperty) {
         this._jwtBearerProperties.internalValue = value;
     }
     public resetJwtBearerProperties() {
@@ -10090,7 +10090,7 @@ export interface ConnectorAuthenticationConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#o_auth_2_properties CcConnectionType#o_auth_2_properties}
     */
-    readonly oAuth2Properties?: OAuth2PropertiesProperty;
+    readonly oAuth2Properties?: ConnectorOAuth2PropertiesProperty;
 }
 export class ConnectorAuthenticationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -10201,11 +10201,11 @@ export class ConnectorAuthenticationConfigurationPropertyOutputReference extends
     }
 
     // o_auth_2_properties - computed: true, optional: true, required: false
-    private _oAuth2Properties = new OAuth2PropertiesPropertyOutputReference(this, "o_auth_2_properties");
+    private _oAuth2Properties = new ConnectorOAuth2PropertiesPropertyOutputReference(this, "o_auth_2_properties");
     public get oAuth2Properties() {
         return this._oAuth2Properties;
     }
-    public putOAuth2Properties(value: OAuth2PropertiesProperty) {
+    public putOAuth2Properties(value: ConnectorOAuth2PropertiesProperty) {
         this._oAuth2Properties.internalValue = value;
     }
     public resetOAuth2Properties() {
@@ -10216,7 +10216,7 @@ export class ConnectorAuthenticationConfigurationPropertyOutputReference extends
         return this._oAuth2Properties.internalValue;
     }
 }
-export interface RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty {
+export interface BetweenConfigurationProperty {
     /**
     * The parameter name used for the upper bound value in a BETWEEN filter operation.
     *
@@ -10236,7 +10236,7 @@ export interface RestConfigurationEntityConfigurationsSchemaFilterOverridesBetwe
     */
     readonly template?: string;
 }
-export class RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class BetweenConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -10248,7 +10248,7 @@ export class RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenCo
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): BetweenConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -10269,7 +10269,7 @@ export class RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenCo
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: BetweenConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -10344,7 +10344,7 @@ export interface FilterOverridesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
     */
-    readonly betweenConfiguration?: RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty;
+    readonly betweenConfiguration?: BetweenConfigurationProperty;
     /**
     * The date and time format for filter expressions on this field, overriding the global DateTimeFormat.
     *
@@ -10425,11 +10425,11 @@ export class FilterOverridesPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // between_configuration - computed: true, optional: true, required: false
-    private _betweenConfiguration = new RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationPropertyOutputReference(this, "between_configuration");
+    private _betweenConfiguration = new BetweenConfigurationPropertyOutputReference(this, "between_configuration");
     public get betweenConfiguration() {
         return this._betweenConfiguration;
     }
-    public putBetweenConfiguration(value: RestConfigurationEntityConfigurationsSchemaFilterOverridesBetweenConfigurationProperty) {
+    public putBetweenConfiguration(value: BetweenConfigurationProperty) {
         this._betweenConfiguration.internalValue = value;
     }
     public resetBetweenConfiguration() {
@@ -10488,7 +10488,7 @@ export class FilterOverridesPropertyOutputReference extends cdktn.ComplexObject 
         return this._operatorMappings;
     }
 }
-export interface SchemaProperty {
+export interface FieldDefinitionProperty {
     /**
     * The data type of the field.
     *
@@ -10538,7 +10538,7 @@ export interface SchemaProperty {
     */
     readonly responseDateFormat?: string;
 }
-export class SchemaPropertyOutputReference extends cdktn.ComplexObject {
+export class FieldDefinitionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -10551,7 +10551,7 @@ export class SchemaPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false, complexObjectKey);
     }
 
-    public get internalValue(): SchemaProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FieldDefinitionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -10592,7 +10592,7 @@ export class SchemaPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SchemaProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FieldDefinitionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -10752,8 +10752,8 @@ export class SchemaPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SchemaPropertyMap extends cdktn.ComplexMap {
-    public internalValue? : { [key: string]: SchemaProperty } | cdktn.IResolvable
+export class FieldDefinitionPropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: FieldDefinitionProperty } | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -10766,8 +10766,8 @@ export class SchemaPropertyMap extends cdktn.ComplexMap {
     /**
     * @param key the key of the item to return
     */
-    public get(key: string): SchemaPropertyOutputReference {
-        return new SchemaPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    public get(key: string): FieldDefinitionPropertyOutputReference {
+        return new FieldDefinitionPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
 export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationBetweenConfigurationProperty {
@@ -10892,7 +10892,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         return this._template;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty {
+export interface FilterStringConfigurationProperty {
     /**
     * The query parameter name used to send the constructed filter expression string in API requests.
     *
@@ -10912,7 +10912,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterC
     */
     readonly quoteStringValues?: boolean | cdktn.IResolvable;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterStringConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -10924,7 +10924,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterStringConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -10945,7 +10945,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterStringConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -11014,7 +11014,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         return this._quoteStringValues;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty {
+export interface FilterConfigurationProperty {
     /**
     * Configuration that defines how BETWEEN range filter operations are translated into REST API request parameters.
     *
@@ -11038,7 +11038,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterC
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_string_configuration CcConnectionType#filter_string_configuration}
     */
-    readonly filterStringConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty;
+    readonly filterStringConfiguration?: FilterStringConfigurationProperty;
     /**
     * A map of logical filter operators to their API-specific string representations.
     *
@@ -11052,7 +11052,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterC
     */
     readonly stripQuotes?: boolean | cdktn.IResolvable;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class FilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -11064,7 +11064,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FilterConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -11097,7 +11097,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FilterConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -11173,11 +11173,11 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
     }
 
     // filter_string_configuration - computed: true, optional: true, required: false
-    private _filterStringConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationPropertyOutputReference(this, "filter_string_configuration");
+    private _filterStringConfiguration = new FilterStringConfigurationPropertyOutputReference(this, "filter_string_configuration");
     public get filterStringConfiguration() {
         return this._filterStringConfiguration;
     }
-    public putFilterStringConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationFilterStringConfigurationProperty) {
+    public putFilterStringConfiguration(value: FilterStringConfigurationProperty) {
         this._filterStringConfiguration.internalValue = value;
     }
     public resetFilterStringConfiguration() {
@@ -11220,7 +11220,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationFilterConfi
         return this._stripQuotes;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty {
+export interface ResponseExtractionMappingProperty {
     /**
     * A JSON path expression to extract a value from response body.
     *
@@ -11234,7 +11234,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     */
     readonly headerKey?: string;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyOutputReference extends cdktn.ComplexObject {
+export class ResponseExtractionMappingPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -11246,7 +11246,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ResponseExtractionMappingProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -11263,7 +11263,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ResponseExtractionMappingProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -11314,7 +11314,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return this._headerKey;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty {
+export interface ExtractedParameterProperty {
     /**
     * The default value.
     *
@@ -11338,9 +11338,9 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
-    readonly value?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty;
+    readonly value?: ResponseExtractionMappingProperty;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyOutputReference extends cdktn.ComplexObject {
+export class ExtractedParameterPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -11352,7 +11352,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ExtractedParameterProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -11377,7 +11377,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ExtractedParameterProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -11449,11 +11449,11 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
     }
 
     // value - computed: true, optional: true, required: false
-    private _value = new RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValuePropertyOutputReference(this, "value");
+    private _value = new ResponseExtractionMappingPropertyOutputReference(this, "value");
     public get value() {
         return this._value;
     }
-    public putValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty) {
+    public putValue(value: ResponseExtractionMappingProperty) {
         this._value.internalValue = value;
     }
     public resetValue() {
@@ -11708,13 +11708,13 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return this._value.internalValue;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty {
+export interface CursorConfigurationProperty {
     /**
     * Parameter extraction configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
     */
-    readonly limitParameter?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty;
+    readonly limitParameter?: ExtractedParameterProperty;
     /**
     * Parameter extraction configuration.
     *
@@ -11722,7 +11722,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     */
     readonly nextPage?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationNextPageProperty;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class CursorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -11734,7 +11734,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CursorConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -11751,7 +11751,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CursorConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -11771,11 +11771,11 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
     }
 
     // limit_parameter - computed: true, optional: true, required: false
-    private _limitParameter = new RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterPropertyOutputReference(this, "limit_parameter");
+    private _limitParameter = new ExtractedParameterPropertyOutputReference(this, "limit_parameter");
     public get limitParameter() {
         return this._limitParameter;
     }
-    public putLimitParameter(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty) {
+    public putLimitParameter(value: ExtractedParameterProperty) {
         this._limitParameter.internalValue = value;
     }
     public resetLimitParameter() {
@@ -12290,7 +12290,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return this._value.internalValue;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty {
+export interface OffsetConfigurationProperty {
     /**
     * Parameter extraction configuration.
     *
@@ -12304,7 +12304,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     */
     readonly offsetParameter?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationOffsetParameterProperty;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class OffsetConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -12316,7 +12316,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OffsetConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -12333,7 +12333,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OffsetConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -12384,21 +12384,21 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return this._offsetParameter.internalValue;
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty {
+export interface PaginationConfigurationProperty {
     /**
     * Cursor-based pagination configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#cursor_configuration CcConnectionType#cursor_configuration}
     */
-    readonly cursorConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty;
+    readonly cursorConfiguration?: CursorConfigurationProperty;
     /**
     * Offset-based pagination configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#offset_configuration CcConnectionType#offset_configuration}
     */
-    readonly offsetConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty;
+    readonly offsetConfiguration?: OffsetConfigurationProperty;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class PaginationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -12410,7 +12410,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PaginationConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -12427,7 +12427,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PaginationConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -12447,11 +12447,11 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
     }
 
     // cursor_configuration - computed: true, optional: true, required: false
-    private _cursorConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationPropertyOutputReference(this, "cursor_configuration");
+    private _cursorConfiguration = new CursorConfigurationPropertyOutputReference(this, "cursor_configuration");
     public get cursorConfiguration() {
         return this._cursorConfiguration;
     }
-    public putCursorConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationProperty) {
+    public putCursorConfiguration(value: CursorConfigurationProperty) {
         this._cursorConfiguration.internalValue = value;
     }
     public resetCursorConfiguration() {
@@ -12463,11 +12463,11 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationPaginationC
     }
 
     // offset_configuration - computed: true, optional: true, required: false
-    private _offsetConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationPropertyOutputReference(this, "offset_configuration");
+    private _offsetConfiguration = new OffsetConfigurationPropertyOutputReference(this, "offset_configuration");
     public get offsetConfiguration() {
         return this._offsetConfiguration;
     }
-    public putOffsetConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationProperty) {
+    public putOffsetConfiguration(value: OffsetConfigurationProperty) {
         this._offsetConfiguration.internalValue = value;
     }
     public resetOffsetConfiguration() {
@@ -12734,7 +12734,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationRequestPara
         return new RestConfigurationEntityConfigurationsSourceConfigurationRequestParametersPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty {
+export interface ResponseConfigurationProperty {
     /**
     * JSON path expression for error information location.
     *
@@ -12748,7 +12748,7 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationRespons
     */
     readonly resultPath?: string;
 }
-export class RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class ResponseConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -12760,7 +12760,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationResponseCon
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ResponseConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -12777,7 +12777,7 @@ export class RestConfigurationEntityConfigurationsSourceConfigurationResponseCon
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ResponseConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -12834,13 +12834,13 @@ export interface SourceConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_configuration CcConnectionType#filter_configuration}
     */
-    readonly filterConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty;
+    readonly filterConfiguration?: FilterConfigurationProperty;
     /**
     * Configuration for handling paginated responses.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#pagination_configuration CcConnectionType#pagination_configuration}
     */
-    readonly paginationConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty;
+    readonly paginationConfiguration?: PaginationConfigurationProperty;
     /**
     * The HTTP method to use.
     *
@@ -12864,7 +12864,7 @@ export interface SourceConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#response_configuration CcConnectionType#response_configuration}
     */
-    readonly responseConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty;
+    readonly responseConfiguration?: ResponseConfigurationProperty;
 }
 export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -12939,11 +12939,11 @@ export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // filter_configuration - computed: true, optional: true, required: false
-    private _filterConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationPropertyOutputReference(this, "filter_configuration");
+    private _filterConfiguration = new FilterConfigurationPropertyOutputReference(this, "filter_configuration");
     public get filterConfiguration() {
         return this._filterConfiguration;
     }
-    public putFilterConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationProperty) {
+    public putFilterConfiguration(value: FilterConfigurationProperty) {
         this._filterConfiguration.internalValue = value;
     }
     public resetFilterConfiguration() {
@@ -12955,11 +12955,11 @@ export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // pagination_configuration - computed: true, optional: true, required: false
-    private _paginationConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationPropertyOutputReference(this, "pagination_configuration");
+    private _paginationConfiguration = new PaginationConfigurationPropertyOutputReference(this, "pagination_configuration");
     public get paginationConfiguration() {
         return this._paginationConfiguration;
     }
-    public putPaginationConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationProperty) {
+    public putPaginationConfiguration(value: PaginationConfigurationProperty) {
         this._paginationConfiguration.internalValue = value;
     }
     public resetPaginationConfiguration() {
@@ -13019,11 +13019,11 @@ export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // response_configuration - computed: true, optional: true, required: false
-    private _responseConfiguration = new RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationPropertyOutputReference(this, "response_configuration");
+    private _responseConfiguration = new ResponseConfigurationPropertyOutputReference(this, "response_configuration");
     public get responseConfiguration() {
         return this._responseConfiguration;
     }
-    public putResponseConfiguration(value: RestConfigurationEntityConfigurationsSourceConfigurationResponseConfigurationProperty) {
+    public putResponseConfiguration(value: ResponseConfigurationProperty) {
         this._responseConfiguration.internalValue = value;
     }
     public resetResponseConfiguration() {
@@ -13034,13 +13034,13 @@ export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObj
         return this._responseConfiguration.internalValue;
     }
 }
-export interface EntityConfigurationsProperty {
+export interface EntityConfigurationProperty {
     /**
     * The schema definition for this entity.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#schema CcConnectionType#schema}
     */
-    readonly schema?: { [key: string]: SchemaProperty } | cdktn.IResolvable;
+    readonly schema?: { [key: string]: FieldDefinitionProperty } | cdktn.IResolvable;
     /**
     * Configuration that defines how to make requests to endpoints.
     *
@@ -13048,7 +13048,7 @@ export interface EntityConfigurationsProperty {
     */
     readonly sourceConfiguration?: SourceConfigurationProperty;
 }
-export class EntityConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -13061,7 +13061,7 @@ export class EntityConfigurationsPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false, complexObjectKey);
     }
 
-    public get internalValue(): EntityConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -13078,7 +13078,7 @@ export class EntityConfigurationsPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EntityConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -13098,11 +13098,11 @@ export class EntityConfigurationsPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // schema - computed: true, optional: true, required: false
-    private _schema = new SchemaPropertyMap(this, "schema");
+    private _schema = new FieldDefinitionPropertyMap(this, "schema");
     public get schema() {
         return this._schema;
     }
-    public putSchema(value: { [key: string]: SchemaProperty } | cdktn.IResolvable) {
+    public putSchema(value: { [key: string]: FieldDefinitionProperty } | cdktn.IResolvable) {
         this._schema.internalValue = value;
     }
     public resetSchema() {
@@ -13130,8 +13130,8 @@ export class EntityConfigurationsPropertyOutputReference extends cdktn.ComplexOb
     }
 }
 
-export class EntityConfigurationsPropertyMap extends cdktn.ComplexMap {
-    public internalValue? : { [key: string]: EntityConfigurationsProperty } | cdktn.IResolvable
+export class EntityConfigurationPropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: EntityConfigurationProperty } | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -13144,8 +13144,8 @@ export class EntityConfigurationsPropertyMap extends cdktn.ComplexMap {
     /**
     * @param key the key of the item to return
     */
-    public get(key: string): EntityConfigurationsPropertyOutputReference {
-        return new EntityConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    public get(key: string): EntityConfigurationPropertyOutputReference {
+        return new EntityConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
     }
 }
 export interface RestConfigurationGlobalSourceConfigurationFilterConfigurationBetweenConfigurationProperty {
@@ -15512,7 +15512,7 @@ export interface RestConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#entity_configurations CcConnectionType#entity_configurations}
     */
-    readonly entityConfigurations?: { [key: string]: EntityConfigurationsProperty } | cdktn.IResolvable;
+    readonly entityConfigurations?: { [key: string]: EntityConfigurationProperty } | cdktn.IResolvable;
     /**
     * Configuration that defines how to make requests to endpoints.
     *
@@ -15581,11 +15581,11 @@ export class RestConfigurationPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // entity_configurations - computed: true, optional: true, required: false
-    private _entityConfigurations = new EntityConfigurationsPropertyMap(this, "entity_configurations");
+    private _entityConfigurations = new EntityConfigurationPropertyMap(this, "entity_configurations");
     public get entityConfigurations() {
         return this._entityConfigurations;
     }
-    public putEntityConfigurations(value: { [key: string]: EntityConfigurationsProperty } | cdktn.IResolvable) {
+    public putEntityConfigurations(value: { [key: string]: EntityConfigurationProperty } | cdktn.IResolvable) {
         this._entityConfigurations.internalValue = value;
     }
     public resetEntityConfigurations() {
@@ -15628,7 +15628,7 @@ export class RestConfigurationPropertyOutputReference extends cdktn.ComplexObjec
         return this._validationEndpointConfiguration.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
@@ -15638,7 +15638,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -15652,7 +15652,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -15669,7 +15669,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -15721,8 +15721,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -15736,8 +15736,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

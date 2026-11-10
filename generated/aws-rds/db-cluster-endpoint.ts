@@ -5,49 +5,49 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
-export interface CcDbClusterEndpointProps extends cdktn.TerraformMetaArguments {
+export interface CcDBClusterEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of the custom endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#custom_endpoint_type CcDbClusterEndpoint#custom_endpoint_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#custom_endpoint_type CcDBClusterEndpoint#custom_endpoint_type}
     */
     readonly customEndpointType: string;
     /**
     * The identifier to use for the new endpoint. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_endpoint_identifier CcDbClusterEndpoint#db_cluster_endpoint_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_endpoint_identifier CcDBClusterEndpoint#db_cluster_endpoint_identifier}
     */
     readonly dbClusterEndpointIdentifier: string;
     /**
     * The DB cluster identifier of the DB cluster associated with the endpoint. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_identifier CcDbClusterEndpoint#db_cluster_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_identifier CcDBClusterEndpoint#db_cluster_identifier}
     */
     readonly dbClusterIdentifier: string;
     /**
     * List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty. Once either member list is set, it can be changed or replaced by the other list, but both lists cannot be removed in place; removing them requires replacing the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#excluded_members CcDbClusterEndpoint#excluded_members}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#excluded_members CcDBClusterEndpoint#excluded_members}
     */
     readonly excludedMembers?: string[];
     /**
     * List of DB instance identifiers that are part of the custom endpoint group. Once either member list is set, it can be changed or replaced by the other list, but both lists cannot be removed in place; removing them requires replacing the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#static_members CcDbClusterEndpoint#static_members}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#static_members CcDBClusterEndpoint#static_members}
     */
     readonly staticMembers?: string[];
     /**
     * The tags to be assigned to the DB cluster endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#tags CcDbClusterEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#tags CcDBClusterEndpoint#tags}
     */
-    readonly tags?: CcDbClusterEndpoint.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDBClusterEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
 * Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint awscc_rds_db_cluster_endpoint}
 */
-export class CcDbClusterEndpoint extends cdktn.TerraformResource {
+export class CcDBClusterEndpoint extends cdktn.TerraformResource {
 
     // =================
     // STATIC PROPERTIES
@@ -58,11 +58,11 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
     // STATIC Methods
     // ==============
     /**
-    * Generates CDKTN code for importing a CcDbClusterEndpoint resource upon running "cdktn plan <stack-name>"
+    * Generates CDKTN code for importing a CcDBClusterEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
-    * @param importToId The construct id used in the generated config for the CcDbClusterEndpoint to import
-    * @param importFromId The id of the existing CcDbClusterEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#import import section} in the documentation of this resource for the id to use
-    * @param provider? Optional instance of the provider where the CcDbClusterEndpoint to import is found
+    * @param importToId The construct id used in the generated config for the CcDBClusterEndpoint to import
+    * @param importFromId The id of the existing CcDBClusterEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param provider? Optional instance of the provider where the CcDBClusterEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_cluster_endpoint", importId: importFromId, provider });
@@ -77,9 +77,9 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
-    * @param options CcDbClusterEndpointProps
+    * @param options CcDBClusterEndpointProps
     */
-    public constructor(scope: Construct, id: string, config: CcDbClusterEndpointProps) {
+    public constructor(scope: Construct, id: string, config: CcDBClusterEndpointProps) {
         super(scope, id, {
             terraformResourceType: 'awscc_rds_db_cluster_endpoint',
             terraformGeneratorMetadata: {
@@ -208,11 +208,11 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDbClusterEndpoint.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDBClusterEndpoint.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDbClusterEndpoint.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDBClusterEndpoint.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -234,7 +234,7 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
             db_cluster_identifier: cdktn.stringToTerraform(this._dbClusterIdentifier),
             excluded_members: cdktn.listMapper(cdktn.stringToTerraform, false)(this._excludedMembers),
             static_members: cdktn.listMapper(cdktn.stringToTerraform, false)(this._staticMembers),
-            tags: cdktn.listMapper(ccDbClusterEndpointTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccDBClusterEndpointTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -271,10 +271,10 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
                 storageClassType: "stringList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDbClusterEndpointTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDBClusterEndpointTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDbClusterEndpoint.TagsPropertyList",
+                storageClassType: "CcDBClusterEndpoint.TagPropertyList",
             },
         };
 
@@ -283,7 +283,7 @@ export class CcDbClusterEndpoint extends cdktn.TerraformResource {
     }
 }
 
-export function ccDbClusterEndpointTagsPropertyToTerraform(struct?: CcDbClusterEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccDBClusterEndpointTagPropertyToTerraform(struct?: CcDBClusterEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -295,7 +295,7 @@ export function ccDbClusterEndpointTagsPropertyToTerraform(struct?: CcDbClusterE
 }
 
 
-export function ccDbClusterEndpointTagsPropertyToHclTerraform(struct?: CcDbClusterEndpoint.TagsProperty | cdktn.IResolvable): any {
+export function ccDBClusterEndpointTagPropertyToHclTerraform(struct?: CcDBClusterEndpoint.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -320,22 +320,22 @@ export function ccDbClusterEndpointTagsPropertyToHclTerraform(struct?: CcDbClust
 }
 
 
-export namespace CcDbClusterEndpoint {
-export interface TagsProperty {
+export namespace CcDBClusterEndpoint {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#key CcDbClusterEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#key CcDBClusterEndpoint#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#value CcDbClusterEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#value CcDBClusterEndpoint#value}
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -349,7 +349,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -366,7 +366,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -418,8 +418,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -433,8 +433,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

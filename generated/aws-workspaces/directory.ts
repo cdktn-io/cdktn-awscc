@@ -77,7 +77,7 @@ export interface CcDirectoryProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#tags CcDirectory#tags}
     */
-    readonly tags?: CcDirectory.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDirectory.TagProperty[] | cdktn.IResolvable;
     /**
     * Indicates whether your WorkSpace directory is dedicated or shared.
     *
@@ -101,7 +101,7 @@ export interface CcDirectoryProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#workspace_creation_properties CcDirectory#workspace_creation_properties}
     */
-    readonly workspaceCreationProperties?: CcDirectory.WorkspaceCreationPropertiesProperty;
+    readonly workspaceCreationProperties?: CcDirectory.DefaultWorkspaceCreationPropertiesProperty;
     /**
     * Description of the directory to register.
     *
@@ -440,11 +440,11 @@ export class CcDirectory extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDirectory.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDirectory.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDirectory.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDirectory.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -504,11 +504,11 @@ export class CcDirectory extends cdktn.TerraformResource {
     }
 
     // workspace_creation_properties - computed: true, optional: true, required: false
-    private _workspaceCreationProperties = new CcDirectory.WorkspaceCreationPropertiesPropertyOutputReference(this, "workspace_creation_properties");
+    private _workspaceCreationProperties = new CcDirectory.DefaultWorkspaceCreationPropertiesPropertyOutputReference(this, "workspace_creation_properties");
     public get workspaceCreationProperties() {
         return this._workspaceCreationProperties;
     }
-    public putWorkspaceCreationProperties(value: CcDirectory.WorkspaceCreationPropertiesProperty) {
+    public putWorkspaceCreationProperties(value: CcDirectory.DefaultWorkspaceCreationPropertiesProperty) {
         this._workspaceCreationProperties.internalValue = value;
     }
     public resetWorkspaceCreationProperties() {
@@ -589,11 +589,11 @@ export class CcDirectory extends cdktn.TerraformResource {
             selfservice_permissions: ccDirectorySelfservicePermissionsPropertyToTerraform(this._selfservicePermissions.internalValue),
             streaming_properties: ccDirectoryStreamingPropertiesPropertyToTerraform(this._streamingProperties.internalValue),
             subnet_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(this._subnetIds),
-            tags: cdktn.listMapper(ccDirectoryTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccDirectoryTagPropertyToTerraform, false)(this._tags.internalValue),
             tenancy: cdktn.stringToTerraform(this._tenancy),
             user_identity_type: cdktn.stringToTerraform(this._userIdentityType),
             workspace_access_properties: ccDirectoryWorkspaceAccessPropertiesPropertyToTerraform(this._workspaceAccessProperties.internalValue),
-            workspace_creation_properties: ccDirectoryWorkspaceCreationPropertiesPropertyToTerraform(this._workspaceCreationProperties.internalValue),
+            workspace_creation_properties: ccDirectoryDefaultWorkspaceCreationPropertiesPropertyToTerraform(this._workspaceCreationProperties.internalValue),
             workspace_directory_description: cdktn.stringToTerraform(this._workspaceDirectoryDescription),
             workspace_directory_name: cdktn.stringToTerraform(this._workspaceDirectoryName),
             workspace_type: cdktn.stringToTerraform(this._workspaceType),
@@ -669,10 +669,10 @@ export class CcDirectory extends cdktn.TerraformResource {
                 storageClassType: "stringList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDirectoryTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDirectoryTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDirectory.TagsPropertyList",
+                storageClassType: "CcDirectory.TagPropertyList",
             },
             tenancy: {
                 value: cdktn.stringToHclTerraform(this._tenancy),
@@ -693,10 +693,10 @@ export class CcDirectory extends cdktn.TerraformResource {
                 storageClassType: "CcDirectory.WorkspaceAccessPropertiesProperty",
             },
             workspace_creation_properties: {
-                value: ccDirectoryWorkspaceCreationPropertiesPropertyToHclTerraform(this._workspaceCreationProperties.internalValue),
+                value: ccDirectoryDefaultWorkspaceCreationPropertiesPropertyToHclTerraform(this._workspaceCreationProperties.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcDirectory.WorkspaceCreationPropertiesProperty",
+                storageClassType: "CcDirectory.DefaultWorkspaceCreationPropertiesProperty",
             },
             workspace_directory_description: {
                 value: cdktn.stringToHclTerraform(this._workspaceDirectoryDescription),
@@ -957,7 +957,7 @@ export function ccDirectorySelfservicePermissionsPropertyToHclTerraform(struct?:
 }
 
 
-export function ccDirectoryGlobalAcceleratorPropertyToTerraform(struct?: CcDirectory.GlobalAcceleratorProperty | cdktn.IResolvable): any {
+export function ccDirectoryGlobalAcceleratorForDirectoryPropertyToTerraform(struct?: CcDirectory.GlobalAcceleratorForDirectoryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -969,7 +969,7 @@ export function ccDirectoryGlobalAcceleratorPropertyToTerraform(struct?: CcDirec
 }
 
 
-export function ccDirectoryGlobalAcceleratorPropertyToHclTerraform(struct?: CcDirectory.GlobalAcceleratorProperty | cdktn.IResolvable): any {
+export function ccDirectoryGlobalAcceleratorForDirectoryPropertyToHclTerraform(struct?: CcDirectory.GlobalAcceleratorForDirectoryProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -994,7 +994,7 @@ export function ccDirectoryGlobalAcceleratorPropertyToHclTerraform(struct?: CcDi
 }
 
 
-export function ccDirectoryStorageConnectorsPropertyToTerraform(struct?: CcDirectory.StorageConnectorsProperty | cdktn.IResolvable): any {
+export function ccDirectoryStorageConnectorPropertyToTerraform(struct?: CcDirectory.StorageConnectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1006,7 +1006,7 @@ export function ccDirectoryStorageConnectorsPropertyToTerraform(struct?: CcDirec
 }
 
 
-export function ccDirectoryStorageConnectorsPropertyToHclTerraform(struct?: CcDirectory.StorageConnectorsProperty | cdktn.IResolvable): any {
+export function ccDirectoryStorageConnectorPropertyToHclTerraform(struct?: CcDirectory.StorageConnectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1031,7 +1031,7 @@ export function ccDirectoryStorageConnectorsPropertyToHclTerraform(struct?: CcDi
 }
 
 
-export function ccDirectoryUserSettingsPropertyToTerraform(struct?: CcDirectory.UserSettingsProperty | cdktn.IResolvable): any {
+export function ccDirectoryUserSettingPropertyToTerraform(struct?: CcDirectory.UserSettingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1044,7 +1044,7 @@ export function ccDirectoryUserSettingsPropertyToTerraform(struct?: CcDirectory.
 }
 
 
-export function ccDirectoryUserSettingsPropertyToHclTerraform(struct?: CcDirectory.UserSettingsProperty | cdktn.IResolvable): any {
+export function ccDirectoryUserSettingPropertyToHclTerraform(struct?: CcDirectory.UserSettingProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1081,10 +1081,10 @@ export function ccDirectoryStreamingPropertiesPropertyToTerraform(struct?: CcDir
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        global_accelerator: ccDirectoryGlobalAcceleratorPropertyToTerraform(struct!.globalAccelerator),
-        storage_connectors: cdktn.listMapper(ccDirectoryStorageConnectorsPropertyToTerraform, false)(struct!.storageConnectors),
+        global_accelerator: ccDirectoryGlobalAcceleratorForDirectoryPropertyToTerraform(struct!.globalAccelerator),
+        storage_connectors: cdktn.listMapper(ccDirectoryStorageConnectorPropertyToTerraform, false)(struct!.storageConnectors),
         streaming_experience_preferred_protocol: cdktn.stringToTerraform(struct!.streamingExperiencePreferredProtocol),
-        user_settings: cdktn.listMapper(ccDirectoryUserSettingsPropertyToTerraform, false)(struct!.userSettings),
+        user_settings: cdktn.listMapper(ccDirectoryUserSettingPropertyToTerraform, false)(struct!.userSettings),
     }
 }
 
@@ -1096,16 +1096,16 @@ export function ccDirectoryStreamingPropertiesPropertyToHclTerraform(struct?: Cc
     }
     const attrs = {
         global_accelerator: {
-            value: ccDirectoryGlobalAcceleratorPropertyToHclTerraform(struct!.globalAccelerator),
+            value: ccDirectoryGlobalAcceleratorForDirectoryPropertyToHclTerraform(struct!.globalAccelerator),
             isBlock: true,
             type: "struct",
-            storageClassType: "GlobalAcceleratorProperty",
+            storageClassType: "GlobalAcceleratorForDirectoryProperty",
         },
         storage_connectors: {
-            value: cdktn.listMapperHcl(ccDirectoryStorageConnectorsPropertyToHclTerraform, false)(struct!.storageConnectors),
+            value: cdktn.listMapperHcl(ccDirectoryStorageConnectorPropertyToHclTerraform, false)(struct!.storageConnectors),
             isBlock: true,
             type: "list",
-            storageClassType: "StorageConnectorsPropertyList",
+            storageClassType: "StorageConnectorPropertyList",
         },
         streaming_experience_preferred_protocol: {
             value: cdktn.stringToHclTerraform(struct!.streamingExperiencePreferredProtocol),
@@ -1114,10 +1114,10 @@ export function ccDirectoryStreamingPropertiesPropertyToHclTerraform(struct?: Cc
             storageClassType: "string",
         },
         user_settings: {
-            value: cdktn.listMapperHcl(ccDirectoryUserSettingsPropertyToHclTerraform, false)(struct!.userSettings),
+            value: cdktn.listMapperHcl(ccDirectoryUserSettingPropertyToHclTerraform, false)(struct!.userSettings),
             isBlock: true,
             type: "list",
-            storageClassType: "UserSettingsPropertyList",
+            storageClassType: "UserSettingPropertyList",
         },
     };
 
@@ -1126,7 +1126,7 @@ export function ccDirectoryStreamingPropertiesPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccDirectoryTagsPropertyToTerraform(struct?: CcDirectory.TagsProperty | cdktn.IResolvable): any {
+export function ccDirectoryTagPropertyToTerraform(struct?: CcDirectory.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1138,7 +1138,7 @@ export function ccDirectoryTagsPropertyToTerraform(struct?: CcDirectory.TagsProp
 }
 
 
-export function ccDirectoryTagsPropertyToHclTerraform(struct?: CcDirectory.TagsProperty | cdktn.IResolvable): any {
+export function ccDirectoryTagPropertyToHclTerraform(struct?: CcDirectory.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1163,7 +1163,7 @@ export function ccDirectoryTagsPropertyToHclTerraform(struct?: CcDirectory.TagsP
 }
 
 
-export function ccDirectoryAccessEndpointsPropertyToTerraform(struct?: CcDirectory.AccessEndpointsProperty | cdktn.IResolvable): any {
+export function ccDirectoryAccessEndpointPropertyToTerraform(struct?: CcDirectory.AccessEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1175,7 +1175,7 @@ export function ccDirectoryAccessEndpointsPropertyToTerraform(struct?: CcDirecto
 }
 
 
-export function ccDirectoryAccessEndpointsPropertyToHclTerraform(struct?: CcDirectory.AccessEndpointsProperty | cdktn.IResolvable): any {
+export function ccDirectoryAccessEndpointPropertyToHclTerraform(struct?: CcDirectory.AccessEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1206,7 +1206,7 @@ export function ccDirectoryAccessEndpointConfigPropertyToTerraform(struct?: CcDi
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        access_endpoints: cdktn.listMapper(ccDirectoryAccessEndpointsPropertyToTerraform, false)(struct!.accessEndpoints),
+        access_endpoints: cdktn.listMapper(ccDirectoryAccessEndpointPropertyToTerraform, false)(struct!.accessEndpoints),
         internet_fallback_protocols: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.internetFallbackProtocols),
     }
 }
@@ -1219,10 +1219,10 @@ export function ccDirectoryAccessEndpointConfigPropertyToHclTerraform(struct?: C
     }
     const attrs = {
         access_endpoints: {
-            value: cdktn.listMapperHcl(ccDirectoryAccessEndpointsPropertyToHclTerraform, false)(struct!.accessEndpoints),
+            value: cdktn.listMapperHcl(ccDirectoryAccessEndpointPropertyToHclTerraform, false)(struct!.accessEndpoints),
             isBlock: true,
             type: "list",
-            storageClassType: "AccessEndpointsPropertyList",
+            storageClassType: "AccessEndpointPropertyList",
         },
         internet_fallback_protocols: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.internetFallbackProtocols),
@@ -1330,7 +1330,7 @@ export function ccDirectoryWorkspaceAccessPropertiesPropertyToHclTerraform(struc
 }
 
 
-export function ccDirectoryWorkspaceCreationPropertiesPropertyToTerraform(struct?: CcDirectory.WorkspaceCreationPropertiesProperty | cdktn.IResolvable): any {
+export function ccDirectoryDefaultWorkspaceCreationPropertiesPropertyToTerraform(struct?: CcDirectory.DefaultWorkspaceCreationPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1346,7 +1346,7 @@ export function ccDirectoryWorkspaceCreationPropertiesPropertyToTerraform(struct
 }
 
 
-export function ccDirectoryWorkspaceCreationPropertiesPropertyToHclTerraform(struct?: CcDirectory.WorkspaceCreationPropertiesProperty | cdktn.IResolvable): any {
+export function ccDirectoryDefaultWorkspaceCreationPropertiesPropertyToHclTerraform(struct?: CcDirectory.DefaultWorkspaceCreationPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2016,7 +2016,7 @@ export class SelfservicePermissionsPropertyOutputReference extends cdktn.Complex
         return this._switchRunningMode;
     }
 }
-export interface GlobalAcceleratorProperty {
+export interface GlobalAcceleratorForDirectoryProperty {
     /**
     * Indicates if Global Accelerator for directory is enabled or disabled.
     *
@@ -2030,7 +2030,7 @@ export interface GlobalAcceleratorProperty {
     */
     readonly preferredProtocol?: string;
 }
-export class GlobalAcceleratorPropertyOutputReference extends cdktn.ComplexObject {
+export class GlobalAcceleratorForDirectoryPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2042,7 +2042,7 @@ export class GlobalAcceleratorPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): GlobalAcceleratorProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GlobalAcceleratorForDirectoryProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2059,7 +2059,7 @@ export class GlobalAcceleratorPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GlobalAcceleratorProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GlobalAcceleratorForDirectoryProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2110,7 +2110,7 @@ export class GlobalAcceleratorPropertyOutputReference extends cdktn.ComplexObjec
         return this._preferredProtocol;
     }
 }
-export interface StorageConnectorsProperty {
+export interface StorageConnectorProperty {
     /**
     * The type of connector used to save user files.
     *
@@ -2124,7 +2124,7 @@ export interface StorageConnectorsProperty {
     */
     readonly status?: string;
 }
-export class StorageConnectorsPropertyOutputReference extends cdktn.ComplexObject {
+export class StorageConnectorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2138,7 +2138,7 @@ export class StorageConnectorsPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): StorageConnectorsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StorageConnectorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2155,7 +2155,7 @@ export class StorageConnectorsPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: StorageConnectorsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StorageConnectorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2207,8 +2207,8 @@ export class StorageConnectorsPropertyOutputReference extends cdktn.ComplexObjec
     }
 }
 
-export class StorageConnectorsPropertyList extends cdktn.ComplexList {
-    public internalValue? : StorageConnectorsProperty[] | cdktn.IResolvable
+export class StorageConnectorPropertyList extends cdktn.ComplexList {
+    public internalValue? : StorageConnectorProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2222,11 +2222,11 @@ export class StorageConnectorsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): StorageConnectorsPropertyOutputReference {
-        return new StorageConnectorsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): StorageConnectorPropertyOutputReference {
+        return new StorageConnectorPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface UserSettingsProperty {
+export interface UserSettingProperty {
     /**
     * Indicates the type of action.
     *
@@ -2246,7 +2246,7 @@ export interface UserSettingsProperty {
     */
     readonly permission?: string;
 }
-export class UserSettingsPropertyOutputReference extends cdktn.ComplexObject {
+export class UserSettingPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2260,7 +2260,7 @@ export class UserSettingsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): UserSettingsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): UserSettingProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2281,7 +2281,7 @@ export class UserSettingsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: UserSettingsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: UserSettingProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2351,8 +2351,8 @@ export class UserSettingsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class UserSettingsPropertyList extends cdktn.ComplexList {
-    public internalValue? : UserSettingsProperty[] | cdktn.IResolvable
+export class UserSettingPropertyList extends cdktn.ComplexList {
+    public internalValue? : UserSettingProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2366,8 +2366,8 @@ export class UserSettingsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): UserSettingsPropertyOutputReference {
-        return new UserSettingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): UserSettingPropertyOutputReference {
+        return new UserSettingPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface StreamingPropertiesProperty {
@@ -2376,13 +2376,13 @@ export interface StreamingPropertiesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#global_accelerator CcDirectory#global_accelerator}
     */
-    readonly globalAccelerator?: GlobalAcceleratorProperty;
+    readonly globalAccelerator?: GlobalAcceleratorForDirectoryProperty;
     /**
     * Indicates the storage connector used.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#storage_connectors CcDirectory#storage_connectors}
     */
-    readonly storageConnectors?: StorageConnectorsProperty[] | cdktn.IResolvable;
+    readonly storageConnectors?: StorageConnectorProperty[] | cdktn.IResolvable;
     /**
     * Indicates the type of preferred protocol for the streaming experience.
     *
@@ -2394,7 +2394,7 @@ export interface StreamingPropertiesProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#user_settings CcDirectory#user_settings}
     */
-    readonly userSettings?: UserSettingsProperty[] | cdktn.IResolvable;
+    readonly userSettings?: UserSettingProperty[] | cdktn.IResolvable;
 }
 export class StreamingPropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2457,11 +2457,11 @@ export class StreamingPropertiesPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // global_accelerator - computed: true, optional: true, required: false
-    private _globalAccelerator = new GlobalAcceleratorPropertyOutputReference(this, "global_accelerator");
+    private _globalAccelerator = new GlobalAcceleratorForDirectoryPropertyOutputReference(this, "global_accelerator");
     public get globalAccelerator() {
         return this._globalAccelerator;
     }
-    public putGlobalAccelerator(value: GlobalAcceleratorProperty) {
+    public putGlobalAccelerator(value: GlobalAcceleratorForDirectoryProperty) {
         this._globalAccelerator.internalValue = value;
     }
     public resetGlobalAccelerator() {
@@ -2473,11 +2473,11 @@ export class StreamingPropertiesPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // storage_connectors - computed: true, optional: true, required: false
-    private _storageConnectors = new StorageConnectorsPropertyList(this, "storage_connectors", false);
+    private _storageConnectors = new StorageConnectorPropertyList(this, "storage_connectors", false);
     public get storageConnectors() {
         return this._storageConnectors;
     }
-    public putStorageConnectors(value: StorageConnectorsProperty[] | cdktn.IResolvable) {
+    public putStorageConnectors(value: StorageConnectorProperty[] | cdktn.IResolvable) {
         this._storageConnectors.internalValue = value;
     }
     public resetStorageConnectors() {
@@ -2505,11 +2505,11 @@ export class StreamingPropertiesPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // user_settings - computed: true, optional: true, required: false
-    private _userSettings = new UserSettingsPropertyList(this, "user_settings", false);
+    private _userSettings = new UserSettingPropertyList(this, "user_settings", false);
     public get userSettings() {
         return this._userSettings;
     }
-    public putUserSettings(value: UserSettingsProperty[] | cdktn.IResolvable) {
+    public putUserSettings(value: UserSettingProperty[] | cdktn.IResolvable) {
         this._userSettings.internalValue = value;
     }
     public resetUserSettings() {
@@ -2520,7 +2520,7 @@ export class StreamingPropertiesPropertyOutputReference extends cdktn.ComplexObj
         return this._userSettings.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag.
     *
@@ -2534,7 +2534,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2548,7 +2548,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2565,7 +2565,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2617,8 +2617,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2632,11 +2632,11 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AccessEndpointsProperty {
+export interface AccessEndpointProperty {
     /**
     * Indicates the type of access endpoint.
     *
@@ -2650,7 +2650,7 @@ export interface AccessEndpointsProperty {
     */
     readonly vpcEndpointId?: string;
 }
-export class AccessEndpointsPropertyOutputReference extends cdktn.ComplexObject {
+export class AccessEndpointPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2664,7 +2664,7 @@ export class AccessEndpointsPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AccessEndpointsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AccessEndpointProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2681,7 +2681,7 @@ export class AccessEndpointsPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AccessEndpointsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AccessEndpointProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2733,8 +2733,8 @@ export class AccessEndpointsPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class AccessEndpointsPropertyList extends cdktn.ComplexList {
-    public internalValue? : AccessEndpointsProperty[] | cdktn.IResolvable
+export class AccessEndpointPropertyList extends cdktn.ComplexList {
+    public internalValue? : AccessEndpointProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2748,8 +2748,8 @@ export class AccessEndpointsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AccessEndpointsPropertyOutputReference {
-        return new AccessEndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AccessEndpointPropertyOutputReference {
+        return new AccessEndpointPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AccessEndpointConfigProperty {
@@ -2758,7 +2758,7 @@ export interface AccessEndpointConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_directory#access_endpoints CcDirectory#access_endpoints}
     */
-    readonly accessEndpoints?: AccessEndpointsProperty[] | cdktn.IResolvable;
+    readonly accessEndpoints?: AccessEndpointProperty[] | cdktn.IResolvable;
     /**
     * Indicates a list of protocols that fallback to using the public Internet when streaming over a VPC endpoint is not available.
     *
@@ -2815,11 +2815,11 @@ export class AccessEndpointConfigPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // access_endpoints - computed: true, optional: true, required: false
-    private _accessEndpoints = new AccessEndpointsPropertyList(this, "access_endpoints", false);
+    private _accessEndpoints = new AccessEndpointPropertyList(this, "access_endpoints", false);
     public get accessEndpoints() {
         return this._accessEndpoints;
     }
-    public putAccessEndpoints(value: AccessEndpointsProperty[] | cdktn.IResolvable) {
+    public putAccessEndpoints(value: AccessEndpointProperty[] | cdktn.IResolvable) {
         this._accessEndpoints.internalValue = value;
     }
     public resetAccessEndpoints() {
@@ -3164,7 +3164,7 @@ export class WorkspaceAccessPropertiesPropertyOutputReference extends cdktn.Comp
         return this._deviceTypeZeroClient;
     }
 }
-export interface WorkspaceCreationPropertiesProperty {
+export interface DefaultWorkspaceCreationPropertiesProperty {
     /**
     * The identifier of the default security group to apply to WorkSpaces when they are created.
     *
@@ -3202,7 +3202,7 @@ export interface WorkspaceCreationPropertiesProperty {
     */
     readonly userEnabledAsLocalAdministrator?: boolean | cdktn.IResolvable;
 }
-export class WorkspaceCreationPropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class DefaultWorkspaceCreationPropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3214,7 +3214,7 @@ export class WorkspaceCreationPropertiesPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): WorkspaceCreationPropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DefaultWorkspaceCreationPropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3247,7 +3247,7 @@ export class WorkspaceCreationPropertiesPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: WorkspaceCreationPropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DefaultWorkspaceCreationPropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

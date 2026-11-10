@@ -23,25 +23,25 @@ export interface CcDataIntegrationFlowProps extends cdktn.TerraformMetaArguments
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#sources CcDataIntegrationFlow#sources}
     */
-    readonly sources: CcDataIntegrationFlow.SourcesProperty[] | cdktn.IResolvable;
+    readonly sources: CcDataIntegrationFlow.DataIntegrationFlowSourceProperty[] | cdktn.IResolvable;
     /**
     * The tags for the DataIntegrationFlow.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#tags CcDataIntegrationFlow#tags}
     */
-    readonly tags?: CcDataIntegrationFlow.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDataIntegrationFlow.TagProperty[] | cdktn.IResolvable;
     /**
     * The DataIntegrationFlow target parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#target CcDataIntegrationFlow#target}
     */
-    readonly target: CcDataIntegrationFlow.TargetProperty;
+    readonly target: CcDataIntegrationFlow.DataIntegrationFlowTargetProperty;
     /**
     * The DataIntegrationFlow transformation parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#transformation CcDataIntegrationFlow#transformation}
     */
-    readonly transformation: CcDataIntegrationFlow.TransformationProperty;
+    readonly transformation: CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty;
 }
 
 /**
@@ -153,11 +153,11 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     }
 
     // sources - computed: false, optional: false, required: true
-    private _sources = new CcDataIntegrationFlow.SourcesPropertyList(this, "sources", false);
+    private _sources = new CcDataIntegrationFlow.DataIntegrationFlowSourcePropertyList(this, "sources", false);
     public get sources() {
         return this._sources;
     }
-    public putSources(value: CcDataIntegrationFlow.SourcesProperty[] | cdktn.IResolvable) {
+    public putSources(value: CcDataIntegrationFlow.DataIntegrationFlowSourceProperty[] | cdktn.IResolvable) {
         this._sources.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -166,11 +166,11 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDataIntegrationFlow.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDataIntegrationFlow.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDataIntegrationFlow.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDataIntegrationFlow.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -182,11 +182,11 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     }
 
     // target - computed: false, optional: false, required: true
-    private _target = new CcDataIntegrationFlow.TargetPropertyOutputReference(this, "target");
+    private _target = new CcDataIntegrationFlow.DataIntegrationFlowTargetPropertyOutputReference(this, "target");
     public get target() {
         return this._target;
     }
-    public putTarget(value: CcDataIntegrationFlow.TargetProperty) {
+    public putTarget(value: CcDataIntegrationFlow.DataIntegrationFlowTargetProperty) {
         this._target.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -195,11 +195,11 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     }
 
     // transformation - computed: false, optional: false, required: true
-    private _transformation = new CcDataIntegrationFlow.TransformationPropertyOutputReference(this, "transformation");
+    private _transformation = new CcDataIntegrationFlow.DataIntegrationFlowTransformationPropertyOutputReference(this, "transformation");
     public get transformation() {
         return this._transformation;
     }
-    public putTransformation(value: CcDataIntegrationFlow.TransformationProperty) {
+    public putTransformation(value: CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty) {
         this._transformation.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -215,10 +215,10 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
         return {
             instance_id: cdktn.stringToTerraform(this._instanceId),
             name: cdktn.stringToTerraform(this._name),
-            sources: cdktn.listMapper(ccDataIntegrationFlowSourcesPropertyToTerraform, false)(this._sources.internalValue),
-            tags: cdktn.listMapper(ccDataIntegrationFlowTagsPropertyToTerraform, false)(this._tags.internalValue),
-            target: ccDataIntegrationFlowTargetPropertyToTerraform(this._target.internalValue),
-            transformation: ccDataIntegrationFlowTransformationPropertyToTerraform(this._transformation.internalValue),
+            sources: cdktn.listMapper(ccDataIntegrationFlowDataIntegrationFlowSourcePropertyToTerraform, false)(this._sources.internalValue),
+            tags: cdktn.listMapper(ccDataIntegrationFlowTagPropertyToTerraform, false)(this._tags.internalValue),
+            target: ccDataIntegrationFlowDataIntegrationFlowTargetPropertyToTerraform(this._target.internalValue),
+            transformation: ccDataIntegrationFlowDataIntegrationFlowTransformationPropertyToTerraform(this._transformation.internalValue),
         };
     }
 
@@ -237,28 +237,28 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             sources: {
-                value: cdktn.listMapperHcl(ccDataIntegrationFlowSourcesPropertyToHclTerraform, false)(this._sources.internalValue),
+                value: cdktn.listMapperHcl(ccDataIntegrationFlowDataIntegrationFlowSourcePropertyToHclTerraform, false)(this._sources.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcDataIntegrationFlow.SourcesPropertyList",
+                storageClassType: "CcDataIntegrationFlow.DataIntegrationFlowSourcePropertyList",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDataIntegrationFlowTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDataIntegrationFlowTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDataIntegrationFlow.TagsPropertyList",
+                storageClassType: "CcDataIntegrationFlow.TagPropertyList",
             },
             target: {
-                value: ccDataIntegrationFlowTargetPropertyToHclTerraform(this._target.internalValue),
+                value: ccDataIntegrationFlowDataIntegrationFlowTargetPropertyToHclTerraform(this._target.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcDataIntegrationFlow.TargetProperty",
+                storageClassType: "CcDataIntegrationFlow.DataIntegrationFlowTargetProperty",
             },
             transformation: {
-                value: ccDataIntegrationFlowTransformationPropertyToHclTerraform(this._transformation.internalValue),
+                value: ccDataIntegrationFlowDataIntegrationFlowTransformationPropertyToHclTerraform(this._transformation.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcDataIntegrationFlow.TransformationProperty",
+                storageClassType: "CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty",
             },
         };
 
@@ -267,7 +267,7 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
     }
 }
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityDedupeFieldPropertyToTerraform(struct?: CcDataIntegrationFlow.FieldPriorityDedupeFieldProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -279,7 +279,7 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFi
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityDedupeFieldPropertyToHclTerraform(struct?: CcDataIntegrationFlow.FieldPriorityDedupeFieldProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -304,28 +304,28 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFi
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityDedupeStrategyConfigurationPropertyToTerraform(struct?: CcDataIntegrationFlow.FieldPriorityDedupeStrategyConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        fields: cdktn.listMapper(ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyToTerraform, false)(struct!.fields),
+        fields: cdktn.listMapper(ccDataIntegrationFlowFieldPriorityDedupeFieldPropertyToTerraform, false)(struct!.fields),
     }
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityDedupeStrategyConfigurationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.FieldPriorityDedupeStrategyConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         fields: {
-            value: cdktn.listMapperHcl(ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyToHclTerraform, false)(struct!.fields),
+            value: cdktn.listMapperHcl(ccDataIntegrationFlowFieldPriorityDedupeFieldPropertyToHclTerraform, false)(struct!.fields),
             isBlock: true,
             type: "list",
-            storageClassType: "SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyList",
+            storageClassType: "FieldPriorityDedupeFieldPropertyList",
         },
     };
 
@@ -334,29 +334,29 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFi
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDedupeStrategyPropertyToTerraform(struct?: CcDataIntegrationFlow.DedupeStrategyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        field_priority: ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyToTerraform(struct!.fieldPriority),
+        field_priority: ccDataIntegrationFlowFieldPriorityDedupeStrategyConfigurationPropertyToTerraform(struct!.fieldPriority),
         type: cdktn.stringToTerraform(struct!.type),
     }
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsDedupeStrategyProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDedupeStrategyPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DedupeStrategyProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         field_priority: {
-            value: ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyToHclTerraform(struct!.fieldPriority),
+            value: ccDataIntegrationFlowFieldPriorityDedupeStrategyConfigurationPropertyToHclTerraform(struct!.fieldPriority),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty",
+            storageClassType: "FieldPriorityDedupeStrategyConfigurationProperty",
         },
         type: {
             value: cdktn.stringToHclTerraform(struct!.type),
@@ -371,20 +371,20 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyPr
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetOptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.DatasetOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         dedupe_records: cdktn.booleanToTerraform(struct!.dedupeRecords),
-        dedupe_strategy: ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyPropertyToTerraform(struct!.dedupeStrategy),
+        dedupe_strategy: ccDataIntegrationFlowDedupeStrategyPropertyToTerraform(struct!.dedupeStrategy),
         load_type: cdktn.stringToTerraform(struct!.loadType),
     }
 }
 
 
-export function ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesDatasetSourceOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetOptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DatasetOptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -397,10 +397,10 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToHclTer
             storageClassType: "boolean",
         },
         dedupe_strategy: {
-            value: ccDataIntegrationFlowSourcesDatasetSourceOptionsDedupeStrategyPropertyToHclTerraform(struct!.dedupeStrategy),
+            value: ccDataIntegrationFlowDedupeStrategyPropertyToHclTerraform(struct!.dedupeStrategy),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourcesDatasetSourceOptionsDedupeStrategyProperty",
+            storageClassType: "DedupeStrategyProperty",
         },
         load_type: {
             value: cdktn.stringToHclTerraform(struct!.loadType),
@@ -415,19 +415,19 @@ export function ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToHclTer
 }
 
 
-export function ccDataIntegrationFlowDatasetSourcePropertyToTerraform(struct?: CcDataIntegrationFlow.DatasetSourceProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetSourceConfigurationPropertyToTerraform(struct?: CcDataIntegrationFlow.DatasetSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         dataset_identifier: cdktn.stringToTerraform(struct!.datasetIdentifier),
-        options: ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToTerraform(struct!.options),
+        options: ccDataIntegrationFlowDatasetOptionsPropertyToTerraform(struct!.options),
     }
 }
 
 
-export function ccDataIntegrationFlowDatasetSourcePropertyToHclTerraform(struct?: CcDataIntegrationFlow.DatasetSourceProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetSourceConfigurationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DatasetSourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -440,10 +440,10 @@ export function ccDataIntegrationFlowDatasetSourcePropertyToHclTerraform(struct?
             storageClassType: "string",
         },
         options: {
-            value: ccDataIntegrationFlowSourcesDatasetSourceOptionsPropertyToHclTerraform(struct!.options),
+            value: ccDataIntegrationFlowDatasetOptionsPropertyToHclTerraform(struct!.options),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourcesDatasetSourceOptionsProperty",
+            storageClassType: "DatasetOptionsProperty",
         },
     };
 
@@ -452,7 +452,7 @@ export function ccDataIntegrationFlowDatasetSourcePropertyToHclTerraform(struct?
 }
 
 
-export function ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesS3SourceOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowS3OptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.S3OptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -463,7 +463,7 @@ export function ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToTerraform(s
 }
 
 
-export function ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesS3SourceOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowS3OptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.S3OptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -482,20 +482,20 @@ export function ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToHclTerrafor
 }
 
 
-export function ccDataIntegrationFlowS3SourcePropertyToTerraform(struct?: CcDataIntegrationFlow.S3SourceProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowS3SourceConfigurationPropertyToTerraform(struct?: CcDataIntegrationFlow.S3SourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         bucket_name: cdktn.stringToTerraform(struct!.bucketName),
-        options: ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToTerraform(struct!.options),
+        options: ccDataIntegrationFlowS3OptionsPropertyToTerraform(struct!.options),
         prefix: cdktn.stringToTerraform(struct!.prefix),
     }
 }
 
 
-export function ccDataIntegrationFlowS3SourcePropertyToHclTerraform(struct?: CcDataIntegrationFlow.S3SourceProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowS3SourceConfigurationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.S3SourceConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -508,10 +508,10 @@ export function ccDataIntegrationFlowS3SourcePropertyToHclTerraform(struct?: CcD
             storageClassType: "string",
         },
         options: {
-            value: ccDataIntegrationFlowSourcesS3SourceOptionsPropertyToHclTerraform(struct!.options),
+            value: ccDataIntegrationFlowS3OptionsPropertyToHclTerraform(struct!.options),
             isBlock: true,
             type: "struct",
-            storageClassType: "SourcesS3SourceOptionsProperty",
+            storageClassType: "S3OptionsProperty",
         },
         prefix: {
             value: cdktn.stringToHclTerraform(struct!.prefix),
@@ -526,37 +526,37 @@ export function ccDataIntegrationFlowS3SourcePropertyToHclTerraform(struct?: CcD
 }
 
 
-export function ccDataIntegrationFlowSourcesPropertyToTerraform(struct?: CcDataIntegrationFlow.SourcesProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowSourcePropertyToTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        dataset_source: ccDataIntegrationFlowDatasetSourcePropertyToTerraform(struct!.datasetSource),
-        s3_source: ccDataIntegrationFlowS3SourcePropertyToTerraform(struct!.s3Source),
+        dataset_source: ccDataIntegrationFlowDatasetSourceConfigurationPropertyToTerraform(struct!.datasetSource),
+        s3_source: ccDataIntegrationFlowS3SourceConfigurationPropertyToTerraform(struct!.s3Source),
         source_name: cdktn.stringToTerraform(struct!.sourceName),
         source_type: cdktn.stringToTerraform(struct!.sourceType),
     }
 }
 
 
-export function ccDataIntegrationFlowSourcesPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SourcesProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowSourcePropertyToHclTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowSourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         dataset_source: {
-            value: ccDataIntegrationFlowDatasetSourcePropertyToHclTerraform(struct!.datasetSource),
+            value: ccDataIntegrationFlowDatasetSourceConfigurationPropertyToHclTerraform(struct!.datasetSource),
             isBlock: true,
             type: "struct",
-            storageClassType: "DatasetSourceProperty",
+            storageClassType: "DatasetSourceConfigurationProperty",
         },
         s3_source: {
-            value: ccDataIntegrationFlowS3SourcePropertyToHclTerraform(struct!.s3Source),
+            value: ccDataIntegrationFlowS3SourceConfigurationPropertyToHclTerraform(struct!.s3Source),
             isBlock: true,
             type: "struct",
-            storageClassType: "S3SourceProperty",
+            storageClassType: "S3SourceConfigurationProperty",
         },
         source_name: {
             value: cdktn.stringToHclTerraform(struct!.sourceName),
@@ -577,7 +577,7 @@ export function ccDataIntegrationFlowSourcesPropertyToHclTerraform(struct?: CcDa
 }
 
 
-export function ccDataIntegrationFlowTagsPropertyToTerraform(struct?: CcDataIntegrationFlow.TagsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowTagPropertyToTerraform(struct?: CcDataIntegrationFlow.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -589,7 +589,7 @@ export function ccDataIntegrationFlowTagsPropertyToTerraform(struct?: CcDataInte
 }
 
 
-export function ccDataIntegrationFlowTagsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TagsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowTagPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -614,7 +614,7 @@ export function ccDataIntegrationFlowTagsPropertyToHclTerraform(struct?: CcDataI
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyToTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldsPropertyToTerraform(struct?: CcDataIntegrationFlow.FieldsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -626,7 +626,7 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFie
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.FieldsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -651,28 +651,28 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFie
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyToTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityPropertyToTerraform(struct?: CcDataIntegrationFlow.FieldPriorityProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        fields: cdktn.listMapper(ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyToTerraform, false)(struct!.fields),
+        fields: cdktn.listMapper(ccDataIntegrationFlowFieldsPropertyToTerraform, false)(struct!.fields),
     }
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowFieldPriorityPropertyToHclTerraform(struct?: CcDataIntegrationFlow.FieldPriorityProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         fields: {
-            value: cdktn.listMapperHcl(ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyToHclTerraform, false)(struct!.fields),
+            value: cdktn.listMapperHcl(ccDataIntegrationFlowFieldsPropertyToHclTerraform, false)(struct!.fields),
             isBlock: true,
             type: "list",
-            storageClassType: "TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyList",
+            storageClassType: "FieldsPropertyList",
         },
     };
 
@@ -687,7 +687,7 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyPro
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        field_priority: ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyToTerraform(struct!.fieldPriority),
+        field_priority: ccDataIntegrationFlowFieldPriorityPropertyToTerraform(struct!.fieldPriority),
         type: cdktn.stringToTerraform(struct!.type),
     }
 }
@@ -700,10 +700,10 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyPro
     }
     const attrs = {
         field_priority: {
-            value: ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyToHclTerraform(struct!.fieldPriority),
+            value: ccDataIntegrationFlowFieldPriorityPropertyToHclTerraform(struct!.fieldPriority),
             isBlock: true,
             type: "struct",
-            storageClassType: "TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty",
+            storageClassType: "FieldPriorityProperty",
         },
         type: {
             value: cdktn.stringToHclTerraform(struct!.type),
@@ -718,7 +718,7 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsDedupeStrategyPro
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowOptionsPropertyToTerraform(struct?: CcDataIntegrationFlow.OptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -731,7 +731,7 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToTerrafo
 }
 
 
-export function ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TargetDatasetTargetOptionsProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowOptionsPropertyToHclTerraform(struct?: CcDataIntegrationFlow.OptionsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -762,19 +762,19 @@ export function ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToHclTerr
 }
 
 
-export function ccDataIntegrationFlowDatasetTargetPropertyToTerraform(struct?: CcDataIntegrationFlow.DatasetTargetProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetTargetConfigurationPropertyToTerraform(struct?: CcDataIntegrationFlow.DatasetTargetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         dataset_identifier: cdktn.stringToTerraform(struct!.datasetIdentifier),
-        options: ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToTerraform(struct!.options),
+        options: ccDataIntegrationFlowOptionsPropertyToTerraform(struct!.options),
     }
 }
 
 
-export function ccDataIntegrationFlowDatasetTargetPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DatasetTargetProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDatasetTargetConfigurationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DatasetTargetConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -787,10 +787,10 @@ export function ccDataIntegrationFlowDatasetTargetPropertyToHclTerraform(struct?
             storageClassType: "string",
         },
         options: {
-            value: ccDataIntegrationFlowTargetDatasetTargetOptionsPropertyToHclTerraform(struct!.options),
+            value: ccDataIntegrationFlowOptionsPropertyToHclTerraform(struct!.options),
             isBlock: true,
             type: "struct",
-            storageClassType: "TargetDatasetTargetOptionsProperty",
+            storageClassType: "OptionsProperty",
         },
     };
 
@@ -799,29 +799,29 @@ export function ccDataIntegrationFlowDatasetTargetPropertyToHclTerraform(struct?
 }
 
 
-export function ccDataIntegrationFlowTargetPropertyToTerraform(struct?: CcDataIntegrationFlow.TargetProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowTargetPropertyToTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowTargetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        dataset_target: ccDataIntegrationFlowDatasetTargetPropertyToTerraform(struct!.datasetTarget),
+        dataset_target: ccDataIntegrationFlowDatasetTargetConfigurationPropertyToTerraform(struct!.datasetTarget),
         target_type: cdktn.stringToTerraform(struct!.targetType),
     }
 }
 
 
-export function ccDataIntegrationFlowTargetPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TargetProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowTargetPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowTargetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         dataset_target: {
-            value: ccDataIntegrationFlowDatasetTargetPropertyToHclTerraform(struct!.datasetTarget),
+            value: ccDataIntegrationFlowDatasetTargetConfigurationPropertyToHclTerraform(struct!.datasetTarget),
             isBlock: true,
             type: "struct",
-            storageClassType: "DatasetTargetProperty",
+            storageClassType: "DatasetTargetConfigurationProperty",
         },
         target_type: {
             value: cdktn.stringToHclTerraform(struct!.targetType),
@@ -836,7 +836,7 @@ export function ccDataIntegrationFlowTargetPropertyToHclTerraform(struct?: CcDat
 }
 
 
-export function ccDataIntegrationFlowSqlTransformationPropertyToTerraform(struct?: CcDataIntegrationFlow.SqlTransformationProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowSqlTransformationConfigurationPropertyToTerraform(struct?: CcDataIntegrationFlow.SqlTransformationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -847,7 +847,7 @@ export function ccDataIntegrationFlowSqlTransformationPropertyToTerraform(struct
 }
 
 
-export function ccDataIntegrationFlowSqlTransformationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SqlTransformationProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowSqlTransformationConfigurationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.SqlTransformationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -866,29 +866,29 @@ export function ccDataIntegrationFlowSqlTransformationPropertyToHclTerraform(str
 }
 
 
-export function ccDataIntegrationFlowTransformationPropertyToTerraform(struct?: CcDataIntegrationFlow.TransformationProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowTransformationPropertyToTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        sql_transformation: ccDataIntegrationFlowSqlTransformationPropertyToTerraform(struct!.sqlTransformation),
+        sql_transformation: ccDataIntegrationFlowSqlTransformationConfigurationPropertyToTerraform(struct!.sqlTransformation),
         transformation_type: cdktn.stringToTerraform(struct!.transformationType),
     }
 }
 
 
-export function ccDataIntegrationFlowTransformationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.TransformationProperty | cdktn.IResolvable): any {
+export function ccDataIntegrationFlowDataIntegrationFlowTransformationPropertyToHclTerraform(struct?: CcDataIntegrationFlow.DataIntegrationFlowTransformationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         sql_transformation: {
-            value: ccDataIntegrationFlowSqlTransformationPropertyToHclTerraform(struct!.sqlTransformation),
+            value: ccDataIntegrationFlowSqlTransformationConfigurationPropertyToHclTerraform(struct!.sqlTransformation),
             isBlock: true,
             type: "struct",
-            storageClassType: "SqlTransformationProperty",
+            storageClassType: "SqlTransformationConfigurationProperty",
         },
         transformation_type: {
             value: cdktn.stringToHclTerraform(struct!.transformationType),
@@ -904,7 +904,7 @@ export function ccDataIntegrationFlowTransformationPropertyToHclTerraform(struct
 
 
 export namespace CcDataIntegrationFlow {
-export interface SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty {
+export interface FieldPriorityDedupeFieldProperty {
     /**
     * The name of the deduplication field.
     *
@@ -918,7 +918,7 @@ export interface SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPro
     */
     readonly sortOrder?: string;
 }
-export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference extends cdktn.ComplexObject {
+export class FieldPriorityDedupeFieldPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -932,7 +932,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropert
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FieldPriorityDedupeFieldProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -949,7 +949,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropert
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FieldPriorityDedupeFieldProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1001,8 +1001,8 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropert
     }
 }
 
-export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable
+export class FieldPriorityDedupeFieldPropertyList extends cdktn.ComplexList {
+    public internalValue? : FieldPriorityDedupeFieldProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1016,19 +1016,19 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropert
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference {
-        return new SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FieldPriorityDedupeFieldPropertyOutputReference {
+        return new FieldPriorityDedupeFieldPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty {
+export interface FieldPriorityDedupeStrategyConfigurationProperty {
     /**
     * The list of field names and their sort order for deduplication.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
     */
-    readonly fields?: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable;
+    readonly fields?: FieldPriorityDedupeFieldProperty[] | cdktn.IResolvable;
 }
-export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutputReference extends cdktn.ComplexObject {
+export class FieldPriorityDedupeStrategyConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1040,7 +1040,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutpu
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FieldPriorityDedupeStrategyConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1053,7 +1053,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutpu
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FieldPriorityDedupeStrategyConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1071,11 +1071,11 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutpu
     }
 
     // fields - computed: true, optional: true, required: false
-    private _fields = new SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsPropertyList(this, "fields", false);
+    private _fields = new FieldPriorityDedupeFieldPropertyList(this, "fields", false);
     public get fields() {
         return this._fields;
     }
-    public putFields(value: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable) {
+    public putFields(value: FieldPriorityDedupeFieldProperty[] | cdktn.IResolvable) {
         this._fields.internalValue = value;
     }
     public resetFields() {
@@ -1086,13 +1086,13 @@ export class SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutpu
         return this._fields.internalValue;
     }
 }
-export interface SourcesDatasetSourceOptionsDedupeStrategyProperty {
+export interface DedupeStrategyProperty {
     /**
     * The field priority deduplication strategy configuration.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
     */
-    readonly fieldPriority?: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty;
+    readonly fieldPriority?: FieldPriorityDedupeStrategyConfigurationProperty;
     /**
     * The deduplication strategy type.
     *
@@ -1100,7 +1100,7 @@ export interface SourcesDatasetSourceOptionsDedupeStrategyProperty {
     */
     readonly type?: string;
 }
-export class SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference extends cdktn.ComplexObject {
+export class DedupeStrategyPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1112,7 +1112,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference ex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourcesDatasetSourceOptionsDedupeStrategyProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DedupeStrategyProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1129,7 +1129,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference ex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesDatasetSourceOptionsDedupeStrategyProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DedupeStrategyProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1149,11 +1149,11 @@ export class SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference ex
     }
 
     // field_priority - computed: true, optional: true, required: false
-    private _fieldPriority = new SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityPropertyOutputReference(this, "field_priority");
+    private _fieldPriority = new FieldPriorityDedupeStrategyConfigurationPropertyOutputReference(this, "field_priority");
     public get fieldPriority() {
         return this._fieldPriority;
     }
-    public putFieldPriority(value: SourcesDatasetSourceOptionsDedupeStrategyFieldPriorityProperty) {
+    public putFieldPriority(value: FieldPriorityDedupeStrategyConfigurationProperty) {
         this._fieldPriority.internalValue = value;
     }
     public resetFieldPriority() {
@@ -1180,7 +1180,7 @@ export class SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference ex
         return this._type;
     }
 }
-export interface SourcesDatasetSourceOptionsProperty {
+export interface DatasetOptionsProperty {
     /**
     * The option to perform deduplication on data records sharing same primary key values.
     *
@@ -1192,7 +1192,7 @@ export interface SourcesDatasetSourceOptionsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#dedupe_strategy CcDataIntegrationFlow#dedupe_strategy}
     */
-    readonly dedupeStrategy?: SourcesDatasetSourceOptionsDedupeStrategyProperty;
+    readonly dedupeStrategy?: DedupeStrategyProperty;
     /**
     * The load type.
     *
@@ -1200,7 +1200,7 @@ export interface SourcesDatasetSourceOptionsProperty {
     */
     readonly loadType?: string;
 }
-export class SourcesDatasetSourceOptionsPropertyOutputReference extends cdktn.ComplexObject {
+export class DatasetOptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1212,7 +1212,7 @@ export class SourcesDatasetSourceOptionsPropertyOutputReference extends cdktn.Co
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourcesDatasetSourceOptionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatasetOptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1233,7 +1233,7 @@ export class SourcesDatasetSourceOptionsPropertyOutputReference extends cdktn.Co
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesDatasetSourceOptionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatasetOptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1271,11 +1271,11 @@ export class SourcesDatasetSourceOptionsPropertyOutputReference extends cdktn.Co
     }
 
     // dedupe_strategy - computed: true, optional: true, required: false
-    private _dedupeStrategy = new SourcesDatasetSourceOptionsDedupeStrategyPropertyOutputReference(this, "dedupe_strategy");
+    private _dedupeStrategy = new DedupeStrategyPropertyOutputReference(this, "dedupe_strategy");
     public get dedupeStrategy() {
         return this._dedupeStrategy;
     }
-    public putDedupeStrategy(value: SourcesDatasetSourceOptionsDedupeStrategyProperty) {
+    public putDedupeStrategy(value: DedupeStrategyProperty) {
         this._dedupeStrategy.internalValue = value;
     }
     public resetDedupeStrategy() {
@@ -1302,7 +1302,7 @@ export class SourcesDatasetSourceOptionsPropertyOutputReference extends cdktn.Co
         return this._loadType;
     }
 }
-export interface DatasetSourceProperty {
+export interface DatasetSourceConfigurationProperty {
     /**
     * The ARN of the dataset.
     *
@@ -1314,9 +1314,9 @@ export interface DatasetSourceProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
-    readonly options?: SourcesDatasetSourceOptionsProperty;
+    readonly options?: DatasetOptionsProperty;
 }
-export class DatasetSourcePropertyOutputReference extends cdktn.ComplexObject {
+export class DatasetSourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1328,7 +1328,7 @@ export class DatasetSourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DatasetSourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatasetSourceConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1345,7 +1345,7 @@ export class DatasetSourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DatasetSourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatasetSourceConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1381,11 +1381,11 @@ export class DatasetSourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // options - computed: true, optional: true, required: false
-    private _options = new SourcesDatasetSourceOptionsPropertyOutputReference(this, "options");
+    private _options = new DatasetOptionsPropertyOutputReference(this, "options");
     public get options() {
         return this._options;
     }
-    public putOptions(value: SourcesDatasetSourceOptionsProperty) {
+    public putOptions(value: DatasetOptionsProperty) {
         this._options.internalValue = value;
     }
     public resetOptions() {
@@ -1396,7 +1396,7 @@ export class DatasetSourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._options.internalValue;
     }
 }
-export interface SourcesS3SourceOptionsProperty {
+export interface S3OptionsProperty {
     /**
     * The file type.
     *
@@ -1404,7 +1404,7 @@ export interface SourcesS3SourceOptionsProperty {
     */
     readonly fileType?: string;
 }
-export class SourcesS3SourceOptionsPropertyOutputReference extends cdktn.ComplexObject {
+export class S3OptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1416,7 +1416,7 @@ export class SourcesS3SourceOptionsPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SourcesS3SourceOptionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3OptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1429,7 +1429,7 @@ export class SourcesS3SourceOptionsPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesS3SourceOptionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3OptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1462,7 +1462,7 @@ export class SourcesS3SourceOptionsPropertyOutputReference extends cdktn.Complex
         return this._fileType;
     }
 }
-export interface S3SourceProperty {
+export interface S3SourceConfigurationProperty {
     /**
     * The S3 bucket name.
     *
@@ -1474,7 +1474,7 @@ export interface S3SourceProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
-    readonly options?: SourcesS3SourceOptionsProperty;
+    readonly options?: S3OptionsProperty;
     /**
     * The S3 prefix.
     *
@@ -1482,7 +1482,7 @@ export interface S3SourceProperty {
     */
     readonly prefix?: string;
 }
-export class S3SourcePropertyOutputReference extends cdktn.ComplexObject {
+export class S3SourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1494,7 +1494,7 @@ export class S3SourcePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): S3SourceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): S3SourceConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1515,7 +1515,7 @@ export class S3SourcePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: S3SourceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: S3SourceConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1553,11 +1553,11 @@ export class S3SourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // options - computed: true, optional: true, required: false
-    private _options = new SourcesS3SourceOptionsPropertyOutputReference(this, "options");
+    private _options = new S3OptionsPropertyOutputReference(this, "options");
     public get options() {
         return this._options;
     }
-    public putOptions(value: SourcesS3SourceOptionsProperty) {
+    public putOptions(value: S3OptionsProperty) {
         this._options.internalValue = value;
     }
     public resetOptions() {
@@ -1584,19 +1584,19 @@ export class S3SourcePropertyOutputReference extends cdktn.ComplexObject {
         return this._prefix;
     }
 }
-export interface SourcesProperty {
+export interface DataIntegrationFlowSourceProperty {
     /**
     * The dataset source configuration parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#dataset_source CcDataIntegrationFlow#dataset_source}
     */
-    readonly datasetSource?: DatasetSourceProperty;
+    readonly datasetSource?: DatasetSourceConfigurationProperty;
     /**
     * The S3 source configuration parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#s3_source CcDataIntegrationFlow#s3_source}
     */
-    readonly s3Source?: S3SourceProperty;
+    readonly s3Source?: S3SourceConfigurationProperty;
     /**
     * The source name that can be used as table alias in SQL transformation query.
     *
@@ -1610,7 +1610,7 @@ export interface SourcesProperty {
     */
     readonly sourceType: string;
 }
-export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
+export class DataIntegrationFlowSourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1624,7 +1624,7 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SourcesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DataIntegrationFlowSourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1649,7 +1649,7 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SourcesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DataIntegrationFlowSourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1673,11 +1673,11 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // dataset_source - computed: true, optional: true, required: false
-    private _datasetSource = new DatasetSourcePropertyOutputReference(this, "dataset_source");
+    private _datasetSource = new DatasetSourceConfigurationPropertyOutputReference(this, "dataset_source");
     public get datasetSource() {
         return this._datasetSource;
     }
-    public putDatasetSource(value: DatasetSourceProperty) {
+    public putDatasetSource(value: DatasetSourceConfigurationProperty) {
         this._datasetSource.internalValue = value;
     }
     public resetDatasetSource() {
@@ -1689,11 +1689,11 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // s3_source - computed: true, optional: true, required: false
-    private _s3Source = new S3SourcePropertyOutputReference(this, "s3_source");
+    private _s3Source = new S3SourceConfigurationPropertyOutputReference(this, "s3_source");
     public get s3Source() {
         return this._s3Source;
     }
-    public putS3Source(value: S3SourceProperty) {
+    public putS3Source(value: S3SourceConfigurationProperty) {
         this._s3Source.internalValue = value;
     }
     public resetS3Source() {
@@ -1731,8 +1731,8 @@ export class SourcesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SourcesPropertyList extends cdktn.ComplexList {
-    public internalValue? : SourcesProperty[] | cdktn.IResolvable
+export class DataIntegrationFlowSourcePropertyList extends cdktn.ComplexList {
+    public internalValue? : DataIntegrationFlowSourceProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1746,11 +1746,11 @@ export class SourcesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SourcesPropertyOutputReference {
-        return new SourcesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): DataIntegrationFlowSourcePropertyOutputReference {
+        return new DataIntegrationFlowSourcePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -1764,7 +1764,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1778,7 +1778,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1795,7 +1795,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1847,8 +1847,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1862,11 +1862,11 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty {
+export interface FieldsProperty {
     /**
     * The name of the deduplication field.
     *
@@ -1880,7 +1880,7 @@ export interface TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProp
     */
     readonly sortOrder?: string;
 }
-export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference extends cdktn.ComplexObject {
+export class FieldsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1894,7 +1894,7 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FieldsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1911,7 +1911,7 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FieldsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1963,8 +1963,8 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty
     }
 }
 
-export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable
+export class FieldsPropertyList extends cdktn.ComplexList {
+    public internalValue? : FieldsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1978,19 +1978,19 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference {
-        return new TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): FieldsPropertyOutputReference {
+        return new FieldsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty {
+export interface FieldPriorityProperty {
     /**
     * The list of field names and their sort order for deduplication.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#fields CcDataIntegrationFlow#fields}
     */
-    readonly fields?: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable;
+    readonly fields?: FieldsProperty[] | cdktn.IResolvable;
 }
-export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyOutputReference extends cdktn.ComplexObject {
+export class FieldPriorityPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2002,7 +2002,7 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyOutput
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): FieldPriorityProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2015,7 +2015,7 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyOutput
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: FieldPriorityProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2033,11 +2033,11 @@ export class TargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyOutput
     }
 
     // fields - computed: true, optional: true, required: false
-    private _fields = new TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsPropertyList(this, "fields", false);
+    private _fields = new FieldsPropertyList(this, "fields", false);
     public get fields() {
         return this._fields;
     }
-    public putFields(value: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityFieldsProperty[] | cdktn.IResolvable) {
+    public putFields(value: FieldsProperty[] | cdktn.IResolvable) {
         this._fields.internalValue = value;
     }
     public resetFields() {
@@ -2054,7 +2054,7 @@ export interface TargetDatasetTargetOptionsDedupeStrategyProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#field_priority CcDataIntegrationFlow#field_priority}
     */
-    readonly fieldPriority?: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty;
+    readonly fieldPriority?: FieldPriorityProperty;
     /**
     * The deduplication strategy type.
     *
@@ -2111,11 +2111,11 @@ export class TargetDatasetTargetOptionsDedupeStrategyPropertyOutputReference ext
     }
 
     // field_priority - computed: true, optional: true, required: false
-    private _fieldPriority = new TargetDatasetTargetOptionsDedupeStrategyFieldPriorityPropertyOutputReference(this, "field_priority");
+    private _fieldPriority = new FieldPriorityPropertyOutputReference(this, "field_priority");
     public get fieldPriority() {
         return this._fieldPriority;
     }
-    public putFieldPriority(value: TargetDatasetTargetOptionsDedupeStrategyFieldPriorityProperty) {
+    public putFieldPriority(value: FieldPriorityProperty) {
         this._fieldPriority.internalValue = value;
     }
     public resetFieldPriority() {
@@ -2142,7 +2142,7 @@ export class TargetDatasetTargetOptionsDedupeStrategyPropertyOutputReference ext
         return this._type;
     }
 }
-export interface TargetDatasetTargetOptionsProperty {
+export interface OptionsProperty {
     /**
     * The option to perform deduplication on data records sharing same primary key values.
     *
@@ -2162,7 +2162,7 @@ export interface TargetDatasetTargetOptionsProperty {
     */
     readonly loadType?: string;
 }
-export class TargetDatasetTargetOptionsPropertyOutputReference extends cdktn.ComplexObject {
+export class OptionsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2174,7 +2174,7 @@ export class TargetDatasetTargetOptionsPropertyOutputReference extends cdktn.Com
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TargetDatasetTargetOptionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OptionsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2195,7 +2195,7 @@ export class TargetDatasetTargetOptionsPropertyOutputReference extends cdktn.Com
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetDatasetTargetOptionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OptionsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2264,7 +2264,7 @@ export class TargetDatasetTargetOptionsPropertyOutputReference extends cdktn.Com
         return this._loadType;
     }
 }
-export interface DatasetTargetProperty {
+export interface DatasetTargetConfigurationProperty {
     /**
     * The dataset ARN.
     *
@@ -2276,9 +2276,9 @@ export interface DatasetTargetProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#options CcDataIntegrationFlow#options}
     */
-    readonly options?: TargetDatasetTargetOptionsProperty;
+    readonly options?: OptionsProperty;
 }
-export class DatasetTargetPropertyOutputReference extends cdktn.ComplexObject {
+export class DatasetTargetConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2290,7 +2290,7 @@ export class DatasetTargetPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DatasetTargetProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DatasetTargetConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2307,7 +2307,7 @@ export class DatasetTargetPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DatasetTargetProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DatasetTargetConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2343,11 +2343,11 @@ export class DatasetTargetPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // options - computed: true, optional: true, required: false
-    private _options = new TargetDatasetTargetOptionsPropertyOutputReference(this, "options");
+    private _options = new OptionsPropertyOutputReference(this, "options");
     public get options() {
         return this._options;
     }
-    public putOptions(value: TargetDatasetTargetOptionsProperty) {
+    public putOptions(value: OptionsProperty) {
         this._options.internalValue = value;
     }
     public resetOptions() {
@@ -2358,13 +2358,13 @@ export class DatasetTargetPropertyOutputReference extends cdktn.ComplexObject {
         return this._options.internalValue;
     }
 }
-export interface TargetProperty {
+export interface DataIntegrationFlowTargetProperty {
     /**
     * The dataset target configuration parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#dataset_target CcDataIntegrationFlow#dataset_target}
     */
-    readonly datasetTarget?: DatasetTargetProperty;
+    readonly datasetTarget?: DatasetTargetConfigurationProperty;
     /**
     * The target type.
     *
@@ -2372,7 +2372,7 @@ export interface TargetProperty {
     */
     readonly targetType: string;
 }
-export class TargetPropertyOutputReference extends cdktn.ComplexObject {
+export class DataIntegrationFlowTargetPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2384,7 +2384,7 @@ export class TargetPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TargetProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DataIntegrationFlowTargetProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2401,7 +2401,7 @@ export class TargetPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TargetProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DataIntegrationFlowTargetProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2421,11 +2421,11 @@ export class TargetPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // dataset_target - computed: true, optional: true, required: false
-    private _datasetTarget = new DatasetTargetPropertyOutputReference(this, "dataset_target");
+    private _datasetTarget = new DatasetTargetConfigurationPropertyOutputReference(this, "dataset_target");
     public get datasetTarget() {
         return this._datasetTarget;
     }
-    public putDatasetTarget(value: DatasetTargetProperty) {
+    public putDatasetTarget(value: DatasetTargetConfigurationProperty) {
         this._datasetTarget.internalValue = value;
     }
     public resetDatasetTarget() {
@@ -2449,7 +2449,7 @@ export class TargetPropertyOutputReference extends cdktn.ComplexObject {
         return this._targetType;
     }
 }
-export interface SqlTransformationProperty {
+export interface SqlTransformationConfigurationProperty {
     /**
     * The transformation SQL query body based on SparkSQL.
     *
@@ -2457,7 +2457,7 @@ export interface SqlTransformationProperty {
     */
     readonly query?: string;
 }
-export class SqlTransformationPropertyOutputReference extends cdktn.ComplexObject {
+export class SqlTransformationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2469,7 +2469,7 @@ export class SqlTransformationPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SqlTransformationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SqlTransformationConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2482,7 +2482,7 @@ export class SqlTransformationPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SqlTransformationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SqlTransformationConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2515,13 +2515,13 @@ export class SqlTransformationPropertyOutputReference extends cdktn.ComplexObjec
         return this._query;
     }
 }
-export interface TransformationProperty {
+export interface DataIntegrationFlowTransformationProperty {
     /**
     * The SQL transformation configuration parameters.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/scn_data_integration_flow#sql_transformation CcDataIntegrationFlow#sql_transformation}
     */
-    readonly sqlTransformation?: SqlTransformationProperty;
+    readonly sqlTransformation?: SqlTransformationConfigurationProperty;
     /**
     * The transformation type.
     *
@@ -2529,7 +2529,7 @@ export interface TransformationProperty {
     */
     readonly transformationType: string;
 }
-export class TransformationPropertyOutputReference extends cdktn.ComplexObject {
+export class DataIntegrationFlowTransformationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2541,7 +2541,7 @@ export class TransformationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): TransformationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DataIntegrationFlowTransformationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2558,7 +2558,7 @@ export class TransformationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TransformationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DataIntegrationFlowTransformationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2578,11 +2578,11 @@ export class TransformationPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // sql_transformation - computed: true, optional: true, required: false
-    private _sqlTransformation = new SqlTransformationPropertyOutputReference(this, "sql_transformation");
+    private _sqlTransformation = new SqlTransformationConfigurationPropertyOutputReference(this, "sql_transformation");
     public get sqlTransformation() {
         return this._sqlTransformation;
     }
-    public putSqlTransformation(value: SqlTransformationProperty) {
+    public putSqlTransformation(value: SqlTransformationConfigurationProperty) {
         this._sqlTransformation.internalValue = value;
     }
     public resetSqlTransformation() {

@@ -413,6 +413,10 @@
        "id": {
         "computed": true,
         "type": "string"
+       },
+       "name": {
+        "computed": true,
+        "type": "string"
        }
       }
      },
@@ -723,6 +727,58 @@
         "type": "string"
        },
        "user_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iotevents_alarm_model": {
+     "block": {
+      "attributes": {
+       "alarm_model_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "alarm_rule": {
+        "nested_type": {
+         "attributes": {
+          "simple_rule": {
+           "computed": true,
+           "nested_type": {
+            "attributes": {
+             "comparison_operator": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "input_property": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             },
+             "threshold": {
+              "computed": true,
+              "optional": true,
+              "type": "string"
+             }
+            },
+            "nesting_mode": "single"
+           },
+           "optional": true
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "required": true
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "role_arn": {
         "required": true,
         "type": "string"
        }

@@ -1186,7 +1186,7 @@ export function ccServiceDeploymentCircuitBreakerPropertyToHclTerraform(struct?:
 }
 
 
-export function ccServiceEarlySuccessCriteriaPropertyToTerraform(struct?: CcService.EarlySuccessCriteriaProperty | cdktn.IResolvable): any {
+export function ccServiceDeploymentEarlySuccessCriteriaPropertyToTerraform(struct?: CcService.DeploymentEarlySuccessCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1199,7 +1199,7 @@ export function ccServiceEarlySuccessCriteriaPropertyToTerraform(struct?: CcServ
 }
 
 
-export function ccServiceEarlySuccessCriteriaPropertyToHclTerraform(struct?: CcService.EarlySuccessCriteriaProperty | cdktn.IResolvable): any {
+export function ccServiceDeploymentEarlySuccessCriteriaPropertyToHclTerraform(struct?: CcService.DeploymentEarlySuccessCriteriaProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1379,7 +1379,7 @@ export function ccServiceDeploymentConfigurationPropertyToTerraform(struct?: CcS
         bake_time_in_minutes: cdktn.numberToTerraform(struct!.bakeTimeInMinutes),
         canary_configuration: ccServiceCanaryConfigurationPropertyToTerraform(struct!.canaryConfiguration),
         deployment_circuit_breaker: ccServiceDeploymentCircuitBreakerPropertyToTerraform(struct!.deploymentCircuitBreaker),
-        early_success_criteria: ccServiceEarlySuccessCriteriaPropertyToTerraform(struct!.earlySuccessCriteria),
+        early_success_criteria: ccServiceDeploymentEarlySuccessCriteriaPropertyToTerraform(struct!.earlySuccessCriteria),
         lifecycle_hooks: cdktn.listMapper(ccServiceDeploymentLifecycleHookPropertyToTerraform, false)(struct!.lifecycleHooks),
         linear_configuration: ccServiceLinearConfigurationPropertyToTerraform(struct!.linearConfiguration),
         maximum_percent: cdktn.numberToTerraform(struct!.maximumPercent),
@@ -1420,10 +1420,10 @@ export function ccServiceDeploymentConfigurationPropertyToHclTerraform(struct?: 
             storageClassType: "DeploymentCircuitBreakerProperty",
         },
         early_success_criteria: {
-            value: ccServiceEarlySuccessCriteriaPropertyToHclTerraform(struct!.earlySuccessCriteria),
+            value: ccServiceDeploymentEarlySuccessCriteriaPropertyToHclTerraform(struct!.earlySuccessCriteria),
             isBlock: true,
             type: "struct",
-            storageClassType: "EarlySuccessCriteriaProperty",
+            storageClassType: "DeploymentEarlySuccessCriteriaProperty",
         },
         lifecycle_hooks: {
             value: cdktn.listMapperHcl(ccServiceDeploymentLifecycleHookPropertyToHclTerraform, false)(struct!.lifecycleHooks),
@@ -2879,7 +2879,7 @@ export function ccServiceServiceVolumeConfigurationPropertyToHclTerraform(struct
 }
 
 
-export function ccServiceVpcLatticeConfigurationsAdvancedConfigurationPropertyToTerraform(struct?: CcService.VpcLatticeConfigurationsAdvancedConfigurationProperty | cdktn.IResolvable): any {
+export function ccServiceVpcLatticeAdvancedConfigurationPropertyToTerraform(struct?: CcService.VpcLatticeAdvancedConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2892,7 +2892,7 @@ export function ccServiceVpcLatticeConfigurationsAdvancedConfigurationPropertyTo
 }
 
 
-export function ccServiceVpcLatticeConfigurationsAdvancedConfigurationPropertyToHclTerraform(struct?: CcService.VpcLatticeConfigurationsAdvancedConfigurationProperty | cdktn.IResolvable): any {
+export function ccServiceVpcLatticeAdvancedConfigurationPropertyToHclTerraform(struct?: CcService.VpcLatticeAdvancedConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -2929,7 +2929,7 @@ export function ccServiceVpcLatticeConfigurationPropertyToTerraform(struct?: CcS
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        advanced_configuration: ccServiceVpcLatticeConfigurationsAdvancedConfigurationPropertyToTerraform(struct!.advancedConfiguration),
+        advanced_configuration: ccServiceVpcLatticeAdvancedConfigurationPropertyToTerraform(struct!.advancedConfiguration),
         port_name: cdktn.stringToTerraform(struct!.portName),
         role_arn: cdktn.stringToTerraform(struct!.roleArn),
         target_group_arn: cdktn.stringToTerraform(struct!.targetGroupArn),
@@ -2944,10 +2944,10 @@ export function ccServiceVpcLatticeConfigurationPropertyToHclTerraform(struct?: 
     }
     const attrs = {
         advanced_configuration: {
-            value: ccServiceVpcLatticeConfigurationsAdvancedConfigurationPropertyToHclTerraform(struct!.advancedConfiguration),
+            value: ccServiceVpcLatticeAdvancedConfigurationPropertyToHclTerraform(struct!.advancedConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "VpcLatticeConfigurationsAdvancedConfigurationProperty",
+            storageClassType: "VpcLatticeAdvancedConfigurationProperty",
         },
         port_name: {
             value: cdktn.stringToHclTerraform(struct!.portName),
@@ -3599,7 +3599,7 @@ export class DeploymentCircuitBreakerPropertyOutputReference extends cdktn.Compl
         return this._thresholdConfiguration.internalValue;
     }
 }
-export interface EarlySuccessCriteriaProperty {
+export interface DeploymentEarlySuccessCriteriaProperty {
     /**
     * Specifies whether to use the early success criteria for the service deployment. When set to ``false``, the deployment uses the default behavior, where Amazon ECS considers the deployment successful when the target service revision fully stabilizes and the previous tasks are removed. The default value is ``false``.
     *  When set to ``true``, Amazon ECS monitors the deployment to meet early success criteria. You must also specify ``healthyPercent`` and ``sourceServiceRevisionCleanup``.
@@ -3623,7 +3623,7 @@ export interface EarlySuccessCriteriaProperty {
     */
     readonly sourceServiceRevisionCleanup?: string;
 }
-export class EarlySuccessCriteriaPropertyOutputReference extends cdktn.ComplexObject {
+export class DeploymentEarlySuccessCriteriaPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3635,7 +3635,7 @@ export class EarlySuccessCriteriaPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EarlySuccessCriteriaProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DeploymentEarlySuccessCriteriaProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3656,7 +3656,7 @@ export class EarlySuccessCriteriaPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EarlySuccessCriteriaProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DeploymentEarlySuccessCriteriaProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4208,7 +4208,7 @@ export interface DeploymentConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ecs_service#early_success_criteria CcService#early_success_criteria}
     */
-    readonly earlySuccessCriteria?: EarlySuccessCriteriaProperty;
+    readonly earlySuccessCriteria?: DeploymentEarlySuccessCriteriaProperty;
     /**
     * An array of deployment lifecycle hook objects to run custom logic or pause the deployment at specific stages of the deployment lifecycle.
     *
@@ -4424,11 +4424,11 @@ export class DeploymentConfigurationPropertyOutputReference extends cdktn.Comple
     }
 
     // early_success_criteria - computed: true, optional: true, required: false
-    private _earlySuccessCriteria = new EarlySuccessCriteriaPropertyOutputReference(this, "early_success_criteria");
+    private _earlySuccessCriteria = new DeploymentEarlySuccessCriteriaPropertyOutputReference(this, "early_success_criteria");
     public get earlySuccessCriteria() {
         return this._earlySuccessCriteria;
     }
-    public putEarlySuccessCriteria(value: EarlySuccessCriteriaProperty) {
+    public putEarlySuccessCriteria(value: DeploymentEarlySuccessCriteriaProperty) {
         this._earlySuccessCriteria.internalValue = value;
     }
     public resetEarlySuccessCriteria() {
@@ -8784,7 +8784,7 @@ export class ServiceVolumeConfigurationPropertyList extends cdktn.ComplexList {
         return new ServiceVolumeConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface VpcLatticeConfigurationsAdvancedConfigurationProperty {
+export interface VpcLatticeAdvancedConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the alternate target group associated with the VPC Lattice Configuration for Amazon ECS blue/green deployments.
     *
@@ -8804,7 +8804,7 @@ export interface VpcLatticeConfigurationsAdvancedConfigurationProperty {
     */
     readonly testListenerRule?: string;
 }
-export class VpcLatticeConfigurationsAdvancedConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class VpcLatticeAdvancedConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -8816,7 +8816,7 @@ export class VpcLatticeConfigurationsAdvancedConfigurationPropertyOutputReferenc
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VpcLatticeConfigurationsAdvancedConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): VpcLatticeAdvancedConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -8837,7 +8837,7 @@ export class VpcLatticeConfigurationsAdvancedConfigurationPropertyOutputReferenc
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VpcLatticeConfigurationsAdvancedConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: VpcLatticeAdvancedConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -8912,7 +8912,7 @@ export interface VpcLatticeConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ecs_service#advanced_configuration CcService#advanced_configuration}
     */
-    readonly advancedConfiguration?: VpcLatticeConfigurationsAdvancedConfigurationProperty;
+    readonly advancedConfiguration?: VpcLatticeAdvancedConfigurationProperty;
     /**
     * The name of the port mapping to register in the VPC Lattice target group. This is the name of the ``portMapping`` you defined in your task definition.
     *
@@ -8995,11 +8995,11 @@ export class VpcLatticeConfigurationPropertyOutputReference extends cdktn.Comple
     }
 
     // advanced_configuration - computed: true, optional: true, required: false
-    private _advancedConfiguration = new VpcLatticeConfigurationsAdvancedConfigurationPropertyOutputReference(this, "advanced_configuration");
+    private _advancedConfiguration = new VpcLatticeAdvancedConfigurationPropertyOutputReference(this, "advanced_configuration");
     public get advancedConfiguration() {
         return this._advancedConfiguration;
     }
-    public putAdvancedConfiguration(value: VpcLatticeConfigurationsAdvancedConfigurationProperty) {
+    public putAdvancedConfiguration(value: VpcLatticeAdvancedConfigurationProperty) {
         this._advancedConfiguration.internalValue = value;
     }
     public resetAdvancedConfiguration() {

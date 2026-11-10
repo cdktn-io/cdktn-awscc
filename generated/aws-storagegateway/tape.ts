@@ -35,7 +35,7 @@ export interface CcTapeProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/storagegateway_tape#tags CcTape#tags}
     */
-    readonly tags?: CcTape.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcTape.TagProperty[] | cdktn.IResolvable;
     /**
     * The barcode that you want to assign to the virtual tape. Barcodes cannot be reused, even after a tape is deleted.
     *
@@ -187,11 +187,11 @@ export class CcTape extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcTape.TagsPropertyList(this, "tags", true);
+    private _tags = new CcTape.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcTape.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcTape.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -277,7 +277,7 @@ export class CcTape extends cdktn.TerraformResource {
             kms_encrypted: cdktn.booleanToTerraform(this._kmsEncrypted),
             kms_key: cdktn.stringToTerraform(this._kmsKey),
             pool_id: cdktn.stringToTerraform(this._poolId),
-            tags: cdktn.listMapper(ccTapeTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccTapeTagPropertyToTerraform, false)(this._tags.internalValue),
             tape_barcode: cdktn.stringToTerraform(this._tapeBarcode),
             tape_size_in_bytes: cdktn.numberToTerraform(this._tapeSizeInBytes),
             worm: cdktn.booleanToTerraform(this._worm),
@@ -311,10 +311,10 @@ export class CcTape extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccTapeTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccTapeTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcTape.TagsPropertyList",
+                storageClassType: "CcTape.TagPropertyList",
             },
             tape_barcode: {
                 value: cdktn.stringToHclTerraform(this._tapeBarcode),
@@ -341,7 +341,7 @@ export class CcTape extends cdktn.TerraformResource {
     }
 }
 
-export function ccTapeTagsPropertyToTerraform(struct?: CcTape.TagsProperty | cdktn.IResolvable): any {
+export function ccTapeTagPropertyToTerraform(struct?: CcTape.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -353,7 +353,7 @@ export function ccTapeTagsPropertyToTerraform(struct?: CcTape.TagsProperty | cdk
 }
 
 
-export function ccTapeTagsPropertyToHclTerraform(struct?: CcTape.TagsProperty | cdktn.IResolvable): any {
+export function ccTapeTagPropertyToHclTerraform(struct?: CcTape.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -379,7 +379,7 @@ export function ccTapeTagsPropertyToHclTerraform(struct?: CcTape.TagsProperty | 
 
 
 export namespace CcTape {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key. Cannot be prefixed with aws:.
     *
@@ -393,7 +393,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -407,7 +407,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -424,7 +424,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -476,8 +476,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -491,8 +491,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

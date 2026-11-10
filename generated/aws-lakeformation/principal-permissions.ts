@@ -265,7 +265,7 @@ export function ccPrincipalPermissionsDataLakePrincipalPropertyToHclTerraform(st
 }
 
 
-export function ccPrincipalPermissionsCatalogPropertyToTerraform(struct?: CcPrincipalPermissions.CatalogProperty | cdktn.IResolvable): any {
+export function ccPrincipalPermissionsCatalogResourcePropertyToTerraform(struct?: CcPrincipalPermissions.CatalogResourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -276,7 +276,7 @@ export function ccPrincipalPermissionsCatalogPropertyToTerraform(struct?: CcPrin
 }
 
 
-export function ccPrincipalPermissionsCatalogPropertyToHclTerraform(struct?: CcPrincipalPermissions.CatalogProperty | cdktn.IResolvable): any {
+export function ccPrincipalPermissionsCatalogResourcePropertyToHclTerraform(struct?: CcPrincipalPermissions.CatalogResourceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -690,7 +690,7 @@ export function ccPrincipalPermissionsResourcePropertyToTerraform(struct?: CcPri
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        catalog: ccPrincipalPermissionsCatalogPropertyToTerraform(struct!.catalog),
+        catalog: ccPrincipalPermissionsCatalogResourcePropertyToTerraform(struct!.catalog),
         data_cells_filter: ccPrincipalPermissionsDataCellsFilterResourcePropertyToTerraform(struct!.dataCellsFilter),
         data_location: ccPrincipalPermissionsDataLocationResourcePropertyToTerraform(struct!.dataLocation),
         database: ccPrincipalPermissionsDatabaseResourcePropertyToTerraform(struct!.database),
@@ -709,10 +709,10 @@ export function ccPrincipalPermissionsResourcePropertyToHclTerraform(struct?: Cc
     }
     const attrs = {
         catalog: {
-            value: ccPrincipalPermissionsCatalogPropertyToHclTerraform(struct!.catalog),
+            value: ccPrincipalPermissionsCatalogResourcePropertyToHclTerraform(struct!.catalog),
             isBlock: true,
             type: "struct",
-            storageClassType: "CatalogProperty",
+            storageClassType: "CatalogResourceProperty",
         },
         data_cells_filter: {
             value: ccPrincipalPermissionsDataCellsFilterResourcePropertyToHclTerraform(struct!.dataCellsFilter),
@@ -830,7 +830,7 @@ export class DataLakePrincipalPropertyOutputReference extends cdktn.ComplexObjec
         return this._dataLakePrincipalIdentifier;
     }
 }
-export interface CatalogProperty {
+export interface CatalogResourceProperty {
     /**
     * An identifier for the catalog resource.
     *
@@ -841,7 +841,7 @@ export interface CatalogProperty {
     */
     readonly id?: string;
 }
-export class CatalogPropertyOutputReference extends cdktn.ComplexObject {
+export class CatalogResourcePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -853,7 +853,7 @@ export class CatalogPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CatalogProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CatalogResourceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -866,7 +866,7 @@ export class CatalogPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CatalogProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CatalogResourceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1998,7 +1998,7 @@ export interface ResourceProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lakeformation_principal_permissions#catalog CcPrincipalPermissions#catalog}
     */
-    readonly catalog?: CatalogProperty;
+    readonly catalog?: CatalogResourceProperty;
     /**
     * A data cell filter.
     *
@@ -2127,11 +2127,11 @@ export class ResourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // catalog - computed: true, optional: true, required: false
-    private _catalog = new CatalogPropertyOutputReference(this, "catalog");
+    private _catalog = new CatalogResourcePropertyOutputReference(this, "catalog");
     public get catalog() {
         return this._catalog;
     }
-    public putCatalog(value: CatalogProperty) {
+    public putCatalog(value: CatalogResourceProperty) {
         this._catalog.internalValue = value;
     }
     public resetCatalog() {

@@ -913,7 +913,7 @@ export function ccRouterOutputRistRouterOutputConfigurationPropertyToHclTerrafor
 }
 
 
-export function ccRouterOutputConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterOutputTlsEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.TlsEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -924,7 +924,7 @@ export function ccRouterOutputConfigurationStandardProtocolConfigurationRtmpPush
 }
 
 
-export function ccRouterOutputConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterOutputTlsEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.TlsEncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -949,7 +949,7 @@ export function ccRouterOutputTlsEncryptionPropertyToTerraform(struct?: CcRouter
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_configuration: ccRouterOutputConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
+        encryption_configuration: ccRouterOutputTlsEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
         encryption_type: cdktn.stringToTerraform(struct!.encryptionType),
     }
 }
@@ -962,10 +962,10 @@ export function ccRouterOutputTlsEncryptionPropertyToHclTerraform(struct?: CcRou
     }
     const attrs = {
         encryption_configuration: {
-            value: ccRouterOutputConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
+            value: ccRouterOutputTlsEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty",
+            storageClassType: "TlsEncryptionConfigurationProperty",
         },
         encryption_type: {
             value: cdktn.stringToHclTerraform(struct!.encryptionType),
@@ -980,7 +980,7 @@ export function ccRouterOutputTlsEncryptionPropertyToHclTerraform(struct?: CcRou
 }
 
 
-export function ccRouterOutputRtmpPushPropertyToTerraform(struct?: CcRouterOutput.RtmpPushProperty | cdktn.IResolvable): any {
+export function ccRouterOutputRtmpPushRouterOutputConfigurationPropertyToTerraform(struct?: CcRouterOutput.RtmpPushRouterOutputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -995,7 +995,7 @@ export function ccRouterOutputRtmpPushPropertyToTerraform(struct?: CcRouterOutpu
 }
 
 
-export function ccRouterOutputRtmpPushPropertyToHclTerraform(struct?: CcRouterOutput.RtmpPushProperty | cdktn.IResolvable): any {
+export function ccRouterOutputRtmpPushRouterOutputConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.RtmpPushRouterOutputConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1244,7 +1244,7 @@ export function ccRouterOutputConfigurationStandardProtocolConfigurationSrtListe
 }
 
 
-export function ccRouterOutputConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEncryptionConfigurationPropertyToTerraform(struct?: CcRouterOutput.EncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1255,7 +1255,7 @@ export function ccRouterOutputConfigurationStandardProtocolConfigurationSrtListe
 }
 
 
-export function ccRouterOutputConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty | cdktn.IResolvable): any {
+export function ccRouterOutputEncryptionConfigurationPropertyToHclTerraform(struct?: CcRouterOutput.EncryptionConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1280,7 +1280,7 @@ export function ccRouterOutputSrtListenerRouterOutputConfigurationPropertyToTerr
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        encryption_configuration: ccRouterOutputConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
+        encryption_configuration: ccRouterOutputEncryptionConfigurationPropertyToTerraform(struct!.encryptionConfiguration),
         minimum_latency_milliseconds: cdktn.numberToTerraform(struct!.minimumLatencyMilliseconds),
         port: cdktn.numberToTerraform(struct!.port),
     }
@@ -1294,10 +1294,10 @@ export function ccRouterOutputSrtListenerRouterOutputConfigurationPropertyToHclT
     }
     const attrs = {
         encryption_configuration: {
-            value: ccRouterOutputConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
+            value: ccRouterOutputEncryptionConfigurationPropertyToHclTerraform(struct!.encryptionConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty",
+            storageClassType: "EncryptionConfigurationProperty",
         },
         minimum_latency_milliseconds: {
             value: cdktn.numberToHclTerraform(struct!.minimumLatencyMilliseconds),
@@ -1325,7 +1325,7 @@ export function ccRouterOutputRouterOutputProtocolConfigurationPropertyToTerrafo
     }
     return {
         rist: ccRouterOutputRistRouterOutputConfigurationPropertyToTerraform(struct!.rist),
-        rtmp_push: ccRouterOutputRtmpPushPropertyToTerraform(struct!.rtmpPush),
+        rtmp_push: ccRouterOutputRtmpPushRouterOutputConfigurationPropertyToTerraform(struct!.rtmpPush),
         rtp: ccRouterOutputRtpRouterOutputConfigurationPropertyToTerraform(struct!.rtp),
         srt_caller: ccRouterOutputSrtCallerRouterOutputConfigurationPropertyToTerraform(struct!.srtCaller),
         srt_listener: ccRouterOutputSrtListenerRouterOutputConfigurationPropertyToTerraform(struct!.srtListener),
@@ -1346,10 +1346,10 @@ export function ccRouterOutputRouterOutputProtocolConfigurationPropertyToHclTerr
             storageClassType: "RistRouterOutputConfigurationProperty",
         },
         rtmp_push: {
-            value: ccRouterOutputRtmpPushPropertyToHclTerraform(struct!.rtmpPush),
+            value: ccRouterOutputRtmpPushRouterOutputConfigurationPropertyToHclTerraform(struct!.rtmpPush),
             isBlock: true,
             type: "struct",
-            storageClassType: "RtmpPushProperty",
+            storageClassType: "RtmpPushRouterOutputConfigurationProperty",
         },
         rtp: {
             value: ccRouterOutputRtpRouterOutputConfigurationPropertyToHclTerraform(struct!.rtp),
@@ -2879,7 +2879,7 @@ export class RistRouterOutputConfigurationPropertyOutputReference extends cdktn.
         return this._destinationPort;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty {
+export interface TlsEncryptionConfigurationProperty {
     /**
     * The TLS encryption configuration for destinations that present a certificate from a publicly trusted certificate authority. This type does not require any additional settings.
     *
@@ -2887,7 +2887,7 @@ export interface ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryption
     */
     readonly public?: string;
 }
-export class ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class TlsEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2899,7 +2899,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncr
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TlsEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2912,7 +2912,7 @@ export class ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncr
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TlsEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2951,7 +2951,7 @@ export interface TlsEncryptionProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_router_output#encryption_configuration CcRouterOutput#encryption_configuration}
     */
-    readonly encryptionConfiguration?: ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty;
+    readonly encryptionConfiguration?: TlsEncryptionConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_router_output#encryption_type CcRouterOutput#encryption_type}
     */
@@ -3006,11 +3006,11 @@ export class TlsEncryptionPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // encryption_configuration - computed: true, optional: true, required: false
-    private _encryptionConfiguration = new ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
+    private _encryptionConfiguration = new TlsEncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
     public get encryptionConfiguration() {
         return this._encryptionConfiguration;
     }
-    public putEncryptionConfiguration(value: ConfigurationStandardProtocolConfigurationRtmpPushTlsEncryptionEncryptionConfigurationProperty) {
+    public putEncryptionConfiguration(value: TlsEncryptionConfigurationProperty) {
         this._encryptionConfiguration.internalValue = value;
     }
     public resetEncryptionConfiguration() {
@@ -3037,7 +3037,7 @@ export class TlsEncryptionPropertyOutputReference extends cdktn.ComplexObject {
         return this._encryptionType;
     }
 }
-export interface RtmpPushProperty {
+export interface RtmpPushRouterOutputConfigurationProperty {
     /**
     * The name of the RTMP application on the destination server. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://destinationAddress/applicationName/streamName.
     *
@@ -3069,7 +3069,7 @@ export interface RtmpPushProperty {
     */
     readonly tlsEncryption?: TlsEncryptionProperty;
 }
-export class RtmpPushPropertyOutputReference extends cdktn.ComplexObject {
+export class RtmpPushRouterOutputConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3081,7 +3081,7 @@ export class RtmpPushPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): RtmpPushProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RtmpPushRouterOutputConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3110,7 +3110,7 @@ export class RtmpPushPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: RtmpPushProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RtmpPushRouterOutputConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3767,7 +3767,7 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConf
         return this._secretArn;
     }
 }
-export interface ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty {
+export interface EncryptionConfigurationProperty {
     /**
     * The configuration settings for transit encryption using Secrets Manager, including the secret ARN and role ARN.
     *
@@ -3775,7 +3775,7 @@ export interface ConfigurationStandardProtocolConfigurationSrtListenerEncryption
     */
     readonly encryptionKey?: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationEncryptionKeyProperty;
 }
-export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class EncryptionConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3787,7 +3787,7 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConf
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EncryptionConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3800,7 +3800,7 @@ export class ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConf
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EncryptionConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3839,7 +3839,7 @@ export interface SrtListenerRouterOutputConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_router_output#encryption_configuration CcRouterOutput#encryption_configuration}
     */
-    readonly encryptionConfiguration?: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty;
+    readonly encryptionConfiguration?: EncryptionConfigurationProperty;
     /**
     * The minimum latency in milliseconds for the SRT protocol in listener mode.
     *
@@ -3908,11 +3908,11 @@ export class SrtListenerRouterOutputConfigurationPropertyOutputReference extends
     }
 
     // encryption_configuration - computed: true, optional: true, required: false
-    private _encryptionConfiguration = new ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
+    private _encryptionConfiguration = new EncryptionConfigurationPropertyOutputReference(this, "encryption_configuration");
     public get encryptionConfiguration() {
         return this._encryptionConfiguration;
     }
-    public putEncryptionConfiguration(value: ConfigurationStandardProtocolConfigurationSrtListenerEncryptionConfigurationProperty) {
+    public putEncryptionConfiguration(value: EncryptionConfigurationProperty) {
         this._encryptionConfiguration.internalValue = value;
     }
     public resetEncryptionConfiguration() {
@@ -3967,7 +3967,7 @@ export interface RouterOutputProtocolConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_router_output#rtmp_push CcRouterOutput#rtmp_push}
     */
-    readonly rtmpPush?: RtmpPushProperty;
+    readonly rtmpPush?: RtmpPushRouterOutputConfigurationProperty;
     /**
     * The configuration settings for a router output using the RTP (Real-Time Transport Protocol) protocol, including the destination address and port, and forward error correction state.
     *
@@ -4070,11 +4070,11 @@ export class RouterOutputProtocolConfigurationPropertyOutputReference extends cd
     }
 
     // rtmp_push - computed: true, optional: true, required: false
-    private _rtmpPush = new RtmpPushPropertyOutputReference(this, "rtmp_push");
+    private _rtmpPush = new RtmpPushRouterOutputConfigurationPropertyOutputReference(this, "rtmp_push");
     public get rtmpPush() {
         return this._rtmpPush;
     }
-    public putRtmpPush(value: RtmpPushProperty) {
+    public putRtmpPush(value: RtmpPushRouterOutputConfigurationProperty) {
         this._rtmpPush.internalValue = value;
     }
     public resetRtmpPush() {

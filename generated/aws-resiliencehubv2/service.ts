@@ -755,7 +755,7 @@ export function ccServiceEffectivePolicyValuesPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccServiceMatchExpressionsPropertyToTerraform(struct?: CcService.MatchExpressionsProperty | cdktn.IResolvable): any {
+export function ccServiceEksLabelSelectorRequirementPropertyToTerraform(struct?: CcService.EksLabelSelectorRequirementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -768,7 +768,7 @@ export function ccServiceMatchExpressionsPropertyToTerraform(struct?: CcService.
 }
 
 
-export function ccServiceMatchExpressionsPropertyToHclTerraform(struct?: CcService.MatchExpressionsProperty | cdktn.IResolvable): any {
+export function ccServiceEksLabelSelectorRequirementPropertyToHclTerraform(struct?: CcService.EksLabelSelectorRequirementProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -799,29 +799,29 @@ export function ccServiceMatchExpressionsPropertyToHclTerraform(struct?: CcServi
 }
 
 
-export function ccServiceLabelSelectorPropertyToTerraform(struct?: CcService.LabelSelectorProperty | cdktn.IResolvable): any {
+export function ccServiceEksLabelSelectorPropertyToTerraform(struct?: CcService.EksLabelSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        match_expressions: cdktn.listMapper(ccServiceMatchExpressionsPropertyToTerraform, false)(struct!.matchExpressions),
+        match_expressions: cdktn.listMapper(ccServiceEksLabelSelectorRequirementPropertyToTerraform, false)(struct!.matchExpressions),
         match_labels: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.matchLabels),
     }
 }
 
 
-export function ccServiceLabelSelectorPropertyToHclTerraform(struct?: CcService.LabelSelectorProperty | cdktn.IResolvable): any {
+export function ccServiceEksLabelSelectorPropertyToHclTerraform(struct?: CcService.EksLabelSelectorProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         match_expressions: {
-            value: cdktn.listMapperHcl(ccServiceMatchExpressionsPropertyToHclTerraform, false)(struct!.matchExpressions),
+            value: cdktn.listMapperHcl(ccServiceEksLabelSelectorRequirementPropertyToHclTerraform, false)(struct!.matchExpressions),
             isBlock: true,
             type: "list",
-            storageClassType: "MatchExpressionsPropertyList",
+            storageClassType: "EksLabelSelectorRequirementPropertyList",
         },
         match_labels: {
             value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.matchLabels),
@@ -843,7 +843,7 @@ export function ccServiceEksSourcePropertyToTerraform(struct?: CcService.EksSour
     }
     return {
         cluster_arn: cdktn.stringToTerraform(struct!.clusterArn),
-        label_selector: ccServiceLabelSelectorPropertyToTerraform(struct!.labelSelector),
+        label_selector: ccServiceEksLabelSelectorPropertyToTerraform(struct!.labelSelector),
         namespaces: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.namespaces),
     }
 }
@@ -862,10 +862,10 @@ export function ccServiceEksSourcePropertyToHclTerraform(struct?: CcService.EksS
             storageClassType: "string",
         },
         label_selector: {
-            value: ccServiceLabelSelectorPropertyToHclTerraform(struct!.labelSelector),
+            value: ccServiceEksLabelSelectorPropertyToHclTerraform(struct!.labelSelector),
             isBlock: true,
             type: "struct",
-            storageClassType: "LabelSelectorProperty",
+            storageClassType: "EksLabelSelectorProperty",
         },
         namespaces: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.namespaces),
@@ -1820,7 +1820,7 @@ export class EffectivePolicyValuesPropertyOutputReference extends cdktn.ComplexO
         return this._multiRegionRto;
     }
 }
-export interface MatchExpressionsProperty {
+export interface EksLabelSelectorRequirementProperty {
     /**
     * Label key the requirement applies to.
     *
@@ -1840,7 +1840,7 @@ export interface MatchExpressionsProperty {
     */
     readonly values?: string[];
 }
-export class MatchExpressionsPropertyOutputReference extends cdktn.ComplexObject {
+export class EksLabelSelectorRequirementPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1854,7 +1854,7 @@ export class MatchExpressionsPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MatchExpressionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksLabelSelectorRequirementProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1875,7 +1875,7 @@ export class MatchExpressionsPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MatchExpressionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksLabelSelectorRequirementProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1945,8 +1945,8 @@ export class MatchExpressionsPropertyOutputReference extends cdktn.ComplexObject
     }
 }
 
-export class MatchExpressionsPropertyList extends cdktn.ComplexList {
-    public internalValue? : MatchExpressionsProperty[] | cdktn.IResolvable
+export class EksLabelSelectorRequirementPropertyList extends cdktn.ComplexList {
+    public internalValue? : EksLabelSelectorRequirementProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1960,17 +1960,17 @@ export class MatchExpressionsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MatchExpressionsPropertyOutputReference {
-        return new MatchExpressionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EksLabelSelectorRequirementPropertyOutputReference {
+        return new EksLabelSelectorRequirementPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface LabelSelectorProperty {
+export interface EksLabelSelectorProperty {
     /**
     * Label selector requirements an object must satisfy to be discovered. Up to 20 requirements, all of which must match.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/resiliencehubv2_service#match_expressions CcService#match_expressions}
     */
-    readonly matchExpressions?: MatchExpressionsProperty[] | cdktn.IResolvable;
+    readonly matchExpressions?: EksLabelSelectorRequirementProperty[] | cdktn.IResolvable;
     /**
     * Label key/value pairs an object must carry to be discovered. Up to 20 pairs.
     *
@@ -1978,7 +1978,7 @@ export interface LabelSelectorProperty {
     */
     readonly matchLabels?: { [key: string]: string };
 }
-export class LabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
+export class EksLabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1990,7 +1990,7 @@ export class LabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): LabelSelectorProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EksLabelSelectorProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2007,7 +2007,7 @@ export class LabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: LabelSelectorProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EksLabelSelectorProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2027,11 +2027,11 @@ export class LabelSelectorPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // match_expressions - computed: true, optional: true, required: false
-    private _matchExpressions = new MatchExpressionsPropertyList(this, "match_expressions", false);
+    private _matchExpressions = new EksLabelSelectorRequirementPropertyList(this, "match_expressions", false);
     public get matchExpressions() {
         return this._matchExpressions;
     }
-    public putMatchExpressions(value: MatchExpressionsProperty[] | cdktn.IResolvable) {
+    public putMatchExpressions(value: EksLabelSelectorRequirementProperty[] | cdktn.IResolvable) {
         this._matchExpressions.internalValue = value;
     }
     public resetMatchExpressions() {
@@ -2070,7 +2070,7 @@ export interface EksSourceProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/resiliencehubv2_service#label_selector CcService#label_selector}
     */
-    readonly labelSelector?: LabelSelectorProperty;
+    readonly labelSelector?: EksLabelSelectorProperty;
     /**
     * EKS namespaces.
     *
@@ -2149,11 +2149,11 @@ export class EksSourcePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // label_selector - computed: true, optional: true, required: false
-    private _labelSelector = new LabelSelectorPropertyOutputReference(this, "label_selector");
+    private _labelSelector = new EksLabelSelectorPropertyOutputReference(this, "label_selector");
     public get labelSelector() {
         return this._labelSelector;
     }
-    public putLabelSelector(value: LabelSelectorProperty) {
+    public putLabelSelector(value: EksLabelSelectorProperty) {
         this._labelSelector.internalValue = value;
     }
     public resetLabelSelector() {

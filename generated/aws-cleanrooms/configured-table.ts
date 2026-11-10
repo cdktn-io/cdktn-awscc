@@ -471,7 +471,7 @@ export function ccConfiguredTableAnalysisRuleAggregationPropertyToHclTerraform(s
 }
 
 
-export function ccConfiguredTableOutputColumnThresholdsPropertyToTerraform(struct?: CcConfiguredTable.OutputColumnThresholdsProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableOutputColumnThresholdPropertyToTerraform(struct?: CcConfiguredTable.OutputColumnThresholdProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -483,7 +483,7 @@ export function ccConfiguredTableOutputColumnThresholdsPropertyToTerraform(struc
 }
 
 
-export function ccConfiguredTableOutputColumnThresholdsPropertyToHclTerraform(struct?: CcConfiguredTable.OutputColumnThresholdsProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableOutputColumnThresholdPropertyToHclTerraform(struct?: CcConfiguredTable.OutputColumnThresholdProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -508,7 +508,7 @@ export function ccConfiguredTableOutputColumnThresholdsPropertyToHclTerraform(st
 }
 
 
-export function ccConfiguredTableAggregationThresholdsPropertyToTerraform(struct?: CcConfiguredTable.AggregationThresholdsProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableAggregationThresholdPropertyToTerraform(struct?: CcConfiguredTable.AggregationThresholdProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -517,13 +517,13 @@ export function ccConfiguredTableAggregationThresholdsPropertyToTerraform(struct
         allowed_aggregate_expression_type: cdktn.stringToTerraform(struct!.allowedAggregateExpressionType),
         identity_columns: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.identityColumns),
         minimum_identity_count: cdktn.numberToTerraform(struct!.minimumIdentityCount),
-        output_column_thresholds: cdktn.listMapper(ccConfiguredTableOutputColumnThresholdsPropertyToTerraform, false)(struct!.outputColumnThresholds),
+        output_column_thresholds: cdktn.listMapper(ccConfiguredTableOutputColumnThresholdPropertyToTerraform, false)(struct!.outputColumnThresholds),
         type: cdktn.stringToTerraform(struct!.type),
     }
 }
 
 
-export function ccConfiguredTableAggregationThresholdsPropertyToHclTerraform(struct?: CcConfiguredTable.AggregationThresholdsProperty | cdktn.IResolvable): any {
+export function ccConfiguredTableAggregationThresholdPropertyToHclTerraform(struct?: CcConfiguredTable.AggregationThresholdProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -548,10 +548,10 @@ export function ccConfiguredTableAggregationThresholdsPropertyToHclTerraform(str
             storageClassType: "number",
         },
         output_column_thresholds: {
-            value: cdktn.listMapperHcl(ccConfiguredTableOutputColumnThresholdsPropertyToHclTerraform, false)(struct!.outputColumnThresholds),
+            value: cdktn.listMapperHcl(ccConfiguredTableOutputColumnThresholdPropertyToHclTerraform, false)(struct!.outputColumnThresholds),
             isBlock: true,
             type: "list",
-            storageClassType: "OutputColumnThresholdsPropertyList",
+            storageClassType: "OutputColumnThresholdPropertyList",
         },
         type: {
             value: cdktn.stringToHclTerraform(struct!.type),
@@ -670,7 +670,7 @@ export function ccConfiguredTableAnalysisRuleCustomPropertyToTerraform(struct?: 
     }
     return {
         additional_analyses: cdktn.stringToTerraform(struct!.additionalAnalyses),
-        aggregation_thresholds: cdktn.listMapper(ccConfiguredTableAggregationThresholdsPropertyToTerraform, false)(struct!.aggregationThresholds),
+        aggregation_thresholds: cdktn.listMapper(ccConfiguredTableAggregationThresholdPropertyToTerraform, false)(struct!.aggregationThresholds),
         allowed_analyses: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedAnalyses),
         allowed_analysis_providers: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedAnalysisProviders),
         comparison_controls: ccConfiguredTableComparisonControlsPropertyToTerraform(struct!.comparisonControls),
@@ -693,10 +693,10 @@ export function ccConfiguredTableAnalysisRuleCustomPropertyToHclTerraform(struct
             storageClassType: "string",
         },
         aggregation_thresholds: {
-            value: cdktn.listMapperHcl(ccConfiguredTableAggregationThresholdsPropertyToHclTerraform, false)(struct!.aggregationThresholds),
+            value: cdktn.listMapperHcl(ccConfiguredTableAggregationThresholdPropertyToHclTerraform, false)(struct!.aggregationThresholds),
             isBlock: true,
             type: "list",
-            storageClassType: "AggregationThresholdsPropertyList",
+            storageClassType: "AggregationThresholdPropertyList",
         },
         allowed_analyses: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.allowedAnalyses),
@@ -1841,7 +1841,7 @@ export class AnalysisRuleAggregationPropertyOutputReference extends cdktn.Comple
         return this._scalarFunctions;
     }
 }
-export interface OutputColumnThresholdsProperty {
+export interface OutputColumnThresholdProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#minimum_identity_count CcConfiguredTable#minimum_identity_count}
     */
@@ -1851,7 +1851,7 @@ export interface OutputColumnThresholdsProperty {
     */
     readonly outputColumnName?: string;
 }
-export class OutputColumnThresholdsPropertyOutputReference extends cdktn.ComplexObject {
+export class OutputColumnThresholdPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1865,7 +1865,7 @@ export class OutputColumnThresholdsPropertyOutputReference extends cdktn.Complex
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): OutputColumnThresholdsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): OutputColumnThresholdProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1882,7 +1882,7 @@ export class OutputColumnThresholdsPropertyOutputReference extends cdktn.Complex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: OutputColumnThresholdsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: OutputColumnThresholdProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1934,8 +1934,8 @@ export class OutputColumnThresholdsPropertyOutputReference extends cdktn.Complex
     }
 }
 
-export class OutputColumnThresholdsPropertyList extends cdktn.ComplexList {
-    public internalValue? : OutputColumnThresholdsProperty[] | cdktn.IResolvable
+export class OutputColumnThresholdPropertyList extends cdktn.ComplexList {
+    public internalValue? : OutputColumnThresholdProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1949,11 +1949,11 @@ export class OutputColumnThresholdsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): OutputColumnThresholdsPropertyOutputReference {
-        return new OutputColumnThresholdsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): OutputColumnThresholdPropertyOutputReference {
+        return new OutputColumnThresholdPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface AggregationThresholdsProperty {
+export interface AggregationThresholdProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#allowed_aggregate_expression_type CcConfiguredTable#allowed_aggregate_expression_type}
     */
@@ -1969,13 +1969,13 @@ export interface AggregationThresholdsProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#output_column_thresholds CcConfiguredTable#output_column_thresholds}
     */
-    readonly outputColumnThresholds?: OutputColumnThresholdsProperty[] | cdktn.IResolvable;
+    readonly outputColumnThresholds?: OutputColumnThresholdProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#type CcConfiguredTable#type}
     */
     readonly type?: string;
 }
-export class AggregationThresholdsPropertyOutputReference extends cdktn.ComplexObject {
+export class AggregationThresholdPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1989,7 +1989,7 @@ export class AggregationThresholdsPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AggregationThresholdsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AggregationThresholdProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2018,7 +2018,7 @@ export class AggregationThresholdsPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AggregationThresholdsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AggregationThresholdProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2092,11 +2092,11 @@ export class AggregationThresholdsPropertyOutputReference extends cdktn.ComplexO
     }
 
     // output_column_thresholds - computed: true, optional: true, required: false
-    private _outputColumnThresholds = new OutputColumnThresholdsPropertyList(this, "output_column_thresholds", false);
+    private _outputColumnThresholds = new OutputColumnThresholdPropertyList(this, "output_column_thresholds", false);
     public get outputColumnThresholds() {
         return this._outputColumnThresholds;
     }
-    public putOutputColumnThresholds(value: OutputColumnThresholdsProperty[] | cdktn.IResolvable) {
+    public putOutputColumnThresholds(value: OutputColumnThresholdProperty[] | cdktn.IResolvable) {
         this._outputColumnThresholds.internalValue = value;
     }
     public resetOutputColumnThresholds() {
@@ -2124,8 +2124,8 @@ export class AggregationThresholdsPropertyOutputReference extends cdktn.ComplexO
     }
 }
 
-export class AggregationThresholdsPropertyList extends cdktn.ComplexList {
-    public internalValue? : AggregationThresholdsProperty[] | cdktn.IResolvable
+export class AggregationThresholdPropertyList extends cdktn.ComplexList {
+    public internalValue? : AggregationThresholdProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2139,8 +2139,8 @@ export class AggregationThresholdsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AggregationThresholdsPropertyOutputReference {
-        return new AggregationThresholdsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AggregationThresholdPropertyOutputReference {
+        return new AggregationThresholdPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface ComparisonControlsProperty {
@@ -2391,7 +2391,7 @@ export interface AnalysisRuleCustomProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#aggregation_thresholds CcConfiguredTable#aggregation_thresholds}
     */
-    readonly aggregationThresholds?: AggregationThresholdsProperty[] | cdktn.IResolvable;
+    readonly aggregationThresholds?: AggregationThresholdProperty[] | cdktn.IResolvable;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#allowed_analyses CcConfiguredTable#allowed_analyses}
     */
@@ -2508,11 +2508,11 @@ export class AnalysisRuleCustomPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // aggregation_thresholds - computed: true, optional: true, required: false
-    private _aggregationThresholds = new AggregationThresholdsPropertyList(this, "aggregation_thresholds", false);
+    private _aggregationThresholds = new AggregationThresholdPropertyList(this, "aggregation_thresholds", false);
     public get aggregationThresholds() {
         return this._aggregationThresholds;
     }
-    public putAggregationThresholds(value: AggregationThresholdsProperty[] | cdktn.IResolvable) {
+    public putAggregationThresholds(value: AggregationThresholdProperty[] | cdktn.IResolvable) {
         this._aggregationThresholds.internalValue = value;
     }
     public resetAggregationThresholds() {

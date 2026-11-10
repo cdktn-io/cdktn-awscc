@@ -35,7 +35,7 @@ export interface CcSubnetCidrReservationProps extends cdktn.TerraformMetaArgumen
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_subnet_cidr_reservation#tags CcSubnetCidrReservation#tags}
     */
-    readonly tags?: CcSubnetCidrReservation.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSubnetCidrReservation.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -175,11 +175,11 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSubnetCidrReservation.TagsPropertyList(this, "tags", false);
+    private _tags = new CcSubnetCidrReservation.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSubnetCidrReservation.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSubnetCidrReservation.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -200,7 +200,7 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             reservation_type: cdktn.stringToTerraform(this._reservationType),
             subnet_id: cdktn.stringToTerraform(this._subnetId),
-            tags: cdktn.listMapper(ccSubnetCidrReservationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSubnetCidrReservationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -231,10 +231,10 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSubnetCidrReservationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSubnetCidrReservationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcSubnetCidrReservation.TagsPropertyList",
+                storageClassType: "CcSubnetCidrReservation.TagPropertyList",
             },
         };
 
@@ -243,7 +243,7 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
     }
 }
 
-export function ccSubnetCidrReservationTagsPropertyToTerraform(struct?: CcSubnetCidrReservation.TagsProperty | cdktn.IResolvable): any {
+export function ccSubnetCidrReservationTagPropertyToTerraform(struct?: CcSubnetCidrReservation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -255,7 +255,7 @@ export function ccSubnetCidrReservationTagsPropertyToTerraform(struct?: CcSubnet
 }
 
 
-export function ccSubnetCidrReservationTagsPropertyToHclTerraform(struct?: CcSubnetCidrReservation.TagsProperty | cdktn.IResolvable): any {
+export function ccSubnetCidrReservationTagPropertyToHclTerraform(struct?: CcSubnetCidrReservation.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -281,7 +281,7 @@ export function ccSubnetCidrReservationTagsPropertyToHclTerraform(struct?: CcSub
 
 
 export namespace CcSubnetCidrReservation {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the tag. Amazon EC2 reserves keys beginning with 'aws:' for internal use and rejects them for this resource. Amazon EC2 accepts a maximum of 128 Unicode characters.
     *
@@ -295,7 +295,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -309,7 +309,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -326,7 +326,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -378,8 +378,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -393,8 +393,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

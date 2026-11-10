@@ -11,7 +11,7 @@ export interface CcAdConfigurationProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ivs_ad_configuration#media_tailor_playback_configurations CcAdConfiguration#media_tailor_playback_configurations}
     */
-    readonly mediaTailorPlaybackConfigurations: CcAdConfiguration.MediaTailorPlaybackConfigurationsProperty[] | cdktn.IResolvable;
+    readonly mediaTailorPlaybackConfigurations: CcAdConfiguration.MediaTailorPlaybackConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Ad configuration name. The value does not need to be unique.
     *
@@ -29,7 +29,7 @@ export interface CcAdConfigurationProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ivs_ad_configuration#tags CcAdConfiguration#tags}
     */
-    readonly tags?: CcAdConfiguration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcAdConfiguration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -103,11 +103,11 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
     }
 
     // media_tailor_playback_configurations - computed: false, optional: false, required: true
-    private _mediaTailorPlaybackConfigurations = new CcAdConfiguration.MediaTailorPlaybackConfigurationsPropertyList(this, "media_tailor_playback_configurations", false);
+    private _mediaTailorPlaybackConfigurations = new CcAdConfiguration.MediaTailorPlaybackConfigurationPropertyList(this, "media_tailor_playback_configurations", false);
     public get mediaTailorPlaybackConfigurations() {
         return this._mediaTailorPlaybackConfigurations;
     }
-    public putMediaTailorPlaybackConfigurations(value: CcAdConfiguration.MediaTailorPlaybackConfigurationsProperty[] | cdktn.IResolvable) {
+    public putMediaTailorPlaybackConfigurations(value: CcAdConfiguration.MediaTailorPlaybackConfigurationProperty[] | cdktn.IResolvable) {
         this._mediaTailorPlaybackConfigurations.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -148,11 +148,11 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcAdConfiguration.TagsPropertyList(this, "tags", true);
+    private _tags = new CcAdConfiguration.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcAdConfiguration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcAdConfiguration.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -169,20 +169,20 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            media_tailor_playback_configurations: cdktn.listMapper(ccAdConfigurationMediaTailorPlaybackConfigurationsPropertyToTerraform, false)(this._mediaTailorPlaybackConfigurations.internalValue),
+            media_tailor_playback_configurations: cdktn.listMapper(ccAdConfigurationMediaTailorPlaybackConfigurationPropertyToTerraform, false)(this._mediaTailorPlaybackConfigurations.internalValue),
             name: cdktn.stringToTerraform(this._name),
             post_roll_configuration: ccAdConfigurationPostRollConfigurationPropertyToTerraform(this._postRollConfiguration.internalValue),
-            tags: cdktn.listMapper(ccAdConfigurationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccAdConfigurationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             media_tailor_playback_configurations: {
-                value: cdktn.listMapperHcl(ccAdConfigurationMediaTailorPlaybackConfigurationsPropertyToHclTerraform, false)(this._mediaTailorPlaybackConfigurations.internalValue),
+                value: cdktn.listMapperHcl(ccAdConfigurationMediaTailorPlaybackConfigurationPropertyToHclTerraform, false)(this._mediaTailorPlaybackConfigurations.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcAdConfiguration.MediaTailorPlaybackConfigurationsPropertyList",
+                storageClassType: "CcAdConfiguration.MediaTailorPlaybackConfigurationPropertyList",
             },
             name: {
                 value: cdktn.stringToHclTerraform(this._name),
@@ -197,10 +197,10 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
                 storageClassType: "CcAdConfiguration.PostRollConfigurationProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccAdConfigurationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccAdConfigurationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcAdConfiguration.TagsPropertyList",
+                storageClassType: "CcAdConfiguration.TagPropertyList",
             },
         };
 
@@ -209,7 +209,7 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
     }
 }
 
-export function ccAdConfigurationMediaTailorPlaybackConfigurationsPropertyToTerraform(struct?: CcAdConfiguration.MediaTailorPlaybackConfigurationsProperty | cdktn.IResolvable): any {
+export function ccAdConfigurationMediaTailorPlaybackConfigurationPropertyToTerraform(struct?: CcAdConfiguration.MediaTailorPlaybackConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -220,7 +220,7 @@ export function ccAdConfigurationMediaTailorPlaybackConfigurationsPropertyToTerr
 }
 
 
-export function ccAdConfigurationMediaTailorPlaybackConfigurationsPropertyToHclTerraform(struct?: CcAdConfiguration.MediaTailorPlaybackConfigurationsProperty | cdktn.IResolvable): any {
+export function ccAdConfigurationMediaTailorPlaybackConfigurationPropertyToHclTerraform(struct?: CcAdConfiguration.MediaTailorPlaybackConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -276,7 +276,7 @@ export function ccAdConfigurationPostRollConfigurationPropertyToHclTerraform(str
 }
 
 
-export function ccAdConfigurationTagsPropertyToTerraform(struct?: CcAdConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccAdConfigurationTagPropertyToTerraform(struct?: CcAdConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -288,7 +288,7 @@ export function ccAdConfigurationTagsPropertyToTerraform(struct?: CcAdConfigurat
 }
 
 
-export function ccAdConfigurationTagsPropertyToHclTerraform(struct?: CcAdConfiguration.TagsProperty | cdktn.IResolvable): any {
+export function ccAdConfigurationTagPropertyToHclTerraform(struct?: CcAdConfiguration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -314,7 +314,7 @@ export function ccAdConfigurationTagsPropertyToHclTerraform(struct?: CcAdConfigu
 
 
 export namespace CcAdConfiguration {
-export interface MediaTailorPlaybackConfigurationsProperty {
+export interface MediaTailorPlaybackConfigurationProperty {
     /**
     * ARN of the customer-created EMT PlaybackConfiguration resource in the same region and account.
     *
@@ -322,7 +322,7 @@ export interface MediaTailorPlaybackConfigurationsProperty {
     */
     readonly playbackConfigurationArn?: string;
 }
-export class MediaTailorPlaybackConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class MediaTailorPlaybackConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -336,7 +336,7 @@ export class MediaTailorPlaybackConfigurationsPropertyOutputReference extends cd
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): MediaTailorPlaybackConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MediaTailorPlaybackConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -349,7 +349,7 @@ export class MediaTailorPlaybackConfigurationsPropertyOutputReference extends cd
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MediaTailorPlaybackConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MediaTailorPlaybackConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -383,8 +383,8 @@ export class MediaTailorPlaybackConfigurationsPropertyOutputReference extends cd
     }
 }
 
-export class MediaTailorPlaybackConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : MediaTailorPlaybackConfigurationsProperty[] | cdktn.IResolvable
+export class MediaTailorPlaybackConfigurationPropertyList extends cdktn.ComplexList {
+    public internalValue? : MediaTailorPlaybackConfigurationProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -398,8 +398,8 @@ export class MediaTailorPlaybackConfigurationsPropertyList extends cdktn.Complex
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): MediaTailorPlaybackConfigurationsPropertyOutputReference {
-        return new MediaTailorPlaybackConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MediaTailorPlaybackConfigurationPropertyOutputReference {
+        return new MediaTailorPlaybackConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface PostRollConfigurationProperty {
@@ -496,7 +496,7 @@ export class PostRollConfigurationPropertyOutputReference extends cdktn.ComplexO
         return this._enabled;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -510,7 +510,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -524,7 +524,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -541,7 +541,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -593,8 +593,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -608,8 +608,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

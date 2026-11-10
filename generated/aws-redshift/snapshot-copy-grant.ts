@@ -23,7 +23,7 @@ export interface CcSnapshotCopyGrantProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#tags CcSnapshotCopyGrant#tags}
     */
-    readonly tags?: CcSnapshotCopyGrant.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSnapshotCopyGrant.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -125,11 +125,11 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSnapshotCopyGrant.TagsPropertyList(this, "tags", false);
+    private _tags = new CcSnapshotCopyGrant.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSnapshotCopyGrant.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSnapshotCopyGrant.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -148,7 +148,7 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
         return {
             kms_key_id: cdktn.stringToTerraform(this._kmsKeyId),
             snapshot_copy_grant_name: cdktn.stringToTerraform(this._snapshotCopyGrantName),
-            tags: cdktn.listMapper(ccSnapshotCopyGrantTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSnapshotCopyGrantTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -167,10 +167,10 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSnapshotCopyGrantTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSnapshotCopyGrantTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcSnapshotCopyGrant.TagsPropertyList",
+                storageClassType: "CcSnapshotCopyGrant.TagPropertyList",
             },
         };
 
@@ -179,7 +179,7 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
     }
 }
 
-export function ccSnapshotCopyGrantTagsPropertyToTerraform(struct?: CcSnapshotCopyGrant.TagsProperty | cdktn.IResolvable): any {
+export function ccSnapshotCopyGrantTagPropertyToTerraform(struct?: CcSnapshotCopyGrant.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -191,7 +191,7 @@ export function ccSnapshotCopyGrantTagsPropertyToTerraform(struct?: CcSnapshotCo
 }
 
 
-export function ccSnapshotCopyGrantTagsPropertyToHclTerraform(struct?: CcSnapshotCopyGrant.TagsProperty | cdktn.IResolvable): any {
+export function ccSnapshotCopyGrantTagPropertyToHclTerraform(struct?: CcSnapshotCopyGrant.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -217,7 +217,7 @@ export function ccSnapshotCopyGrantTagsPropertyToHclTerraform(struct?: CcSnapsho
 
 
 export namespace CcSnapshotCopyGrant {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key, or name, for the resource tag.
     *
@@ -231,7 +231,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -245,7 +245,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -262,7 +262,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -314,8 +314,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -329,8 +329,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

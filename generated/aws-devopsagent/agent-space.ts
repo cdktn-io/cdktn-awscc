@@ -379,7 +379,7 @@ export function ccAgentSpaceIdcAuthConfigurationPropertyToHclTerraform(struct?: 
 }
 
 
-export function ccAgentSpaceIdpPropertyToTerraform(struct?: CcAgentSpace.IdpProperty | cdktn.IResolvable): any {
+export function ccAgentSpaceIdpAuthConfigurationPropertyToTerraform(struct?: CcAgentSpace.IdpAuthConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -394,7 +394,7 @@ export function ccAgentSpaceIdpPropertyToTerraform(struct?: CcAgentSpace.IdpProp
 }
 
 
-export function ccAgentSpaceIdpPropertyToHclTerraform(struct?: CcAgentSpace.IdpProperty | cdktn.IResolvable): any {
+export function ccAgentSpaceIdpAuthConfigurationPropertyToHclTerraform(struct?: CcAgentSpace.IdpAuthConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -445,7 +445,7 @@ export function ccAgentSpaceOperatorAppPropertyToTerraform(struct?: CcAgentSpace
     return {
         iam: ccAgentSpaceIamAuthConfigurationPropertyToTerraform(struct!.iam),
         idc: ccAgentSpaceIdcAuthConfigurationPropertyToTerraform(struct!.idc),
-        idp: ccAgentSpaceIdpPropertyToTerraform(struct!.idp),
+        idp: ccAgentSpaceIdpAuthConfigurationPropertyToTerraform(struct!.idp),
     }
 }
 
@@ -469,10 +469,10 @@ export function ccAgentSpaceOperatorAppPropertyToHclTerraform(struct?: CcAgentSp
             storageClassType: "IdcAuthConfigurationProperty",
         },
         idp: {
-            value: ccAgentSpaceIdpPropertyToHclTerraform(struct!.idp),
+            value: ccAgentSpaceIdpAuthConfigurationPropertyToHclTerraform(struct!.idp),
             isBlock: true,
             type: "struct",
-            storageClassType: "IdpProperty",
+            storageClassType: "IdpAuthConfigurationProperty",
         },
     };
 
@@ -728,7 +728,7 @@ export class IdcAuthConfigurationPropertyOutputReference extends cdktn.ComplexOb
         return this.getStringAttribute('updated_at');
     }
 }
-export interface IdpProperty {
+export interface IdpAuthConfigurationProperty {
     /**
     * The OIDC client identifier for the external identity provider application.
     *
@@ -760,7 +760,7 @@ export interface IdpProperty {
     */
     readonly provider?: string;
 }
-export class IdpPropertyOutputReference extends cdktn.ComplexObject {
+export class IdpAuthConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -772,7 +772,7 @@ export class IdpPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): IdpProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): IdpAuthConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -801,7 +801,7 @@ export class IdpPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: IdpProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: IdpAuthConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -935,7 +935,7 @@ export interface OperatorAppProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/devopsagent_agent_space#idp CcAgentSpace#idp}
     */
-    readonly idp?: IdpProperty;
+    readonly idp?: IdpAuthConfigurationProperty;
 }
 export class OperatorAppPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1024,11 +1024,11 @@ export class OperatorAppPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // idp - computed: true, optional: true, required: false
-    private _idp = new IdpPropertyOutputReference(this, "idp");
+    private _idp = new IdpAuthConfigurationPropertyOutputReference(this, "idp");
     public get idp() {
         return this._idp;
     }
-    public putIdp(value: IdpProperty) {
+    public putIdp(value: IdpAuthConfigurationProperty) {
         this._idp.internalValue = value;
     }
     public resetIdp() {

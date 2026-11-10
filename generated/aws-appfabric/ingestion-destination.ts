@@ -35,7 +35,7 @@ export interface CcIngestionDestinationProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appfabric_ingestion_destination#tags CcIngestionDestination#tags}
     */
-    readonly tags?: CcIngestionDestination.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcIngestionDestination.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -172,11 +172,11 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcIngestionDestination.TagsPropertyList(this, "tags", false);
+    private _tags = new CcIngestionDestination.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcIngestionDestination.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcIngestionDestination.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -202,7 +202,7 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
             destination_configuration: ccIngestionDestinationDestinationConfigurationPropertyToTerraform(this._destinationConfiguration.internalValue),
             ingestion_arn: cdktn.stringToTerraform(this._ingestionArn),
             processing_configuration: ccIngestionDestinationProcessingConfigurationPropertyToTerraform(this._processingConfiguration.internalValue),
-            tags: cdktn.listMapper(ccIngestionDestinationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccIngestionDestinationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -233,10 +233,10 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
                 storageClassType: "CcIngestionDestination.ProcessingConfigurationProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccIngestionDestinationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccIngestionDestinationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcIngestionDestination.TagsPropertyList",
+                storageClassType: "CcIngestionDestination.TagPropertyList",
             },
         };
 
@@ -349,7 +349,7 @@ export function ccIngestionDestinationDestinationPropertyToHclTerraform(struct?:
 }
 
 
-export function ccIngestionDestinationDestinationConfigurationAuditLogPropertyToTerraform(struct?: CcIngestionDestination.DestinationConfigurationAuditLogProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationAuditLogDestinationConfigurationPropertyToTerraform(struct?: CcIngestionDestination.AuditLogDestinationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -360,7 +360,7 @@ export function ccIngestionDestinationDestinationConfigurationAuditLogPropertyTo
 }
 
 
-export function ccIngestionDestinationDestinationConfigurationAuditLogPropertyToHclTerraform(struct?: CcIngestionDestination.DestinationConfigurationAuditLogProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationAuditLogDestinationConfigurationPropertyToHclTerraform(struct?: CcIngestionDestination.AuditLogDestinationConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -385,7 +385,7 @@ export function ccIngestionDestinationDestinationConfigurationPropertyToTerrafor
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        audit_log: ccIngestionDestinationDestinationConfigurationAuditLogPropertyToTerraform(struct!.auditLog),
+        audit_log: ccIngestionDestinationAuditLogDestinationConfigurationPropertyToTerraform(struct!.auditLog),
     }
 }
 
@@ -397,10 +397,10 @@ export function ccIngestionDestinationDestinationConfigurationPropertyToHclTerra
     }
     const attrs = {
         audit_log: {
-            value: ccIngestionDestinationDestinationConfigurationAuditLogPropertyToHclTerraform(struct!.auditLog),
+            value: ccIngestionDestinationAuditLogDestinationConfigurationPropertyToHclTerraform(struct!.auditLog),
             isBlock: true,
             type: "struct",
-            storageClassType: "DestinationConfigurationAuditLogProperty",
+            storageClassType: "AuditLogDestinationConfigurationProperty",
         },
     };
 
@@ -409,7 +409,7 @@ export function ccIngestionDestinationDestinationConfigurationPropertyToHclTerra
 }
 
 
-export function ccIngestionDestinationProcessingConfigurationAuditLogPropertyToTerraform(struct?: CcIngestionDestination.ProcessingConfigurationAuditLogProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationAuditLogProcessingConfigurationPropertyToTerraform(struct?: CcIngestionDestination.AuditLogProcessingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -421,7 +421,7 @@ export function ccIngestionDestinationProcessingConfigurationAuditLogPropertyToT
 }
 
 
-export function ccIngestionDestinationProcessingConfigurationAuditLogPropertyToHclTerraform(struct?: CcIngestionDestination.ProcessingConfigurationAuditLogProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationAuditLogProcessingConfigurationPropertyToHclTerraform(struct?: CcIngestionDestination.AuditLogProcessingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -452,7 +452,7 @@ export function ccIngestionDestinationProcessingConfigurationPropertyToTerraform
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        audit_log: ccIngestionDestinationProcessingConfigurationAuditLogPropertyToTerraform(struct!.auditLog),
+        audit_log: ccIngestionDestinationAuditLogProcessingConfigurationPropertyToTerraform(struct!.auditLog),
     }
 }
 
@@ -464,10 +464,10 @@ export function ccIngestionDestinationProcessingConfigurationPropertyToHclTerraf
     }
     const attrs = {
         audit_log: {
-            value: ccIngestionDestinationProcessingConfigurationAuditLogPropertyToHclTerraform(struct!.auditLog),
+            value: ccIngestionDestinationAuditLogProcessingConfigurationPropertyToHclTerraform(struct!.auditLog),
             isBlock: true,
             type: "struct",
-            storageClassType: "ProcessingConfigurationAuditLogProperty",
+            storageClassType: "AuditLogProcessingConfigurationProperty",
         },
     };
 
@@ -476,7 +476,7 @@ export function ccIngestionDestinationProcessingConfigurationPropertyToHclTerraf
 }
 
 
-export function ccIngestionDestinationTagsPropertyToTerraform(struct?: CcIngestionDestination.TagsProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationTagPropertyToTerraform(struct?: CcIngestionDestination.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -488,7 +488,7 @@ export function ccIngestionDestinationTagsPropertyToTerraform(struct?: CcIngesti
 }
 
 
-export function ccIngestionDestinationTagsPropertyToHclTerraform(struct?: CcIngestionDestination.TagsProperty | cdktn.IResolvable): any {
+export function ccIngestionDestinationTagPropertyToHclTerraform(struct?: CcIngestionDestination.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -768,7 +768,7 @@ export class DestinationPropertyOutputReference extends cdktn.ComplexObject {
         return this._s3Bucket.internalValue;
     }
 }
-export interface DestinationConfigurationAuditLogProperty {
+export interface AuditLogDestinationConfigurationProperty {
     /**
     * Contains information about an audit log destination.
     *
@@ -776,7 +776,7 @@ export interface DestinationConfigurationAuditLogProperty {
     */
     readonly destination: DestinationProperty;
 }
-export class DestinationConfigurationAuditLogPropertyOutputReference extends cdktn.ComplexObject {
+export class AuditLogDestinationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -788,7 +788,7 @@ export class DestinationConfigurationAuditLogPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DestinationConfigurationAuditLogProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AuditLogDestinationConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -801,7 +801,7 @@ export class DestinationConfigurationAuditLogPropertyOutputReference extends cdk
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DestinationConfigurationAuditLogProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AuditLogDestinationConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -837,7 +837,7 @@ export interface DestinationConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
     */
-    readonly auditLog: DestinationConfigurationAuditLogProperty;
+    readonly auditLog: AuditLogDestinationConfigurationProperty;
 }
 export class DestinationConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -882,11 +882,11 @@ export class DestinationConfigurationPropertyOutputReference extends cdktn.Compl
     }
 
     // audit_log - computed: false, optional: false, required: true
-    private _auditLog = new DestinationConfigurationAuditLogPropertyOutputReference(this, "audit_log");
+    private _auditLog = new AuditLogDestinationConfigurationPropertyOutputReference(this, "audit_log");
     public get auditLog() {
         return this._auditLog;
     }
-    public putAuditLog(value: DestinationConfigurationAuditLogProperty) {
+    public putAuditLog(value: AuditLogDestinationConfigurationProperty) {
         this._auditLog.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -894,7 +894,7 @@ export class DestinationConfigurationPropertyOutputReference extends cdktn.Compl
         return this._auditLog.internalValue;
     }
 }
-export interface ProcessingConfigurationAuditLogProperty {
+export interface AuditLogProcessingConfigurationProperty {
     /**
     * The format in which the audit logs need to be formatted.
     *
@@ -908,7 +908,7 @@ export interface ProcessingConfigurationAuditLogProperty {
     */
     readonly schema: string;
 }
-export class ProcessingConfigurationAuditLogPropertyOutputReference extends cdktn.ComplexObject {
+export class AuditLogProcessingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -920,7 +920,7 @@ export class ProcessingConfigurationAuditLogPropertyOutputReference extends cdkt
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ProcessingConfigurationAuditLogProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AuditLogProcessingConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -937,7 +937,7 @@ export class ProcessingConfigurationAuditLogPropertyOutputReference extends cdkt
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ProcessingConfigurationAuditLogProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AuditLogProcessingConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -988,7 +988,7 @@ export interface ProcessingConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appfabric_ingestion_destination#audit_log CcIngestionDestination#audit_log}
     */
-    readonly auditLog: ProcessingConfigurationAuditLogProperty;
+    readonly auditLog: AuditLogProcessingConfigurationProperty;
 }
 export class ProcessingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1033,11 +1033,11 @@ export class ProcessingConfigurationPropertyOutputReference extends cdktn.Comple
     }
 
     // audit_log - computed: false, optional: false, required: true
-    private _auditLog = new ProcessingConfigurationAuditLogPropertyOutputReference(this, "audit_log");
+    private _auditLog = new AuditLogProcessingConfigurationPropertyOutputReference(this, "audit_log");
     public get auditLog() {
         return this._auditLog;
     }
-    public putAuditLog(value: ProcessingConfigurationAuditLogProperty) {
+    public putAuditLog(value: AuditLogProcessingConfigurationProperty) {
         this._auditLog.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -1045,7 +1045,7 @@ export class ProcessingConfigurationPropertyOutputReference extends cdktn.Comple
         return this._auditLog.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Tag key.
     *
@@ -1059,7 +1059,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1073,7 +1073,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1090,7 +1090,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1142,8 +1142,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1157,8 +1157,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

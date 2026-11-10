@@ -47,7 +47,7 @@ export interface CcInferenceComponentProps extends cdktn.TerraformMetaArguments 
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#specifications CcInferenceComponent#specifications}
     */
-    readonly specifications?: CcInferenceComponent.SpecificationsProperty[] | cdktn.IResolvable;
+    readonly specifications?: CcInferenceComponent.InferenceComponentSpecificationForInstanceTypeProperty[] | cdktn.IResolvable;
     /**
     * An array of tags to apply to the resource
     *
@@ -251,11 +251,11 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
     }
 
     // specifications - computed: true, optional: true, required: false
-    private _specifications = new CcInferenceComponent.SpecificationsPropertyList(this, "specifications", false);
+    private _specifications = new CcInferenceComponent.InferenceComponentSpecificationForInstanceTypePropertyList(this, "specifications", false);
     public get specifications() {
         return this._specifications;
     }
-    public putSpecifications(value: CcInferenceComponent.SpecificationsProperty[] | cdktn.IResolvable) {
+    public putSpecifications(value: CcInferenceComponent.InferenceComponentSpecificationForInstanceTypeProperty[] | cdktn.IResolvable) {
         this._specifications.internalValue = value;
     }
     public resetSpecifications() {
@@ -310,7 +310,7 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
             inference_component_name: cdktn.stringToTerraform(this._inferenceComponentName),
             runtime_config: ccInferenceComponentInferenceComponentRuntimeConfigPropertyToTerraform(this._runtimeConfig.internalValue),
             specification: ccInferenceComponentInferenceComponentSpecificationPropertyToTerraform(this._specification.internalValue),
-            specifications: cdktn.listMapper(ccInferenceComponentSpecificationsPropertyToTerraform, false)(this._specifications.internalValue),
+            specifications: cdktn.listMapper(ccInferenceComponentInferenceComponentSpecificationForInstanceTypePropertyToTerraform, false)(this._specifications.internalValue),
             tags: cdktn.listMapper(ccInferenceComponentTagPropertyToTerraform, false)(this._tags.internalValue),
             variant_name: cdktn.stringToTerraform(this._variantName),
         };
@@ -355,10 +355,10 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
                 storageClassType: "CcInferenceComponent.InferenceComponentSpecificationProperty",
             },
             specifications: {
-                value: cdktn.listMapperHcl(ccInferenceComponentSpecificationsPropertyToHclTerraform, false)(this._specifications.internalValue),
+                value: cdktn.listMapperHcl(ccInferenceComponentInferenceComponentSpecificationForInstanceTypePropertyToHclTerraform, false)(this._specifications.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInferenceComponent.SpecificationsPropertyList",
+                storageClassType: "CcInferenceComponent.InferenceComponentSpecificationForInstanceTypePropertyList",
             },
             tags: {
                 value: cdktn.listMapperHcl(ccInferenceComponentTagPropertyToHclTerraform, false)(this._tags.internalValue),
@@ -601,7 +601,7 @@ export function ccInferenceComponentInferenceComponentDeploymentConfigPropertyTo
 }
 
 
-export function ccInferenceComponentPlacementStatusPropertyToTerraform(struct?: CcInferenceComponent.PlacementStatusProperty): any {
+export function ccInferenceComponentInferenceComponentPlacementStatusPropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentPlacementStatusProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -611,7 +611,7 @@ export function ccInferenceComponentPlacementStatusPropertyToTerraform(struct?: 
 }
 
 
-export function ccInferenceComponentPlacementStatusPropertyToHclTerraform(struct?: CcInferenceComponent.PlacementStatusProperty): any {
+export function ccInferenceComponentInferenceComponentPlacementStatusPropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentPlacementStatusProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -703,7 +703,7 @@ export function ccInferenceComponentInferenceComponentComputeResourceRequirement
 }
 
 
-export function ccInferenceComponentSpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyToTerraform(struct?: CcInferenceComponent.SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentMetricsEndpointPropertyToTerraform(struct?: CcInferenceComponent.MetricsEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -715,7 +715,7 @@ export function ccInferenceComponentSpecificationContainerContainerMetricsConfig
 }
 
 
-export function ccInferenceComponentSpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentMetricsEndpointPropertyToHclTerraform(struct?: CcInferenceComponent.MetricsEndpointProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -740,28 +740,28 @@ export function ccInferenceComponentSpecificationContainerContainerMetricsConfig
 }
 
 
-export function ccInferenceComponentSpecificationContainerContainerMetricsConfigPropertyToTerraform(struct?: CcInferenceComponent.SpecificationContainerContainerMetricsConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentContainerMetricsConfigPropertyToTerraform(struct?: CcInferenceComponent.ContainerMetricsConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        metrics_endpoints: cdktn.listMapper(ccInferenceComponentSpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyToTerraform, false)(struct!.metricsEndpoints),
+        metrics_endpoints: cdktn.listMapper(ccInferenceComponentMetricsEndpointPropertyToTerraform, false)(struct!.metricsEndpoints),
     }
 }
 
 
-export function ccInferenceComponentSpecificationContainerContainerMetricsConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationContainerContainerMetricsConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentContainerMetricsConfigPropertyToHclTerraform(struct?: CcInferenceComponent.ContainerMetricsConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         metrics_endpoints: {
-            value: cdktn.listMapperHcl(ccInferenceComponentSpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyToHclTerraform, false)(struct!.metricsEndpoints),
+            value: cdktn.listMapperHcl(ccInferenceComponentMetricsEndpointPropertyToHclTerraform, false)(struct!.metricsEndpoints),
             isBlock: true,
             type: "list",
-            storageClassType: "SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyList",
+            storageClassType: "MetricsEndpointPropertyList",
         },
     };
 
@@ -798,7 +798,7 @@ export function ccInferenceComponentInferenceComponentContainerSpecificationProp
     }
     return {
         artifact_url: cdktn.stringToTerraform(struct!.artifactUrl),
-        container_metrics_config: ccInferenceComponentSpecificationContainerContainerMetricsConfigPropertyToTerraform(struct!.containerMetricsConfig),
+        container_metrics_config: ccInferenceComponentContainerMetricsConfigPropertyToTerraform(struct!.containerMetricsConfig),
         environment: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.environment),
         image: cdktn.stringToTerraform(struct!.image),
     }
@@ -818,10 +818,10 @@ export function ccInferenceComponentInferenceComponentContainerSpecificationProp
             storageClassType: "string",
         },
         container_metrics_config: {
-            value: ccInferenceComponentSpecificationContainerContainerMetricsConfigPropertyToHclTerraform(struct!.containerMetricsConfig),
+            value: ccInferenceComponentContainerMetricsConfigPropertyToHclTerraform(struct!.containerMetricsConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationContainerContainerMetricsConfigProperty",
+            storageClassType: "ContainerMetricsConfigProperty",
         },
         environment: {
             value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.environment),
@@ -842,7 +842,7 @@ export function ccInferenceComponentInferenceComponentContainerSpecificationProp
 }
 
 
-export function ccInferenceComponentSpecificationCurrentDataCacheConfigPropertyToTerraform(struct?: CcInferenceComponent.SpecificationCurrentDataCacheConfigProperty): any {
+export function ccInferenceComponentInferenceComponentDataCacheConfigPropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentDataCacheConfigProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -852,7 +852,7 @@ export function ccInferenceComponentSpecificationCurrentDataCacheConfigPropertyT
 }
 
 
-export function ccInferenceComponentSpecificationCurrentDataCacheConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationCurrentDataCacheConfigProperty): any {
+export function ccInferenceComponentInferenceComponentDataCacheConfigPropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentDataCacheConfigProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -893,7 +893,7 @@ export function ccInferenceComponentSpecificationDataCacheConfigPropertyToHclTer
 }
 
 
-export function ccInferenceComponentSpecificationSchedulingConfigAvailabilityZoneBalancePropertyToTerraform(struct?: CcInferenceComponent.SpecificationSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentAvailabilityZoneBalancePropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -905,7 +905,7 @@ export function ccInferenceComponentSpecificationSchedulingConfigAvailabilityZon
 }
 
 
-export function ccInferenceComponentSpecificationSchedulingConfigAvailabilityZoneBalancePropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentAvailabilityZoneBalancePropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -930,29 +930,29 @@ export function ccInferenceComponentSpecificationSchedulingConfigAvailabilityZon
 }
 
 
-export function ccInferenceComponentSpecificationSchedulingConfigPropertyToTerraform(struct?: CcInferenceComponent.SpecificationSchedulingConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentSchedulingConfigPropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentSchedulingConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        availability_zone_balance: ccInferenceComponentSpecificationSchedulingConfigAvailabilityZoneBalancePropertyToTerraform(struct!.availabilityZoneBalance),
+        availability_zone_balance: ccInferenceComponentInferenceComponentAvailabilityZoneBalancePropertyToTerraform(struct!.availabilityZoneBalance),
         placement_strategy: cdktn.stringToTerraform(struct!.placementStrategy),
     }
 }
 
 
-export function ccInferenceComponentSpecificationSchedulingConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationSchedulingConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentSchedulingConfigPropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentSchedulingConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         availability_zone_balance: {
-            value: ccInferenceComponentSpecificationSchedulingConfigAvailabilityZoneBalancePropertyToHclTerraform(struct!.availabilityZoneBalance),
+            value: ccInferenceComponentInferenceComponentAvailabilityZoneBalancePropertyToHclTerraform(struct!.availabilityZoneBalance),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationSchedulingConfigAvailabilityZoneBalanceProperty",
+            storageClassType: "InferenceComponentAvailabilityZoneBalanceProperty",
         },
         placement_strategy: {
             value: cdktn.stringToHclTerraform(struct!.placementStrategy),
@@ -1015,7 +1015,7 @@ export function ccInferenceComponentInferenceComponentSpecificationPropertyToTer
         container: ccInferenceComponentInferenceComponentContainerSpecificationPropertyToTerraform(struct!.container),
         data_cache_config: ccInferenceComponentSpecificationDataCacheConfigPropertyToTerraform(struct!.dataCacheConfig),
         model_name: cdktn.stringToTerraform(struct!.modelName),
-        scheduling_config: ccInferenceComponentSpecificationSchedulingConfigPropertyToTerraform(struct!.schedulingConfig),
+        scheduling_config: ccInferenceComponentInferenceComponentSchedulingConfigPropertyToTerraform(struct!.schedulingConfig),
         startup_parameters: ccInferenceComponentInferenceComponentStartupParametersPropertyToTerraform(struct!.startupParameters),
     }
 }
@@ -1058,10 +1058,10 @@ export function ccInferenceComponentInferenceComponentSpecificationPropertyToHcl
             storageClassType: "string",
         },
         scheduling_config: {
-            value: ccInferenceComponentSpecificationSchedulingConfigPropertyToHclTerraform(struct!.schedulingConfig),
+            value: ccInferenceComponentInferenceComponentSchedulingConfigPropertyToHclTerraform(struct!.schedulingConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationSchedulingConfigProperty",
+            storageClassType: "InferenceComponentSchedulingConfigProperty",
         },
         startup_parameters: {
             value: ccInferenceComponentInferenceComponentStartupParametersPropertyToHclTerraform(struct!.startupParameters),
@@ -1127,7 +1127,7 @@ export function ccInferenceComponentComputeResourceRequirementsPropertyToHclTerr
 }
 
 
-export function ccInferenceComponentSpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyToTerraform(struct?: CcInferenceComponent.SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentMetricsEndpointsPropertyToTerraform(struct?: CcInferenceComponent.MetricsEndpointsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1139,7 +1139,7 @@ export function ccInferenceComponentSpecificationsContainerContainerMetricsConfi
 }
 
 
-export function ccInferenceComponentSpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentMetricsEndpointsPropertyToHclTerraform(struct?: CcInferenceComponent.MetricsEndpointsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1170,7 +1170,7 @@ export function ccInferenceComponentSpecificationsContainerContainerMetricsConfi
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        metrics_endpoints: cdktn.listMapper(ccInferenceComponentSpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyToTerraform, false)(struct!.metricsEndpoints),
+        metrics_endpoints: cdktn.listMapper(ccInferenceComponentMetricsEndpointsPropertyToTerraform, false)(struct!.metricsEndpoints),
     }
 }
 
@@ -1182,10 +1182,10 @@ export function ccInferenceComponentSpecificationsContainerContainerMetricsConfi
     }
     const attrs = {
         metrics_endpoints: {
-            value: cdktn.listMapperHcl(ccInferenceComponentSpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyToHclTerraform, false)(struct!.metricsEndpoints),
+            value: cdktn.listMapperHcl(ccInferenceComponentMetricsEndpointsPropertyToHclTerraform, false)(struct!.metricsEndpoints),
             isBlock: true,
             type: "list",
-            storageClassType: "SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyList",
+            storageClassType: "MetricsEndpointsPropertyList",
         },
     };
 
@@ -1194,7 +1194,7 @@ export function ccInferenceComponentSpecificationsContainerContainerMetricsConfi
 }
 
 
-export function ccInferenceComponentContainerPropertyToTerraform(struct?: CcInferenceComponent.ContainerProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentContainerSpecificationForInstanceTypePropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentContainerSpecificationForInstanceTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1208,7 +1208,7 @@ export function ccInferenceComponentContainerPropertyToTerraform(struct?: CcInfe
 }
 
 
-export function ccInferenceComponentContainerPropertyToHclTerraform(struct?: CcInferenceComponent.ContainerProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentContainerSpecificationForInstanceTypePropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentContainerSpecificationForInstanceTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1245,7 +1245,7 @@ export function ccInferenceComponentContainerPropertyToHclTerraform(struct?: CcI
 }
 
 
-export function ccInferenceComponentSpecificationsCurrentDataCacheConfigPropertyToTerraform(struct?: CcInferenceComponent.SpecificationsCurrentDataCacheConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentCurrentDataCacheConfigPropertyToTerraform(struct?: CcInferenceComponent.CurrentDataCacheConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1256,7 +1256,7 @@ export function ccInferenceComponentSpecificationsCurrentDataCacheConfigProperty
 }
 
 
-export function ccInferenceComponentSpecificationsCurrentDataCacheConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationsCurrentDataCacheConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentCurrentDataCacheConfigPropertyToHclTerraform(struct?: CcInferenceComponent.CurrentDataCacheConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1305,7 +1305,7 @@ export function ccInferenceComponentSpecificationsDataCacheConfigPropertyToHclTe
 }
 
 
-export function ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZoneBalancePropertyToTerraform(struct?: CcInferenceComponent.SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentAvailabilityZoneBalancePropertyToTerraform(struct?: CcInferenceComponent.AvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1317,7 +1317,7 @@ export function ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZo
 }
 
 
-export function ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZoneBalancePropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentAvailabilityZoneBalancePropertyToHclTerraform(struct?: CcInferenceComponent.AvailabilityZoneBalanceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1342,29 +1342,29 @@ export function ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZo
 }
 
 
-export function ccInferenceComponentSpecificationsSchedulingConfigPropertyToTerraform(struct?: CcInferenceComponent.SpecificationsSchedulingConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentSchedulingConfigPropertyToTerraform(struct?: CcInferenceComponent.SchedulingConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        availability_zone_balance: ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZoneBalancePropertyToTerraform(struct!.availabilityZoneBalance),
+        availability_zone_balance: ccInferenceComponentAvailabilityZoneBalancePropertyToTerraform(struct!.availabilityZoneBalance),
         placement_strategy: cdktn.stringToTerraform(struct!.placementStrategy),
     }
 }
 
 
-export function ccInferenceComponentSpecificationsSchedulingConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationsSchedulingConfigProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentSchedulingConfigPropertyToHclTerraform(struct?: CcInferenceComponent.SchedulingConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         availability_zone_balance: {
-            value: ccInferenceComponentSpecificationsSchedulingConfigAvailabilityZoneBalancePropertyToHclTerraform(struct!.availabilityZoneBalance),
+            value: ccInferenceComponentAvailabilityZoneBalancePropertyToHclTerraform(struct!.availabilityZoneBalance),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty",
+            storageClassType: "AvailabilityZoneBalanceProperty",
         },
         placement_strategy: {
             value: cdktn.stringToHclTerraform(struct!.placementStrategy),
@@ -1416,25 +1416,25 @@ export function ccInferenceComponentStartupParametersPropertyToHclTerraform(stru
 }
 
 
-export function ccInferenceComponentSpecificationsPropertyToTerraform(struct?: CcInferenceComponent.SpecificationsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentSpecificationForInstanceTypePropertyToTerraform(struct?: CcInferenceComponent.InferenceComponentSpecificationForInstanceTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         compute_resource_requirements: ccInferenceComponentComputeResourceRequirementsPropertyToTerraform(struct!.computeResourceRequirements),
-        container: ccInferenceComponentContainerPropertyToTerraform(struct!.container),
-        current_data_cache_config: ccInferenceComponentSpecificationsCurrentDataCacheConfigPropertyToTerraform(struct!.currentDataCacheConfig),
+        container: ccInferenceComponentInferenceComponentContainerSpecificationForInstanceTypePropertyToTerraform(struct!.container),
+        current_data_cache_config: ccInferenceComponentCurrentDataCacheConfigPropertyToTerraform(struct!.currentDataCacheConfig),
         data_cache_config: ccInferenceComponentSpecificationsDataCacheConfigPropertyToTerraform(struct!.dataCacheConfig),
         instance_type: cdktn.stringToTerraform(struct!.instanceType),
         model_name: cdktn.stringToTerraform(struct!.modelName),
-        scheduling_config: ccInferenceComponentSpecificationsSchedulingConfigPropertyToTerraform(struct!.schedulingConfig),
+        scheduling_config: ccInferenceComponentSchedulingConfigPropertyToTerraform(struct!.schedulingConfig),
         startup_parameters: ccInferenceComponentStartupParametersPropertyToTerraform(struct!.startupParameters),
     }
 }
 
 
-export function ccInferenceComponentSpecificationsPropertyToHclTerraform(struct?: CcInferenceComponent.SpecificationsProperty | cdktn.IResolvable): any {
+export function ccInferenceComponentInferenceComponentSpecificationForInstanceTypePropertyToHclTerraform(struct?: CcInferenceComponent.InferenceComponentSpecificationForInstanceTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1447,16 +1447,16 @@ export function ccInferenceComponentSpecificationsPropertyToHclTerraform(struct?
             storageClassType: "ComputeResourceRequirementsProperty",
         },
         container: {
-            value: ccInferenceComponentContainerPropertyToHclTerraform(struct!.container),
+            value: ccInferenceComponentInferenceComponentContainerSpecificationForInstanceTypePropertyToHclTerraform(struct!.container),
             isBlock: true,
             type: "struct",
-            storageClassType: "ContainerProperty",
+            storageClassType: "InferenceComponentContainerSpecificationForInstanceTypeProperty",
         },
         current_data_cache_config: {
-            value: ccInferenceComponentSpecificationsCurrentDataCacheConfigPropertyToHclTerraform(struct!.currentDataCacheConfig),
+            value: ccInferenceComponentCurrentDataCacheConfigPropertyToHclTerraform(struct!.currentDataCacheConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationsCurrentDataCacheConfigProperty",
+            storageClassType: "CurrentDataCacheConfigProperty",
         },
         data_cache_config: {
             value: ccInferenceComponentSpecificationsDataCacheConfigPropertyToHclTerraform(struct!.dataCacheConfig),
@@ -1477,10 +1477,10 @@ export function ccInferenceComponentSpecificationsPropertyToHclTerraform(struct?
             storageClassType: "string",
         },
         scheduling_config: {
-            value: ccInferenceComponentSpecificationsSchedulingConfigPropertyToHclTerraform(struct!.schedulingConfig),
+            value: ccInferenceComponentSchedulingConfigPropertyToHclTerraform(struct!.schedulingConfig),
             isBlock: true,
             type: "struct",
-            storageClassType: "SpecificationsSchedulingConfigProperty",
+            storageClassType: "SchedulingConfigProperty",
         },
         startup_parameters: {
             value: ccInferenceComponentStartupParametersPropertyToHclTerraform(struct!.startupParameters),
@@ -2105,9 +2105,9 @@ export class InferenceComponentDeploymentConfigPropertyOutputReference extends c
         return this._rollingUpdatePolicy.internalValue;
     }
 }
-export interface PlacementStatusProperty {
+export interface InferenceComponentPlacementStatusProperty {
 }
-export class PlacementStatusPropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentPlacementStatusPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -2120,13 +2120,13 @@ export class PlacementStatusPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PlacementStatusProperty | undefined {
+    public get internalValue(): InferenceComponentPlacementStatusProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PlacementStatusProperty | undefined) {
+    public set internalValue(value: InferenceComponentPlacementStatusProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -2146,7 +2146,7 @@ export class PlacementStatusPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class PlacementStatusPropertyList extends cdktn.ComplexList {
+export class InferenceComponentPlacementStatusPropertyList extends cdktn.ComplexList {
 
     /**
     * @param terraformResource The parent resource
@@ -2160,8 +2160,8 @@ export class PlacementStatusPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PlacementStatusPropertyOutputReference {
-        return new PlacementStatusPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InferenceComponentPlacementStatusPropertyOutputReference {
+        return new InferenceComponentPlacementStatusPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface InferenceComponentRuntimeConfigProperty {
@@ -2241,7 +2241,7 @@ export class InferenceComponentRuntimeConfigPropertyOutputReference extends cdkt
     }
 
     // placement_status - computed: true, optional: false, required: false
-    private _placementStatus = new PlacementStatusPropertyList(this, "placement_status", false);
+    private _placementStatus = new InferenceComponentPlacementStatusPropertyList(this, "placement_status", false);
     public get placementStatus() {
         return this._placementStatus;
     }
@@ -2388,7 +2388,7 @@ export class InferenceComponentComputeResourceRequirementsPropertyOutputReferenc
         return this._numberOfCpuCoresRequired;
     }
 }
-export interface SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty {
+export interface MetricsEndpointProperty {
     /**
     * The interval, in seconds, at which container metrics scraped from the endpoint are published to Amazon CloudWatch. Valid values per the SageMaker API Reference are 10, 30, 60, 120, 180, 240 and 300; the service validates the value.
     *
@@ -2402,7 +2402,7 @@ export interface SpecificationContainerContainerMetricsConfigMetricsEndpointsPro
     */
     readonly metricsEndpointPath?: string;
 }
-export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference extends cdktn.ComplexObject {
+export class MetricsEndpointPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2416,7 +2416,7 @@ export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropert
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MetricsEndpointProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2433,7 +2433,7 @@ export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropert
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MetricsEndpointProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2485,8 +2485,8 @@ export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropert
     }
 }
 
-export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable
+export class MetricsEndpointPropertyList extends cdktn.ComplexList {
+    public internalValue? : MetricsEndpointProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -2500,17 +2500,17 @@ export class SpecificationContainerContainerMetricsConfigMetricsEndpointsPropert
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference {
-        return new SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MetricsEndpointPropertyOutputReference {
+        return new MetricsEndpointPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface SpecificationContainerContainerMetricsConfigProperty {
+export interface ContainerMetricsConfigProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
     */
-    readonly metricsEndpoints?: SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable;
+    readonly metricsEndpoints?: MetricsEndpointProperty[] | cdktn.IResolvable;
 }
-export class SpecificationContainerContainerMetricsConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class ContainerMetricsConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2522,7 +2522,7 @@ export class SpecificationContainerContainerMetricsConfigPropertyOutputReference
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationContainerContainerMetricsConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ContainerMetricsConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2535,7 +2535,7 @@ export class SpecificationContainerContainerMetricsConfigPropertyOutputReference
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationContainerContainerMetricsConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ContainerMetricsConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2553,11 +2553,11 @@ export class SpecificationContainerContainerMetricsConfigPropertyOutputReference
     }
 
     // metrics_endpoints - computed: true, optional: true, required: false
-    private _metricsEndpoints = new SpecificationContainerContainerMetricsConfigMetricsEndpointsPropertyList(this, "metrics_endpoints", false);
+    private _metricsEndpoints = new MetricsEndpointPropertyList(this, "metrics_endpoints", false);
     public get metricsEndpoints() {
         return this._metricsEndpoints;
     }
-    public putMetricsEndpoints(value: SpecificationContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable) {
+    public putMetricsEndpoints(value: MetricsEndpointProperty[] | cdktn.IResolvable) {
         this._metricsEndpoints.internalValue = value;
     }
     public resetMetricsEndpoints() {
@@ -2621,7 +2621,7 @@ export interface InferenceComponentContainerSpecificationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#container_metrics_config CcInferenceComponent#container_metrics_config}
     */
-    readonly containerMetricsConfig?: SpecificationContainerContainerMetricsConfigProperty;
+    readonly containerMetricsConfig?: ContainerMetricsConfigProperty;
     /**
     * Environment variables to specify on the container
     *
@@ -2712,11 +2712,11 @@ export class InferenceComponentContainerSpecificationPropertyOutputReference ext
     }
 
     // container_metrics_config - computed: true, optional: true, required: false
-    private _containerMetricsConfig = new SpecificationContainerContainerMetricsConfigPropertyOutputReference(this, "container_metrics_config");
+    private _containerMetricsConfig = new ContainerMetricsConfigPropertyOutputReference(this, "container_metrics_config");
     public get containerMetricsConfig() {
         return this._containerMetricsConfig;
     }
-    public putContainerMetricsConfig(value: SpecificationContainerContainerMetricsConfigProperty) {
+    public putContainerMetricsConfig(value: ContainerMetricsConfigProperty) {
         this._containerMetricsConfig.internalValue = value;
     }
     public resetContainerMetricsConfig() {
@@ -2765,9 +2765,9 @@ export class InferenceComponentContainerSpecificationPropertyOutputReference ext
         return this._image;
     }
 }
-export interface SpecificationCurrentDataCacheConfigProperty {
+export interface InferenceComponentDataCacheConfigProperty {
 }
-export class SpecificationCurrentDataCacheConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentDataCacheConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
 
     /**
@@ -2778,13 +2778,13 @@ export class SpecificationCurrentDataCacheConfigPropertyOutputReference extends 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationCurrentDataCacheConfigProperty | undefined {
+    public get internalValue(): InferenceComponentDataCacheConfigProperty | undefined {
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationCurrentDataCacheConfigProperty | undefined) {
+    public set internalValue(value: InferenceComponentDataCacheConfigProperty | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
         }
@@ -2864,7 +2864,7 @@ export class SpecificationDataCacheConfigPropertyOutputReference extends cdktn.C
         return this._enableCaching;
     }
 }
-export interface SpecificationSchedulingConfigAvailabilityZoneBalanceProperty {
+export interface InferenceComponentAvailabilityZoneBalanceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
     */
@@ -2876,7 +2876,7 @@ export interface SpecificationSchedulingConfigAvailabilityZoneBalanceProperty {
     */
     readonly maxImbalance?: number;
 }
-export class SpecificationSchedulingConfigAvailabilityZoneBalancePropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentAvailabilityZoneBalancePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2888,7 +2888,7 @@ export class SpecificationSchedulingConfigAvailabilityZoneBalancePropertyOutputR
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InferenceComponentAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2905,7 +2905,7 @@ export class SpecificationSchedulingConfigAvailabilityZoneBalancePropertyOutputR
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InferenceComponentAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2956,19 +2956,19 @@ export class SpecificationSchedulingConfigAvailabilityZoneBalancePropertyOutputR
         return this._maxImbalance;
     }
 }
-export interface SpecificationSchedulingConfigProperty {
+export interface InferenceComponentSchedulingConfigProperty {
     /**
     * Configuration for balancing inference component copies across Availability Zones
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
     */
-    readonly availabilityZoneBalance?: SpecificationSchedulingConfigAvailabilityZoneBalanceProperty;
+    readonly availabilityZoneBalance?: InferenceComponentAvailabilityZoneBalanceProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
     */
     readonly placementStrategy?: string;
 }
-export class SpecificationSchedulingConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentSchedulingConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2980,7 +2980,7 @@ export class SpecificationSchedulingConfigPropertyOutputReference extends cdktn.
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationSchedulingConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InferenceComponentSchedulingConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2997,7 +2997,7 @@ export class SpecificationSchedulingConfigPropertyOutputReference extends cdktn.
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationSchedulingConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InferenceComponentSchedulingConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3017,11 +3017,11 @@ export class SpecificationSchedulingConfigPropertyOutputReference extends cdktn.
     }
 
     // availability_zone_balance - computed: true, optional: true, required: false
-    private _availabilityZoneBalance = new SpecificationSchedulingConfigAvailabilityZoneBalancePropertyOutputReference(this, "availability_zone_balance");
+    private _availabilityZoneBalance = new InferenceComponentAvailabilityZoneBalancePropertyOutputReference(this, "availability_zone_balance");
     public get availabilityZoneBalance() {
         return this._availabilityZoneBalance;
     }
-    public putAvailabilityZoneBalance(value: SpecificationSchedulingConfigAvailabilityZoneBalanceProperty) {
+    public putAvailabilityZoneBalance(value: InferenceComponentAvailabilityZoneBalanceProperty) {
         this._availabilityZoneBalance.internalValue = value;
     }
     public resetAvailabilityZoneBalance() {
@@ -3170,7 +3170,7 @@ export interface InferenceComponentSpecificationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
     */
-    readonly schedulingConfig?: SpecificationSchedulingConfigProperty;
+    readonly schedulingConfig?: InferenceComponentSchedulingConfigProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
     */
@@ -3303,7 +3303,7 @@ export class InferenceComponentSpecificationPropertyOutputReference extends cdkt
     }
 
     // current_data_cache_config - computed: true, optional: false, required: false
-    private _currentDataCacheConfig = new SpecificationCurrentDataCacheConfigPropertyOutputReference(this, "current_data_cache_config");
+    private _currentDataCacheConfig = new InferenceComponentDataCacheConfigPropertyOutputReference(this, "current_data_cache_config");
     public get currentDataCacheConfig() {
         return this._currentDataCacheConfig;
     }
@@ -3341,11 +3341,11 @@ export class InferenceComponentSpecificationPropertyOutputReference extends cdkt
     }
 
     // scheduling_config - computed: true, optional: true, required: false
-    private _schedulingConfig = new SpecificationSchedulingConfigPropertyOutputReference(this, "scheduling_config");
+    private _schedulingConfig = new InferenceComponentSchedulingConfigPropertyOutputReference(this, "scheduling_config");
     public get schedulingConfig() {
         return this._schedulingConfig;
     }
-    public putSchedulingConfig(value: SpecificationSchedulingConfigProperty) {
+    public putSchedulingConfig(value: InferenceComponentSchedulingConfigProperty) {
         this._schedulingConfig.internalValue = value;
     }
     public resetSchedulingConfig() {
@@ -3514,7 +3514,7 @@ export class ComputeResourceRequirementsPropertyOutputReference extends cdktn.Co
         return this._numberOfCpuCoresRequired;
     }
 }
-export interface SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty {
+export interface MetricsEndpointsProperty {
     /**
     * The interval, in seconds, at which container metrics scraped from the endpoint are published to Amazon CloudWatch. Valid values per the SageMaker API Reference are 10, 30, 60, 120, 180, 240 and 300; the service validates the value.
     *
@@ -3528,7 +3528,7 @@ export interface SpecificationsContainerContainerMetricsConfigMetricsEndpointsPr
     */
     readonly metricsEndpointPath?: string;
 }
-export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference extends cdktn.ComplexObject {
+export class MetricsEndpointsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3542,7 +3542,7 @@ export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsProper
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MetricsEndpointsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3559,7 +3559,7 @@ export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsProper
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MetricsEndpointsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3611,8 +3611,8 @@ export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsProper
     }
 }
 
-export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable
+export class MetricsEndpointsPropertyList extends cdktn.ComplexList {
+    public internalValue? : MetricsEndpointsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3626,15 +3626,15 @@ export class SpecificationsContainerContainerMetricsConfigMetricsEndpointsProper
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference {
-        return new SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): MetricsEndpointsPropertyOutputReference {
+        return new MetricsEndpointsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface SpecificationsContainerContainerMetricsConfigProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#metrics_endpoints CcInferenceComponent#metrics_endpoints}
     */
-    readonly metricsEndpoints?: SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable;
+    readonly metricsEndpoints?: MetricsEndpointsProperty[] | cdktn.IResolvable;
 }
 export class SpecificationsContainerContainerMetricsConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -3679,11 +3679,11 @@ export class SpecificationsContainerContainerMetricsConfigPropertyOutputReferenc
     }
 
     // metrics_endpoints - computed: true, optional: true, required: false
-    private _metricsEndpoints = new SpecificationsContainerContainerMetricsConfigMetricsEndpointsPropertyList(this, "metrics_endpoints", false);
+    private _metricsEndpoints = new MetricsEndpointsPropertyList(this, "metrics_endpoints", false);
     public get metricsEndpoints() {
         return this._metricsEndpoints;
     }
-    public putMetricsEndpoints(value: SpecificationsContainerContainerMetricsConfigMetricsEndpointsProperty[] | cdktn.IResolvable) {
+    public putMetricsEndpoints(value: MetricsEndpointsProperty[] | cdktn.IResolvable) {
         this._metricsEndpoints.internalValue = value;
     }
     public resetMetricsEndpoints() {
@@ -3694,7 +3694,7 @@ export class SpecificationsContainerContainerMetricsConfigPropertyOutputReferenc
         return this._metricsEndpoints.internalValue;
     }
 }
-export interface ContainerProperty {
+export interface InferenceComponentContainerSpecificationForInstanceTypeProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#artifact_url CcInferenceComponent#artifact_url}
     */
@@ -3718,7 +3718,7 @@ export interface ContainerProperty {
     */
     readonly image?: string;
 }
-export class ContainerPropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentContainerSpecificationForInstanceTypePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3730,7 +3730,7 @@ export class ContainerPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ContainerProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InferenceComponentContainerSpecificationForInstanceTypeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3755,7 +3755,7 @@ export class ContainerPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ContainerProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InferenceComponentContainerSpecificationForInstanceTypeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3842,7 +3842,7 @@ export class ContainerPropertyOutputReference extends cdktn.ComplexObject {
         return this._image;
     }
 }
-export interface SpecificationsCurrentDataCacheConfigProperty {
+export interface CurrentDataCacheConfigProperty {
     /**
     * Whether the endpoint caches the model artifacts and container image on each instance it provisions for the inference component
     *
@@ -3850,7 +3850,7 @@ export interface SpecificationsCurrentDataCacheConfigProperty {
     */
     readonly enableCaching?: boolean | cdktn.IResolvable;
 }
-export class SpecificationsCurrentDataCacheConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class CurrentDataCacheConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3862,7 +3862,7 @@ export class SpecificationsCurrentDataCacheConfigPropertyOutputReference extends
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationsCurrentDataCacheConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CurrentDataCacheConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3875,7 +3875,7 @@ export class SpecificationsCurrentDataCacheConfigPropertyOutputReference extends
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationsCurrentDataCacheConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CurrentDataCacheConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3974,7 +3974,7 @@ export class SpecificationsDataCacheConfigPropertyOutputReference extends cdktn.
         return this._enableCaching;
     }
 }
-export interface SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty {
+export interface AvailabilityZoneBalanceProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#enforcement_mode CcInferenceComponent#enforcement_mode}
     */
@@ -3986,7 +3986,7 @@ export interface SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty {
     */
     readonly maxImbalance?: number;
 }
-export class SpecificationsSchedulingConfigAvailabilityZoneBalancePropertyOutputReference extends cdktn.ComplexObject {
+export class AvailabilityZoneBalancePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3998,7 +3998,7 @@ export class SpecificationsSchedulingConfigAvailabilityZoneBalancePropertyOutput
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4015,7 +4015,7 @@ export class SpecificationsSchedulingConfigAvailabilityZoneBalancePropertyOutput
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AvailabilityZoneBalanceProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4066,19 +4066,19 @@ export class SpecificationsSchedulingConfigAvailabilityZoneBalancePropertyOutput
         return this._maxImbalance;
     }
 }
-export interface SpecificationsSchedulingConfigProperty {
+export interface SchedulingConfigProperty {
     /**
     * Configuration for balancing inference component copies across Availability Zones
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#availability_zone_balance CcInferenceComponent#availability_zone_balance}
     */
-    readonly availabilityZoneBalance?: SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty;
+    readonly availabilityZoneBalance?: AvailabilityZoneBalanceProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#placement_strategy CcInferenceComponent#placement_strategy}
     */
     readonly placementStrategy?: string;
 }
-export class SpecificationsSchedulingConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class SchedulingConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4090,7 +4090,7 @@ export class SpecificationsSchedulingConfigPropertyOutputReference extends cdktn
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SpecificationsSchedulingConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SchedulingConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4107,7 +4107,7 @@ export class SpecificationsSchedulingConfigPropertyOutputReference extends cdktn
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationsSchedulingConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SchedulingConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4127,11 +4127,11 @@ export class SpecificationsSchedulingConfigPropertyOutputReference extends cdktn
     }
 
     // availability_zone_balance - computed: true, optional: true, required: false
-    private _availabilityZoneBalance = new SpecificationsSchedulingConfigAvailabilityZoneBalancePropertyOutputReference(this, "availability_zone_balance");
+    private _availabilityZoneBalance = new AvailabilityZoneBalancePropertyOutputReference(this, "availability_zone_balance");
     public get availabilityZoneBalance() {
         return this._availabilityZoneBalance;
     }
-    public putAvailabilityZoneBalance(value: SpecificationsSchedulingConfigAvailabilityZoneBalanceProperty) {
+    public putAvailabilityZoneBalance(value: AvailabilityZoneBalanceProperty) {
         this._availabilityZoneBalance.internalValue = value;
     }
     public resetAvailabilityZoneBalance() {
@@ -4248,7 +4248,7 @@ export class StartupParametersPropertyOutputReference extends cdktn.ComplexObjec
         return this._modelDataDownloadTimeoutInSeconds;
     }
 }
-export interface SpecificationsProperty {
+export interface InferenceComponentSpecificationForInstanceTypeProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#compute_resource_requirements CcInferenceComponent#compute_resource_requirements}
     */
@@ -4258,13 +4258,13 @@ export interface SpecificationsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#container CcInferenceComponent#container}
     */
-    readonly container?: ContainerProperty;
+    readonly container?: InferenceComponentContainerSpecificationForInstanceTypeProperty;
     /**
     * The data caching configuration actually in effect for this instance type, including a value the service chose rather than the template: SageMaker enables caching automatically on instance types with more than 232 GiB of local NVMe storage, whether or not DataCacheConfig was set. Returned by Describe and not settable; set DataCacheConfig instead.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#current_data_cache_config CcInferenceComponent#current_data_cache_config}
     */
-    readonly currentDataCacheConfig?: SpecificationsCurrentDataCacheConfigProperty;
+    readonly currentDataCacheConfig?: CurrentDataCacheConfigProperty;
     /**
     * Settings that affect how the inference component caches data
     *
@@ -4288,13 +4288,13 @@ export interface SpecificationsProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#scheduling_config CcInferenceComponent#scheduling_config}
     */
-    readonly schedulingConfig?: SpecificationsSchedulingConfigProperty;
+    readonly schedulingConfig?: SchedulingConfigProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_inference_component#startup_parameters CcInferenceComponent#startup_parameters}
     */
     readonly startupParameters?: StartupParametersProperty;
 }
-export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
+export class InferenceComponentSpecificationForInstanceTypePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4308,7 +4308,7 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): SpecificationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InferenceComponentSpecificationForInstanceTypeProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4349,7 +4349,7 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SpecificationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InferenceComponentSpecificationForInstanceTypeProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4397,11 +4397,11 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // container - computed: true, optional: true, required: false
-    private _container = new ContainerPropertyOutputReference(this, "container");
+    private _container = new InferenceComponentContainerSpecificationForInstanceTypePropertyOutputReference(this, "container");
     public get container() {
         return this._container;
     }
-    public putContainer(value: ContainerProperty) {
+    public putContainer(value: InferenceComponentContainerSpecificationForInstanceTypeProperty) {
         this._container.internalValue = value;
     }
     public resetContainer() {
@@ -4413,11 +4413,11 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // current_data_cache_config - computed: true, optional: true, required: false
-    private _currentDataCacheConfig = new SpecificationsCurrentDataCacheConfigPropertyOutputReference(this, "current_data_cache_config");
+    private _currentDataCacheConfig = new CurrentDataCacheConfigPropertyOutputReference(this, "current_data_cache_config");
     public get currentDataCacheConfig() {
         return this._currentDataCacheConfig;
     }
-    public putCurrentDataCacheConfig(value: SpecificationsCurrentDataCacheConfigProperty) {
+    public putCurrentDataCacheConfig(value: CurrentDataCacheConfigProperty) {
         this._currentDataCacheConfig.internalValue = value;
     }
     public resetCurrentDataCacheConfig() {
@@ -4477,11 +4477,11 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // scheduling_config - computed: true, optional: true, required: false
-    private _schedulingConfig = new SpecificationsSchedulingConfigPropertyOutputReference(this, "scheduling_config");
+    private _schedulingConfig = new SchedulingConfigPropertyOutputReference(this, "scheduling_config");
     public get schedulingConfig() {
         return this._schedulingConfig;
     }
-    public putSchedulingConfig(value: SpecificationsSchedulingConfigProperty) {
+    public putSchedulingConfig(value: SchedulingConfigProperty) {
         this._schedulingConfig.internalValue = value;
     }
     public resetSchedulingConfig() {
@@ -4509,8 +4509,8 @@ export class SpecificationsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class SpecificationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : SpecificationsProperty[] | cdktn.IResolvable
+export class InferenceComponentSpecificationForInstanceTypePropertyList extends cdktn.ComplexList {
+    public internalValue? : InferenceComponentSpecificationForInstanceTypeProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -4524,8 +4524,8 @@ export class SpecificationsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): SpecificationsPropertyOutputReference {
-        return new SpecificationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): InferenceComponentSpecificationForInstanceTypePropertyOutputReference {
+        return new InferenceComponentSpecificationForInstanceTypePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface TagProperty {

@@ -931,7 +931,7 @@ export function ccAssociationServiceNowConfigurationPropertyToHclTerraform(struc
 }
 
 
-export function ccAssociationBidirectionalPropertyToTerraform(struct?: CcAssociation.BidirectionalProperty | cdktn.IResolvable): any {
+export function ccAssociationSlackBidirectionalConfigurationPropertyToTerraform(struct?: CcAssociation.SlackBidirectionalConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -943,7 +943,7 @@ export function ccAssociationBidirectionalPropertyToTerraform(struct?: CcAssocia
 }
 
 
-export function ccAssociationBidirectionalPropertyToHclTerraform(struct?: CcAssociation.BidirectionalProperty | cdktn.IResolvable): any {
+export function ccAssociationSlackBidirectionalConfigurationPropertyToHclTerraform(struct?: CcAssociation.SlackBidirectionalConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1041,7 +1041,7 @@ export function ccAssociationSlackConfigurationPropertyToTerraform(struct?: CcAs
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        bidirectional: ccAssociationBidirectionalPropertyToTerraform(struct!.bidirectional),
+        bidirectional: ccAssociationSlackBidirectionalConfigurationPropertyToTerraform(struct!.bidirectional),
         transmission_target: ccAssociationSlackTransmissionTargetPropertyToTerraform(struct!.transmissionTarget),
         workspace_id: cdktn.stringToTerraform(struct!.workspaceId),
         workspace_name: cdktn.stringToTerraform(struct!.workspaceName),
@@ -1056,10 +1056,10 @@ export function ccAssociationSlackConfigurationPropertyToHclTerraform(struct?: C
     }
     const attrs = {
         bidirectional: {
-            value: ccAssociationBidirectionalPropertyToHclTerraform(struct!.bidirectional),
+            value: ccAssociationSlackBidirectionalConfigurationPropertyToHclTerraform(struct!.bidirectional),
             isBlock: true,
             type: "struct",
-            storageClassType: "BidirectionalProperty",
+            storageClassType: "SlackBidirectionalConfigurationProperty",
         },
         transmission_target: {
             value: ccAssociationSlackTransmissionTargetPropertyToHclTerraform(struct!.transmissionTarget),
@@ -3416,7 +3416,7 @@ export class ServiceNowConfigurationPropertyOutputReference extends cdktn.Comple
         return this._instanceId;
     }
 }
-export interface BidirectionalProperty {
+export interface SlackBidirectionalConfigurationProperty {
     /**
     * Whether bidirectional communication is enabled for this association. When set to true, you can mention the agent in a configured Slack channel and it responds in that channel. When omitted or set to false, the agent ignores mentions and only sends notifications
     *
@@ -3430,7 +3430,7 @@ export interface BidirectionalProperty {
     */
     readonly roleArn?: string;
 }
-export class BidirectionalPropertyOutputReference extends cdktn.ComplexObject {
+export class SlackBidirectionalConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3442,7 +3442,7 @@ export class BidirectionalPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): BidirectionalProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SlackBidirectionalConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3459,7 +3459,7 @@ export class BidirectionalPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: BidirectionalProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SlackBidirectionalConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3676,7 +3676,7 @@ export interface SlackConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/devopsagent_association#bidirectional CcAssociation#bidirectional}
     */
-    readonly bidirectional?: BidirectionalProperty;
+    readonly bidirectional?: SlackBidirectionalConfigurationProperty;
     /**
     * Transmission targets for agent notifications
     *
@@ -3757,11 +3757,11 @@ export class SlackConfigurationPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // bidirectional - computed: true, optional: true, required: false
-    private _bidirectional = new BidirectionalPropertyOutputReference(this, "bidirectional");
+    private _bidirectional = new SlackBidirectionalConfigurationPropertyOutputReference(this, "bidirectional");
     public get bidirectional() {
         return this._bidirectional;
     }
-    public putBidirectional(value: BidirectionalProperty) {
+    public putBidirectional(value: SlackBidirectionalConfigurationProperty) {
         this._bidirectional.internalValue = value;
     }
     public resetBidirectional() {

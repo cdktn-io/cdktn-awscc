@@ -11,7 +11,7 @@ export interface CcFlowMediaStreamProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_flow_media_stream#attributes CcFlowMediaStream#attributes}
     */
-    readonly attributes?: CcFlowMediaStream.AttributesProperty;
+    readonly attributes?: CcFlowMediaStream.MediaStreamAttributesProperty;
     /**
     * The sample rate (in Hz) for the stream. If the media stream type is video or ancillary data, set this value to 90000. If the media stream type is audio, set this value to either 48000 or 96000.
     *
@@ -53,7 +53,7 @@ export interface CcFlowMediaStreamProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_flow_media_stream#tags CcFlowMediaStream#tags}
     */
-    readonly tags?: CcFlowMediaStream.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcFlowMediaStream.TagProperty[] | cdktn.IResolvable;
     /**
     * The resolution of the video. Required for a video media stream and rejected for other media stream types.
     *
@@ -133,11 +133,11 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     }
 
     // attributes - computed: true, optional: true, required: false
-    private _attributes = new CcFlowMediaStream.AttributesPropertyOutputReference(this, "attributes");
+    private _attributes = new CcFlowMediaStream.MediaStreamAttributesPropertyOutputReference(this, "attributes");
     public get attributes() {
         return this._attributes;
     }
-    public putAttributes(value: CcFlowMediaStream.AttributesProperty) {
+    public putAttributes(value: CcFlowMediaStream.MediaStreamAttributesProperty) {
         this._attributes.internalValue = value;
     }
     public resetAttributes() {
@@ -243,11 +243,11 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcFlowMediaStream.TagsPropertyList(this, "tags", true);
+    private _tags = new CcFlowMediaStream.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcFlowMediaStream.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcFlowMediaStream.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -280,14 +280,14 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
-            attributes: ccFlowMediaStreamResourceAttributesPropertyToTerraform(this._attributes.internalValue),
+            attributes: ccFlowMediaStreamMediaStreamAttributesPropertyToTerraform(this._attributes.internalValue),
             clock_rate: cdktn.numberToTerraform(this._clockRate),
             description: cdktn.stringToTerraform(this._description),
             flow_arn: cdktn.stringToTerraform(this._flowArn),
             media_stream_id: cdktn.numberToTerraform(this._mediaStreamId),
             media_stream_name: cdktn.stringToTerraform(this._mediaStreamName),
             media_stream_type: cdktn.stringToTerraform(this._mediaStreamType),
-            tags: cdktn.listMapper(ccFlowMediaStreamResourceTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccFlowMediaStreamTagPropertyToTerraform, false)(this._tags.internalValue),
             video_format: cdktn.stringToTerraform(this._videoFormat),
         };
     }
@@ -295,10 +295,10 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
             attributes: {
-                value: ccFlowMediaStreamResourceAttributesPropertyToHclTerraform(this._attributes.internalValue),
+                value: ccFlowMediaStreamMediaStreamAttributesPropertyToHclTerraform(this._attributes.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcFlowMediaStream.AttributesProperty",
+                storageClassType: "CcFlowMediaStream.MediaStreamAttributesProperty",
             },
             clock_rate: {
                 value: cdktn.numberToHclTerraform(this._clockRate),
@@ -337,10 +337,10 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccFlowMediaStreamResourceTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccFlowMediaStreamTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcFlowMediaStream.TagsPropertyList",
+                storageClassType: "CcFlowMediaStream.TagPropertyList",
             },
             video_format: {
                 value: cdktn.stringToHclTerraform(this._videoFormat),
@@ -355,7 +355,7 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
     }
 }
 
-export function ccFlowMediaStreamResourceFmtpPropertyToTerraform(struct?: CcFlowMediaStream.FmtpProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamFmtpPropertyToTerraform(struct?: CcFlowMediaStream.FmtpProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -372,7 +372,7 @@ export function ccFlowMediaStreamResourceFmtpPropertyToTerraform(struct?: CcFlow
 }
 
 
-export function ccFlowMediaStreamResourceFmtpPropertyToHclTerraform(struct?: CcFlowMediaStream.FmtpProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamFmtpPropertyToHclTerraform(struct?: CcFlowMediaStream.FmtpProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -427,26 +427,26 @@ export function ccFlowMediaStreamResourceFmtpPropertyToHclTerraform(struct?: CcF
 }
 
 
-export function ccFlowMediaStreamResourceAttributesPropertyToTerraform(struct?: CcFlowMediaStream.AttributesProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamMediaStreamAttributesPropertyToTerraform(struct?: CcFlowMediaStream.MediaStreamAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        fmtp: ccFlowMediaStreamResourceFmtpPropertyToTerraform(struct!.fmtp),
+        fmtp: ccFlowMediaStreamFmtpPropertyToTerraform(struct!.fmtp),
         lang: cdktn.stringToTerraform(struct!.lang),
     }
 }
 
 
-export function ccFlowMediaStreamResourceAttributesPropertyToHclTerraform(struct?: CcFlowMediaStream.AttributesProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamMediaStreamAttributesPropertyToHclTerraform(struct?: CcFlowMediaStream.MediaStreamAttributesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         fmtp: {
-            value: ccFlowMediaStreamResourceFmtpPropertyToHclTerraform(struct!.fmtp),
+            value: ccFlowMediaStreamFmtpPropertyToHclTerraform(struct!.fmtp),
             isBlock: true,
             type: "struct",
             storageClassType: "FmtpProperty",
@@ -464,7 +464,7 @@ export function ccFlowMediaStreamResourceAttributesPropertyToHclTerraform(struct
 }
 
 
-export function ccFlowMediaStreamResourceTagsPropertyToTerraform(struct?: CcFlowMediaStream.TagsProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamTagPropertyToTerraform(struct?: CcFlowMediaStream.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -476,7 +476,7 @@ export function ccFlowMediaStreamResourceTagsPropertyToTerraform(struct?: CcFlow
 }
 
 
-export function ccFlowMediaStreamResourceTagsPropertyToHclTerraform(struct?: CcFlowMediaStream.TagsProperty | cdktn.IResolvable): any {
+export function ccFlowMediaStreamTagPropertyToHclTerraform(struct?: CcFlowMediaStream.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -736,7 +736,7 @@ export class FmtpPropertyOutputReference extends cdktn.ComplexObject {
         return this._tcs;
     }
 }
-export interface AttributesProperty {
+export interface MediaStreamAttributesProperty {
     /**
     * A set of parameters that define the media stream.
     *
@@ -750,7 +750,7 @@ export interface AttributesProperty {
     */
     readonly lang?: string;
 }
-export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
+export class MediaStreamAttributesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -762,7 +762,7 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AttributesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MediaStreamAttributesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -779,7 +779,7 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AttributesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MediaStreamAttributesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -830,7 +830,7 @@ export class AttributesPropertyOutputReference extends cdktn.ComplexObject {
         return this._lang;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -844,7 +844,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -858,7 +858,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -875,7 +875,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -927,8 +927,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -942,8 +942,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

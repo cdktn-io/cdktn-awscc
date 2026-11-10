@@ -304,7 +304,7 @@ export class CcDataset extends cdktn.TerraformResource {
     }
 }
 
-export function ccDatasetSessionPropertyToTerraform(struct?: CcDataset.SessionProperty | cdktn.IResolvable): any {
+export function ccDatasetSessionConfigPropertyToTerraform(struct?: CcDataset.SessionConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -316,7 +316,7 @@ export function ccDatasetSessionPropertyToTerraform(struct?: CcDataset.SessionPr
 }
 
 
-export function ccDatasetSessionPropertyToHclTerraform(struct?: CcDataset.SessionProperty | cdktn.IResolvable): any {
+export function ccDatasetSessionConfigPropertyToHclTerraform(struct?: CcDataset.SessionConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -347,7 +347,7 @@ export function ccDatasetDatasetConfigPropertyToTerraform(struct?: CcDataset.Dat
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        session: ccDatasetSessionPropertyToTerraform(struct!.session),
+        session: ccDatasetSessionConfigPropertyToTerraform(struct!.session),
     }
 }
 
@@ -359,10 +359,10 @@ export function ccDatasetDatasetConfigPropertyToHclTerraform(struct?: CcDataset.
     }
     const attrs = {
         session: {
-            value: ccDatasetSessionPropertyToHclTerraform(struct!.session),
+            value: ccDatasetSessionConfigPropertyToHclTerraform(struct!.session),
             isBlock: true,
             type: "struct",
-            storageClassType: "SessionProperty",
+            storageClassType: "SessionConfigProperty",
         },
     };
 
@@ -520,7 +520,7 @@ export function ccDatasetTagPropertyToHclTerraform(struct?: CcDataset.TagPropert
 
 
 export namespace CcDataset {
-export interface SessionProperty {
+export interface SessionConfigProperty {
     /**
     * The end time of the session as an ISO 8601 UTC instant, for example 2024-12-31T23:59:59Z.
     *
@@ -534,7 +534,7 @@ export interface SessionProperty {
     */
     readonly sessionStartTime?: string;
 }
-export class SessionPropertyOutputReference extends cdktn.ComplexObject {
+export class SessionConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -546,7 +546,7 @@ export class SessionPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): SessionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): SessionConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -563,7 +563,7 @@ export class SessionPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: SessionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: SessionConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -620,7 +620,7 @@ export interface DatasetConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_dataset#session CcDataset#session}
     */
-    readonly session?: SessionProperty;
+    readonly session?: SessionConfigProperty;
 }
 export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -665,11 +665,11 @@ export class DatasetConfigPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // session - computed: true, optional: true, required: false
-    private _session = new SessionPropertyOutputReference(this, "session");
+    private _session = new SessionConfigPropertyOutputReference(this, "session");
     public get session() {
         return this._session;
     }
-    public putSession(value: SessionProperty) {
+    public putSession(value: SessionConfigProperty) {
         this._session.internalValue = value;
     }
     public resetSession() {

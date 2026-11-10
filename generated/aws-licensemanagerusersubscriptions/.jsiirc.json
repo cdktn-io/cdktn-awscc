@@ -4,7 +4,7 @@
       "module": "cdktn_awscc.aws_licensemanagerusersubscriptions"
     },
     "dotnet": {
-      "namespace": "Io.Cdktn.AwsCc.Licensemanagerusersubscriptions"
+      "namespace": "Io.Cdktn.AwsCc.LicenseManagerUserSubscriptions"
     },
     "java": {
       "package": "io.cdktn.awscc.services.licensemanagerusersubscriptions"

@@ -745,7 +745,7 @@ export function ccOriginEndpointDashDvbSettingsPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccOriginEndpointDashManifestsFilterConfigurationMultiviewPropertyToTerraform(struct?: CcOriginEndpoint.DashManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMultiviewFilterConfigurationPropertyToTerraform(struct?: CcOriginEndpoint.MultiviewFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -757,7 +757,7 @@ export function ccOriginEndpointDashManifestsFilterConfigurationMultiviewPropert
 }
 
 
-export function ccOriginEndpointDashManifestsFilterConfigurationMultiviewPropertyToHclTerraform(struct?: CcOriginEndpoint.DashManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMultiviewFilterConfigurationPropertyToHclTerraform(struct?: CcOriginEndpoint.MultiviewFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -792,7 +792,7 @@ export function ccOriginEndpointFilterConfigurationPropertyToTerraform(struct?: 
         drm_settings: cdktn.stringToTerraform(struct!.drmSettings),
         end: cdktn.stringToTerraform(struct!.end),
         manifest_filter: cdktn.stringToTerraform(struct!.manifestFilter),
-        multiview: ccOriginEndpointDashManifestsFilterConfigurationMultiviewPropertyToTerraform(struct!.multiview),
+        multiview: ccOriginEndpointMultiviewFilterConfigurationPropertyToTerraform(struct!.multiview),
         start: cdktn.stringToTerraform(struct!.start),
         time_delay_seconds: cdktn.numberToTerraform(struct!.timeDelaySeconds),
     }
@@ -830,10 +830,10 @@ export function ccOriginEndpointFilterConfigurationPropertyToHclTerraform(struct
             storageClassType: "string",
         },
         multiview: {
-            value: ccOriginEndpointDashManifestsFilterConfigurationMultiviewPropertyToHclTerraform(struct!.multiview),
+            value: ccOriginEndpointMultiviewFilterConfigurationPropertyToHclTerraform(struct!.multiview),
             isBlock: true,
             type: "struct",
-            storageClassType: "DashManifestsFilterConfigurationMultiviewProperty",
+            storageClassType: "MultiviewFilterConfigurationProperty",
         },
         start: {
             value: cdktn.stringToHclTerraform(struct!.start),
@@ -1239,7 +1239,7 @@ export function ccOriginEndpointForceEndpointErrorConfigurationPropertyToHclTerr
 }
 
 
-export function ccOriginEndpointHlsManifestsFilterConfigurationMultiviewPropertyToTerraform(struct?: CcOriginEndpoint.HlsManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMultiviewPropertyToTerraform(struct?: CcOriginEndpoint.MultiviewProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1251,7 +1251,7 @@ export function ccOriginEndpointHlsManifestsFilterConfigurationMultiviewProperty
 }
 
 
-export function ccOriginEndpointHlsManifestsFilterConfigurationMultiviewPropertyToHclTerraform(struct?: CcOriginEndpoint.HlsManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMultiviewPropertyToHclTerraform(struct?: CcOriginEndpoint.MultiviewProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1286,7 +1286,7 @@ export function ccOriginEndpointHlsManifestsFilterConfigurationPropertyToTerrafo
         drm_settings: cdktn.stringToTerraform(struct!.drmSettings),
         end: cdktn.stringToTerraform(struct!.end),
         manifest_filter: cdktn.stringToTerraform(struct!.manifestFilter),
-        multiview: ccOriginEndpointHlsManifestsFilterConfigurationMultiviewPropertyToTerraform(struct!.multiview),
+        multiview: ccOriginEndpointMultiviewPropertyToTerraform(struct!.multiview),
         start: cdktn.stringToTerraform(struct!.start),
         time_delay_seconds: cdktn.numberToTerraform(struct!.timeDelaySeconds),
     }
@@ -1324,10 +1324,10 @@ export function ccOriginEndpointHlsManifestsFilterConfigurationPropertyToHclTerr
             storageClassType: "string",
         },
         multiview: {
-            value: ccOriginEndpointHlsManifestsFilterConfigurationMultiviewPropertyToHclTerraform(struct!.multiview),
+            value: ccOriginEndpointMultiviewPropertyToHclTerraform(struct!.multiview),
             isBlock: true,
             type: "struct",
-            storageClassType: "HlsManifestsFilterConfigurationMultiviewProperty",
+            storageClassType: "MultiviewProperty",
         },
         start: {
             value: cdktn.stringToHclTerraform(struct!.start),
@@ -1515,7 +1515,7 @@ export function ccOriginEndpointHlsManifestConfigurationPropertyToHclTerraform(s
 }
 
 
-export function ccOriginEndpointLowLatencyHlsManifestsFilterConfigurationPropertyToTerraform(struct?: CcOriginEndpoint.LowLatencyHlsManifestsFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointLowLatencyHlsFilterConfigurationPropertyToTerraform(struct?: CcOriginEndpoint.LowLatencyHlsFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1531,7 +1531,7 @@ export function ccOriginEndpointLowLatencyHlsManifestsFilterConfigurationPropert
 }
 
 
-export function ccOriginEndpointLowLatencyHlsManifestsFilterConfigurationPropertyToHclTerraform(struct?: CcOriginEndpoint.LowLatencyHlsManifestsFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointLowLatencyHlsFilterConfigurationPropertyToHclTerraform(struct?: CcOriginEndpoint.LowLatencyHlsFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1661,7 +1661,7 @@ export function ccOriginEndpointLowLatencyHlsManifestConfigurationPropertyToTerr
     }
     return {
         child_manifest_name: cdktn.stringToTerraform(struct!.childManifestName),
-        filter_configuration: ccOriginEndpointLowLatencyHlsManifestsFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
+        filter_configuration: ccOriginEndpointLowLatencyHlsFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
         manifest_name: cdktn.stringToTerraform(struct!.manifestName),
         manifest_window_seconds: cdktn.numberToTerraform(struct!.manifestWindowSeconds),
         program_date_time_interval_seconds: cdktn.numberToTerraform(struct!.programDateTimeIntervalSeconds),
@@ -1687,10 +1687,10 @@ export function ccOriginEndpointLowLatencyHlsManifestConfigurationPropertyToHclT
             storageClassType: "string",
         },
         filter_configuration: {
-            value: ccOriginEndpointLowLatencyHlsManifestsFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
+            value: ccOriginEndpointLowLatencyHlsFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "LowLatencyHlsManifestsFilterConfigurationProperty",
+            storageClassType: "LowLatencyHlsFilterConfigurationProperty",
         },
         manifest_name: {
             value: cdktn.stringToHclTerraform(struct!.manifestName),
@@ -1747,7 +1747,7 @@ export function ccOriginEndpointLowLatencyHlsManifestConfigurationPropertyToHclT
 }
 
 
-export function ccOriginEndpointMssManifestsFilterConfigurationPropertyToTerraform(struct?: CcOriginEndpoint.MssManifestsFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMssFilterConfigurationPropertyToTerraform(struct?: CcOriginEndpoint.MssFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1763,7 +1763,7 @@ export function ccOriginEndpointMssManifestsFilterConfigurationPropertyToTerrafo
 }
 
 
-export function ccOriginEndpointMssManifestsFilterConfigurationPropertyToHclTerraform(struct?: CcOriginEndpoint.MssManifestsFilterConfigurationProperty | cdktn.IResolvable): any {
+export function ccOriginEndpointMssFilterConfigurationPropertyToHclTerraform(struct?: CcOriginEndpoint.MssFilterConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1818,7 +1818,7 @@ export function ccOriginEndpointMssManifestConfigurationPropertyToTerraform(stru
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        filter_configuration: ccOriginEndpointMssManifestsFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
+        filter_configuration: ccOriginEndpointMssFilterConfigurationPropertyToTerraform(struct!.filterConfiguration),
         manifest_layout: cdktn.stringToTerraform(struct!.manifestLayout),
         manifest_name: cdktn.stringToTerraform(struct!.manifestName),
         manifest_window_seconds: cdktn.numberToTerraform(struct!.manifestWindowSeconds),
@@ -1833,10 +1833,10 @@ export function ccOriginEndpointMssManifestConfigurationPropertyToHclTerraform(s
     }
     const attrs = {
         filter_configuration: {
-            value: ccOriginEndpointMssManifestsFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
+            value: ccOriginEndpointMssFilterConfigurationPropertyToHclTerraform(struct!.filterConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "MssManifestsFilterConfigurationProperty",
+            storageClassType: "MssFilterConfigurationProperty",
         },
         manifest_layout: {
             value: cdktn.stringToHclTerraform(struct!.manifestLayout),
@@ -2842,7 +2842,7 @@ export class DashDvbSettingsPropertyOutputReference extends cdktn.ComplexObject 
         return this._fontDownload.internalValue;
     }
 }
-export interface DashManifestsFilterConfigurationMultiviewProperty {
+export interface MultiviewFilterConfigurationProperty {
     /**
     * <p>A tile layout for a multiview channel. Each layout determines how many source tiles are composited into the output and how those tiles are arranged.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>LAYOUT_2EH</code> ? Two tiles of equal size, arranged horizontally.</p> </li> <li> <p> <code>LAYOUT_2PL</code> ? Two tiles, with one larger primary tile.</p> </li> <li> <p> <code>LAYOUT_3EL</code> ? Three tiles of equal size, arranged in two columns.</p> </li> <li> <p> <code>LAYOUT_3PL</code> ? Three tiles, with one larger primary tile on the left and two stacked on the right.</p> </li> <li> <p> <code>LAYOUT_4E</code> ? Four tiles of equal size, arranged in a two-by-two grid.</p> </li> <li> <p> <code>LAYOUT_4PL</code> ? Four tiles, with one larger primary tile on the left and three stacked on the right.</p> </li> </ul>
     *
@@ -2856,7 +2856,7 @@ export interface DashManifestsFilterConfigurationMultiviewProperty {
     */
     readonly sources?: string[];
 }
-export class DashManifestsFilterConfigurationMultiviewPropertyOutputReference extends cdktn.ComplexObject {
+export class MultiviewFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -2868,7 +2868,7 @@ export class DashManifestsFilterConfigurationMultiviewPropertyOutputReference ex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DashManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MultiviewFilterConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -2885,7 +2885,7 @@ export class DashManifestsFilterConfigurationMultiviewPropertyOutputReference ex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DashManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MultiviewFilterConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -2966,7 +2966,7 @@ export interface FilterConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#multiview CcOriginEndpoint#multiview}
     */
-    readonly multiview?: DashManifestsFilterConfigurationMultiviewProperty;
+    readonly multiview?: MultiviewFilterConfigurationProperty;
     /**
     * <p>Optionally specify the start time for all of your manifest egress requests. When you include start time, note that you cannot use start time query parameters for this manifest's endpoint URL.</p>
     *
@@ -3123,11 +3123,11 @@ export class FilterConfigurationPropertyOutputReference extends cdktn.ComplexObj
     }
 
     // multiview - computed: true, optional: true, required: false
-    private _multiview = new DashManifestsFilterConfigurationMultiviewPropertyOutputReference(this, "multiview");
+    private _multiview = new MultiviewFilterConfigurationPropertyOutputReference(this, "multiview");
     public get multiview() {
         return this._multiview;
     }
-    public putMultiview(value: DashManifestsFilterConfigurationMultiviewProperty) {
+    public putMultiview(value: MultiviewFilterConfigurationProperty) {
         this._multiview.internalValue = value;
     }
     public resetMultiview() {
@@ -4336,7 +4336,7 @@ export class ForceEndpointErrorConfigurationPropertyOutputReference extends cdkt
         return this._endpointErrorConditions;
     }
 }
-export interface HlsManifestsFilterConfigurationMultiviewProperty {
+export interface MultiviewProperty {
     /**
     * <p>A tile layout for a multiview channel. Each layout determines how many source tiles are composited into the output and how those tiles are arranged.</p> <p>The allowed values are:</p> <ul> <li> <p> <code>LAYOUT_2EH</code> ? Two tiles of equal size, arranged horizontally.</p> </li> <li> <p> <code>LAYOUT_2PL</code> ? Two tiles, with one larger primary tile.</p> </li> <li> <p> <code>LAYOUT_3EL</code> ? Three tiles of equal size, arranged in two columns.</p> </li> <li> <p> <code>LAYOUT_3PL</code> ? Three tiles, with one larger primary tile on the left and two stacked on the right.</p> </li> <li> <p> <code>LAYOUT_4E</code> ? Four tiles of equal size, arranged in a two-by-two grid.</p> </li> <li> <p> <code>LAYOUT_4PL</code> ? Four tiles, with one larger primary tile on the left and three stacked on the right.</p> </li> </ul>
     *
@@ -4350,7 +4350,7 @@ export interface HlsManifestsFilterConfigurationMultiviewProperty {
     */
     readonly sources?: string[];
 }
-export class HlsManifestsFilterConfigurationMultiviewPropertyOutputReference extends cdktn.ComplexObject {
+export class MultiviewPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -4362,7 +4362,7 @@ export class HlsManifestsFilterConfigurationMultiviewPropertyOutputReference ext
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): HlsManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MultiviewProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -4379,7 +4379,7 @@ export class HlsManifestsFilterConfigurationMultiviewPropertyOutputReference ext
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: HlsManifestsFilterConfigurationMultiviewProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MultiviewProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -4460,7 +4460,7 @@ export interface HlsManifestsFilterConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#multiview CcOriginEndpoint#multiview}
     */
-    readonly multiview?: HlsManifestsFilterConfigurationMultiviewProperty;
+    readonly multiview?: MultiviewProperty;
     /**
     * <p>Optionally specify the start time for all of your manifest egress requests. When you include start time, note that you cannot use start time query parameters for this manifest's endpoint URL.</p>
     *
@@ -4617,11 +4617,11 @@ export class HlsManifestsFilterConfigurationPropertyOutputReference extends cdkt
     }
 
     // multiview - computed: true, optional: true, required: false
-    private _multiview = new HlsManifestsFilterConfigurationMultiviewPropertyOutputReference(this, "multiview");
+    private _multiview = new MultiviewPropertyOutputReference(this, "multiview");
     public get multiview() {
         return this._multiview;
     }
-    public putMultiview(value: HlsManifestsFilterConfigurationMultiviewProperty) {
+    public putMultiview(value: MultiviewProperty) {
         this._multiview.internalValue = value;
     }
     public resetMultiview() {
@@ -5186,7 +5186,7 @@ export class HlsManifestConfigurationPropertyList extends cdktn.ComplexList {
         return new HlsManifestConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface LowLatencyHlsManifestsFilterConfigurationProperty {
+export interface LowLatencyHlsFilterConfigurationProperty {
     /**
     * <p>Optionally specify the clip start time for all of your manifest egress requests. When you include clip start time, note that you cannot use clip start time query parameters for this manifest's endpoint URL.</p>
     *
@@ -5224,7 +5224,7 @@ export interface LowLatencyHlsManifestsFilterConfigurationProperty {
     */
     readonly timeDelaySeconds?: number;
 }
-export class LowLatencyHlsManifestsFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class LowLatencyHlsFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5236,7 +5236,7 @@ export class LowLatencyHlsManifestsFilterConfigurationPropertyOutputReference ex
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): LowLatencyHlsManifestsFilterConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): LowLatencyHlsFilterConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5269,7 +5269,7 @@ export class LowLatencyHlsManifestsFilterConfigurationPropertyOutputReference ex
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: LowLatencyHlsManifestsFilterConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: LowLatencyHlsFilterConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -5588,7 +5588,7 @@ export interface LowLatencyHlsManifestConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#filter_configuration CcOriginEndpoint#filter_configuration}
     */
-    readonly filterConfiguration?: LowLatencyHlsManifestsFilterConfigurationProperty;
+    readonly filterConfiguration?: LowLatencyHlsFilterConfigurationProperty;
     /**
     * <p>A short short string that's appended to the endpoint URL. The manifest name creates a unique path to this endpoint. If you don't enter a value, MediaPackage uses the default manifest name, index. MediaPackage automatically inserts the format extension, such as .m3u8. You can't use the same manifest name if you use HLS manifest and low-latency HLS manifest. The manifestName on the HLSManifest object overrides the manifestName you provided on the originEndpoint object.</p>
     *
@@ -5751,11 +5751,11 @@ export class LowLatencyHlsManifestConfigurationPropertyOutputReference extends c
     }
 
     // filter_configuration - computed: true, optional: true, required: false
-    private _filterConfiguration = new LowLatencyHlsManifestsFilterConfigurationPropertyOutputReference(this, "filter_configuration");
+    private _filterConfiguration = new LowLatencyHlsFilterConfigurationPropertyOutputReference(this, "filter_configuration");
     public get filterConfiguration() {
         return this._filterConfiguration;
     }
-    public putFilterConfiguration(value: LowLatencyHlsManifestsFilterConfigurationProperty) {
+    public putFilterConfiguration(value: LowLatencyHlsFilterConfigurationProperty) {
         this._filterConfiguration.internalValue = value;
     }
     public resetFilterConfiguration() {
@@ -5914,7 +5914,7 @@ export class LowLatencyHlsManifestConfigurationPropertyList extends cdktn.Comple
         return new LowLatencyHlsManifestConfigurationPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface MssManifestsFilterConfigurationProperty {
+export interface MssFilterConfigurationProperty {
     /**
     * <p>Optionally specify the clip start time for all of your manifest egress requests. When you include clip start time, note that you cannot use clip start time query parameters for this manifest's endpoint URL.</p>
     *
@@ -5952,7 +5952,7 @@ export interface MssManifestsFilterConfigurationProperty {
     */
     readonly timeDelaySeconds?: number;
 }
-export class MssManifestsFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class MssFilterConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -5964,7 +5964,7 @@ export class MssManifestsFilterConfigurationPropertyOutputReference extends cdkt
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): MssManifestsFilterConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): MssFilterConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -5997,7 +5997,7 @@ export class MssManifestsFilterConfigurationPropertyOutputReference extends cdkt
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: MssManifestsFilterConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: MssFilterConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -6126,7 +6126,7 @@ export interface MssManifestConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#filter_configuration CcOriginEndpoint#filter_configuration}
     */
-    readonly filterConfiguration?: MssManifestsFilterConfigurationProperty;
+    readonly filterConfiguration?: MssFilterConfigurationProperty;
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#manifest_layout CcOriginEndpoint#manifest_layout}
     */
@@ -6207,11 +6207,11 @@ export class MssManifestConfigurationPropertyOutputReference extends cdktn.Compl
     }
 
     // filter_configuration - computed: true, optional: true, required: false
-    private _filterConfiguration = new MssManifestsFilterConfigurationPropertyOutputReference(this, "filter_configuration");
+    private _filterConfiguration = new MssFilterConfigurationPropertyOutputReference(this, "filter_configuration");
     public get filterConfiguration() {
         return this._filterConfiguration;
     }
-    public putFilterConfiguration(value: MssManifestsFilterConfigurationProperty) {
+    public putFilterConfiguration(value: MssFilterConfigurationProperty) {
         this._filterConfiguration.internalValue = value;
     }
     public resetFilterConfiguration() {

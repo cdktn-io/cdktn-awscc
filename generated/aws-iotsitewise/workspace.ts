@@ -23,7 +23,7 @@ export interface CcWorkspaceProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotsitewise_workspace#tags CcWorkspace#tags}
     */
-    readonly tags?: CcWorkspace.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcWorkspace.TagProperty[] | cdktn.IResolvable;
     /**
     * A description of the workspace.
     *
@@ -144,11 +144,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcWorkspace.TagsPropertyList(this, "tags", false);
+    private _tags = new CcWorkspace.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcWorkspace.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcWorkspace.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -206,7 +206,7 @@ export class CcWorkspace extends cdktn.TerraformResource {
         return {
             encryption_configuration: ccWorkspaceEncryptionConfigurationPropertyToTerraform(this._encryptionConfiguration.internalValue),
             kms_key_id: cdktn.stringToTerraform(this._kmsKeyId),
-            tags: cdktn.listMapper(ccWorkspaceTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccWorkspaceTagPropertyToTerraform, false)(this._tags.internalValue),
             workspace_description: cdktn.stringToTerraform(this._workspaceDescription),
             workspace_name: cdktn.stringToTerraform(this._workspaceName),
         };
@@ -227,10 +227,10 @@ export class CcWorkspace extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccWorkspaceTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccWorkspaceTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcWorkspace.TagsPropertyList",
+                storageClassType: "CcWorkspace.TagPropertyList",
             },
             workspace_description: {
                 value: cdktn.stringToHclTerraform(this._workspaceDescription),
@@ -281,7 +281,7 @@ export function ccWorkspaceEncryptionConfigurationPropertyToHclTerraform(struct?
 }
 
 
-export function ccWorkspaceTagsPropertyToTerraform(struct?: CcWorkspace.TagsProperty | cdktn.IResolvable): any {
+export function ccWorkspaceTagPropertyToTerraform(struct?: CcWorkspace.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -293,7 +293,7 @@ export function ccWorkspaceTagsPropertyToTerraform(struct?: CcWorkspace.TagsProp
 }
 
 
-export function ccWorkspaceTagsPropertyToHclTerraform(struct?: CcWorkspace.TagsProperty | cdktn.IResolvable): any {
+export function ccWorkspaceTagPropertyToHclTerraform(struct?: CcWorkspace.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -382,7 +382,7 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
         return this._encryptionType;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag.
     *
@@ -396,7 +396,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -410,7 +410,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -427,7 +427,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -479,8 +479,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -494,8 +494,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

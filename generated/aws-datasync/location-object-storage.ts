@@ -41,7 +41,7 @@ export interface CcLocationObjectStorageProps extends cdktn.TerraformMetaArgumen
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datasync_location_object_storage#federated_identity CcLocationObjectStorage#federated_identity}
     */
-    readonly federatedIdentity?: CcLocationObjectStorage.FederatedIdentityProperty;
+    readonly federatedIdentity?: CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigProperty;
     /**
     * Optional. The secret key is used if credentials are required to access the self-managed object storage server.
     *
@@ -236,11 +236,11 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
     }
 
     // federated_identity - computed: true, optional: true, required: false
-    private _federatedIdentity = new CcLocationObjectStorage.FederatedIdentityPropertyOutputReference(this, "federated_identity");
+    private _federatedIdentity = new CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigPropertyOutputReference(this, "federated_identity");
     public get federatedIdentity() {
         return this._federatedIdentity;
     }
-    public putFederatedIdentity(value: CcLocationObjectStorage.FederatedIdentityProperty) {
+    public putFederatedIdentity(value: CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigProperty) {
         this._federatedIdentity.internalValue = value;
     }
     public resetFederatedIdentity() {
@@ -395,7 +395,7 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
             bucket_name: cdktn.stringToTerraform(this._bucketName),
             cmk_secret_config: ccLocationObjectStorageCmkSecretConfigPropertyToTerraform(this._cmkSecretConfig.internalValue),
             custom_secret_config: ccLocationObjectStorageCustomSecretConfigPropertyToTerraform(this._customSecretConfig.internalValue),
-            federated_identity: ccLocationObjectStorageFederatedIdentityPropertyToTerraform(this._federatedIdentity.internalValue),
+            federated_identity: ccLocationObjectStorageObjectStorageFederatedIdentityConfigPropertyToTerraform(this._federatedIdentity.internalValue),
             secret_key: cdktn.stringToTerraform(this._secretKey),
             server_certificate: cdktn.stringToTerraform(this._serverCertificate),
             server_hostname: cdktn.stringToTerraform(this._serverHostname),
@@ -439,10 +439,10 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
                 storageClassType: "CcLocationObjectStorage.CustomSecretConfigProperty",
             },
             federated_identity: {
-                value: ccLocationObjectStorageFederatedIdentityPropertyToHclTerraform(this._federatedIdentity.internalValue),
+                value: ccLocationObjectStorageObjectStorageFederatedIdentityConfigPropertyToHclTerraform(this._federatedIdentity.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcLocationObjectStorage.FederatedIdentityProperty",
+                storageClassType: "CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigProperty",
             },
             secret_key: {
                 value: cdktn.stringToHclTerraform(this._secretKey),
@@ -560,7 +560,7 @@ export function ccLocationObjectStorageCustomSecretConfigPropertyToHclTerraform(
 }
 
 
-export function ccLocationObjectStorageGoogleOidcPropertyToTerraform(struct?: CcLocationObjectStorage.GoogleOidcProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageGoogleOidcConfigPropertyToTerraform(struct?: CcLocationObjectStorage.GoogleOidcConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -574,7 +574,7 @@ export function ccLocationObjectStorageGoogleOidcPropertyToTerraform(struct?: Cc
 }
 
 
-export function ccLocationObjectStorageGoogleOidcPropertyToHclTerraform(struct?: CcLocationObjectStorage.GoogleOidcProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageGoogleOidcConfigPropertyToHclTerraform(struct?: CcLocationObjectStorage.GoogleOidcConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -611,28 +611,28 @@ export function ccLocationObjectStorageGoogleOidcPropertyToHclTerraform(struct?:
 }
 
 
-export function ccLocationObjectStorageExternalIdentityPropertyToTerraform(struct?: CcLocationObjectStorage.ExternalIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageObjectStorageExternalIdentityConfigPropertyToTerraform(struct?: CcLocationObjectStorage.ObjectStorageExternalIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        google_oidc: ccLocationObjectStorageGoogleOidcPropertyToTerraform(struct!.googleOidc),
+        google_oidc: ccLocationObjectStorageGoogleOidcConfigPropertyToTerraform(struct!.googleOidc),
     }
 }
 
 
-export function ccLocationObjectStorageExternalIdentityPropertyToHclTerraform(struct?: CcLocationObjectStorage.ExternalIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageObjectStorageExternalIdentityConfigPropertyToHclTerraform(struct?: CcLocationObjectStorage.ObjectStorageExternalIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         google_oidc: {
-            value: ccLocationObjectStorageGoogleOidcPropertyToHclTerraform(struct!.googleOidc),
+            value: ccLocationObjectStorageGoogleOidcConfigPropertyToHclTerraform(struct!.googleOidc),
             isBlock: true,
             type: "struct",
-            storageClassType: "GoogleOidcProperty",
+            storageClassType: "GoogleOidcConfigProperty",
         },
     };
 
@@ -641,19 +641,19 @@ export function ccLocationObjectStorageExternalIdentityPropertyToHclTerraform(st
 }
 
 
-export function ccLocationObjectStorageFederatedIdentityPropertyToTerraform(struct?: CcLocationObjectStorage.FederatedIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageObjectStorageFederatedIdentityConfigPropertyToTerraform(struct?: CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         aws_iam_role: cdktn.stringToTerraform(struct!.awsIamRole),
-        external_identity: ccLocationObjectStorageExternalIdentityPropertyToTerraform(struct!.externalIdentity),
+        external_identity: ccLocationObjectStorageObjectStorageExternalIdentityConfigPropertyToTerraform(struct!.externalIdentity),
     }
 }
 
 
-export function ccLocationObjectStorageFederatedIdentityPropertyToHclTerraform(struct?: CcLocationObjectStorage.FederatedIdentityProperty | cdktn.IResolvable): any {
+export function ccLocationObjectStorageObjectStorageFederatedIdentityConfigPropertyToHclTerraform(struct?: CcLocationObjectStorage.ObjectStorageFederatedIdentityConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -666,10 +666,10 @@ export function ccLocationObjectStorageFederatedIdentityPropertyToHclTerraform(s
             storageClassType: "string",
         },
         external_identity: {
-            value: ccLocationObjectStorageExternalIdentityPropertyToHclTerraform(struct!.externalIdentity),
+            value: ccLocationObjectStorageObjectStorageExternalIdentityConfigPropertyToHclTerraform(struct!.externalIdentity),
             isBlock: true,
             type: "struct",
-            storageClassType: "ExternalIdentityProperty",
+            storageClassType: "ObjectStorageExternalIdentityConfigProperty",
         },
     };
 
@@ -902,7 +902,7 @@ export class CustomSecretConfigPropertyOutputReference extends cdktn.ComplexObje
         return this._secretArn;
     }
 }
-export interface GoogleOidcProperty {
+export interface GoogleOidcConfigProperty {
     /**
     * The name of the Google Cloud workload identity pool that DataSync federates with.
     *
@@ -928,7 +928,7 @@ export interface GoogleOidcProperty {
     */
     readonly projectNumber?: string;
 }
-export class GoogleOidcPropertyOutputReference extends cdktn.ComplexObject {
+export class GoogleOidcConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -940,7 +940,7 @@ export class GoogleOidcPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): GoogleOidcProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): GoogleOidcConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -965,7 +965,7 @@ export class GoogleOidcPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: GoogleOidcProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: GoogleOidcConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1052,15 +1052,15 @@ export class GoogleOidcPropertyOutputReference extends cdktn.ComplexObject {
         return this._projectNumber;
     }
 }
-export interface ExternalIdentityProperty {
+export interface ObjectStorageExternalIdentityConfigProperty {
     /**
     * Specifies the Google Cloud workload identity federation configuration that DataSync uses to obtain an access token for your Google Cloud Storage bucket.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datasync_location_object_storage#google_oidc CcLocationObjectStorage#google_oidc}
     */
-    readonly googleOidc?: GoogleOidcProperty;
+    readonly googleOidc?: GoogleOidcConfigProperty;
 }
-export class ExternalIdentityPropertyOutputReference extends cdktn.ComplexObject {
+export class ObjectStorageExternalIdentityConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1072,7 +1072,7 @@ export class ExternalIdentityPropertyOutputReference extends cdktn.ComplexObject
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ExternalIdentityProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ObjectStorageExternalIdentityConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1085,7 +1085,7 @@ export class ExternalIdentityPropertyOutputReference extends cdktn.ComplexObject
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ExternalIdentityProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ObjectStorageExternalIdentityConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1103,11 +1103,11 @@ export class ExternalIdentityPropertyOutputReference extends cdktn.ComplexObject
     }
 
     // google_oidc - computed: true, optional: true, required: false
-    private _googleOidc = new GoogleOidcPropertyOutputReference(this, "google_oidc");
+    private _googleOidc = new GoogleOidcConfigPropertyOutputReference(this, "google_oidc");
     public get googleOidc() {
         return this._googleOidc;
     }
-    public putGoogleOidc(value: GoogleOidcProperty) {
+    public putGoogleOidc(value: GoogleOidcConfigProperty) {
         this._googleOidc.internalValue = value;
     }
     public resetGoogleOidc() {
@@ -1118,7 +1118,7 @@ export class ExternalIdentityPropertyOutputReference extends cdktn.ComplexObject
         return this._googleOidc.internalValue;
     }
 }
-export interface FederatedIdentityProperty {
+export interface ObjectStorageFederatedIdentityConfigProperty {
     /**
     * Specifies the ARN of the AWS Identity and Access Management (IAM) role that DataSync assumes to mint the OIDC token used to authenticate with the identity provider.
     *
@@ -1130,9 +1130,9 @@ export interface FederatedIdentityProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datasync_location_object_storage#external_identity CcLocationObjectStorage#external_identity}
     */
-    readonly externalIdentity?: ExternalIdentityProperty;
+    readonly externalIdentity?: ObjectStorageExternalIdentityConfigProperty;
 }
-export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObject {
+export class ObjectStorageFederatedIdentityConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1144,7 +1144,7 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): FederatedIdentityProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ObjectStorageFederatedIdentityConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1161,7 +1161,7 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: FederatedIdentityProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ObjectStorageFederatedIdentityConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1197,11 +1197,11 @@ export class FederatedIdentityPropertyOutputReference extends cdktn.ComplexObjec
     }
 
     // external_identity - computed: true, optional: true, required: false
-    private _externalIdentity = new ExternalIdentityPropertyOutputReference(this, "external_identity");
+    private _externalIdentity = new ObjectStorageExternalIdentityConfigPropertyOutputReference(this, "external_identity");
     public get externalIdentity() {
         return this._externalIdentity;
     }
-    public putExternalIdentity(value: ExternalIdentityProperty) {
+    public putExternalIdentity(value: ObjectStorageExternalIdentityConfigProperty) {
         this._externalIdentity.internalValue = value;
     }
     public resetExternalIdentity() {

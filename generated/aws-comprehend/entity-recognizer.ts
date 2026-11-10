@@ -17,7 +17,7 @@ export interface CcEntityRecognizerProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#input_data_config CcEntityRecognizer#input_data_config}
     */
-    readonly inputDataConfig: CcEntityRecognizer.InputDataConfigProperty;
+    readonly inputDataConfig: CcEntityRecognizer.EntityRecognizerInputDataConfigProperty;
     /**
     * The language of the input documents. All documents must be in the same language.
     *
@@ -47,7 +47,7 @@ export interface CcEntityRecognizerProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#tags CcEntityRecognizer#tags}
     */
-    readonly tags?: CcEntityRecognizer.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcEntityRecognizer.TagProperty[] | cdktn.IResolvable;
     /**
     * The version name given to the entity recognizer.
     *
@@ -158,11 +158,11 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
     }
 
     // input_data_config - computed: false, optional: false, required: true
-    private _inputDataConfig = new CcEntityRecognizer.InputDataConfigPropertyOutputReference(this, "input_data_config");
+    private _inputDataConfig = new CcEntityRecognizer.EntityRecognizerInputDataConfigPropertyOutputReference(this, "input_data_config");
     public get inputDataConfig() {
         return this._inputDataConfig;
     }
-    public putInputDataConfig(value: CcEntityRecognizer.InputDataConfigProperty) {
+    public putInputDataConfig(value: CcEntityRecognizer.EntityRecognizerInputDataConfigProperty) {
         this._inputDataConfig.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -229,11 +229,11 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcEntityRecognizer.TagsPropertyList(this, "tags", true);
+    private _tags = new CcEntityRecognizer.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcEntityRecognizer.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcEntityRecognizer.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -299,12 +299,12 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             data_access_role_arn: cdktn.stringToTerraform(this._dataAccessRoleArn),
-            input_data_config: ccEntityRecognizerInputDataConfigPropertyToTerraform(this._inputDataConfig.internalValue),
+            input_data_config: ccEntityRecognizerEntityRecognizerInputDataConfigPropertyToTerraform(this._inputDataConfig.internalValue),
             language_code: cdktn.stringToTerraform(this._languageCode),
             model_kms_key_id: cdktn.stringToTerraform(this._modelKmsKeyId),
             model_policy: cdktn.stringToTerraform(this._modelPolicy),
             recognizer_name: cdktn.stringToTerraform(this._recognizerName),
-            tags: cdktn.listMapper(ccEntityRecognizerTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccEntityRecognizerTagPropertyToTerraform, false)(this._tags.internalValue),
             version_name: cdktn.stringToTerraform(this._versionName),
             volume_kms_key_id: cdktn.stringToTerraform(this._volumeKmsKeyId),
             vpc_config: ccEntityRecognizerVpcConfigPropertyToTerraform(this._vpcConfig.internalValue),
@@ -320,10 +320,10 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             input_data_config: {
-                value: ccEntityRecognizerInputDataConfigPropertyToHclTerraform(this._inputDataConfig.internalValue),
+                value: ccEntityRecognizerEntityRecognizerInputDataConfigPropertyToHclTerraform(this._inputDataConfig.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcEntityRecognizer.InputDataConfigProperty",
+                storageClassType: "CcEntityRecognizer.EntityRecognizerInputDataConfigProperty",
             },
             language_code: {
                 value: cdktn.stringToHclTerraform(this._languageCode),
@@ -350,10 +350,10 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccEntityRecognizerTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccEntityRecognizerTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcEntityRecognizer.TagsPropertyList",
+                storageClassType: "CcEntityRecognizer.TagPropertyList",
             },
             version_name: {
                 value: cdktn.stringToHclTerraform(this._versionName),
@@ -380,7 +380,7 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
     }
 }
 
-export function ccEntityRecognizerAnnotationsPropertyToTerraform(struct?: CcEntityRecognizer.AnnotationsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerAnnotationsPropertyToTerraform(struct?: CcEntityRecognizer.EntityRecognizerAnnotationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -392,7 +392,7 @@ export function ccEntityRecognizerAnnotationsPropertyToTerraform(struct?: CcEnti
 }
 
 
-export function ccEntityRecognizerAnnotationsPropertyToHclTerraform(struct?: CcEntityRecognizer.AnnotationsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerAnnotationsPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityRecognizerAnnotationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -417,7 +417,7 @@ export function ccEntityRecognizerAnnotationsPropertyToHclTerraform(struct?: CcE
 }
 
 
-export function ccEntityRecognizerAugmentedManifestsPropertyToTerraform(struct?: CcEntityRecognizer.AugmentedManifestsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerAugmentedManifestsListItemPropertyToTerraform(struct?: CcEntityRecognizer.AugmentedManifestsListItemProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -433,7 +433,7 @@ export function ccEntityRecognizerAugmentedManifestsPropertyToTerraform(struct?:
 }
 
 
-export function ccEntityRecognizerAugmentedManifestsPropertyToHclTerraform(struct?: CcEntityRecognizer.AugmentedManifestsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerAugmentedManifestsListItemPropertyToHclTerraform(struct?: CcEntityRecognizer.AugmentedManifestsListItemProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -482,7 +482,7 @@ export function ccEntityRecognizerAugmentedManifestsPropertyToHclTerraform(struc
 }
 
 
-export function ccEntityRecognizerDocumentsPropertyToTerraform(struct?: CcEntityRecognizer.DocumentsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerDocumentsPropertyToTerraform(struct?: CcEntityRecognizer.EntityRecognizerDocumentsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -495,7 +495,7 @@ export function ccEntityRecognizerDocumentsPropertyToTerraform(struct?: CcEntity
 }
 
 
-export function ccEntityRecognizerDocumentsPropertyToHclTerraform(struct?: CcEntityRecognizer.DocumentsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerDocumentsPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityRecognizerDocumentsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -526,7 +526,7 @@ export function ccEntityRecognizerDocumentsPropertyToHclTerraform(struct?: CcEnt
 }
 
 
-export function ccEntityRecognizerEntityListPropertyToTerraform(struct?: CcEntityRecognizer.EntityListProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerEntityListPropertyToTerraform(struct?: CcEntityRecognizer.EntityRecognizerEntityListProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -537,7 +537,7 @@ export function ccEntityRecognizerEntityListPropertyToTerraform(struct?: CcEntit
 }
 
 
-export function ccEntityRecognizerEntityListPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityListProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerEntityListPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityRecognizerEntityListProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -556,7 +556,7 @@ export function ccEntityRecognizerEntityListPropertyToHclTerraform(struct?: CcEn
 }
 
 
-export function ccEntityRecognizerEntityTypesPropertyToTerraform(struct?: CcEntityRecognizer.EntityTypesProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityTypesListItemPropertyToTerraform(struct?: CcEntityRecognizer.EntityTypesListItemProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -567,7 +567,7 @@ export function ccEntityRecognizerEntityTypesPropertyToTerraform(struct?: CcEnti
 }
 
 
-export function ccEntityRecognizerEntityTypesPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityTypesProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityTypesListItemPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityTypesListItemProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -586,39 +586,39 @@ export function ccEntityRecognizerEntityTypesPropertyToHclTerraform(struct?: CcE
 }
 
 
-export function ccEntityRecognizerInputDataConfigPropertyToTerraform(struct?: CcEntityRecognizer.InputDataConfigProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerInputDataConfigPropertyToTerraform(struct?: CcEntityRecognizer.EntityRecognizerInputDataConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        annotations: ccEntityRecognizerAnnotationsPropertyToTerraform(struct!.annotations),
-        augmented_manifests: cdktn.listMapper(ccEntityRecognizerAugmentedManifestsPropertyToTerraform, false)(struct!.augmentedManifests),
+        annotations: ccEntityRecognizerEntityRecognizerAnnotationsPropertyToTerraform(struct!.annotations),
+        augmented_manifests: cdktn.listMapper(ccEntityRecognizerAugmentedManifestsListItemPropertyToTerraform, false)(struct!.augmentedManifests),
         data_format: cdktn.stringToTerraform(struct!.dataFormat),
-        documents: ccEntityRecognizerDocumentsPropertyToTerraform(struct!.documents),
-        entity_list: ccEntityRecognizerEntityListPropertyToTerraform(struct!.entityList),
-        entity_types: cdktn.listMapper(ccEntityRecognizerEntityTypesPropertyToTerraform, false)(struct!.entityTypes),
+        documents: ccEntityRecognizerEntityRecognizerDocumentsPropertyToTerraform(struct!.documents),
+        entity_list: ccEntityRecognizerEntityRecognizerEntityListPropertyToTerraform(struct!.entityList),
+        entity_types: cdktn.listMapper(ccEntityRecognizerEntityTypesListItemPropertyToTerraform, false)(struct!.entityTypes),
     }
 }
 
 
-export function ccEntityRecognizerInputDataConfigPropertyToHclTerraform(struct?: CcEntityRecognizer.InputDataConfigProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerEntityRecognizerInputDataConfigPropertyToHclTerraform(struct?: CcEntityRecognizer.EntityRecognizerInputDataConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         annotations: {
-            value: ccEntityRecognizerAnnotationsPropertyToHclTerraform(struct!.annotations),
+            value: ccEntityRecognizerEntityRecognizerAnnotationsPropertyToHclTerraform(struct!.annotations),
             isBlock: true,
             type: "struct",
-            storageClassType: "AnnotationsProperty",
+            storageClassType: "EntityRecognizerAnnotationsProperty",
         },
         augmented_manifests: {
-            value: cdktn.listMapperHcl(ccEntityRecognizerAugmentedManifestsPropertyToHclTerraform, false)(struct!.augmentedManifests),
+            value: cdktn.listMapperHcl(ccEntityRecognizerAugmentedManifestsListItemPropertyToHclTerraform, false)(struct!.augmentedManifests),
             isBlock: true,
             type: "list",
-            storageClassType: "AugmentedManifestsPropertyList",
+            storageClassType: "AugmentedManifestsListItemPropertyList",
         },
         data_format: {
             value: cdktn.stringToHclTerraform(struct!.dataFormat),
@@ -627,22 +627,22 @@ export function ccEntityRecognizerInputDataConfigPropertyToHclTerraform(struct?:
             storageClassType: "string",
         },
         documents: {
-            value: ccEntityRecognizerDocumentsPropertyToHclTerraform(struct!.documents),
+            value: ccEntityRecognizerEntityRecognizerDocumentsPropertyToHclTerraform(struct!.documents),
             isBlock: true,
             type: "struct",
-            storageClassType: "DocumentsProperty",
+            storageClassType: "EntityRecognizerDocumentsProperty",
         },
         entity_list: {
-            value: ccEntityRecognizerEntityListPropertyToHclTerraform(struct!.entityList),
+            value: ccEntityRecognizerEntityRecognizerEntityListPropertyToHclTerraform(struct!.entityList),
             isBlock: true,
             type: "struct",
-            storageClassType: "EntityListProperty",
+            storageClassType: "EntityRecognizerEntityListProperty",
         },
         entity_types: {
-            value: cdktn.listMapperHcl(ccEntityRecognizerEntityTypesPropertyToHclTerraform, false)(struct!.entityTypes),
+            value: cdktn.listMapperHcl(ccEntityRecognizerEntityTypesListItemPropertyToHclTerraform, false)(struct!.entityTypes),
             isBlock: true,
             type: "list",
-            storageClassType: "EntityTypesPropertyList",
+            storageClassType: "EntityTypesListItemPropertyList",
         },
     };
 
@@ -651,7 +651,7 @@ export function ccEntityRecognizerInputDataConfigPropertyToHclTerraform(struct?:
 }
 
 
-export function ccEntityRecognizerTagsPropertyToTerraform(struct?: CcEntityRecognizer.TagsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerTagPropertyToTerraform(struct?: CcEntityRecognizer.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -663,7 +663,7 @@ export function ccEntityRecognizerTagsPropertyToTerraform(struct?: CcEntityRecog
 }
 
 
-export function ccEntityRecognizerTagsPropertyToHclTerraform(struct?: CcEntityRecognizer.TagsProperty | cdktn.IResolvable): any {
+export function ccEntityRecognizerTagPropertyToHclTerraform(struct?: CcEntityRecognizer.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -726,7 +726,7 @@ export function ccEntityRecognizerVpcConfigPropertyToHclTerraform(struct?: CcEnt
 
 
 export namespace CcEntityRecognizer {
-export interface AnnotationsProperty {
+export interface EntityRecognizerAnnotationsProperty {
     /**
     * Specifies the Amazon S3 location where the annotations are located.
     *
@@ -740,7 +740,7 @@ export interface AnnotationsProperty {
     */
     readonly testS3Uri?: string;
 }
-export class AnnotationsPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityRecognizerAnnotationsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -752,7 +752,7 @@ export class AnnotationsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): AnnotationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityRecognizerAnnotationsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -769,7 +769,7 @@ export class AnnotationsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AnnotationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityRecognizerAnnotationsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -820,7 +820,7 @@ export class AnnotationsPropertyOutputReference extends cdktn.ComplexObject {
         return this._testS3Uri;
     }
 }
-export interface AugmentedManifestsProperty {
+export interface AugmentedManifestsListItemProperty {
     /**
     * The S3 prefix to the annotation files that are referred in the augmented manifest file.
     *
@@ -858,7 +858,7 @@ export interface AugmentedManifestsProperty {
     */
     readonly split?: string;
 }
-export class AugmentedManifestsPropertyOutputReference extends cdktn.ComplexObject {
+export class AugmentedManifestsListItemPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -872,7 +872,7 @@ export class AugmentedManifestsPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): AugmentedManifestsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): AugmentedManifestsListItemProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -905,7 +905,7 @@ export class AugmentedManifestsPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: AugmentedManifestsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: AugmentedManifestsListItemProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1029,8 +1029,8 @@ export class AugmentedManifestsPropertyOutputReference extends cdktn.ComplexObje
     }
 }
 
-export class AugmentedManifestsPropertyList extends cdktn.ComplexList {
-    public internalValue? : AugmentedManifestsProperty[] | cdktn.IResolvable
+export class AugmentedManifestsListItemPropertyList extends cdktn.ComplexList {
+    public internalValue? : AugmentedManifestsListItemProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1044,11 +1044,11 @@ export class AugmentedManifestsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): AugmentedManifestsPropertyOutputReference {
-        return new AugmentedManifestsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): AugmentedManifestsListItemPropertyOutputReference {
+        return new AugmentedManifestsListItemPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface DocumentsProperty {
+export interface EntityRecognizerDocumentsProperty {
     /**
     * Specifies how the text in an input file should be processed.
     *
@@ -1068,7 +1068,7 @@ export interface DocumentsProperty {
     */
     readonly testS3Uri?: string;
 }
-export class DocumentsPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityRecognizerDocumentsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1080,7 +1080,7 @@ export class DocumentsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): DocumentsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityRecognizerDocumentsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1101,7 +1101,7 @@ export class DocumentsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: DocumentsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityRecognizerDocumentsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1170,7 +1170,7 @@ export class DocumentsPropertyOutputReference extends cdktn.ComplexObject {
         return this._testS3Uri;
     }
 }
-export interface EntityListProperty {
+export interface EntityRecognizerEntityListProperty {
     /**
     * Specifies the Amazon S3 location where the entity list is located.
     *
@@ -1178,7 +1178,7 @@ export interface EntityListProperty {
     */
     readonly s3Uri?: string;
 }
-export class EntityListPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityRecognizerEntityListPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1190,7 +1190,7 @@ export class EntityListPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EntityListProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityRecognizerEntityListProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1203,7 +1203,7 @@ export class EntityListPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EntityListProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityRecognizerEntityListProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1236,7 +1236,7 @@ export class EntityListPropertyOutputReference extends cdktn.ComplexObject {
         return this._s3Uri;
     }
 }
-export interface EntityTypesProperty {
+export interface EntityTypesListItemProperty {
     /**
     * An entity type within a labeled training dataset.
     *
@@ -1244,7 +1244,7 @@ export interface EntityTypesProperty {
     */
     readonly type: string;
 }
-export class EntityTypesPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityTypesListItemPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1258,7 +1258,7 @@ export class EntityTypesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): EntityTypesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityTypesListItemProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1271,7 +1271,7 @@ export class EntityTypesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EntityTypesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityTypesListItemProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1302,8 +1302,8 @@ export class EntityTypesPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class EntityTypesPropertyList extends cdktn.ComplexList {
-    public internalValue? : EntityTypesProperty[] | cdktn.IResolvable
+export class EntityTypesListItemPropertyList extends cdktn.ComplexList {
+    public internalValue? : EntityTypesListItemProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1317,23 +1317,23 @@ export class EntityTypesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): EntityTypesPropertyOutputReference {
-        return new EntityTypesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): EntityTypesListItemPropertyOutputReference {
+        return new EntityTypesListItemPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface InputDataConfigProperty {
+export interface EntityRecognizerInputDataConfigProperty {
     /**
     * The S3 location of the CSV file that annotates your training documents.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#annotations CcEntityRecognizer#annotations}
     */
-    readonly annotations?: AnnotationsProperty;
+    readonly annotations?: EntityRecognizerAnnotationsProperty;
     /**
     * A list of augmented manifest files that provide training data for a custom model.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#augmented_manifests CcEntityRecognizer#augmented_manifests}
     */
-    readonly augmentedManifests?: AugmentedManifestsProperty[] | cdktn.IResolvable;
+    readonly augmentedManifests?: AugmentedManifestsListItemProperty[] | cdktn.IResolvable;
     /**
     * The format of your training data.
     *
@@ -1345,21 +1345,21 @@ export interface InputDataConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#documents CcEntityRecognizer#documents}
     */
-    readonly documents?: DocumentsProperty;
+    readonly documents?: EntityRecognizerDocumentsProperty;
     /**
     * The S3 location of the CSV file that has the entity list.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#entity_list CcEntityRecognizer#entity_list}
     */
-    readonly entityList?: EntityListProperty;
+    readonly entityList?: EntityRecognizerEntityListProperty;
     /**
     * The entity types in the labeled training data.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_entity_recognizer#entity_types CcEntityRecognizer#entity_types}
     */
-    readonly entityTypes: EntityTypesProperty[] | cdktn.IResolvable;
+    readonly entityTypes: EntityTypesListItemProperty[] | cdktn.IResolvable;
 }
-export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject {
+export class EntityRecognizerInputDataConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1371,7 +1371,7 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): InputDataConfigProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): EntityRecognizerInputDataConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1404,7 +1404,7 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputDataConfigProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: EntityRecognizerInputDataConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1432,11 +1432,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // annotations - computed: true, optional: true, required: false
-    private _annotations = new AnnotationsPropertyOutputReference(this, "annotations");
+    private _annotations = new EntityRecognizerAnnotationsPropertyOutputReference(this, "annotations");
     public get annotations() {
         return this._annotations;
     }
-    public putAnnotations(value: AnnotationsProperty) {
+    public putAnnotations(value: EntityRecognizerAnnotationsProperty) {
         this._annotations.internalValue = value;
     }
     public resetAnnotations() {
@@ -1448,11 +1448,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // augmented_manifests - computed: true, optional: true, required: false
-    private _augmentedManifests = new AugmentedManifestsPropertyList(this, "augmented_manifests", false);
+    private _augmentedManifests = new AugmentedManifestsListItemPropertyList(this, "augmented_manifests", false);
     public get augmentedManifests() {
         return this._augmentedManifests;
     }
-    public putAugmentedManifests(value: AugmentedManifestsProperty[] | cdktn.IResolvable) {
+    public putAugmentedManifests(value: AugmentedManifestsListItemProperty[] | cdktn.IResolvable) {
         this._augmentedManifests.internalValue = value;
     }
     public resetAugmentedManifests() {
@@ -1480,11 +1480,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // documents - computed: true, optional: true, required: false
-    private _documents = new DocumentsPropertyOutputReference(this, "documents");
+    private _documents = new EntityRecognizerDocumentsPropertyOutputReference(this, "documents");
     public get documents() {
         return this._documents;
     }
-    public putDocuments(value: DocumentsProperty) {
+    public putDocuments(value: EntityRecognizerDocumentsProperty) {
         this._documents.internalValue = value;
     }
     public resetDocuments() {
@@ -1496,11 +1496,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // entity_list - computed: true, optional: true, required: false
-    private _entityList = new EntityListPropertyOutputReference(this, "entity_list");
+    private _entityList = new EntityRecognizerEntityListPropertyOutputReference(this, "entity_list");
     public get entityList() {
         return this._entityList;
     }
-    public putEntityList(value: EntityListProperty) {
+    public putEntityList(value: EntityRecognizerEntityListProperty) {
         this._entityList.internalValue = value;
     }
     public resetEntityList() {
@@ -1512,11 +1512,11 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // entity_types - computed: false, optional: false, required: true
-    private _entityTypes = new EntityTypesPropertyList(this, "entity_types", false);
+    private _entityTypes = new EntityTypesListItemPropertyList(this, "entity_types", false);
     public get entityTypes() {
         return this._entityTypes;
     }
-    public putEntityTypes(value: EntityTypesProperty[] | cdktn.IResolvable) {
+    public putEntityTypes(value: EntityTypesListItemProperty[] | cdktn.IResolvable) {
         this._entityTypes.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -1524,7 +1524,7 @@ export class InputDataConfigPropertyOutputReference extends cdktn.ComplexObject 
         return this._entityTypes.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key of the key-value pair that forms a tag.
     *
@@ -1538,7 +1538,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1552,7 +1552,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1569,7 +1569,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1621,8 +1621,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1636,8 +1636,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface VpcConfigProperty {

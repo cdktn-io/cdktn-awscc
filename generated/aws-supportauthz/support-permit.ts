@@ -41,7 +41,7 @@ export interface CcSupportPermitProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/supportauthz_support_permit#tags CcSupportPermit#tags}
     */
-    readonly tags?: CcSupportPermit.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcSupportPermit.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -203,11 +203,11 @@ export class CcSupportPermit extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcSupportPermit.TagsPropertyList(this, "tags", true);
+    private _tags = new CcSupportPermit.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcSupportPermit.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcSupportPermit.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -229,7 +229,7 @@ export class CcSupportPermit extends cdktn.TerraformResource {
             permit: ccSupportPermitPermitPropertyToTerraform(this._permit.internalValue),
             signing_key_info: ccSupportPermitSigningKeyInfoPropertyToTerraform(this._signingKeyInfo.internalValue),
             support_case_display_id: cdktn.stringToTerraform(this._supportCaseDisplayId),
-            tags: cdktn.listMapper(ccSupportPermitTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccSupportPermitTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -266,10 +266,10 @@ export class CcSupportPermit extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccSupportPermitTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccSupportPermitTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcSupportPermit.TagsPropertyList",
+                storageClassType: "CcSupportPermit.TagPropertyList",
             },
         };
 
@@ -278,7 +278,7 @@ export class CcSupportPermit extends cdktn.TerraformResource {
     }
 }
 
-export function ccSupportPermitActionsPropertyToTerraform(struct?: CcSupportPermit.ActionsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitActionSetPropertyToTerraform(struct?: CcSupportPermit.ActionSetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -290,7 +290,7 @@ export function ccSupportPermitActionsPropertyToTerraform(struct?: CcSupportPerm
 }
 
 
-export function ccSupportPermitActionsPropertyToHclTerraform(struct?: CcSupportPermit.ActionsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitActionSetPropertyToHclTerraform(struct?: CcSupportPermit.ActionSetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -315,7 +315,7 @@ export function ccSupportPermitActionsPropertyToHclTerraform(struct?: CcSupportP
 }
 
 
-export function ccSupportPermitConditionsPropertyToTerraform(struct?: CcSupportPermit.ConditionsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitConditionPropertyToTerraform(struct?: CcSupportPermit.ConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -327,7 +327,7 @@ export function ccSupportPermitConditionsPropertyToTerraform(struct?: CcSupportP
 }
 
 
-export function ccSupportPermitConditionsPropertyToHclTerraform(struct?: CcSupportPermit.ConditionsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitConditionPropertyToHclTerraform(struct?: CcSupportPermit.ConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -352,7 +352,7 @@ export function ccSupportPermitConditionsPropertyToHclTerraform(struct?: CcSuppo
 }
 
 
-export function ccSupportPermitResourcesPropertyToTerraform(struct?: CcSupportPermit.ResourcesProperty | cdktn.IResolvable): any {
+export function ccSupportPermitResourceSetPropertyToTerraform(struct?: CcSupportPermit.ResourceSetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -364,7 +364,7 @@ export function ccSupportPermitResourcesPropertyToTerraform(struct?: CcSupportPe
 }
 
 
-export function ccSupportPermitResourcesPropertyToHclTerraform(struct?: CcSupportPermit.ResourcesProperty | cdktn.IResolvable): any {
+export function ccSupportPermitResourceSetPropertyToHclTerraform(struct?: CcSupportPermit.ResourceSetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -395,9 +395,9 @@ export function ccSupportPermitPermitPropertyToTerraform(struct?: CcSupportPermi
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        actions: ccSupportPermitActionsPropertyToTerraform(struct!.actions),
-        conditions: cdktn.listMapper(ccSupportPermitConditionsPropertyToTerraform, false)(struct!.conditions),
-        resources: ccSupportPermitResourcesPropertyToTerraform(struct!.resources),
+        actions: ccSupportPermitActionSetPropertyToTerraform(struct!.actions),
+        conditions: cdktn.listMapper(ccSupportPermitConditionPropertyToTerraform, false)(struct!.conditions),
+        resources: ccSupportPermitResourceSetPropertyToTerraform(struct!.resources),
     }
 }
 
@@ -409,22 +409,22 @@ export function ccSupportPermitPermitPropertyToHclTerraform(struct?: CcSupportPe
     }
     const attrs = {
         actions: {
-            value: ccSupportPermitActionsPropertyToHclTerraform(struct!.actions),
+            value: ccSupportPermitActionSetPropertyToHclTerraform(struct!.actions),
             isBlock: true,
             type: "struct",
-            storageClassType: "ActionsProperty",
+            storageClassType: "ActionSetProperty",
         },
         conditions: {
-            value: cdktn.listMapperHcl(ccSupportPermitConditionsPropertyToHclTerraform, false)(struct!.conditions),
+            value: cdktn.listMapperHcl(ccSupportPermitConditionPropertyToHclTerraform, false)(struct!.conditions),
             isBlock: true,
             type: "list",
-            storageClassType: "ConditionsPropertyList",
+            storageClassType: "ConditionPropertyList",
         },
         resources: {
-            value: ccSupportPermitResourcesPropertyToHclTerraform(struct!.resources),
+            value: ccSupportPermitResourceSetPropertyToHclTerraform(struct!.resources),
             isBlock: true,
             type: "struct",
-            storageClassType: "ResourcesProperty",
+            storageClassType: "ResourceSetProperty",
         },
     };
 
@@ -463,7 +463,7 @@ export function ccSupportPermitSigningKeyInfoPropertyToHclTerraform(struct?: CcS
 }
 
 
-export function ccSupportPermitTagsPropertyToTerraform(struct?: CcSupportPermit.TagsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitTagPropertyToTerraform(struct?: CcSupportPermit.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -475,7 +475,7 @@ export function ccSupportPermitTagsPropertyToTerraform(struct?: CcSupportPermit.
 }
 
 
-export function ccSupportPermitTagsPropertyToHclTerraform(struct?: CcSupportPermit.TagsProperty | cdktn.IResolvable): any {
+export function ccSupportPermitTagPropertyToHclTerraform(struct?: CcSupportPermit.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -501,7 +501,7 @@ export function ccSupportPermitTagsPropertyToHclTerraform(struct?: CcSupportPerm
 
 
 export namespace CcSupportPermit {
-export interface ActionsProperty {
+export interface ActionSetProperty {
     /**
     * An explicit list of actions to grant.
     *
@@ -515,7 +515,7 @@ export interface ActionsProperty {
     */
     readonly allActions?: string;
 }
-export class ActionsPropertyOutputReference extends cdktn.ComplexObject {
+export class ActionSetPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -527,7 +527,7 @@ export class ActionsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ActionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ActionSetProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -544,7 +544,7 @@ export class ActionsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ActionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ActionSetProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -595,7 +595,7 @@ export class ActionsPropertyOutputReference extends cdktn.ComplexObject {
         return this._allActions;
     }
 }
-export interface ConditionsProperty {
+export interface ConditionProperty {
     /**
     * The permit is active only after this time.
     *
@@ -609,7 +609,7 @@ export interface ConditionsProperty {
     */
     readonly allowBefore?: string;
 }
-export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
+export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -623,7 +623,7 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): ConditionsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ConditionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -640,7 +640,7 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConditionsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ConditionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -692,8 +692,8 @@ export class ConditionsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class ConditionsPropertyList extends cdktn.ComplexList {
-    public internalValue? : ConditionsProperty[] | cdktn.IResolvable
+export class ConditionPropertyList extends cdktn.ComplexList {
+    public internalValue? : ConditionProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -707,11 +707,11 @@ export class ConditionsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): ConditionsPropertyOutputReference {
-        return new ConditionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): ConditionPropertyOutputReference {
+        return new ConditionPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ResourcesProperty {
+export interface ResourceSetProperty {
     /**
     * Applies to all resources in the region.
     *
@@ -725,7 +725,7 @@ export interface ResourcesProperty {
     */
     readonly resources?: string[];
 }
-export class ResourcesPropertyOutputReference extends cdktn.ComplexObject {
+export class ResourceSetPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -737,7 +737,7 @@ export class ResourcesPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ResourcesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ResourceSetProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -754,7 +754,7 @@ export class ResourcesPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ResourcesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ResourceSetProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -811,19 +811,19 @@ export interface PermitProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/supportauthz_support_permit#actions CcSupportPermit#actions}
     */
-    readonly actions: ActionsProperty;
+    readonly actions: ActionSetProperty;
     /**
     * Optional time-bound conditions (at most two).
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/supportauthz_support_permit#conditions CcSupportPermit#conditions}
     */
-    readonly conditions?: ConditionsProperty[] | cdktn.IResolvable;
+    readonly conditions?: ConditionProperty[] | cdktn.IResolvable;
     /**
     * The set of resources a support permit applies to. Exactly one of AllResourcesInRegion or Resources must be provided.
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/supportauthz_support_permit#resources CcSupportPermit#resources}
     */
-    readonly resources: ResourcesProperty;
+    readonly resources: ResourceSetProperty;
 }
 export class PermitPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -880,11 +880,11 @@ export class PermitPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // actions - computed: false, optional: false, required: true
-    private _actions = new ActionsPropertyOutputReference(this, "actions");
+    private _actions = new ActionSetPropertyOutputReference(this, "actions");
     public get actions() {
         return this._actions;
     }
-    public putActions(value: ActionsProperty) {
+    public putActions(value: ActionSetProperty) {
         this._actions.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -893,11 +893,11 @@ export class PermitPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // conditions - computed: true, optional: true, required: false
-    private _conditions = new ConditionsPropertyList(this, "conditions", false);
+    private _conditions = new ConditionPropertyList(this, "conditions", false);
     public get conditions() {
         return this._conditions;
     }
-    public putConditions(value: ConditionsProperty[] | cdktn.IResolvable) {
+    public putConditions(value: ConditionProperty[] | cdktn.IResolvable) {
         this._conditions.internalValue = value;
     }
     public resetConditions() {
@@ -909,11 +909,11 @@ export class PermitPropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // resources - computed: false, optional: false, required: true
-    private _resources = new ResourcesPropertyOutputReference(this, "resources");
+    private _resources = new ResourceSetPropertyOutputReference(this, "resources");
     public get resources() {
         return this._resources;
     }
-    public putResources(value: ResourcesProperty) {
+    public putResources(value: ResourceSetProperty) {
         this._resources.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -984,7 +984,7 @@ export class SigningKeyInfoPropertyOutputReference extends cdktn.ComplexObject {
         return this._kmsKey;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.
     *
@@ -998,7 +998,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1012,7 +1012,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1029,7 +1029,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1081,8 +1081,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1096,8 +1096,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

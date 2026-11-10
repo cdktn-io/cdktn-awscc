@@ -17,7 +17,7 @@ export interface CcTopicRuleDestinationProps extends cdktn.TerraformMetaArgument
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule_destination#influx_db_properties CcTopicRuleDestination#influx_db_properties}
     */
-    readonly influxDbProperties?: CcTopicRuleDestination.InfluxDbPropertiesProperty;
+    readonly influxDbProperties?: CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty;
     /**
     * The status of the TopicRuleDestination.
     *
@@ -119,11 +119,11 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
     }
 
     // influx_db_properties - computed: true, optional: true, required: false
-    private _influxDbProperties = new CcTopicRuleDestination.InfluxDbPropertiesPropertyOutputReference(this, "influx_db_properties");
+    private _influxDbProperties = new CcTopicRuleDestination.InfluxDBDestinationPropertiesPropertyOutputReference(this, "influx_db_properties");
     public get influxDbProperties() {
         return this._influxDbProperties;
     }
-    public putInfluxDbProperties(value: CcTopicRuleDestination.InfluxDbPropertiesProperty) {
+    public putInfluxDbProperties(value: CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty) {
         this._influxDbProperties.internalValue = value;
     }
     public resetInfluxDbProperties() {
@@ -178,7 +178,7 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             http_url_properties: ccTopicRuleDestinationHttpUrlDestinationSummaryPropertyToTerraform(this._httpUrlProperties.internalValue),
-            influx_db_properties: ccTopicRuleDestinationInfluxDbPropertiesPropertyToTerraform(this._influxDbProperties.internalValue),
+            influx_db_properties: ccTopicRuleDestinationInfluxDBDestinationPropertiesPropertyToTerraform(this._influxDbProperties.internalValue),
             status: cdktn.stringToTerraform(this._status),
             vpc_properties: ccTopicRuleDestinationVpcDestinationPropertiesPropertyToTerraform(this._vpcProperties.internalValue),
         };
@@ -193,10 +193,10 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
                 storageClassType: "CcTopicRuleDestination.HttpUrlDestinationSummaryProperty",
             },
             influx_db_properties: {
-                value: ccTopicRuleDestinationInfluxDbPropertiesPropertyToHclTerraform(this._influxDbProperties.internalValue),
+                value: ccTopicRuleDestinationInfluxDBDestinationPropertiesPropertyToHclTerraform(this._influxDbProperties.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcTopicRuleDestination.InfluxDbPropertiesProperty",
+                storageClassType: "CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty",
             },
             status: {
                 value: cdktn.stringToHclTerraform(this._status),
@@ -247,7 +247,7 @@ export function ccTopicRuleDestinationHttpUrlDestinationSummaryPropertyToHclTerr
 }
 
 
-export function ccTopicRuleDestinationInfluxDbPropertiesPropertyToTerraform(struct?: CcTopicRuleDestination.InfluxDbPropertiesProperty | cdktn.IResolvable): any {
+export function ccTopicRuleDestinationInfluxDBDestinationPropertiesPropertyToTerraform(struct?: CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -262,7 +262,7 @@ export function ccTopicRuleDestinationInfluxDbPropertiesPropertyToTerraform(stru
 }
 
 
-export function ccTopicRuleDestinationInfluxDbPropertiesPropertyToHclTerraform(struct?: CcTopicRuleDestination.InfluxDbPropertiesProperty | cdktn.IResolvable): any {
+export function ccTopicRuleDestinationInfluxDBDestinationPropertiesPropertyToHclTerraform(struct?: CcTopicRuleDestination.InfluxDBDestinationPropertiesProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -421,7 +421,7 @@ export class HttpUrlDestinationSummaryPropertyOutputReference extends cdktn.Comp
         return this._confirmationUrl;
     }
 }
-export interface InfluxDbPropertiesProperty {
+export interface InfluxDBDestinationPropertiesProperty {
     /**
     * The endpoint URL of the InfluxDB database.
     *
@@ -453,7 +453,7 @@ export interface InfluxDbPropertiesProperty {
     */
     readonly secretType?: string;
 }
-export class InfluxDbPropertiesPropertyOutputReference extends cdktn.ComplexObject {
+export class InfluxDBDestinationPropertiesPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -465,7 +465,7 @@ export class InfluxDbPropertiesPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): InfluxDbPropertiesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): InfluxDBDestinationPropertiesProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -494,7 +494,7 @@ export class InfluxDbPropertiesPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InfluxDbPropertiesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: InfluxDBDestinationPropertiesProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;

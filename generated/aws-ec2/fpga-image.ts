@@ -17,7 +17,7 @@ export interface CcFpgaImageProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_fpga_image#input_storage_location CcFpgaImage#input_storage_location}
     */
-    readonly inputStorageLocation?: CcFpgaImage.InputStorageLocationProperty;
+    readonly inputStorageLocation?: CcFpgaImage.StorageLocationProperty;
     /**
     * The location in Amazon S3 for the output logs.
     *
@@ -35,7 +35,7 @@ export interface CcFpgaImageProps extends cdktn.TerraformMetaArguments {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_fpga_image#tags CcFpgaImage#tags}
     */
-    readonly tags?: CcFpgaImage.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcFpgaImage.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -146,11 +146,11 @@ export class CcFpgaImage extends cdktn.TerraformResource {
     }
 
     // input_storage_location - computed: true, optional: true, required: false
-    private _inputStorageLocation = new CcFpgaImage.InputStorageLocationPropertyOutputReference(this, "input_storage_location");
+    private _inputStorageLocation = new CcFpgaImage.StorageLocationPropertyOutputReference(this, "input_storage_location");
     public get inputStorageLocation() {
         return this._inputStorageLocation;
     }
-    public putInputStorageLocation(value: CcFpgaImage.InputStorageLocationProperty) {
+    public putInputStorageLocation(value: CcFpgaImage.StorageLocationProperty) {
         this._inputStorageLocation.internalValue = value;
     }
     public resetInputStorageLocation() {
@@ -209,11 +209,11 @@ export class CcFpgaImage extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcFpgaImage.TagsPropertyList(this, "tags", false);
+    private _tags = new CcFpgaImage.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcFpgaImage.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcFpgaImage.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -236,10 +236,10 @@ export class CcFpgaImage extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             description: cdktn.stringToTerraform(this._description),
-            input_storage_location: ccFpgaImageInputStorageLocationPropertyToTerraform(this._inputStorageLocation.internalValue),
+            input_storage_location: ccFpgaImageStorageLocationPropertyToTerraform(this._inputStorageLocation.internalValue),
             logs_storage_location: ccFpgaImageLogsStorageLocationPropertyToTerraform(this._logsStorageLocation.internalValue),
             name: cdktn.stringToTerraform(this._name),
-            tags: cdktn.listMapper(ccFpgaImageTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccFpgaImageTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -252,10 +252,10 @@ export class CcFpgaImage extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             input_storage_location: {
-                value: ccFpgaImageInputStorageLocationPropertyToHclTerraform(this._inputStorageLocation.internalValue),
+                value: ccFpgaImageStorageLocationPropertyToHclTerraform(this._inputStorageLocation.internalValue),
                 isBlock: true,
                 type: "struct",
-                storageClassType: "CcFpgaImage.InputStorageLocationProperty",
+                storageClassType: "CcFpgaImage.StorageLocationProperty",
             },
             logs_storage_location: {
                 value: ccFpgaImageLogsStorageLocationPropertyToHclTerraform(this._logsStorageLocation.internalValue),
@@ -270,10 +270,10 @@ export class CcFpgaImage extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccFpgaImageTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccFpgaImageTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcFpgaImage.TagsPropertyList",
+                storageClassType: "CcFpgaImage.TagPropertyList",
             },
         };
 
@@ -282,7 +282,7 @@ export class CcFpgaImage extends cdktn.TerraformResource {
     }
 }
 
-export function ccFpgaImageInputStorageLocationPropertyToTerraform(struct?: CcFpgaImage.InputStorageLocationProperty | cdktn.IResolvable): any {
+export function ccFpgaImageStorageLocationPropertyToTerraform(struct?: CcFpgaImage.StorageLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -294,7 +294,7 @@ export function ccFpgaImageInputStorageLocationPropertyToTerraform(struct?: CcFp
 }
 
 
-export function ccFpgaImageInputStorageLocationPropertyToHclTerraform(struct?: CcFpgaImage.InputStorageLocationProperty | cdktn.IResolvable): any {
+export function ccFpgaImageStorageLocationPropertyToHclTerraform(struct?: CcFpgaImage.StorageLocationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -356,7 +356,7 @@ export function ccFpgaImageLogsStorageLocationPropertyToHclTerraform(struct?: Cc
 }
 
 
-export function ccFpgaImageTagsPropertyToTerraform(struct?: CcFpgaImage.TagsProperty | cdktn.IResolvable): any {
+export function ccFpgaImageTagPropertyToTerraform(struct?: CcFpgaImage.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -368,7 +368,7 @@ export function ccFpgaImageTagsPropertyToTerraform(struct?: CcFpgaImage.TagsProp
 }
 
 
-export function ccFpgaImageTagsPropertyToHclTerraform(struct?: CcFpgaImage.TagsProperty | cdktn.IResolvable): any {
+export function ccFpgaImageTagPropertyToHclTerraform(struct?: CcFpgaImage.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -394,7 +394,7 @@ export function ccFpgaImageTagsPropertyToHclTerraform(struct?: CcFpgaImage.TagsP
 
 
 export namespace CcFpgaImage {
-export interface InputStorageLocationProperty {
+export interface StorageLocationProperty {
     /**
     * The name of the S3 bucket.
     *
@@ -408,7 +408,7 @@ export interface InputStorageLocationProperty {
     */
     readonly key?: string;
 }
-export class InputStorageLocationPropertyOutputReference extends cdktn.ComplexObject {
+export class StorageLocationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -420,7 +420,7 @@ export class InputStorageLocationPropertyOutputReference extends cdktn.ComplexOb
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): InputStorageLocationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): StorageLocationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -437,7 +437,7 @@ export class InputStorageLocationPropertyOutputReference extends cdktn.ComplexOb
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: InputStorageLocationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: StorageLocationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -582,7 +582,7 @@ export class LogsStorageLocationPropertyOutputReference extends cdktn.ComplexObj
         return this._key;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -596,7 +596,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -610,7 +610,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -627,7 +627,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -679,8 +679,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -694,8 +694,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

@@ -65,7 +65,7 @@ export interface CcInstrumentationConfigProps extends cdktn.TerraformMetaArgumen
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/applicationsignals_instrumentation_config#tags CcInstrumentationConfig#tags}
     */
-    readonly tags?: CcInstrumentationConfig.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcInstrumentationConfig.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -281,11 +281,11 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcInstrumentationConfig.TagsPropertyList(this, "tags", false);
+    private _tags = new CcInstrumentationConfig.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcInstrumentationConfig.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcInstrumentationConfig.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -311,7 +311,7 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
             location: ccInstrumentationConfigLocationPropertyToTerraform(this._location.internalValue),
             service: cdktn.stringToTerraform(this._service),
             signal_type: cdktn.stringToTerraform(this._signalType),
-            tags: cdktn.listMapper(ccInstrumentationConfigTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccInstrumentationConfigTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -372,10 +372,10 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccInstrumentationConfigTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccInstrumentationConfigTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcInstrumentationConfig.TagsPropertyList",
+                storageClassType: "CcInstrumentationConfig.TagPropertyList",
             },
         };
 
@@ -384,7 +384,7 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
     }
 }
 
-export function ccInstrumentationConfigCaptureLimitsPropertyToTerraform(struct?: CcInstrumentationConfig.CaptureLimitsProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigCaptureLimitsConfigPropertyToTerraform(struct?: CcInstrumentationConfig.CaptureLimitsConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -402,7 +402,7 @@ export function ccInstrumentationConfigCaptureLimitsPropertyToTerraform(struct?:
 }
 
 
-export function ccInstrumentationConfigCaptureLimitsPropertyToHclTerraform(struct?: CcInstrumentationConfig.CaptureLimitsProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigCaptureLimitsConfigPropertyToHclTerraform(struct?: CcInstrumentationConfig.CaptureLimitsConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -463,14 +463,14 @@ export function ccInstrumentationConfigCaptureLimitsPropertyToHclTerraform(struc
 }
 
 
-export function ccInstrumentationConfigCodeCapturePropertyToTerraform(struct?: CcInstrumentationConfig.CodeCaptureProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigCodeCaptureConfigurationPropertyToTerraform(struct?: CcInstrumentationConfig.CodeCaptureConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
         capture_arguments: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.captureArguments),
-        capture_limits: ccInstrumentationConfigCaptureLimitsPropertyToTerraform(struct!.captureLimits),
+        capture_limits: ccInstrumentationConfigCaptureLimitsConfigPropertyToTerraform(struct!.captureLimits),
         capture_locals: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.captureLocals),
         capture_return: cdktn.booleanToTerraform(struct!.captureReturn),
         capture_stack_trace: cdktn.booleanToTerraform(struct!.captureStackTrace),
@@ -478,7 +478,7 @@ export function ccInstrumentationConfigCodeCapturePropertyToTerraform(struct?: C
 }
 
 
-export function ccInstrumentationConfigCodeCapturePropertyToHclTerraform(struct?: CcInstrumentationConfig.CodeCaptureProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigCodeCaptureConfigurationPropertyToHclTerraform(struct?: CcInstrumentationConfig.CodeCaptureConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -491,10 +491,10 @@ export function ccInstrumentationConfigCodeCapturePropertyToHclTerraform(struct?
             storageClassType: "stringList",
         },
         capture_limits: {
-            value: ccInstrumentationConfigCaptureLimitsPropertyToHclTerraform(struct!.captureLimits),
+            value: ccInstrumentationConfigCaptureLimitsConfigPropertyToHclTerraform(struct!.captureLimits),
             isBlock: true,
             type: "struct",
-            storageClassType: "CaptureLimitsProperty",
+            storageClassType: "CaptureLimitsConfigProperty",
         },
         capture_locals: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.captureLocals),
@@ -527,7 +527,7 @@ export function ccInstrumentationConfigCaptureConfigurationPropertyToTerraform(s
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        code_capture: ccInstrumentationConfigCodeCapturePropertyToTerraform(struct!.codeCapture),
+        code_capture: ccInstrumentationConfigCodeCaptureConfigurationPropertyToTerraform(struct!.codeCapture),
     }
 }
 
@@ -539,10 +539,10 @@ export function ccInstrumentationConfigCaptureConfigurationPropertyToHclTerrafor
     }
     const attrs = {
         code_capture: {
-            value: ccInstrumentationConfigCodeCapturePropertyToHclTerraform(struct!.codeCapture),
+            value: ccInstrumentationConfigCodeCaptureConfigurationPropertyToHclTerraform(struct!.codeCapture),
             isBlock: true,
             type: "struct",
-            storageClassType: "CodeCaptureProperty",
+            storageClassType: "CodeCaptureConfigurationProperty",
         },
     };
 
@@ -646,7 +646,7 @@ export function ccInstrumentationConfigLocationPropertyToHclTerraform(struct?: C
 }
 
 
-export function ccInstrumentationConfigTagsPropertyToTerraform(struct?: CcInstrumentationConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigTagPropertyToTerraform(struct?: CcInstrumentationConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -658,7 +658,7 @@ export function ccInstrumentationConfigTagsPropertyToTerraform(struct?: CcInstru
 }
 
 
-export function ccInstrumentationConfigTagsPropertyToHclTerraform(struct?: CcInstrumentationConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccInstrumentationConfigTagPropertyToHclTerraform(struct?: CcInstrumentationConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -684,7 +684,7 @@ export function ccInstrumentationConfigTagsPropertyToHclTerraform(struct?: CcIns
 
 
 export namespace CcInstrumentationConfig {
-export interface CaptureLimitsProperty {
+export interface CaptureLimitsConfigProperty {
     /**
     * Maximum nesting depth to traverse inside collections.
     *
@@ -734,7 +734,7 @@ export interface CaptureLimitsProperty {
     */
     readonly maxStringLength?: number;
 }
-export class CaptureLimitsPropertyOutputReference extends cdktn.ComplexObject {
+export class CaptureLimitsConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -746,7 +746,7 @@ export class CaptureLimitsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CaptureLimitsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CaptureLimitsConfigProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -787,7 +787,7 @@ export class CaptureLimitsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CaptureLimitsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CaptureLimitsConfigProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -946,7 +946,7 @@ export class CaptureLimitsPropertyOutputReference extends cdktn.ComplexObject {
         return this._maxStringLength;
     }
 }
-export interface CodeCaptureProperty {
+export interface CodeCaptureConfigurationProperty {
     /**
     * The function arguments to capture.
     *
@@ -958,7 +958,7 @@ export interface CodeCaptureProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/applicationsignals_instrumentation_config#capture_limits CcInstrumentationConfig#capture_limits}
     */
-    readonly captureLimits: CaptureLimitsProperty;
+    readonly captureLimits: CaptureLimitsConfigProperty;
     /**
     * The local variables to capture by name.
     *
@@ -978,7 +978,7 @@ export interface CodeCaptureProperty {
     */
     readonly captureStackTrace?: boolean | cdktn.IResolvable;
 }
-export class CodeCapturePropertyOutputReference extends cdktn.ComplexObject {
+export class CodeCaptureConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -990,7 +990,7 @@ export class CodeCapturePropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CodeCaptureProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): CodeCaptureConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1019,7 +1019,7 @@ export class CodeCapturePropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CodeCaptureProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: CodeCaptureConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1061,11 +1061,11 @@ export class CodeCapturePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // capture_limits - computed: false, optional: false, required: true
-    private _captureLimits = new CaptureLimitsPropertyOutputReference(this, "capture_limits");
+    private _captureLimits = new CaptureLimitsConfigPropertyOutputReference(this, "capture_limits");
     public get captureLimits() {
         return this._captureLimits;
     }
-    public putCaptureLimits(value: CaptureLimitsProperty) {
+    public putCaptureLimits(value: CaptureLimitsConfigProperty) {
         this._captureLimits.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -1127,7 +1127,7 @@ export interface CaptureConfigurationProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/applicationsignals_instrumentation_config#code_capture CcInstrumentationConfig#code_capture}
     */
-    readonly codeCapture: CodeCaptureProperty;
+    readonly codeCapture: CodeCaptureConfigurationProperty;
 }
 export class CaptureConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1172,11 +1172,11 @@ export class CaptureConfigurationPropertyOutputReference extends cdktn.ComplexOb
     }
 
     // code_capture - computed: false, optional: false, required: true
-    private _codeCapture = new CodeCapturePropertyOutputReference(this, "code_capture");
+    private _codeCapture = new CodeCaptureConfigurationPropertyOutputReference(this, "code_capture");
     public get codeCapture() {
         return this._codeCapture;
     }
-    public putCodeCapture(value: CodeCaptureProperty) {
+    public putCodeCapture(value: CodeCaptureConfigurationProperty) {
         this._codeCapture.internalValue = value;
     }
     // Temporarily expose input value. Use with caution.
@@ -1447,7 +1447,7 @@ export class LocationPropertyOutputReference extends cdktn.ComplexObject {
         return this._codeLocation.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The tag key.
     *
@@ -1461,7 +1461,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1475,7 +1475,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1492,7 +1492,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1544,8 +1544,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -1559,8 +1559,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

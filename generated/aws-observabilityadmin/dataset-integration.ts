@@ -17,7 +17,7 @@ export interface CcDatasetIntegrationProps extends cdktn.TerraformMetaArguments 
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#tags CcDatasetIntegration#tags}
     */
-    readonly tags?: CcDatasetIntegration.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcDatasetIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -107,11 +107,11 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcDatasetIntegration.TagsPropertyList(this, "tags", true);
+    private _tags = new CcDatasetIntegration.TagPropertyList(this, "tags", true);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcDatasetIntegration.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcDatasetIntegration.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -134,7 +134,7 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             role_arn: cdktn.stringToTerraform(this._roleArn),
-            tags: cdktn.listMapper(ccDatasetIntegrationTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccDatasetIntegrationTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -147,10 +147,10 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
                 storageClassType: "string",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccDatasetIntegrationTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccDatasetIntegrationTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "set",
-                storageClassType: "CcDatasetIntegration.TagsPropertyList",
+                storageClassType: "CcDatasetIntegration.TagPropertyList",
             },
         };
 
@@ -159,7 +159,7 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
     }
 }
 
-export function ccDatasetIntegrationTagsPropertyToTerraform(struct?: CcDatasetIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccDatasetIntegrationTagPropertyToTerraform(struct?: CcDatasetIntegration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -171,7 +171,7 @@ export function ccDatasetIntegrationTagsPropertyToTerraform(struct?: CcDatasetIn
 }
 
 
-export function ccDatasetIntegrationTagsPropertyToHclTerraform(struct?: CcDatasetIntegration.TagsProperty | cdktn.IResolvable): any {
+export function ccDatasetIntegrationTagPropertyToHclTerraform(struct?: CcDatasetIntegration.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -197,7 +197,7 @@ export function ccDatasetIntegrationTagsPropertyToHclTerraform(struct?: CcDatase
 
 
 export namespace CcDatasetIntegration {
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
@@ -211,7 +211,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -225,7 +225,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -242,7 +242,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -294,8 +294,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -309,8 +309,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }

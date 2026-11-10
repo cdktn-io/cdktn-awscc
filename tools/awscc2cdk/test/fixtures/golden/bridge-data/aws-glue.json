@@ -6,7 +6,7 @@
   "resources": {
     "AWS::Glue::Connection": {
       "attributes": {
-        "Id": "id"
+        "Name": "name"
       },
       "binding": "aws_glue.CcConnection",
       "className": "CcConnection",
@@ -91,9 +91,10 @@
       },
       "ref": {
         "attributes": [
-          "id"
+          "catalog_id",
+          "name"
         ],
-        "composite": false,
+        "composite": true,
         "source": "primaryIdentifier",
         "status": "resolved"
       },

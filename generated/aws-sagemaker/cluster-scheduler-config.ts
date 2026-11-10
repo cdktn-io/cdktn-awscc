@@ -35,7 +35,7 @@ export interface CcClusterSchedulerConfigProps extends cdktn.TerraformMetaArgume
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_cluster_scheduler_config#tags CcClusterSchedulerConfig#tags}
     */
-    readonly tags?: CcClusterSchedulerConfig.TagsProperty[] | cdktn.IResolvable;
+    readonly tags?: CcClusterSchedulerConfig.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
@@ -185,11 +185,11 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
     }
 
     // tags - computed: true, optional: true, required: false
-    private _tags = new CcClusterSchedulerConfig.TagsPropertyList(this, "tags", false);
+    private _tags = new CcClusterSchedulerConfig.TagPropertyList(this, "tags", false);
     public get tags() {
         return this._tags;
     }
-    public putTags(value: CcClusterSchedulerConfig.TagsProperty[] | cdktn.IResolvable) {
+    public putTags(value: CcClusterSchedulerConfig.TagProperty[] | cdktn.IResolvable) {
         this._tags.internalValue = value;
     }
     public resetTags() {
@@ -210,7 +210,7 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
             description: cdktn.stringToTerraform(this._description),
             name: cdktn.stringToTerraform(this._name),
             scheduler_config: ccClusterSchedulerConfigSchedulerConfigPropertyToTerraform(this._schedulerConfig.internalValue),
-            tags: cdktn.listMapper(ccClusterSchedulerConfigTagsPropertyToTerraform, false)(this._tags.internalValue),
+            tags: cdktn.listMapper(ccClusterSchedulerConfigTagPropertyToTerraform, false)(this._tags.internalValue),
         };
     }
 
@@ -241,10 +241,10 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
                 storageClassType: "CcClusterSchedulerConfig.SchedulerConfigProperty",
             },
             tags: {
-                value: cdktn.listMapperHcl(ccClusterSchedulerConfigTagsPropertyToHclTerraform, false)(this._tags.internalValue),
+                value: cdktn.listMapperHcl(ccClusterSchedulerConfigTagPropertyToHclTerraform, false)(this._tags.internalValue),
                 isBlock: true,
                 type: "list",
-                storageClassType: "CcClusterSchedulerConfig.TagsPropertyList",
+                storageClassType: "CcClusterSchedulerConfig.TagPropertyList",
             },
         };
 
@@ -253,7 +253,7 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
     }
 }
 
-export function ccClusterSchedulerConfigPriorityClassesPropertyToTerraform(struct?: CcClusterSchedulerConfig.PriorityClassesProperty | cdktn.IResolvable): any {
+export function ccClusterSchedulerConfigPriorityClassPropertyToTerraform(struct?: CcClusterSchedulerConfig.PriorityClassProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -265,7 +265,7 @@ export function ccClusterSchedulerConfigPriorityClassesPropertyToTerraform(struc
 }
 
 
-export function ccClusterSchedulerConfigPriorityClassesPropertyToHclTerraform(struct?: CcClusterSchedulerConfig.PriorityClassesProperty | cdktn.IResolvable): any {
+export function ccClusterSchedulerConfigPriorityClassPropertyToHclTerraform(struct?: CcClusterSchedulerConfig.PriorityClassProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -298,7 +298,7 @@ export function ccClusterSchedulerConfigSchedulerConfigPropertyToTerraform(struc
     return {
         fair_share: cdktn.stringToTerraform(struct!.fairShare),
         idle_resource_sharing: cdktn.stringToTerraform(struct!.idleResourceSharing),
-        priority_classes: cdktn.listMapper(ccClusterSchedulerConfigPriorityClassesPropertyToTerraform, false)(struct!.priorityClasses),
+        priority_classes: cdktn.listMapper(ccClusterSchedulerConfigPriorityClassPropertyToTerraform, false)(struct!.priorityClasses),
     }
 }
 
@@ -322,10 +322,10 @@ export function ccClusterSchedulerConfigSchedulerConfigPropertyToHclTerraform(st
             storageClassType: "string",
         },
         priority_classes: {
-            value: cdktn.listMapperHcl(ccClusterSchedulerConfigPriorityClassesPropertyToHclTerraform, false)(struct!.priorityClasses),
+            value: cdktn.listMapperHcl(ccClusterSchedulerConfigPriorityClassPropertyToHclTerraform, false)(struct!.priorityClasses),
             isBlock: true,
             type: "list",
-            storageClassType: "PriorityClassesPropertyList",
+            storageClassType: "PriorityClassPropertyList",
         },
     };
 
@@ -334,7 +334,7 @@ export function ccClusterSchedulerConfigSchedulerConfigPropertyToHclTerraform(st
 }
 
 
-export function ccClusterSchedulerConfigTagsPropertyToTerraform(struct?: CcClusterSchedulerConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccClusterSchedulerConfigTagPropertyToTerraform(struct?: CcClusterSchedulerConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -346,7 +346,7 @@ export function ccClusterSchedulerConfigTagsPropertyToTerraform(struct?: CcClust
 }
 
 
-export function ccClusterSchedulerConfigTagsPropertyToHclTerraform(struct?: CcClusterSchedulerConfig.TagsProperty | cdktn.IResolvable): any {
+export function ccClusterSchedulerConfigTagPropertyToHclTerraform(struct?: CcClusterSchedulerConfig.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -372,7 +372,7 @@ export function ccClusterSchedulerConfigTagsPropertyToHclTerraform(struct?: CcCl
 
 
 export namespace CcClusterSchedulerConfig {
-export interface PriorityClassesProperty {
+export interface PriorityClassProperty {
     /**
     * Name of the priority class.
     *
@@ -386,7 +386,7 @@ export interface PriorityClassesProperty {
     */
     readonly weight?: number;
 }
-export class PriorityClassesPropertyOutputReference extends cdktn.ComplexObject {
+export class PriorityClassPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -400,7 +400,7 @@ export class PriorityClassesPropertyOutputReference extends cdktn.ComplexObject 
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): PriorityClassesProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): PriorityClassProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -417,7 +417,7 @@ export class PriorityClassesPropertyOutputReference extends cdktn.ComplexObject 
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: PriorityClassesProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: PriorityClassProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -469,8 +469,8 @@ export class PriorityClassesPropertyOutputReference extends cdktn.ComplexObject 
     }
 }
 
-export class PriorityClassesPropertyList extends cdktn.ComplexList {
-    public internalValue? : PriorityClassesProperty[] | cdktn.IResolvable
+export class PriorityClassPropertyList extends cdktn.ComplexList {
+    public internalValue? : PriorityClassProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -484,8 +484,8 @@ export class PriorityClassesPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): PriorityClassesPropertyOutputReference {
-        return new PriorityClassesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): PriorityClassPropertyOutputReference {
+        return new PriorityClassPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface SchedulerConfigProperty {
@@ -506,7 +506,7 @@ export interface SchedulerConfigProperty {
     *
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_cluster_scheduler_config#priority_classes CcClusterSchedulerConfig#priority_classes}
     */
-    readonly priorityClasses?: PriorityClassesProperty[] | cdktn.IResolvable;
+    readonly priorityClasses?: PriorityClassProperty[] | cdktn.IResolvable;
 }
 export class SchedulerConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -595,11 +595,11 @@ export class SchedulerConfigPropertyOutputReference extends cdktn.ComplexObject 
     }
 
     // priority_classes - computed: true, optional: true, required: false
-    private _priorityClasses = new PriorityClassesPropertyList(this, "priority_classes", false);
+    private _priorityClasses = new PriorityClassPropertyList(this, "priority_classes", false);
     public get priorityClasses() {
         return this._priorityClasses;
     }
-    public putPriorityClasses(value: PriorityClassesProperty[] | cdktn.IResolvable) {
+    public putPriorityClasses(value: PriorityClassProperty[] | cdktn.IResolvable) {
         this._priorityClasses.internalValue = value;
     }
     public resetPriorityClasses() {
@@ -610,7 +610,7 @@ export class SchedulerConfigPropertyOutputReference extends cdktn.ComplexObject 
         return this._priorityClasses.internalValue;
     }
 }
-export interface TagsProperty {
+export interface TagProperty {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_cluster_scheduler_config#key CcClusterSchedulerConfig#key}
     */
@@ -620,7 +620,7 @@ export interface TagsProperty {
     */
     readonly value?: string;
 }
-export class TagsPropertyOutputReference extends cdktn.ComplexObject {
+export class TagPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -634,7 +634,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): TagsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): TagProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -651,7 +651,7 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: TagsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: TagProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -703,8 +703,8 @@ export class TagsPropertyOutputReference extends cdktn.ComplexObject {
     }
 }
 
-export class TagsPropertyList extends cdktn.ComplexList {
-    public internalValue? : TagsProperty[] | cdktn.IResolvable
+export class TagPropertyList extends cdktn.ComplexList {
+    public internalValue? : TagProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -718,8 +718,8 @@ export class TagsPropertyList extends cdktn.ComplexList {
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): TagsPropertyOutputReference {
-        return new TagsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): TagPropertyOutputReference {
+        return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 }
