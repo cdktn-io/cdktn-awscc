@@ -23,6 +23,7 @@ import { ResourceModel, Struct } from "../models";
 import type { AttributeModel } from "../models/attribute-model";
 import { AttributesEmitter } from "./attributes-emitter";
 import { downcaseFirst } from "../util";
+import { resourcePrefix } from "../namespace-context";
 import { sanitizedComment } from "../sanitized-comments";
 
 export class StructEmitter {
@@ -76,12 +77,10 @@ export class StructEmitter {
 
   private emitMapperFunction(struct: Struct, qualifyName: string, hcl: boolean) {
     const qualified = `${qualifyName}.${struct.name}`;
-    // Prefixed with the owning resource's class name (`downcaseFirst(qualifyName)`), matching
-    // `StructAttributeTypeModel#toTerraformFunction`/`#toHclTerraformFunction`
-    // (models/attribute-type-model.ts, via namespace-context.ts's `resourcePrefix()`) exactly —
-    // a bare `tagsPropertyToTerraform` from two different resources in the same module would
-    // collide the moment the module's index.ts re-exports both files with `export *`.
-    const namePrefix = downcaseFirst(qualifyName);
+    // Prefixed with namespace-context.ts's `resourcePrefix()` (the owning class name, unless the
+    // module needed a disambiguated one), matching `StructAttributeTypeModel#toTerraformFunction`
+    // exactly — a bare `tagsPropertyToTerraform` from two resources in one module would collide.
+    const namePrefix = downcaseFirst(resourcePrefix());
     const fnName = hcl ? `${namePrefix}${struct.name}ToHclTerraform` : `${namePrefix}${struct.name}ToTerraform`;
     const outputRefType = struct.isSingleItem ? `${qualifyName}.${struct.outputReferenceName} | ` : "";
 

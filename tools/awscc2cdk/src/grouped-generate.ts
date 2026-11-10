@@ -30,6 +30,7 @@ import { ResourceModel } from "./grouped/models";
 import { ResourceEmitter } from "./grouped/emitter/resource-emitter";
 import { StructEmitter } from "./grouped/emitter/struct-emitter";
 import { withQualifier, withResourcePrefix } from "./grouped/namespace-context";
+import { downcaseFirst } from "./grouped/util";
 
 const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
 
@@ -182,6 +183,8 @@ interface EmittedResource {
   readonly className: string;
   readonly nestedTypes: number;
   readonly recovered: number;
+  /** the top-level `…ToTerraform` mapper names this file exports (one per nested struct) */
+  readonly mapperNames: string[];
 }
 
 function emitResourceFile(
@@ -192,6 +195,7 @@ function emitResourceFile(
   moduleAbsDir: string,
   providerVersion: string | undefined,
   emitCfnPropertyMap: boolean,
+  mapperPrefix?: string,
 ): EmittedResource {
   const resourceSchema = (schemaJson as any).provider_schemas[fqpn].resource_schemas[planned.awsccName] as Schema;
 
@@ -256,7 +260,7 @@ function emitResourceFile(
   const topFile = "top-level.ts";
   const structEmitter = new StructEmitter(code);
 
-  withResourcePrefix(className, () => {
+  withResourcePrefix(mapperPrefix ?? className, () => {
     // Namespace body: every nested struct's interface + OutputReference/List/Map classes. All
     // type references here are to *sibling* namespace members, so no qualification (namespace-
     // context cleared) — but mapper function *names* (attribute-type-model.ts's
@@ -303,7 +307,37 @@ function emitResourceFile(
 
   fs.writeFileSync(path.join(moduleAbsDir, `${fileBase}.ts`), fileText);
 
-  return { fileBase, className, nestedTypes: structs.length, recovered };
+  const mapperNames = structs.map((s) => `${downcaseFirst(mapperPrefix ?? className)}${s.name}ToTerraform`);
+  return { fileBase, className, nestedTypes: structs.length, recovered, mapperNames };
+}
+
+/**
+ * Mapper names are `<class><Struct>ToTerraform`, so two resources in one module can concatenate to
+ * the same name (awscc 1.109.0: `CcFlow` + `MediaStreamAttributes` and `CcFlowMediaStream` +
+ * `Attributes`), which breaks the module barrel's `export *`. The shorter class name keeps its names;
+ * every longer one in a collision is re-emitted with the prefix `<class>Resource`.
+ */
+function disambiguateMappers(
+  planned: PlannedResource[],
+  emitted: EmittedResource[],
+  emit: (p: PlannedResource, mapperPrefix?: string) => EmittedResource,
+): void {
+  const owners = (): Map<string, number[]> => {
+    const byName = new Map<string, number[]>();
+    emitted.forEach((e, i) => {
+      for (const n of new Set(e.mapperNames)) byName.set(n, [...(byName.get(n) ?? []), i]);
+    });
+    return byName;
+  };
+  const rename = new Set<number>();
+  for (const idx of owners().values()) {
+    if (idx.length < 2) continue;
+    const keep = [...idx].sort((a, b) => emitted[a].className.length - emitted[b].className.length)[0];
+    for (const i of idx) if (i !== keep) rename.add(i);
+  }
+  for (const i of [...rename].sort((a, b) => a - b)) emitted[i] = emit(planned[i], `${emitted[i].className}Resource`);
+  const left = [...owners()].filter(([, idx]) => idx.length > 1).map(([n]) => n);
+  if (left.length > 0) throw new Error(`grouped-generate: mapper names still collide: ${left.join(", ")}`);
 }
 
 export async function generateGroupedWithStats(
@@ -346,16 +380,21 @@ export async function generateGroupedWithStats(
     const moduleAbsDir = path.join(outDir, moduleDir);
     fs.mkdirSync(moduleAbsDir, { recursive: true });
 
+    const emit = (p: PlannedResource, mapperPrefix?: string) =>
+      emitResourceFile(schemaJson, fqpn, db, p, moduleAbsDir, providerVersion, !!options?.emitCfnPropertyMap, mapperPrefix);
+    const emittedInModule = resourcesInModule.map((p) => emit(p));
+    disambiguateMappers(resourcesInModule, emittedInModule, emit);
+
     const indexLines: string[] = [];
-    for (const p of resourcesInModule) {
-      const emitted = emitResourceFile(schemaJson, fqpn, db, p, moduleAbsDir, providerVersion, !!options?.emitCfnPropertyMap);
+    resourcesInModule.forEach((p, i) => {
+      const emitted = emittedInModule[i];
       files.push(`${moduleDir}/${emitted.fileBase}.ts`);
       indexLines.push(`export * from './${emitted.fileBase}';`);
       nestedTypes += emitted.nestedTypes;
       recovered += emitted.recovered;
       fallback += emitted.nestedTypes - emitted.recovered;
       byResource[p.awsccName] = { total: emitted.nestedTypes, recovered: emitted.recovered };
-    }
+    });
     indexLines.sort(); // export order tracks the (already sorted) resource list; kept explicit
     fs.writeFileSync(
       path.join(moduleAbsDir, "index.ts"),
