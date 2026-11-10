@@ -3,11 +3,33 @@
     "AWS::IAM::Policy": {
       "kind": "decompose",
       "targets": [
-        { "property": "Roles", "tfType": "awscc_iam_role_policy" },
-        { "property": "Users", "tfType": "awscc_iam_user_policy" },
-        { "property": "Groups", "tfType": "awscc_iam_group_policy" }
+        {
+          "property": "Roles",
+          "tfType": "awscc_iam_role_policy",
+          "principalKey": "role_name",
+          "childCfnType": "AWS::IAM::RolePolicy"
+        },
+        {
+          "property": "Users",
+          "tfType": "awscc_iam_user_policy",
+          "principalKey": "user_name",
+          "childCfnType": "AWS::IAM::UserPolicy"
+        },
+        {
+          "property": "Groups",
+          "tfType": "awscc_iam_group_policy",
+          "principalKey": "group_name",
+          "childCfnType": "AWS::IAM::GroupPolicy"
+        }
       ],
-      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)"
+      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
+      "copiedProperties": [
+        "PolicyDocument",
+        "PolicyName"
+      ],
+      "noRef": {
+        "reason": "one CFN resource fans out to one child per principal; no single child id is the Policy id, so neither Ref nor GetAtt Id has a faithful target (docs/iam-policy-decomposition.md)"
+      }
     }
   },
   "refs": {}

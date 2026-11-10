@@ -20,6 +20,18 @@ export interface DecomposeTarget {
   /** the CFN property listing the principals (e.g. `Roles`) */
   readonly property: string;
   readonly tfType: string;
+  /** the top-level tf attribute of the child that receives each principal (e.g. `role_name`) */
+  readonly principalKey: string;
+  /**
+   * the CFN type whose generated entry (same module) is this child: its `properties` / `coercions`
+   * apply to the child, so the consumer reuses them instead of guessing (e.g. `AWS::IAM::RolePolicy`)
+   */
+  readonly childCfnType: string;
+}
+
+/** `decompose` only: the parent has no faithful `Ref`/`Fn::GetAtt` target — a consumer must not emit one. */
+export interface NoFaithfulRef {
+  readonly reason: string;
 }
 
 export interface OverrideEntry {
@@ -29,6 +41,14 @@ export interface OverrideEntry {
   readonly binding?: string;
   /** `decompose` only: one child resource per element of each listed property */
   readonly targets?: readonly DecomposeTarget[];
+  /**
+   * `decompose` only: CFN properties of the parent copied verbatim onto every child (named by the
+   * parent's CFN spelling, which is also the child's). The generator checks each exists in every
+   * child's property map and adds the children's (agreeing) coercions as `copiedCoercions`.
+   */
+  readonly copiedProperties?: readonly string[];
+  /** present when the resource has no usable `Ref` (one parent, many children); absent otherwise */
+  readonly noRef?: NoFaithfulRef;
   readonly note?: string;
 }
 
@@ -94,6 +114,9 @@ export function buildCfnTypeIndex(
         throw new Error(`override for ${cfnType}: kind decompose needs at least one target`);
       }
       for (const t of entry.targets) {
+        if (!t.property || !t.principalKey || !t.childCfnType) {
+          throw new Error(`override for ${cfnType}: decompose target ${t.tfType} needs property, principalKey and childCfnType`);
+        }
         if (!awsccResourceNames.has(t.tfType)) {
           throw new Error(`override for ${cfnType}: decompose target ${t.tfType} is not an awscc resource in the pinned schema`);
         }

@@ -15,8 +15,12 @@ function main(): void {
   const args = process.argv.slice(2);
   let schemaPath = path.join(PACKAGE_ROOT, "schemas", "schema.json");
   const positional: string[] = [];
+  let explicitSchema = false;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--schema") schemaPath = path.resolve(args[++i] ?? "");
+    if (args[i] === "--schema") {
+      schemaPath = path.resolve(args[++i] ?? "");
+      explicitSchema = true;
+    }
     else positional.push(args[i]);
   }
   if (positional.length !== 1) {
@@ -26,6 +30,17 @@ function main(): void {
   }
   const outDir = path.resolve(positional[0]);
   const schemaJson = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
+  // The fetched schema is gitignored: refuse a stale one rather than emit data for the wrong version.
+  const pinFile = path.join(PACKAGE_ROOT, "schemas", "PROVIDER_VERSION");
+  const found = schemaJson.provider_versions?.["registry.terraform.io/hashicorp/awscc"];
+  if (!explicitSchema && fs.existsSync(pinFile)) {
+    const pinned = fs.readFileSync(pinFile, "utf8").trim();
+    if (found !== pinned) {
+      console.error(`[bridge-data] ${schemaPath} is awscc ${found ?? "unknown"} but schemas/PROVIDER_VERSION pins ${pinned}; run \`pnpm schema:fetch\``);
+      process.exitCode = 1;
+      return;
+    }
+  }
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const db = require("@aws-cdk/aws-service-spec").loadAwsServiceSpecSync();
 

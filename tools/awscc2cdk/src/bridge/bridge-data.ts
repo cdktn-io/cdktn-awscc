@@ -14,6 +14,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import type { ProviderSchema } from "@cdktn/commons";
+import { normalizeKey } from "../cfn-map";
 import { planResources } from "../grouped-generate";
 import { parseResourceAttributes } from "../grouped/resource-parser";
 import { buildResourceCfnPropertyMap } from "../grouped/cfn-property-map";
@@ -43,12 +44,23 @@ export interface BridgeResource extends GeneratedTypeEntry {
   readonly coercions: readonly Coercion[];
 }
 
+/**
+ * An override as emitted: the curated record plus, for `decompose`, what the generator derives from
+ * the children's generated entries (so the curated file never restates generated truth).
+ */
+export interface BridgeOverride extends OverrideEntry {
+  /** copied CFN property -> tf key on the child (identical across all targets, checked) */
+  readonly copiedPropertyKeys?: Readonly<Record<string, string>>;
+  /** the children's coercions at the copied properties (identical across all targets, checked) */
+  readonly copiedCoercions?: readonly Coercion[];
+}
+
 export interface BridgeModuleFile {
   readonly formatVersion: number;
   readonly awsccProviderVersion: string;
   readonly module: string;
   readonly resources: Readonly<Record<string, BridgeResource>>;
-  readonly overrides: Readonly<Record<string, OverrideEntry>>;
+  readonly overrides: Readonly<Record<string, BridgeOverride>>;
 }
 
 export interface BridgeCoverage {
@@ -65,7 +77,14 @@ export interface BridgeCoverage {
     readonly byKind: Readonly<Record<CoercionKind, number>>;
     readonly resourcesWithCoercions: number;
   };
-  readonly properties: { readonly entries: number; readonly topLevelMapped: number; readonly topLevelTotal: number };
+  readonly properties: {
+    readonly entries: number;
+    readonly topLevelMapped: number;
+    readonly topLevelTotal: number;
+    /** CFN properties of nested structs that have a same-named attribute at the same struct level */
+    readonly nestedMapped: number;
+    readonly nestedTotal: number;
+  };
   readonly attributes: { readonly mapped: number; readonly total: number };
 }
 
@@ -75,7 +94,7 @@ export interface BridgeIndexFile {
   /** module directory -> file name */
   readonly modules: Readonly<Record<string, string>>;
   /** CFN type -> router record. Absent from `types` means unsupported. */
-  readonly types: Readonly<Record<string, ({ readonly state: "generated" } & GeneratedTypeEntry) | ({ readonly state: "override"; readonly module: string } & OverrideEntry)>>;
+  readonly types: Readonly<Record<string, ({ readonly state: "generated" } & GeneratedTypeEntry) | ({ readonly state: "override"; readonly module: string } & BridgeOverride)>>;
   readonly coverage: BridgeCoverage;
 }
 
@@ -102,7 +121,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
   const planned = planResources(schemaJson, db, fqpn, options?.resources ? { resources: options.resources } : undefined);
   const index = buildCfnTypeIndex(planned, overrides, new Set(Object.keys(resourceSchemas)));
 
-  const modules: Record<string, { resources: Record<string, BridgeResource>; overrides: Record<string, OverrideEntry> }> = {};
+  const modules: Record<string, { resources: Record<string, BridgeResource>; overrides: Record<string, BridgeOverride> }> = {};
   const moduleOf = (m: string) => (modules[m] ??= { resources: {}, overrides: {} });
 
   const cov = {
@@ -110,7 +129,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     unresolvedByReason: {} as Record<string, number>,
     coercionByKind: { "json-string": 0, list: 0, set: 0, map: 0 } as Record<CoercionKind, number>,
     resourcesWithCoercions: 0,
-    propertyEntries: 0, topMapped: 0, topTotal: 0,
+    propertyEntries: 0, topMapped: 0, topTotal: 0, nestedMapped: 0, nestedTotal: 0,
     attrMapped: 0, attrTotal: 0,
   };
 
@@ -124,7 +143,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     const refOverride = overrides.refs[p.cfnType];
     if (refOverride) {
       for (const a of refOverride.attributes) {
-        if (!rootNames.has(a)) throw new Error(`ref override for ${p.cfnType}: ${a} is not a top-level attribute of ${p.awsccName}`);
+        if (!rootNames.has(a.split(".")[0])) throw new Error(`ref override for ${p.cfnType}: ${a} is not a top-level attribute of ${p.awsccName}`);
       }
     }
     const ref = buildResourceRef(db, p.cfnType, properties, attributes, rootNames, refOverride);
@@ -146,17 +165,27 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     const topProps = Object.keys(resolvePropertiesAtPath(db, p.cfnType, []) ?? {});
     cov.topTotal += topProps.length;
     cov.topMapped += topProps.filter((k) => k in properties).length;
+    for (const st of parsed.structs) {
+      const cfnKeys = Object.keys(resolvePropertiesAtPath(db, p.cfnType, st.path) ?? {});
+      const have = new Set(st.attributes.map((a) => normalizeKey(a.terraformName)));
+      cov.nestedTotal += cfnKeys.length;
+      cov.nestedMapped += cfnKeys.filter((k) => have.has(normalizeKey(k))).length;
+    }
     cov.attrMapped += Object.keys(attributes).length;
     cov.attrTotal += (resolveResourceAttributeNames(db, p.cfnType) ?? []).length;
   }
+
+  const resourcesByCfnType = new Map<string, BridgeResource>();
+  for (const m of Object.values(modules)) for (const [t, r] of Object.entries(m.resources)) resourcesByCfnType.set(t, r);
 
   const types: Record<string, BridgeIndexFile["types"][string]> = {};
   for (const [cfnType, g] of Object.entries(index.generated)) types[cfnType] = { state: "generated", ...g };
   for (const [cfnType, o] of Object.entries(index.overrides)) {
     const module = moduleForCfnType(cfnType)?.module;
     if (!module) throw new Error(`override ${cfnType}: not a well-formed CFN type`);
-    moduleOf(module).overrides[cfnType] = o;
-    types[cfnType] = { state: "override", module, ...o };
+    const resolved = o.kind === "decompose" ? withDecomposeData(cfnType, o, resourcesByCfnType, resourceSchemas) : o;
+    moduleOf(module).overrides[cfnType] = resolved;
+    types[cfnType] = { state: "override", module, ...resolved };
   }
 
   const matched = planned.filter((p) => p.cfnType).length;
@@ -179,7 +208,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
       byKind: cov.coercionByKind,
       resourcesWithCoercions: cov.resourcesWithCoercions,
     },
-    properties: { entries: cov.propertyEntries, topLevelMapped: cov.topMapped, topLevelTotal: cov.topTotal },
+    properties: { entries: cov.propertyEntries, topLevelMapped: cov.topMapped, topLevelTotal: cov.topTotal, nestedMapped: cov.nestedMapped, nestedTotal: cov.nestedTotal },
     attributes: { mapped: cov.attrMapped, total: cov.attrTotal },
   };
 
@@ -200,6 +229,44 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     index: { formatVersion: BRIDGE_DATA_FORMAT_VERSION, awsccProviderVersion: providerVersion, modules: moduleIndex, types, coverage },
     modules: moduleFiles,
   };
+}
+
+/**
+ * Links a `decompose` override to the children's generated data: each target's `childCfnType` must
+ * be a generated resource of the declared `tfType`, `principalKey` a top-level attribute of it, and
+ * every copied property present in its property map. What the children say about the copied
+ * properties (tf key, coercion) must agree across targets; it is then recorded on the override.
+ */
+function withDecomposeData(
+  cfnType: string,
+  entry: OverrideEntry,
+  resources: ReadonlyMap<string, BridgeResource>,
+  resourceSchemas: Record<string, any>,
+): BridgeOverride {
+  const copied = entry.copiedProperties ?? [];
+  let keys: Record<string, string> | undefined;
+  let coercions: Coercion[] | undefined;
+  for (const t of entry.targets ?? []) {
+    const child = resources.get(t.childCfnType);
+    if (!child || child.tfType !== t.tfType) {
+      throw new Error(`override for ${cfnType}: childCfnType ${t.childCfnType} is not a generated ${t.tfType}`);
+    }
+    if (!(t.principalKey in (resourceSchemas[t.tfType]?.block?.attributes ?? {}))) {
+      throw new Error(`override for ${cfnType}: principalKey ${t.principalKey} is not a top-level attribute of ${t.tfType}`);
+    }
+    const childKeys: Record<string, string> = {};
+    for (const p of copied) {
+      if (!(p in child.properties)) throw new Error(`override for ${cfnType}: copied property ${p} has no mapping on ${t.childCfnType}`);
+      childKeys[p] = child.properties[p];
+    }
+    const childCoercions = child.coercions.filter((c) => copied.some((p) => c.path === p || /^[.[{]/.test(c.path.slice(p.length)) && c.path.startsWith(p)));
+    if (keys && (JSON.stringify(keys) !== JSON.stringify(childKeys) || JSON.stringify(coercions) !== JSON.stringify(childCoercions))) {
+      throw new Error(`override for ${cfnType}: children disagree on the copied properties (${t.childCfnType})`);
+    }
+    keys = childKeys;
+    coercions = childCoercions;
+  }
+  return { ...entry, copiedPropertyKeys: keys, copiedCoercions: coercions };
 }
 
 /** JSON with recursively sorted object keys, 2-space indent, trailing newline: byte-stable. */
@@ -234,7 +301,7 @@ export function formatCoverage(c: BridgeCoverage): string {
     `resources: ${c.resources.matched} matched / ${c.resources.awscc} awscc (${c.resources.unmatchedAwscc} without a CFN type), ${c.resources.overrides} curated overrides`,
     `ref: ${c.ref.resolved} resolved (${c.ref.composite} composite), ${c.ref.unresolved} unresolved ${JSON.stringify(c.ref.unresolvedByReason)}, ${c.ref.overridden} overridden`,
     `coercions: ${c.coercions.total} ${JSON.stringify(c.coercions.byKind)} across ${c.coercions.resourcesWithCoercions} resources`,
-    `properties: ${c.properties.entries} entries; top-level ${c.properties.topLevelMapped}/${c.properties.topLevelTotal} (${pct(c.properties.topLevelMapped, c.properties.topLevelTotal)})`,
+    `properties: ${c.properties.entries} entries; top-level ${c.properties.topLevelMapped}/${c.properties.topLevelTotal} (${pct(c.properties.topLevelMapped, c.properties.topLevelTotal)}), nested ${c.properties.nestedMapped}/${c.properties.nestedTotal} (${pct(c.properties.nestedMapped, c.properties.nestedTotal)})`,
     `attributes: ${c.attributes.mapped}/${c.attributes.total} (${pct(c.attributes.mapped, c.attributes.total)})`,
   ].join("\n");
 }
