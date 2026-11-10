@@ -82,7 +82,7 @@ export interface GenerateGroupedResult {
   readonly stats: GenerationStats;
 }
 
-interface PlannedResource {
+export interface PlannedResource {
   readonly awsccName: string;
   /** "" when the resource is unmatched in the pinned CFN spec (see `fallbackPlan` below) — never
    * looked up in the spec database, only used to key CFN-recovery attempts (which correctly find
@@ -117,7 +117,7 @@ function fallbackPlan(awsccName: string): { readonly moduleDir: string; readonly
 
 /** Plans which awscc resources to emit, grouped by module — pure, order-independent (sorted by
  * awscc resource name up front, so the result never depends on `resource_schemas` key order). */
-function planResources(
+export function planResources(
   schemaJson: ProviderSchema,
   db: SpecDatabase,
   fqpn: string,

@@ -1,0 +1,14 @@
+{
+  "types": {
+    "AWS::IAM::Policy": {
+      "kind": "decompose",
+      "targets": [
+        { "property": "Roles", "tfType": "awscc_iam_role_policy" },
+        { "property": "Users", "tfType": "awscc_iam_user_policy" },
+        { "property": "Groups", "tfType": "awscc_iam_group_policy" }
+      ],
+      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)"
+    }
+  },
+  "refs": {}
+}
