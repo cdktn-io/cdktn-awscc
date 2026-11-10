@@ -1,13 +1,15 @@
 /**
  * Sidecar bridge data over the full pinned awscc schema (RUN_FULL=1, like `step6.full-emit.test.ts`).
- * Asserts the entries the aws-iam spike needed as data (aws-cdk-seam-spike FINDINGS.md section 5),
- * the AWS::S3::Bucket Ref/attribute entries, Ref pins against independent sources (the
- * spec's cfnRefIdentifier, CloudFormation documentation), and that the output is byte-deterministic.
+ * Owns what needs the whole schema: the unit fixture still matching it, resources outside the fixture
+ * (S3::Bucket, Ref pins against CloudFormation's documented return values), schema-wide invariants,
+ * the Ref ratchet, and byte determinism. Per-resource IAM/EC2/Glue pins live in bridge-data.test.ts.
  */
+import { execFileSync } from "node:child_process";
+import * as path from "node:path";
 import { buildBridgeData, writeBridgeData, type BridgeData } from "../src/bridge/bridge-data";
 import { resolvePropertiesAtPath } from "../src/grouped/cfn-recovery";
 import { fileBytes, fullSchema, specDb, tmpDir } from "./helpers/emit";
-import { AWSCC_FQPN } from "./helpers/paths";
+import { AWSCC_FQPN, fixturesDir } from "./helpers/paths";
 
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;
 
@@ -21,48 +23,10 @@ full("bridge data over the full awscc schema", () => {
     data = buildBridgeData(schema, specDb());
   });
 
-  it.each([
-    ["AWS::IAM::Role", "awscc_iam_role", ["role_name"]],
-    ["AWS::IAM::ManagedPolicy", "awscc_iam_managed_policy", ["policy_arn"]],
-    ["AWS::IAM::InstanceProfile", "awscc_iam_instance_profile", ["instance_profile_name"]],
-    ["AWS::IAM::OIDCProvider", "awscc_iam_oidc_provider", ["arn"]],
-  ])("spike IAM slice: %s routes to %s with Ref %j", (cfnType, tfType, ref) => {
-    expect(data.index.types[cfnType]).toMatchObject({ state: "generated", tfType, module: "aws-iam" });
-    expect(resource("aws-iam", cfnType).ref).toMatchObject({ status: "resolved", attributes: ref, composite: false });
-  });
-
-  it("spike IAM slice: AWS::IAM::Policy is a decompose override with the spike's fanOut data and Policy.PolicyDocument coercion", () => {
-    expect(data.index.types["AWS::IAM::Policy"]).toMatchObject({ state: "override", kind: "decompose" });
-    const policy = data.modules["aws-iam"].overrides["AWS::IAM::Policy"];
-    expect(policy.targets?.map((t) => [t.property, t.tfType, t.principalKey, t.childCfnType])).toEqual([
-      ["Roles", "awscc_iam_role_policy", "role_name", "AWS::IAM::RolePolicy"],
-      ["Users", "awscc_iam_user_policy", "user_name", "AWS::IAM::UserPolicy"],
-      ["Groups", "awscc_iam_group_policy", "group_name", "AWS::IAM::GroupPolicy"],
-    ]);
-    expect(policy.copiedPropertyKeys).toEqual({ PolicyDocument: "policy_document", PolicyName: "policy_name" });
-    expect(policy.copiedCoercions).toEqual([{ path: "PolicyDocument", kind: "json-string" }]);
-    expect(policy.noRef).toBeDefined();
-  });
-
-  it("spike IAM slice: GetAtt names the spike hand-wrote are all generated", () => {
-    expect(resource("aws-iam", "AWS::IAM::Role").attributes).toMatchObject({ Arn: "arn", RoleId: "role_id" });
-    expect(resource("aws-iam", "AWS::IAM::ManagedPolicy").attributes).toMatchObject({
-      PolicyArn: "policy_arn",
-      AttachmentCount: "attachment_count",
-    });
-  });
-
-  it("spike IAM slice: json-string documents and the list-vs-set question the spike could not verify", () => {
-    const kinds = (t: string) => Object.fromEntries(resource("aws-iam", t).coercions.map((c) => [c.path, c.kind]));
-    expect(kinds("AWS::IAM::Role")).toMatchObject({
-      AssumeRolePolicyDocument: "json-string",
-      "Policies[].PolicyDocument": "json-string",
-      ManagedPolicyArns: "set",
-      Policies: "list",
-    });
-    // ManagedPolicy's principals are sets in the real schema (the trimmed unit fixture asserts the same).
-    expect(kinds("AWS::IAM::ManagedPolicy")).toMatchObject({ PolicyDocument: "json-string", Groups: "set", Roles: "set", Users: "set" });
-    expect(kinds("AWS::IAM::InstanceProfile")).toMatchObject({ Roles: "set" });
+  it("the unit fixture is still a verbatim extraction of the pinned schema (its IAM/EC2/Glue pins stay true across a bump)", () => {
+    // bridge-data.test.ts owns the per-resource pins on the trimmed fixture; this is what keeps them honest.
+    const script = path.join(fixturesDir, "extract-bridge-fixture.py");
+    expect(execFileSync("python3", [script, "--check"], { encoding: "utf8" })).toContain("OK: fixture matches the schema");
   });
 
   it("AWS::S3::Bucket: Ref is bucket_name; Arn/DomainName/WebsiteURL and a dotted nested GetAtt are mapped", () => {
@@ -78,12 +42,9 @@ full("bridge data over the full awscc schema", () => {
 
   // Independent pins: cfnRefIdentifier of the spec, cross-checked against CloudFormation's documented `Ref` return values.
   it.each([
-    ["aws-ec2", "AWS::EC2::EIP", ["public_ip"], false], // Ref = public IP (VPC: allocation id is GetAtt AllocationId)
     ["aws-ecs", "AWS::ECS::Service", ["service_arn"], false], // Ref = service ARN
-    ["aws-apigateway", "AWS::ApiGateway::Resource", ["resource_id"], false], // Ref = resource id only
     ["aws-apigatewayv2", "AWS::ApiGatewayV2::Route", ["route_id"], false],
     ["aws-lambda", "AWS::Lambda::Permission", ["function_name", "permission_id"], true], // `Id` is permission_id, not awscc's `id`
-    ["aws-ec2", "AWS::EC2::VPCCidrBlock", ["vpc_cidr_block_id", "vpc_id"], true],
     ["aws-sagemaker", "AWS::SageMaker::Device", ["device_fleet_name"], false],
   ])("Ref pin: %s %s -> %j (composite %s)", (module, cfnType, attributes, composite) => {
     expect(resource(module, cfnType).ref).toMatchObject({ status: "resolved", attributes, composite });
@@ -105,12 +66,10 @@ full("bridge data over the full awscc schema", () => {
       if (topLevelId && r.properties.Id === "id") bad.push(`${t}: top-level properties.Id -> id`);
     }
     expect(bad).toEqual([]);
-    expect(resource("aws-glue", "AWS::Glue::Connection").ref).toMatchObject({ status: "resolved", attributes: ["id"] });
   });
 
   it("top-level CFN `Id` properties map to <resource>_id", () => {
     // Pins the guard in buildResourceCfnPropertyMap against real resources (also the Cc* statics' source).
-    expect(resource("aws-glue", "AWS::Glue::Session").properties.Id).toBe("session_id");
     expect(resource("aws-iotfleetwise", "AWS::IoTFleetWise::Fleet").properties.Id).toBe("fleet_id");
     expect(resource("aws-mediapackage", "AWS::MediaPackage::Asset").properties.Id).toBe("asset_id");
   });
