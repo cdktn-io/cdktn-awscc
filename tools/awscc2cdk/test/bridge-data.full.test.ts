@@ -40,6 +40,19 @@ full("bridge data over the full awscc schema", () => {
     });
   });
 
+  // CFN types aws-cdk-lib L2s create that awscc first covers in 1.109.0: absent from the index before.
+  it.each([
+    ["AWS::CodeBuild::ReportGroup", "awscc_codebuild_report_group"],
+    ["AWS::ServiceDiscovery::HttpNamespace", "awscc_servicediscovery_http_namespace"],
+    ["AWS::ServiceDiscovery::Instance", "awscc_servicediscovery_instance"],
+    ["AWS::AppSync::ApiKey", "awscc_appsync_api_key"],
+    ["AWS::EC2::ClientVpnRoute", "awscc_ec2_client_vpn_route"],
+    ["AWS::EC2::ClientVpnAuthorizationRule", "awscc_ec2_client_vpn_authorization_rule"],
+    ["AWS::Glue::Table", "awscc_glue_table"],
+  ])("routes L2-used %s to generated %s", (cfnType, tfType) => {
+    expect(data.index.types[cfnType]).toMatchObject({ state: "generated", tfType });
+  });
+
   // Independent pins: cfnRefIdentifier of the spec, cross-checked against CloudFormation's documented `Ref` return values.
   it.each([
     ["aws-ecs", "AWS::ECS::Service", ["service_arn"], false], // Ref = service ARN

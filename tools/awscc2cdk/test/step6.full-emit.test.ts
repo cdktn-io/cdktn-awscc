@@ -25,14 +25,12 @@ import {
 } from "./helpers/paths";
 
 /**
- * 1527 matched + the 5 resources the pinned aws-service-spec does not know yet
- * (awscc_datasync_storage_system, awscc_ec2_fpga_image, awscc_identitystore_user,
- * awscc_lightsail_contact_method, awscc_supportauthz_support_permit), which are emitted from their
- * awscc names.
+ * awscc 1.109.0: 1562 matched + the 160 resources the pinned aws-service-spec does not know yet
+ * (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
-const RESOURCE_FILES = 1532;
+const RESOURCE_FILES = 1722;
 /** distinct module directories over the effective (auto-extended) scope map */
-const MODULE_DIRS = 283;
+const MODULE_DIRS = 297;
 const GENERATOR_FILES = ["index.ts", "MANIFEST.sha256", "scope-map.effective.json", "package.exports.json"];
 
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;

@@ -167,15 +167,10 @@ full("over the full awscc schema (RUN_FULL=1)", () => {
     expect(new Set(namespaces).size).toBeGreaterThan(200);
   });
 
-  // The pinned aws-service-spec (0.1.206) lags awscc: 1.99.0 adds four resources it does not know
-  // yet. They still emit, from their awscc names, but carry no CFN property/attribute map.
-  it("still has exactly five unmatched awscc resources", () => {
-    expect(report.unmatched).toEqual([
-      "awscc_datasync_storage_system",
-      "awscc_ec2_fpga_image",
-      "awscc_identitystore_user",
-      "awscc_lightsail_contact_method",
-      "awscc_supportauthz_support_permit",
-    ]);
+  // The pinned aws-service-spec (0.1.206) lags awscc: 5 resources under 1.99.0, 160 under 1.109.0
+  // (155 of 1.109.0's 190 new resources are CFN registry types newer than the spec). They still emit,
+  // from their awscc names, but carry no CFN property/attribute map. Pinned so either bump shows here.
+  it("has exactly 160 unmatched awscc resources", () => {
+    expect(report.unmatched).toHaveLength(160);
   });
 });

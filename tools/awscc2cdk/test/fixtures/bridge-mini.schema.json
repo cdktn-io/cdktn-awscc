@@ -772,6 +772,6 @@
   }
  },
  "provider_versions": {
-  "registry.terraform.io/hashicorp/awscc": "1.99.0"
+  "registry.terraform.io/hashicorp/awscc": "1.109.0"
  }
 }

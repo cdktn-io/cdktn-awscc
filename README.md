@@ -15,7 +15,7 @@ rename. See `docs/awscdk-compat-plan.md` for the plan this package implements an
   namespace (e.g. `AWS::KinesisAnalytics` + `AWS::KinesisAnalyticsV2`) lands in one module here too.
 * Every resource is an **L1** construct only — no L2s, no escape hatches beyond what Cloud Control
   itself exposes. Phase 2 (an actual `aws-cdk-lib` substitution) is out of scope for this package.
-* 276 modules, 1,494 resources, generated in one pass from `../schemas/schema.json` (an
+* 297 modules, 1,722 resources (awscc 1.109.0), generated in one pass from `../schemas/schema.json` (an
   `awscc`-provider `terraform providers schema -json` dump) against the pinned
   `@aws-cdk/aws-service-spec` database. `generated/` is committed, like the sibling provider repos
   commit `src/`.
