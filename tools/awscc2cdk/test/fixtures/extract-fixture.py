@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministically extract the mini awscc schema fixture used by the awscc2cdk contract tests.
 
-Input : ../../../../../schemas/schema.json  (full `terraform providers schema -json`
+Input : ../../../../schemas/schema.json  (full `terraform providers schema -json`
         output for hashicorp/aws + hashicorp/awscc, gitignored, ~34 MB)
 Output: ./awscc-mini.schema.json            (committed, < 3 MB)
 
@@ -20,7 +20,6 @@ Usage: python3 extract-fixture.py [--check]
 import argparse
 import json
 import os
-import re
 import sys
 
 FQPN = "registry.terraform.io/hashicorp/awscc"
@@ -45,20 +44,9 @@ RESOURCES = [
 ]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 SCHEMA = os.path.join(REPO_ROOT, "schemas", "schema.json")
-LOCK = os.path.join(REPO_ROOT, "schemas", ".terraform.lock.hcl")
 OUT = os.path.join(HERE, "awscc-mini.schema.json")
-
-
-def provider_version():
-    """Read the pinned awscc provider version out of the terraform lock file."""
-    with open(LOCK) as fh:
-        text = fh.read()
-    m = re.search(r'provider "%s" \{\s*\n\s*version\s*=\s*"([^"]+)"' % re.escape(FQPN), text)
-    if not m:
-        raise SystemExit("could not find the awscc provider version in %s" % LOCK)
-    return m.group(1)
 
 
 def build():
@@ -78,7 +66,7 @@ def build():
                 "resource_schemas": resources,
             }
         },
-        "provider_versions": {FQPN: provider_version()},
+        "provider_versions": {FQPN: full["provider_versions"][FQPN]},
     }
 
 
