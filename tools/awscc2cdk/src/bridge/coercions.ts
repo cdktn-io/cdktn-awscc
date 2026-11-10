@@ -45,6 +45,14 @@ function isStructured(t: CfnType | undefined): boolean {
   return STRUCTURED.has(t.type);
 }
 
+/** The member of `t` (or `t` itself) of the given type; a union yields its first such member. */
+function member(t: CfnType | undefined, type: "array" | "map"): CfnType | undefined {
+  if (!t) return undefined;
+  if (t.type === type) return t;
+  if (t.type === "union") return (t.types ?? []).find((m) => m.type === type);
+  return undefined;
+}
+
 function cfnShapeMismatch(t: CfnType | undefined, expected: "array" | "map"): string | undefined {
   if (!t) return undefined;
   if (t.type === expected) return undefined;
@@ -93,10 +101,10 @@ export function buildResourceCoercions(db: SpecDatabase, cfnType: string, resour
     const [kind, element] = tfType as [string, unknown];
     if (kind === "list" || kind === "set") {
       out.push(collection(path, kind, cfn, "array"));
-      visitType(element, `${path}[]`, cfn?.type === "array" ? cfn.element : undefined);
+      visitType(element, `${path}[]`, member(cfn, "array")?.element);
     } else if (kind === "map") {
       out.push(collection(path, "map", cfn, "map"));
-      visitType(element, `${path}{}`, cfn?.type === "map" ? cfn.element : undefined);
+      visitType(element, `${path}{}`, member(cfn, "map")?.element);
     }
   };
 
