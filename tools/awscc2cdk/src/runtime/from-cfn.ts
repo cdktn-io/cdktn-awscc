@@ -25,6 +25,11 @@ export interface FromCfnOptions {
    * value contains tokens, else `JSON.stringify` (the exact bytes CloudFormation would store).
    */
   readonly encodeJson?: (value: any) => any;
+  /**
+   * Escape a literal `${` / `%{` in plain string values and statically encoded JSON documents so
+   * Terraform does not interpolate them. Default: true. Strings holding tokens are left alone.
+   */
+  readonly escapeInterpolation?: boolean;
 }
 
 /** The generated per-class table; the wire format is documented in `cfn-shape.ts`. */
@@ -150,13 +155,19 @@ class Interp {
     return this.fail(path, 'a string that concatenates tokens cannot stand for a whole struct, list, map, number or boolean');
   }
 
+  /** a literal string leaf: `${` and `%{` would be interpolated by Terraform, so they are escaped unless opted out */
+  private lit(s: string): string {
+    if (this.options.escapeInterpolation === false || cdktn.Token.isUnresolved(s)) return s;
+    return s.replace(/\$\{/g, () => '$${').replace(/%\{/g, () => '%%{'); // function replacers: `$$` in a replacement string means one `$`
+  }
+
   private value(t: Type, v: any, path: string): any {
     if (cdktn.Tokenization.isResolvable(v)) return v;
     switch (t.k) {
       case 'a':
         return v;
       case 's':
-        if (typeof v === 'string') return v;
+        if (typeof v === 'string') return this.lit(v);
         if (typeof v === 'number') return cdktn.Token.isUnresolved(v) ? v : String(v); // a number token resolves to the same reference
         if (typeof v === 'boolean') return String(v);
         if (v instanceof Date) return v.toISOString();
@@ -165,7 +176,7 @@ class Interp {
         if (typeof v === 'number') return v;
         if (typeof v === 'string') {
           if (cdktn.Token.isUnresolved(v)) return cdktn.Token.asNumber(this.asResolvable(v, path));
-          if (v.trim() !== '' && Number.isFinite(Number(v))) return Number(v);
+          if (DECIMAL.test(v)) return Number(v); // CloudFormation accepts plain decimals only, not "0x10", "1e3" or padded strings
         }
         return this.fail(path, `expected a number, got ${describe(v)}`);
       case 'b':
@@ -175,9 +186,10 @@ class Interp {
         if (typeof v === 'string' && cdktn.Token.isUnresolved(v)) return this.asResolvable(v, path);
         return this.fail(path, `expected a boolean, got ${describe(v)}`);
       case 'j':
-        if (typeof v === 'string') return v;
+        if (typeof v === 'string') return this.lit(v);
         if (typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) || isPlainObject(v)) {
-          return (this.options.encodeJson ?? defaultEncodeJson)(v);
+          if (this.options.encodeJson) return this.options.encodeJson(v);
+          return containsToken(v) ? cdktn.Fn.jsonencode(v) : this.lit(JSON.stringify(v));
         }
         return this.fail(path, `expected JSON-serializable data, got ${describe(v)}`);
       case '@':
@@ -187,12 +199,15 @@ class Interp {
       case '[':
       case '(':
         if (Array.isArray(v)) {
-          if (cdktn.Token.isUnresolved(v)) return v;
-          const out: any[] = [];
-          v.forEach((el, i) => {
-            if (el !== undefined && el !== null) out.push(this.value(t.e, el, `${path}[${i}]`));
+          if (cdktn.Token.isUnresolved(v)) {
+            // an encoded list token: scalar lists take it as is, but the struct mappers would render
+            // it as `[{}]`, so a list of structs/lists/maps gets the list's own IResolvable back
+            return '@[(<'.includes(t.e.k) ? cdktn.Tokenization.reverseList(v) ?? v : v;
+          }
+          return v.map((el, i) => {
+            if (el === undefined || el === null) return this.fail(`${path}[${i}]`, `${describe(el)} is not a valid list element`);
+            return this.value(t.e, el, `${path}[${i}]`);
           });
-          return out;
         }
         if (typeof v === 'string' && cdktn.Token.isUnresolved(v)) return this.asResolvable(v, path);
         return this.fail(path, `expected an array, got ${describe(v)}`);
@@ -210,9 +225,7 @@ class Interp {
   }
 }
 
-function defaultEncodeJson(v: any): any {
-  return containsToken(v) ? cdktn.Fn.jsonencode(v) : JSON.stringify(v);
-}
+const DECIMAL = /^[+-]?(\d+\.?\d*|\.\d+)$/;
 
 /**
  * CloudFormation Properties -> the props object of the `Cc*` class that owns `shape`. Keys of the

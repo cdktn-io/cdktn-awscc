@@ -396,6 +396,35 @@ describe("tokens pass through untouched in every position", () => {
     });
   });
 
+  it("an encoded list token in a list-of-struct position is kept, not rendered as [{}]", () => {
+    const stack = newStack();
+    const l = new TerraformVariable(stack, "l", { type: "list(any)" });
+    CcBucket()._fromCfn(stack, "R", { CorsConfiguration: { CorsRules: l.listValue }, Tags: l.listValue });
+    const body = bodyOf(stack, "awscc_s3_bucket", "R");
+    expect(body.cors_configuration).toEqual({ cors_rules: "${var.l}" });
+    expect(body.tags).toBe("${var.l}");
+  });
+
+  it("literal ${ and %{ are escaped for Terraform in strings and static JSON documents, unless opted out", () => {
+    const doc = { Statement: "echo ${HOME} %{if}" };
+    const props = { Description: "probe ${literal}", AssumeRolePolicyDocument: doc, RoleName: "r" };
+    const body = render(CcRole(), props, "awscc_iam_role");
+    expect(body.description).toBe("probe $${literal}");
+    expect(body.assume_role_policy_document).toBe('{"Statement":"echo $${HOME} %%{if}"}');
+    const stack = newStack();
+    CcRole()._fromCfn(stack, "R", props, { escapeInterpolation: false });
+    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("probe ${literal}");
+  });
+
+  it("null list elements are an error naming the index; non-decimal number strings are refused", () => {
+    const e = failure(() => CcFunction()._fromCfn(newStack(), "F", { VpcConfig: { SubnetIds: ["a", null] } }));
+    expect(e).toMatchObject({ path: "VpcConfig.SubnetIds[1]" });
+    for (const bad of ["0x10", "1e3", " 5 "]) {
+      expect(failure(() => CcQueue()._fromCfn(newStack(), "Q", { VisibilityTimeout: bad }))).toMatchObject({ path: "VisibilityTimeout" });
+    }
+    expect(render(CcQueue(), { VisibilityTimeout: "30" }, "awscc_sqs_queue").visibility_timeout).toBe(30);
+  });
+
   it("a single-token STRING standing for a struct or list is turned back into its IResolvable", () => {
     const stack = newStack();
     const asString = Token.asString(Lazy.anyValue({ produce: () => ({ variables: { A: "1" } }) }));

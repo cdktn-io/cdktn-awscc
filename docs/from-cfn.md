@@ -69,13 +69,16 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
   (`LifecycleConfiguration.Rules[1].Transitions[0].BogusNested`) and a reason; the message also names the class.
   "unknown property" (typo, or an unresolved intrinsic such as `Fn::Sub` left in the fragment) is distinct from
   "no settable attribute" (`0` entries).
-- `undefined` and `null` carry no data and are skipped.
+- `undefined` and `null` carry no data and are skipped (as object values; as list elements they are an error).
 - Tokens and IResolvables pass through untouched at any position: whole struct, whole list, list elements, scalars.
   A string that is exactly one token in a struct, list, map, number or boolean position becomes that token's
   IResolvable; a string concatenating tokens there is an error.
 - Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `Fn.jsonencode` when the
-  value contains tokens, else `JSON.stringify`. String leaves are passed verbatim: escaping a literal `${` is the
-  caller's job.
+  value contains tokens, else `JSON.stringify`. Literal `${` and `%{` in plain string leaves and in statically encoded JSON are escaped
+  (`$${`, `%%{`) so Terraform does not interpolate them; `options.escapeInterpolation: false` turns that off, and a
+  custom `encodeJson` owns its own escaping. Strings holding tokens are left as they are.
+- An encoded list token (`Token.asList`) in a list-of-struct position is reversed to the list's IResolvable. `null`
+  list elements and non-decimal number strings (`"0x10"`, `"1e3"`) are errors.
 - Required-property checks are not duplicated: Terraform validates them.
 
 ## Size
