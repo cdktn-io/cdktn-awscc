@@ -73,14 +73,8 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
 - Tokens and IResolvables pass through untouched at any position: whole struct, whole list, list elements, scalars.
   A string that is exactly one token in a struct, list, map, number or boolean position becomes that token's
   IResolvable; a string concatenating tokens there is an error.
-- Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `Fn.jsonencode` when the
-  value contains tokens, else `JSON.stringify`. Terraform reads every string of `cdk.tf.json`, map keys included, as
-  a template, so `${`/`%{` become `$${`/`%%{` in plain strings, map keys and static JSON; in a string mixing tokens
-  and literals only the literal parts are escaped. Inside a token-bearing document cdktn prints strings as raw HCL
-  (the same class as the `Fn.rawString` defect), so a whole literal becomes an HCL-quoted `RawLiteral` and a string
-  mixing tokens and literals becomes `join("", [...])` over its parts. A test evaluates all of these with the real
-  `terraform` binary. `options.escapeInterpolation: false` turns it off; a custom `encodeJson` owns its own
-  escaping. Object keys INSIDE a JSON document are not escaped (open issue).
+- Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `JSON.stringify` when the
+  value holds no token, else Terraform's `jsonencode` (see "Literal text and tokens").
 - A whole-struct IResolvable or `Lazy` passes through unvalidated: it must produce the terraform (snake_case) shape.
 - `NaN` and `Infinity` in a number position are errors (they would render as `null`).
 - `_hydrateFromCfn` merges: the generated `_hydrate` assigns only the keys that are present, so values set earlier
@@ -88,6 +82,45 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
 - An encoded list token (`Token.asList`) in a list-of-struct position is reversed to the list's IResolvable. `null`
   list elements and non-decimal number strings (`"0x10"`, `"1e3"`) are errors.
 - Required-property checks are not duplicated: Terraform validates them. `v` is not checked at runtime yet.
+
+### Literal text and tokens
+
+Contract: literal text reaches Terraform unchanged in every position, and every token stays live. Terraform reads
+every string of `cdk.tf.json` (map keys included) as a template, and cdktn prints strings inside an expression
+raw between quotes, so `fromCfn` decides the rendering itself (`text()` in the runtime):
+
+| String | Rendering |
+|---|---|
+| whole literal, plain position (string, list element, tag, map key or value, JSON given as a string, static document) | the template with `${` -> `$${` and `%{` -> `%%{` |
+| exactly one token | unchanged |
+| anything else: literal text with tokens, or several tokens | `${join("", ["lit", var.x, "lit"])}`: each literal part an HCL-quoted string, each token an expression |
+| whole literal inside a token-bearing document | as is when cdktn's quoting keeps it, else an HCL-quoted string (`"`, `\`, control characters, `${`, `%{` escaped) |
+
+The `join` form is used for EVERY mixed string, because in a template a literal part combines with its neighbour:
+`a$` before `${x}` reads as the `$${` escape (the token becomes text), a literal `${` or `$${` before a token makes
+cdktn drop the token's braces (a cdktn defect, its `${...}` escape-sequence parsing), and a bare CR stops Terraform
+evaluating the rest of the template. Number tokens concatenated into a string are tokens too; they are found even
+right after `-` or a digit, where cdktn's own number-token pattern takes in the neighbour and misses them.
+
+A document holding a token anywhere (value, key, or a number token inside a string) becomes
+`jsonencode(<expression>)`. An object whose keys are all plain text stays an HCL object; an object with any other key
+(quotes, backslashes, control characters, `${`, `%{`, or a token, which cdktn would print as a bare reference with a
+`null` value) becomes `zipmap([keys], [values])`, the keys rendered like values. `undefined` object values are
+dropped and `undefined` array elements become `null`, as in `JSON.stringify`.
+
+The limit: a token-bearing document is re-serialized by Terraform, so it keeps its JSON VALUE but not
+CloudFormation's bytes. `jsonencode` sorts object keys, escapes `<` `>` `&` U+2028 U+2029 as `\u....`, and prints
+numbers its own way (`1e21` -> `1000000000000000000000`). JSON consumers (IAM, Step Functions, every AWS API that
+parses the document) see the same value; a consumer comparing bytes does not. A document without tokens is
+`JSON.stringify`, byte for byte.
+
+`options.escapeInterpolation: false` changes only `${`/`%{`: literal text is then a Terraform template, so a
+caller's own `$${` comes out as `${` and a `${x}` is interpolated; quoting, `join` and `zipmap` stay. A custom
+`encodeJson` receives the raw value and owns all of its escaping.
+
+`from-cfn.terraform.test.ts` evaluates the matrix (32 literals x 6 arrangements around tokens x 8 positions, plus
+number tokens, the opt-out and the `jsonencode` limit) with the real binary in one run (a few seconds; `TFBIN`
+selects another binary such as `tofu`; a missing binary fails the suite). `from-cfn.test.ts` pins the rendered text.
 
 ## Using it from a bridge (instead of setter hydration)
 
@@ -109,7 +142,7 @@ res._hydrateFromCfn(withStackTags(K._CFN_SHAPE, bag)); // throws CfnShapeError n
 ## Size
 
 awscc 1.109.0, 1,722 classes: the 2,322 tracked files of `generated/` go from 87,897,312 (2,321 files) to
-90,201,184 bytes (+2,303,872, +2.62%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
+90,205,311 bytes (+2,307,999, +2.63%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
 0.5 MB of that). The tables themselves are 827 KB (0.94%); the rest is glue per class (the
-`_fromCfn`/`_hydrate`/`_hydrateFromCfn` members, one import) plus the 14 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
+`_fromCfn`/`_hydrate`/`_hydrateFromCfn` members, one import) plus the 18 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
 name is what keeps it there: the first, naive format (explicit names, no sharing) was +3.5 MB (+4.0%).
