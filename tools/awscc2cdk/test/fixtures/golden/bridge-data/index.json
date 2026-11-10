@@ -2,44 +2,61 @@
   "awsccProviderVersion": "1.99.0",
   "coverage": {
     "attributes": {
-      "mapped": 7,
-      "total": 15
+      "mapped": 10,
+      "total": 18
     },
     "coercions": {
       "byKind": {
         "json-string": 6,
-        "list": 3,
+        "list": 4,
         "map": 0,
-        "set": 2
+        "set": 5
       },
-      "resourcesWithCoercions": 7,
-      "total": 11
+      "resourcesWithCoercions": 8,
+      "total": 15
     },
     "properties": {
-      "entries": 24,
-      "topLevelMapped": 22,
-      "topLevelTotal": 42
+      "entries": 38,
+      "nestedMapped": 2,
+      "nestedTotal": 2,
+      "topLevelMapped": 36,
+      "topLevelTotal": 53
     },
     "ref": {
       "composite": 4,
       "overridden": 0,
-      "resolved": 8,
+      "resolved": 10,
       "unresolved": 0,
       "unresolvedByReason": {}
     },
     "resources": {
-      "awscc": 8,
-      "matched": 8,
+      "awscc": 10,
+      "matched": 10,
       "overrides": 1,
       "unmatchedAwscc": 0
     }
   },
   "formatVersion": 1,
   "modules": {
+    "aws-apigateway": "aws-apigateway.json",
     "aws-ec2": "aws-ec2.json",
     "aws-iam": "aws-iam.json"
   },
   "types": {
+    "AWS::ApiGateway::Resource": {
+      "binding": "aws_apigateway.CcResource",
+      "className": "CcResource",
+      "module": "aws-apigateway",
+      "state": "generated",
+      "tfType": "awscc_apigateway_resource"
+    },
+    "AWS::EC2::EIP": {
+      "binding": "aws_ec2.CcEIP",
+      "className": "CcEIP",
+      "module": "aws-ec2",
+      "state": "generated",
+      "tfType": "awscc_ec2_eip"
+    },
     "AWS::EC2::VPCCidrBlock": {
       "binding": "aws_ec2.CcVPCCidrBlock",
       "className": "CcVPCCidrBlock",
@@ -76,20 +93,43 @@
       "tfType": "awscc_iam_oidc_provider"
     },
     "AWS::IAM::Policy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument",
+        "PolicyName"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document",
+        "PolicyName": "policy_name"
+      },
       "kind": "decompose",
       "module": "aws-iam",
+      "noRef": {
+        "reason": "one CFN resource fans out to one child per principal; no single child id is the Policy id, so neither Ref nor GetAtt Id has a faithful target (docs/iam-policy-decomposition.md)"
+      },
       "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
       "state": "override",
       "targets": [
         {
+          "childCfnType": "AWS::IAM::RolePolicy",
+          "principalKey": "role_name",
           "property": "Roles",
           "tfType": "awscc_iam_role_policy"
         },
         {
+          "childCfnType": "AWS::IAM::UserPolicy",
+          "principalKey": "user_name",
           "property": "Users",
           "tfType": "awscc_iam_user_policy"
         },
         {
+          "childCfnType": "AWS::IAM::GroupPolicy",
+          "principalKey": "group_name",
           "property": "Groups",
           "tfType": "awscc_iam_group_policy"
         }

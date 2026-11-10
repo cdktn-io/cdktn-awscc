@@ -4,9 +4,43 @@
   "module": "aws-ec2",
   "overrides": {},
   "resources": {
+    "AWS::EC2::EIP": {
+      "attributes": {
+        "AllocationId": "allocation_id",
+        "PublicIp": "public_ip"
+      },
+      "binding": "aws_ec2.CcEIP",
+      "className": "CcEIP",
+      "coercions": [
+        {
+          "kind": "list",
+          "path": "Tags"
+        }
+      ],
+      "module": "aws-ec2",
+      "properties": {
+        "Address": "address",
+        "Domain": "domain",
+        "InstanceId": "instance_id",
+        "IpamPoolId": "ipam_pool_id",
+        "NetworkBorderGroup": "network_border_group",
+        "PublicIpv4Pool": "public_ipv_4_pool",
+        "Tags": "tags",
+        "TransferAddress": "transfer_address"
+      },
+      "ref": {
+        "attributes": [
+          "public_ip"
+        ],
+        "composite": false,
+        "source": "cfnRefIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_ec2_eip"
+    },
     "AWS::EC2::VPCCidrBlock": {
       "attributes": {
-        "Id": "id"
+        "Id": "vpc_cidr_block_id"
       },
       "binding": "aws_ec2.CcVPCCidrBlock",
       "className": "CcVPCCidrBlock",
@@ -18,7 +52,7 @@
       },
       "ref": {
         "attributes": [
-          "id",
+          "vpc_cidr_block_id",
           "vpc_id"
         ],
         "composite": true,

@@ -1,8 +1,8 @@
 /**
  * Sidecar bridge data (`src/bridge/*`, README.md ("Sidecar bridge data")): the JSON a non-CloudFormation synthesis
  * backend consumes to render a CFN L1 resource as an awscc resource. Contract tests on a small
- * hand-trimmed fixture (`fixtures/bridge-mini.schema.json`: eight real awscc resources, descriptions
- * stripped) against the real service-spec database. The full-schema half lives in
+ * trimmed fixture (`fixtures/bridge-mini.schema.json`, produced by `fixtures/extract-bridge-fixture.py`
+ * from ten real awscc resources, descriptions stripped) against the real service-spec database. The full-schema half lives in
  * `bridge-data.full.test.ts` (RUN_FULL=1).
  *
  * Regenerate the golden after an intended format change: `UPDATE_GOLDEN=1 pnpm jest bridge-data.test`.
@@ -20,9 +20,10 @@ const fixture = () => readSchema(fixturePath);
 const build = (schema = fixture(), options?: BuildBridgeDataOptions) => buildBridgeData(schema, specDb(), options);
 
 const NO_REFS = { refs: {} };
-const POLICY_OVERRIDE = {
-  "AWS::IAM::Policy": { kind: "decompose", targets: [{ property: "Roles", tfType: "awscc_iam_role_policy" }] },
-} as const;
+const ROLE_TARGET = { property: "Roles", tfType: "awscc_iam_role_policy", principalKey: "role_name", childCfnType: "AWS::IAM::RolePolicy" };
+const policyOverride = (target: Record<string, string> = ROLE_TARGET, copiedProperties: string[] = ["PolicyDocument"]): Overrides["types"] => ({
+  "AWS::IAM::Policy": { kind: "decompose", targets: [target as any], copiedProperties },
+});
 
 /** fixture with one attribute dropped from / retyped in one resource */
 function mutated(resource: string, edit: (attrs: Record<string, any>) => void): any {
@@ -77,7 +78,6 @@ describe("CfnTypeIndex", () => {
     const { types } = build().index;
     expect(types["AWS::IAM::NoSuchThing"]).toBeUndefined();
     expect(types["AWS::SQS::QueuePolicy"]).toBeUndefined(); // real CFN type, no awscc resource, no override
-    expect(Object.values(types).filter((t) => t.state === "override")).toHaveLength(1);
   });
 
   it("curated override lives only in the override section of its module file, never in resources", () => {
@@ -91,9 +91,39 @@ describe("CfnTypeIndex", () => {
     expect(iam.resources["AWS::IAM::Policy"]).toBeUndefined();
   });
 
+  it("AWS::IAM::Policy override carries what a fan-out renderer needs: principal key per target, child type, copied property keys/coercions, no Ref", () => {
+    // Protects the spike's fanOut data (FINDINGS.md section 5): Roles[i] -> role_name on the
+    // RolePolicy child, PolicyName/PolicyDocument copied with the child's tf keys, PolicyDocument
+    // coerced to a JSON string, and an explicit "no faithful Ref" marker. Regression: reverting to
+    // {property, tfType} leaves the consumer to guess the child key and the document coercion.
+    const policy = build().modules["aws-iam"].overrides["AWS::IAM::Policy"];
+    expect(policy.targets?.map((t) => [t.property, t.principalKey, t.childCfnType])).toEqual([
+      ["Roles", "role_name", "AWS::IAM::RolePolicy"],
+      ["Users", "user_name", "AWS::IAM::UserPolicy"],
+      ["Groups", "group_name", "AWS::IAM::GroupPolicy"],
+    ]);
+    expect(policy.copiedPropertyKeys).toEqual({ PolicyDocument: "policy_document", PolicyName: "policy_name" });
+    expect(policy.copiedCoercions).toEqual([{ path: "PolicyDocument", kind: "json-string" }]);
+    expect(policy.noRef?.reason).toBeTruthy();
+  });
+
+  it("decompose children disagreeing on a copied property is rejected, not papered over", () => {
+    // Regression: recording the first child's coercions would silently mis-describe the others.
+    const schema = mutated("awscc_iam_user_policy", (attrs) => {
+      attrs.policy_document = { type: ["map", "string"], required: true };
+    });
+    const types = policyOverride(ROLE_TARGET);
+    (types["AWS::IAM::Policy"] as any).targets.push({ property: "Users", tfType: "awscc_iam_user_policy", principalKey: "user_name", childCfnType: "AWS::IAM::UserPolicy" });
+    expect(() => build(schema, { overrides: { types, ...NO_REFS } })).toThrow(/children disagree/);
+  });
+
   it.each<[string, Overrides["types"], RegExp]>([
     ["shadows a generated entry (signal to delete the override)", { "AWS::IAM::Role": { kind: "aws-provider", tfType: "aws_iam_role" } }, /shadows a generated entry/],
-    ["decompose target is not an awscc resource", { "AWS::IAM::Policy": { kind: "decompose", targets: [{ property: "Roles", tfType: "awscc_iam_nope" }] } }, /not an awscc resource/],
+    ["decompose target is not an awscc resource", policyOverride({ ...ROLE_TARGET, tfType: "awscc_iam_nope" }), /not an awscc resource/],
+    ["decompose target without principalKey", policyOverride({ ...ROLE_TARGET, principalKey: "" }), /needs property, principalKey and childCfnType/],
+    ["decompose childCfnType is not a generated entry of that tfType", policyOverride({ ...ROLE_TARGET, childCfnType: "AWS::IAM::UserPolicy" }), /childCfnType AWS::IAM::UserPolicy is not a generated awscc_iam_role_policy/],
+    ["decompose principalKey is not an attribute of the child", policyOverride({ ...ROLE_TARGET, principalKey: "no_such_key" }), /principalKey no_such_key is not a top-level attribute/],
+    ["decompose copied property the child does not map", policyOverride(ROLE_TARGET, ["NoSuchProp"]), /copied property NoSuchProp has no mapping/],
     ["single-target kind without tfType", { "AWS::SQS::QueuePolicy": { kind: "aws-provider" } }, /needs a tfType/],
     ["unknown kind", { "AWS::SQS::QueuePolicy": { kind: "bogus" as any, tfType: "x" } }, /unknown kind/],
   ])("rejects an invalid override: %s", (_name, types, message) => {
@@ -107,11 +137,37 @@ describe("Ref table", () => {
     ["AWS::IAM::ManagedPolicy", ["policy_arn"], false],
     ["AWS::IAM::InstanceProfile", ["instance_profile_name"], false],
     ["AWS::IAM::OIDCProvider", ["arn"], false],
-    ["AWS::EC2::VPCCidrBlock", ["id", "vpc_id"], true],
+    // composite, and CFN `Id` resolves to the renamed vpc_cidr_block_id, never awscc's own `id`
+    ["AWS::EC2::VPCCidrBlock", ["vpc_cidr_block_id", "vpc_id"], true],
   ])("%s -> %j (composite %s)", (cfnType, attributes, composite) => {
     // Composite must be flagged and ordered per the CFN identifier: CFN joins the parts with `|`.
     const mod = cfnType.split("::")[1] === "IAM" ? "aws-iam" : "aws-ec2";
     expect(build().modules[mod].resources[cfnType].ref).toEqual({ status: "resolved", attributes, composite, source: "primaryIdentifier" });
+  });
+
+  it.each([
+    // Cloud Control identifier is [PublicIp, AllocationId]; CFN `Ref` returns PublicIp only.
+    ["aws-ec2", "AWS::EC2::EIP", ["public_ip"]],
+    // Cloud Control identifier is [RestApiId, ResourceId]; CFN `Ref` returns the ResourceId only.
+    ["aws-apigateway", "AWS::ApiGateway::Resource", ["resource_id"]],
+  ])("%s %s: Ref follows the spec's cfnRefIdentifier, not the Cloud Control primaryIdentifier", (mod, cfnType, attributes) => {
+    // Regression: reading only primaryIdentifier made a renderer emit `rest_api_id|resource_id`
+    // wherever CDK writes Ref(Resource), which is not what CloudFormation returns.
+    expect(build().modules[mod].resources[cfnType].ref).toEqual({ status: "resolved", attributes, composite: false, source: "cfnRefIdentifier" });
+  });
+
+  it("CFN `Id` in an identifier resolves to <resource>_id and never to awscc's computed `id`", () => {
+    // awscc's own `id` is the Cloud Control identifier ('|'-joined for composites), so using it
+    // doubles the other identifier parts. With the renamed attribute absent the Ref is unresolved.
+    const schema = mutated("awscc_ec2_vpc_cidr_block", (attrs) => delete attrs.vpc_cidr_block_id);
+    expect(build(schema).modules["aws-ec2"].resources["AWS::EC2::VPCCidrBlock"].ref).toMatchObject({
+      status: "unresolved",
+      reason: "attribute-not-found",
+      missing: ["Id"],
+    });
+    const cidr = build().modules["aws-ec2"].resources["AWS::EC2::VPCCidrBlock"];
+    expect(Object.values(cidr.properties)).not.toContain("id");
+    expect(Object.values(cidr.attributes)).not.toContain("id");
   });
 
   it("reports an identifier with no tf counterpart as unresolved, never falling back to `id`", () => {
@@ -139,7 +195,7 @@ describe("Ref table", () => {
       version: 0,
       block: { attributes: { id: { type: "string", computed: true } } },
     };
-    const data = build(schema, { resources: ["awscc_opsworkscm_server"] });
+    const data = build(schema, { resources: ["awscc_opsworkscm_server"], overrides: { types: {}, ...NO_REFS } });
     expect(data.modules["aws-opsworkscm"].resources["AWS::OpsWorksCM::Server"].ref).toEqual({
       status: "unresolved",
       reason: "no-primary-identifier",
@@ -175,8 +231,15 @@ describe("coercion kinds", () => {
     ]);
   });
 
-  it("ManagedPolicy: only the document is coerced; plain strings (PolicyArn, ManagedPolicyName) are not", () => {
-    expect(coercionsOf("AWS::IAM::ManagedPolicy")).toEqual([{ path: "PolicyDocument", kind: "json-string" }]);
+  it("ManagedPolicy: document is json-string, Groups/Roles/Users are sets; plain strings (PolicyArn, ManagedPolicyName) are not coerced", () => {
+    // The fixture keeps Groups/Roles/Users, which are sets in the real schema; a name implying
+    // "only the document" would hide a missing collection kind.
+    expect(coercionsOf("AWS::IAM::ManagedPolicy")).toEqual([
+      { path: "Groups", kind: "set" },
+      { path: "PolicyDocument", kind: "json-string" },
+      { path: "Roles", kind: "set" },
+      { path: "Users", kind: "set" },
+    ]);
   });
 
   it("InstanceProfile: Roles is a set", () => {

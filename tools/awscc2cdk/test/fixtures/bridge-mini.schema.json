@@ -3,6 +3,106 @@
  "provider_schemas": {
   "registry.terraform.io/hashicorp/awscc": {
    "resource_schemas": {
+    "awscc_apigateway_resource": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "parent_id": {
+        "required": true,
+        "type": "string"
+       },
+       "path_part": {
+        "required": true,
+        "type": "string"
+       },
+       "resource_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "rest_api_id": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_ec2_eip": {
+     "block": {
+      "attributes": {
+       "address": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "allocation_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "domain": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "instance_id": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "ipam_pool_id": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "network_border_group": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "public_ip": {
+        "computed": true,
+        "type": "string"
+       },
+       "public_ipv_4_pool": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "tags": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "key": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "value": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "transfer_address": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
     "awscc_ec2_vpc_cidr_block": {
      "block": {
       "attributes": {
@@ -12,6 +112,10 @@
         "type": "string"
        },
        "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "vpc_cidr_block_id": {
         "computed": true,
         "type": "string"
        },
@@ -81,6 +185,14 @@
         "computed": true,
         "type": "number"
        },
+       "groups": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
        "id": {
         "computed": true,
         "type": "string"
@@ -97,6 +209,22 @@
        "policy_document": {
         "required": true,
         "type": "string"
+       },
+       "roles": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "users": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
        }
       }
      },

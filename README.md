@@ -126,15 +126,29 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   counts (Ref resolved/composite/unresolved, coercions by kind, property/attribute map coverage), printed by the CLI.
 - `<module>.json`: per CFN type `properties` (CFN name to tf key), `attributes` (`Fn::GetAtt` name to tf
   attribute or dotted path), `ref`, and `coercions`; plus `overrides` for override types in that module.
-- `ref` is `{status: "resolved", attributes: [...], composite, source}` from the registry `primaryIdentifier`
-  (`composite` means CFN joins the ordered parts with `|`), or `{status: "unresolved", reason}` when the spec has
-  no identifier or the awscc schema has no matching attribute. Unresolved is never guessed (not replaced by `id`).
+- `ref` is `{status: "resolved", attributes: [...], composite, source}` from the identifier the spec records for
+  `{ Ref }` (`source: "cfnRefIdentifier"`, else the Cloud Control `primaryIdentifier` it defaults to; the two differ
+  for ~57 types, e.g. `EC2::EIP`, `ApiGateway::Resource`). `composite` means CFN joins the ordered parts with `|`.
+  `{status: "unresolved", reason}` when the spec has no identifier or the awscc schema has no matching attribute.
+  Unresolved is never guessed. In particular a CFN `Id` maps to awscc's renamed `<resource>_id` (`security_group_id`),
+  never to awscc's own `id`, which is the Cloud Control identifier (already `|`-joined for composites); this
+  applies to the `properties` and `attributes` maps too.
 - `coercions` entries `{path, kind}`: `json-string` (tf string, CFN structured: serialize), `list`/`set`/`map`
   (the awscc collection kind at that path); `cfn` is added when the CFN side is not `array`/`map` respectively.
   Paths use CFN names: `.` object, `[]` list/set elements, `{}` map values (`Policies[].PolicyDocument`).
+  `json-string` also covers empty CFN structs that awscc types as strings (e.g. S3 `SimplePrefix`): `jsonencode({})`
+  is expected but not verified against provider behavior.
 - Curated truth lives apart from generated truth in `tools/awscc2cdk/src/bridge/overrides.json`: `types`
   (`decompose` | `aws-provider` | `cfncompat`; seeded with `AWS::IAM::Policy`) and `refs`. An override that
   shadows a generated type fails the run: delete it.
+  A `decompose` override lists `targets` (`property` holding the principals, child `tfType`, `principalKey` = the child
+  attribute each principal goes into, `childCfnType` = the generated entry whose `properties`/`coercions` describe the
+  child) and `copiedProperties`; the generator checks these against the children and adds `copiedPropertyKeys` and
+  `copiedCoercions`. `noRef` marks a type with no faithful `Ref`/`GetAtt Id` target.
+- `coverage.properties` reports top-level and nested (per struct level) mapped/total CFN properties. The CLI fails if
+  `schemas/schema.json` is not the version in `schemas/PROVIDER_VERSION` (`pnpm schema:fetch`).
+- The test fixture `fixtures/bridge-mini.schema.json` is produced by `fixtures/extract-bridge-fixture.py`
+  (edit its resource/attribute list, rerun, then `UPDATE_GOLDEN=1 pnpm jest bridge-data.test`).
 
 ## Build gates
 

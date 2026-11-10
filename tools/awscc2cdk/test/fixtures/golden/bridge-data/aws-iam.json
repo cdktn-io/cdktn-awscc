@@ -4,18 +4,41 @@
   "module": "aws-iam",
   "overrides": {
     "AWS::IAM::Policy": {
+      "copiedCoercions": [
+        {
+          "kind": "json-string",
+          "path": "PolicyDocument"
+        }
+      ],
+      "copiedProperties": [
+        "PolicyDocument",
+        "PolicyName"
+      ],
+      "copiedPropertyKeys": {
+        "PolicyDocument": "policy_document",
+        "PolicyName": "policy_name"
+      },
       "kind": "decompose",
+      "noRef": {
+        "reason": "one CFN resource fans out to one child per principal; no single child id is the Policy id, so neither Ref nor GetAtt Id has a faithful target (docs/iam-policy-decomposition.md)"
+      },
       "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
       "targets": [
         {
+          "childCfnType": "AWS::IAM::RolePolicy",
+          "principalKey": "role_name",
           "property": "Roles",
           "tfType": "awscc_iam_role_policy"
         },
         {
+          "childCfnType": "AWS::IAM::UserPolicy",
+          "principalKey": "user_name",
           "property": "Users",
           "tfType": "awscc_iam_user_policy"
         },
         {
+          "childCfnType": "AWS::IAM::GroupPolicy",
+          "principalKey": "group_name",
           "property": "Groups",
           "tfType": "awscc_iam_group_policy"
         }
@@ -86,14 +109,29 @@
       "className": "CcManagedPolicy",
       "coercions": [
         {
+          "kind": "set",
+          "path": "Groups"
+        },
+        {
           "kind": "json-string",
           "path": "PolicyDocument"
+        },
+        {
+          "kind": "set",
+          "path": "Roles"
+        },
+        {
+          "kind": "set",
+          "path": "Users"
         }
       ],
       "module": "aws-iam",
       "properties": {
+        "Groups": "groups",
         "ManagedPolicyName": "managed_policy_name",
-        "PolicyDocument": "policy_document"
+        "PolicyDocument": "policy_document",
+        "Roles": "roles",
+        "Users": "users"
       },
       "ref": {
         "attributes": [
