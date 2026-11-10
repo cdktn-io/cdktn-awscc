@@ -5,10 +5,11 @@
  * name(s). Derived from the identifier `@aws-cdk/aws-service-spec` records for `{ Ref }`
  * (`cfnRefIdentifier`, falling back to the Cloud Control `primaryIdentifier` it defaults to),
  * mapped through the same property/attribute maps the bindings carry. Anything that cannot be mapped is recorded `unresolved` with the reason — never guessed
- * (in particular never silently replaced by awscc's computed `id`).
+ * (in particular never silently replaced by awscc's computed `id`, which is used only when the
+ * primaryIdentifier is exactly `[Id]`, where it is the same value).
  */
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
-import { CFN_ID_NAME, renamedIdAttribute } from "../grouped/cfn-id-rename";
+import { CFN_ID_NAME, idValueAttribute } from "../grouped/cfn-id-rename";
 import type { RefOverrideEntry } from "./cfn-type-index";
 
 export type RefUnresolvedReason = "no-primary-identifier" | "attribute-not-found";
@@ -72,7 +73,7 @@ export function buildResourceRef(
     const prop = propertyMap[part];
     const tf =
       part === CFN_ID_NAME
-        ? renamedIdAttribute(cfnType, rootAttributeNames)
+        ? idValueAttribute(db, cfnType, rootAttributeNames)
         : prop !== undefined && rootAttributeNames.has(prop)
           ? prop
           : attributeMap[part];

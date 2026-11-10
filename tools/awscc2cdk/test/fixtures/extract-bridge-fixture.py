@@ -26,6 +26,12 @@ RESOURCES = {
     "awscc_ec2_eip": None,
     # cfnRefIdentifier [ResourceId] differs from primaryIdentifier [RestApiId, ResourceId]
     "awscc_apigateway_resource": None,
+    # writable top-level CFN `Id` (awscc: required session_id); identifier [Arn]; the `Id` property is the session id
+    "awscc_glue_session": ["arn", "connections", "id", "role", "session_id", "tags"],
+    # primaryIdentifier is exactly [Id] with no renamed attribute: Ref/GetAtt Id is awscc's `id`
+    "awscc_glue_connection": ["catalog_id", "connection_input", "id"],
+    # awscc renames the reserved CFN property Provider to provider_name; Ref needs a curated override
+    "awscc_codepipeline_custom_action_type": ["category", "custom_action_type_id", "id", "provider_name", "version"],
     "awscc_iam_group_policy": None,
     "awscc_iam_instance_profile": ["arn", "id", "instance_profile_name", "roles"],
     "awscc_iam_managed_policy": [

@@ -14,7 +14,7 @@
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import { normalizeKey } from "../cfn-map";
 import { resolveResourceAttributeNames } from "./cfn-recovery";
-import { CFN_ID_NAME, renamedIdAttribute } from "./cfn-id-rename";
+import { CFN_ID_NAME, idValueAttribute } from "./cfn-id-rename";
 import type { AttributeModel } from "./models/attribute-model";
 import type { Struct } from "./models/struct";
 
@@ -63,8 +63,9 @@ export function buildResourceCfnAttributeMap(
 
   for (const cfnAttributeName of cfnAttributeNames) {
     if (cfnAttributeName === CFN_ID_NAME) {
-      // awscc's `id` is the Cloud Control identifier; CFN `Id` lives in `<resource>_id` (cfn-id-rename.ts).
-      const renamed = renamedIdAttribute(cfnType, rootAttributes.map((a) => a.terraformName).filter(Boolean));
+      // awscc's `id` is the Cloud Control identifier; CFN `Id` lives in `<resource>_id`, or in `id`
+      // only for a single-`Id` primaryIdentifier (cfn-id-rename.ts).
+      const renamed = idValueAttribute(db, cfnType, rootAttributes.map((a) => a.terraformName).filter(Boolean));
       if (renamed) result[cfnAttributeName] = renamed;
       continue;
     }

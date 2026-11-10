@@ -1,0 +1,136 @@
+{
+  "awsccProviderVersion": "1.99.0",
+  "formatVersion": 1,
+  "module": "aws-glue",
+  "overrides": {},
+  "resources": {
+    "AWS::Glue::Connection": {
+      "attributes": {
+        "Id": "id"
+      },
+      "binding": "aws_glue.CcConnection",
+      "className": "CcConnection",
+      "coercions": [
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.AthenaProperties"
+        },
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.AuthenticationConfiguration.CustomAuthenticationCredentials"
+        },
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.AuthenticationConfiguration.OAuth2Properties.TokenUrlParametersMap"
+        },
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.ConnectionProperties"
+        },
+        {
+          "kind": "list",
+          "path": "ConnectionInput.MatchCriteria"
+        },
+        {
+          "kind": "list",
+          "path": "ConnectionInput.PhysicalConnectionRequirements.SecurityGroupIdList"
+        },
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.PythonProperties"
+        },
+        {
+          "kind": "json-string",
+          "path": "ConnectionInput.SparkProperties"
+        },
+        {
+          "kind": "list",
+          "path": "ConnectionInput.ValidateForComputeEnvironments"
+        }
+      ],
+      "module": "aws-glue",
+      "properties": {
+        "AWSManagedClientApplicationReference": "aws_managed_client_application_reference",
+        "AccessToken": "access_token",
+        "AthenaProperties": "athena_properties",
+        "AuthenticationConfiguration": "authentication_configuration",
+        "AuthenticationType": "authentication_type",
+        "AuthorizationCode": "authorization_code",
+        "AuthorizationCodeProperties": "authorization_code_properties",
+        "AvailabilityZone": "availability_zone",
+        "BasicAuthenticationCredentials": "basic_authentication_credentials",
+        "CatalogId": "catalog_id",
+        "ConnectionInput": "connection_input",
+        "ConnectionProperties": "connection_properties",
+        "ConnectionType": "connection_type",
+        "CustomAuthenticationCredentials": "custom_authentication_credentials",
+        "JwtToken": "jwt_token",
+        "KmsKeyArn": "kms_key_arn",
+        "MatchCriteria": "match_criteria",
+        "Name": "name",
+        "OAuth2ClientApplication": "o_auth_2_client_application",
+        "OAuth2Credentials": "o_auth_2_credentials",
+        "OAuth2GrantType": "o_auth_2_grant_type",
+        "OAuth2Properties": "o_auth_2_properties",
+        "Password": "password",
+        "PhysicalConnectionRequirements": "physical_connection_requirements",
+        "PythonProperties": "python_properties",
+        "RedirectUri": "redirect_uri",
+        "RefreshToken": "refresh_token",
+        "SecretArn": "secret_arn",
+        "SecurityGroupIdList": "security_group_id_list",
+        "SparkProperties": "spark_properties",
+        "SubnetId": "subnet_id",
+        "TokenUrl": "token_url",
+        "TokenUrlParametersMap": "token_url_parameters_map",
+        "UserManagedClientApplicationClientId": "user_managed_client_application_client_id",
+        "UserManagedClientApplicationClientSecret": "user_managed_client_application_client_secret",
+        "Username": "username",
+        "ValidateCredentials": "validate_credentials",
+        "ValidateForComputeEnvironments": "validate_for_compute_environments"
+      },
+      "ref": {
+        "attributes": [
+          "id"
+        ],
+        "composite": false,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_glue_connection"
+    },
+    "AWS::Glue::Session": {
+      "attributes": {
+        "Arn": "arn"
+      },
+      "binding": "aws_glue.CcSession",
+      "className": "CcSession",
+      "coercions": [
+        {
+          "kind": "list",
+          "path": "Connections.Connections"
+        },
+        {
+          "kind": "list",
+          "path": "Tags"
+        }
+      ],
+      "module": "aws-glue",
+      "properties": {
+        "Connections": "connections",
+        "Id": "session_id",
+        "Role": "role",
+        "Tags": "tags"
+      },
+      "ref": {
+        "attributes": [
+          "arn"
+        ],
+        "composite": false,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_glue_session"
+    }
+  }
+}

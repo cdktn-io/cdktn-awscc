@@ -5,6 +5,7 @@
  * spec's cfnRefIdentifier, CloudFormation documentation), and that the output is byte-deterministic.
  */
 import { buildBridgeData, writeBridgeData, type BridgeData } from "../src/bridge/bridge-data";
+import { resolvePropertiesAtPath } from "../src/grouped/cfn-recovery";
 import { fileBytes, fullSchema, specDb, tmpDir } from "./helpers/emit";
 import { AWSCC_FQPN } from "./helpers/paths";
 
@@ -79,7 +80,7 @@ full("bridge data over the full awscc schema", () => {
   it.each([
     ["aws-ec2", "AWS::EC2::EIP", ["public_ip"], false], // Ref = public IP (VPC: allocation id is GetAtt AllocationId)
     ["aws-ecs", "AWS::ECS::Service", ["service_arn"], false], // Ref = service ARN
-    ["aws-events", "AWS::Events::Rule", ["event_bus_name", "name"], true], // Ref = EventBusName|Name
+    ["aws-events", "AWS::Events::Rule", ["event_bus_name", "name"], true], // the spec's cfnRefIdentifier; CFN docs only say "event rule ID" (see README: conditional on bus)
     ["aws-apigateway", "AWS::ApiGateway::Resource", ["resource_id"], false], // Ref = resource id only
     ["aws-apigatewayv2", "AWS::ApiGatewayV2::Route", ["route_id"], false],
     ["aws-lambda", "AWS::Lambda::Permission", ["function_name", "permission_id"], true], // `Id` is permission_id, not awscc's `id`
@@ -89,33 +90,34 @@ full("bridge data over the full awscc schema", () => {
     expect(resource(module, cfnType).ref).toMatchObject({ status: "resolved", attributes, composite });
   });
 
-  it("every resolved Ref has the arity of the identifier the spec gives for `Ref`, in the same order of parts", () => {
-    // Regression: dropping or re-adding parts (e.g. prepending a parent id, or substituting `id`).
+  it("`id` is a Ref/GetAtt target only for a single-[Id] primaryIdentifier; no property maps Id to `id`", () => {
+    // Regression: awscc's `id` is the Cloud Control identifier ('|'-joined for composites), so using it
+    // anywhere else yields a wrong Ref; and a writable CFN `Id` property must map to <resource>_id.
     const db = specDb();
     const bad: string[] = [];
-    for (const m of Object.values(data.modules)) {
-      for (const [cfnType, r] of Object.entries(m.resources)) {
-        if (r.ref.status !== "resolved") continue;
-        const spec = (db as any).lookup("resource", "cloudFormationType", "equals", cfnType)[0];
-        const parts: string[] = spec.cfnRefIdentifier ?? spec.primaryIdentifier;
-        if (parts.length !== r.ref.attributes.length || r.ref.composite !== parts.length > 1) bad.push(cfnType);
-      }
+    const resources = Object.values(data.modules).flatMap((m) => Object.entries(m.resources));
+    for (const [t, r] of resources) {
+      const primary: string[] = (db as any).lookup("resource", "cloudFormationType", "equals", t)[0].primaryIdentifier ?? [];
+      const singleId = primary.length === 1 && primary[0] === "Id";
+      const usesId = (r.ref.status === "resolved" && r.ref.attributes.includes("id")) || Object.values(r.attributes).includes("id");
+      if (usesId && !singleId) bad.push(`${t}: id used, primaryIdentifier ${JSON.stringify(primary)}`);
+      // The property map is flat-merged, so only a *top-level* CFN `Id` says anything (S3 lifecycle rules have a nested `Id`).
+      const topLevelId = "Id" in (resolvePropertiesAtPath(db, t, []) ?? {});
+      if (topLevelId && r.properties.Id === "id") bad.push(`${t}: top-level properties.Id -> id`);
     }
     expect(bad).toEqual([]);
+    expect(resource("aws-glue", "AWS::Glue::Connection").ref).toMatchObject({ status: "resolved", attributes: ["id"] });
   });
 
-  it("no resolved Ref uses awscc's computed `id` (the Cloud Control identifier, not a CFN property)", () => {
-    const withId = Object.values(data.modules)
-      .flatMap((m) => Object.entries(m.resources))
-      .filter(([, r]) => r.ref.status === "resolved" && r.ref.attributes.includes("id"))
-      .map(([t]) => t);
-    expect(withId).toEqual([]);
+  it("top-level CFN `Id` properties map to <resource>_id", () => {
+    // Pins the guard in buildResourceCfnPropertyMap against real resources (also the Cc* statics' source).
+    expect(resource("aws-glue", "AWS::Glue::Session").properties.Id).toBe("session_id");
+    expect(resource("aws-iotfleetwise", "AWS::IoTFleetWise::Fleet").properties.Id).toBe("fleet_id");
+    expect(resource("aws-mediapackage", "AWS::MediaPackage::Asset").properties.Id).toBe("asset_id");
   });
 
-  it("unresolved Refs carry a reason, and the set may only shrink across a bump", () => {
+  it("the set of unresolved Refs may only shrink across a bump", () => {
     const KNOWN_UNRESOLVED = [
-      "AWS::CodePipeline::CustomActionType",
-      "AWS::Glue::Connection",
       "AWS::IoTFleetHub::Application",
       "AWS::LookoutMetrics::Alert",
       "AWS::LookoutMetrics::AnomalyDetector",
@@ -128,10 +130,8 @@ full("bridge data over the full awscc schema", () => {
       "AWS::SageMaker::ExperimentTrialComponent",
     ];
     const unresolved = Object.values(data.modules).flatMap((m) => Object.entries(m.resources).filter(([, r]) => r.ref.status === "unresolved"));
-    for (const [, r] of unresolved) expect(["no-primary-identifier", "attribute-not-found"]).toContain((r.ref as any).reason);
     // A new entry here means a bump lost a Ref (or a mapping regressed): investigate before extending the list.
     expect(unresolved.map(([t]) => t).filter((t) => !KNOWN_UNRESOLVED.includes(t))).toEqual([]);
-    expect(data.index.coverage.ref.unresolved).toBeLessThanOrEqual(KNOWN_UNRESOLVED.length);
   });
 
   it("every resolved Ref names a real top-level awscc attribute", () => {

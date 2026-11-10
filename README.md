@@ -132,7 +132,16 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   `{status: "unresolved", reason}` when the spec has no identifier or the awscc schema has no matching attribute.
   Unresolved is never guessed. In particular a CFN `Id` maps to awscc's renamed `<resource>_id` (`security_group_id`),
   never to awscc's own `id`, which is the Cloud Control identifier (already `|`-joined for composites); this
-  applies to the `properties` and `attributes` maps too.
+  applies to the `properties` and `attributes` maps too. The one exception is a resource whose spec
+  `primaryIdentifier` is exactly `[Id]` with no `<resource>_id`: there `id` is the same value, so Ref and `GetAtt Id`
+  use it (`Glue::Connection`). Irregular tf names (`CodePipeline::CustomActionType` `Provider` -> `provider_name`) are
+  resolved by a curated entry in `overrides.json` `refs`.
+  Known limit: a `composite` Ref is not conditional. `Events::Rule` is `[event_bus_name, name]` per the spec's
+  `cfnRefIdentifier`, but the CFN docs only say Ref returns the "event rule ID" (their example is a bare name), so the
+  bus part may be absent for rules on the default bus; a consumer should verify before always joining.
+- Flag-on note: `emitCfnPropertyMap` output changed on this branch for the `Cc*` `CFN_PROPERTY_NAME_MAP` /
+  `CFN_ATTRIBUTE_NAME_MAP` statics (top-level `Id` maps to `<resource>_id`, or `id` only for a single-`Id` identifier,
+  or is dropped). Flags-off output and `generated/` are unchanged.
 - `coercions` entries `{path, kind}`: `json-string` (tf string, CFN structured: serialize), `list`/`set`/`map`
   (the awscc collection kind at that path); `cfn` is added when the CFN side is not `array`/`map` respectively.
   Paths use CFN names: `.` object, `[]` list/set elements, `{}` map values (`Policies[].PolicyDocument`).

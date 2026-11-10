@@ -2,36 +2,36 @@
   "awsccProviderVersion": "1.99.0",
   "coverage": {
     "attributes": {
-      "mapped": 10,
-      "total": 18
+      "mapped": 13,
+      "total": 24
     },
     "coercions": {
       "byKind": {
-        "json-string": 6,
-        "list": 4,
+        "json-string": 12,
+        "list": 9,
         "map": 0,
         "set": 5
       },
-      "resourcesWithCoercions": 8,
-      "total": 15
+      "resourcesWithCoercions": 10,
+      "total": 26
     },
     "properties": {
-      "entries": 38,
-      "nestedMapped": 2,
-      "nestedTotal": 2,
-      "topLevelMapped": 36,
-      "topLevelTotal": 53
+      "entries": 82,
+      "nestedMapped": 39,
+      "nestedTotal": 40,
+      "topLevelMapped": 44,
+      "topLevelTotal": 78
     },
     "ref": {
-      "composite": 4,
-      "overridden": 0,
-      "resolved": 10,
+      "composite": 5,
+      "overridden": 1,
+      "resolved": 13,
       "unresolved": 0,
       "unresolvedByReason": {}
     },
     "resources": {
-      "awscc": 10,
-      "matched": 10,
+      "awscc": 13,
+      "matched": 13,
       "overrides": 1,
       "unmatchedAwscc": 0
     }
@@ -39,7 +39,9 @@
   "formatVersion": 1,
   "modules": {
     "aws-apigateway": "aws-apigateway.json",
+    "aws-codepipeline": "aws-codepipeline.json",
     "aws-ec2": "aws-ec2.json",
+    "aws-glue": "aws-glue.json",
     "aws-iam": "aws-iam.json"
   },
   "types": {
@@ -49,6 +51,13 @@
       "module": "aws-apigateway",
       "state": "generated",
       "tfType": "awscc_apigateway_resource"
+    },
+    "AWS::CodePipeline::CustomActionType": {
+      "binding": "aws_codepipeline.CcCustomActionType",
+      "className": "CcCustomActionType",
+      "module": "aws-codepipeline",
+      "state": "generated",
+      "tfType": "awscc_codepipeline_custom_action_type"
     },
     "AWS::EC2::EIP": {
       "binding": "aws_ec2.CcEIP",
@@ -63,6 +72,20 @@
       "module": "aws-ec2",
       "state": "generated",
       "tfType": "awscc_ec2_vpc_cidr_block"
+    },
+    "AWS::Glue::Connection": {
+      "binding": "aws_glue.CcConnection",
+      "className": "CcConnection",
+      "module": "aws-glue",
+      "state": "generated",
+      "tfType": "awscc_glue_connection"
+    },
+    "AWS::Glue::Session": {
+      "binding": "aws_glue.CcSession",
+      "className": "CcSession",
+      "module": "aws-glue",
+      "state": "generated",
+      "tfType": "awscc_glue_session"
     },
     "AWS::IAM::GroupPolicy": {
       "binding": "aws_iam.CcGroupPolicy",

@@ -32,5 +32,15 @@
       }
     }
   },
-  "refs": {}
+  "refs": {
+    "AWS::CodePipeline::CustomActionType": {
+      "attributes": [
+        "category",
+        "provider_name",
+        "version"
+      ],
+      "composite": true,
+      "note": "awscc renames the reserved CFN property Provider to provider_name; generated mapping cannot find it"
+    }
+  }
 }

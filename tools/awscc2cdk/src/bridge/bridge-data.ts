@@ -164,7 +164,11 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     cov.propertyEntries += Object.keys(properties).length;
     const topProps = Object.keys(resolvePropertiesAtPath(db, p.cfnType, []) ?? {});
     cov.topTotal += topProps.length;
-    cov.topMapped += topProps.filter((k) => k in properties).length;
+    // Root-level attribute set only: the property map is flat-merged across nested structs, so a
+    // `k in properties` test would count an unmapped top-level property as mapped whenever a
+    // nested key shares its name.
+    const rootKeys = new Set(parsed.attributes.map((a) => normalizeKey(a.terraformName)));
+    cov.topMapped += topProps.filter((k) => (k === "Id" ? "Id" in properties : rootKeys.has(normalizeKey(k)))).length;
     for (const st of parsed.structs) {
       const cfnKeys = Object.keys(resolvePropertiesAtPath(db, p.cfnType, st.path) ?? {});
       const have = new Set(st.attributes.map((a) => normalizeKey(a.terraformName)));
