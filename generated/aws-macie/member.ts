@@ -90,9 +90,9 @@ export class CcMember extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMemberProps) {
-        this._accountId = config.accountId;
-        this._email = config.email;
-        this._tags.internalValue = config.tags;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.email !== undefined) { this._email = config.email; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

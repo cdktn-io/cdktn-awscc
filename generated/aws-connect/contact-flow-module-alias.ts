@@ -95,10 +95,10 @@ export class CcContactFlowModuleAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactFlowModuleAliasProps) {
-        this._contactFlowModuleId = config.contactFlowModuleId;
-        this._contactFlowModuleVersion = config.contactFlowModuleVersion;
-        this._description = config.description;
-        this._name = config.name;
+        if (config.contactFlowModuleId !== undefined) { this._contactFlowModuleId = config.contactFlowModuleId; }
+        if (config.contactFlowModuleVersion !== undefined) { this._contactFlowModuleVersion = config.contactFlowModuleVersion; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

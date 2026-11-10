@@ -132,14 +132,14 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps) {
-        this._channelName = config.channelName;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration;
-        this._s3TablesDestinationConfiguration.internalValue = config.s3TablesDestinationConfiguration;
-        this._serviceExecutionRoleArn = config.serviceExecutionRoleArn;
-        this._streamConfigurationList.internalValue = config.streamConfigurationList;
-        this._tags.internalValue = config.tags;
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.s3DestinationConfiguration !== undefined) { this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration; }
+        if (config.s3TablesDestinationConfiguration !== undefined) { this._s3TablesDestinationConfiguration.internalValue = config.s3TablesDestinationConfiguration; }
+        if (config.serviceExecutionRoleArn !== undefined) { this._serviceExecutionRoleArn = config.serviceExecutionRoleArn; }
+        if (config.streamConfigurationList !== undefined) { this._streamConfigurationList.internalValue = config.streamConfigurationList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

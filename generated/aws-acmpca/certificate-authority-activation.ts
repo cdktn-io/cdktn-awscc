@@ -95,10 +95,10 @@ export class CcCertificateAuthorityActivation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateAuthorityActivationProps) {
-        this._certificate = config.certificate;
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._certificateChain = config.certificateChain;
-        this._status = config.status;
+        if (config.certificate !== undefined) { this._certificate = config.certificate; }
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.certificateChain !== undefined) { this._certificateChain = config.certificateChain; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

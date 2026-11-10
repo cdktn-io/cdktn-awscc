@@ -97,10 +97,10 @@ export class CcRouteServerPeer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteServerPeerProps) {
-        this._bgpOptions.internalValue = config.bgpOptions;
-        this._peerAddress = config.peerAddress;
-        this._routeServerEndpointId = config.routeServerEndpointId;
-        this._tags.internalValue = config.tags;
+        if (config.bgpOptions !== undefined) { this._bgpOptions.internalValue = config.bgpOptions; }
+        if (config.peerAddress !== undefined) { this._peerAddress = config.peerAddress; }
+        if (config.routeServerEndpointId !== undefined) { this._routeServerEndpointId = config.routeServerEndpointId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

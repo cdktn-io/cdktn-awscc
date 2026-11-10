@@ -114,13 +114,13 @@ export class CcDHCPOptions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDHCPOptionsProps = {}) {
-        this._domainName = config.domainName;
-        this._domainNameServers = config.domainNameServers;
-        this._ipv6AddressPreferredLeaseTime = config.ipv6AddressPreferredLeaseTime;
-        this._netbiosNameServers = config.netbiosNameServers;
-        this._netbiosNodeType = config.netbiosNodeType;
-        this._ntpServers = config.ntpServers;
-        this._tags.internalValue = config.tags;
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainNameServers !== undefined) { this._domainNameServers = config.domainNameServers; }
+        if (config.ipv6AddressPreferredLeaseTime !== undefined) { this._ipv6AddressPreferredLeaseTime = config.ipv6AddressPreferredLeaseTime; }
+        if (config.netbiosNameServers !== undefined) { this._netbiosNameServers = config.netbiosNameServers; }
+        if (config.netbiosNodeType !== undefined) { this._netbiosNodeType = config.netbiosNodeType; }
+        if (config.ntpServers !== undefined) { this._ntpServers = config.ntpServers; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

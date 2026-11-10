@@ -114,13 +114,13 @@ export class CcUsageLimit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUsageLimitProps) {
-        this._amount = config.amount;
-        this._breachAction = config.breachAction;
-        this._clusterIdentifier = config.clusterIdentifier;
-        this._featureType = config.featureType;
-        this._limitType = config.limitType;
-        this._period = config.period;
-        this._tags.internalValue = config.tags;
+        if (config.amount !== undefined) { this._amount = config.amount; }
+        if (config.breachAction !== undefined) { this._breachAction = config.breachAction; }
+        if (config.clusterIdentifier !== undefined) { this._clusterIdentifier = config.clusterIdentifier; }
+        if (config.featureType !== undefined) { this._featureType = config.featureType; }
+        if (config.limitType !== undefined) { this._limitType = config.limitType; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

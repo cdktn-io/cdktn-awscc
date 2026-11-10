@@ -96,10 +96,10 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps) {
-        this._connectionName = config.connectionName;
-        this._hostArn = config.hostArn;
-        this._providerType = config.providerType;
-        this._tags.internalValue = config.tags;
+        if (config.connectionName !== undefined) { this._connectionName = config.connectionName; }
+        if (config.hostArn !== undefined) { this._hostArn = config.hostArn; }
+        if (config.providerType !== undefined) { this._providerType = config.providerType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

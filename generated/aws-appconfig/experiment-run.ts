@@ -109,12 +109,12 @@ export class CcExperimentRun extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExperimentRunProps) {
-        this._applicationIdentifier = config.applicationIdentifier;
-        this._description = config.description;
-        this._experimentDefinitionIdentifier = config.experimentDefinitionIdentifier;
-        this._exposurePercentage = config.exposurePercentage;
-        this._tags.internalValue = config.tags;
-        this._treatmentOverrides.internalValue = config.treatmentOverrides;
+        if (config.applicationIdentifier !== undefined) { this._applicationIdentifier = config.applicationIdentifier; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.experimentDefinitionIdentifier !== undefined) { this._experimentDefinitionIdentifier = config.experimentDefinitionIdentifier; }
+        if (config.exposurePercentage !== undefined) { this._exposurePercentage = config.exposurePercentage; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.treatmentOverrides !== undefined) { this._treatmentOverrides.internalValue = config.treatmentOverrides; }
     }
 
     /** @internal */

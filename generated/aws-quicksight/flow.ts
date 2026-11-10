@@ -92,11 +92,11 @@ export class CcFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._description = config.description;
-        this._flowDefinition = config.flowDefinition;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowDefinition !== undefined) { this._flowDefinition = config.flowDefinition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
     }
 
     /** @internal */

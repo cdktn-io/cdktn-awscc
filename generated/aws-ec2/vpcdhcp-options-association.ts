@@ -83,8 +83,8 @@ export class CcVPCDHCPOptionsAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCDHCPOptionsAssociationProps) {
-        this._dhcpOptionsId = config.dhcpOptionsId;
-        this._vpcId = config.vpcId;
+        if (config.dhcpOptionsId !== undefined) { this._dhcpOptionsId = config.dhcpOptionsId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

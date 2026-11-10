@@ -95,10 +95,10 @@ export class CcServiceFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceFunctionProps) {
-        this._criticality = config.criticality;
-        this._description = config.description;
-        this._name = config.name;
-        this._serviceArn = config.serviceArn;
+        if (config.criticality !== undefined) { this._criticality = config.criticality; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serviceArn !== undefined) { this._serviceArn = config.serviceArn; }
     }
 
     /** @internal */

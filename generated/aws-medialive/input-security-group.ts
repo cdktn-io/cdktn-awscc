@@ -84,8 +84,8 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInputSecurityGroupProps = {}) {
-        this._tags = config.tags;
-        this._whitelistRules.internalValue = config.whitelistRules;
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.whitelistRules !== undefined) { this._whitelistRules.internalValue = config.whitelistRules; }
     }
 
     /** @internal */

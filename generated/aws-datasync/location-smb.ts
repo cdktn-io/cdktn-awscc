@@ -165,21 +165,21 @@ export class CcLocationSMB extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationSMBProps) {
-        this._agentArns = config.agentArns;
-        this._authenticationType = config.authenticationType;
-        this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
-        this._customSecretConfig.internalValue = config.customSecretConfig;
-        this._dnsIpAddresses = config.dnsIpAddresses;
-        this._domain = config.domain;
-        this._kerberosKeytab = config.kerberosKeytab;
-        this._kerberosKrb5Conf = config.kerberosKrb5Conf;
-        this._kerberosPrincipal = config.kerberosPrincipal;
-        this._mountOptions.internalValue = config.mountOptions;
-        this._password = config.password;
-        this._serverHostname = config.serverHostname;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
-        this._user = config.user;
+        if (config.agentArns !== undefined) { this._agentArns = config.agentArns; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.cmkSecretConfig !== undefined) { this._cmkSecretConfig.internalValue = config.cmkSecretConfig; }
+        if (config.customSecretConfig !== undefined) { this._customSecretConfig.internalValue = config.customSecretConfig; }
+        if (config.dnsIpAddresses !== undefined) { this._dnsIpAddresses = config.dnsIpAddresses; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.kerberosKeytab !== undefined) { this._kerberosKeytab = config.kerberosKeytab; }
+        if (config.kerberosKrb5Conf !== undefined) { this._kerberosKrb5Conf = config.kerberosKrb5Conf; }
+        if (config.kerberosPrincipal !== undefined) { this._kerberosPrincipal = config.kerberosPrincipal; }
+        if (config.mountOptions !== undefined) { this._mountOptions.internalValue = config.mountOptions; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.serverHostname !== undefined) { this._serverHostname = config.serverHostname; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.user !== undefined) { this._user = config.user; }
     }
 
     /** @internal */

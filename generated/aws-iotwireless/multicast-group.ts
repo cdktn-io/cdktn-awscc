@@ -109,12 +109,12 @@ export class CcMulticastGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMulticastGroupProps) {
-        this._associateWirelessDevice = config.associateWirelessDevice;
-        this._description = config.description;
-        this._disassociateWirelessDevice = config.disassociateWirelessDevice;
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.associateWirelessDevice !== undefined) { this._associateWirelessDevice = config.associateWirelessDevice; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disassociateWirelessDevice !== undefined) { this._disassociateWirelessDevice = config.disassociateWirelessDevice; }
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

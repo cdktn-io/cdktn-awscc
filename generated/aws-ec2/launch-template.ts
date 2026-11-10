@@ -130,10 +130,10 @@ export class CcLaunchTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLaunchTemplateProps) {
-        this._launchTemplateData.internalValue = config.launchTemplateData;
-        this._launchTemplateName = config.launchTemplateName;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._versionDescription = config.versionDescription;
+        if (config.launchTemplateData !== undefined) { this._launchTemplateData.internalValue = config.launchTemplateData; }
+        if (config.launchTemplateName !== undefined) { this._launchTemplateName = config.launchTemplateName; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
     }
 
     /** @internal */

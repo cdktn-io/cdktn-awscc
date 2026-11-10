@@ -137,21 +137,21 @@ export class CcUserSettings extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserSettingsProps) {
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._brandingConfiguration.internalValue = config.brandingConfiguration;
-        this._cookieSynchronizationConfiguration.internalValue = config.cookieSynchronizationConfiguration;
-        this._copyAllowed = config.copyAllowed;
-        this._customerManagedKey = config.customerManagedKey;
-        this._deepLinkAllowed = config.deepLinkAllowed;
-        this._disconnectTimeoutInMinutes = config.disconnectTimeoutInMinutes;
-        this._downloadAllowed = config.downloadAllowed;
-        this._idleDisconnectTimeoutInMinutes = config.idleDisconnectTimeoutInMinutes;
-        this._pasteAllowed = config.pasteAllowed;
-        this._printAllowed = config.printAllowed;
-        this._tags.internalValue = config.tags;
-        this._toolbarConfiguration.internalValue = config.toolbarConfiguration;
-        this._uploadAllowed = config.uploadAllowed;
-        this._webAuthnAllowed = config.webAuthnAllowed;
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.brandingConfiguration !== undefined) { this._brandingConfiguration.internalValue = config.brandingConfiguration; }
+        if (config.cookieSynchronizationConfiguration !== undefined) { this._cookieSynchronizationConfiguration.internalValue = config.cookieSynchronizationConfiguration; }
+        if (config.copyAllowed !== undefined) { this._copyAllowed = config.copyAllowed; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.deepLinkAllowed !== undefined) { this._deepLinkAllowed = config.deepLinkAllowed; }
+        if (config.disconnectTimeoutInMinutes !== undefined) { this._disconnectTimeoutInMinutes = config.disconnectTimeoutInMinutes; }
+        if (config.downloadAllowed !== undefined) { this._downloadAllowed = config.downloadAllowed; }
+        if (config.idleDisconnectTimeoutInMinutes !== undefined) { this._idleDisconnectTimeoutInMinutes = config.idleDisconnectTimeoutInMinutes; }
+        if (config.pasteAllowed !== undefined) { this._pasteAllowed = config.pasteAllowed; }
+        if (config.printAllowed !== undefined) { this._printAllowed = config.printAllowed; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.toolbarConfiguration !== undefined) { this._toolbarConfiguration.internalValue = config.toolbarConfiguration; }
+        if (config.uploadAllowed !== undefined) { this._uploadAllowed = config.uploadAllowed; }
+        if (config.webAuthnAllowed !== undefined) { this._webAuthnAllowed = config.webAuthnAllowed; }
     }
 
     /** @internal */

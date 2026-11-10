@@ -101,10 +101,10 @@ export class CcDataflowEndpointGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataflowEndpointGroupProps) {
-        this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds;
-        this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds;
-        this._endpointDetails.internalValue = config.endpointDetails;
-        this._tags.internalValue = config.tags;
+        if (config.contactPostPassDurationSeconds !== undefined) { this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds; }
+        if (config.contactPrePassDurationSeconds !== undefined) { this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds; }
+        if (config.endpointDetails !== undefined) { this._endpointDetails.internalValue = config.endpointDetails; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

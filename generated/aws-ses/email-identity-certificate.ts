@@ -89,9 +89,9 @@ export class CcEmailIdentityCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEmailIdentityCertificateProps) {
-        this._certificateArn = config.certificateArn;
-        this._emailIdentity = config.emailIdentity;
-        this._fromAddress = config.fromAddress;
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.emailIdentity !== undefined) { this._emailIdentity = config.emailIdentity; }
+        if (config.fromAddress !== undefined) { this._fromAddress = config.fromAddress; }
     }
 
     /** @internal */

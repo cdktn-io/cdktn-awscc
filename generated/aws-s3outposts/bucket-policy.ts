@@ -83,8 +83,8 @@ export class CcBucketPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBucketPolicyProps) {
-        this._bucket = config.bucket;
-        this._policyDocument = config.policyDocument;
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
     }
 
     /** @internal */

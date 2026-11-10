@@ -119,9 +119,9 @@ export class CcTopicRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicRuleProps) {
-        this._ruleName = config.ruleName;
-        this._tags.internalValue = config.tags;
-        this._topicRulePayload.internalValue = config.topicRulePayload;
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topicRulePayload !== undefined) { this._topicRulePayload.internalValue = config.topicRulePayload; }
     }
 
     /** @internal */

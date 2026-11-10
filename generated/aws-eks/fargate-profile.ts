@@ -105,12 +105,12 @@ export class CcFargateProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFargateProfileProps) {
-        this._clusterName = config.clusterName;
-        this._fargateProfileName = config.fargateProfileName;
-        this._podExecutionRoleArn = config.podExecutionRoleArn;
-        this._selectors.internalValue = config.selectors;
-        this._subnets = config.subnets;
-        this._tags.internalValue = config.tags;
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.fargateProfileName !== undefined) { this._fargateProfileName = config.fargateProfileName; }
+        if (config.podExecutionRoleArn !== undefined) { this._podExecutionRoleArn = config.podExecutionRoleArn; }
+        if (config.selectors !== undefined) { this._selectors.internalValue = config.selectors; }
+        if (config.subnets !== undefined) { this._subnets = config.subnets; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

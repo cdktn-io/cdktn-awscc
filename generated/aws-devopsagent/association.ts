@@ -116,10 +116,10 @@ export class CcAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssociationProps) {
-        this._agentSpaceId = config.agentSpaceId;
-        this._configuration.internalValue = config.configuration;
-        this._linkedAssociationIds = config.linkedAssociationIds;
-        this._serviceId = config.serviceId;
+        if (config.agentSpaceId !== undefined) { this._agentSpaceId = config.agentSpaceId; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.linkedAssociationIds !== undefined) { this._linkedAssociationIds = config.linkedAssociationIds; }
+        if (config.serviceId !== undefined) { this._serviceId = config.serviceId; }
     }
 
     /** @internal */

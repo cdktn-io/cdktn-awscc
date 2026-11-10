@@ -91,9 +91,9 @@ export class CcManagedNotificationAdditionalChannelAssociation extends cdktn.Ter
 
     /** @internal */
     public _hydrate(config: CcManagedNotificationAdditionalChannelAssociationProps) {
-        this._channelArn = config.channelArn;
-        this._isSensitiveEventsSubscribed = config.isSensitiveEventsSubscribed;
-        this._managedNotificationConfigurationArn = config.managedNotificationConfigurationArn;
+        if (config.channelArn !== undefined) { this._channelArn = config.channelArn; }
+        if (config.isSensitiveEventsSubscribed !== undefined) { this._isSensitiveEventsSubscribed = config.isSensitiveEventsSubscribed; }
+        if (config.managedNotificationConfigurationArn !== undefined) { this._managedNotificationConfigurationArn = config.managedNotificationConfigurationArn; }
     }
 
     /** @internal */

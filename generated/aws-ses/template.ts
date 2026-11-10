@@ -85,8 +85,8 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateProps = {}) {
-        this._tags.internalValue = config.tags;
-        this._template.internalValue = config.template;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.template !== undefined) { this._template.internalValue = config.template; }
     }
 
     /** @internal */

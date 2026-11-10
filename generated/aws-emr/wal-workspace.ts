@@ -84,8 +84,8 @@ export class CcWALWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWALWorkspaceProps = {}) {
-        this._tags.internalValue = config.tags;
-        this._walWorkspaceName = config.walWorkspaceName;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.walWorkspaceName !== undefined) { this._walWorkspaceName = config.walWorkspaceName; }
     }
 
     /** @internal */

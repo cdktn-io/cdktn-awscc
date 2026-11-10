@@ -120,14 +120,14 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps) {
-        this._activeDate = config.activeDate;
-        this._certificate = config.certificate;
-        this._certificateChain = config.certificateChain;
-        this._description = config.description;
-        this._inactiveDate = config.inactiveDate;
-        this._privateKey = config.privateKey;
-        this._tags.internalValue = config.tags;
-        this._usage = config.usage;
+        if (config.activeDate !== undefined) { this._activeDate = config.activeDate; }
+        if (config.certificate !== undefined) { this._certificate = config.certificate; }
+        if (config.certificateChain !== undefined) { this._certificateChain = config.certificateChain; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inactiveDate !== undefined) { this._inactiveDate = config.inactiveDate; }
+        if (config.privateKey !== undefined) { this._privateKey = config.privateKey; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.usage !== undefined) { this._usage = config.usage; }
     }
 
     /** @internal */

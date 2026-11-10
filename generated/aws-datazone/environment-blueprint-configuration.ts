@@ -112,15 +112,15 @@ export class CcEnvironmentBlueprintConfiguration extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcEnvironmentBlueprintConfigurationProps) {
-        this._domainIdentifier = config.domainIdentifier;
-        this._enabledRegions = config.enabledRegions;
-        this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier;
-        this._environmentRolePermissionBoundary = config.environmentRolePermissionBoundary;
-        this._globalParameters = config.globalParameters;
-        this._manageAccessRoleArn = config.manageAccessRoleArn;
-        this._provisioningConfigurations.internalValue = config.provisioningConfigurations;
-        this._provisioningRoleArn = config.provisioningRoleArn;
-        this._regionalParameters.internalValue = config.regionalParameters;
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.enabledRegions !== undefined) { this._enabledRegions = config.enabledRegions; }
+        if (config.environmentBlueprintIdentifier !== undefined) { this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier; }
+        if (config.environmentRolePermissionBoundary !== undefined) { this._environmentRolePermissionBoundary = config.environmentRolePermissionBoundary; }
+        if (config.globalParameters !== undefined) { this._globalParameters = config.globalParameters; }
+        if (config.manageAccessRoleArn !== undefined) { this._manageAccessRoleArn = config.manageAccessRoleArn; }
+        if (config.provisioningConfigurations !== undefined) { this._provisioningConfigurations.internalValue = config.provisioningConfigurations; }
+        if (config.provisioningRoleArn !== undefined) { this._provisioningRoleArn = config.provisioningRoleArn; }
+        if (config.regionalParameters !== undefined) { this._regionalParameters.internalValue = config.regionalParameters; }
     }
 
     /** @internal */

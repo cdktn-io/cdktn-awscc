@@ -111,13 +111,13 @@ export class CcPipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipelineProps) {
-        this._parallelismConfiguration.internalValue = config.parallelismConfiguration;
-        this._pipelineDefinition.internalValue = config.pipelineDefinition;
-        this._pipelineDescription = config.pipelineDescription;
-        this._pipelineDisplayName = config.pipelineDisplayName;
-        this._pipelineName = config.pipelineName;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.parallelismConfiguration !== undefined) { this._parallelismConfiguration.internalValue = config.parallelismConfiguration; }
+        if (config.pipelineDefinition !== undefined) { this._pipelineDefinition.internalValue = config.pipelineDefinition; }
+        if (config.pipelineDescription !== undefined) { this._pipelineDescription = config.pipelineDescription; }
+        if (config.pipelineDisplayName !== undefined) { this._pipelineDisplayName = config.pipelineDisplayName; }
+        if (config.pipelineName !== undefined) { this._pipelineName = config.pipelineName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

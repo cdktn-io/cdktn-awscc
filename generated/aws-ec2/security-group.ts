@@ -110,12 +110,12 @@ export class CcSecurityGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityGroupProps) {
-        this._groupDescription = config.groupDescription;
-        this._groupName = config.groupName;
-        this._securityGroupEgress.internalValue = config.securityGroupEgress;
-        this._securityGroupIngress.internalValue = config.securityGroupIngress;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.groupDescription !== undefined) { this._groupDescription = config.groupDescription; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.securityGroupEgress !== undefined) { this._securityGroupEgress.internalValue = config.securityGroupEgress; }
+        if (config.securityGroupIngress !== undefined) { this._securityGroupIngress.internalValue = config.securityGroupIngress; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

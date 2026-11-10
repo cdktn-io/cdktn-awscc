@@ -176,15 +176,15 @@ export class CcScalableTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScalableTargetProps) {
-        this._maxCapacity = config.maxCapacity;
-        this._minCapacity = config.minCapacity;
-        this._resourceId = config.resourceId;
-        this._roleArn = config.roleArn;
-        this._scalableDimension = config.scalableDimension;
-        this._scheduledActions.internalValue = config.scheduledActions;
-        this._serviceNamespace = config.serviceNamespace;
-        this._suspendedState.internalValue = config.suspendedState;
-        this._tags.internalValue = config.tags;
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.minCapacity !== undefined) { this._minCapacity = config.minCapacity; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.scalableDimension !== undefined) { this._scalableDimension = config.scalableDimension; }
+        if (config.scheduledActions !== undefined) { this._scheduledActions.internalValue = config.scheduledActions; }
+        if (config.serviceNamespace !== undefined) { this._serviceNamespace = config.serviceNamespace; }
+        if (config.suspendedState !== undefined) { this._suspendedState.internalValue = config.suspendedState; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

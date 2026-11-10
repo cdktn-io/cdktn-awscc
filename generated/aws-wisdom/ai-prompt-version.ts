@@ -83,9 +83,9 @@ export class CcAIPromptVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIPromptVersionProps) {
-        this._aiPromptId = config.aiPromptId;
-        this._assistantId = config.assistantId;
-        this._modifiedTimeSeconds = config.modifiedTimeSeconds;
+        if (config.aiPromptId !== undefined) { this._aiPromptId = config.aiPromptId; }
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.modifiedTimeSeconds !== undefined) { this._modifiedTimeSeconds = config.modifiedTimeSeconds; }
     }
 
     /** @internal */

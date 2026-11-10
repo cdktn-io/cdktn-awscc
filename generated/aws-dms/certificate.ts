@@ -89,9 +89,9 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps = {}) {
-        this._certificateIdentifier = config.certificateIdentifier;
-        this._certificatePem = config.certificatePem;
-        this._certificateWallet = config.certificateWallet;
+        if (config.certificateIdentifier !== undefined) { this._certificateIdentifier = config.certificateIdentifier; }
+        if (config.certificatePem !== undefined) { this._certificatePem = config.certificatePem; }
+        if (config.certificateWallet !== undefined) { this._certificateWallet = config.certificateWallet; }
     }
 
     /** @internal */

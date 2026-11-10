@@ -91,9 +91,9 @@ export class CcStorageConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStorageConfigurationProps) {
-        this._name = config.name;
-        this._s3.internalValue = config.s3;
-        this._tags.internalValue = config.tags;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.s3 !== undefined) { this._s3.internalValue = config.s3; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

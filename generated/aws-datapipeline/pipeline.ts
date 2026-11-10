@@ -119,13 +119,13 @@ export class CcPipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipelineProps) {
-        this._activate = config.activate;
-        this._description = config.description;
-        this._name = config.name;
-        this._parameterObjects.internalValue = config.parameterObjects;
-        this._parameterValues.internalValue = config.parameterValues;
-        this._pipelineObjects.internalValue = config.pipelineObjects;
-        this._pipelineTags.internalValue = config.pipelineTags;
+        if (config.activate !== undefined) { this._activate = config.activate; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameterObjects !== undefined) { this._parameterObjects.internalValue = config.parameterObjects; }
+        if (config.parameterValues !== undefined) { this._parameterValues.internalValue = config.parameterValues; }
+        if (config.pipelineObjects !== undefined) { this._pipelineObjects.internalValue = config.pipelineObjects; }
+        if (config.pipelineTags !== undefined) { this._pipelineTags.internalValue = config.pipelineTags; }
     }
 
     /** @internal */

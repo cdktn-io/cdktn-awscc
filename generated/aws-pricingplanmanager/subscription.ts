@@ -93,10 +93,10 @@ export class CcSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriptionProps) {
-        this._planFamily = config.planFamily;
-        this._planTier = config.planTier;
-        this._resourceArns = config.resourceArns;
-        this._usageLevel = config.usageLevel;
+        if (config.planFamily !== undefined) { this._planFamily = config.planFamily; }
+        if (config.planTier !== undefined) { this._planTier = config.planTier; }
+        if (config.resourceArns !== undefined) { this._resourceArns = config.resourceArns; }
+        if (config.usageLevel !== undefined) { this._usageLevel = config.usageLevel; }
     }
 
     /** @internal */

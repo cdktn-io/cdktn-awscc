@@ -174,20 +174,20 @@ export class CcTopic extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicProps = {}) {
-        this._archivePolicy = config.archivePolicy;
-        this._contentBasedDeduplication = config.contentBasedDeduplication;
-        this._dataProtectionPolicy = config.dataProtectionPolicy;
-        this._deliveryStatusLogging.internalValue = config.deliveryStatusLogging;
-        this._displayName = config.displayName;
-        this._fifoThroughputScope = config.fifoThroughputScope;
-        this._fifoTopic = config.fifoTopic;
-        this._kmsMasterKeyId = config.kmsMasterKeyId;
-        this._maximumMessageSize = config.maximumMessageSize;
-        this._signatureVersion = config.signatureVersion;
-        this._subscription.internalValue = config.subscription;
-        this._tags.internalValue = config.tags;
-        this._topicName = config.topicName;
-        this._tracingConfig = config.tracingConfig;
+        if (config.archivePolicy !== undefined) { this._archivePolicy = config.archivePolicy; }
+        if (config.contentBasedDeduplication !== undefined) { this._contentBasedDeduplication = config.contentBasedDeduplication; }
+        if (config.dataProtectionPolicy !== undefined) { this._dataProtectionPolicy = config.dataProtectionPolicy; }
+        if (config.deliveryStatusLogging !== undefined) { this._deliveryStatusLogging.internalValue = config.deliveryStatusLogging; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.fifoThroughputScope !== undefined) { this._fifoThroughputScope = config.fifoThroughputScope; }
+        if (config.fifoTopic !== undefined) { this._fifoTopic = config.fifoTopic; }
+        if (config.kmsMasterKeyId !== undefined) { this._kmsMasterKeyId = config.kmsMasterKeyId; }
+        if (config.maximumMessageSize !== undefined) { this._maximumMessageSize = config.maximumMessageSize; }
+        if (config.signatureVersion !== undefined) { this._signatureVersion = config.signatureVersion; }
+        if (config.subscription !== undefined) { this._subscription.internalValue = config.subscription; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topicName !== undefined) { this._topicName = config.topicName; }
+        if (config.tracingConfig !== undefined) { this._tracingConfig = config.tracingConfig; }
     }
 
     /** @internal */

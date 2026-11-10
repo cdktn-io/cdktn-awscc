@@ -275,37 +275,37 @@ export class CcEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointProps) {
-        this._certificateArn = config.certificateArn;
-        this._databaseName = config.databaseName;
-        this._docDbSettings.internalValue = config.docDbSettings;
-        this._dynamoDbSettings.internalValue = config.dynamoDbSettings;
-        this._elasticsearchSettings.internalValue = config.elasticsearchSettings;
-        this._endpointIdentifier = config.endpointIdentifier;
-        this._endpointType = config.endpointType;
-        this._engineName = config.engineName;
-        this._extraConnectionAttributes = config.extraConnectionAttributes;
-        this._gcpMySqlSettings.internalValue = config.gcpMySqlSettings;
-        this._ibmDb2Settings.internalValue = config.ibmDb2Settings;
-        this._kafkaSettings.internalValue = config.kafkaSettings;
-        this._kinesisSettings.internalValue = config.kinesisSettings;
-        this._kmsKeyId = config.kmsKeyId;
-        this._microsoftSqlServerSettings.internalValue = config.microsoftSqlServerSettings;
-        this._mongoDbSettings.internalValue = config.mongoDbSettings;
-        this._mySqlSettings.internalValue = config.mySqlSettings;
-        this._neptuneSettings.internalValue = config.neptuneSettings;
-        this._oracleSettings.internalValue = config.oracleSettings;
-        this._password = config.password;
-        this._port = config.port;
-        this._postgreSqlSettings.internalValue = config.postgreSqlSettings;
-        this._redisSettings.internalValue = config.redisSettings;
-        this._redshiftSettings.internalValue = config.redshiftSettings;
-        this._resourceIdentifier = config.resourceIdentifier;
-        this._s3Settings.internalValue = config.s3Settings;
-        this._serverName = config.serverName;
-        this._sslMode = config.sslMode;
-        this._sybaseSettings.internalValue = config.sybaseSettings;
-        this._tags.internalValue = config.tags;
-        this._username = config.username;
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.docDbSettings !== undefined) { this._docDbSettings.internalValue = config.docDbSettings; }
+        if (config.dynamoDbSettings !== undefined) { this._dynamoDbSettings.internalValue = config.dynamoDbSettings; }
+        if (config.elasticsearchSettings !== undefined) { this._elasticsearchSettings.internalValue = config.elasticsearchSettings; }
+        if (config.endpointIdentifier !== undefined) { this._endpointIdentifier = config.endpointIdentifier; }
+        if (config.endpointType !== undefined) { this._endpointType = config.endpointType; }
+        if (config.engineName !== undefined) { this._engineName = config.engineName; }
+        if (config.extraConnectionAttributes !== undefined) { this._extraConnectionAttributes = config.extraConnectionAttributes; }
+        if (config.gcpMySqlSettings !== undefined) { this._gcpMySqlSettings.internalValue = config.gcpMySqlSettings; }
+        if (config.ibmDb2Settings !== undefined) { this._ibmDb2Settings.internalValue = config.ibmDb2Settings; }
+        if (config.kafkaSettings !== undefined) { this._kafkaSettings.internalValue = config.kafkaSettings; }
+        if (config.kinesisSettings !== undefined) { this._kinesisSettings.internalValue = config.kinesisSettings; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.microsoftSqlServerSettings !== undefined) { this._microsoftSqlServerSettings.internalValue = config.microsoftSqlServerSettings; }
+        if (config.mongoDbSettings !== undefined) { this._mongoDbSettings.internalValue = config.mongoDbSettings; }
+        if (config.mySqlSettings !== undefined) { this._mySqlSettings.internalValue = config.mySqlSettings; }
+        if (config.neptuneSettings !== undefined) { this._neptuneSettings.internalValue = config.neptuneSettings; }
+        if (config.oracleSettings !== undefined) { this._oracleSettings.internalValue = config.oracleSettings; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.postgreSqlSettings !== undefined) { this._postgreSqlSettings.internalValue = config.postgreSqlSettings; }
+        if (config.redisSettings !== undefined) { this._redisSettings.internalValue = config.redisSettings; }
+        if (config.redshiftSettings !== undefined) { this._redshiftSettings.internalValue = config.redshiftSettings; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
+        if (config.s3Settings !== undefined) { this._s3Settings.internalValue = config.s3Settings; }
+        if (config.serverName !== undefined) { this._serverName = config.serverName; }
+        if (config.sslMode !== undefined) { this._sslMode = config.sslMode; }
+        if (config.sybaseSettings !== undefined) { this._sybaseSettings.internalValue = config.sybaseSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.username !== undefined) { this._username = config.username; }
     }
 
     /** @internal */

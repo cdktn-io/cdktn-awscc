@@ -100,13 +100,13 @@ export class CcAccessSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessSourceProps) {
-        this._cidr = config.cidr;
-        this._clientToken = config.clientToken;
-        this._dnsViewId = config.dnsViewId;
-        this._ipAddressType = config.ipAddressType;
-        this._name = config.name;
-        this._protocol = config.protocol;
-        this._tags.internalValue = config.tags;
+        if (config.cidr !== undefined) { this._cidr = config.cidr; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.dnsViewId !== undefined) { this._dnsViewId = config.dnsViewId; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

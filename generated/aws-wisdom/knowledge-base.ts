@@ -122,14 +122,14 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKnowledgeBaseProps) {
-        this._description = config.description;
-        this._knowledgeBaseType = config.knowledgeBaseType;
-        this._name = config.name;
-        this._renderingConfiguration.internalValue = config.renderingConfiguration;
-        this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration;
-        this._sourceConfiguration.internalValue = config.sourceConfiguration;
-        this._tags.internalValue = config.tags;
-        this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.knowledgeBaseType !== undefined) { this._knowledgeBaseType = config.knowledgeBaseType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.renderingConfiguration !== undefined) { this._renderingConfiguration.internalValue = config.renderingConfiguration; }
+        if (config.serverSideEncryptionConfiguration !== undefined) { this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration; }
+        if (config.sourceConfiguration !== undefined) { this._sourceConfiguration.internalValue = config.sourceConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vectorIngestionConfiguration !== undefined) { this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration; }
     }
 
     /** @internal */

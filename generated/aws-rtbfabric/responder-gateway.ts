@@ -136,19 +136,19 @@ export class CcResponderGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResponderGatewayProps) {
-        this._acmCertificateArn = config.acmCertificateArn;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._gatewayType = config.gatewayType;
-        this._listenerConfig.internalValue = config.listenerConfig;
-        this._managedEndpointConfiguration.internalValue = config.managedEndpointConfiguration;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._trustStoreConfiguration.internalValue = config.trustStoreConfiguration;
-        this._vpcId = config.vpcId;
+        if (config.acmCertificateArn !== undefined) { this._acmCertificateArn = config.acmCertificateArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.gatewayType !== undefined) { this._gatewayType = config.gatewayType; }
+        if (config.listenerConfig !== undefined) { this._listenerConfig.internalValue = config.listenerConfig; }
+        if (config.managedEndpointConfiguration !== undefined) { this._managedEndpointConfiguration.internalValue = config.managedEndpointConfiguration; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trustStoreConfiguration !== undefined) { this._trustStoreConfiguration.internalValue = config.trustStoreConfiguration; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

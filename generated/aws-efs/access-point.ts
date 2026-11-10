@@ -106,11 +106,11 @@ export class CcAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPointProps) {
-        this._accessPointTags.internalValue = config.accessPointTags;
-        this._clientToken = config.clientToken;
-        this._fileSystemId = config.fileSystemId;
-        this._posixUser.internalValue = config.posixUser;
-        this._rootDirectory.internalValue = config.rootDirectory;
+        if (config.accessPointTags !== undefined) { this._accessPointTags.internalValue = config.accessPointTags; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.posixUser !== undefined) { this._posixUser.internalValue = config.posixUser; }
+        if (config.rootDirectory !== undefined) { this._rootDirectory.internalValue = config.rootDirectory; }
     }
 
     /** @internal */

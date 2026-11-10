@@ -83,8 +83,8 @@ export class CcTopicInlinePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicInlinePolicyProps) {
-        this._policyDocument = config.policyDocument;
-        this._topicArn = config.topicArn;
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.topicArn !== undefined) { this._topicArn = config.topicArn; }
     }
 
     /** @internal */

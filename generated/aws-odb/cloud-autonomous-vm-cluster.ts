@@ -176,23 +176,23 @@ export class CcCloudAutonomousVmCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudAutonomousVmClusterProps = {}) {
-        this._autonomousDataStorageSizeInTBs = config.autonomousDataStorageSizeInTBs;
-        this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId;
-        this._cpuCoreCountPerNode = config.cpuCoreCountPerNode;
-        this._dbServers = config.dbServers;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._iamRoles.internalValue = config.iamRoles;
-        this._isMtlsEnabledVmCluster = config.isMtlsEnabledVmCluster;
-        this._licenseModel = config.licenseModel;
-        this._maintenanceWindow.internalValue = config.maintenanceWindow;
-        this._memoryPerOracleComputeUnitInGBs = config.memoryPerOracleComputeUnitInGBs;
-        this._odbNetworkId = config.odbNetworkId;
-        this._scanListenerPortNonTls = config.scanListenerPortNonTls;
-        this._scanListenerPortTls = config.scanListenerPortTls;
-        this._tags.internalValue = config.tags;
-        this._timeZone = config.timeZone;
-        this._totalContainerDatabases = config.totalContainerDatabases;
+        if (config.autonomousDataStorageSizeInTBs !== undefined) { this._autonomousDataStorageSizeInTBs = config.autonomousDataStorageSizeInTBs; }
+        if (config.cloudExadataInfrastructureId !== undefined) { this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId; }
+        if (config.cpuCoreCountPerNode !== undefined) { this._cpuCoreCountPerNode = config.cpuCoreCountPerNode; }
+        if (config.dbServers !== undefined) { this._dbServers = config.dbServers; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.iamRoles !== undefined) { this._iamRoles.internalValue = config.iamRoles; }
+        if (config.isMtlsEnabledVmCluster !== undefined) { this._isMtlsEnabledVmCluster = config.isMtlsEnabledVmCluster; }
+        if (config.licenseModel !== undefined) { this._licenseModel = config.licenseModel; }
+        if (config.maintenanceWindow !== undefined) { this._maintenanceWindow.internalValue = config.maintenanceWindow; }
+        if (config.memoryPerOracleComputeUnitInGBs !== undefined) { this._memoryPerOracleComputeUnitInGBs = config.memoryPerOracleComputeUnitInGBs; }
+        if (config.odbNetworkId !== undefined) { this._odbNetworkId = config.odbNetworkId; }
+        if (config.scanListenerPortNonTls !== undefined) { this._scanListenerPortNonTls = config.scanListenerPortNonTls; }
+        if (config.scanListenerPortTls !== undefined) { this._scanListenerPortTls = config.scanListenerPortTls; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeZone !== undefined) { this._timeZone = config.timeZone; }
+        if (config.totalContainerDatabases !== undefined) { this._totalContainerDatabases = config.totalContainerDatabases; }
     }
 
     /** @internal */

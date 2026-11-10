@@ -92,9 +92,9 @@ export class CcMultiRegionEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiRegionEndpointProps) {
-        this._details.internalValue = config.details;
-        this._endpointName = config.endpointName;
-        this._tags.internalValue = config.tags;
+        if (config.details !== undefined) { this._details.internalValue = config.details; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

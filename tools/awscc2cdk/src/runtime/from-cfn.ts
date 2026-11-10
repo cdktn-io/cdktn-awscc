@@ -13,8 +13,8 @@
  * are skipped are `undefined` and `null` (no data). Tokens and IResolvables are passed through
  * untouched in every position, whole struct and list included.
  *
- * String leaves are passed verbatim; escaping a literal `${` for Terraform is the caller's job
- * (wrap it in a token), exactly as for any other cdktn value.
+ * Literal text is escaped for Terraform by default (`escapeInterpolation`): `${`/`%{` in string
+ * leaves, and every literal inside a token-bearing JSON document (HCL quoting), see `RawLiteral`.
  */
 import * as cdktn from 'cdktn';
 
@@ -115,6 +115,40 @@ function containsToken(v: any): boolean {
   return false;
 }
 
+/** a cdktn string-token marker; splitting on it separates the literal parts of a mixed string from its tokens */
+const TF_MARKER = /(\$\{TfToken\[[^\]]+\]\})/;
+const escapeTemplate = (s: string): string => s.replace(/\$\{/g, () => '$${').replace(/%\{/g, () => '%%{'); // function replacers: `$$` in a replacement string means one `$`
+
+/**
+ * A literal string as cdktn must render it. Plain template position: only `$${` / `%%{`. Inside an
+ * expression (`Fn.jsonencode(...)`, where cdktn would print the raw text between quotes): an HCL
+ * quoted string, so `"`, `\` and control characters survive.
+ */
+class RawLiteral implements cdktn.IResolvable {
+  public readonly creationStack: string[] = [];
+  constructor(private readonly text: string) {}
+  public resolve(context: cdktn.IResolveContext): any {
+    if (!context.suppressBraces) return escapeTemplate(this.text);
+    const esc: Record<string, string> = { '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t' };
+    const q = this.text.replace(/[\\"\u0000-\u001f]/g, (c) => esc[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+    return `"${escapeTemplate(q)}"`;
+  }
+  public toString(): string {
+    return this.text;
+  }
+}
+
+/** every literal part of the strings inside a token-bearing document becomes a RawLiteral; tokens stay */
+function protectDocument(v: any): any {
+  if (typeof v === 'string') {
+    const raw = (s: string): string => (/[\\"\u0000-\u001f]|\$\{|%\{/.test(s) ? cdktn.Token.asString(new RawLiteral(s)) : s);
+    return v.split(TF_MARKER).map((p, i) => (i % 2 || p === '' ? p : raw(p))).join('');
+  }
+  if (Array.isArray(v)) return v.map(protectDocument);
+  if (isPlainObject(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, protectDocument(x)]));
+  return v;
+}
+
 class Interp {
   constructor(
     private readonly shape: CfnShape,
@@ -157,8 +191,9 @@ class Interp {
 
   /** a literal string leaf: `${` and `%{` would be interpolated by Terraform, so they are escaped unless opted out */
   private lit(s: string): string {
-    if (this.options.escapeInterpolation === false || cdktn.Token.isUnresolved(s)) return s;
-    return s.replace(/\$\{/g, () => '$${').replace(/%\{/g, () => '%%{'); // function replacers: `$$` in a replacement string means one `$`
+    if (this.options.escapeInterpolation === false) return s;
+    // a mixed string keeps its tokens and escapes only the literal parts between them
+    return s.split(TF_MARKER).map((p, i) => (i % 2 ? p : escapeTemplate(p))).join('');
   }
 
   private value(t: Type, v: any, path: string): any {
@@ -173,7 +208,7 @@ class Interp {
         if (v instanceof Date) return v.toISOString();
         return this.fail(path, `expected a string, got ${describe(v)}`);
       case 'n':
-        if (typeof v === 'number') return v;
+        if (typeof v === 'number' && Number.isFinite(v)) return v; // NaN/Infinity would render as null: a silent drop
         if (typeof v === 'string') {
           if (cdktn.Token.isUnresolved(v)) return cdktn.Token.asNumber(this.asResolvable(v, path));
           if (DECIMAL.test(v)) return Number(v); // CloudFormation accepts plain decimals only, not "0x10", "1e3" or padded strings
@@ -189,7 +224,8 @@ class Interp {
         if (typeof v === 'string') return this.lit(v);
         if (typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) || isPlainObject(v)) {
           if (this.options.encodeJson) return this.options.encodeJson(v);
-          return containsToken(v) ? cdktn.Fn.jsonencode(v) : this.lit(JSON.stringify(v));
+          if (!containsToken(v)) return this.lit(JSON.stringify(v));
+          return cdktn.Fn.jsonencode(this.options.escapeInterpolation === false ? v : protectDocument(v));
         }
         return this.fail(path, `expected JSON-serializable data, got ${describe(v)}`);
       case '@':
@@ -255,7 +291,11 @@ export function fromCfn<T>(
   return new ctor(scope, id, cfnToConfig(ctor._CFN_SHAPE, cfnProperties, options, ctor.name));
 }
 
-/** Fills an instance created props-less (the body of every generated `_hydrateFromCfn`). */
+/**
+ * Fills an instance created props-less (the body of every generated `_hydrateFromCfn`). MERGES: only
+ * the keys present in `cfnProperties` are assigned (the generated `_hydrate` skips undefined), so values a user
+ * set earlier, and values of an earlier hydrate, survive. A key present in both: the later one wins.
+ */
 export function hydrateFromCfn(
   instance: { _hydrate(config: any): void },
   cfnProperties: any,

@@ -116,13 +116,13 @@ export class CcPartnerAccount extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPartnerAccountProps = {}) {
-        this._accountLinked = config.accountLinked;
-        this._partnerAccountId = config.partnerAccountId;
-        this._partnerType = config.partnerType;
-        this._sidewalk.internalValue = config.sidewalk;
-        this._sidewalkResponse.internalValue = config.sidewalkResponse;
-        this._sidewalkUpdate.internalValue = config.sidewalkUpdate;
-        this._tags.internalValue = config.tags;
+        if (config.accountLinked !== undefined) { this._accountLinked = config.accountLinked; }
+        if (config.partnerAccountId !== undefined) { this._partnerAccountId = config.partnerAccountId; }
+        if (config.partnerType !== undefined) { this._partnerType = config.partnerType; }
+        if (config.sidewalk !== undefined) { this._sidewalk.internalValue = config.sidewalk; }
+        if (config.sidewalkResponse !== undefined) { this._sidewalkResponse.internalValue = config.sidewalkResponse; }
+        if (config.sidewalkUpdate !== undefined) { this._sidewalkUpdate.internalValue = config.sidewalkUpdate; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

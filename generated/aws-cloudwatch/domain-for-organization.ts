@@ -101,11 +101,11 @@ export class CcDomainForOrganization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainForOrganizationProps) {
-        this._domainAccessRoleArn = config.domainAccessRoleArn;
-        this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration;
-        this._identityProviders = config.identityProviders;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.domainAccessRoleArn !== undefined) { this._domainAccessRoleArn = config.domainAccessRoleArn; }
+        if (config.identityProviderConfiguration !== undefined) { this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration; }
+        if (config.identityProviders !== undefined) { this._identityProviders = config.identityProviders; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

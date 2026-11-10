@@ -103,11 +103,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceProps) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._kmsKeyId = config.kmsKeyId;
-        this._tags.internalValue = config.tags;
-        this._workspaceDescription = config.workspaceDescription;
-        this._workspaceName = config.workspaceName;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workspaceDescription !== undefined) { this._workspaceDescription = config.workspaceDescription; }
+        if (config.workspaceName !== undefined) { this._workspaceName = config.workspaceName; }
     }
 
     /** @internal */

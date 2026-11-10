@@ -177,31 +177,31 @@ export class CcFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetProps) {
-        this._attributesToDelete = config.attributesToDelete;
-        this._computeCapacity.internalValue = config.computeCapacity;
-        this._description = config.description;
-        this._disableImdsv1 = config.disableImdsv1;
-        this._disconnectTimeoutInSeconds = config.disconnectTimeoutInSeconds;
-        this._displayName = config.displayName;
-        this._domainJoinInfo.internalValue = config.domainJoinInfo;
-        this._enableDefaultInternetAccess = config.enableDefaultInternetAccess;
-        this._fleetType = config.fleetType;
-        this._iamRoleArn = config.iamRoleArn;
-        this._idleDisconnectTimeoutInSeconds = config.idleDisconnectTimeoutInSeconds;
-        this._imageArn = config.imageArn;
-        this._imageName = config.imageName;
-        this._instanceType = config.instanceType;
-        this._maxConcurrentSessions = config.maxConcurrentSessions;
-        this._maxSessionsPerInstance = config.maxSessionsPerInstance;
-        this._maxUserDurationInSeconds = config.maxUserDurationInSeconds;
-        this._name = config.name;
-        this._platform = config.platform;
-        this._rootVolumeConfig.internalValue = config.rootVolumeConfig;
-        this._sessionScriptS3Location.internalValue = config.sessionScriptS3Location;
-        this._streamView = config.streamView;
-        this._tags.internalValue = config.tags;
-        this._usbDeviceFilterStrings = config.usbDeviceFilterStrings;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.attributesToDelete !== undefined) { this._attributesToDelete = config.attributesToDelete; }
+        if (config.computeCapacity !== undefined) { this._computeCapacity.internalValue = config.computeCapacity; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableImdsv1 !== undefined) { this._disableImdsv1 = config.disableImdsv1; }
+        if (config.disconnectTimeoutInSeconds !== undefined) { this._disconnectTimeoutInSeconds = config.disconnectTimeoutInSeconds; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.domainJoinInfo !== undefined) { this._domainJoinInfo.internalValue = config.domainJoinInfo; }
+        if (config.enableDefaultInternetAccess !== undefined) { this._enableDefaultInternetAccess = config.enableDefaultInternetAccess; }
+        if (config.fleetType !== undefined) { this._fleetType = config.fleetType; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.idleDisconnectTimeoutInSeconds !== undefined) { this._idleDisconnectTimeoutInSeconds = config.idleDisconnectTimeoutInSeconds; }
+        if (config.imageArn !== undefined) { this._imageArn = config.imageArn; }
+        if (config.imageName !== undefined) { this._imageName = config.imageName; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.maxConcurrentSessions !== undefined) { this._maxConcurrentSessions = config.maxConcurrentSessions; }
+        if (config.maxSessionsPerInstance !== undefined) { this._maxSessionsPerInstance = config.maxSessionsPerInstance; }
+        if (config.maxUserDurationInSeconds !== undefined) { this._maxUserDurationInSeconds = config.maxUserDurationInSeconds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.rootVolumeConfig !== undefined) { this._rootVolumeConfig.internalValue = config.rootVolumeConfig; }
+        if (config.sessionScriptS3Location !== undefined) { this._sessionScriptS3Location.internalValue = config.sessionScriptS3Location; }
+        if (config.streamView !== undefined) { this._streamView = config.streamView; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.usbDeviceFilterStrings !== undefined) { this._usbDeviceFilterStrings = config.usbDeviceFilterStrings; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

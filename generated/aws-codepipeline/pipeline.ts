@@ -166,18 +166,18 @@ export class CcPipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipelineProps) {
-        this._artifactStore.internalValue = config.artifactStore;
-        this._artifactStores.internalValue = config.artifactStores;
-        this._disableInboundStageTransitions.internalValue = config.disableInboundStageTransitions;
-        this._executionMode = config.executionMode;
-        this._name = config.name;
-        this._pipelineType = config.pipelineType;
-        this._restartExecutionOnUpdate = config.restartExecutionOnUpdate;
-        this._roleArn = config.roleArn;
-        this._stages.internalValue = config.stages;
-        this._tags.internalValue = config.tags;
-        this._triggers.internalValue = config.triggers;
-        this._variables.internalValue = config.variables;
+        if (config.artifactStore !== undefined) { this._artifactStore.internalValue = config.artifactStore; }
+        if (config.artifactStores !== undefined) { this._artifactStores.internalValue = config.artifactStores; }
+        if (config.disableInboundStageTransitions !== undefined) { this._disableInboundStageTransitions.internalValue = config.disableInboundStageTransitions; }
+        if (config.executionMode !== undefined) { this._executionMode = config.executionMode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.pipelineType !== undefined) { this._pipelineType = config.pipelineType; }
+        if (config.restartExecutionOnUpdate !== undefined) { this._restartExecutionOnUpdate = config.restartExecutionOnUpdate; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stages !== undefined) { this._stages.internalValue = config.stages; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.triggers !== undefined) { this._triggers.internalValue = config.triggers; }
+        if (config.variables !== undefined) { this._variables.internalValue = config.variables; }
     }
 
     /** @internal */

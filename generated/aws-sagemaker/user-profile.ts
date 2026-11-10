@@ -129,12 +129,12 @@ export class CcUserProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProfileProps) {
-        this._domainId = config.domainId;
-        this._singleSignOnUserIdentifier = config.singleSignOnUserIdentifier;
-        this._singleSignOnUserValue = config.singleSignOnUserValue;
-        this._tags.internalValue = config.tags;
-        this._userProfileName = config.userProfileName;
-        this._userSettings.internalValue = config.userSettings;
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.singleSignOnUserIdentifier !== undefined) { this._singleSignOnUserIdentifier = config.singleSignOnUserIdentifier; }
+        if (config.singleSignOnUserValue !== undefined) { this._singleSignOnUserValue = config.singleSignOnUserValue; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userProfileName !== undefined) { this._userProfileName = config.userProfileName; }
+        if (config.userSettings !== undefined) { this._userSettings.internalValue = config.userSettings; }
     }
 
     /** @internal */

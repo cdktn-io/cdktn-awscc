@@ -135,15 +135,15 @@ export class CcCollection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCollectionProps) {
-        this._collectionGroupName = config.collectionGroupName;
-        this._deletionProtection = config.deletionProtection;
-        this._description = config.description;
-        this._encryptionConfig.internalValue = config.encryptionConfig;
-        this._name = config.name;
-        this._standbyReplicas = config.standbyReplicas;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._vectorOptions.internalValue = config.vectorOptions;
+        if (config.collectionGroupName !== undefined) { this._collectionGroupName = config.collectionGroupName; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionConfig !== undefined) { this._encryptionConfig.internalValue = config.encryptionConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.standbyReplicas !== undefined) { this._standbyReplicas = config.standbyReplicas; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vectorOptions !== undefined) { this._vectorOptions.internalValue = config.vectorOptions; }
     }
 
     /** @internal */

@@ -103,11 +103,11 @@ export class CcIdentityProviderConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityProviderConfigProps) {
-        this._clusterName = config.clusterName;
-        this._identityProviderConfigName = config.identityProviderConfigName;
-        this._oidc.internalValue = config.oidc;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.identityProviderConfigName !== undefined) { this._identityProviderConfigName = config.identityProviderConfigName; }
+        if (config.oidc !== undefined) { this._oidc.internalValue = config.oidc; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

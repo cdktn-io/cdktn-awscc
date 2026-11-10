@@ -114,15 +114,15 @@ export class CcBudgetsAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBudgetsActionProps) {
-        this._actionThreshold.internalValue = config.actionThreshold;
-        this._actionType = config.actionType;
-        this._approvalModel = config.approvalModel;
-        this._budgetName = config.budgetName;
-        this._definition.internalValue = config.definition;
-        this._executionRoleArn = config.executionRoleArn;
-        this._notificationType = config.notificationType;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._subscribers.internalValue = config.subscribers;
+        if (config.actionThreshold !== undefined) { this._actionThreshold.internalValue = config.actionThreshold; }
+        if (config.actionType !== undefined) { this._actionType = config.actionType; }
+        if (config.approvalModel !== undefined) { this._approvalModel = config.approvalModel; }
+        if (config.budgetName !== undefined) { this._budgetName = config.budgetName; }
+        if (config.definition !== undefined) { this._definition.internalValue = config.definition; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.notificationType !== undefined) { this._notificationType = config.notificationType; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.subscribers !== undefined) { this._subscribers.internalValue = config.subscribers; }
     }
 
     /** @internal */

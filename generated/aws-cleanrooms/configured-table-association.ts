@@ -106,13 +106,13 @@ export class CcConfiguredTableAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfiguredTableAssociationProps) {
-        this._configuredTableAssociationAnalysisRules.internalValue = config.configuredTableAssociationAnalysisRules;
-        this._configuredTableIdentifier = config.configuredTableIdentifier;
-        this._description = config.description;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.configuredTableAssociationAnalysisRules !== undefined) { this._configuredTableAssociationAnalysisRules.internalValue = config.configuredTableAssociationAnalysisRules; }
+        if (config.configuredTableIdentifier !== undefined) { this._configuredTableIdentifier = config.configuredTableIdentifier; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

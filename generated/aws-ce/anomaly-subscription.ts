@@ -115,13 +115,13 @@ export class CcAnomalySubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnomalySubscriptionProps) {
-        this._frequency = config.frequency;
-        this._monitorArnList = config.monitorArnList;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._subscribers.internalValue = config.subscribers;
-        this._subscriptionName = config.subscriptionName;
-        this._threshold = config.threshold;
-        this._thresholdExpression = config.thresholdExpression;
+        if (config.frequency !== undefined) { this._frequency = config.frequency; }
+        if (config.monitorArnList !== undefined) { this._monitorArnList = config.monitorArnList; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.subscribers !== undefined) { this._subscribers.internalValue = config.subscribers; }
+        if (config.subscriptionName !== undefined) { this._subscriptionName = config.subscriptionName; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.thresholdExpression !== undefined) { this._thresholdExpression = config.thresholdExpression; }
     }
 
     /** @internal */

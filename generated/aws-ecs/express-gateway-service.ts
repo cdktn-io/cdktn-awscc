@@ -131,19 +131,19 @@ export class CcExpressGatewayService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExpressGatewayServiceProps) {
-        this._cluster = config.cluster;
-        this._cpu = config.cpu;
-        this._executionRoleArn = config.executionRoleArn;
-        this._healthCheckPath = config.healthCheckPath;
-        this._infrastructureRoleArn = config.infrastructureRoleArn;
-        this._memory = config.memory;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._primaryContainer.internalValue = config.primaryContainer;
-        this._scalingTarget.internalValue = config.scalingTarget;
-        this._serviceName = config.serviceName;
-        this._tags.internalValue = config.tags;
-        this._taskDefinitionArn = config.taskDefinitionArn;
-        this._taskRoleArn = config.taskRoleArn;
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.cpu !== undefined) { this._cpu = config.cpu; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.healthCheckPath !== undefined) { this._healthCheckPath = config.healthCheckPath; }
+        if (config.infrastructureRoleArn !== undefined) { this._infrastructureRoleArn = config.infrastructureRoleArn; }
+        if (config.memory !== undefined) { this._memory = config.memory; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.primaryContainer !== undefined) { this._primaryContainer.internalValue = config.primaryContainer; }
+        if (config.scalingTarget !== undefined) { this._scalingTarget.internalValue = config.scalingTarget; }
+        if (config.serviceName !== undefined) { this._serviceName = config.serviceName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskDefinitionArn !== undefined) { this._taskDefinitionArn = config.taskDefinitionArn; }
+        if (config.taskRoleArn !== undefined) { this._taskRoleArn = config.taskRoleArn; }
     }
 
     /** @internal */

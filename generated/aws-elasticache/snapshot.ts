@@ -102,11 +102,11 @@ export class CcSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSnapshotProps) {
-        this._cacheClusterId = config.cacheClusterId;
-        this._kmsKeyId = config.kmsKeyId;
-        this._replicationGroupId = config.replicationGroupId;
-        this._snapshotName = config.snapshotName;
-        this._tags.internalValue = config.tags;
+        if (config.cacheClusterId !== undefined) { this._cacheClusterId = config.cacheClusterId; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.replicationGroupId !== undefined) { this._replicationGroupId = config.replicationGroupId; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

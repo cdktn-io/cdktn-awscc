@@ -89,9 +89,9 @@ export class CcAggregatorV2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAggregatorV2Props) {
-        this._linkedRegions = config.linkedRegions;
-        this._regionLinkingMode = config.regionLinkingMode;
-        this._tags = config.tags;
+        if (config.linkedRegions !== undefined) { this._linkedRegions = config.linkedRegions; }
+        if (config.regionLinkingMode !== undefined) { this._regionLinkingMode = config.regionLinkingMode; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

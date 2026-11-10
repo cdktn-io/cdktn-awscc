@@ -105,11 +105,11 @@ export class CcMultiplex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiplexProps) {
-        this._availabilityZones = config.availabilityZones;
-        this._destinations.internalValue = config.destinations;
-        this._multiplexSettings.internalValue = config.multiplexSettings;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.availabilityZones !== undefined) { this._availabilityZones = config.availabilityZones; }
+        if (config.destinations !== undefined) { this._destinations.internalValue = config.destinations; }
+        if (config.multiplexSettings !== undefined) { this._multiplexSettings.internalValue = config.multiplexSettings; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

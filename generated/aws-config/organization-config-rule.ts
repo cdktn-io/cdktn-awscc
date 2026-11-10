@@ -104,11 +104,11 @@ export class CcOrganizationConfigRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationConfigRuleProps) {
-        this._excludedAccounts = config.excludedAccounts;
-        this._organizationConfigRuleName = config.organizationConfigRuleName;
-        this._organizationCustomPolicyRuleMetadata.internalValue = config.organizationCustomPolicyRuleMetadata;
-        this._organizationCustomRuleMetadata.internalValue = config.organizationCustomRuleMetadata;
-        this._organizationManagedRuleMetadata.internalValue = config.organizationManagedRuleMetadata;
+        if (config.excludedAccounts !== undefined) { this._excludedAccounts = config.excludedAccounts; }
+        if (config.organizationConfigRuleName !== undefined) { this._organizationConfigRuleName = config.organizationConfigRuleName; }
+        if (config.organizationCustomPolicyRuleMetadata !== undefined) { this._organizationCustomPolicyRuleMetadata.internalValue = config.organizationCustomPolicyRuleMetadata; }
+        if (config.organizationCustomRuleMetadata !== undefined) { this._organizationCustomRuleMetadata.internalValue = config.organizationCustomRuleMetadata; }
+        if (config.organizationManagedRuleMetadata !== undefined) { this._organizationManagedRuleMetadata.internalValue = config.organizationManagedRuleMetadata; }
     }
 
     /** @internal */

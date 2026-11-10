@@ -121,18 +121,18 @@ export class CcCloudFormationProvisionedProduct extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcCloudFormationProvisionedProductProps = {}) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._notificationArns = config.notificationArns;
-        this._pathId = config.pathId;
-        this._pathName = config.pathName;
-        this._productId = config.productId;
-        this._productName = config.productName;
-        this._provisionedProductName = config.provisionedProductName;
-        this._provisioningArtifactId = config.provisioningArtifactId;
-        this._provisioningArtifactName = config.provisioningArtifactName;
-        this._provisioningParameters.internalValue = config.provisioningParameters;
-        this._provisioningPreferences.internalValue = config.provisioningPreferences;
-        this._tags.internalValue = config.tags;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.notificationArns !== undefined) { this._notificationArns = config.notificationArns; }
+        if (config.pathId !== undefined) { this._pathId = config.pathId; }
+        if (config.pathName !== undefined) { this._pathName = config.pathName; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.productName !== undefined) { this._productName = config.productName; }
+        if (config.provisionedProductName !== undefined) { this._provisionedProductName = config.provisionedProductName; }
+        if (config.provisioningArtifactId !== undefined) { this._provisioningArtifactId = config.provisioningArtifactId; }
+        if (config.provisioningArtifactName !== undefined) { this._provisioningArtifactName = config.provisioningArtifactName; }
+        if (config.provisioningParameters !== undefined) { this._provisioningParameters.internalValue = config.provisioningParameters; }
+        if (config.provisioningPreferences !== undefined) { this._provisioningPreferences.internalValue = config.provisioningPreferences; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

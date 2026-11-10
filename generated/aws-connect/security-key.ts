@@ -83,8 +83,8 @@ export class CcSecurityKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityKeyProps) {
-        this._instanceId = config.instanceId;
-        this._key = config.key;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.key !== undefined) { this._key = config.key; }
     }
 
     /** @internal */

@@ -77,7 +77,7 @@ export class CcReceiptRuleSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReceiptRuleSetProps = {}) {
-        this._ruleSetName = config.ruleSetName;
+        if (config.ruleSetName !== undefined) { this._ruleSetName = config.ruleSetName; }
     }
 
     /** @internal */

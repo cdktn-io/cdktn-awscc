@@ -96,11 +96,11 @@ export class CcThingGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThingGroupProps = {}) {
-        this._parentGroupName = config.parentGroupName;
-        this._queryString = config.queryString;
-        this._tags.internalValue = config.tags;
-        this._thingGroupName = config.thingGroupName;
-        this._thingGroupProperties.internalValue = config.thingGroupProperties;
+        if (config.parentGroupName !== undefined) { this._parentGroupName = config.parentGroupName; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thingGroupName !== undefined) { this._thingGroupName = config.thingGroupName; }
+        if (config.thingGroupProperties !== undefined) { this._thingGroupProperties.internalValue = config.thingGroupProperties; }
     }
 
     /** @internal */

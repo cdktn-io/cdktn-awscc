@@ -96,10 +96,10 @@ export class CcTransitGatewayPolicyTableEntry extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayPolicyTableEntryProps) {
-        this._policyRule.internalValue = config.policyRule;
-        this._policyRuleNumber = config.policyRuleNumber;
-        this._targetRouteTableId = config.targetRouteTableId;
-        this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId;
+        if (config.policyRule !== undefined) { this._policyRule.internalValue = config.policyRule; }
+        if (config.policyRuleNumber !== undefined) { this._policyRuleNumber = config.policyRuleNumber; }
+        if (config.targetRouteTableId !== undefined) { this._targetRouteTableId = config.targetRouteTableId; }
+        if (config.transitGatewayPolicyTableId !== undefined) { this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId; }
     }
 
     /** @internal */

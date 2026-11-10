@@ -119,14 +119,14 @@ export class CcLifecycleHook extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLifecycleHookProps) {
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._defaultResult = config.defaultResult;
-        this._heartbeatTimeout = config.heartbeatTimeout;
-        this._lifecycleHookName = config.lifecycleHookName;
-        this._lifecycleTransition = config.lifecycleTransition;
-        this._notificationMetadata = config.notificationMetadata;
-        this._notificationTargetArn = config.notificationTargetArn;
-        this._roleArn = config.roleArn;
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.defaultResult !== undefined) { this._defaultResult = config.defaultResult; }
+        if (config.heartbeatTimeout !== undefined) { this._heartbeatTimeout = config.heartbeatTimeout; }
+        if (config.lifecycleHookName !== undefined) { this._lifecycleHookName = config.lifecycleHookName; }
+        if (config.lifecycleTransition !== undefined) { this._lifecycleTransition = config.lifecycleTransition; }
+        if (config.notificationMetadata !== undefined) { this._notificationMetadata = config.notificationMetadata; }
+        if (config.notificationTargetArn !== undefined) { this._notificationTargetArn = config.notificationTargetArn; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

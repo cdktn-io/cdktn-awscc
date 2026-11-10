@@ -102,11 +102,11 @@ export class CcAccount extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountProps) {
-        this._accountName = config.accountName;
-        this._email = config.email;
-        this._parentIds = config.parentIds;
-        this._roleName = config.roleName;
-        this._tags.internalValue = config.tags;
+        if (config.accountName !== undefined) { this._accountName = config.accountName; }
+        if (config.email !== undefined) { this._email = config.email; }
+        if (config.parentIds !== undefined) { this._parentIds = config.parentIds; }
+        if (config.roleName !== undefined) { this._roleName = config.roleName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

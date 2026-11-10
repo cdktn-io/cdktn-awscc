@@ -175,18 +175,18 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps = {}) {
-        this._autoScaling.internalValue = config.autoScaling;
-        this._clusterName = config.clusterName;
-        this._clusterRole = config.clusterRole;
-        this._instanceGroups.internalValue = config.instanceGroups;
-        this._nodeProvisioningMode = config.nodeProvisioningMode;
-        this._nodeRecovery = config.nodeRecovery;
-        this._orchestrator.internalValue = config.orchestrator;
-        this._restrictedInstanceGroups.internalValue = config.restrictedInstanceGroups;
-        this._restrictedInstanceGroupsConfig.internalValue = config.restrictedInstanceGroupsConfig;
-        this._tags.internalValue = config.tags;
-        this._tieredStorageConfig.internalValue = config.tieredStorageConfig;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.autoScaling !== undefined) { this._autoScaling.internalValue = config.autoScaling; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.clusterRole !== undefined) { this._clusterRole = config.clusterRole; }
+        if (config.instanceGroups !== undefined) { this._instanceGroups.internalValue = config.instanceGroups; }
+        if (config.nodeProvisioningMode !== undefined) { this._nodeProvisioningMode = config.nodeProvisioningMode; }
+        if (config.nodeRecovery !== undefined) { this._nodeRecovery = config.nodeRecovery; }
+        if (config.orchestrator !== undefined) { this._orchestrator.internalValue = config.orchestrator; }
+        if (config.restrictedInstanceGroups !== undefined) { this._restrictedInstanceGroups.internalValue = config.restrictedInstanceGroups; }
+        if (config.restrictedInstanceGroupsConfig !== undefined) { this._restrictedInstanceGroupsConfig.internalValue = config.restrictedInstanceGroupsConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tieredStorageConfig !== undefined) { this._tieredStorageConfig.internalValue = config.tieredStorageConfig; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

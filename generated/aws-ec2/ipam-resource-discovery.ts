@@ -96,10 +96,10 @@ export class CcIPAMResourceDiscovery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMResourceDiscoveryProps = {}) {
-        this._description = config.description;
-        this._operatingRegions.internalValue = config.operatingRegions;
-        this._organizationalUnitExclusions.internalValue = config.organizationalUnitExclusions;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.operatingRegions !== undefined) { this._operatingRegions.internalValue = config.operatingRegions; }
+        if (config.organizationalUnitExclusions !== undefined) { this._organizationalUnitExclusions.internalValue = config.organizationalUnitExclusions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

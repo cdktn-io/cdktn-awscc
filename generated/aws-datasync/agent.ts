@@ -108,12 +108,12 @@ export class CcAgent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentProps = {}) {
-        this._activationKey = config.activationKey;
-        this._agentName = config.agentName;
-        this._securityGroupArns = config.securityGroupArns;
-        this._subnetArns = config.subnetArns;
-        this._tags.internalValue = config.tags;
-        this._vpcEndpointId = config.vpcEndpointId;
+        if (config.activationKey !== undefined) { this._activationKey = config.activationKey; }
+        if (config.agentName !== undefined) { this._agentName = config.agentName; }
+        if (config.securityGroupArns !== undefined) { this._securityGroupArns = config.securityGroupArns; }
+        if (config.subnetArns !== undefined) { this._subnetArns = config.subnetArns; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
     }
 
     /** @internal */

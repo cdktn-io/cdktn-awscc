@@ -294,31 +294,31 @@ export class CcBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBucketProps = {}) {
-        this._abacStatus = config.abacStatus;
-        this._accelerateConfiguration.internalValue = config.accelerateConfiguration;
-        this._accessControl = config.accessControl;
-        this._analyticsConfigurations.internalValue = config.analyticsConfigurations;
-        this._bucketEncryption.internalValue = config.bucketEncryption;
-        this._bucketName = config.bucketName;
-        this._bucketNamePrefix = config.bucketNamePrefix;
-        this._bucketNamespace = config.bucketNamespace;
-        this._corsConfiguration.internalValue = config.corsConfiguration;
-        this._intelligentTieringConfigurations.internalValue = config.intelligentTieringConfigurations;
-        this._inventoryConfigurations.internalValue = config.inventoryConfigurations;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._metadataConfiguration.internalValue = config.metadataConfiguration;
-        this._metadataTableConfiguration.internalValue = config.metadataTableConfiguration;
-        this._metricsConfigurations.internalValue = config.metricsConfigurations;
-        this._notificationConfiguration.internalValue = config.notificationConfiguration;
-        this._objectLockConfiguration.internalValue = config.objectLockConfiguration;
-        this._objectLockEnabled = config.objectLockEnabled;
-        this._ownershipControls.internalValue = config.ownershipControls;
-        this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration;
-        this._replicationConfiguration.internalValue = config.replicationConfiguration;
-        this._tags.internalValue = config.tags;
-        this._versioningConfiguration.internalValue = config.versioningConfiguration;
-        this._websiteConfiguration.internalValue = config.websiteConfiguration;
+        if (config.abacStatus !== undefined) { this._abacStatus = config.abacStatus; }
+        if (config.accelerateConfiguration !== undefined) { this._accelerateConfiguration.internalValue = config.accelerateConfiguration; }
+        if (config.accessControl !== undefined) { this._accessControl = config.accessControl; }
+        if (config.analyticsConfigurations !== undefined) { this._analyticsConfigurations.internalValue = config.analyticsConfigurations; }
+        if (config.bucketEncryption !== undefined) { this._bucketEncryption.internalValue = config.bucketEncryption; }
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.bucketNamePrefix !== undefined) { this._bucketNamePrefix = config.bucketNamePrefix; }
+        if (config.bucketNamespace !== undefined) { this._bucketNamespace = config.bucketNamespace; }
+        if (config.corsConfiguration !== undefined) { this._corsConfiguration.internalValue = config.corsConfiguration; }
+        if (config.intelligentTieringConfigurations !== undefined) { this._intelligentTieringConfigurations.internalValue = config.intelligentTieringConfigurations; }
+        if (config.inventoryConfigurations !== undefined) { this._inventoryConfigurations.internalValue = config.inventoryConfigurations; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.metadataConfiguration !== undefined) { this._metadataConfiguration.internalValue = config.metadataConfiguration; }
+        if (config.metadataTableConfiguration !== undefined) { this._metadataTableConfiguration.internalValue = config.metadataTableConfiguration; }
+        if (config.metricsConfigurations !== undefined) { this._metricsConfigurations.internalValue = config.metricsConfigurations; }
+        if (config.notificationConfiguration !== undefined) { this._notificationConfiguration.internalValue = config.notificationConfiguration; }
+        if (config.objectLockConfiguration !== undefined) { this._objectLockConfiguration.internalValue = config.objectLockConfiguration; }
+        if (config.objectLockEnabled !== undefined) { this._objectLockEnabled = config.objectLockEnabled; }
+        if (config.ownershipControls !== undefined) { this._ownershipControls.internalValue = config.ownershipControls; }
+        if (config.publicAccessBlockConfiguration !== undefined) { this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration; }
+        if (config.replicationConfiguration !== undefined) { this._replicationConfiguration.internalValue = config.replicationConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.versioningConfiguration !== undefined) { this._versioningConfiguration.internalValue = config.versioningConfiguration; }
+        if (config.websiteConfiguration !== undefined) { this._websiteConfiguration.internalValue = config.websiteConfiguration; }
     }
 
     /** @internal */

@@ -111,14 +111,14 @@ export class CcAPIKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAPIKeyProps) {
-        this._description = config.description;
-        this._expireTime = config.expireTime;
-        this._forceDelete = config.forceDelete;
-        this._forceUpdate = config.forceUpdate;
-        this._keyName = config.keyName;
-        this._noExpiry = config.noExpiry;
-        this._restrictions.internalValue = config.restrictions;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.expireTime !== undefined) { this._expireTime = config.expireTime; }
+        if (config.forceDelete !== undefined) { this._forceDelete = config.forceDelete; }
+        if (config.forceUpdate !== undefined) { this._forceUpdate = config.forceUpdate; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.noExpiry !== undefined) { this._noExpiry = config.noExpiry; }
+        if (config.restrictions !== undefined) { this._restrictions.internalValue = config.restrictions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

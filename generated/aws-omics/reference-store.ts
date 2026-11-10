@@ -94,10 +94,10 @@ export class CcReferenceStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReferenceStoreProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._sseConfig.internalValue = config.sseConfig;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sseConfig !== undefined) { this._sseConfig.internalValue = config.sseConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

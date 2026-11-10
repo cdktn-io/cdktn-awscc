@@ -164,25 +164,25 @@ export class CcCampaign extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCampaignProps) {
-        this._action = config.action;
-        this._collectionScheme.internalValue = config.collectionScheme;
-        this._compression = config.compression;
-        this._dataDestinationConfigs.internalValue = config.dataDestinationConfigs;
-        this._dataExtraDimensions = config.dataExtraDimensions;
-        this._dataPartitions.internalValue = config.dataPartitions;
-        this._description = config.description;
-        this._diagnosticsMode = config.diagnosticsMode;
-        this._expiryTime = config.expiryTime;
-        this._name = config.name;
-        this._postTriggerCollectionDuration = config.postTriggerCollectionDuration;
-        this._priority = config.priority;
-        this._signalCatalogArn = config.signalCatalogArn;
-        this._signalsToCollect.internalValue = config.signalsToCollect;
-        this._signalsToFetch.internalValue = config.signalsToFetch;
-        this._spoolingMode = config.spoolingMode;
-        this._startTime = config.startTime;
-        this._tags.internalValue = config.tags;
-        this._targetArn = config.targetArn;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.collectionScheme !== undefined) { this._collectionScheme.internalValue = config.collectionScheme; }
+        if (config.compression !== undefined) { this._compression = config.compression; }
+        if (config.dataDestinationConfigs !== undefined) { this._dataDestinationConfigs.internalValue = config.dataDestinationConfigs; }
+        if (config.dataExtraDimensions !== undefined) { this._dataExtraDimensions = config.dataExtraDimensions; }
+        if (config.dataPartitions !== undefined) { this._dataPartitions.internalValue = config.dataPartitions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.diagnosticsMode !== undefined) { this._diagnosticsMode = config.diagnosticsMode; }
+        if (config.expiryTime !== undefined) { this._expiryTime = config.expiryTime; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.postTriggerCollectionDuration !== undefined) { this._postTriggerCollectionDuration = config.postTriggerCollectionDuration; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.signalCatalogArn !== undefined) { this._signalCatalogArn = config.signalCatalogArn; }
+        if (config.signalsToCollect !== undefined) { this._signalsToCollect.internalValue = config.signalsToCollect; }
+        if (config.signalsToFetch !== undefined) { this._signalsToFetch.internalValue = config.signalsToFetch; }
+        if (config.spoolingMode !== undefined) { this._spoolingMode = config.spoolingMode; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetArn !== undefined) { this._targetArn = config.targetArn; }
     }
 
     /** @internal */

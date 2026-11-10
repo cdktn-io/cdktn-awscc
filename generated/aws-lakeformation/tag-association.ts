@@ -88,8 +88,8 @@ export class CcTagAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTagAssociationProps) {
-        this._lfTags.internalValue = config.lfTags;
-        this._resource.internalValue = config.resource;
+        if (config.lfTags !== undefined) { this._lfTags.internalValue = config.lfTags; }
+        if (config.resource !== undefined) { this._resource.internalValue = config.resource; }
     }
 
     /** @internal */

@@ -114,13 +114,13 @@ export class CcIPAM extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMProps = {}) {
-        this._defaultResourceDiscoveryOrganizationalUnitExclusions.internalValue = config.defaultResourceDiscoveryOrganizationalUnitExclusions;
-        this._description = config.description;
-        this._enablePrivateGua = config.enablePrivateGua;
-        this._meteredAccount = config.meteredAccount;
-        this._operatingRegions.internalValue = config.operatingRegions;
-        this._tags.internalValue = config.tags;
-        this._tier = config.tier;
+        if (config.defaultResourceDiscoveryOrganizationalUnitExclusions !== undefined) { this._defaultResourceDiscoveryOrganizationalUnitExclusions.internalValue = config.defaultResourceDiscoveryOrganizationalUnitExclusions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enablePrivateGua !== undefined) { this._enablePrivateGua = config.enablePrivateGua; }
+        if (config.meteredAccount !== undefined) { this._meteredAccount = config.meteredAccount; }
+        if (config.operatingRegions !== undefined) { this._operatingRegions.internalValue = config.operatingRegions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
     }
 
     /** @internal */

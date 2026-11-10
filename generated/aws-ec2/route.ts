@@ -168,22 +168,22 @@ export class CcRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteProps) {
-        this._carrierGatewayId = config.carrierGatewayId;
-        this._coreNetworkArn = config.coreNetworkArn;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationIpv6CidrBlock = config.destinationIpv6CidrBlock;
-        this._destinationPrefixListId = config.destinationPrefixListId;
-        this._egressOnlyInternetGatewayId = config.egressOnlyInternetGatewayId;
-        this._gatewayId = config.gatewayId;
-        this._instanceId = config.instanceId;
-        this._localGatewayId = config.localGatewayId;
-        this._natGatewayId = config.natGatewayId;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._odbNetworkArn = config.odbNetworkArn;
-        this._routeTableId = config.routeTableId;
-        this._transitGatewayId = config.transitGatewayId;
-        this._vpcEndpointId = config.vpcEndpointId;
-        this._vpcPeeringConnectionId = config.vpcPeeringConnectionId;
+        if (config.carrierGatewayId !== undefined) { this._carrierGatewayId = config.carrierGatewayId; }
+        if (config.coreNetworkArn !== undefined) { this._coreNetworkArn = config.coreNetworkArn; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationIpv6CidrBlock !== undefined) { this._destinationIpv6CidrBlock = config.destinationIpv6CidrBlock; }
+        if (config.destinationPrefixListId !== undefined) { this._destinationPrefixListId = config.destinationPrefixListId; }
+        if (config.egressOnlyInternetGatewayId !== undefined) { this._egressOnlyInternetGatewayId = config.egressOnlyInternetGatewayId; }
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.localGatewayId !== undefined) { this._localGatewayId = config.localGatewayId; }
+        if (config.natGatewayId !== undefined) { this._natGatewayId = config.natGatewayId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.odbNetworkArn !== undefined) { this._odbNetworkArn = config.odbNetworkArn; }
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
+        if (config.vpcPeeringConnectionId !== undefined) { this._vpcPeeringConnectionId = config.vpcPeeringConnectionId; }
     }
 
     /** @internal */

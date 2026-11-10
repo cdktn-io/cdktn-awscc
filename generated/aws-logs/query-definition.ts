@@ -102,11 +102,11 @@ export class CcQueryDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueryDefinitionProps) {
-        this._logGroupNames = config.logGroupNames;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._queryLanguage = config.queryLanguage;
-        this._queryString = config.queryString;
+        if (config.logGroupNames !== undefined) { this._logGroupNames = config.logGroupNames; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.queryLanguage !== undefined) { this._queryLanguage = config.queryLanguage; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
     }
 
     /** @internal */

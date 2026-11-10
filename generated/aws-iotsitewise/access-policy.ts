@@ -93,9 +93,9 @@ export class CcAccessPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPolicyProps) {
-        this._accessPolicyIdentity.internalValue = config.accessPolicyIdentity;
-        this._accessPolicyPermission = config.accessPolicyPermission;
-        this._accessPolicyResource.internalValue = config.accessPolicyResource;
+        if (config.accessPolicyIdentity !== undefined) { this._accessPolicyIdentity.internalValue = config.accessPolicyIdentity; }
+        if (config.accessPolicyPermission !== undefined) { this._accessPolicyPermission = config.accessPolicyPermission; }
+        if (config.accessPolicyResource !== undefined) { this._accessPolicyResource.internalValue = config.accessPolicyResource; }
     }
 
     /** @internal */

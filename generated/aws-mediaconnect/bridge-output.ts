@@ -90,9 +90,9 @@ export class CcBridgeOutput extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBridgeOutputProps) {
-        this._bridgeArn = config.bridgeArn;
-        this._name = config.name;
-        this._networkOutput.internalValue = config.networkOutput;
+        if (config.bridgeArn !== undefined) { this._bridgeArn = config.bridgeArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkOutput !== undefined) { this._networkOutput.internalValue = config.networkOutput; }
     }
 
     /** @internal */

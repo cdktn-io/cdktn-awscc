@@ -80,7 +80,7 @@ export class CcResourceCollection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceCollectionProps) {
-        this._resourceCollectionFilter.internalValue = config.resourceCollectionFilter;
+        if (config.resourceCollectionFilter !== undefined) { this._resourceCollectionFilter.internalValue = config.resourceCollectionFilter; }
     }
 
     /** @internal */

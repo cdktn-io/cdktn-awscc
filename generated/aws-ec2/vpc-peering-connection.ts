@@ -112,13 +112,13 @@ export class CcVPCPeeringConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCPeeringConnectionProps) {
-        this._assumeRoleRegion = config.assumeRoleRegion;
-        this._peerOwnerId = config.peerOwnerId;
-        this._peerRegion = config.peerRegion;
-        this._peerRoleArn = config.peerRoleArn;
-        this._peerVpcId = config.peerVpcId;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.assumeRoleRegion !== undefined) { this._assumeRoleRegion = config.assumeRoleRegion; }
+        if (config.peerOwnerId !== undefined) { this._peerOwnerId = config.peerOwnerId; }
+        if (config.peerRegion !== undefined) { this._peerRegion = config.peerRegion; }
+        if (config.peerRoleArn !== undefined) { this._peerRoleArn = config.peerRoleArn; }
+        if (config.peerVpcId !== undefined) { this._peerVpcId = config.peerVpcId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

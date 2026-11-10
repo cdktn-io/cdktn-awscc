@@ -114,13 +114,13 @@ export class CcCustomVerificationEmailTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomVerificationEmailTemplateProps) {
-        this._failureRedirectionUrl = config.failureRedirectionUrl;
-        this._fromEmailAddress = config.fromEmailAddress;
-        this._successRedirectionUrl = config.successRedirectionUrl;
-        this._tags.internalValue = config.tags;
-        this._templateContent = config.templateContent;
-        this._templateName = config.templateName;
-        this._templateSubject = config.templateSubject;
+        if (config.failureRedirectionUrl !== undefined) { this._failureRedirectionUrl = config.failureRedirectionUrl; }
+        if (config.fromEmailAddress !== undefined) { this._fromEmailAddress = config.fromEmailAddress; }
+        if (config.successRedirectionUrl !== undefined) { this._successRedirectionUrl = config.successRedirectionUrl; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateContent !== undefined) { this._templateContent = config.templateContent; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
+        if (config.templateSubject !== undefined) { this._templateSubject = config.templateSubject; }
     }
 
     /** @internal */

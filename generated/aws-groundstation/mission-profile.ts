@@ -128,16 +128,16 @@ export class CcMissionProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMissionProfileProps) {
-        this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds;
-        this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds;
-        this._dataflowEdges.internalValue = config.dataflowEdges;
-        this._minimumViableContactDurationSeconds = config.minimumViableContactDurationSeconds;
-        this._name = config.name;
-        this._streamsKmsKey.internalValue = config.streamsKmsKey;
-        this._streamsKmsRole = config.streamsKmsRole;
-        this._tags.internalValue = config.tags;
-        this._telemetrySinkConfigArn = config.telemetrySinkConfigArn;
-        this._trackingConfigArn = config.trackingConfigArn;
+        if (config.contactPostPassDurationSeconds !== undefined) { this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds; }
+        if (config.contactPrePassDurationSeconds !== undefined) { this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds; }
+        if (config.dataflowEdges !== undefined) { this._dataflowEdges.internalValue = config.dataflowEdges; }
+        if (config.minimumViableContactDurationSeconds !== undefined) { this._minimumViableContactDurationSeconds = config.minimumViableContactDurationSeconds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.streamsKmsKey !== undefined) { this._streamsKmsKey.internalValue = config.streamsKmsKey; }
+        if (config.streamsKmsRole !== undefined) { this._streamsKmsRole = config.streamsKmsRole; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.telemetrySinkConfigArn !== undefined) { this._telemetrySinkConfigArn = config.telemetrySinkConfigArn; }
+        if (config.trackingConfigArn !== undefined) { this._trackingConfigArn = config.trackingConfigArn; }
     }
 
     /** @internal */

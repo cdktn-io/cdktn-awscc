@@ -102,11 +102,11 @@ export class CcCase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCaseProps) {
-        this._customerId = config.customerId;
-        this._domainId = config.domainId;
-        this._tags.internalValue = config.tags;
-        this._templateId = config.templateId;
-        this._title = config.title;
+        if (config.customerId !== undefined) { this._customerId = config.customerId; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateId !== undefined) { this._templateId = config.templateId; }
+        if (config.title !== undefined) { this._title = config.title; }
     }
 
     /** @internal */

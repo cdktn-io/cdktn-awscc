@@ -134,16 +134,16 @@ export class CcFeatureGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFeatureGroupProps) {
-        this._description = config.description;
-        this._eventTimeFeatureName = config.eventTimeFeatureName;
-        this._featureDefinitions.internalValue = config.featureDefinitions;
-        this._featureGroupName = config.featureGroupName;
-        this._offlineStoreConfig.internalValue = config.offlineStoreConfig;
-        this._onlineStoreConfig.internalValue = config.onlineStoreConfig;
-        this._recordIdentifierFeatureName = config.recordIdentifierFeatureName;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._throughputConfig.internalValue = config.throughputConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventTimeFeatureName !== undefined) { this._eventTimeFeatureName = config.eventTimeFeatureName; }
+        if (config.featureDefinitions !== undefined) { this._featureDefinitions.internalValue = config.featureDefinitions; }
+        if (config.featureGroupName !== undefined) { this._featureGroupName = config.featureGroupName; }
+        if (config.offlineStoreConfig !== undefined) { this._offlineStoreConfig.internalValue = config.offlineStoreConfig; }
+        if (config.onlineStoreConfig !== undefined) { this._onlineStoreConfig.internalValue = config.onlineStoreConfig; }
+        if (config.recordIdentifierFeatureName !== undefined) { this._recordIdentifierFeatureName = config.recordIdentifierFeatureName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.throughputConfig !== undefined) { this._throughputConfig.internalValue = config.throughputConfig; }
     }
 
     /** @internal */

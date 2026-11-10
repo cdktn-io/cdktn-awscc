@@ -108,14 +108,14 @@ export class CcKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyProps) {
-        this._deriveKeyUsage = config.deriveKeyUsage;
-        this._enabled = config.enabled;
-        this._exportable = config.exportable;
-        this._keyAttributes.internalValue = config.keyAttributes;
-        this._keyCheckValueAlgorithm = config.keyCheckValueAlgorithm;
-        this._policy = config.policy;
-        this._replicationRegions = config.replicationRegions;
-        this._tags.internalValue = config.tags;
+        if (config.deriveKeyUsage !== undefined) { this._deriveKeyUsage = config.deriveKeyUsage; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.exportable !== undefined) { this._exportable = config.exportable; }
+        if (config.keyAttributes !== undefined) { this._keyAttributes.internalValue = config.keyAttributes; }
+        if (config.keyCheckValueAlgorithm !== undefined) { this._keyCheckValueAlgorithm = config.keyCheckValueAlgorithm; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.replicationRegions !== undefined) { this._replicationRegions = config.replicationRegions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

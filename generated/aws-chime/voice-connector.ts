@@ -102,11 +102,11 @@ export class CcVoiceConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVoiceConnectorProps) {
-        this._awsRegion = config.awsRegion;
-        this._name = config.name;
-        this._networkType = config.networkType;
-        this._requireEncryption = config.requireEncryption;
-        this._tags.internalValue = config.tags;
+        if (config.awsRegion !== undefined) { this._awsRegion = config.awsRegion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.requireEncryption !== undefined) { this._requireEncryption = config.requireEncryption; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

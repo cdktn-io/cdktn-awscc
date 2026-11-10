@@ -83,8 +83,8 @@ export class CcRouteServerPropagation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteServerPropagationProps) {
-        this._routeServerId = config.routeServerId;
-        this._routeTableId = config.routeTableId;
+        if (config.routeServerId !== undefined) { this._routeServerId = config.routeServerId; }
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
     }
 
     /** @internal */

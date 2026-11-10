@@ -104,11 +104,11 @@ export class CcConnectionFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionFunctionProps) {
-        this._autoPublish = config.autoPublish;
-        this._connectionFunctionCode = config.connectionFunctionCode;
-        this._connectionFunctionConfig.internalValue = config.connectionFunctionConfig;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.autoPublish !== undefined) { this._autoPublish = config.autoPublish; }
+        if (config.connectionFunctionCode !== undefined) { this._connectionFunctionCode = config.connectionFunctionCode; }
+        if (config.connectionFunctionConfig !== undefined) { this._connectionFunctionConfig.internalValue = config.connectionFunctionConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

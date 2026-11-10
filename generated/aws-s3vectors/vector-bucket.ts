@@ -91,9 +91,9 @@ export class CcVectorBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVectorBucketProps = {}) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._tags.internalValue = config.tags;
-        this._vectorBucketName = config.vectorBucketName;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vectorBucketName !== undefined) { this._vectorBucketName = config.vectorBucketName; }
     }
 
     /** @internal */

@@ -90,9 +90,9 @@ export class CcControlPanel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcControlPanelProps) {
-        this._clusterArn = config.clusterArn;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

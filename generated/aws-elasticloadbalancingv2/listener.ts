@@ -146,16 +146,16 @@ export class CcListener extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcListenerProps) {
-        this._alpnPolicy = config.alpnPolicy;
-        this._certificates.internalValue = config.certificates;
-        this._defaultActions.internalValue = config.defaultActions;
-        this._listenerAttributes.internalValue = config.listenerAttributes;
-        this._loadBalancerArn = config.loadBalancerArn;
-        this._mutualAuthentication.internalValue = config.mutualAuthentication;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._sslPolicy = config.sslPolicy;
-        this._tags.internalValue = config.tags;
+        if (config.alpnPolicy !== undefined) { this._alpnPolicy = config.alpnPolicy; }
+        if (config.certificates !== undefined) { this._certificates.internalValue = config.certificates; }
+        if (config.defaultActions !== undefined) { this._defaultActions.internalValue = config.defaultActions; }
+        if (config.listenerAttributes !== undefined) { this._listenerAttributes.internalValue = config.listenerAttributes; }
+        if (config.loadBalancerArn !== undefined) { this._loadBalancerArn = config.loadBalancerArn; }
+        if (config.mutualAuthentication !== undefined) { this._mutualAuthentication.internalValue = config.mutualAuthentication; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.sslPolicy !== undefined) { this._sslPolicy = config.sslPolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

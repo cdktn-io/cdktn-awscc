@@ -98,10 +98,10 @@ export class CcIntegrationResourceProperty extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationResourcePropertyProps) {
-        this._resourceArn = config.resourceArn;
-        this._sourceProcessingProperties.internalValue = config.sourceProcessingProperties;
-        this._tags.internalValue = config.tags;
-        this._targetProcessingProperties.internalValue = config.targetProcessingProperties;
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.sourceProcessingProperties !== undefined) { this._sourceProcessingProperties.internalValue = config.sourceProcessingProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetProcessingProperties !== undefined) { this._targetProcessingProperties.internalValue = config.targetProcessingProperties; }
     }
 
     /** @internal */

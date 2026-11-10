@@ -95,10 +95,10 @@ export class CcSourceCredential extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSourceCredentialProps) {
-        this._authType = config.authType;
-        this._serverType = config.serverType;
-        this._token = config.token;
-        this._username = config.username;
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.serverType !== undefined) { this._serverType = config.serverType; }
+        if (config.token !== undefined) { this._token = config.token; }
+        if (config.username !== undefined) { this._username = config.username; }
     }
 
     /** @internal */

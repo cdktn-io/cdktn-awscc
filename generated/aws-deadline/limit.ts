@@ -91,11 +91,11 @@ export class CcLimit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLimitProps) {
-        this._amountRequirementName = config.amountRequirementName;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._maxCount = config.maxCount;
+        if (config.amountRequirementName !== undefined) { this._amountRequirementName = config.amountRequirementName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.maxCount !== undefined) { this._maxCount = config.maxCount; }
     }
 
     /** @internal */

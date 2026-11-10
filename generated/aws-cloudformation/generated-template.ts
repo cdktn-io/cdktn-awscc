@@ -84,8 +84,8 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGeneratedTemplateProps) {
-        this._generatedTemplateName = config.generatedTemplateName;
-        this._templateConfiguration.internalValue = config.templateConfiguration;
+        if (config.generatedTemplateName !== undefined) { this._generatedTemplateName = config.generatedTemplateName; }
+        if (config.templateConfiguration !== undefined) { this._templateConfiguration.internalValue = config.templateConfiguration; }
     }
 
     /** @internal */

@@ -88,9 +88,9 @@ export class CcAccessGrantsLocation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessGrantsLocationProps) {
-        this._iamRoleArn = config.iamRoleArn;
-        this._locationScope = config.locationScope;
-        this._tags.internalValue = config.tags;
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.locationScope !== undefined) { this._locationScope = config.locationScope; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

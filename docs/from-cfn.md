@@ -75,15 +75,24 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
   IResolvable; a string concatenating tokens there is an error.
 - Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `Fn.jsonencode` when the
   value contains tokens, else `JSON.stringify`. Literal `${` and `%{` in plain string leaves and in statically encoded JSON are escaped
-  (`$${`, `%%{`) so Terraform does not interpolate them; `options.escapeInterpolation: false` turns that off, and a
-  custom `encodeJson` owns its own escaping. Strings holding tokens are left as they are.
+  (`$${`, `%%{`) so Terraform does not interpolate them; in a string that mixes tokens with literals only the
+  literal parts are escaped (the parts are separated at the `${TfToken[...]}` markers). In a token-bearing JSON
+  document every literal string (containing `"`, `\`, a control character, `${` or `%{`) is wrapped in a
+  `RawLiteral`, which renders as an HCL-quoted string inside `Fn.jsonencode(...)`; cdktn core prints such literals raw
+  and unescaped there (the same class as the `Fn.rawString` defect). `options.escapeInterpolation: false` turns all
+  of that off, and a custom `encodeJson` owns its own escaping. Object keys are not wrapped.
+- `NaN` and `Infinity` in a number position are errors (they would render as `null`).
+- `_hydrateFromCfn` merges: the generated `_hydrate` assigns only the keys that are present, so values set earlier
+  through setters, or by an earlier hydrate, survive. A key present in both: the later write wins.
 - An encoded list token (`Token.asList`) in a list-of-struct position is reversed to the list's IResolvable. `null`
   list elements and non-decimal number strings (`"0x10"`, `"1e3"`) are errors.
 - Required-property checks are not duplicated: Terraform validates them.
 
 ## Size
 
-awscc 1.109.0, 1,722 classes: `generated/` goes from 87,897,312 to 89,701,979 bytes (+1,804,667, +2.05%). The
+awscc 1.109.0, 1,722 classes: the 2,322 tracked files of `generated/` go from 87,897,312 (2,321 files) to
+90,200,746 bytes (+2,303,434, +2.62%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
+0.5 MB of that). The figures below predate the guards. The
 tables themselves are 827 KB (0.94%); the rest is glue per class (the `_fromCfn`/`_hydrate`/`_hydrateFromCfn`
 members, one import) plus the 10.5 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
 name is what keeps it there: the first, naive format (explicit names, no sharing) was +3.5 MB (+4.0%).

@@ -96,10 +96,10 @@ export class CcDimension extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDimensionProps) {
-        this._name = config.name;
-        this._stringValues = config.stringValues;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stringValues !== undefined) { this._stringValues = config.stringValues; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

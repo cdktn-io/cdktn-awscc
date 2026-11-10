@@ -77,7 +77,7 @@ export class CcDNSSEC extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDNSSECProps) {
-        this._hostedZoneId = config.hostedZoneId;
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
     }
 
     /** @internal */

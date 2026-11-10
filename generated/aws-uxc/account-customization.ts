@@ -89,9 +89,9 @@ export class CcAccountCustomization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountCustomizationProps = {}) {
-        this._accountColor = config.accountColor;
-        this._visibleRegions = config.visibleRegions;
-        this._visibleServices = config.visibleServices;
+        if (config.accountColor !== undefined) { this._accountColor = config.accountColor; }
+        if (config.visibleRegions !== undefined) { this._visibleRegions = config.visibleRegions; }
+        if (config.visibleServices !== undefined) { this._visibleServices = config.visibleServices; }
     }
 
     /** @internal */

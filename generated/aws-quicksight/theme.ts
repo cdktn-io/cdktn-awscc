@@ -123,14 +123,14 @@ export class CcTheme extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThemeProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._baseThemeId = config.baseThemeId;
-        this._configuration.internalValue = config.configuration;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._tags.internalValue = config.tags;
-        this._themeId = config.themeId;
-        this._versionDescription = config.versionDescription;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.baseThemeId !== undefined) { this._baseThemeId = config.baseThemeId; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.themeId !== undefined) { this._themeId = config.themeId; }
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
     }
 
     /** @internal */

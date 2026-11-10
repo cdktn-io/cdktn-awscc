@@ -124,14 +124,14 @@ export class CcBudget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBudgetProps) {
-        this._actions.internalValue = config.actions;
-        this._approximateDollarLimit = config.approximateDollarLimit;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._schedule.internalValue = config.schedule;
-        this._tags.internalValue = config.tags;
-        this._usageTrackingResource.internalValue = config.usageTrackingResource;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.approximateDollarLimit !== undefined) { this._approximateDollarLimit = config.approximateDollarLimit; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.usageTrackingResource !== undefined) { this._usageTrackingResource.internalValue = config.usageTrackingResource; }
     }
 
     /** @internal */

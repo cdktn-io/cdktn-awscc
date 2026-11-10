@@ -129,14 +129,14 @@ export class CcVPC extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCProps = {}) {
-        this._cidrBlock = config.cidrBlock;
-        this._enableDnsHostnames = config.enableDnsHostnames;
-        this._enableDnsSupport = config.enableDnsSupport;
-        this._instanceTenancy = config.instanceTenancy;
-        this._ipv4IpamPoolId = config.ipv4IpamPoolId;
-        this._ipv4NetmaskLength = config.ipv4NetmaskLength;
-        this._tags.internalValue = config.tags;
-        this._vpcEncryptionControl.internalValue = config.vpcEncryptionControl;
+        if (config.cidrBlock !== undefined) { this._cidrBlock = config.cidrBlock; }
+        if (config.enableDnsHostnames !== undefined) { this._enableDnsHostnames = config.enableDnsHostnames; }
+        if (config.enableDnsSupport !== undefined) { this._enableDnsSupport = config.enableDnsSupport; }
+        if (config.instanceTenancy !== undefined) { this._instanceTenancy = config.instanceTenancy; }
+        if (config.ipv4IpamPoolId !== undefined) { this._ipv4IpamPoolId = config.ipv4IpamPoolId; }
+        if (config.ipv4NetmaskLength !== undefined) { this._ipv4NetmaskLength = config.ipv4NetmaskLength; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcEncryptionControl !== undefined) { this._vpcEncryptionControl.internalValue = config.vpcEncryptionControl; }
     }
 
     /** @internal */

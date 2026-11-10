@@ -89,9 +89,9 @@ export class CcResourceSpecificLogging extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceSpecificLoggingProps) {
-        this._logLevel = config.logLevel;
-        this._targetName = config.targetName;
-        this._targetType = config.targetType;
+        if (config.logLevel !== undefined) { this._logLevel = config.logLevel; }
+        if (config.targetName !== undefined) { this._targetName = config.targetName; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
     }
 
     /** @internal */

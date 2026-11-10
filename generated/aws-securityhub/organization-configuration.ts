@@ -89,9 +89,9 @@ export class CcOrganizationConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationConfigurationProps) {
-        this._autoEnable = config.autoEnable;
-        this._autoEnableStandards = config.autoEnableStandards;
-        this._configurationType = config.configurationType;
+        if (config.autoEnable !== undefined) { this._autoEnable = config.autoEnable; }
+        if (config.autoEnableStandards !== undefined) { this._autoEnableStandards = config.autoEnableStandards; }
+        if (config.configurationType !== undefined) { this._configurationType = config.configurationType; }
     }
 
     /** @internal */

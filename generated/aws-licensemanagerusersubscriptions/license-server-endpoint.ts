@@ -95,9 +95,9 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLicenseServerEndpointProps) {
-        this._identityProviderArn = config.identityProviderArn;
-        this._licenseServerSettings.internalValue = config.licenseServerSettings;
-        this._tags.internalValue = config.tags;
+        if (config.identityProviderArn !== undefined) { this._identityProviderArn = config.identityProviderArn; }
+        if (config.licenseServerSettings !== undefined) { this._licenseServerSettings.internalValue = config.licenseServerSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

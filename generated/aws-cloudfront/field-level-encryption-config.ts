@@ -99,10 +99,10 @@ export class CcFieldLevelEncryptionConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFieldLevelEncryptionConfigProps) {
-        this._callerReference = config.callerReference;
-        this._comment = config.comment;
-        this._contentTypeProfileConfig.internalValue = config.contentTypeProfileConfig;
-        this._queryArgProfileConfig.internalValue = config.queryArgProfileConfig;
+        if (config.callerReference !== undefined) { this._callerReference = config.callerReference; }
+        if (config.comment !== undefined) { this._comment = config.comment; }
+        if (config.contentTypeProfileConfig !== undefined) { this._contentTypeProfileConfig.internalValue = config.contentTypeProfileConfig; }
+        if (config.queryArgProfileConfig !== undefined) { this._queryArgProfileConfig.internalValue = config.queryArgProfileConfig; }
     }
 
     /** @internal */

@@ -83,9 +83,9 @@ export class CcApplicationEntitlementAssociation extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcApplicationEntitlementAssociationProps) {
-        this._applicationIdentifier = config.applicationIdentifier;
-        this._entitlementName = config.entitlementName;
-        this._stackName = config.stackName;
+        if (config.applicationIdentifier !== undefined) { this._applicationIdentifier = config.applicationIdentifier; }
+        if (config.entitlementName !== undefined) { this._entitlementName = config.entitlementName; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcSourceNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSourceNetworkProps) {
-        this._originAccountId = config.originAccountId;
-        this._originRegion = config.originRegion;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.originAccountId !== undefined) { this._originAccountId = config.originAccountId; }
+        if (config.originRegion !== undefined) { this._originRegion = config.originRegion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

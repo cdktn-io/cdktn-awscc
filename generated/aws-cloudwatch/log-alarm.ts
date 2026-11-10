@@ -179,23 +179,23 @@ export class CcLogAlarm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLogAlarmProps) {
-        this._actionConfiguration.internalValue = config.actionConfiguration;
-        this._actionLogLineCount = config.actionLogLineCount;
-        this._actionLogLineRoleArn = config.actionLogLineRoleArn;
-        this._actionsEnabled = config.actionsEnabled;
-        this._alarmActions = config.alarmActions;
-        this._alarmDescription = config.alarmDescription;
-        this._alarmName = config.alarmName;
-        this._comparisonOperator = config.comparisonOperator;
-        this._insufficientDataActions = config.insufficientDataActions;
-        this._okActions = config.okActions;
-        this._queryResultsToAlarm = config.queryResultsToAlarm;
-        this._queryResultsToEvaluate = config.queryResultsToEvaluate;
-        this._scheduledQueryConfiguration.internalValue = config.scheduledQueryConfiguration;
-        this._tags.internalValue = config.tags;
-        this._threshold = config.threshold;
-        this._treatMissingData = config.treatMissingData;
-        this._warmUpConfiguration.internalValue = config.warmUpConfiguration;
+        if (config.actionConfiguration !== undefined) { this._actionConfiguration.internalValue = config.actionConfiguration; }
+        if (config.actionLogLineCount !== undefined) { this._actionLogLineCount = config.actionLogLineCount; }
+        if (config.actionLogLineRoleArn !== undefined) { this._actionLogLineRoleArn = config.actionLogLineRoleArn; }
+        if (config.actionsEnabled !== undefined) { this._actionsEnabled = config.actionsEnabled; }
+        if (config.alarmActions !== undefined) { this._alarmActions = config.alarmActions; }
+        if (config.alarmDescription !== undefined) { this._alarmDescription = config.alarmDescription; }
+        if (config.alarmName !== undefined) { this._alarmName = config.alarmName; }
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.insufficientDataActions !== undefined) { this._insufficientDataActions = config.insufficientDataActions; }
+        if (config.okActions !== undefined) { this._okActions = config.okActions; }
+        if (config.queryResultsToAlarm !== undefined) { this._queryResultsToAlarm = config.queryResultsToAlarm; }
+        if (config.queryResultsToEvaluate !== undefined) { this._queryResultsToEvaluate = config.queryResultsToEvaluate; }
+        if (config.scheduledQueryConfiguration !== undefined) { this._scheduledQueryConfiguration.internalValue = config.scheduledQueryConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
+        if (config.warmUpConfiguration !== undefined) { this._warmUpConfiguration.internalValue = config.warmUpConfiguration; }
     }
 
     /** @internal */

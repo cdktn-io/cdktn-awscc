@@ -163,20 +163,20 @@ export class CcVPCEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCEndpointProps) {
-        this._dnsOptions.internalValue = config.dnsOptions;
-        this._ipAddressType = config.ipAddressType;
-        this._policyDocument = config.policyDocument;
-        this._privateDnsEnabled = config.privateDnsEnabled;
-        this._resourceConfigurationArn = config.resourceConfigurationArn;
-        this._routeTableIds = config.routeTableIds;
-        this._securityGroupIds = config.securityGroupIds;
-        this._serviceName = config.serviceName;
-        this._serviceNetworkArn = config.serviceNetworkArn;
-        this._serviceRegion = config.serviceRegion;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._vpcEndpointType = config.vpcEndpointType;
-        this._vpcId = config.vpcId;
+        if (config.dnsOptions !== undefined) { this._dnsOptions.internalValue = config.dnsOptions; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.privateDnsEnabled !== undefined) { this._privateDnsEnabled = config.privateDnsEnabled; }
+        if (config.resourceConfigurationArn !== undefined) { this._resourceConfigurationArn = config.resourceConfigurationArn; }
+        if (config.routeTableIds !== undefined) { this._routeTableIds = config.routeTableIds; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.serviceName !== undefined) { this._serviceName = config.serviceName; }
+        if (config.serviceNetworkArn !== undefined) { this._serviceNetworkArn = config.serviceNetworkArn; }
+        if (config.serviceRegion !== undefined) { this._serviceRegion = config.serviceRegion; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcEndpointType !== undefined) { this._vpcEndpointType = config.vpcEndpointType; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

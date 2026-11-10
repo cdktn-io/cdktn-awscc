@@ -83,8 +83,8 @@ export class CcPublisher extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublisherProps) {
-        this._acceptTermsAndConditions = config.acceptTermsAndConditions;
-        this._connectionArn = config.connectionArn;
+        if (config.acceptTermsAndConditions !== undefined) { this._acceptTermsAndConditions = config.acceptTermsAndConditions; }
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcPerfReports extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPerfReportsProps) {
-        this._endTime = config.endTime;
-        this._identifier = config.identifier;
-        this._serviceType = config.serviceType;
-        this._startTime = config.startTime;
-        this._tags.internalValue = config.tags;
+        if (config.endTime !== undefined) { this._endTime = config.endTime; }
+        if (config.identifier !== undefined) { this._identifier = config.identifier; }
+        if (config.serviceType !== undefined) { this._serviceType = config.serviceType; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

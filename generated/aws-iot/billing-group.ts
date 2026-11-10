@@ -87,9 +87,9 @@ export class CcBillingGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBillingGroupProps = {}) {
-        this._billingGroupName = config.billingGroupName;
-        this._billingGroupProperties.internalValue = config.billingGroupProperties;
-        this._tags.internalValue = config.tags;
+        if (config.billingGroupName !== undefined) { this._billingGroupName = config.billingGroupName; }
+        if (config.billingGroupProperties !== undefined) { this._billingGroupProperties.internalValue = config.billingGroupProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

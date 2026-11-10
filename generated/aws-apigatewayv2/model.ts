@@ -101,11 +101,11 @@ export class CcModel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelProps) {
-        this._apiId = config.apiId;
-        this._contentType = config.contentType;
-        this._description = config.description;
-        this._name = config.name;
-        this._schema = config.schema;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.contentType !== undefined) { this._contentType = config.contentType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schema !== undefined) { this._schema = config.schema; }
     }
 
     /** @internal */

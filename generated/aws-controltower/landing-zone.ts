@@ -88,10 +88,10 @@ export class CcLandingZone extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLandingZoneProps) {
-        this._manifest = config.manifest;
-        this._remediationTypes = config.remediationTypes;
-        this._tags.internalValue = config.tags;
-        this._version = config.version;
+        if (config.manifest !== undefined) { this._manifest = config.manifest; }
+        if (config.remediationTypes !== undefined) { this._remediationTypes = config.remediationTypes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

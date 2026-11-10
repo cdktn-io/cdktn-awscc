@@ -104,11 +104,11 @@ export class CcProtection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProtectionProps) {
-        this._applicationLayerAutomaticResponseConfiguration.internalValue = config.applicationLayerAutomaticResponseConfiguration;
-        this._healthCheckArns = config.healthCheckArns;
-        this._name = config.name;
-        this._resourceArn = config.resourceArn;
-        this._tags.internalValue = config.tags;
+        if (config.applicationLayerAutomaticResponseConfiguration !== undefined) { this._applicationLayerAutomaticResponseConfiguration.internalValue = config.applicationLayerAutomaticResponseConfiguration; }
+        if (config.healthCheckArns !== undefined) { this._healthCheckArns = config.healthCheckArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

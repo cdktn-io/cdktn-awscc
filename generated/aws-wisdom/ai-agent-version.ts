@@ -83,9 +83,9 @@ export class CcAIAgentVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIAgentVersionProps) {
-        this._aiAgentId = config.aiAgentId;
-        this._assistantId = config.assistantId;
-        this._modifiedTimeSeconds = config.modifiedTimeSeconds;
+        if (config.aiAgentId !== undefined) { this._aiAgentId = config.aiAgentId; }
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.modifiedTimeSeconds !== undefined) { this._modifiedTimeSeconds = config.modifiedTimeSeconds; }
     }
 
     /** @internal */

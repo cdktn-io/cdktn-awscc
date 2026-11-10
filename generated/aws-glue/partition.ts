@@ -103,10 +103,10 @@ export class CcPartition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPartitionProps) {
-        this._catalogId = config.catalogId;
-        this._databaseName = config.databaseName;
-        this._partitionInput.internalValue = config.partitionInput;
-        this._tableName = config.tableName;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.partitionInput !== undefined) { this._partitionInput.internalValue = config.partitionInput; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
     }
 
     /** @internal */

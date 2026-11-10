@@ -131,16 +131,16 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps = {}) {
-        this._authorized = config.authorized;
-        this._containerFormat = config.containerFormat;
-        this._insecureIngest = config.insecureIngest;
-        this._latencyMode = config.latencyMode;
-        this._multitrackInputConfiguration.internalValue = config.multitrackInputConfiguration;
-        this._name = config.name;
-        this._preset = config.preset;
-        this._recordingConfigurationArn = config.recordingConfigurationArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.authorized !== undefined) { this._authorized = config.authorized; }
+        if (config.containerFormat !== undefined) { this._containerFormat = config.containerFormat; }
+        if (config.insecureIngest !== undefined) { this._insecureIngest = config.insecureIngest; }
+        if (config.latencyMode !== undefined) { this._latencyMode = config.latencyMode; }
+        if (config.multitrackInputConfiguration !== undefined) { this._multitrackInputConfiguration.internalValue = config.multitrackInputConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.preset !== undefined) { this._preset = config.preset; }
+        if (config.recordingConfigurationArn !== undefined) { this._recordingConfigurationArn = config.recordingConfigurationArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

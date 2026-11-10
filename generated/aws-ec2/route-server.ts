@@ -102,11 +102,11 @@ export class CcRouteServer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteServerProps) {
-        this._amazonSideAsn = config.amazonSideAsn;
-        this._persistRoutes = config.persistRoutes;
-        this._persistRoutesDuration = config.persistRoutesDuration;
-        this._snsNotificationsEnabled = config.snsNotificationsEnabled;
-        this._tags.internalValue = config.tags;
+        if (config.amazonSideAsn !== undefined) { this._amazonSideAsn = config.amazonSideAsn; }
+        if (config.persistRoutes !== undefined) { this._persistRoutes = config.persistRoutes; }
+        if (config.persistRoutesDuration !== undefined) { this._persistRoutesDuration = config.persistRoutesDuration; }
+        if (config.snsNotificationsEnabled !== undefined) { this._snsNotificationsEnabled = config.snsNotificationsEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

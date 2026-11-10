@@ -180,20 +180,20 @@ export class CcRuntime extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuntimeProps) {
-        this._agentRuntimeArtifact.internalValue = config.agentRuntimeArtifact;
-        this._agentRuntimeName = config.agentRuntimeName;
-        this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
-        this._capacityProviderConfiguration.internalValue = config.capacityProviderConfiguration;
-        this._description = config.description;
-        this._environmentVariables = config.environmentVariables;
-        this._filesystemConfigurations.internalValue = config.filesystemConfigurations;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._platformVersion = config.platformVersion;
-        this._protocolConfiguration = config.protocolConfiguration;
-        this._requestHeaderConfiguration.internalValue = config.requestHeaderConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags = config.tags;
+        if (config.agentRuntimeArtifact !== undefined) { this._agentRuntimeArtifact.internalValue = config.agentRuntimeArtifact; }
+        if (config.agentRuntimeName !== undefined) { this._agentRuntimeName = config.agentRuntimeName; }
+        if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
+        if (config.capacityProviderConfiguration !== undefined) { this._capacityProviderConfiguration.internalValue = config.capacityProviderConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables = config.environmentVariables; }
+        if (config.filesystemConfigurations !== undefined) { this._filesystemConfigurations.internalValue = config.filesystemConfigurations; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.platformVersion !== undefined) { this._platformVersion = config.platformVersion; }
+        if (config.protocolConfiguration !== undefined) { this._protocolConfiguration = config.protocolConfiguration; }
+        if (config.requestHeaderConfiguration !== undefined) { this._requestHeaderConfiguration.internalValue = config.requestHeaderConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

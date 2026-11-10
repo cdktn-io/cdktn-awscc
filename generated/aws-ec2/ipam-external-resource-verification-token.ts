@@ -84,8 +84,8 @@ export class CcIpamExternalResourceVerificationToken extends cdktn.TerraformReso
 
     /** @internal */
     public _hydrate(config: CcIpamExternalResourceVerificationTokenProps) {
-        this._ipamId = config.ipamId;
-        this._tags.internalValue = config.tags;
+        if (config.ipamId !== undefined) { this._ipamId = config.ipamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

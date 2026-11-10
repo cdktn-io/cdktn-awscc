@@ -91,9 +91,9 @@ export class CcMultiRegionAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiRegionAccessPointProps) {
-        this._name = config.name;
-        this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration;
-        this._regions.internalValue = config.regions;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.publicAccessBlockConfiguration !== undefined) { this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration; }
+        if (config.regions !== undefined) { this._regions.internalValue = config.regions; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSiteToSiteVpnAttachmentProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._networkFunctionGroupName = config.networkFunctionGroupName;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._tags.internalValue = config.tags;
-        this._vpnConnectionArn = config.vpnConnectionArn;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.networkFunctionGroupName !== undefined) { this._networkFunctionGroupName = config.networkFunctionGroupName; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpnConnectionArn !== undefined) { this._vpnConnectionArn = config.vpnConnectionArn; }
     }
 
     /** @internal */

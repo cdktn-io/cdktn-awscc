@@ -95,10 +95,10 @@ export class CcAgentGoal extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentGoalProps) {
-        this._description = config.description;
-        this._pillars = config.pillars;
-        this._profileArn = config.profileArn;
-        this._title = config.title;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.pillars !== undefined) { this._pillars = config.pillars; }
+        if (config.profileArn !== undefined) { this._profileArn = config.profileArn; }
+        if (config.title !== undefined) { this._title = config.title; }
     }
 
     /** @internal */

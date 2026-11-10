@@ -83,9 +83,9 @@ export class CcAIGuardrailVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIGuardrailVersionProps) {
-        this._aiGuardrailId = config.aiGuardrailId;
-        this._assistantId = config.assistantId;
-        this._modifiedTimeSeconds = config.modifiedTimeSeconds;
+        if (config.aiGuardrailId !== undefined) { this._aiGuardrailId = config.aiGuardrailId; }
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.modifiedTimeSeconds !== undefined) { this._modifiedTimeSeconds = config.modifiedTimeSeconds; }
     }
 
     /** @internal */

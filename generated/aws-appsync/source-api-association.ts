@@ -96,10 +96,10 @@ export class CcSourceApiAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSourceApiAssociationProps = {}) {
-        this._description = config.description;
-        this._mergedApiIdentifier = config.mergedApiIdentifier;
-        this._sourceApiAssociationConfig.internalValue = config.sourceApiAssociationConfig;
-        this._sourceApiIdentifier = config.sourceApiIdentifier;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.mergedApiIdentifier !== undefined) { this._mergedApiIdentifier = config.mergedApiIdentifier; }
+        if (config.sourceApiAssociationConfig !== undefined) { this._sourceApiAssociationConfig.internalValue = config.sourceApiAssociationConfig; }
+        if (config.sourceApiIdentifier !== undefined) { this._sourceApiIdentifier = config.sourceApiIdentifier; }
     }
 
     /** @internal */

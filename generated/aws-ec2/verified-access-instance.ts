@@ -119,13 +119,13 @@ export class CcVerifiedAccessInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVerifiedAccessInstanceProps = {}) {
-        this._cidrEndpointsCustomSubDomain = config.cidrEndpointsCustomSubDomain;
-        this._description = config.description;
-        this._fipsEnabled = config.fipsEnabled;
-        this._loggingConfigurations.internalValue = config.loggingConfigurations;
-        this._tags.internalValue = config.tags;
-        this._verifiedAccessTrustProviderIds = config.verifiedAccessTrustProviderIds;
-        this._verifiedAccessTrustProviders.internalValue = config.verifiedAccessTrustProviders;
+        if (config.cidrEndpointsCustomSubDomain !== undefined) { this._cidrEndpointsCustomSubDomain = config.cidrEndpointsCustomSubDomain; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fipsEnabled !== undefined) { this._fipsEnabled = config.fipsEnabled; }
+        if (config.loggingConfigurations !== undefined) { this._loggingConfigurations.internalValue = config.loggingConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.verifiedAccessTrustProviderIds !== undefined) { this._verifiedAccessTrustProviderIds = config.verifiedAccessTrustProviderIds; }
+        if (config.verifiedAccessTrustProviders !== undefined) { this._verifiedAccessTrustProviders.internalValue = config.verifiedAccessTrustProviders; }
     }
 
     /** @internal */

@@ -89,9 +89,9 @@ export class CcServiceLinkedRole extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceLinkedRoleProps = {}) {
-        this._awsServiceName = config.awsServiceName;
-        this._customSuffix = config.customSuffix;
-        this._description = config.description;
+        if (config.awsServiceName !== undefined) { this._awsServiceName = config.awsServiceName; }
+        if (config.customSuffix !== undefined) { this._customSuffix = config.customSuffix; }
+        if (config.description !== undefined) { this._description = config.description; }
     }
 
     /** @internal */

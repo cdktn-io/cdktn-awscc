@@ -89,8 +89,8 @@ export class CcFindingAggregator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFindingAggregatorProps) {
-        this._regionLinkingMode = config.regionLinkingMode;
-        this._regions = config.regions;
+        if (config.regionLinkingMode !== undefined) { this._regionLinkingMode = config.regionLinkingMode; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
     }
 
     /** @internal */

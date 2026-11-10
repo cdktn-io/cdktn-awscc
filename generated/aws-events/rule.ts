@@ -149,15 +149,15 @@ export class CcRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleProps = {}) {
-        this._description = config.description;
-        this._eventBusName = config.eventBusName;
-        this._eventPattern = config.eventPattern;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._scheduleExpression = config.scheduleExpression;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._targets.internalValue = config.targets;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBusName !== undefined) { this._eventBusName = config.eventBusName; }
+        if (config.eventPattern !== undefined) { this._eventPattern = config.eventPattern; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.scheduleExpression !== undefined) { this._scheduleExpression = config.scheduleExpression; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
     }
 
     /** @internal */

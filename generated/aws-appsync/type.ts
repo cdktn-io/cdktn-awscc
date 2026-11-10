@@ -89,9 +89,9 @@ export class CcType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTypeProps) {
-        this._apiId = config.apiId;
-        this._definition = config.definition;
-        this._format = config.format;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.definition !== undefined) { this._definition = config.definition; }
+        if (config.format !== undefined) { this._format = config.format; }
     }
 
     /** @internal */

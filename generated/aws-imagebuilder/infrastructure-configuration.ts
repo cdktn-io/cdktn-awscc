@@ -171,22 +171,22 @@ export class CcInfrastructureConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInfrastructureConfigurationProps) {
-        this._description = config.description;
-        this._instanceMetadataOptions.internalValue = config.instanceMetadataOptions;
-        this._instanceProfileName = config.instanceProfileName;
-        this._instanceTypes = config.instanceTypes;
-        this._keyPair = config.keyPair;
-        this._logging.internalValue = config.logging;
-        this._name = config.name;
-        this._parentInstance.internalValue = config.parentInstance;
-        this._placement.internalValue = config.placement;
-        this._resourceTags = config.resourceTags;
-        this._securityGroupIds = config.securityGroupIds;
-        this._snsTopicArn = config.snsTopicArn;
-        this._subnetId = config.subnetId;
-        this._tags = config.tags;
-        this._terminateInstanceOnCompletion = config.terminateInstanceOnCompletion;
-        this._terminateInstanceOnFailure = config.terminateInstanceOnFailure;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceMetadataOptions !== undefined) { this._instanceMetadataOptions.internalValue = config.instanceMetadataOptions; }
+        if (config.instanceProfileName !== undefined) { this._instanceProfileName = config.instanceProfileName; }
+        if (config.instanceTypes !== undefined) { this._instanceTypes = config.instanceTypes; }
+        if (config.keyPair !== undefined) { this._keyPair = config.keyPair; }
+        if (config.logging !== undefined) { this._logging.internalValue = config.logging; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentInstance !== undefined) { this._parentInstance.internalValue = config.parentInstance; }
+        if (config.placement !== undefined) { this._placement.internalValue = config.placement; }
+        if (config.resourceTags !== undefined) { this._resourceTags = config.resourceTags; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.terminateInstanceOnCompletion !== undefined) { this._terminateInstanceOnCompletion = config.terminateInstanceOnCompletion; }
+        if (config.terminateInstanceOnFailure !== undefined) { this._terminateInstanceOnFailure = config.terminateInstanceOnFailure; }
     }
 
     /** @internal */

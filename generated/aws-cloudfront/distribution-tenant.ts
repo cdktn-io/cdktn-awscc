@@ -132,15 +132,15 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDistributionTenantProps) {
-        this._connectionGroupId = config.connectionGroupId;
-        this._customizations.internalValue = config.customizations;
-        this._distributionId = config.distributionId;
-        this._domains = config.domains;
-        this._enabled = config.enabled;
-        this._managedCertificateRequest.internalValue = config.managedCertificateRequest;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._tags.internalValue = config.tags;
+        if (config.connectionGroupId !== undefined) { this._connectionGroupId = config.connectionGroupId; }
+        if (config.customizations !== undefined) { this._customizations.internalValue = config.customizations; }
+        if (config.distributionId !== undefined) { this._distributionId = config.distributionId; }
+        if (config.domains !== undefined) { this._domains = config.domains; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.managedCertificateRequest !== undefined) { this._managedCertificateRequest.internalValue = config.managedCertificateRequest; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

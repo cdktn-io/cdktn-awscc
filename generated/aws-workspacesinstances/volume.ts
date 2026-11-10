@@ -127,15 +127,15 @@ export class CcVolume extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._encrypted = config.encrypted;
-        this._iops = config.iops;
-        this._kmsKeyId = config.kmsKeyId;
-        this._sizeInGb = config.sizeInGb;
-        this._snapshotId = config.snapshotId;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._throughput = config.throughput;
-        this._volumeType = config.volumeType;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.encrypted !== undefined) { this._encrypted = config.encrypted; }
+        if (config.iops !== undefined) { this._iops = config.iops; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.sizeInGb !== undefined) { this._sizeInGb = config.sizeInGb; }
+        if (config.snapshotId !== undefined) { this._snapshotId = config.snapshotId; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.throughput !== undefined) { this._throughput = config.throughput; }
+        if (config.volumeType !== undefined) { this._volumeType = config.volumeType; }
     }
 
     /** @internal */

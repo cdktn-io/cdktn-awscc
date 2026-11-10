@@ -85,8 +85,8 @@ export class CcUserHierarchyStructure extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserHierarchyStructureProps) {
-        this._instanceArn = config.instanceArn;
-        this._userHierarchyStructure.internalValue = config.userHierarchyStructure;
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.userHierarchyStructure !== undefined) { this._userHierarchyStructure.internalValue = config.userHierarchyStructure; }
     }
 
     /** @internal */

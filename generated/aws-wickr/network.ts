@@ -83,8 +83,8 @@ export class CcNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkProps) {
-        this._accessLevel = config.accessLevel;
-        this._networkName = config.networkName;
+        if (config.accessLevel !== undefined) { this._accessLevel = config.accessLevel; }
+        if (config.networkName !== undefined) { this._networkName = config.networkName; }
     }
 
     /** @internal */

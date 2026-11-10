@@ -107,12 +107,12 @@ export class CcProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectProps) {
-        this._datasetName = config.datasetName;
-        this._name = config.name;
-        this._recipeName = config.recipeName;
-        this._roleArn = config.roleArn;
-        this._sample.internalValue = config.sample;
-        this._tags.internalValue = config.tags;
+        if (config.datasetName !== undefined) { this._datasetName = config.datasetName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recipeName !== undefined) { this._recipeName = config.recipeName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.sample !== undefined) { this._sample.internalValue = config.sample; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

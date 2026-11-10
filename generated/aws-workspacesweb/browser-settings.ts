@@ -93,11 +93,11 @@ export class CcBrowserSettings extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBrowserSettingsProps = {}) {
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._browserPolicy = config.browserPolicy;
-        this._customerManagedKey = config.customerManagedKey;
-        this._tags.internalValue = config.tags;
-        this._webContentFilteringPolicy.internalValue = config.webContentFilteringPolicy;
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.browserPolicy !== undefined) { this._browserPolicy = config.browserPolicy; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.webContentFilteringPolicy !== undefined) { this._webContentFilteringPolicy.internalValue = config.webContentFilteringPolicy; }
     }
 
     /** @internal */

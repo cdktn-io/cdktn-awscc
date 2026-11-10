@@ -158,19 +158,19 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._apiId = config.apiId;
-        this._description = config.description;
-        this._dynamoDbConfig.internalValue = config.dynamoDbConfig;
-        this._elasticsearchConfig.internalValue = config.elasticsearchConfig;
-        this._eventBridgeConfig.internalValue = config.eventBridgeConfig;
-        this._httpConfig.internalValue = config.httpConfig;
-        this._lambdaConfig.internalValue = config.lambdaConfig;
-        this._metricsConfig = config.metricsConfig;
-        this._name = config.name;
-        this._openSearchServiceConfig.internalValue = config.openSearchServiceConfig;
-        this._relationalDatabaseConfig.internalValue = config.relationalDatabaseConfig;
-        this._serviceRoleArn = config.serviceRoleArn;
-        this._type = config.type;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dynamoDbConfig !== undefined) { this._dynamoDbConfig.internalValue = config.dynamoDbConfig; }
+        if (config.elasticsearchConfig !== undefined) { this._elasticsearchConfig.internalValue = config.elasticsearchConfig; }
+        if (config.eventBridgeConfig !== undefined) { this._eventBridgeConfig.internalValue = config.eventBridgeConfig; }
+        if (config.httpConfig !== undefined) { this._httpConfig.internalValue = config.httpConfig; }
+        if (config.lambdaConfig !== undefined) { this._lambdaConfig.internalValue = config.lambdaConfig; }
+        if (config.metricsConfig !== undefined) { this._metricsConfig = config.metricsConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.openSearchServiceConfig !== undefined) { this._openSearchServiceConfig.internalValue = config.openSearchServiceConfig; }
+        if (config.relationalDatabaseConfig !== undefined) { this._relationalDatabaseConfig.internalValue = config.relationalDatabaseConfig; }
+        if (config.serviceRoleArn !== undefined) { this._serviceRoleArn = config.serviceRoleArn; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

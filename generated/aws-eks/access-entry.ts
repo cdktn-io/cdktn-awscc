@@ -116,13 +116,13 @@ export class CcAccessEntry extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessEntryProps) {
-        this._accessPolicies.internalValue = config.accessPolicies;
-        this._clusterName = config.clusterName;
-        this._kubernetesGroups = config.kubernetesGroups;
-        this._principalArn = config.principalArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._username = config.username;
+        if (config.accessPolicies !== undefined) { this._accessPolicies.internalValue = config.accessPolicies; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.kubernetesGroups !== undefined) { this._kubernetesGroups = config.kubernetesGroups; }
+        if (config.principalArn !== undefined) { this._principalArn = config.principalArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.username !== undefined) { this._username = config.username; }
     }
 
     /** @internal */

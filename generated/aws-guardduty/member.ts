@@ -95,12 +95,12 @@ export class CcMember extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMemberProps) {
-        this._detectorId = config.detectorId;
-        this._disableEmailNotification = config.disableEmailNotification;
-        this._email = config.email;
-        this._memberId = config.memberId;
-        this._message = config.message;
-        this._status = config.status;
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.disableEmailNotification !== undefined) { this._disableEmailNotification = config.disableEmailNotification; }
+        if (config.email !== undefined) { this._email = config.email; }
+        if (config.memberId !== undefined) { this._memberId = config.memberId; }
+        if (config.message !== undefined) { this._message = config.message; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

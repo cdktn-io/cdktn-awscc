@@ -109,12 +109,12 @@ export class CcNetworkInterfaceAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkInterfaceAttachmentProps) {
-        this._deleteOnTermination = config.deleteOnTermination;
-        this._deviceIndex = config.deviceIndex;
-        this._enaQueueCount = config.enaQueueCount;
-        this._enaSrdSpecification.internalValue = config.enaSrdSpecification;
-        this._instanceId = config.instanceId;
-        this._networkInterfaceId = config.networkInterfaceId;
+        if (config.deleteOnTermination !== undefined) { this._deleteOnTermination = config.deleteOnTermination; }
+        if (config.deviceIndex !== undefined) { this._deviceIndex = config.deviceIndex; }
+        if (config.enaQueueCount !== undefined) { this._enaQueueCount = config.enaQueueCount; }
+        if (config.enaSrdSpecification !== undefined) { this._enaSrdSpecification.internalValue = config.enaSrdSpecification; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
     }
 
     /** @internal */

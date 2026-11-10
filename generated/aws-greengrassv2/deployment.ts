@@ -113,13 +113,13 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._components.internalValue = config.components;
-        this._deploymentName = config.deploymentName;
-        this._deploymentPolicies.internalValue = config.deploymentPolicies;
-        this._iotJobConfiguration.internalValue = config.iotJobConfiguration;
-        this._parentTargetArn = config.parentTargetArn;
-        this._tags = config.tags;
-        this._targetArn = config.targetArn;
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.deploymentName !== undefined) { this._deploymentName = config.deploymentName; }
+        if (config.deploymentPolicies !== undefined) { this._deploymentPolicies.internalValue = config.deploymentPolicies; }
+        if (config.iotJobConfiguration !== undefined) { this._iotJobConfiguration.internalValue = config.iotJobConfiguration; }
+        if (config.parentTargetArn !== undefined) { this._parentTargetArn = config.parentTargetArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetArn !== undefined) { this._targetArn = config.targetArn; }
     }
 
     /** @internal */

@@ -129,13 +129,13 @@ export class CcWorkGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkGroupProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._recursiveDeleteOption = config.recursiveDeleteOption;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._workGroupConfiguration.internalValue = config.workGroupConfiguration;
-        this._workGroupConfigurationUpdates.internalValue = config.workGroupConfigurationUpdates;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recursiveDeleteOption !== undefined) { this._recursiveDeleteOption = config.recursiveDeleteOption; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workGroupConfiguration !== undefined) { this._workGroupConfiguration.internalValue = config.workGroupConfiguration; }
+        if (config.workGroupConfigurationUpdates !== undefined) { this._workGroupConfigurationUpdates.internalValue = config.workGroupConfigurationUpdates; }
     }
 
     /** @internal */

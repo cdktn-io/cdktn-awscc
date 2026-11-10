@@ -141,17 +141,17 @@ export class CcGlobalReplicationGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGlobalReplicationGroupProps) {
-        this._automaticFailoverEnabled = config.automaticFailoverEnabled;
-        this._cacheNodeType = config.cacheNodeType;
-        this._cacheParameterGroupName = config.cacheParameterGroupName;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._globalNodeGroupCount = config.globalNodeGroupCount;
-        this._globalReplicationGroupDescription = config.globalReplicationGroupDescription;
-        this._globalReplicationGroupIdSuffix = config.globalReplicationGroupIdSuffix;
-        this._members.internalValue = config.members;
-        this._regionalConfigurations.internalValue = config.regionalConfigurations;
-        this._tags.internalValue = config.tags;
+        if (config.automaticFailoverEnabled !== undefined) { this._automaticFailoverEnabled = config.automaticFailoverEnabled; }
+        if (config.cacheNodeType !== undefined) { this._cacheNodeType = config.cacheNodeType; }
+        if (config.cacheParameterGroupName !== undefined) { this._cacheParameterGroupName = config.cacheParameterGroupName; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.globalNodeGroupCount !== undefined) { this._globalNodeGroupCount = config.globalNodeGroupCount; }
+        if (config.globalReplicationGroupDescription !== undefined) { this._globalReplicationGroupDescription = config.globalReplicationGroupDescription; }
+        if (config.globalReplicationGroupIdSuffix !== undefined) { this._globalReplicationGroupIdSuffix = config.globalReplicationGroupIdSuffix; }
+        if (config.members !== undefined) { this._members.internalValue = config.members; }
+        if (config.regionalConfigurations !== undefined) { this._regionalConfigurations.internalValue = config.regionalConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

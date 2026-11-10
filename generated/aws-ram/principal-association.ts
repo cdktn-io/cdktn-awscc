@@ -93,8 +93,8 @@ export class CcPrincipalAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrincipalAssociationProps) {
-        this._principal = config.principal;
-        this._resourceShareArn = config.resourceShareArn;
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.resourceShareArn !== undefined) { this._resourceShareArn = config.resourceShareArn; }
     }
 
     /** @internal */

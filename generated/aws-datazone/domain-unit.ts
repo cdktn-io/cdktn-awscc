@@ -95,10 +95,10 @@ export class CcDomainUnit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainUnitProps) {
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._name = config.name;
-        this._parentDomainUnitIdentifier = config.parentDomainUnitIdentifier;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentDomainUnitIdentifier !== undefined) { this._parentDomainUnitIdentifier = config.parentDomainUnitIdentifier; }
     }
 
     /** @internal */

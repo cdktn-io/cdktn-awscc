@@ -116,13 +116,13 @@ export class CcDataRepositoryAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataRepositoryAssociationProps) {
-        this._batchImportMetaDataOnCreate = config.batchImportMetaDataOnCreate;
-        this._dataRepositoryPath = config.dataRepositoryPath;
-        this._fileSystemId = config.fileSystemId;
-        this._fileSystemPath = config.fileSystemPath;
-        this._importedFileChunkSize = config.importedFileChunkSize;
-        this._s3.internalValue = config.s3;
-        this._tags.internalValue = config.tags;
+        if (config.batchImportMetaDataOnCreate !== undefined) { this._batchImportMetaDataOnCreate = config.batchImportMetaDataOnCreate; }
+        if (config.dataRepositoryPath !== undefined) { this._dataRepositoryPath = config.dataRepositoryPath; }
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.fileSystemPath !== undefined) { this._fileSystemPath = config.fileSystemPath; }
+        if (config.importedFileChunkSize !== undefined) { this._importedFileChunkSize = config.importedFileChunkSize; }
+        if (config.s3 !== undefined) { this._s3.internalValue = config.s3; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

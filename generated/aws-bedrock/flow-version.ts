@@ -83,8 +83,8 @@ export class CcFlowVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowVersionProps) {
-        this._description = config.description;
-        this._flowArn = config.flowArn;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
     }
 
     /** @internal */

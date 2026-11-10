@@ -93,10 +93,10 @@ export class CcThingType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThingTypeProps = {}) {
-        this._deprecateThingType = config.deprecateThingType;
-        this._tags.internalValue = config.tags;
-        this._thingTypeName = config.thingTypeName;
-        this._thingTypeProperties.internalValue = config.thingTypeProperties;
+        if (config.deprecateThingType !== undefined) { this._deprecateThingType = config.deprecateThingType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thingTypeName !== undefined) { this._thingTypeName = config.thingTypeName; }
+        if (config.thingTypeProperties !== undefined) { this._thingTypeProperties.internalValue = config.thingTypeProperties; }
     }
 
     /** @internal */

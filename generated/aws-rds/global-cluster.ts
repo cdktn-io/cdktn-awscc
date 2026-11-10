@@ -122,14 +122,14 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGlobalClusterProps = {}) {
-        this._deletionProtection = config.deletionProtection;
-        this._engine = config.engine;
-        this._engineLifecycleSupport = config.engineLifecycleSupport;
-        this._engineVersion = config.engineVersion;
-        this._globalClusterIdentifier = config.globalClusterIdentifier;
-        this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier;
-        this._storageEncrypted = config.storageEncrypted;
-        this._tags.internalValue = config.tags;
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineLifecycleSupport !== undefined) { this._engineLifecycleSupport = config.engineLifecycleSupport; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.globalClusterIdentifier !== undefined) { this._globalClusterIdentifier = config.globalClusterIdentifier; }
+        if (config.sourceDbClusterIdentifier !== undefined) { this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier; }
+        if (config.storageEncrypted !== undefined) { this._storageEncrypted = config.storageEncrypted; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

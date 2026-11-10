@@ -79,8 +79,8 @@ export class CcDirectoryRegistration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectoryRegistrationProps) {
-        this._directoryId = config.directoryId;
-        this._tags = config.tags;
+        if (config.directoryId !== undefined) { this._directoryId = config.directoryId; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

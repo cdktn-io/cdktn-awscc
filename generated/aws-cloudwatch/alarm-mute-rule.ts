@@ -117,13 +117,13 @@ export class CcAlarmMuteRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlarmMuteRuleProps) {
-        this._description = config.description;
-        this._expireDate = config.expireDate;
-        this._muteTargets.internalValue = config.muteTargets;
-        this._name = config.name;
-        this._rule.internalValue = config.rule;
-        this._startDate = config.startDate;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.expireDate !== undefined) { this._expireDate = config.expireDate; }
+        if (config.muteTargets !== undefined) { this._muteTargets.internalValue = config.muteTargets; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rule !== undefined) { this._rule.internalValue = config.rule; }
+        if (config.startDate !== undefined) { this._startDate = config.startDate; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

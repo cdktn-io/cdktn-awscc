@@ -103,11 +103,11 @@ export class CcPublicTypeVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublicTypeVersionProps = {}) {
-        this._arn = config.arn;
-        this._logDeliveryBucket = config.logDeliveryBucket;
-        this._publicVersionNumber = config.publicVersionNumber;
-        this._type = config.type;
-        this._typeName = config.typeName;
+        if (config.arn !== undefined) { this._arn = config.arn; }
+        if (config.logDeliveryBucket !== undefined) { this._logDeliveryBucket = config.logDeliveryBucket; }
+        if (config.publicVersionNumber !== undefined) { this._publicVersionNumber = config.publicVersionNumber; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
     }
 
     /** @internal */

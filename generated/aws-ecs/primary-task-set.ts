@@ -89,9 +89,9 @@ export class CcPrimaryTaskSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrimaryTaskSetProps) {
-        this._cluster = config.cluster;
-        this._service = config.service;
-        this._taskSetId = config.taskSetId;
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.service !== undefined) { this._service = config.service; }
+        if (config.taskSetId !== undefined) { this._taskSetId = config.taskSetId; }
     }
 
     /** @internal */

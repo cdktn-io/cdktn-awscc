@@ -107,12 +107,12 @@ export class CcFlowAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowAliasProps) {
-        this._concurrencyConfiguration.internalValue = config.concurrencyConfiguration;
-        this._description = config.description;
-        this._flowArn = config.flowArn;
-        this._name = config.name;
-        this._routingConfiguration.internalValue = config.routingConfiguration;
-        this._tags = config.tags;
+        if (config.concurrencyConfiguration !== undefined) { this._concurrencyConfiguration.internalValue = config.concurrencyConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routingConfiguration !== undefined) { this._routingConfiguration.internalValue = config.routingConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

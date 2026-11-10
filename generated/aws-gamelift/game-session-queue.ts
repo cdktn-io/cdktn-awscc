@@ -130,15 +130,15 @@ export class CcGameSessionQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGameSessionQueueProps) {
-        this._customEventData = config.customEventData;
-        this._destinations.internalValue = config.destinations;
-        this._filterConfiguration.internalValue = config.filterConfiguration;
-        this._name = config.name;
-        this._notificationTarget = config.notificationTarget;
-        this._playerLatencyPolicies.internalValue = config.playerLatencyPolicies;
-        this._priorityConfiguration.internalValue = config.priorityConfiguration;
-        this._tags.internalValue = config.tags;
-        this._timeoutInSeconds = config.timeoutInSeconds;
+        if (config.customEventData !== undefined) { this._customEventData = config.customEventData; }
+        if (config.destinations !== undefined) { this._destinations.internalValue = config.destinations; }
+        if (config.filterConfiguration !== undefined) { this._filterConfiguration.internalValue = config.filterConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.notificationTarget !== undefined) { this._notificationTarget = config.notificationTarget; }
+        if (config.playerLatencyPolicies !== undefined) { this._playerLatencyPolicies.internalValue = config.playerLatencyPolicies; }
+        if (config.priorityConfiguration !== undefined) { this._priorityConfiguration.internalValue = config.priorityConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeoutInSeconds !== undefined) { this._timeoutInSeconds = config.timeoutInSeconds; }
     }
 
     /** @internal */

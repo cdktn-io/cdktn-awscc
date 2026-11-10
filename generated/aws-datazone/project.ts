@@ -148,18 +148,18 @@ export class CcProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectProps) {
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._domainUnitId = config.domainUnitId;
-        this._glossaryTerms = config.glossaryTerms;
-        this._membershipAssignments.internalValue = config.membershipAssignments;
-        this._name = config.name;
-        this._projectCategory = config.projectCategory;
-        this._projectExecutionRole = config.projectExecutionRole;
-        this._projectProfileId = config.projectProfileId;
-        this._projectProfileVersion = config.projectProfileVersion;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._userParameters.internalValue = config.userParameters;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.domainUnitId !== undefined) { this._domainUnitId = config.domainUnitId; }
+        if (config.glossaryTerms !== undefined) { this._glossaryTerms = config.glossaryTerms; }
+        if (config.membershipAssignments !== undefined) { this._membershipAssignments.internalValue = config.membershipAssignments; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectCategory !== undefined) { this._projectCategory = config.projectCategory; }
+        if (config.projectExecutionRole !== undefined) { this._projectExecutionRole = config.projectExecutionRole; }
+        if (config.projectProfileId !== undefined) { this._projectProfileId = config.projectProfileId; }
+        if (config.projectProfileVersion !== undefined) { this._projectProfileVersion = config.projectProfileVersion; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.userParameters !== undefined) { this._userParameters.internalValue = config.userParameters; }
     }
 
     /** @internal */

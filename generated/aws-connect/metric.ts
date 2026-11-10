@@ -126,14 +126,14 @@ export class CcMetric extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMetricProps) {
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._metricCalculation.internalValue = config.metricCalculation;
-        this._name = config.name;
-        this._positiveTrendIndicator = config.positiveTrendIndicator;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._unit = config.unit;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.metricCalculation !== undefined) { this._metricCalculation.internalValue = config.metricCalculation; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.positiveTrendIndicator !== undefined) { this._positiveTrendIndicator = config.positiveTrendIndicator; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.unit !== undefined) { this._unit = config.unit; }
     }
 
     /** @internal */

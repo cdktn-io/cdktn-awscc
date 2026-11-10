@@ -125,14 +125,14 @@ export class CcDataset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatasetProps) {
-        this._actions.internalValue = config.actions;
-        this._contentDeliveryRules.internalValue = config.contentDeliveryRules;
-        this._datasetName = config.datasetName;
-        this._lateDataRules.internalValue = config.lateDataRules;
-        this._retentionPeriod.internalValue = config.retentionPeriod;
-        this._tags.internalValue = config.tags;
-        this._triggers.internalValue = config.triggers;
-        this._versioningConfiguration.internalValue = config.versioningConfiguration;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.contentDeliveryRules !== undefined) { this._contentDeliveryRules.internalValue = config.contentDeliveryRules; }
+        if (config.datasetName !== undefined) { this._datasetName = config.datasetName; }
+        if (config.lateDataRules !== undefined) { this._lateDataRules.internalValue = config.lateDataRules; }
+        if (config.retentionPeriod !== undefined) { this._retentionPeriod.internalValue = config.retentionPeriod; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.triggers !== undefined) { this._triggers.internalValue = config.triggers; }
+        if (config.versioningConfiguration !== undefined) { this._versioningConfiguration.internalValue = config.versioningConfiguration; }
     }
 
     /** @internal */

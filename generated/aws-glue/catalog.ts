@@ -144,17 +144,17 @@ export class CcCatalog extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCatalogProps) {
-        this._allowFullTableExternalDataAccess = config.allowFullTableExternalDataAccess;
-        this._catalogProperties.internalValue = config.catalogProperties;
-        this._createDatabaseDefaultPermissions.internalValue = config.createDatabaseDefaultPermissions;
-        this._createTableDefaultPermissions.internalValue = config.createTableDefaultPermissions;
-        this._description = config.description;
-        this._federatedCatalog.internalValue = config.federatedCatalog;
-        this._name = config.name;
-        this._overwriteChildResourcePermissionsWithDefault = config.overwriteChildResourcePermissionsWithDefault;
-        this._parameters = config.parameters;
-        this._tags.internalValue = config.tags;
-        this._targetRedshiftCatalog.internalValue = config.targetRedshiftCatalog;
+        if (config.allowFullTableExternalDataAccess !== undefined) { this._allowFullTableExternalDataAccess = config.allowFullTableExternalDataAccess; }
+        if (config.catalogProperties !== undefined) { this._catalogProperties.internalValue = config.catalogProperties; }
+        if (config.createDatabaseDefaultPermissions !== undefined) { this._createDatabaseDefaultPermissions.internalValue = config.createDatabaseDefaultPermissions; }
+        if (config.createTableDefaultPermissions !== undefined) { this._createTableDefaultPermissions.internalValue = config.createTableDefaultPermissions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.federatedCatalog !== undefined) { this._federatedCatalog.internalValue = config.federatedCatalog; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.overwriteChildResourcePermissionsWithDefault !== undefined) { this._overwriteChildResourcePermissionsWithDefault = config.overwriteChildResourcePermissionsWithDefault; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetRedshiftCatalog !== undefined) { this._targetRedshiftCatalog.internalValue = config.targetRedshiftCatalog; }
     }
 
     /** @internal */

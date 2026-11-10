@@ -102,10 +102,10 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIWorkloadConfigProps) {
-        this._aiWorkloadConfigName = config.aiWorkloadConfigName;
-        this._aiWorkloadConfigs.internalValue = config.aiWorkloadConfigs;
-        this._datasetConfig.internalValue = config.datasetConfig;
-        this._tags.internalValue = config.tags;
+        if (config.aiWorkloadConfigName !== undefined) { this._aiWorkloadConfigName = config.aiWorkloadConfigName; }
+        if (config.aiWorkloadConfigs !== undefined) { this._aiWorkloadConfigs.internalValue = config.aiWorkloadConfigs; }
+        if (config.datasetConfig !== undefined) { this._datasetConfig.internalValue = config.datasetConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

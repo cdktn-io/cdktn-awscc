@@ -83,9 +83,9 @@ export class CcChannelPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelPolicyProps) {
-        this._channelGroupName = config.channelGroupName;
-        this._channelName = config.channelName;
-        this._policy = config.policy;
+        if (config.channelGroupName !== undefined) { this._channelGroupName = config.channelGroupName; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
     }
 
     /** @internal */

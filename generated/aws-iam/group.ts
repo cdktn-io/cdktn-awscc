@@ -105,10 +105,10 @@ export class CcGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupProps = {}) {
-        this._groupName = config.groupName;
-        this._managedPolicyArns = config.managedPolicyArns;
-        this._path = config.path;
-        this._policies.internalValue = config.policies;
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.managedPolicyArns !== undefined) { this._managedPolicyArns = config.managedPolicyArns; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.policies !== undefined) { this._policies.internalValue = config.policies; }
     }
 
     /** @internal */

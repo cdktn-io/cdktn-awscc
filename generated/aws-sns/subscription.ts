@@ -137,17 +137,17 @@ export class CcSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriptionProps) {
-        this._deliveryPolicy = config.deliveryPolicy;
-        this._endpoint = config.endpoint;
-        this._filterPolicy = config.filterPolicy;
-        this._filterPolicyScope = config.filterPolicyScope;
-        this._protocol = config.protocol;
-        this._rawMessageDelivery = config.rawMessageDelivery;
-        this._redrivePolicy = config.redrivePolicy;
-        this._region = config.region;
-        this._replayPolicy = config.replayPolicy;
-        this._subscriptionRoleArn = config.subscriptionRoleArn;
-        this._topicArn = config.topicArn;
+        if (config.deliveryPolicy !== undefined) { this._deliveryPolicy = config.deliveryPolicy; }
+        if (config.endpoint !== undefined) { this._endpoint = config.endpoint; }
+        if (config.filterPolicy !== undefined) { this._filterPolicy = config.filterPolicy; }
+        if (config.filterPolicyScope !== undefined) { this._filterPolicyScope = config.filterPolicyScope; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.rawMessageDelivery !== undefined) { this._rawMessageDelivery = config.rawMessageDelivery; }
+        if (config.redrivePolicy !== undefined) { this._redrivePolicy = config.redrivePolicy; }
+        if (config.region !== undefined) { this._region = config.region; }
+        if (config.replayPolicy !== undefined) { this._replayPolicy = config.replayPolicy; }
+        if (config.subscriptionRoleArn !== undefined) { this._subscriptionRoleArn = config.subscriptionRoleArn; }
+        if (config.topicArn !== undefined) { this._topicArn = config.topicArn; }
     }
 
     /** @internal */

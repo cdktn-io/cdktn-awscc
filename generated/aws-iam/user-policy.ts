@@ -96,9 +96,9 @@ export class CcUserPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPolicyProps) {
-        this._policyDocument = config.policyDocument;
-        this._policyName = config.policyName;
-        this._userName = config.userName;
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
     }
 
     /** @internal */

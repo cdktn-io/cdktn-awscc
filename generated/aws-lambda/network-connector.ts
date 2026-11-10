@@ -98,10 +98,10 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkConnectorProps) {
-        this._configuration.internalValue = config.configuration;
-        this._name = config.name;
-        this._operatorRole = config.operatorRole;
-        this._tags.internalValue = config.tags;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operatorRole !== undefined) { this._operatorRole = config.operatorRole; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

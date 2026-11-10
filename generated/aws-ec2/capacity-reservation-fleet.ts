@@ -110,15 +110,15 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityReservationFleetProps = {}) {
-        this._allocationStrategy = config.allocationStrategy;
-        this._endDate = config.endDate;
-        this._instanceMatchCriteria = config.instanceMatchCriteria;
-        this._instanceTypeSpecifications.internalValue = config.instanceTypeSpecifications;
-        this._noRemoveEndDate = config.noRemoveEndDate;
-        this._removeEndDate = config.removeEndDate;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._tenancy = config.tenancy;
-        this._totalTargetCapacity = config.totalTargetCapacity;
+        if (config.allocationStrategy !== undefined) { this._allocationStrategy = config.allocationStrategy; }
+        if (config.endDate !== undefined) { this._endDate = config.endDate; }
+        if (config.instanceMatchCriteria !== undefined) { this._instanceMatchCriteria = config.instanceMatchCriteria; }
+        if (config.instanceTypeSpecifications !== undefined) { this._instanceTypeSpecifications.internalValue = config.instanceTypeSpecifications; }
+        if (config.noRemoveEndDate !== undefined) { this._noRemoveEndDate = config.noRemoveEndDate; }
+        if (config.removeEndDate !== undefined) { this._removeEndDate = config.removeEndDate; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.tenancy !== undefined) { this._tenancy = config.tenancy; }
+        if (config.totalTargetCapacity !== undefined) { this._totalTargetCapacity = config.totalTargetCapacity; }
     }
 
     /** @internal */

@@ -102,13 +102,13 @@ export class CcGlobalResolver extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGlobalResolverProps) {
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._ipAddressType = config.ipAddressType;
-        this._name = config.name;
-        this._observabilityRegion = config.observabilityRegion;
-        this._regions = config.regions;
-        this._tags.internalValue = config.tags;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.observabilityRegion !== undefined) { this._observabilityRegion = config.observabilityRegion; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

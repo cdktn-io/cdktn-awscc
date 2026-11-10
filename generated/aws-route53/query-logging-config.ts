@@ -83,8 +83,8 @@ export class CcQueryLoggingConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueryLoggingConfigProps) {
-        this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn;
-        this._hostedZoneId = config.hostedZoneId;
+        if (config.cloudwatchLogsLogGroupArn !== undefined) { this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn; }
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
     }
 
     /** @internal */

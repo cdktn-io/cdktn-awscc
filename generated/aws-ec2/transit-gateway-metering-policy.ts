@@ -88,9 +88,9 @@ export class CcTransitGatewayMeteringPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayMeteringPolicyProps) {
-        this._middleboxAttachmentIds = config.middleboxAttachmentIds;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
+        if (config.middleboxAttachmentIds !== undefined) { this._middleboxAttachmentIds = config.middleboxAttachmentIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
     }
 
     /** @internal */

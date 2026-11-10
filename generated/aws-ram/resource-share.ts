@@ -131,14 +131,14 @@ export class CcResourceShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceShareProps) {
-        this._allowExternalPrincipals = config.allowExternalPrincipals;
-        this._name = config.name;
-        this._permissionArns = config.permissionArns;
-        this._principals = config.principals;
-        this._resourceArns = config.resourceArns;
-        this._resourceShareConfiguration.internalValue = config.resourceShareConfiguration;
-        this._sources = config.sources;
-        this._tags.internalValue = config.tags;
+        if (config.allowExternalPrincipals !== undefined) { this._allowExternalPrincipals = config.allowExternalPrincipals; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissionArns !== undefined) { this._permissionArns = config.permissionArns; }
+        if (config.principals !== undefined) { this._principals = config.principals; }
+        if (config.resourceArns !== undefined) { this._resourceArns = config.resourceArns; }
+        if (config.resourceShareConfiguration !== undefined) { this._resourceShareConfiguration.internalValue = config.resourceShareConfiguration; }
+        if (config.sources !== undefined) { this._sources = config.sources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -212,32 +212,32 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps = {}) {
-        this._acceptedWarnings = config.acceptedWarnings;
-        this._accessPolicies = config.accessPolicies;
-        this._advancedOptions = config.advancedOptions;
-        this._advancedSecurityOptions.internalValue = config.advancedSecurityOptions;
-        this._aimlOptions.internalValue = config.aimlOptions;
-        this._automatedSnapshotPauseOptions.internalValue = config.automatedSnapshotPauseOptions;
-        this._clusterConfig.internalValue = config.clusterConfig;
-        this._cognitoOptions.internalValue = config.cognitoOptions;
-        this._deploymentStrategyOptions.internalValue = config.deploymentStrategyOptions;
-        this._domainEndpointOptions.internalValue = config.domainEndpointOptions;
-        this._domainName = config.domainName;
-        this._ebsOptions.internalValue = config.ebsOptions;
-        this._encryptionAtRestOptions.internalValue = config.encryptionAtRestOptions;
-        this._engineMode = config.engineMode;
-        this._engineVersion = config.engineVersion;
-        this._identityCenterOptions.internalValue = config.identityCenterOptions;
-        this._ipAddressType = config.ipAddressType;
-        this._logPublishingOptions.internalValue = config.logPublishingOptions;
-        this._nodeToNodeEncryptionOptions.internalValue = config.nodeToNodeEncryptionOptions;
-        this._offPeakWindowOptions.internalValue = config.offPeakWindowOptions;
-        this._skipShardMigrationWait = config.skipShardMigrationWait;
-        this._snapshotOptions.internalValue = config.snapshotOptions;
-        this._softwareUpdateOptions.internalValue = config.softwareUpdateOptions;
-        this._tags.internalValue = config.tags;
-        this._useCase = config.useCase;
-        this._vpcOptions.internalValue = config.vpcOptions;
+        if (config.acceptedWarnings !== undefined) { this._acceptedWarnings = config.acceptedWarnings; }
+        if (config.accessPolicies !== undefined) { this._accessPolicies = config.accessPolicies; }
+        if (config.advancedOptions !== undefined) { this._advancedOptions = config.advancedOptions; }
+        if (config.advancedSecurityOptions !== undefined) { this._advancedSecurityOptions.internalValue = config.advancedSecurityOptions; }
+        if (config.aimlOptions !== undefined) { this._aimlOptions.internalValue = config.aimlOptions; }
+        if (config.automatedSnapshotPauseOptions !== undefined) { this._automatedSnapshotPauseOptions.internalValue = config.automatedSnapshotPauseOptions; }
+        if (config.clusterConfig !== undefined) { this._clusterConfig.internalValue = config.clusterConfig; }
+        if (config.cognitoOptions !== undefined) { this._cognitoOptions.internalValue = config.cognitoOptions; }
+        if (config.deploymentStrategyOptions !== undefined) { this._deploymentStrategyOptions.internalValue = config.deploymentStrategyOptions; }
+        if (config.domainEndpointOptions !== undefined) { this._domainEndpointOptions.internalValue = config.domainEndpointOptions; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.ebsOptions !== undefined) { this._ebsOptions.internalValue = config.ebsOptions; }
+        if (config.encryptionAtRestOptions !== undefined) { this._encryptionAtRestOptions.internalValue = config.encryptionAtRestOptions; }
+        if (config.engineMode !== undefined) { this._engineMode = config.engineMode; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.identityCenterOptions !== undefined) { this._identityCenterOptions.internalValue = config.identityCenterOptions; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.logPublishingOptions !== undefined) { this._logPublishingOptions.internalValue = config.logPublishingOptions; }
+        if (config.nodeToNodeEncryptionOptions !== undefined) { this._nodeToNodeEncryptionOptions.internalValue = config.nodeToNodeEncryptionOptions; }
+        if (config.offPeakWindowOptions !== undefined) { this._offPeakWindowOptions.internalValue = config.offPeakWindowOptions; }
+        if (config.skipShardMigrationWait !== undefined) { this._skipShardMigrationWait = config.skipShardMigrationWait; }
+        if (config.snapshotOptions !== undefined) { this._snapshotOptions.internalValue = config.snapshotOptions; }
+        if (config.softwareUpdateOptions !== undefined) { this._softwareUpdateOptions.internalValue = config.softwareUpdateOptions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useCase !== undefined) { this._useCase = config.useCase; }
+        if (config.vpcOptions !== undefined) { this._vpcOptions.internalValue = config.vpcOptions; }
     }
 
     /** @internal */

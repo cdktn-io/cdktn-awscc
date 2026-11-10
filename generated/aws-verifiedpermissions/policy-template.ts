@@ -87,10 +87,10 @@ export class CcPolicyTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyTemplateProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._policyStoreId = config.policyStoreId;
-        this._statement = config.statement;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyStoreId !== undefined) { this._policyStoreId = config.policyStoreId; }
+        if (config.statement !== undefined) { this._statement = config.statement; }
     }
 
     /** @internal */

@@ -83,9 +83,9 @@ export class CcQueueFleetAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueFleetAssociationProps) {
-        this._farmId = config.farmId;
-        this._fleetId = config.fleetId;
-        this._queueId = config.queueId;
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.fleetId !== undefined) { this._fleetId = config.fleetId; }
+        if (config.queueId !== undefined) { this._queueId = config.queueId; }
     }
 
     /** @internal */

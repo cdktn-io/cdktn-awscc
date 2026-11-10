@@ -86,8 +86,8 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._connectorConfiguration.internalValue = config.connectorConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.connectorConfiguration !== undefined) { this._connectorConfiguration.internalValue = config.connectorConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

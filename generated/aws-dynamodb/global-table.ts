@@ -180,26 +180,26 @@ export class CcGlobalTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGlobalTableProps) {
-        this._attributeDefinitions.internalValue = config.attributeDefinitions;
-        this._billingMode = config.billingMode;
-        this._globalSecondaryIndexes.internalValue = config.globalSecondaryIndexes;
-        this._globalTableSourceArn = config.globalTableSourceArn;
-        this._globalTableWitnesses.internalValue = config.globalTableWitnesses;
-        this._keySchema.internalValue = config.keySchema;
-        this._localSecondaryIndexes.internalValue = config.localSecondaryIndexes;
-        this._multiRegionConsistency = config.multiRegionConsistency;
-        this._readOnDemandThroughputSettings.internalValue = config.readOnDemandThroughputSettings;
-        this._readProvisionedThroughputSettings.internalValue = config.readProvisionedThroughputSettings;
-        this._replicas.internalValue = config.replicas;
-        this._sseSpecification.internalValue = config.sseSpecification;
-        this._streamSpecification.internalValue = config.streamSpecification;
-        this._tableName = config.tableName;
-        this._tableType = config.tableType;
-        this._timeToLiveSpecification.internalValue = config.timeToLiveSpecification;
-        this._vectorIndexes.internalValue = config.vectorIndexes;
-        this._warmThroughput.internalValue = config.warmThroughput;
-        this._writeOnDemandThroughputSettings.internalValue = config.writeOnDemandThroughputSettings;
-        this._writeProvisionedThroughputSettings.internalValue = config.writeProvisionedThroughputSettings;
+        if (config.attributeDefinitions !== undefined) { this._attributeDefinitions.internalValue = config.attributeDefinitions; }
+        if (config.billingMode !== undefined) { this._billingMode = config.billingMode; }
+        if (config.globalSecondaryIndexes !== undefined) { this._globalSecondaryIndexes.internalValue = config.globalSecondaryIndexes; }
+        if (config.globalTableSourceArn !== undefined) { this._globalTableSourceArn = config.globalTableSourceArn; }
+        if (config.globalTableWitnesses !== undefined) { this._globalTableWitnesses.internalValue = config.globalTableWitnesses; }
+        if (config.keySchema !== undefined) { this._keySchema.internalValue = config.keySchema; }
+        if (config.localSecondaryIndexes !== undefined) { this._localSecondaryIndexes.internalValue = config.localSecondaryIndexes; }
+        if (config.multiRegionConsistency !== undefined) { this._multiRegionConsistency = config.multiRegionConsistency; }
+        if (config.readOnDemandThroughputSettings !== undefined) { this._readOnDemandThroughputSettings.internalValue = config.readOnDemandThroughputSettings; }
+        if (config.readProvisionedThroughputSettings !== undefined) { this._readProvisionedThroughputSettings.internalValue = config.readProvisionedThroughputSettings; }
+        if (config.replicas !== undefined) { this._replicas.internalValue = config.replicas; }
+        if (config.sseSpecification !== undefined) { this._sseSpecification.internalValue = config.sseSpecification; }
+        if (config.streamSpecification !== undefined) { this._streamSpecification.internalValue = config.streamSpecification; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tableType !== undefined) { this._tableType = config.tableType; }
+        if (config.timeToLiveSpecification !== undefined) { this._timeToLiveSpecification.internalValue = config.timeToLiveSpecification; }
+        if (config.vectorIndexes !== undefined) { this._vectorIndexes.internalValue = config.vectorIndexes; }
+        if (config.warmThroughput !== undefined) { this._warmThroughput.internalValue = config.warmThroughput; }
+        if (config.writeOnDemandThroughputSettings !== undefined) { this._writeOnDemandThroughputSettings.internalValue = config.writeOnDemandThroughputSettings; }
+        if (config.writeProvisionedThroughputSettings !== undefined) { this._writeProvisionedThroughputSettings.internalValue = config.writeProvisionedThroughputSettings; }
     }
 
     /** @internal */

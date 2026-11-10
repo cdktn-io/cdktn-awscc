@@ -195,24 +195,24 @@ export class CcDeliveryStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeliveryStreamProps = {}) {
-        this._amazonOpenSearchServerlessDestinationConfiguration.internalValue = config.amazonOpenSearchServerlessDestinationConfiguration;
-        this._amazonopensearchserviceDestinationConfiguration.internalValue = config.amazonopensearchserviceDestinationConfiguration;
-        this._databaseSourceConfiguration.internalValue = config.databaseSourceConfiguration;
-        this._deliveryStreamEncryptionConfigurationInput.internalValue = config.deliveryStreamEncryptionConfigurationInput;
-        this._deliveryStreamName = config.deliveryStreamName;
-        this._deliveryStreamType = config.deliveryStreamType;
-        this._directPutSourceConfiguration.internalValue = config.directPutSourceConfiguration;
-        this._elasticsearchDestinationConfiguration.internalValue = config.elasticsearchDestinationConfiguration;
-        this._extendedS3DestinationConfiguration.internalValue = config.extendedS3DestinationConfiguration;
-        this._httpEndpointDestinationConfiguration.internalValue = config.httpEndpointDestinationConfiguration;
-        this._icebergDestinationConfiguration.internalValue = config.icebergDestinationConfiguration;
-        this._kinesisStreamSourceConfiguration.internalValue = config.kinesisStreamSourceConfiguration;
-        this._mskSourceConfiguration.internalValue = config.mskSourceConfiguration;
-        this._redshiftDestinationConfiguration.internalValue = config.redshiftDestinationConfiguration;
-        this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration;
-        this._snowflakeDestinationConfiguration.internalValue = config.snowflakeDestinationConfiguration;
-        this._splunkDestinationConfiguration.internalValue = config.splunkDestinationConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.amazonOpenSearchServerlessDestinationConfiguration !== undefined) { this._amazonOpenSearchServerlessDestinationConfiguration.internalValue = config.amazonOpenSearchServerlessDestinationConfiguration; }
+        if (config.amazonopensearchserviceDestinationConfiguration !== undefined) { this._amazonopensearchserviceDestinationConfiguration.internalValue = config.amazonopensearchserviceDestinationConfiguration; }
+        if (config.databaseSourceConfiguration !== undefined) { this._databaseSourceConfiguration.internalValue = config.databaseSourceConfiguration; }
+        if (config.deliveryStreamEncryptionConfigurationInput !== undefined) { this._deliveryStreamEncryptionConfigurationInput.internalValue = config.deliveryStreamEncryptionConfigurationInput; }
+        if (config.deliveryStreamName !== undefined) { this._deliveryStreamName = config.deliveryStreamName; }
+        if (config.deliveryStreamType !== undefined) { this._deliveryStreamType = config.deliveryStreamType; }
+        if (config.directPutSourceConfiguration !== undefined) { this._directPutSourceConfiguration.internalValue = config.directPutSourceConfiguration; }
+        if (config.elasticsearchDestinationConfiguration !== undefined) { this._elasticsearchDestinationConfiguration.internalValue = config.elasticsearchDestinationConfiguration; }
+        if (config.extendedS3DestinationConfiguration !== undefined) { this._extendedS3DestinationConfiguration.internalValue = config.extendedS3DestinationConfiguration; }
+        if (config.httpEndpointDestinationConfiguration !== undefined) { this._httpEndpointDestinationConfiguration.internalValue = config.httpEndpointDestinationConfiguration; }
+        if (config.icebergDestinationConfiguration !== undefined) { this._icebergDestinationConfiguration.internalValue = config.icebergDestinationConfiguration; }
+        if (config.kinesisStreamSourceConfiguration !== undefined) { this._kinesisStreamSourceConfiguration.internalValue = config.kinesisStreamSourceConfiguration; }
+        if (config.mskSourceConfiguration !== undefined) { this._mskSourceConfiguration.internalValue = config.mskSourceConfiguration; }
+        if (config.redshiftDestinationConfiguration !== undefined) { this._redshiftDestinationConfiguration.internalValue = config.redshiftDestinationConfiguration; }
+        if (config.s3DestinationConfiguration !== undefined) { this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration; }
+        if (config.snowflakeDestinationConfiguration !== undefined) { this._snowflakeDestinationConfiguration.internalValue = config.snowflakeDestinationConfiguration; }
+        if (config.splunkDestinationConfiguration !== undefined) { this._splunkDestinationConfiguration.internalValue = config.splunkDestinationConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

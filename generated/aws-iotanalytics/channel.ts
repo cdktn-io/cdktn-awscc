@@ -91,10 +91,10 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps = {}) {
-        this._channelName = config.channelName;
-        this._channelStorage.internalValue = config.channelStorage;
-        this._retentionPeriod.internalValue = config.retentionPeriod;
-        this._tags.internalValue = config.tags;
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.channelStorage !== undefined) { this._channelStorage.internalValue = config.channelStorage; }
+        if (config.retentionPeriod !== undefined) { this._retentionPeriod.internalValue = config.retentionPeriod; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

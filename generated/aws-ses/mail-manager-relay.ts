@@ -93,11 +93,11 @@ export class CcMailManagerRelay extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerRelayProps) {
-        this._authentication.internalValue = config.authentication;
-        this._relayName = config.relayName;
-        this._serverName = config.serverName;
-        this._serverPort = config.serverPort;
-        this._tags.internalValue = config.tags;
+        if (config.authentication !== undefined) { this._authentication.internalValue = config.authentication; }
+        if (config.relayName !== undefined) { this._relayName = config.relayName; }
+        if (config.serverName !== undefined) { this._serverName = config.serverName; }
+        if (config.serverPort !== undefined) { this._serverPort = config.serverPort; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

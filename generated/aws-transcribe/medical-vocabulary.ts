@@ -96,10 +96,10 @@ export class CcMedicalVocabulary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMedicalVocabularyProps) {
-        this._languageCode = config.languageCode;
-        this._tags.internalValue = config.tags;
-        this._vocabularyFileUri = config.vocabularyFileUri;
-        this._vocabularyName = config.vocabularyName;
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vocabularyFileUri !== undefined) { this._vocabularyFileUri = config.vocabularyFileUri; }
+        if (config.vocabularyName !== undefined) { this._vocabularyName = config.vocabularyName; }
     }
 
     /** @internal */

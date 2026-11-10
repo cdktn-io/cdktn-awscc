@@ -83,9 +83,9 @@ export class CcHostedZoneAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostedZoneAssociationProps) {
-        this._hostedZoneId = config.hostedZoneId;
-        this._name = config.name;
-        this._resourceArn = config.resourceArn;
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
     }
 
     /** @internal */

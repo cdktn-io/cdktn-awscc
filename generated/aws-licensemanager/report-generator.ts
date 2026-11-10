@@ -110,12 +110,12 @@ export class CcReportGenerator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReportGeneratorProps) {
-        this._description = config.description;
-        this._reportContext.internalValue = config.reportContext;
-        this._reportFrequency.internalValue = config.reportFrequency;
-        this._reportGeneratorName = config.reportGeneratorName;
-        this._reportType = config.reportType;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.reportContext !== undefined) { this._reportContext.internalValue = config.reportContext; }
+        if (config.reportFrequency !== undefined) { this._reportFrequency.internalValue = config.reportFrequency; }
+        if (config.reportGeneratorName !== undefined) { this._reportGeneratorName = config.reportGeneratorName; }
+        if (config.reportType !== undefined) { this._reportType = config.reportType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

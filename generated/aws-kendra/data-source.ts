@@ -172,16 +172,16 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._customDocumentEnrichmentConfiguration.internalValue = config.customDocumentEnrichmentConfiguration;
-        this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
-        this._description = config.description;
-        this._indexId = config.indexId;
-        this._languageCode = config.languageCode;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._schedule = config.schedule;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.customDocumentEnrichmentConfiguration !== undefined) { this._customDocumentEnrichmentConfiguration.internalValue = config.customDocumentEnrichmentConfiguration; }
+        if (config.dataSourceConfiguration !== undefined) { this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.indexId !== undefined) { this._indexId = config.indexId; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.schedule !== undefined) { this._schedule = config.schedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

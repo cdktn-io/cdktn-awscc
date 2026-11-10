@@ -84,8 +84,8 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOTelEnrichmentProps = {}) {
-        this._excludeFilters.internalValue = config.excludeFilters;
-        this._includeFilters.internalValue = config.includeFilters;
+        if (config.excludeFilters !== undefined) { this._excludeFilters.internalValue = config.excludeFilters; }
+        if (config.includeFilters !== undefined) { this._includeFilters.internalValue = config.includeFilters; }
     }
 
     /** @internal */

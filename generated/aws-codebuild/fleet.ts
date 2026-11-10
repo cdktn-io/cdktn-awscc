@@ -126,18 +126,18 @@ export class CcFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetProps = {}) {
-        this._baseCapacity = config.baseCapacity;
-        this._computeConfiguration.internalValue = config.computeConfiguration;
-        this._computeType = config.computeType;
-        this._environmentType = config.environmentType;
-        this._fleetProxyConfiguration.internalValue = config.fleetProxyConfiguration;
-        this._fleetServiceRole = config.fleetServiceRole;
-        this._fleetVpcConfig.internalValue = config.fleetVpcConfig;
-        this._imageId = config.imageId;
-        this._name = config.name;
-        this._overflowBehavior = config.overflowBehavior;
-        this._scalingConfiguration.internalValue = config.scalingConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.baseCapacity !== undefined) { this._baseCapacity = config.baseCapacity; }
+        if (config.computeConfiguration !== undefined) { this._computeConfiguration.internalValue = config.computeConfiguration; }
+        if (config.computeType !== undefined) { this._computeType = config.computeType; }
+        if (config.environmentType !== undefined) { this._environmentType = config.environmentType; }
+        if (config.fleetProxyConfiguration !== undefined) { this._fleetProxyConfiguration.internalValue = config.fleetProxyConfiguration; }
+        if (config.fleetServiceRole !== undefined) { this._fleetServiceRole = config.fleetServiceRole; }
+        if (config.fleetVpcConfig !== undefined) { this._fleetVpcConfig.internalValue = config.fleetVpcConfig; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.overflowBehavior !== undefined) { this._overflowBehavior = config.overflowBehavior; }
+        if (config.scalingConfiguration !== undefined) { this._scalingConfiguration.internalValue = config.scalingConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

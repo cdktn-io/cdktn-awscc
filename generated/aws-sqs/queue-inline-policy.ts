@@ -83,8 +83,8 @@ export class CcQueueInlinePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueInlinePolicyProps) {
-        this._policyDocument = config.policyDocument;
-        this._queue = config.queue;
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.queue !== undefined) { this._queue = config.queue; }
     }
 
     /** @internal */

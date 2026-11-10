@@ -136,22 +136,22 @@ export class CcPortal extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPortalProps = {}) {
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._authenticationType = config.authenticationType;
-        this._browserSettingsArn = config.browserSettingsArn;
-        this._customerManagedKey = config.customerManagedKey;
-        this._dataProtectionSettingsArn = config.dataProtectionSettingsArn;
-        this._displayName = config.displayName;
-        this._instanceType = config.instanceType;
-        this._ipAccessSettingsArn = config.ipAccessSettingsArn;
-        this._maxConcurrentSessions = config.maxConcurrentSessions;
-        this._networkSettingsArn = config.networkSettingsArn;
-        this._portalCustomDomain = config.portalCustomDomain;
-        this._sessionLoggerArn = config.sessionLoggerArn;
-        this._tags.internalValue = config.tags;
-        this._trustStoreArn = config.trustStoreArn;
-        this._userAccessLoggingSettingsArn = config.userAccessLoggingSettingsArn;
-        this._userSettingsArn = config.userSettingsArn;
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.browserSettingsArn !== undefined) { this._browserSettingsArn = config.browserSettingsArn; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.dataProtectionSettingsArn !== undefined) { this._dataProtectionSettingsArn = config.dataProtectionSettingsArn; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.ipAccessSettingsArn !== undefined) { this._ipAccessSettingsArn = config.ipAccessSettingsArn; }
+        if (config.maxConcurrentSessions !== undefined) { this._maxConcurrentSessions = config.maxConcurrentSessions; }
+        if (config.networkSettingsArn !== undefined) { this._networkSettingsArn = config.networkSettingsArn; }
+        if (config.portalCustomDomain !== undefined) { this._portalCustomDomain = config.portalCustomDomain; }
+        if (config.sessionLoggerArn !== undefined) { this._sessionLoggerArn = config.sessionLoggerArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trustStoreArn !== undefined) { this._trustStoreArn = config.trustStoreArn; }
+        if (config.userAccessLoggingSettingsArn !== undefined) { this._userAccessLoggingSettingsArn = config.userAccessLoggingSettingsArn; }
+        if (config.userSettingsArn !== undefined) { this._userSettingsArn = config.userSettingsArn; }
     }
 
     /** @internal */

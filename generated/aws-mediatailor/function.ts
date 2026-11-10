@@ -138,16 +138,16 @@ export class CcFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFunctionProps) {
-        this._awsServiceRequestConfiguration.internalValue = config.awsServiceRequestConfiguration;
-        this._concurrentExecutorConfiguration.internalValue = config.concurrentExecutorConfiguration;
-        this._customOutputConfiguration.internalValue = config.customOutputConfiguration;
-        this._description = config.description;
-        this._functionId = config.functionId;
-        this._functionType = config.functionType;
-        this._httpRequestConfiguration.internalValue = config.httpRequestConfiguration;
-        this._sequentialExecutorConfiguration.internalValue = config.sequentialExecutorConfiguration;
-        this._tags.internalValue = config.tags;
-        this._vastRequestConfiguration.internalValue = config.vastRequestConfiguration;
+        if (config.awsServiceRequestConfiguration !== undefined) { this._awsServiceRequestConfiguration.internalValue = config.awsServiceRequestConfiguration; }
+        if (config.concurrentExecutorConfiguration !== undefined) { this._concurrentExecutorConfiguration.internalValue = config.concurrentExecutorConfiguration; }
+        if (config.customOutputConfiguration !== undefined) { this._customOutputConfiguration.internalValue = config.customOutputConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.functionId !== undefined) { this._functionId = config.functionId; }
+        if (config.functionType !== undefined) { this._functionType = config.functionType; }
+        if (config.httpRequestConfiguration !== undefined) { this._httpRequestConfiguration.internalValue = config.httpRequestConfiguration; }
+        if (config.sequentialExecutorConfiguration !== undefined) { this._sequentialExecutorConfiguration.internalValue = config.sequentialExecutorConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vastRequestConfiguration !== undefined) { this._vastRequestConfiguration.internalValue = config.vastRequestConfiguration; }
     }
 
     /** @internal */

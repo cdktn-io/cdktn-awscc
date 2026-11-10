@@ -79,8 +79,8 @@ export class CcPolicyStoreAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyStoreAliasProps) {
-        this._aliasName = config.aliasName;
-        this._policyStoreId = config.policyStoreId;
+        if (config.aliasName !== undefined) { this._aliasName = config.aliasName; }
+        if (config.policyStoreId !== undefined) { this._policyStoreId = config.policyStoreId; }
     }
 
     /** @internal */

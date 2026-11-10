@@ -150,17 +150,17 @@ export class CcSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduleProps) {
-        this._description = config.description;
-        this._endDate = config.endDate;
-        this._flexibleTimeWindow.internalValue = config.flexibleTimeWindow;
-        this._groupName = config.groupName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._scheduleExpression = config.scheduleExpression;
-        this._scheduleExpressionTimezone = config.scheduleExpressionTimezone;
-        this._startDate = config.startDate;
-        this._state = config.state;
-        this._target.internalValue = config.target;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.endDate !== undefined) { this._endDate = config.endDate; }
+        if (config.flexibleTimeWindow !== undefined) { this._flexibleTimeWindow.internalValue = config.flexibleTimeWindow; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scheduleExpression !== undefined) { this._scheduleExpression = config.scheduleExpression; }
+        if (config.scheduleExpressionTimezone !== undefined) { this._scheduleExpressionTimezone = config.scheduleExpressionTimezone; }
+        if (config.startDate !== undefined) { this._startDate = config.startDate; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.target !== undefined) { this._target.internalValue = config.target; }
     }
 
     /** @internal */

@@ -138,17 +138,17 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCEncryptionControlProps = {}) {
-        this._egressOnlyInternetGatewayExclusionInput = config.egressOnlyInternetGatewayExclusionInput;
-        this._elasticFileSystemExclusionInput = config.elasticFileSystemExclusionInput;
-        this._internetGatewayExclusionInput = config.internetGatewayExclusionInput;
-        this._lambdaExclusionInput = config.lambdaExclusionInput;
-        this._mode = config.mode;
-        this._natGatewayExclusionInput = config.natGatewayExclusionInput;
-        this._tags.internalValue = config.tags;
-        this._virtualPrivateGatewayExclusionInput = config.virtualPrivateGatewayExclusionInput;
-        this._vpcId = config.vpcId;
-        this._vpcLatticeExclusionInput = config.vpcLatticeExclusionInput;
-        this._vpcPeeringExclusionInput = config.vpcPeeringExclusionInput;
+        if (config.egressOnlyInternetGatewayExclusionInput !== undefined) { this._egressOnlyInternetGatewayExclusionInput = config.egressOnlyInternetGatewayExclusionInput; }
+        if (config.elasticFileSystemExclusionInput !== undefined) { this._elasticFileSystemExclusionInput = config.elasticFileSystemExclusionInput; }
+        if (config.internetGatewayExclusionInput !== undefined) { this._internetGatewayExclusionInput = config.internetGatewayExclusionInput; }
+        if (config.lambdaExclusionInput !== undefined) { this._lambdaExclusionInput = config.lambdaExclusionInput; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.natGatewayExclusionInput !== undefined) { this._natGatewayExclusionInput = config.natGatewayExclusionInput; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtualPrivateGatewayExclusionInput !== undefined) { this._virtualPrivateGatewayExclusionInput = config.virtualPrivateGatewayExclusionInput; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+        if (config.vpcLatticeExclusionInput !== undefined) { this._vpcLatticeExclusionInput = config.vpcLatticeExclusionInput; }
+        if (config.vpcPeeringExclusionInput !== undefined) { this._vpcPeeringExclusionInput = config.vpcPeeringExclusionInput; }
     }
 
     /** @internal */

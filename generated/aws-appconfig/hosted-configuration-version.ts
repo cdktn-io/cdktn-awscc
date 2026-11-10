@@ -113,13 +113,13 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostedConfigurationVersionProps) {
-        this._applicationId = config.applicationId;
-        this._configurationProfileId = config.configurationProfileId;
-        this._content = config.content;
-        this._contentType = config.contentType;
-        this._description = config.description;
-        this._latestVersionNumber = config.latestVersionNumber;
-        this._versionLabel = config.versionLabel;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configurationProfileId !== undefined) { this._configurationProfileId = config.configurationProfileId; }
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.contentType !== undefined) { this._contentType = config.contentType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.latestVersionNumber !== undefined) { this._latestVersionNumber = config.latestVersionNumber; }
+        if (config.versionLabel !== undefined) { this._versionLabel = config.versionLabel; }
     }
 
     /** @internal */

@@ -88,10 +88,10 @@ export class CcStorageProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStorageProfileProps) {
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._fileSystemLocations.internalValue = config.fileSystemLocations;
-        this._osFamily = config.osFamily;
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.fileSystemLocations !== undefined) { this._fileSystemLocations.internalValue = config.fileSystemLocations; }
+        if (config.osFamily !== undefined) { this._osFamily = config.osFamily; }
     }
 
     /** @internal */

@@ -153,24 +153,24 @@ export class CcServer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServerProps = {}) {
-        this._certificate = config.certificate;
-        this._createWithHostKey = config.createWithHostKey;
-        this._domain = config.domain;
-        this._endpointDetails.internalValue = config.endpointDetails;
-        this._endpointType = config.endpointType;
-        this._identityProviderDetails.internalValue = config.identityProviderDetails;
-        this._identityProviderType = config.identityProviderType;
-        this._ipAddressType = config.ipAddressType;
-        this._loggingRole = config.loggingRole;
-        this._postAuthenticationLoginBanner = config.postAuthenticationLoginBanner;
-        this._preAuthenticationLoginBanner = config.preAuthenticationLoginBanner;
-        this._protocolDetails.internalValue = config.protocolDetails;
-        this._protocols = config.protocols;
-        this._s3StorageOptions.internalValue = config.s3StorageOptions;
-        this._securityPolicyName = config.securityPolicyName;
-        this._structuredLogDestinations = config.structuredLogDestinations;
-        this._tags.internalValue = config.tags;
-        this._workflowDetails.internalValue = config.workflowDetails;
+        if (config.certificate !== undefined) { this._certificate = config.certificate; }
+        if (config.createWithHostKey !== undefined) { this._createWithHostKey = config.createWithHostKey; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.endpointDetails !== undefined) { this._endpointDetails.internalValue = config.endpointDetails; }
+        if (config.endpointType !== undefined) { this._endpointType = config.endpointType; }
+        if (config.identityProviderDetails !== undefined) { this._identityProviderDetails.internalValue = config.identityProviderDetails; }
+        if (config.identityProviderType !== undefined) { this._identityProviderType = config.identityProviderType; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.loggingRole !== undefined) { this._loggingRole = config.loggingRole; }
+        if (config.postAuthenticationLoginBanner !== undefined) { this._postAuthenticationLoginBanner = config.postAuthenticationLoginBanner; }
+        if (config.preAuthenticationLoginBanner !== undefined) { this._preAuthenticationLoginBanner = config.preAuthenticationLoginBanner; }
+        if (config.protocolDetails !== undefined) { this._protocolDetails.internalValue = config.protocolDetails; }
+        if (config.protocols !== undefined) { this._protocols = config.protocols; }
+        if (config.s3StorageOptions !== undefined) { this._s3StorageOptions.internalValue = config.s3StorageOptions; }
+        if (config.securityPolicyName !== undefined) { this._securityPolicyName = config.securityPolicyName; }
+        if (config.structuredLogDestinations !== undefined) { this._structuredLogDestinations = config.structuredLogDestinations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workflowDetails !== undefined) { this._workflowDetails.internalValue = config.workflowDetails; }
     }
 
     /** @internal */

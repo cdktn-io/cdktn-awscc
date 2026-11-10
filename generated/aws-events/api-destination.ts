@@ -101,12 +101,12 @@ export class CcApiDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiDestinationProps) {
-        this._connectionArn = config.connectionArn;
-        this._description = config.description;
-        this._httpMethod = config.httpMethod;
-        this._invocationEndpoint = config.invocationEndpoint;
-        this._invocationRateLimitPerSecond = config.invocationRateLimitPerSecond;
-        this._name = config.name;
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.httpMethod !== undefined) { this._httpMethod = config.httpMethod; }
+        if (config.invocationEndpoint !== undefined) { this._invocationEndpoint = config.invocationEndpoint; }
+        if (config.invocationRateLimitPerSecond !== undefined) { this._invocationRateLimitPerSecond = config.invocationRateLimitPerSecond; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

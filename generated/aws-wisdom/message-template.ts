@@ -146,16 +146,16 @@ export class CcMessageTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMessageTemplateProps) {
-        this._channelSubtype = config.channelSubtype;
-        this._content.internalValue = config.content;
-        this._defaultAttributes.internalValue = config.defaultAttributes;
-        this._description = config.description;
-        this._groupingConfiguration.internalValue = config.groupingConfiguration;
-        this._knowledgeBaseArn = config.knowledgeBaseArn;
-        this._language = config.language;
-        this._messageTemplateAttachments.internalValue = config.messageTemplateAttachments;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.channelSubtype !== undefined) { this._channelSubtype = config.channelSubtype; }
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.defaultAttributes !== undefined) { this._defaultAttributes.internalValue = config.defaultAttributes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.groupingConfiguration !== undefined) { this._groupingConfiguration.internalValue = config.groupingConfiguration; }
+        if (config.knowledgeBaseArn !== undefined) { this._knowledgeBaseArn = config.knowledgeBaseArn; }
+        if (config.language !== undefined) { this._language = config.language; }
+        if (config.messageTemplateAttachments !== undefined) { this._messageTemplateAttachments.internalValue = config.messageTemplateAttachments; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

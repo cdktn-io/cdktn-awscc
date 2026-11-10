@@ -119,12 +119,12 @@ export class CcAIAgent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIAgentProps) {
-        this._assistantId = config.assistantId;
-        this._configuration.internalValue = config.configuration;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._type = config.type;
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

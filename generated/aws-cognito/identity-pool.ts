@@ -125,18 +125,18 @@ export class CcIdentityPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityPoolProps) {
-        this._allowClassicFlow = config.allowClassicFlow;
-        this._allowUnauthenticatedIdentities = config.allowUnauthenticatedIdentities;
-        this._cognitoEvents = config.cognitoEvents;
-        this._cognitoIdentityProviders.internalValue = config.cognitoIdentityProviders;
-        this._cognitoStreams.internalValue = config.cognitoStreams;
-        this._developerProviderName = config.developerProviderName;
-        this._identityPoolName = config.identityPoolName;
-        this._identityPoolTags.internalValue = config.identityPoolTags;
-        this._openIdConnectProviderArNs = config.openIdConnectProviderArNs;
-        this._pushSync.internalValue = config.pushSync;
-        this._samlProviderArNs = config.samlProviderArNs;
-        this._supportedLoginProviders = config.supportedLoginProviders;
+        if (config.allowClassicFlow !== undefined) { this._allowClassicFlow = config.allowClassicFlow; }
+        if (config.allowUnauthenticatedIdentities !== undefined) { this._allowUnauthenticatedIdentities = config.allowUnauthenticatedIdentities; }
+        if (config.cognitoEvents !== undefined) { this._cognitoEvents = config.cognitoEvents; }
+        if (config.cognitoIdentityProviders !== undefined) { this._cognitoIdentityProviders.internalValue = config.cognitoIdentityProviders; }
+        if (config.cognitoStreams !== undefined) { this._cognitoStreams.internalValue = config.cognitoStreams; }
+        if (config.developerProviderName !== undefined) { this._developerProviderName = config.developerProviderName; }
+        if (config.identityPoolName !== undefined) { this._identityPoolName = config.identityPoolName; }
+        if (config.identityPoolTags !== undefined) { this._identityPoolTags.internalValue = config.identityPoolTags; }
+        if (config.openIdConnectProviderArNs !== undefined) { this._openIdConnectProviderArNs = config.openIdConnectProviderArNs; }
+        if (config.pushSync !== undefined) { this._pushSync.internalValue = config.pushSync; }
+        if (config.samlProviderArNs !== undefined) { this._samlProviderArNs = config.samlProviderArNs; }
+        if (config.supportedLoginProviders !== undefined) { this._supportedLoginProviders = config.supportedLoginProviders; }
     }
 
     /** @internal */

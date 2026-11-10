@@ -114,13 +114,13 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps) {
-        this._bandwidth = config.bandwidth;
-        this._connectionName = config.connectionName;
-        this._lagId = config.lagId;
-        this._location = config.location;
-        this._providerName = config.providerName;
-        this._requestMacSec = config.requestMacSec;
-        this._tags.internalValue = config.tags;
+        if (config.bandwidth !== undefined) { this._bandwidth = config.bandwidth; }
+        if (config.connectionName !== undefined) { this._connectionName = config.connectionName; }
+        if (config.lagId !== undefined) { this._lagId = config.lagId; }
+        if (config.location !== undefined) { this._location = config.location; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.requestMacSec !== undefined) { this._requestMacSec = config.requestMacSec; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

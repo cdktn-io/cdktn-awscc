@@ -94,10 +94,10 @@ export class CcModelPackageGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelPackageGroupProps) {
-        this._modelPackageGroupDescription = config.modelPackageGroupDescription;
-        this._modelPackageGroupName = config.modelPackageGroupName;
-        this._modelPackageGroupPolicy = config.modelPackageGroupPolicy;
-        this._tags.internalValue = config.tags;
+        if (config.modelPackageGroupDescription !== undefined) { this._modelPackageGroupDescription = config.modelPackageGroupDescription; }
+        if (config.modelPackageGroupName !== undefined) { this._modelPackageGroupName = config.modelPackageGroupName; }
+        if (config.modelPackageGroupPolicy !== undefined) { this._modelPackageGroupPolicy = config.modelPackageGroupPolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

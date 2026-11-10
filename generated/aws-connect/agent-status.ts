@@ -120,14 +120,14 @@ export class CcAgentStatus extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentStatusProps) {
-        this._description = config.description;
-        this._displayOrder = config.displayOrder;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._resetOrderNumber = config.resetOrderNumber;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayOrder !== undefined) { this._displayOrder = config.displayOrder; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resetOrderNumber !== undefined) { this._resetOrderNumber = config.resetOrderNumber; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

@@ -98,10 +98,10 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchedulingPolicyProps = {}) {
-        this._fairsharePolicy.internalValue = config.fairsharePolicy;
-        this._name = config.name;
-        this._quotaSharePolicy.internalValue = config.quotaSharePolicy;
-        this._tags = config.tags;
+        if (config.fairsharePolicy !== undefined) { this._fairsharePolicy.internalValue = config.fairsharePolicy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.quotaSharePolicy !== undefined) { this._quotaSharePolicy.internalValue = config.quotaSharePolicy; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

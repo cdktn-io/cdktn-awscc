@@ -134,16 +134,16 @@ export class CcRepositoryCreationTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryCreationTemplateProps) {
-        this._appliedFor = config.appliedFor;
-        this._customRoleArn = config.customRoleArn;
-        this._description = config.description;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._imageTagMutability = config.imageTagMutability;
-        this._imageTagMutabilityExclusionFilters.internalValue = config.imageTagMutabilityExclusionFilters;
-        this._lifecyclePolicy = config.lifecyclePolicy;
-        this._prefix = config.prefix;
-        this._repositoryPolicy = config.repositoryPolicy;
-        this._resourceTags.internalValue = config.resourceTags;
+        if (config.appliedFor !== undefined) { this._appliedFor = config.appliedFor; }
+        if (config.customRoleArn !== undefined) { this._customRoleArn = config.customRoleArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.imageTagMutability !== undefined) { this._imageTagMutability = config.imageTagMutability; }
+        if (config.imageTagMutabilityExclusionFilters !== undefined) { this._imageTagMutabilityExclusionFilters.internalValue = config.imageTagMutabilityExclusionFilters; }
+        if (config.lifecyclePolicy !== undefined) { this._lifecyclePolicy = config.lifecyclePolicy; }
+        if (config.prefix !== undefined) { this._prefix = config.prefix; }
+        if (config.repositoryPolicy !== undefined) { this._repositoryPolicy = config.repositoryPolicy; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
     }
 
     /** @internal */

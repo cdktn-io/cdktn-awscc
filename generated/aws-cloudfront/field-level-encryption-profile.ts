@@ -79,7 +79,7 @@ export class CcFieldLevelEncryptionProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFieldLevelEncryptionProfileProps) {
-        this._fieldLevelEncryptionProfileConfig.internalValue = config.fieldLevelEncryptionProfileConfig;
+        if (config.fieldLevelEncryptionProfileConfig !== undefined) { this._fieldLevelEncryptionProfileConfig.internalValue = config.fieldLevelEncryptionProfileConfig; }
     }
 
     /** @internal */

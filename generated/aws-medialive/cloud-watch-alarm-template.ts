@@ -149,19 +149,19 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudWatchAlarmTemplateProps) {
-        this._comparisonOperator = config.comparisonOperator;
-        this._datapointsToAlarm = config.datapointsToAlarm;
-        this._description = config.description;
-        this._evaluationPeriods = config.evaluationPeriods;
-        this._groupIdentifier = config.groupIdentifier;
-        this._metricName = config.metricName;
-        this._name = config.name;
-        this._period = config.period;
-        this._statistic = config.statistic;
-        this._tags = config.tags;
-        this._targetResourceType = config.targetResourceType;
-        this._threshold = config.threshold;
-        this._treatMissingData = config.treatMissingData;
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.datapointsToAlarm !== undefined) { this._datapointsToAlarm = config.datapointsToAlarm; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.evaluationPeriods !== undefined) { this._evaluationPeriods = config.evaluationPeriods; }
+        if (config.groupIdentifier !== undefined) { this._groupIdentifier = config.groupIdentifier; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetResourceType !== undefined) { this._targetResourceType = config.targetResourceType; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
     }
 
     /** @internal */

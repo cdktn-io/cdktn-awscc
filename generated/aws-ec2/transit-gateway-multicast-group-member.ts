@@ -89,9 +89,9 @@ export class CcTransitGatewayMulticastGroupMember extends cdktn.TerraformResourc
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayMulticastGroupMemberProps) {
-        this._groupIpAddress = config.groupIpAddress;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId;
+        if (config.groupIpAddress !== undefined) { this._groupIpAddress = config.groupIpAddress; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.transitGatewayMulticastDomainId !== undefined) { this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId; }
     }
 
     /** @internal */

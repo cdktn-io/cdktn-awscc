@@ -86,9 +86,9 @@ export class CcRefreshSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRefreshScheduleProps = {}) {
-        this._awsAccountId = config.awsAccountId;
-        this._dataSetId = config.dataSetId;
-        this._schedule.internalValue = config.schedule;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.dataSetId !== undefined) { this._dataSetId = config.dataSetId; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
     }
 
     /** @internal */

@@ -101,12 +101,12 @@ export class CcEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointProps) {
-        this._description = config.description;
-        this._eventBuses.internalValue = config.eventBuses;
-        this._name = config.name;
-        this._replicationConfig.internalValue = config.replicationConfig;
-        this._roleArn = config.roleArn;
-        this._routingConfig.internalValue = config.routingConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBuses !== undefined) { this._eventBuses.internalValue = config.eventBuses; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.replicationConfig !== undefined) { this._replicationConfig.internalValue = config.replicationConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.routingConfig !== undefined) { this._routingConfig.internalValue = config.routingConfig; }
     }
 
     /** @internal */

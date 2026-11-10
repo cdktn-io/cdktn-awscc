@@ -83,8 +83,8 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
 
     /** @internal */
     public _hydrate(config: CcEnclaveCertificateIamRoleAssociationProps) {
-        this._certificateArn = config.certificateArn;
-        this._roleArn = config.roleArn;
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

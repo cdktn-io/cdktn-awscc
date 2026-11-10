@@ -139,17 +139,17 @@ export class CcPricingRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPricingRuleProps) {
-        this._billingEntity = config.billingEntity;
-        this._description = config.description;
-        this._modifierPercentage = config.modifierPercentage;
-        this._name = config.name;
-        this._operation = config.operation;
-        this._scope = config.scope;
-        this._service = config.service;
-        this._tags.internalValue = config.tags;
-        this._tiering.internalValue = config.tiering;
-        this._type = config.type;
-        this._usageType = config.usageType;
+        if (config.billingEntity !== undefined) { this._billingEntity = config.billingEntity; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.modifierPercentage !== undefined) { this._modifierPercentage = config.modifierPercentage; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operation !== undefined) { this._operation = config.operation; }
+        if (config.scope !== undefined) { this._scope = config.scope; }
+        if (config.service !== undefined) { this._service = config.service; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tiering !== undefined) { this._tiering.internalValue = config.tiering; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.usageType !== undefined) { this._usageType = config.usageType; }
     }
 
     /** @internal */

@@ -89,9 +89,9 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcCoreNetworkPrefixListAssociationProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._prefixListAlias = config.prefixListAlias;
-        this._prefixListArn = config.prefixListArn;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.prefixListAlias !== undefined) { this._prefixListAlias = config.prefixListAlias; }
+        if (config.prefixListArn !== undefined) { this._prefixListArn = config.prefixListArn; }
     }
 
     /** @internal */

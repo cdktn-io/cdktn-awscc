@@ -130,14 +130,14 @@ export class CcProgram extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProgramProps) {
-        this._adBreaks.internalValue = config.adBreaks;
-        this._audienceMedia.internalValue = config.audienceMedia;
-        this._channelName = config.channelName;
-        this._liveSourceName = config.liveSourceName;
-        this._programName = config.programName;
-        this._scheduleConfiguration.internalValue = config.scheduleConfiguration;
-        this._sourceLocationName = config.sourceLocationName;
-        this._vodSourceName = config.vodSourceName;
+        if (config.adBreaks !== undefined) { this._adBreaks.internalValue = config.adBreaks; }
+        if (config.audienceMedia !== undefined) { this._audienceMedia.internalValue = config.audienceMedia; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.liveSourceName !== undefined) { this._liveSourceName = config.liveSourceName; }
+        if (config.programName !== undefined) { this._programName = config.programName; }
+        if (config.scheduleConfiguration !== undefined) { this._scheduleConfiguration.internalValue = config.scheduleConfiguration; }
+        if (config.sourceLocationName !== undefined) { this._sourceLocationName = config.sourceLocationName; }
+        if (config.vodSourceName !== undefined) { this._vodSourceName = config.vodSourceName; }
     }
 
     /** @internal */

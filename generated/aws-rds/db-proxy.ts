@@ -151,19 +151,19 @@ export class CcDBProxy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBProxyProps) {
-        this._auth.internalValue = config.auth;
-        this._dbProxyName = config.dbProxyName;
-        this._debugLogging = config.debugLogging;
-        this._defaultAuthScheme = config.defaultAuthScheme;
-        this._endpointNetworkType = config.endpointNetworkType;
-        this._engineFamily = config.engineFamily;
-        this._idleClientTimeout = config.idleClientTimeout;
-        this._requireTls = config.requireTls;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._targetConnectionNetworkType = config.targetConnectionNetworkType;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
-        this._vpcSubnetIds = config.vpcSubnetIds;
+        if (config.auth !== undefined) { this._auth.internalValue = config.auth; }
+        if (config.dbProxyName !== undefined) { this._dbProxyName = config.dbProxyName; }
+        if (config.debugLogging !== undefined) { this._debugLogging = config.debugLogging; }
+        if (config.defaultAuthScheme !== undefined) { this._defaultAuthScheme = config.defaultAuthScheme; }
+        if (config.endpointNetworkType !== undefined) { this._endpointNetworkType = config.endpointNetworkType; }
+        if (config.engineFamily !== undefined) { this._engineFamily = config.engineFamily; }
+        if (config.idleClientTimeout !== undefined) { this._idleClientTimeout = config.idleClientTimeout; }
+        if (config.requireTls !== undefined) { this._requireTls = config.requireTls; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetConnectionNetworkType !== undefined) { this._targetConnectionNetworkType = config.targetConnectionNetworkType; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
+        if (config.vpcSubnetIds !== undefined) { this._vpcSubnetIds = config.vpcSubnetIds; }
     }
 
     /** @internal */

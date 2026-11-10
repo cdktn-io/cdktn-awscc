@@ -101,10 +101,10 @@ export class CcBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBucketProps) {
-        this._bucketName = config.bucketName;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._outpostId = config.outpostId;
-        this._tags.internalValue = config.tags;
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.outpostId !== undefined) { this._outpostId = config.outpostId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

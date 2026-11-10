@@ -88,10 +88,10 @@ export class CcLimitsProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLimitsProfileProps) {
-        this._accountId = config.accountId;
-        this._description = config.description;
-        this._profileName = config.profileName;
-        this._resourceLimits.internalValue = config.resourceLimits;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.profileName !== undefined) { this._profileName = config.profileName; }
+        if (config.resourceLimits !== undefined) { this._resourceLimits.internalValue = config.resourceLimits; }
     }
 
     /** @internal */

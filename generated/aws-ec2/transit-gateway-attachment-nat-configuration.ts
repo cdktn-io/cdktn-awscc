@@ -95,10 +95,10 @@ export class CcTransitGatewayAttachmentNatConfiguration extends cdktn.TerraformR
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayAttachmentNatConfigurationProps) {
-        this._natGatewayRules.internalValue = config.natGatewayRules;
-        this._natGatewaySupport = config.natGatewaySupport;
-        this._natSystemRouteSupport = config.natSystemRouteSupport;
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
+        if (config.natGatewayRules !== undefined) { this._natGatewayRules.internalValue = config.natGatewayRules; }
+        if (config.natGatewaySupport !== undefined) { this._natGatewaySupport = config.natGatewaySupport; }
+        if (config.natSystemRouteSupport !== undefined) { this._natSystemRouteSupport = config.natSystemRouteSupport; }
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
     }
 
     /** @internal */

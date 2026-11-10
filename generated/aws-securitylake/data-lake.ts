@@ -105,11 +105,11 @@ export class CcDataLake extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataLakeProps = {}) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._metaStoreManagerRoleArn = config.metaStoreManagerRoleArn;
-        this._replicationConfiguration.internalValue = config.replicationConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.metaStoreManagerRoleArn !== undefined) { this._metaStoreManagerRoleArn = config.metaStoreManagerRoleArn; }
+        if (config.replicationConfiguration !== undefined) { this._replicationConfiguration.internalValue = config.replicationConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

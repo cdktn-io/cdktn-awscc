@@ -173,20 +173,20 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._capacity.internalValue = config.capacity;
-        this._connectorConfiguration = config.connectorConfiguration;
-        this._connectorDescription = config.connectorDescription;
-        this._connectorName = config.connectorName;
-        this._kafkaCluster.internalValue = config.kafkaCluster;
-        this._kafkaClusterClientAuthentication.internalValue = config.kafkaClusterClientAuthentication;
-        this._kafkaClusterEncryptionInTransit.internalValue = config.kafkaClusterEncryptionInTransit;
-        this._kafkaConnectVersion = config.kafkaConnectVersion;
-        this._logDelivery.internalValue = config.logDelivery;
-        this._networkType = config.networkType;
-        this._plugins.internalValue = config.plugins;
-        this._serviceExecutionRoleArn = config.serviceExecutionRoleArn;
-        this._tags.internalValue = config.tags;
-        this._workerConfiguration.internalValue = config.workerConfiguration;
+        if (config.capacity !== undefined) { this._capacity.internalValue = config.capacity; }
+        if (config.connectorConfiguration !== undefined) { this._connectorConfiguration = config.connectorConfiguration; }
+        if (config.connectorDescription !== undefined) { this._connectorDescription = config.connectorDescription; }
+        if (config.connectorName !== undefined) { this._connectorName = config.connectorName; }
+        if (config.kafkaCluster !== undefined) { this._kafkaCluster.internalValue = config.kafkaCluster; }
+        if (config.kafkaClusterClientAuthentication !== undefined) { this._kafkaClusterClientAuthentication.internalValue = config.kafkaClusterClientAuthentication; }
+        if (config.kafkaClusterEncryptionInTransit !== undefined) { this._kafkaClusterEncryptionInTransit.internalValue = config.kafkaClusterEncryptionInTransit; }
+        if (config.kafkaConnectVersion !== undefined) { this._kafkaConnectVersion = config.kafkaConnectVersion; }
+        if (config.logDelivery !== undefined) { this._logDelivery.internalValue = config.logDelivery; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.plugins !== undefined) { this._plugins.internalValue = config.plugins; }
+        if (config.serviceExecutionRoleArn !== undefined) { this._serviceExecutionRoleArn = config.serviceExecutionRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workerConfiguration !== undefined) { this._workerConfiguration.internalValue = config.workerConfiguration; }
     }
 
     /** @internal */

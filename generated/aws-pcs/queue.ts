@@ -104,11 +104,11 @@ export class CcQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueProps) {
-        this._clusterId = config.clusterId;
-        this._computeNodeGroupConfigurations.internalValue = config.computeNodeGroupConfigurations;
-        this._name = config.name;
-        this._slurmConfiguration.internalValue = config.slurmConfiguration;
-        this._tags = config.tags;
+        if (config.clusterId !== undefined) { this._clusterId = config.clusterId; }
+        if (config.computeNodeGroupConfigurations !== undefined) { this._computeNodeGroupConfigurations.internalValue = config.computeNodeGroupConfigurations; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.slurmConfiguration !== undefined) { this._slurmConfiguration.internalValue = config.slurmConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

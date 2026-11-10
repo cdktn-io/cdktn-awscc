@@ -115,12 +115,12 @@ export class CcAlgorithm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlgorithmProps) {
-        this._algorithmDescription = config.algorithmDescription;
-        this._algorithmName = config.algorithmName;
-        this._certifyForMarketplace = config.certifyForMarketplace;
-        this._inferenceSpecification.internalValue = config.inferenceSpecification;
-        this._tags.internalValue = config.tags;
-        this._trainingSpecification.internalValue = config.trainingSpecification;
+        if (config.algorithmDescription !== undefined) { this._algorithmDescription = config.algorithmDescription; }
+        if (config.algorithmName !== undefined) { this._algorithmName = config.algorithmName; }
+        if (config.certifyForMarketplace !== undefined) { this._certifyForMarketplace = config.certifyForMarketplace; }
+        if (config.inferenceSpecification !== undefined) { this._inferenceSpecification.internalValue = config.inferenceSpecification; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trainingSpecification !== undefined) { this._trainingSpecification.internalValue = config.trainingSpecification; }
     }
 
     /** @internal */

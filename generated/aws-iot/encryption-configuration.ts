@@ -83,9 +83,9 @@ export class CcEncryptionConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEncryptionConfigurationProps) {
-        this._encryptionType = config.encryptionType;
-        this._kmsAccessRoleArn = config.kmsAccessRoleArn;
-        this._kmsKeyArn = config.kmsKeyArn;
+        if (config.encryptionType !== undefined) { this._encryptionType = config.encryptionType; }
+        if (config.kmsAccessRoleArn !== undefined) { this._kmsAccessRoleArn = config.kmsAccessRoleArn; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
     }
 
     /** @internal */

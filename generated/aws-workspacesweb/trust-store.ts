@@ -80,8 +80,8 @@ export class CcTrustStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrustStoreProps) {
-        this._certificateList = config.certificateList;
-        this._tags.internalValue = config.tags;
+        if (config.certificateList !== undefined) { this._certificateList = config.certificateList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

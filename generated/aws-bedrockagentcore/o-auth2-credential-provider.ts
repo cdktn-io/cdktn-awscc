@@ -113,10 +113,10 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOAuth2CredentialProviderProps) {
-        this._credentialProviderVendor = config.credentialProviderVendor;
-        this._name = config.name;
-        this._oauth2ProviderConfigInput.internalValue = config.oauth2ProviderConfigInput;
-        this._tags.internalValue = config.tags;
+        if (config.credentialProviderVendor !== undefined) { this._credentialProviderVendor = config.credentialProviderVendor; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.oauth2ProviderConfigInput !== undefined) { this._oauth2ProviderConfigInput.internalValue = config.oauth2ProviderConfigInput; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

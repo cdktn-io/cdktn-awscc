@@ -119,12 +119,12 @@ export class CcVolume extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeProps) {
-        this._backupId = config.backupId;
-        this._name = config.name;
-        this._ontapConfiguration.internalValue = config.ontapConfiguration;
-        this._openZfsConfiguration.internalValue = config.openZfsConfiguration;
-        this._tags.internalValue = config.tags;
-        this._volumeType = config.volumeType;
+        if (config.backupId !== undefined) { this._backupId = config.backupId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ontapConfiguration !== undefined) { this._ontapConfiguration.internalValue = config.ontapConfiguration; }
+        if (config.openZfsConfiguration !== undefined) { this._openZfsConfiguration.internalValue = config.openZfsConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.volumeType !== undefined) { this._volumeType = config.volumeType; }
     }
 
     /** @internal */

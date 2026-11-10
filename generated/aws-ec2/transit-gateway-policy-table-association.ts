@@ -83,8 +83,8 @@ export class CcTransitGatewayPolicyTableAssociation extends cdktn.TerraformResou
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayPolicyTableAssociationProps) {
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
-        this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId;
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
+        if (config.transitGatewayPolicyTableId !== undefined) { this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId; }
     }
 
     /** @internal */

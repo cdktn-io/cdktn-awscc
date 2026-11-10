@@ -90,9 +90,9 @@ export class CcInstanceSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceSnapshotProps) {
-        this._instanceName = config.instanceName;
-        this._instanceSnapshotName = config.instanceSnapshotName;
-        this._tags.internalValue = config.tags;
+        if (config.instanceName !== undefined) { this._instanceName = config.instanceName; }
+        if (config.instanceSnapshotName !== undefined) { this._instanceSnapshotName = config.instanceSnapshotName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

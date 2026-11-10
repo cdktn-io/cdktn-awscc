@@ -119,16 +119,16 @@ export class CcVPCEndpointService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCEndpointServiceProps = {}) {
-        this._acceptanceRequired = config.acceptanceRequired;
-        this._contributorInsightsEnabled = config.contributorInsightsEnabled;
-        this._gatewayLoadBalancerArns = config.gatewayLoadBalancerArns;
-        this._networkLoadBalancerArns = config.networkLoadBalancerArns;
-        this._payerResponsibility = config.payerResponsibility;
-        this._privateDnsName = config.privateDnsName;
-        this._privateDnsNameConfiguration.internalValue = config.privateDnsNameConfiguration;
-        this._supportedIpAddressTypes = config.supportedIpAddressTypes;
-        this._supportedRegions = config.supportedRegions;
-        this._tags.internalValue = config.tags;
+        if (config.acceptanceRequired !== undefined) { this._acceptanceRequired = config.acceptanceRequired; }
+        if (config.contributorInsightsEnabled !== undefined) { this._contributorInsightsEnabled = config.contributorInsightsEnabled; }
+        if (config.gatewayLoadBalancerArns !== undefined) { this._gatewayLoadBalancerArns = config.gatewayLoadBalancerArns; }
+        if (config.networkLoadBalancerArns !== undefined) { this._networkLoadBalancerArns = config.networkLoadBalancerArns; }
+        if (config.payerResponsibility !== undefined) { this._payerResponsibility = config.payerResponsibility; }
+        if (config.privateDnsName !== undefined) { this._privateDnsName = config.privateDnsName; }
+        if (config.privateDnsNameConfiguration !== undefined) { this._privateDnsNameConfiguration.internalValue = config.privateDnsNameConfiguration; }
+        if (config.supportedIpAddressTypes !== undefined) { this._supportedIpAddressTypes = config.supportedIpAddressTypes; }
+        if (config.supportedRegions !== undefined) { this._supportedRegions = config.supportedRegions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

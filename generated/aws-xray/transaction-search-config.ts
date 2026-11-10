@@ -83,8 +83,8 @@ export class CcTransactionSearchConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransactionSearchConfigProps = {}) {
-        this._cloudwatchLogsConfiguration.internalValue = config.cloudwatchLogsConfiguration;
-        this._indexingPercentage = config.indexingPercentage;
+        if (config.cloudwatchLogsConfiguration !== undefined) { this._cloudwatchLogsConfiguration.internalValue = config.cloudwatchLogsConfiguration; }
+        if (config.indexingPercentage !== undefined) { this._indexingPercentage = config.indexingPercentage; }
     }
 
     /** @internal */

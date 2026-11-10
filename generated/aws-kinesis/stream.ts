@@ -134,16 +134,16 @@ export class CcStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamProps = {}) {
-        this._desiredShardLevelMetrics = config.desiredShardLevelMetrics;
-        this._maxRecordSizeInKiB = config.maxRecordSizeInKiB;
-        this._name = config.name;
-        this._recordDistributionStrategy = config.recordDistributionStrategy;
-        this._retentionPeriodHours = config.retentionPeriodHours;
-        this._shardCount = config.shardCount;
-        this._streamEncryption.internalValue = config.streamEncryption;
-        this._streamModeDetails.internalValue = config.streamModeDetails;
-        this._tags.internalValue = config.tags;
-        this._warmThroughputMiBps = config.warmThroughputMiBps;
+        if (config.desiredShardLevelMetrics !== undefined) { this._desiredShardLevelMetrics = config.desiredShardLevelMetrics; }
+        if (config.maxRecordSizeInKiB !== undefined) { this._maxRecordSizeInKiB = config.maxRecordSizeInKiB; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recordDistributionStrategy !== undefined) { this._recordDistributionStrategy = config.recordDistributionStrategy; }
+        if (config.retentionPeriodHours !== undefined) { this._retentionPeriodHours = config.retentionPeriodHours; }
+        if (config.shardCount !== undefined) { this._shardCount = config.shardCount; }
+        if (config.streamEncryption !== undefined) { this._streamEncryption.internalValue = config.streamEncryption; }
+        if (config.streamModeDetails !== undefined) { this._streamModeDetails.internalValue = config.streamModeDetails; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.warmThroughputMiBps !== undefined) { this._warmThroughputMiBps = config.warmThroughputMiBps; }
     }
 
     /** @internal */

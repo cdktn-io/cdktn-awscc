@@ -90,9 +90,9 @@ export class CcDirectConnectGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectConnectGatewayProps) {
-        this._amazonSideAsn = config.amazonSideAsn;
-        this._directConnectGatewayName = config.directConnectGatewayName;
-        this._tags.internalValue = config.tags;
+        if (config.amazonSideAsn !== undefined) { this._amazonSideAsn = config.amazonSideAsn; }
+        if (config.directConnectGatewayName !== undefined) { this._directConnectGatewayName = config.directConnectGatewayName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

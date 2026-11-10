@@ -110,13 +110,13 @@ export class CcRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleProps) {
-        this._action.internalValue = config.action;
-        this._listenerIdentifier = config.listenerIdentifier;
-        this._match.internalValue = config.match;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._serviceIdentifier = config.serviceIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.action !== undefined) { this._action.internalValue = config.action; }
+        if (config.listenerIdentifier !== undefined) { this._listenerIdentifier = config.listenerIdentifier; }
+        if (config.match !== undefined) { this._match.internalValue = config.match; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.serviceIdentifier !== undefined) { this._serviceIdentifier = config.serviceIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

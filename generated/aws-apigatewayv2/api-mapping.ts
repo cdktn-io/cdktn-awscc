@@ -95,10 +95,10 @@ export class CcApiMapping extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiMappingProps) {
-        this._apiId = config.apiId;
-        this._apiMappingKey = config.apiMappingKey;
-        this._domainName = config.domainName;
-        this._stage = config.stage;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.apiMappingKey !== undefined) { this._apiMappingKey = config.apiMappingKey; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.stage !== undefined) { this._stage = config.stage; }
     }
 
     /** @internal */

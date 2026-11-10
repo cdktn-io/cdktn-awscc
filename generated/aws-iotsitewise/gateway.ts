@@ -106,11 +106,11 @@ export class CcGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayProps) {
-        this._gatewayCapabilitySummaries.internalValue = config.gatewayCapabilitySummaries;
-        this._gatewayName = config.gatewayName;
-        this._gatewayPlatform.internalValue = config.gatewayPlatform;
-        this._gatewayVersion = config.gatewayVersion;
-        this._tags.internalValue = config.tags;
+        if (config.gatewayCapabilitySummaries !== undefined) { this._gatewayCapabilitySummaries.internalValue = config.gatewayCapabilitySummaries; }
+        if (config.gatewayName !== undefined) { this._gatewayName = config.gatewayName; }
+        if (config.gatewayPlatform !== undefined) { this._gatewayPlatform.internalValue = config.gatewayPlatform; }
+        if (config.gatewayVersion !== undefined) { this._gatewayVersion = config.gatewayVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

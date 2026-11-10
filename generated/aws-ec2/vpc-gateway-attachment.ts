@@ -89,9 +89,9 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCGatewayAttachmentProps) {
-        this._internetGatewayId = config.internetGatewayId;
-        this._vpcId = config.vpcId;
-        this._vpnGatewayId = config.vpnGatewayId;
+        if (config.internetGatewayId !== undefined) { this._internetGatewayId = config.internetGatewayId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+        if (config.vpnGatewayId !== undefined) { this._vpnGatewayId = config.vpnGatewayId; }
     }
 
     /** @internal */

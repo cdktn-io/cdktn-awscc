@@ -155,19 +155,19 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationObjectStorageProps = {}) {
-        this._accessKey = config.accessKey;
-        this._agentArns = config.agentArns;
-        this._bucketName = config.bucketName;
-        this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
-        this._customSecretConfig.internalValue = config.customSecretConfig;
-        this._federatedIdentity.internalValue = config.federatedIdentity;
-        this._secretKey = config.secretKey;
-        this._serverCertificate = config.serverCertificate;
-        this._serverHostname = config.serverHostname;
-        this._serverPort = config.serverPort;
-        this._serverProtocol = config.serverProtocol;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.accessKey !== undefined) { this._accessKey = config.accessKey; }
+        if (config.agentArns !== undefined) { this._agentArns = config.agentArns; }
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.cmkSecretConfig !== undefined) { this._cmkSecretConfig.internalValue = config.cmkSecretConfig; }
+        if (config.customSecretConfig !== undefined) { this._customSecretConfig.internalValue = config.customSecretConfig; }
+        if (config.federatedIdentity !== undefined) { this._federatedIdentity.internalValue = config.federatedIdentity; }
+        if (config.secretKey !== undefined) { this._secretKey = config.secretKey; }
+        if (config.serverCertificate !== undefined) { this._serverCertificate = config.serverCertificate; }
+        if (config.serverHostname !== undefined) { this._serverHostname = config.serverHostname; }
+        if (config.serverPort !== undefined) { this._serverPort = config.serverPort; }
+        if (config.serverProtocol !== undefined) { this._serverProtocol = config.serverProtocol; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

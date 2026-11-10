@@ -115,13 +115,13 @@ export class CcDataCellsFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataCellsFilterProps) {
-        this._columnNames = config.columnNames;
-        this._columnWildcard.internalValue = config.columnWildcard;
-        this._databaseName = config.databaseName;
-        this._name = config.name;
-        this._rowFilter.internalValue = config.rowFilter;
-        this._tableCatalogId = config.tableCatalogId;
-        this._tableName = config.tableName;
+        if (config.columnNames !== undefined) { this._columnNames = config.columnNames; }
+        if (config.columnWildcard !== undefined) { this._columnWildcard.internalValue = config.columnWildcard; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rowFilter !== undefined) { this._rowFilter.internalValue = config.rowFilter; }
+        if (config.tableCatalogId !== undefined) { this._tableCatalogId = config.tableCatalogId; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
     }
 
     /** @internal */

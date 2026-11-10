@@ -137,16 +137,16 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._accessRole = config.accessRole;
-        this._as2Config.internalValue = config.as2Config;
-        this._egressConfig.internalValue = config.egressConfig;
-        this._egressType = config.egressType;
-        this._ipAddressType = config.ipAddressType;
-        this._loggingRole = config.loggingRole;
-        this._securityPolicyName = config.securityPolicyName;
-        this._sftpConfig.internalValue = config.sftpConfig;
-        this._tags.internalValue = config.tags;
-        this._url = config.url;
+        if (config.accessRole !== undefined) { this._accessRole = config.accessRole; }
+        if (config.as2Config !== undefined) { this._as2Config.internalValue = config.as2Config; }
+        if (config.egressConfig !== undefined) { this._egressConfig.internalValue = config.egressConfig; }
+        if (config.egressType !== undefined) { this._egressType = config.egressType; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.loggingRole !== undefined) { this._loggingRole = config.loggingRole; }
+        if (config.securityPolicyName !== undefined) { this._securityPolicyName = config.securityPolicyName; }
+        if (config.sftpConfig !== undefined) { this._sftpConfig.internalValue = config.sftpConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.url !== undefined) { this._url = config.url; }
     }
 
     /** @internal */

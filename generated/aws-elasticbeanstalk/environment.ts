@@ -146,18 +146,18 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._applicationName = config.applicationName;
-        this._cnamePrefix = config.cnamePrefix;
-        this._description = config.description;
-        this._environmentName = config.environmentName;
-        this._operationsRole = config.operationsRole;
-        this._optionSettings.internalValue = config.optionSettings;
-        this._platformArn = config.platformArn;
-        this._solutionStackName = config.solutionStackName;
-        this._tags.internalValue = config.tags;
-        this._templateName = config.templateName;
-        this._tier.internalValue = config.tier;
-        this._versionLabel = config.versionLabel;
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.cnamePrefix !== undefined) { this._cnamePrefix = config.cnamePrefix; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentName !== undefined) { this._environmentName = config.environmentName; }
+        if (config.operationsRole !== undefined) { this._operationsRole = config.operationsRole; }
+        if (config.optionSettings !== undefined) { this._optionSettings.internalValue = config.optionSettings; }
+        if (config.platformArn !== undefined) { this._platformArn = config.platformArn; }
+        if (config.solutionStackName !== undefined) { this._solutionStackName = config.solutionStackName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
+        if (config.tier !== undefined) { this._tier.internalValue = config.tier; }
+        if (config.versionLabel !== undefined) { this._versionLabel = config.versionLabel; }
     }
 
     /** @internal */

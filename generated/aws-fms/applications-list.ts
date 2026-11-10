@@ -91,9 +91,9 @@ export class CcApplicationsList extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationsListProps) {
-        this._appsList.internalValue = config.appsList;
-        this._listName = config.listName;
-        this._tags.internalValue = config.tags;
+        if (config.appsList !== undefined) { this._appsList.internalValue = config.appsList; }
+        if (config.listName !== undefined) { this._listName = config.listName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -98,11 +98,11 @@ export class CcSignalCatalog extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSignalCatalogProps = {}) {
-        this._description = config.description;
-        this._name = config.name;
-        this._nodeCounts.internalValue = config.nodeCounts;
-        this._nodes.internalValue = config.nodes;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nodeCounts !== undefined) { this._nodeCounts.internalValue = config.nodeCounts; }
+        if (config.nodes !== undefined) { this._nodes.internalValue = config.nodes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -134,16 +134,16 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLicenseConfigurationProps) {
-        this._description = config.description;
-        this._disassociateWhenNotFound = config.disassociateWhenNotFound;
-        this._licenseCount = config.licenseCount;
-        this._licenseCountHardLimit = config.licenseCountHardLimit;
-        this._licenseCountingType = config.licenseCountingType;
-        this._licenseExpiry = config.licenseExpiry;
-        this._licenseRules = config.licenseRules;
-        this._name = config.name;
-        this._productInformationList.internalValue = config.productInformationList;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disassociateWhenNotFound !== undefined) { this._disassociateWhenNotFound = config.disassociateWhenNotFound; }
+        if (config.licenseCount !== undefined) { this._licenseCount = config.licenseCount; }
+        if (config.licenseCountHardLimit !== undefined) { this._licenseCountHardLimit = config.licenseCountHardLimit; }
+        if (config.licenseCountingType !== undefined) { this._licenseCountingType = config.licenseCountingType; }
+        if (config.licenseExpiry !== undefined) { this._licenseExpiry = config.licenseExpiry; }
+        if (config.licenseRules !== undefined) { this._licenseRules = config.licenseRules; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.productInformationList !== undefined) { this._productInformationList.internalValue = config.productInformationList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

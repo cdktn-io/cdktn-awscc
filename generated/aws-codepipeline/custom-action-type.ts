@@ -123,14 +123,14 @@ export class CcCustomActionType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomActionTypeProps) {
-        this._category = config.category;
-        this._configurationProperties.internalValue = config.configurationProperties;
-        this._inputArtifactDetails.internalValue = config.inputArtifactDetails;
-        this._outputArtifactDetails.internalValue = config.outputArtifactDetails;
-        this._providerName = config.providerName;
-        this._settings.internalValue = config.settings;
-        this._tags.internalValue = config.tags;
-        this._version = config.version;
+        if (config.category !== undefined) { this._category = config.category; }
+        if (config.configurationProperties !== undefined) { this._configurationProperties.internalValue = config.configurationProperties; }
+        if (config.inputArtifactDetails !== undefined) { this._inputArtifactDetails.internalValue = config.inputArtifactDetails; }
+        if (config.outputArtifactDetails !== undefined) { this._outputArtifactDetails.internalValue = config.outputArtifactDetails; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.settings !== undefined) { this._settings.internalValue = config.settings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

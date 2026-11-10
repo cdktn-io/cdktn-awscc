@@ -142,17 +142,17 @@ export class CcQuickResponse extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQuickResponseProps) {
-        this._channels = config.channels;
-        this._content.internalValue = config.content;
-        this._contentType = config.contentType;
-        this._description = config.description;
-        this._groupingConfiguration.internalValue = config.groupingConfiguration;
-        this._isActive = config.isActive;
-        this._knowledgeBaseArn = config.knowledgeBaseArn;
-        this._language = config.language;
-        this._name = config.name;
-        this._shortcutKey = config.shortcutKey;
-        this._tags.internalValue = config.tags;
+        if (config.channels !== undefined) { this._channels = config.channels; }
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.contentType !== undefined) { this._contentType = config.contentType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.groupingConfiguration !== undefined) { this._groupingConfiguration.internalValue = config.groupingConfiguration; }
+        if (config.isActive !== undefined) { this._isActive = config.isActive; }
+        if (config.knowledgeBaseArn !== undefined) { this._knowledgeBaseArn = config.knowledgeBaseArn; }
+        if (config.language !== undefined) { this._language = config.language; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.shortcutKey !== undefined) { this._shortcutKey = config.shortcutKey; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

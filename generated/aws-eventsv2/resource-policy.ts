@@ -83,8 +83,8 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourcePolicyProps) {
-        this._eventBusArn = config.eventBusArn;
-        this._policyDocument = config.policyDocument;
+        if (config.eventBusArn !== undefined) { this._eventBusArn = config.eventBusArn; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
     }
 
     /** @internal */

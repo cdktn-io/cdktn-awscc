@@ -84,8 +84,8 @@ export class CcOptOutList extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOptOutListProps = {}) {
-        this._optOutListName = config.optOutListName;
-        this._tags.internalValue = config.tags;
+        if (config.optOutListName !== undefined) { this._optOutListName = config.optOutListName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

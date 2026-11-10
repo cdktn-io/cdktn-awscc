@@ -101,11 +101,11 @@ export class CcLaunchTemplateConstraint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLaunchTemplateConstraintProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._rules = config.rules;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.rules !== undefined) { this._rules = config.rules; }
     }
 
     /** @internal */

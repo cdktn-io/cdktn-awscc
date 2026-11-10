@@ -83,8 +83,8 @@ export class CcSqlHaStandbyDetectedInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSqlHaStandbyDetectedInstanceProps) {
-        this._instanceId = config.instanceId;
-        this._sqlServerCredentials = config.sqlServerCredentials;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.sqlServerCredentials !== undefined) { this._sqlServerCredentials = config.sqlServerCredentials; }
     }
 
     /** @internal */

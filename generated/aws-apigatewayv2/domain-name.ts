@@ -103,11 +103,11 @@ export class CcDomainName extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainNameProps) {
-        this._domainName = config.domainName;
-        this._domainNameConfigurations.internalValue = config.domainNameConfigurations;
-        this._mutualTlsAuthentication.internalValue = config.mutualTlsAuthentication;
-        this._routingMode = config.routingMode;
-        this._tags = config.tags;
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainNameConfigurations !== undefined) { this._domainNameConfigurations.internalValue = config.domainNameConfigurations; }
+        if (config.mutualTlsAuthentication !== undefined) { this._mutualTlsAuthentication.internalValue = config.mutualTlsAuthentication; }
+        if (config.routingMode !== undefined) { this._routingMode = config.routingMode; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

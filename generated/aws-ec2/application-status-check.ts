@@ -164,21 +164,21 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationStatusCheckProps) {
-        this._aggregation = config.aggregation;
-        this._deviceIndex = config.deviceIndex;
-        this._failureThreshold = config.failureThreshold;
-        this._healthCheckPaths.internalValue = config.healthCheckPaths;
-        this._initializationGracePeriodSeconds = config.initializationGracePeriodSeconds;
-        this._interval = config.interval;
-        this._ipScope = config.ipScope;
-        this._ipVersion = config.ipVersion;
-        this._path = config.path;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._statusCodeMatcher = config.statusCodeMatcher;
-        this._successThreshold = config.successThreshold;
-        this._tags.internalValue = config.tags;
-        this._timeout = config.timeout;
+        if (config.aggregation !== undefined) { this._aggregation = config.aggregation; }
+        if (config.deviceIndex !== undefined) { this._deviceIndex = config.deviceIndex; }
+        if (config.failureThreshold !== undefined) { this._failureThreshold = config.failureThreshold; }
+        if (config.healthCheckPaths !== undefined) { this._healthCheckPaths.internalValue = config.healthCheckPaths; }
+        if (config.initializationGracePeriodSeconds !== undefined) { this._initializationGracePeriodSeconds = config.initializationGracePeriodSeconds; }
+        if (config.interval !== undefined) { this._interval = config.interval; }
+        if (config.ipScope !== undefined) { this._ipScope = config.ipScope; }
+        if (config.ipVersion !== undefined) { this._ipVersion = config.ipVersion; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.statusCodeMatcher !== undefined) { this._statusCodeMatcher = config.statusCodeMatcher; }
+        if (config.successThreshold !== undefined) { this._successThreshold = config.successThreshold; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
     }
 
     /** @internal */

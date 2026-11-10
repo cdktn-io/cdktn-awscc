@@ -77,7 +77,7 @@ export class CcVPCBlockPublicAccessOptions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCBlockPublicAccessOptionsProps) {
-        this._internetGatewayBlockMode = config.internetGatewayBlockMode;
+        if (config.internetGatewayBlockMode !== undefined) { this._internetGatewayBlockMode = config.internetGatewayBlockMode; }
     }
 
     /** @internal */

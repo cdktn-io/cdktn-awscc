@@ -82,8 +82,8 @@ export class CcUserAccessLoggingSettings extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserAccessLoggingSettingsProps) {
-        this._kinesisStreamArn = config.kinesisStreamArn;
-        this._tags.internalValue = config.tags;
+        if (config.kinesisStreamArn !== undefined) { this._kinesisStreamArn = config.kinesisStreamArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

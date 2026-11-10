@@ -119,14 +119,14 @@ export class CcUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProps) {
-        this._accessString = config.accessString;
-        this._authenticationMode.internalValue = config.authenticationMode;
-        this._engine = config.engine;
-        this._noPasswordRequired = config.noPasswordRequired;
-        this._passwords = config.passwords;
-        this._tags.internalValue = config.tags;
-        this._userId = config.userId;
-        this._userName = config.userName;
+        if (config.accessString !== undefined) { this._accessString = config.accessString; }
+        if (config.authenticationMode !== undefined) { this._authenticationMode.internalValue = config.authenticationMode; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.noPasswordRequired !== undefined) { this._noPasswordRequired = config.noPasswordRequired; }
+        if (config.passwords !== undefined) { this._passwords = config.passwords; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userId !== undefined) { this._userId = config.userId; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
     }
 
     /** @internal */

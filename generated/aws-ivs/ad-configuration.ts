@@ -98,10 +98,10 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAdConfigurationProps) {
-        this._mediaTailorPlaybackConfigurations.internalValue = config.mediaTailorPlaybackConfigurations;
-        this._name = config.name;
-        this._postRollConfiguration.internalValue = config.postRollConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.mediaTailorPlaybackConfigurations !== undefined) { this._mediaTailorPlaybackConfigurations.internalValue = config.mediaTailorPlaybackConfigurations; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.postRollConfiguration !== undefined) { this._postRollConfiguration.internalValue = config.postRollConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

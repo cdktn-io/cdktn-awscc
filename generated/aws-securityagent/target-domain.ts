@@ -90,9 +90,9 @@ export class CcTargetDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTargetDomainProps) {
-        this._tags.internalValue = config.tags;
-        this._targetDomainName = config.targetDomainName;
-        this._verificationMethod = config.verificationMethod;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDomainName !== undefined) { this._targetDomainName = config.targetDomainName; }
+        if (config.verificationMethod !== undefined) { this._verificationMethod = config.verificationMethod; }
     }
 
     /** @internal */

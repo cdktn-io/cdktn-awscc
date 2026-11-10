@@ -122,14 +122,14 @@ export class CcSchema extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchemaProps) {
-        this._checkpointVersion.internalValue = config.checkpointVersion;
-        this._compatibility = config.compatibility;
-        this._dataFormat = config.dataFormat;
-        this._description = config.description;
-        this._name = config.name;
-        this._registry.internalValue = config.registry;
-        this._schemaDefinition = config.schemaDefinition;
-        this._tags.internalValue = config.tags;
+        if (config.checkpointVersion !== undefined) { this._checkpointVersion.internalValue = config.checkpointVersion; }
+        if (config.compatibility !== undefined) { this._compatibility = config.compatibility; }
+        if (config.dataFormat !== undefined) { this._dataFormat = config.dataFormat; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.registry !== undefined) { this._registry.internalValue = config.registry; }
+        if (config.schemaDefinition !== undefined) { this._schemaDefinition = config.schemaDefinition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

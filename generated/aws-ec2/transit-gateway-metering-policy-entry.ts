@@ -143,18 +143,18 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayMeteringPolicyEntryProps) {
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationPortRange = config.destinationPortRange;
-        this._destinationTransitGatewayAttachmentId = config.destinationTransitGatewayAttachmentId;
-        this._destinationTransitGatewayAttachmentType = config.destinationTransitGatewayAttachmentType;
-        this._meteredAccount = config.meteredAccount;
-        this._policyRuleNumber = config.policyRuleNumber;
-        this._protocol = config.protocol;
-        this._sourceCidrBlock = config.sourceCidrBlock;
-        this._sourcePortRange = config.sourcePortRange;
-        this._sourceTransitGatewayAttachmentId = config.sourceTransitGatewayAttachmentId;
-        this._sourceTransitGatewayAttachmentType = config.sourceTransitGatewayAttachmentType;
-        this._transitGatewayMeteringPolicyId = config.transitGatewayMeteringPolicyId;
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationPortRange !== undefined) { this._destinationPortRange = config.destinationPortRange; }
+        if (config.destinationTransitGatewayAttachmentId !== undefined) { this._destinationTransitGatewayAttachmentId = config.destinationTransitGatewayAttachmentId; }
+        if (config.destinationTransitGatewayAttachmentType !== undefined) { this._destinationTransitGatewayAttachmentType = config.destinationTransitGatewayAttachmentType; }
+        if (config.meteredAccount !== undefined) { this._meteredAccount = config.meteredAccount; }
+        if (config.policyRuleNumber !== undefined) { this._policyRuleNumber = config.policyRuleNumber; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.sourceCidrBlock !== undefined) { this._sourceCidrBlock = config.sourceCidrBlock; }
+        if (config.sourcePortRange !== undefined) { this._sourcePortRange = config.sourcePortRange; }
+        if (config.sourceTransitGatewayAttachmentId !== undefined) { this._sourceTransitGatewayAttachmentId = config.sourceTransitGatewayAttachmentId; }
+        if (config.sourceTransitGatewayAttachmentType !== undefined) { this._sourceTransitGatewayAttachmentType = config.sourceTransitGatewayAttachmentType; }
+        if (config.transitGatewayMeteringPolicyId !== undefined) { this._transitGatewayMeteringPolicyId = config.transitGatewayMeteringPolicyId; }
     }
 
     /** @internal */

@@ -100,10 +100,10 @@ export class CcResourceVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceVersionProps) {
-        this._executionRoleArn = config.executionRoleArn;
-        this._loggingConfig.internalValue = config.loggingConfig;
-        this._schemaHandlerPackage = config.schemaHandlerPackage;
-        this._typeName = config.typeName;
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.loggingConfig !== undefined) { this._loggingConfig.internalValue = config.loggingConfig; }
+        if (config.schemaHandlerPackage !== undefined) { this._schemaHandlerPackage = config.schemaHandlerPackage; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
     }
 
     /** @internal */

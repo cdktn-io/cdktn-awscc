@@ -95,10 +95,10 @@ export class CcStudioSessionMapping extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStudioSessionMappingProps) {
-        this._identityName = config.identityName;
-        this._identityType = config.identityType;
-        this._sessionPolicyArn = config.sessionPolicyArn;
-        this._studioId = config.studioId;
+        if (config.identityName !== undefined) { this._identityName = config.identityName; }
+        if (config.identityType !== undefined) { this._identityType = config.identityType; }
+        if (config.sessionPolicyArn !== undefined) { this._sessionPolicyArn = config.sessionPolicyArn; }
+        if (config.studioId !== undefined) { this._studioId = config.studioId; }
     }
 
     /** @internal */

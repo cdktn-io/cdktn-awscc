@@ -111,16 +111,16 @@ export class CcAuthorizer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAuthorizerProps) {
-        this._authType = config.authType;
-        this._authorizerCredentials = config.authorizerCredentials;
-        this._authorizerResultTtlInSeconds = config.authorizerResultTtlInSeconds;
-        this._authorizerUri = config.authorizerUri;
-        this._identitySource = config.identitySource;
-        this._identityValidationExpression = config.identityValidationExpression;
-        this._name = config.name;
-        this._providerArNs = config.providerArNs;
-        this._restApiId = config.restApiId;
-        this._type = config.type;
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.authorizerCredentials !== undefined) { this._authorizerCredentials = config.authorizerCredentials; }
+        if (config.authorizerResultTtlInSeconds !== undefined) { this._authorizerResultTtlInSeconds = config.authorizerResultTtlInSeconds; }
+        if (config.authorizerUri !== undefined) { this._authorizerUri = config.authorizerUri; }
+        if (config.identitySource !== undefined) { this._identitySource = config.identitySource; }
+        if (config.identityValidationExpression !== undefined) { this._identityValidationExpression = config.identityValidationExpression; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerArNs !== undefined) { this._providerArNs = config.providerArNs; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

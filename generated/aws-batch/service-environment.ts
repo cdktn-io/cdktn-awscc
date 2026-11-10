@@ -94,11 +94,11 @@ export class CcServiceEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceEnvironmentProps) {
-        this._capacityLimits.internalValue = config.capacityLimits;
-        this._serviceEnvironmentName = config.serviceEnvironmentName;
-        this._serviceEnvironmentType = config.serviceEnvironmentType;
-        this._state = config.state;
-        this._tags = config.tags;
+        if (config.capacityLimits !== undefined) { this._capacityLimits.internalValue = config.capacityLimits; }
+        if (config.serviceEnvironmentName !== undefined) { this._serviceEnvironmentName = config.serviceEnvironmentName; }
+        if (config.serviceEnvironmentType !== undefined) { this._serviceEnvironmentType = config.serviceEnvironmentType; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

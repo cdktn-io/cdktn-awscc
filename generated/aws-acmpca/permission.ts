@@ -95,10 +95,10 @@ export class CcPermission extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPermissionProps) {
-        this._actions = config.actions;
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._principal = config.principal;
-        this._sourceAccount = config.sourceAccount;
+        if (config.actions !== undefined) { this._actions = config.actions; }
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.sourceAccount !== undefined) { this._sourceAccount = config.sourceAccount; }
     }
 
     /** @internal */

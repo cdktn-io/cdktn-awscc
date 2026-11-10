@@ -105,14 +105,14 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRestoreTestingSelectionProps) {
-        this._iamRoleArn = config.iamRoleArn;
-        this._protectedResourceArns = config.protectedResourceArns;
-        this._protectedResourceConditions.internalValue = config.protectedResourceConditions;
-        this._protectedResourceType = config.protectedResourceType;
-        this._restoreMetadataOverrides = config.restoreMetadataOverrides;
-        this._restoreTestingPlanName = config.restoreTestingPlanName;
-        this._restoreTestingSelectionName = config.restoreTestingSelectionName;
-        this._validationWindowHours = config.validationWindowHours;
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.protectedResourceArns !== undefined) { this._protectedResourceArns = config.protectedResourceArns; }
+        if (config.protectedResourceConditions !== undefined) { this._protectedResourceConditions.internalValue = config.protectedResourceConditions; }
+        if (config.protectedResourceType !== undefined) { this._protectedResourceType = config.protectedResourceType; }
+        if (config.restoreMetadataOverrides !== undefined) { this._restoreMetadataOverrides = config.restoreMetadataOverrides; }
+        if (config.restoreTestingPlanName !== undefined) { this._restoreTestingPlanName = config.restoreTestingPlanName; }
+        if (config.restoreTestingSelectionName !== undefined) { this._restoreTestingSelectionName = config.restoreTestingSelectionName; }
+        if (config.validationWindowHours !== undefined) { this._validationWindowHours = config.validationWindowHours; }
     }
 
     /** @internal */

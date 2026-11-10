@@ -98,11 +98,11 @@ export class CcSimulation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSimulationProps) {
-        this._maximumDuration = config.maximumDuration;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._schemaS3Location.internalValue = config.schemaS3Location;
-        this._snapshotS3Location.internalValue = config.snapshotS3Location;
+        if (config.maximumDuration !== undefined) { this._maximumDuration = config.maximumDuration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.schemaS3Location !== undefined) { this._schemaS3Location.internalValue = config.schemaS3Location; }
+        if (config.snapshotS3Location !== undefined) { this._snapshotS3Location.internalValue = config.snapshotS3Location; }
     }
 
     /** @internal */

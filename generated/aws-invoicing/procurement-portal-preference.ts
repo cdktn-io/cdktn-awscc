@@ -161,20 +161,20 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProcurementPortalPreferenceProps) {
-        this._buyerDomain = config.buyerDomain;
-        this._buyerIdentifier = config.buyerIdentifier;
-        this._contacts.internalValue = config.contacts;
-        this._einvoiceDeliveryEnabled = config.einvoiceDeliveryEnabled;
-        this._einvoiceDeliveryPreference.internalValue = config.einvoiceDeliveryPreference;
-        this._procurementPortalInstanceEndpoint = config.procurementPortalInstanceEndpoint;
-        this._procurementPortalName = config.procurementPortalName;
-        this._procurementPortalSharedSecret = config.procurementPortalSharedSecret;
-        this._purchaseOrderRetrievalEnabled = config.purchaseOrderRetrievalEnabled;
-        this._selector.internalValue = config.selector;
-        this._supplierDomain = config.supplierDomain;
-        this._supplierIdentifier = config.supplierIdentifier;
-        this._tags.internalValue = config.tags;
-        this._testEnvPreference.internalValue = config.testEnvPreference;
+        if (config.buyerDomain !== undefined) { this._buyerDomain = config.buyerDomain; }
+        if (config.buyerIdentifier !== undefined) { this._buyerIdentifier = config.buyerIdentifier; }
+        if (config.contacts !== undefined) { this._contacts.internalValue = config.contacts; }
+        if (config.einvoiceDeliveryEnabled !== undefined) { this._einvoiceDeliveryEnabled = config.einvoiceDeliveryEnabled; }
+        if (config.einvoiceDeliveryPreference !== undefined) { this._einvoiceDeliveryPreference.internalValue = config.einvoiceDeliveryPreference; }
+        if (config.procurementPortalInstanceEndpoint !== undefined) { this._procurementPortalInstanceEndpoint = config.procurementPortalInstanceEndpoint; }
+        if (config.procurementPortalName !== undefined) { this._procurementPortalName = config.procurementPortalName; }
+        if (config.procurementPortalSharedSecret !== undefined) { this._procurementPortalSharedSecret = config.procurementPortalSharedSecret; }
+        if (config.purchaseOrderRetrievalEnabled !== undefined) { this._purchaseOrderRetrievalEnabled = config.purchaseOrderRetrievalEnabled; }
+        if (config.selector !== undefined) { this._selector.internalValue = config.selector; }
+        if (config.supplierDomain !== undefined) { this._supplierDomain = config.supplierDomain; }
+        if (config.supplierIdentifier !== undefined) { this._supplierIdentifier = config.supplierIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.testEnvPreference !== undefined) { this._testEnvPreference.internalValue = config.testEnvPreference; }
     }
 
     /** @internal */

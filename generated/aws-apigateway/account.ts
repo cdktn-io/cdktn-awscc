@@ -75,7 +75,7 @@ export class CcAccount extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountProps = {}) {
-        this._cloudwatchRoleArn = config.cloudwatchRoleArn;
+        if (config.cloudwatchRoleArn !== undefined) { this._cloudwatchRoleArn = config.cloudwatchRoleArn; }
     }
 
     /** @internal */

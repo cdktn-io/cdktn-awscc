@@ -144,23 +144,23 @@ export class CcImageBuilder extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImageBuilderProps) {
-        this._accessEndpoints.internalValue = config.accessEndpoints;
-        this._appstreamAgentVersion = config.appstreamAgentVersion;
-        this._description = config.description;
-        this._disableImdsv1 = config.disableImdsv1;
-        this._displayName = config.displayName;
-        this._domainJoinInfo.internalValue = config.domainJoinInfo;
-        this._enableDefaultInternetAccess = config.enableDefaultInternetAccess;
-        this._iamRoleArn = config.iamRoleArn;
-        this._imageArn = config.imageArn;
-        this._imageName = config.imageName;
-        this._instanceType = config.instanceType;
-        this._name = config.name;
-        this._rootVolumeConfig.internalValue = config.rootVolumeConfig;
-        this._softwaresToInstall = config.softwaresToInstall;
-        this._softwaresToUninstall = config.softwaresToUninstall;
-        this._tags.internalValue = config.tags;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.accessEndpoints !== undefined) { this._accessEndpoints.internalValue = config.accessEndpoints; }
+        if (config.appstreamAgentVersion !== undefined) { this._appstreamAgentVersion = config.appstreamAgentVersion; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableImdsv1 !== undefined) { this._disableImdsv1 = config.disableImdsv1; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.domainJoinInfo !== undefined) { this._domainJoinInfo.internalValue = config.domainJoinInfo; }
+        if (config.enableDefaultInternetAccess !== undefined) { this._enableDefaultInternetAccess = config.enableDefaultInternetAccess; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.imageArn !== undefined) { this._imageArn = config.imageArn; }
+        if (config.imageName !== undefined) { this._imageName = config.imageName; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rootVolumeConfig !== undefined) { this._rootVolumeConfig.internalValue = config.rootVolumeConfig; }
+        if (config.softwaresToInstall !== undefined) { this._softwaresToInstall = config.softwaresToInstall; }
+        if (config.softwaresToUninstall !== undefined) { this._softwaresToUninstall = config.softwaresToUninstall; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

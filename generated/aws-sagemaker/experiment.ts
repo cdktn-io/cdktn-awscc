@@ -96,10 +96,10 @@ export class CcExperiment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExperimentProps) {
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._experimentName = config.experimentName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.experimentName !== undefined) { this._experimentName = config.experimentName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

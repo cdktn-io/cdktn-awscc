@@ -114,13 +114,13 @@ export class CcContent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContentProps) {
-        this._knowledgeBaseId = config.knowledgeBaseId;
-        this._metadata = config.metadata;
-        this._name = config.name;
-        this._overrideLinkOutUri = config.overrideLinkOutUri;
-        this._tags.internalValue = config.tags;
-        this._title = config.title;
-        this._uploadId = config.uploadId;
+        if (config.knowledgeBaseId !== undefined) { this._knowledgeBaseId = config.knowledgeBaseId; }
+        if (config.metadata !== undefined) { this._metadata = config.metadata; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.overrideLinkOutUri !== undefined) { this._overrideLinkOutUri = config.overrideLinkOutUri; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.uploadId !== undefined) { this._uploadId = config.uploadId; }
     }
 
     /** @internal */

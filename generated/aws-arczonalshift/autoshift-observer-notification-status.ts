@@ -75,7 +75,7 @@ export class CcAutoshiftObserverNotificationStatus extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcAutoshiftObserverNotificationStatusProps) {
-        this._status = config.status;
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

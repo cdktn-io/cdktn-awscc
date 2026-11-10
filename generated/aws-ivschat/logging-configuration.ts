@@ -94,9 +94,9 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoggingConfigurationProps) {
-        this._destinationConfiguration.internalValue = config.destinationConfiguration;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.destinationConfiguration !== undefined) { this._destinationConfiguration.internalValue = config.destinationConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

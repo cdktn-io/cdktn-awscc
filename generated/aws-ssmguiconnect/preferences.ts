@@ -80,7 +80,7 @@ export class CcPreferences extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPreferencesProps = {}) {
-        this._connectionRecordingPreferences.internalValue = config.connectionRecordingPreferences;
+        if (config.connectionRecordingPreferences !== undefined) { this._connectionRecordingPreferences.internalValue = config.connectionRecordingPreferences; }
     }
 
     /** @internal */

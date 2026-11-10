@@ -136,17 +136,17 @@ export class CcTransformer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransformerProps) {
-        this._ediType.internalValue = config.ediType;
-        this._fileFormat = config.fileFormat;
-        this._inputConversion.internalValue = config.inputConversion;
-        this._mapping.internalValue = config.mapping;
-        this._mappingTemplate = config.mappingTemplate;
-        this._name = config.name;
-        this._outputConversion.internalValue = config.outputConversion;
-        this._sampleDocument = config.sampleDocument;
-        this._sampleDocuments.internalValue = config.sampleDocuments;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.ediType !== undefined) { this._ediType.internalValue = config.ediType; }
+        if (config.fileFormat !== undefined) { this._fileFormat = config.fileFormat; }
+        if (config.inputConversion !== undefined) { this._inputConversion.internalValue = config.inputConversion; }
+        if (config.mapping !== undefined) { this._mapping.internalValue = config.mapping; }
+        if (config.mappingTemplate !== undefined) { this._mappingTemplate = config.mappingTemplate; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputConversion !== undefined) { this._outputConversion.internalValue = config.outputConversion; }
+        if (config.sampleDocument !== undefined) { this._sampleDocument = config.sampleDocument; }
+        if (config.sampleDocuments !== undefined) { this._sampleDocuments.internalValue = config.sampleDocuments; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

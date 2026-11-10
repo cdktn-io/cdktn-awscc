@@ -83,8 +83,8 @@ export class CcRouteServerAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteServerAssociationProps) {
-        this._routeServerId = config.routeServerId;
-        this._vpcId = config.vpcId;
+        if (config.routeServerId !== undefined) { this._routeServerId = config.routeServerId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

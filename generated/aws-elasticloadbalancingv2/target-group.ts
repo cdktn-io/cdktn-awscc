@@ -194,26 +194,26 @@ export class CcTargetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTargetGroupProps = {}) {
-        this._healthCheckEnabled = config.healthCheckEnabled;
-        this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds;
-        this._healthCheckPath = config.healthCheckPath;
-        this._healthCheckPort = config.healthCheckPort;
-        this._healthCheckProtocol = config.healthCheckProtocol;
-        this._healthCheckTimeoutSeconds = config.healthCheckTimeoutSeconds;
-        this._healthyThresholdCount = config.healthyThresholdCount;
-        this._ipAddressType = config.ipAddressType;
-        this._matcher.internalValue = config.matcher;
-        this._name = config.name;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._protocolVersion = config.protocolVersion;
-        this._tags.internalValue = config.tags;
-        this._targetControlPort = config.targetControlPort;
-        this._targetGroupAttributes.internalValue = config.targetGroupAttributes;
-        this._targetType = config.targetType;
-        this._targets.internalValue = config.targets;
-        this._unhealthyThresholdCount = config.unhealthyThresholdCount;
-        this._vpcId = config.vpcId;
+        if (config.healthCheckEnabled !== undefined) { this._healthCheckEnabled = config.healthCheckEnabled; }
+        if (config.healthCheckIntervalSeconds !== undefined) { this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds; }
+        if (config.healthCheckPath !== undefined) { this._healthCheckPath = config.healthCheckPath; }
+        if (config.healthCheckPort !== undefined) { this._healthCheckPort = config.healthCheckPort; }
+        if (config.healthCheckProtocol !== undefined) { this._healthCheckProtocol = config.healthCheckProtocol; }
+        if (config.healthCheckTimeoutSeconds !== undefined) { this._healthCheckTimeoutSeconds = config.healthCheckTimeoutSeconds; }
+        if (config.healthyThresholdCount !== undefined) { this._healthyThresholdCount = config.healthyThresholdCount; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.matcher !== undefined) { this._matcher.internalValue = config.matcher; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.protocolVersion !== undefined) { this._protocolVersion = config.protocolVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetControlPort !== undefined) { this._targetControlPort = config.targetControlPort; }
+        if (config.targetGroupAttributes !== undefined) { this._targetGroupAttributes.internalValue = config.targetGroupAttributes; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
+        if (config.unhealthyThresholdCount !== undefined) { this._unhealthyThresholdCount = config.unhealthyThresholdCount; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

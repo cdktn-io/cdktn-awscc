@@ -83,9 +83,9 @@ export class CcResource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceProps) {
-        this._parentId = config.parentId;
-        this._pathPart = config.pathPart;
-        this._restApiId = config.restApiId;
+        if (config.parentId !== undefined) { this._parentId = config.parentId; }
+        if (config.pathPart !== undefined) { this._pathPart = config.pathPart; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
     }
 
     /** @internal */

@@ -95,10 +95,10 @@ export class CcSecurityPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityPolicyProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._policy = config.policy;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

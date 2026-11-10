@@ -83,9 +83,9 @@ export class CcServiceActionAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceActionAssociationProps) {
-        this._productId = config.productId;
-        this._provisioningArtifactId = config.provisioningArtifactId;
-        this._serviceActionId = config.serviceActionId;
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.provisioningArtifactId !== undefined) { this._provisioningArtifactId = config.provisioningArtifactId; }
+        if (config.serviceActionId !== undefined) { this._serviceActionId = config.serviceActionId; }
     }
 
     /** @internal */

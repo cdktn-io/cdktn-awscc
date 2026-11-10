@@ -128,15 +128,15 @@ export class CcFlowMediaStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowMediaStreamProps) {
-        this._attributes.internalValue = config.attributes;
-        this._clockRate = config.clockRate;
-        this._description = config.description;
-        this._flowArn = config.flowArn;
-        this._mediaStreamId = config.mediaStreamId;
-        this._mediaStreamName = config.mediaStreamName;
-        this._mediaStreamType = config.mediaStreamType;
-        this._tags.internalValue = config.tags;
-        this._videoFormat = config.videoFormat;
+        if (config.attributes !== undefined) { this._attributes.internalValue = config.attributes; }
+        if (config.clockRate !== undefined) { this._clockRate = config.clockRate; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.mediaStreamId !== undefined) { this._mediaStreamId = config.mediaStreamId; }
+        if (config.mediaStreamName !== undefined) { this._mediaStreamName = config.mediaStreamName; }
+        if (config.mediaStreamType !== undefined) { this._mediaStreamType = config.mediaStreamType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.videoFormat !== undefined) { this._videoFormat = config.videoFormat; }
     }
 
     /** @internal */

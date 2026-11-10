@@ -129,18 +129,18 @@ export class CcExperiment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExperimentProps) {
-        this._description = config.description;
-        this._metricGoals.internalValue = config.metricGoals;
-        this._name = config.name;
-        this._onlineAbConfig.internalValue = config.onlineAbConfig;
-        this._project = config.project;
-        this._randomizationSalt = config.randomizationSalt;
-        this._removeSegment = config.removeSegment;
-        this._runningStatus.internalValue = config.runningStatus;
-        this._samplingRate = config.samplingRate;
-        this._segment = config.segment;
-        this._tags.internalValue = config.tags;
-        this._treatments.internalValue = config.treatments;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.metricGoals !== undefined) { this._metricGoals.internalValue = config.metricGoals; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.onlineAbConfig !== undefined) { this._onlineAbConfig.internalValue = config.onlineAbConfig; }
+        if (config.project !== undefined) { this._project = config.project; }
+        if (config.randomizationSalt !== undefined) { this._randomizationSalt = config.randomizationSalt; }
+        if (config.removeSegment !== undefined) { this._removeSegment = config.removeSegment; }
+        if (config.runningStatus !== undefined) { this._runningStatus.internalValue = config.runningStatus; }
+        if (config.samplingRate !== undefined) { this._samplingRate = config.samplingRate; }
+        if (config.segment !== undefined) { this._segment = config.segment; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.treatments !== undefined) { this._treatments.internalValue = config.treatments; }
     }
 
     /** @internal */

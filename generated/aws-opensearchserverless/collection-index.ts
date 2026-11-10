@@ -89,9 +89,9 @@ export class CcCollectionIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCollectionIndexProps) {
-        this._collectionIndexId = config.collectionIndexId;
-        this._indexName = config.indexName;
-        this._indexSchema = config.indexSchema;
+        if (config.collectionIndexId !== undefined) { this._collectionIndexId = config.collectionIndexId; }
+        if (config.indexName !== undefined) { this._indexName = config.indexName; }
+        if (config.indexSchema !== undefined) { this._indexSchema = config.indexSchema; }
     }
 
     /** @internal */

@@ -92,9 +92,9 @@ export class CcProtectConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProtectConfigurationProps = {}) {
-        this._countryRuleSet.internalValue = config.countryRuleSet;
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._tags.internalValue = config.tags;
+        if (config.countryRuleSet !== undefined) { this._countryRuleSet.internalValue = config.countryRuleSet; }
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

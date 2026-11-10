@@ -95,11 +95,11 @@ export class CcVpcEndpointAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcEndpointAssociationProps) {
-        this._description = config.description;
-        this._firewallArn = config.firewallArn;
-        this._subnetMapping.internalValue = config.subnetMapping;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.firewallArn !== undefined) { this._firewallArn = config.firewallArn; }
+        if (config.subnetMapping !== undefined) { this._subnetMapping.internalValue = config.subnetMapping; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

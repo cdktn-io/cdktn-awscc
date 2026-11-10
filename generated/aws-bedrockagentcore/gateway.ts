@@ -143,19 +143,19 @@ export class CcGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayProps) {
-        this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
-        this._authorizerType = config.authorizerType;
-        this._description = config.description;
-        this._exceptionLevel = config.exceptionLevel;
-        this._interceptorConfigurations.internalValue = config.interceptorConfigurations;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._policyEngineConfiguration.internalValue = config.policyEngineConfiguration;
-        this._protocolConfiguration.internalValue = config.protocolConfiguration;
-        this._protocolType = config.protocolType;
-        this._roleArn = config.roleArn;
-        this._tags = config.tags;
-        this._wafConfiguration.internalValue = config.wafConfiguration;
+        if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
+        if (config.authorizerType !== undefined) { this._authorizerType = config.authorizerType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.exceptionLevel !== undefined) { this._exceptionLevel = config.exceptionLevel; }
+        if (config.interceptorConfigurations !== undefined) { this._interceptorConfigurations.internalValue = config.interceptorConfigurations; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyEngineConfiguration !== undefined) { this._policyEngineConfiguration.internalValue = config.policyEngineConfiguration; }
+        if (config.protocolConfiguration !== undefined) { this._protocolConfiguration.internalValue = config.protocolConfiguration; }
+        if (config.protocolType !== undefined) { this._protocolType = config.protocolType; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.wafConfiguration !== undefined) { this._wafConfiguration.internalValue = config.wafConfiguration; }
     }
 
     /** @internal */

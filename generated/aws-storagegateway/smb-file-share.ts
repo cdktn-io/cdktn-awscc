@@ -229,32 +229,32 @@ export class CcSMBFileShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSMBFileShareProps) {
-        this._accessBasedEnumeration = config.accessBasedEnumeration;
-        this._adminUserList = config.adminUserList;
-        this._auditDestinationArn = config.auditDestinationArn;
-        this._authentication = config.authentication;
-        this._bucketRegion = config.bucketRegion;
-        this._cacheAttributes.internalValue = config.cacheAttributes;
-        this._caseSensitivity = config.caseSensitivity;
-        this._defaultStorageClass = config.defaultStorageClass;
-        this._encryptionType = config.encryptionType;
-        this._fileShareName = config.fileShareName;
-        this._gatewayArn = config.gatewayArn;
-        this._guessMimeTypeEnabled = config.guessMimeTypeEnabled;
-        this._invalidUserList = config.invalidUserList;
-        this._kmsEncrypted = config.kmsEncrypted;
-        this._kmsKey = config.kmsKey;
-        this._locationArn = config.locationArn;
-        this._notificationPolicy = config.notificationPolicy;
-        this._objectAcl = config.objectAcl;
-        this._oplocksEnabled = config.oplocksEnabled;
-        this._readOnly = config.readOnly;
-        this._requesterPays = config.requesterPays;
-        this._role = config.role;
-        this._smbaclEnabled = config.smbaclEnabled;
-        this._tags.internalValue = config.tags;
-        this._validUserList = config.validUserList;
-        this._vpcEndpointDnsName = config.vpcEndpointDnsName;
+        if (config.accessBasedEnumeration !== undefined) { this._accessBasedEnumeration = config.accessBasedEnumeration; }
+        if (config.adminUserList !== undefined) { this._adminUserList = config.adminUserList; }
+        if (config.auditDestinationArn !== undefined) { this._auditDestinationArn = config.auditDestinationArn; }
+        if (config.authentication !== undefined) { this._authentication = config.authentication; }
+        if (config.bucketRegion !== undefined) { this._bucketRegion = config.bucketRegion; }
+        if (config.cacheAttributes !== undefined) { this._cacheAttributes.internalValue = config.cacheAttributes; }
+        if (config.caseSensitivity !== undefined) { this._caseSensitivity = config.caseSensitivity; }
+        if (config.defaultStorageClass !== undefined) { this._defaultStorageClass = config.defaultStorageClass; }
+        if (config.encryptionType !== undefined) { this._encryptionType = config.encryptionType; }
+        if (config.fileShareName !== undefined) { this._fileShareName = config.fileShareName; }
+        if (config.gatewayArn !== undefined) { this._gatewayArn = config.gatewayArn; }
+        if (config.guessMimeTypeEnabled !== undefined) { this._guessMimeTypeEnabled = config.guessMimeTypeEnabled; }
+        if (config.invalidUserList !== undefined) { this._invalidUserList = config.invalidUserList; }
+        if (config.kmsEncrypted !== undefined) { this._kmsEncrypted = config.kmsEncrypted; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.locationArn !== undefined) { this._locationArn = config.locationArn; }
+        if (config.notificationPolicy !== undefined) { this._notificationPolicy = config.notificationPolicy; }
+        if (config.objectAcl !== undefined) { this._objectAcl = config.objectAcl; }
+        if (config.oplocksEnabled !== undefined) { this._oplocksEnabled = config.oplocksEnabled; }
+        if (config.readOnly !== undefined) { this._readOnly = config.readOnly; }
+        if (config.requesterPays !== undefined) { this._requesterPays = config.requesterPays; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.smbaclEnabled !== undefined) { this._smbaclEnabled = config.smbaclEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.validUserList !== undefined) { this._validUserList = config.validUserList; }
+        if (config.vpcEndpointDnsName !== undefined) { this._vpcEndpointDnsName = config.vpcEndpointDnsName; }
     }
 
     /** @internal */

@@ -151,16 +151,16 @@ export class CcDaemonTaskDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDaemonTaskDefinitionProps = {}) {
-        this._containerDefinitions.internalValue = config.containerDefinitions;
-        this._cpu = config.cpu;
-        this._executionRoleArn = config.executionRoleArn;
-        this._family = config.family;
-        this._ipcMode = config.ipcMode;
-        this._memory = config.memory;
-        this._pidMode = config.pidMode;
-        this._tags.internalValue = config.tags;
-        this._taskRoleArn = config.taskRoleArn;
-        this._volumes.internalValue = config.volumes;
+        if (config.containerDefinitions !== undefined) { this._containerDefinitions.internalValue = config.containerDefinitions; }
+        if (config.cpu !== undefined) { this._cpu = config.cpu; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.family !== undefined) { this._family = config.family; }
+        if (config.ipcMode !== undefined) { this._ipcMode = config.ipcMode; }
+        if (config.memory !== undefined) { this._memory = config.memory; }
+        if (config.pidMode !== undefined) { this._pidMode = config.pidMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskRoleArn !== undefined) { this._taskRoleArn = config.taskRoleArn; }
+        if (config.volumes !== undefined) { this._volumes.internalValue = config.volumes; }
     }
 
     /** @internal */

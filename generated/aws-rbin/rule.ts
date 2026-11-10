@@ -123,14 +123,14 @@ export class CcRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleProps) {
-        this._description = config.description;
-        this._excludeResourceTags.internalValue = config.excludeResourceTags;
-        this._lockConfiguration.internalValue = config.lockConfiguration;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._resourceType = config.resourceType;
-        this._retentionPeriod.internalValue = config.retentionPeriod;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.excludeResourceTags !== undefined) { this._excludeResourceTags.internalValue = config.excludeResourceTags; }
+        if (config.lockConfiguration !== undefined) { this._lockConfiguration.internalValue = config.lockConfiguration; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.retentionPeriod !== undefined) { this._retentionPeriod.internalValue = config.retentionPeriod; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

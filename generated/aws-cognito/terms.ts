@@ -95,12 +95,12 @@ export class CcTerms extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTermsProps) {
-        this._clientId = config.clientId;
-        this._enforcement = config.enforcement;
-        this._links = config.links;
-        this._termsName = config.termsName;
-        this._termsSource = config.termsSource;
-        this._userPoolId = config.userPoolId;
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.enforcement !== undefined) { this._enforcement = config.enforcement; }
+        if (config.links !== undefined) { this._links = config.links; }
+        if (config.termsName !== undefined) { this._termsName = config.termsName; }
+        if (config.termsSource !== undefined) { this._termsSource = config.termsSource; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

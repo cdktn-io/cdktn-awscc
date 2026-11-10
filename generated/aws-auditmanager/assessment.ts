@@ -138,16 +138,16 @@ export class CcAssessment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssessmentProps = {}) {
-        this._assessmentReportsDestination.internalValue = config.assessmentReportsDestination;
-        this._awsAccount.internalValue = config.awsAccount;
-        this._delegations.internalValue = config.delegations;
-        this._description = config.description;
-        this._frameworkId = config.frameworkId;
-        this._name = config.name;
-        this._roles.internalValue = config.roles;
-        this._scope.internalValue = config.scope;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.assessmentReportsDestination !== undefined) { this._assessmentReportsDestination.internalValue = config.assessmentReportsDestination; }
+        if (config.awsAccount !== undefined) { this._awsAccount.internalValue = config.awsAccount; }
+        if (config.delegations !== undefined) { this._delegations.internalValue = config.delegations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.frameworkId !== undefined) { this._frameworkId = config.frameworkId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roles !== undefined) { this._roles.internalValue = config.roles; }
+        if (config.scope !== undefined) { this._scope.internalValue = config.scope; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

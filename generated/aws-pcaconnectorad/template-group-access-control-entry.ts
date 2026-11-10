@@ -88,10 +88,10 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateGroupAccessControlEntryProps) {
-        this._accessRights.internalValue = config.accessRights;
-        this._groupDisplayName = config.groupDisplayName;
-        this._groupSecurityIdentifier = config.groupSecurityIdentifier;
-        this._templateArn = config.templateArn;
+        if (config.accessRights !== undefined) { this._accessRights.internalValue = config.accessRights; }
+        if (config.groupDisplayName !== undefined) { this._groupDisplayName = config.groupDisplayName; }
+        if (config.groupSecurityIdentifier !== undefined) { this._groupSecurityIdentifier = config.groupSecurityIdentifier; }
+        if (config.templateArn !== undefined) { this._templateArn = config.templateArn; }
     }
 
     /** @internal */

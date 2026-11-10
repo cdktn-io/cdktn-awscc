@@ -104,11 +104,11 @@ export class CcContact extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactProps) {
-        this._alias = config.alias;
-        this._displayName = config.displayName;
-        this._plan.internalValue = config.plan;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.plan !== undefined) { this._plan.internalValue = config.plan; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

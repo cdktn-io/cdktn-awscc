@@ -150,17 +150,17 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScalingPolicyProps) {
-        this._adjustmentType = config.adjustmentType;
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._cooldown = config.cooldown;
-        this._estimatedInstanceWarmup = config.estimatedInstanceWarmup;
-        this._metricAggregationType = config.metricAggregationType;
-        this._minAdjustmentMagnitude = config.minAdjustmentMagnitude;
-        this._policyType = config.policyType;
-        this._predictiveScalingConfiguration.internalValue = config.predictiveScalingConfiguration;
-        this._scalingAdjustment = config.scalingAdjustment;
-        this._stepAdjustments.internalValue = config.stepAdjustments;
-        this._targetTrackingConfiguration.internalValue = config.targetTrackingConfiguration;
+        if (config.adjustmentType !== undefined) { this._adjustmentType = config.adjustmentType; }
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.cooldown !== undefined) { this._cooldown = config.cooldown; }
+        if (config.estimatedInstanceWarmup !== undefined) { this._estimatedInstanceWarmup = config.estimatedInstanceWarmup; }
+        if (config.metricAggregationType !== undefined) { this._metricAggregationType = config.metricAggregationType; }
+        if (config.minAdjustmentMagnitude !== undefined) { this._minAdjustmentMagnitude = config.minAdjustmentMagnitude; }
+        if (config.policyType !== undefined) { this._policyType = config.policyType; }
+        if (config.predictiveScalingConfiguration !== undefined) { this._predictiveScalingConfiguration.internalValue = config.predictiveScalingConfiguration; }
+        if (config.scalingAdjustment !== undefined) { this._scalingAdjustment = config.scalingAdjustment; }
+        if (config.stepAdjustments !== undefined) { this._stepAdjustments.internalValue = config.stepAdjustments; }
+        if (config.targetTrackingConfiguration !== undefined) { this._targetTrackingConfiguration.internalValue = config.targetTrackingConfiguration; }
     }
 
     /** @internal */

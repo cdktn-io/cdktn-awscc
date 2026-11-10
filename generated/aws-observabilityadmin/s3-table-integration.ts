@@ -98,10 +98,10 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcS3TableIntegrationProps) {
-        this._encryption.internalValue = config.encryption;
-        this._logSources.internalValue = config.logSources;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.encryption !== undefined) { this._encryption.internalValue = config.encryption; }
+        if (config.logSources !== undefined) { this._logSources.internalValue = config.logSources; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

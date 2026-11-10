@@ -79,8 +79,8 @@ export class CcApplicationFleetAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationFleetAssociationProps) {
-        this._applicationArn = config.applicationArn;
-        this._fleetName = config.fleetName;
+        if (config.applicationArn !== undefined) { this._applicationArn = config.applicationArn; }
+        if (config.fleetName !== undefined) { this._fleetName = config.fleetName; }
     }
 
     /** @internal */

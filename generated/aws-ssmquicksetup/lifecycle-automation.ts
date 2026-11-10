@@ -93,10 +93,10 @@ export class CcLifecycleAutomation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLifecycleAutomationProps) {
-        this._automationDocument = config.automationDocument;
-        this._automationParameters = config.automationParameters;
-        this._resourceKey = config.resourceKey;
-        this._tags = config.tags;
+        if (config.automationDocument !== undefined) { this._automationDocument = config.automationDocument; }
+        if (config.automationParameters !== undefined) { this._automationParameters = config.automationParameters; }
+        if (config.resourceKey !== undefined) { this._resourceKey = config.resourceKey; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

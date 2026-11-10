@@ -96,12 +96,12 @@ export class CcStudio extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStudioProps) {
-        this._adminRoleArn = config.adminRoleArn;
-        this._displayName = config.displayName;
-        this._studioEncryptionConfiguration.internalValue = config.studioEncryptionConfiguration;
-        this._studioName = config.studioName;
-        this._tags = config.tags;
-        this._userRoleArn = config.userRoleArn;
+        if (config.adminRoleArn !== undefined) { this._adminRoleArn = config.adminRoleArn; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.studioEncryptionConfiguration !== undefined) { this._studioEncryptionConfiguration.internalValue = config.studioEncryptionConfiguration; }
+        if (config.studioName !== undefined) { this._studioName = config.studioName; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.userRoleArn !== undefined) { this._userRoleArn = config.userRoleArn; }
     }
 
     /** @internal */

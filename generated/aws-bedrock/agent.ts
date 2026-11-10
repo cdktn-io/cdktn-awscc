@@ -209,26 +209,26 @@ export class CcAgent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentProps) {
-        this._actionGroups.internalValue = config.actionGroups;
-        this._agentCollaboration = config.agentCollaboration;
-        this._agentCollaborators.internalValue = config.agentCollaborators;
-        this._agentName = config.agentName;
-        this._agentResourceRoleArn = config.agentResourceRoleArn;
-        this._autoPrepare = config.autoPrepare;
-        this._customOrchestration.internalValue = config.customOrchestration;
-        this._customerEncryptionKeyArn = config.customerEncryptionKeyArn;
-        this._description = config.description;
-        this._foundationModel = config.foundationModel;
-        this._guardrailConfiguration.internalValue = config.guardrailConfiguration;
-        this._idleSessionTtlInSeconds = config.idleSessionTtlInSeconds;
-        this._instruction = config.instruction;
-        this._knowledgeBases.internalValue = config.knowledgeBases;
-        this._memoryConfiguration.internalValue = config.memoryConfiguration;
-        this._orchestrationType = config.orchestrationType;
-        this._promptOverrideConfiguration.internalValue = config.promptOverrideConfiguration;
-        this._skipResourceInUseCheckOnDelete = config.skipResourceInUseCheckOnDelete;
-        this._tags = config.tags;
-        this._testAliasTags = config.testAliasTags;
+        if (config.actionGroups !== undefined) { this._actionGroups.internalValue = config.actionGroups; }
+        if (config.agentCollaboration !== undefined) { this._agentCollaboration = config.agentCollaboration; }
+        if (config.agentCollaborators !== undefined) { this._agentCollaborators.internalValue = config.agentCollaborators; }
+        if (config.agentName !== undefined) { this._agentName = config.agentName; }
+        if (config.agentResourceRoleArn !== undefined) { this._agentResourceRoleArn = config.agentResourceRoleArn; }
+        if (config.autoPrepare !== undefined) { this._autoPrepare = config.autoPrepare; }
+        if (config.customOrchestration !== undefined) { this._customOrchestration.internalValue = config.customOrchestration; }
+        if (config.customerEncryptionKeyArn !== undefined) { this._customerEncryptionKeyArn = config.customerEncryptionKeyArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.foundationModel !== undefined) { this._foundationModel = config.foundationModel; }
+        if (config.guardrailConfiguration !== undefined) { this._guardrailConfiguration.internalValue = config.guardrailConfiguration; }
+        if (config.idleSessionTtlInSeconds !== undefined) { this._idleSessionTtlInSeconds = config.idleSessionTtlInSeconds; }
+        if (config.instruction !== undefined) { this._instruction = config.instruction; }
+        if (config.knowledgeBases !== undefined) { this._knowledgeBases.internalValue = config.knowledgeBases; }
+        if (config.memoryConfiguration !== undefined) { this._memoryConfiguration.internalValue = config.memoryConfiguration; }
+        if (config.orchestrationType !== undefined) { this._orchestrationType = config.orchestrationType; }
+        if (config.promptOverrideConfiguration !== undefined) { this._promptOverrideConfiguration.internalValue = config.promptOverrideConfiguration; }
+        if (config.skipResourceInUseCheckOnDelete !== undefined) { this._skipResourceInUseCheckOnDelete = config.skipResourceInUseCheckOnDelete; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.testAliasTags !== undefined) { this._testAliasTags = config.testAliasTags; }
     }
 
     /** @internal */

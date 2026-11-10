@@ -107,11 +107,11 @@ export class CcQuickConnect extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQuickConnectProps) {
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._quickConnectConfig.internalValue = config.quickConnectConfig;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.quickConnectConfig !== undefined) { this._quickConnectConfig.internalValue = config.quickConnectConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

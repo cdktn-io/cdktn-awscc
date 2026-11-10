@@ -95,10 +95,10 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfileResourceAssociationProps) {
-        this._name = config.name;
-        this._profileId = config.profileId;
-        this._resourceArn = config.resourceArn;
-        this._resourceProperties = config.resourceProperties;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.profileId !== undefined) { this._profileId = config.profileId; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.resourceProperties !== undefined) { this._resourceProperties = config.resourceProperties; }
     }
 
     /** @internal */

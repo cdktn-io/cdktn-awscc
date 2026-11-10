@@ -96,10 +96,10 @@ export class CcSnapshotSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSnapshotScheduleProps) {
-        this._scheduleDefinitions = config.scheduleDefinitions;
-        this._scheduleDescription = config.scheduleDescription;
-        this._scheduleIdentifier = config.scheduleIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.scheduleDefinitions !== undefined) { this._scheduleDefinitions = config.scheduleDefinitions; }
+        if (config.scheduleDescription !== undefined) { this._scheduleDescription = config.scheduleDescription; }
+        if (config.scheduleIdentifier !== undefined) { this._scheduleIdentifier = config.scheduleIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

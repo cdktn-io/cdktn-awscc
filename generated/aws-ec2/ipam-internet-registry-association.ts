@@ -102,11 +102,11 @@ export class CcIpamInternetRegistryAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIpamInternetRegistryAssociationProps) {
-        this._description = config.description;
-        this._ipamId = config.ipamId;
-        this._organizationHandle = config.organizationHandle;
-        this._rir = config.rir;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipamId !== undefined) { this._ipamId = config.ipamId; }
+        if (config.organizationHandle !== undefined) { this._organizationHandle = config.organizationHandle; }
+        if (config.rir !== undefined) { this._rir = config.rir; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

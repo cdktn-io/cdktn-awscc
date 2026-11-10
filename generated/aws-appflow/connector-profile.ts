@@ -137,12 +137,12 @@ export class CcConnectorProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProfileProps) {
-        this._connectionMode = config.connectionMode;
-        this._connectorLabel = config.connectorLabel;
-        this._connectorProfileConfig.internalValue = config.connectorProfileConfig;
-        this._connectorProfileName = config.connectorProfileName;
-        this._connectorType = config.connectorType;
-        this._kmsArn = config.kmsArn;
+        if (config.connectionMode !== undefined) { this._connectionMode = config.connectionMode; }
+        if (config.connectorLabel !== undefined) { this._connectorLabel = config.connectorLabel; }
+        if (config.connectorProfileConfig !== undefined) { this._connectorProfileConfig.internalValue = config.connectorProfileConfig; }
+        if (config.connectorProfileName !== undefined) { this._connectorProfileName = config.connectorProfileName; }
+        if (config.connectorType !== undefined) { this._connectorType = config.connectorType; }
+        if (config.kmsArn !== undefined) { this._kmsArn = config.kmsArn; }
     }
 
     /** @internal */

@@ -133,16 +133,16 @@ export class CcReplicationConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicationConfigProps) {
-        this._computeConfig.internalValue = config.computeConfig;
-        this._replicationConfigIdentifier = config.replicationConfigIdentifier;
-        this._replicationSettings = config.replicationSettings;
-        this._replicationType = config.replicationType;
-        this._resourceIdentifier = config.resourceIdentifier;
-        this._sourceEndpointArn = config.sourceEndpointArn;
-        this._supplementalSettings = config.supplementalSettings;
-        this._tableMappings = config.tableMappings;
-        this._tags.internalValue = config.tags;
-        this._targetEndpointArn = config.targetEndpointArn;
+        if (config.computeConfig !== undefined) { this._computeConfig.internalValue = config.computeConfig; }
+        if (config.replicationConfigIdentifier !== undefined) { this._replicationConfigIdentifier = config.replicationConfigIdentifier; }
+        if (config.replicationSettings !== undefined) { this._replicationSettings = config.replicationSettings; }
+        if (config.replicationType !== undefined) { this._replicationType = config.replicationType; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
+        if (config.sourceEndpointArn !== undefined) { this._sourceEndpointArn = config.sourceEndpointArn; }
+        if (config.supplementalSettings !== undefined) { this._supplementalSettings = config.supplementalSettings; }
+        if (config.tableMappings !== undefined) { this._tableMappings = config.tableMappings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetEndpointArn !== undefined) { this._targetEndpointArn = config.targetEndpointArn; }
     }
 
     /** @internal */

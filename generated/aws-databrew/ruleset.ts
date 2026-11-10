@@ -104,11 +104,11 @@ export class CcRuleset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRulesetProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._rules.internalValue = config.rules;
-        this._tags.internalValue = config.tags;
-        this._targetArn = config.targetArn;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetArn !== undefined) { this._targetArn = config.targetArn; }
     }
 
     /** @internal */

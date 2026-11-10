@@ -103,11 +103,11 @@ export class CcDeviceFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeviceFleetProps) {
-        this._description = config.description;
-        this._deviceFleetName = config.deviceFleetName;
-        this._outputConfig.internalValue = config.outputConfig;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.deviceFleetName !== undefined) { this._deviceFleetName = config.deviceFleetName; }
+        if (config.outputConfig !== undefined) { this._outputConfig.internalValue = config.outputConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -125,13 +125,13 @@ export class CcConfigurationTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationTemplateProps) {
-        this._applicationName = config.applicationName;
-        this._description = config.description;
-        this._environmentId = config.environmentId;
-        this._optionSettings.internalValue = config.optionSettings;
-        this._platformArn = config.platformArn;
-        this._solutionStackName = config.solutionStackName;
-        this._sourceConfiguration.internalValue = config.sourceConfiguration;
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentId !== undefined) { this._environmentId = config.environmentId; }
+        if (config.optionSettings !== undefined) { this._optionSettings.internalValue = config.optionSettings; }
+        if (config.platformArn !== undefined) { this._platformArn = config.platformArn; }
+        if (config.solutionStackName !== undefined) { this._solutionStackName = config.solutionStackName; }
+        if (config.sourceConfiguration !== undefined) { this._sourceConfiguration.internalValue = config.sourceConfiguration; }
     }
 
     /** @internal */

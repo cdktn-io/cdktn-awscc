@@ -89,9 +89,9 @@ export class CcPolicyAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyAssociationProps) {
-        this._configurationPolicyId = config.configurationPolicyId;
-        this._targetId = config.targetId;
-        this._targetType = config.targetType;
+        if (config.configurationPolicyId !== undefined) { this._configurationPolicyId = config.configurationPolicyId; }
+        if (config.targetId !== undefined) { this._targetId = config.targetId; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
     }
 
     /** @internal */

@@ -90,9 +90,9 @@ export class CcLocalGatewayRouteTableVPCAssociation extends cdktn.TerraformResou
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayRouteTableVPCAssociationProps) {
-        this._localGatewayRouteTableId = config.localGatewayRouteTableId;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.localGatewayRouteTableId !== undefined) { this._localGatewayRouteTableId = config.localGatewayRouteTableId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

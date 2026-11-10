@@ -90,9 +90,9 @@ export class CcLocalGatewayRouteTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayRouteTableProps) {
-        this._localGatewayId = config.localGatewayId;
-        this._mode = config.mode;
-        this._tags.internalValue = config.tags;
+        if (config.localGatewayId !== undefined) { this._localGatewayId = config.localGatewayId; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

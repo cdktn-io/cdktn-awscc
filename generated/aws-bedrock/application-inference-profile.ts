@@ -95,10 +95,10 @@ export class CcApplicationInferenceProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationInferenceProfileProps) {
-        this._description = config.description;
-        this._inferenceProfileName = config.inferenceProfileName;
-        this._modelSource.internalValue = config.modelSource;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inferenceProfileName !== undefined) { this._inferenceProfileName = config.inferenceProfileName; }
+        if (config.modelSource !== undefined) { this._modelSource.internalValue = config.modelSource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

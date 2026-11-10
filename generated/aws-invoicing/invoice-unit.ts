@@ -97,12 +97,12 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInvoiceUnitProps) {
-        this._description = config.description;
-        this._invoiceReceiver = config.invoiceReceiver;
-        this._name = config.name;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._rule.internalValue = config.rule;
-        this._taxInheritanceDisabled = config.taxInheritanceDisabled;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.invoiceReceiver !== undefined) { this._invoiceReceiver = config.invoiceReceiver; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.rule !== undefined) { this._rule.internalValue = config.rule; }
+        if (config.taxInheritanceDisabled !== undefined) { this._taxInheritanceDisabled = config.taxInheritanceDisabled; }
     }
 
     /** @internal */

@@ -147,18 +147,18 @@ export class CcAgent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentProps) {
-        this._actionConnectors = config.actionConnectors;
-        this._agentId = config.agentId;
-        this._agentLifecycle = config.agentLifecycle;
-        this._awsAccountId = config.awsAccountId;
-        this._customPromptInput.internalValue = config.customPromptInput;
-        this._description = config.description;
-        this._iconId = config.iconId;
-        this._name = config.name;
-        this._spaces = config.spaces;
-        this._starterPrompts = config.starterPrompts;
-        this._tags.internalValue = config.tags;
-        this._welcomeMessage = config.welcomeMessage;
+        if (config.actionConnectors !== undefined) { this._actionConnectors = config.actionConnectors; }
+        if (config.agentId !== undefined) { this._agentId = config.agentId; }
+        if (config.agentLifecycle !== undefined) { this._agentLifecycle = config.agentLifecycle; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.customPromptInput !== undefined) { this._customPromptInput.internalValue = config.customPromptInput; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.iconId !== undefined) { this._iconId = config.iconId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.spaces !== undefined) { this._spaces = config.spaces; }
+        if (config.starterPrompts !== undefined) { this._starterPrompts = config.starterPrompts; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.welcomeMessage !== undefined) { this._welcomeMessage = config.welcomeMessage; }
     }
 
     /** @internal */

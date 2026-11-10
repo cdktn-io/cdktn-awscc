@@ -91,11 +91,11 @@ export class CcEventRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventRuleProps) {
-        this._eventPattern = config.eventPattern;
-        this._eventType = config.eventType;
-        this._notificationConfigurationArn = config.notificationConfigurationArn;
-        this._regions = config.regions;
-        this._source = config.source;
+        if (config.eventPattern !== undefined) { this._eventPattern = config.eventPattern; }
+        if (config.eventType !== undefined) { this._eventType = config.eventType; }
+        if (config.notificationConfigurationArn !== undefined) { this._notificationConfigurationArn = config.notificationConfigurationArn; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.source !== undefined) { this._source = config.source; }
     }
 
     /** @internal */

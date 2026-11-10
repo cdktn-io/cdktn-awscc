@@ -97,10 +97,10 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._connectorLabel = config.connectorLabel;
-        this._connectorProvisioningConfig.internalValue = config.connectorProvisioningConfig;
-        this._connectorProvisioningType = config.connectorProvisioningType;
-        this._description = config.description;
+        if (config.connectorLabel !== undefined) { this._connectorLabel = config.connectorLabel; }
+        if (config.connectorProvisioningConfig !== undefined) { this._connectorProvisioningConfig.internalValue = config.connectorProvisioningConfig; }
+        if (config.connectorProvisioningType !== undefined) { this._connectorProvisioningType = config.connectorProvisioningType; }
+        if (config.description !== undefined) { this._description = config.description; }
     }
 
     /** @internal */

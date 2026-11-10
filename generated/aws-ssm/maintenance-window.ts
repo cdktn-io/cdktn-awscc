@@ -138,17 +138,17 @@ export class CcMaintenanceWindow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMaintenanceWindowProps) {
-        this._allowUnassociatedTargets = config.allowUnassociatedTargets;
-        this._cutoff = config.cutoff;
-        this._description = config.description;
-        this._duration = config.duration;
-        this._endDate = config.endDate;
-        this._name = config.name;
-        this._schedule = config.schedule;
-        this._scheduleOffset = config.scheduleOffset;
-        this._scheduleTimezone = config.scheduleTimezone;
-        this._startDate = config.startDate;
-        this._tags.internalValue = config.tags;
+        if (config.allowUnassociatedTargets !== undefined) { this._allowUnassociatedTargets = config.allowUnassociatedTargets; }
+        if (config.cutoff !== undefined) { this._cutoff = config.cutoff; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.duration !== undefined) { this._duration = config.duration; }
+        if (config.endDate !== undefined) { this._endDate = config.endDate; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schedule !== undefined) { this._schedule = config.schedule; }
+        if (config.scheduleOffset !== undefined) { this._scheduleOffset = config.scheduleOffset; }
+        if (config.scheduleTimezone !== undefined) { this._scheduleTimezone = config.scheduleTimezone; }
+        if (config.startDate !== undefined) { this._startDate = config.startDate; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

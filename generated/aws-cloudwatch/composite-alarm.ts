@@ -146,18 +146,18 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCompositeAlarmProps) {
-        this._actionConfiguration.internalValue = config.actionConfiguration;
-        this._actionsEnabled = config.actionsEnabled;
-        this._actionsSuppressor = config.actionsSuppressor;
-        this._actionsSuppressorExtensionPeriod = config.actionsSuppressorExtensionPeriod;
-        this._actionsSuppressorWaitPeriod = config.actionsSuppressorWaitPeriod;
-        this._alarmActions = config.alarmActions;
-        this._alarmDescription = config.alarmDescription;
-        this._alarmName = config.alarmName;
-        this._alarmRule = config.alarmRule;
-        this._insufficientDataActions = config.insufficientDataActions;
-        this._okActions = config.okActions;
-        this._tags.internalValue = config.tags;
+        if (config.actionConfiguration !== undefined) { this._actionConfiguration.internalValue = config.actionConfiguration; }
+        if (config.actionsEnabled !== undefined) { this._actionsEnabled = config.actionsEnabled; }
+        if (config.actionsSuppressor !== undefined) { this._actionsSuppressor = config.actionsSuppressor; }
+        if (config.actionsSuppressorExtensionPeriod !== undefined) { this._actionsSuppressorExtensionPeriod = config.actionsSuppressorExtensionPeriod; }
+        if (config.actionsSuppressorWaitPeriod !== undefined) { this._actionsSuppressorWaitPeriod = config.actionsSuppressorWaitPeriod; }
+        if (config.alarmActions !== undefined) { this._alarmActions = config.alarmActions; }
+        if (config.alarmDescription !== undefined) { this._alarmDescription = config.alarmDescription; }
+        if (config.alarmName !== undefined) { this._alarmName = config.alarmName; }
+        if (config.alarmRule !== undefined) { this._alarmRule = config.alarmRule; }
+        if (config.insufficientDataActions !== undefined) { this._insufficientDataActions = config.insufficientDataActions; }
+        if (config.okActions !== undefined) { this._okActions = config.okActions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

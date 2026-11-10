@@ -112,13 +112,13 @@ export class CcPartnership extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPartnershipProps) {
-        this._capabilities = config.capabilities;
-        this._capabilityOptions.internalValue = config.capabilityOptions;
-        this._email = config.email;
-        this._name = config.name;
-        this._phone = config.phone;
-        this._profileId = config.profileId;
-        this._tags.internalValue = config.tags;
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.capabilityOptions !== undefined) { this._capabilityOptions.internalValue = config.capabilityOptions; }
+        if (config.email !== undefined) { this._email = config.email; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.phone !== undefined) { this._phone = config.phone; }
+        if (config.profileId !== undefined) { this._profileId = config.profileId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

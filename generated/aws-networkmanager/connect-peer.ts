@@ -115,13 +115,13 @@ export class CcConnectPeer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectPeerProps) {
-        this._bgpOptions.internalValue = config.bgpOptions;
-        this._connectAttachmentId = config.connectAttachmentId;
-        this._coreNetworkAddress = config.coreNetworkAddress;
-        this._insideCidrBlocks = config.insideCidrBlocks;
-        this._peerAddress = config.peerAddress;
-        this._subnetArn = config.subnetArn;
-        this._tags.internalValue = config.tags;
+        if (config.bgpOptions !== undefined) { this._bgpOptions.internalValue = config.bgpOptions; }
+        if (config.connectAttachmentId !== undefined) { this._connectAttachmentId = config.connectAttachmentId; }
+        if (config.coreNetworkAddress !== undefined) { this._coreNetworkAddress = config.coreNetworkAddress; }
+        if (config.insideCidrBlocks !== undefined) { this._insideCidrBlocks = config.insideCidrBlocks; }
+        if (config.peerAddress !== undefined) { this._peerAddress = config.peerAddress; }
+        if (config.subnetArn !== undefined) { this._subnetArn = config.subnetArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

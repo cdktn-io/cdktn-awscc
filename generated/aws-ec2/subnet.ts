@@ -186,23 +186,23 @@ export class CcSubnet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetProps) {
-        this._assignIpv6AddressOnCreation = config.assignIpv6AddressOnCreation;
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._cidrBlock = config.cidrBlock;
-        this._enableDns64 = config.enableDns64;
-        this._enableLniAtDeviceIndex = config.enableLniAtDeviceIndex;
-        this._ipv4IpamPoolId = config.ipv4IpamPoolId;
-        this._ipv4NetmaskLength = config.ipv4NetmaskLength;
-        this._ipv6CidrBlock = config.ipv6CidrBlock;
-        this._ipv6IpamPoolId = config.ipv6IpamPoolId;
-        this._ipv6Native = config.ipv6Native;
-        this._ipv6NetmaskLength = config.ipv6NetmaskLength;
-        this._mapPublicIpOnLaunch = config.mapPublicIpOnLaunch;
-        this._outpostArn = config.outpostArn;
-        this._privateDnsNameOptionsOnLaunch.internalValue = config.privateDnsNameOptionsOnLaunch;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.assignIpv6AddressOnCreation !== undefined) { this._assignIpv6AddressOnCreation = config.assignIpv6AddressOnCreation; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.cidrBlock !== undefined) { this._cidrBlock = config.cidrBlock; }
+        if (config.enableDns64 !== undefined) { this._enableDns64 = config.enableDns64; }
+        if (config.enableLniAtDeviceIndex !== undefined) { this._enableLniAtDeviceIndex = config.enableLniAtDeviceIndex; }
+        if (config.ipv4IpamPoolId !== undefined) { this._ipv4IpamPoolId = config.ipv4IpamPoolId; }
+        if (config.ipv4NetmaskLength !== undefined) { this._ipv4NetmaskLength = config.ipv4NetmaskLength; }
+        if (config.ipv6CidrBlock !== undefined) { this._ipv6CidrBlock = config.ipv6CidrBlock; }
+        if (config.ipv6IpamPoolId !== undefined) { this._ipv6IpamPoolId = config.ipv6IpamPoolId; }
+        if (config.ipv6Native !== undefined) { this._ipv6Native = config.ipv6Native; }
+        if (config.ipv6NetmaskLength !== undefined) { this._ipv6NetmaskLength = config.ipv6NetmaskLength; }
+        if (config.mapPublicIpOnLaunch !== undefined) { this._mapPublicIpOnLaunch = config.mapPublicIpOnLaunch; }
+        if (config.outpostArn !== undefined) { this._outpostArn = config.outpostArn; }
+        if (config.privateDnsNameOptionsOnLaunch !== undefined) { this._privateDnsNameOptionsOnLaunch.internalValue = config.privateDnsNameOptionsOnLaunch; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

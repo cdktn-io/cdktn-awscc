@@ -109,12 +109,12 @@ export class CcRobotApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRobotApplicationProps) {
-        this._currentRevisionId = config.currentRevisionId;
-        this._environment = config.environment;
-        this._name = config.name;
-        this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite;
-        this._sources.internalValue = config.sources;
-        this._tags = config.tags;
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.robotSoftwareSuite !== undefined) { this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

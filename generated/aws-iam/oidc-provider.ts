@@ -88,10 +88,10 @@ export class CcOIDCProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOIDCProviderProps = {}) {
-        this._clientIdList = config.clientIdList;
-        this._tags.internalValue = config.tags;
-        this._thumbprintList = config.thumbprintList;
-        this._url = config.url;
+        if (config.clientIdList !== undefined) { this._clientIdList = config.clientIdList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thumbprintList !== undefined) { this._thumbprintList = config.thumbprintList; }
+        if (config.url !== undefined) { this._url = config.url; }
     }
 
     /** @internal */

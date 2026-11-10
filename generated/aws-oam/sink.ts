@@ -89,9 +89,9 @@ export class CcSink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSinkProps) {
-        this._name = config.name;
-        this._policy = config.policy;
-        this._tags = config.tags;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

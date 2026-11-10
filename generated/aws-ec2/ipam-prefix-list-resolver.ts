@@ -102,11 +102,11 @@ export class CcIPAMPrefixListResolver extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMPrefixListResolverProps) {
-        this._addressFamily = config.addressFamily;
-        this._description = config.description;
-        this._ipamId = config.ipamId;
-        this._rules.internalValue = config.rules;
-        this._tags.internalValue = config.tags;
+        if (config.addressFamily !== undefined) { this._addressFamily = config.addressFamily; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipamId !== undefined) { this._ipamId = config.ipamId; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

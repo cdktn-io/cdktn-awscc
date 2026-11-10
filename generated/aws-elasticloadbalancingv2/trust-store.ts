@@ -102,11 +102,11 @@ export class CcTrustStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrustStoreProps = {}) {
-        this._caCertificatesBundleS3Bucket = config.caCertificatesBundleS3Bucket;
-        this._caCertificatesBundleS3Key = config.caCertificatesBundleS3Key;
-        this._caCertificatesBundleS3ObjectVersion = config.caCertificatesBundleS3ObjectVersion;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.caCertificatesBundleS3Bucket !== undefined) { this._caCertificatesBundleS3Bucket = config.caCertificatesBundleS3Bucket; }
+        if (config.caCertificatesBundleS3Key !== undefined) { this._caCertificatesBundleS3Key = config.caCertificatesBundleS3Key; }
+        if (config.caCertificatesBundleS3ObjectVersion !== undefined) { this._caCertificatesBundleS3ObjectVersion = config.caCertificatesBundleS3ObjectVersion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

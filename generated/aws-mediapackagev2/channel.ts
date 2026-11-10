@@ -119,15 +119,15 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps) {
-        this._channelGroupName = config.channelGroupName;
-        this._channelName = config.channelName;
-        this._description = config.description;
-        this._inputSwitchConfiguration.internalValue = config.inputSwitchConfiguration;
-        this._inputType = config.inputType;
-        this._multiviewConfiguration.internalValue = config.multiviewConfiguration;
-        this._outputHeaderConfiguration.internalValue = config.outputHeaderConfiguration;
-        this._outputLockingMode = config.outputLockingMode;
-        this._tags.internalValue = config.tags;
+        if (config.channelGroupName !== undefined) { this._channelGroupName = config.channelGroupName; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inputSwitchConfiguration !== undefined) { this._inputSwitchConfiguration.internalValue = config.inputSwitchConfiguration; }
+        if (config.inputType !== undefined) { this._inputType = config.inputType; }
+        if (config.multiviewConfiguration !== undefined) { this._multiviewConfiguration.internalValue = config.multiviewConfiguration; }
+        if (config.outputHeaderConfiguration !== undefined) { this._outputHeaderConfiguration.internalValue = config.outputHeaderConfiguration; }
+        if (config.outputLockingMode !== undefined) { this._outputLockingMode = config.outputLockingMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

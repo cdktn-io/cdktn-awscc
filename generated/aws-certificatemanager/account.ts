@@ -76,7 +76,7 @@ export class CcAccount extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountProps) {
-        this._expiryEventsConfiguration.internalValue = config.expiryEventsConfiguration;
+        if (config.expiryEventsConfiguration !== undefined) { this._expiryEventsConfiguration.internalValue = config.expiryEventsConfiguration; }
     }
 
     /** @internal */

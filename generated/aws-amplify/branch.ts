@@ -139,22 +139,22 @@ export class CcBranch extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBranchProps) {
-        this._appId = config.appId;
-        this._backend.internalValue = config.backend;
-        this._basicAuthConfig.internalValue = config.basicAuthConfig;
-        this._branchName = config.branchName;
-        this._buildSpec = config.buildSpec;
-        this._computeRoleArn = config.computeRoleArn;
-        this._description = config.description;
-        this._enableAutoBuild = config.enableAutoBuild;
-        this._enablePerformanceMode = config.enablePerformanceMode;
-        this._enablePullRequestPreview = config.enablePullRequestPreview;
-        this._enableSkewProtection = config.enableSkewProtection;
-        this._environmentVariables.internalValue = config.environmentVariables;
-        this._framework = config.framework;
-        this._pullRequestEnvironmentName = config.pullRequestEnvironmentName;
-        this._stage = config.stage;
-        this._tags.internalValue = config.tags;
+        if (config.appId !== undefined) { this._appId = config.appId; }
+        if (config.backend !== undefined) { this._backend.internalValue = config.backend; }
+        if (config.basicAuthConfig !== undefined) { this._basicAuthConfig.internalValue = config.basicAuthConfig; }
+        if (config.branchName !== undefined) { this._branchName = config.branchName; }
+        if (config.buildSpec !== undefined) { this._buildSpec = config.buildSpec; }
+        if (config.computeRoleArn !== undefined) { this._computeRoleArn = config.computeRoleArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableAutoBuild !== undefined) { this._enableAutoBuild = config.enableAutoBuild; }
+        if (config.enablePerformanceMode !== undefined) { this._enablePerformanceMode = config.enablePerformanceMode; }
+        if (config.enablePullRequestPreview !== undefined) { this._enablePullRequestPreview = config.enablePullRequestPreview; }
+        if (config.enableSkewProtection !== undefined) { this._enableSkewProtection = config.enableSkewProtection; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables.internalValue = config.environmentVariables; }
+        if (config.framework !== undefined) { this._framework = config.framework; }
+        if (config.pullRequestEnvironmentName !== undefined) { this._pullRequestEnvironmentName = config.pullRequestEnvironmentName; }
+        if (config.stage !== undefined) { this._stage = config.stage; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

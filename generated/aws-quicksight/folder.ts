@@ -105,14 +105,14 @@ export class CcFolder extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFolderProps = {}) {
-        this._awsAccountId = config.awsAccountId;
-        this._folderId = config.folderId;
-        this._folderType = config.folderType;
-        this._name = config.name;
-        this._parentFolderArn = config.parentFolderArn;
-        this._permissions.internalValue = config.permissions;
-        this._sharingModel = config.sharingModel;
-        this._tags.internalValue = config.tags;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.folderId !== undefined) { this._folderId = config.folderId; }
+        if (config.folderType !== undefined) { this._folderType = config.folderType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentFolderArn !== undefined) { this._parentFolderArn = config.parentFolderArn; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.sharingModel !== undefined) { this._sharingModel = config.sharingModel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

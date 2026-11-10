@@ -210,23 +210,23 @@ export class CcHarness extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHarnessProps) {
-        this._allowedTools = config.allowedTools;
-        this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
-        this._environment.internalValue = config.environment;
-        this._environmentArtifact.internalValue = config.environmentArtifact;
-        this._environmentVariables = config.environmentVariables;
-        this._executionRoleArn = config.executionRoleArn;
-        this._harnessName = config.harnessName;
-        this._maxIterations = config.maxIterations;
-        this._maxTokens = config.maxTokens;
-        this._memory.internalValue = config.memory;
-        this._model.internalValue = config.model;
-        this._skills.internalValue = config.skills;
-        this._systemPrompt.internalValue = config.systemPrompt;
-        this._tags.internalValue = config.tags;
-        this._timeoutSeconds = config.timeoutSeconds;
-        this._tools.internalValue = config.tools;
-        this._truncation.internalValue = config.truncation;
+        if (config.allowedTools !== undefined) { this._allowedTools = config.allowedTools; }
+        if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
+        if (config.environment !== undefined) { this._environment.internalValue = config.environment; }
+        if (config.environmentArtifact !== undefined) { this._environmentArtifact.internalValue = config.environmentArtifact; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables = config.environmentVariables; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.harnessName !== undefined) { this._harnessName = config.harnessName; }
+        if (config.maxIterations !== undefined) { this._maxIterations = config.maxIterations; }
+        if (config.maxTokens !== undefined) { this._maxTokens = config.maxTokens; }
+        if (config.memory !== undefined) { this._memory.internalValue = config.memory; }
+        if (config.model !== undefined) { this._model.internalValue = config.model; }
+        if (config.skills !== undefined) { this._skills.internalValue = config.skills; }
+        if (config.systemPrompt !== undefined) { this._systemPrompt.internalValue = config.systemPrompt; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeoutSeconds !== undefined) { this._timeoutSeconds = config.timeoutSeconds; }
+        if (config.tools !== undefined) { this._tools.internalValue = config.tools; }
+        if (config.truncation !== undefined) { this._truncation.internalValue = config.truncation; }
     }
 
     /** @internal */

@@ -84,8 +84,8 @@ export class CcSchemaVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchemaVersionProps) {
-        this._schema.internalValue = config.schema;
-        this._schemaDefinition = config.schemaDefinition;
+        if (config.schema !== undefined) { this._schema.internalValue = config.schema; }
+        if (config.schemaDefinition !== undefined) { this._schemaDefinition = config.schemaDefinition; }
     }
 
     /** @internal */

@@ -111,12 +111,12 @@ export class CcFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFunctionProps) {
-        this._autoPublish = config.autoPublish;
-        this._functionCode = config.functionCode;
-        this._functionConfig.internalValue = config.functionConfig;
-        this._functionMetadata.internalValue = config.functionMetadata;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.autoPublish !== undefined) { this._autoPublish = config.autoPublish; }
+        if (config.functionCode !== undefined) { this._functionCode = config.functionCode; }
+        if (config.functionConfig !== undefined) { this._functionConfig.internalValue = config.functionConfig; }
+        if (config.functionMetadata !== undefined) { this._functionMetadata.internalValue = config.functionMetadata; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

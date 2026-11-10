@@ -84,8 +84,8 @@ export class CcKeyPair extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyPairProps) {
-        this._keyPairName = config.keyPairName;
-        this._tags.internalValue = config.tags;
+        if (config.keyPairName !== undefined) { this._keyPairName = config.keyPairName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

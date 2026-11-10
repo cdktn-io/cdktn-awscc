@@ -108,12 +108,12 @@ export class CcMlflowApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMlflowAppProps) {
-        this._artifactStoreUri = config.artifactStoreUri;
-        this._modelRegistrationMode = config.modelRegistrationMode;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
+        if (config.artifactStoreUri !== undefined) { this._artifactStoreUri = config.artifactStoreUri; }
+        if (config.modelRegistrationMode !== undefined) { this._modelRegistrationMode = config.modelRegistrationMode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.weeklyMaintenanceWindowStart !== undefined) { this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart; }
     }
 
     /** @internal */

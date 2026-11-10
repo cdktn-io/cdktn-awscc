@@ -125,15 +125,15 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackSetConstraintProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._accountList = config.accountList;
-        this._adminRole = config.adminRole;
-        this._description = config.description;
-        this._executionRole = config.executionRole;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._regionList = config.regionList;
-        this._stackInstanceControl = config.stackInstanceControl;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.accountList !== undefined) { this._accountList = config.accountList; }
+        if (config.adminRole !== undefined) { this._adminRole = config.adminRole; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.regionList !== undefined) { this._regionList = config.regionList; }
+        if (config.stackInstanceControl !== undefined) { this._stackInstanceControl = config.stackInstanceControl; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcSubscriberNotification extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriberNotificationProps) {
-        this._notificationConfiguration.internalValue = config.notificationConfiguration;
-        this._subscriberArn = config.subscriberArn;
+        if (config.notificationConfiguration !== undefined) { this._notificationConfiguration.internalValue = config.notificationConfiguration; }
+        if (config.subscriberArn !== undefined) { this._subscriberArn = config.subscriberArn; }
     }
 
     /** @internal */

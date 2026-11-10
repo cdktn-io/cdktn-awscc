@@ -91,11 +91,11 @@ export class CcQueueEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueEnvironmentProps) {
-        this._farmId = config.farmId;
-        this._priority = config.priority;
-        this._queueId = config.queueId;
-        this._template = config.template;
-        this._templateType = config.templateType;
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.queueId !== undefined) { this._queueId = config.queueId; }
+        if (config.template !== undefined) { this._template = config.template; }
+        if (config.templateType !== undefined) { this._templateType = config.templateType; }
     }
 
     /** @internal */

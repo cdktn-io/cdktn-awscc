@@ -103,12 +103,12 @@ export class CcResiliencyPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResiliencyPolicyProps) {
-        this._dataLocationConstraint = config.dataLocationConstraint;
-        this._policy.internalValue = config.policy;
-        this._policyDescription = config.policyDescription;
-        this._policyName = config.policyName;
-        this._tags = config.tags;
-        this._tier = config.tier;
+        if (config.dataLocationConstraint !== undefined) { this._dataLocationConstraint = config.dataLocationConstraint; }
+        if (config.policy !== undefined) { this._policy.internalValue = config.policy; }
+        if (config.policyDescription !== undefined) { this._policyDescription = config.policyDescription; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
     }
 
     /** @internal */

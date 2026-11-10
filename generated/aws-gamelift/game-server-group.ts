@@ -148,18 +148,18 @@ export class CcGameServerGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGameServerGroupProps) {
-        this._autoScalingPolicy.internalValue = config.autoScalingPolicy;
-        this._balancingStrategy = config.balancingStrategy;
-        this._deleteOption = config.deleteOption;
-        this._gameServerGroupName = config.gameServerGroupName;
-        this._gameServerProtectionPolicy = config.gameServerProtectionPolicy;
-        this._instanceDefinitions.internalValue = config.instanceDefinitions;
-        this._launchTemplate.internalValue = config.launchTemplate;
-        this._maxSize = config.maxSize;
-        this._minSize = config.minSize;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._vpcSubnets = config.vpcSubnets;
+        if (config.autoScalingPolicy !== undefined) { this._autoScalingPolicy.internalValue = config.autoScalingPolicy; }
+        if (config.balancingStrategy !== undefined) { this._balancingStrategy = config.balancingStrategy; }
+        if (config.deleteOption !== undefined) { this._deleteOption = config.deleteOption; }
+        if (config.gameServerGroupName !== undefined) { this._gameServerGroupName = config.gameServerGroupName; }
+        if (config.gameServerProtectionPolicy !== undefined) { this._gameServerProtectionPolicy = config.gameServerProtectionPolicy; }
+        if (config.instanceDefinitions !== undefined) { this._instanceDefinitions.internalValue = config.instanceDefinitions; }
+        if (config.launchTemplate !== undefined) { this._launchTemplate.internalValue = config.launchTemplate; }
+        if (config.maxSize !== undefined) { this._maxSize = config.maxSize; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSubnets !== undefined) { this._vpcSubnets = config.vpcSubnets; }
     }
 
     /** @internal */

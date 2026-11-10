@@ -95,10 +95,10 @@ export class CcPortfolioProductAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPortfolioProductAssociationProps = {}) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._sourcePortfolioId = config.sourcePortfolioId;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.sourcePortfolioId !== undefined) { this._sourcePortfolioId = config.sourcePortfolioId; }
     }
 
     /** @internal */

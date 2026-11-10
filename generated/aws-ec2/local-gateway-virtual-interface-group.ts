@@ -96,10 +96,10 @@ export class CcLocalGatewayVirtualInterfaceGroup extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayVirtualInterfaceGroupProps) {
-        this._localBgpAsn = config.localBgpAsn;
-        this._localBgpAsnExtended = config.localBgpAsnExtended;
-        this._localGatewayId = config.localGatewayId;
-        this._tags.internalValue = config.tags;
+        if (config.localBgpAsn !== undefined) { this._localBgpAsn = config.localBgpAsn; }
+        if (config.localBgpAsnExtended !== undefined) { this._localBgpAsnExtended = config.localBgpAsnExtended; }
+        if (config.localGatewayId !== undefined) { this._localGatewayId = config.localGatewayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

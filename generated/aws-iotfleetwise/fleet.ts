@@ -88,10 +88,10 @@ export class CcFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetProps) {
-        this._description = config.description;
-        this._fleetId = config.fleetId;
-        this._signalCatalogArn = config.signalCatalogArn;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fleetId !== undefined) { this._fleetId = config.fleetId; }
+        if (config.signalCatalogArn !== undefined) { this._signalCatalogArn = config.signalCatalogArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

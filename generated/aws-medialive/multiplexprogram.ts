@@ -113,12 +113,12 @@ export class CcMultiplexprogram extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiplexprogramProps = {}) {
-        this._multiplexId = config.multiplexId;
-        this._multiplexProgramSettings.internalValue = config.multiplexProgramSettings;
-        this._packetIdentifiersMap.internalValue = config.packetIdentifiersMap;
-        this._pipelineDetails.internalValue = config.pipelineDetails;
-        this._preferredChannelPipeline = config.preferredChannelPipeline;
-        this._programName = config.programName;
+        if (config.multiplexId !== undefined) { this._multiplexId = config.multiplexId; }
+        if (config.multiplexProgramSettings !== undefined) { this._multiplexProgramSettings.internalValue = config.multiplexProgramSettings; }
+        if (config.packetIdentifiersMap !== undefined) { this._packetIdentifiersMap.internalValue = config.packetIdentifiersMap; }
+        if (config.pipelineDetails !== undefined) { this._pipelineDetails.internalValue = config.pipelineDetails; }
+        if (config.preferredChannelPipeline !== undefined) { this._preferredChannelPipeline = config.preferredChannelPipeline; }
+        if (config.programName !== undefined) { this._programName = config.programName; }
     }
 
     /** @internal */

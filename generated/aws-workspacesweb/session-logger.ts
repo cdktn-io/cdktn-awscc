@@ -99,12 +99,12 @@ export class CcSessionLogger extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSessionLoggerProps) {
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._customerManagedKey = config.customerManagedKey;
-        this._displayName = config.displayName;
-        this._eventFilter.internalValue = config.eventFilter;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.eventFilter !== undefined) { this._eventFilter.internalValue = config.eventFilter; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -89,9 +89,9 @@ export class CcTag extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTagProps) {
-        this._catalogId = config.catalogId;
-        this._tagKey = config.tagKey;
-        this._tagValues = config.tagValues;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.tagKey !== undefined) { this._tagKey = config.tagKey; }
+        if (config.tagValues !== undefined) { this._tagValues = config.tagValues; }
     }
 
     /** @internal */

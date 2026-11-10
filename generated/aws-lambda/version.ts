@@ -110,12 +110,12 @@ export class CcVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVersionProps) {
-        this._codeSha256 = config.codeSha256;
-        this._description = config.description;
-        this._functionName = config.functionName;
-        this._functionScalingConfig.internalValue = config.functionScalingConfig;
-        this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig;
-        this._runtimePolicy.internalValue = config.runtimePolicy;
+        if (config.codeSha256 !== undefined) { this._codeSha256 = config.codeSha256; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionScalingConfig !== undefined) { this._functionScalingConfig.internalValue = config.functionScalingConfig; }
+        if (config.provisionedConcurrencyConfig !== undefined) { this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig; }
+        if (config.runtimePolicy !== undefined) { this._runtimePolicy.internalValue = config.runtimePolicy; }
     }
 
     /** @internal */

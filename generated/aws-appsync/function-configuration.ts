@@ -158,20 +158,20 @@ export class CcFunctionConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFunctionConfigurationProps) {
-        this._apiId = config.apiId;
-        this._code = config.code;
-        this._codeS3Location = config.codeS3Location;
-        this._dataSourceName = config.dataSourceName;
-        this._description = config.description;
-        this._functionVersion = config.functionVersion;
-        this._maxBatchSize = config.maxBatchSize;
-        this._name = config.name;
-        this._requestMappingTemplate = config.requestMappingTemplate;
-        this._requestMappingTemplateS3Location = config.requestMappingTemplateS3Location;
-        this._responseMappingTemplate = config.responseMappingTemplate;
-        this._responseMappingTemplateS3Location = config.responseMappingTemplateS3Location;
-        this._runtime.internalValue = config.runtime;
-        this._syncConfig.internalValue = config.syncConfig;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.code !== undefined) { this._code = config.code; }
+        if (config.codeS3Location !== undefined) { this._codeS3Location = config.codeS3Location; }
+        if (config.dataSourceName !== undefined) { this._dataSourceName = config.dataSourceName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.functionVersion !== undefined) { this._functionVersion = config.functionVersion; }
+        if (config.maxBatchSize !== undefined) { this._maxBatchSize = config.maxBatchSize; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.requestMappingTemplate !== undefined) { this._requestMappingTemplate = config.requestMappingTemplate; }
+        if (config.requestMappingTemplateS3Location !== undefined) { this._requestMappingTemplateS3Location = config.requestMappingTemplateS3Location; }
+        if (config.responseMappingTemplate !== undefined) { this._responseMappingTemplate = config.responseMappingTemplate; }
+        if (config.responseMappingTemplateS3Location !== undefined) { this._responseMappingTemplateS3Location = config.responseMappingTemplateS3Location; }
+        if (config.runtime !== undefined) { this._runtime.internalValue = config.runtime; }
+        if (config.syncConfig !== undefined) { this._syncConfig.internalValue = config.syncConfig; }
     }
 
     /** @internal */

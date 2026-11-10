@@ -119,12 +119,12 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataIntegrationFlowProps) {
-        this._instanceId = config.instanceId;
-        this._name = config.name;
-        this._sources.internalValue = config.sources;
-        this._tags.internalValue = config.tags;
-        this._target.internalValue = config.target;
-        this._transformation.internalValue = config.transformation;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.target !== undefined) { this._target.internalValue = config.target; }
+        if (config.transformation !== undefined) { this._transformation.internalValue = config.transformation; }
     }
 
     /** @internal */

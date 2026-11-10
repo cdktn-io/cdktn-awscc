@@ -81,7 +81,7 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicationConfigurationProps) {
-        this._replicationConfiguration.internalValue = config.replicationConfiguration;
+        if (config.replicationConfiguration !== undefined) { this._replicationConfiguration.internalValue = config.replicationConfiguration; }
     }
 
     /** @internal */

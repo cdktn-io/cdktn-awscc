@@ -101,11 +101,11 @@ export class CcUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProps) {
-        this._authenticationType = config.authenticationType;
-        this._firstName = config.firstName;
-        this._lastName = config.lastName;
-        this._messageAction = config.messageAction;
-        this._userName = config.userName;
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.firstName !== undefined) { this._firstName = config.firstName; }
+        if (config.lastName !== undefined) { this._lastName = config.lastName; }
+        if (config.messageAction !== undefined) { this._messageAction = config.messageAction; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
     }
 
     /** @internal */

@@ -104,11 +104,11 @@ export class CcStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamProps) {
-        this._description = config.description;
-        this._files.internalValue = config.files;
-        this._roleArn = config.roleArn;
-        this._streamId = config.streamId;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.files !== undefined) { this._files.internalValue = config.files; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.streamId !== undefined) { this._streamId = config.streamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcImage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImageProps) {
-        this._imageDescription = config.imageDescription;
-        this._imageDisplayName = config.imageDisplayName;
-        this._imageName = config.imageName;
-        this._imageRoleArn = config.imageRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.imageDescription !== undefined) { this._imageDescription = config.imageDescription; }
+        if (config.imageDisplayName !== undefined) { this._imageDisplayName = config.imageDisplayName; }
+        if (config.imageName !== undefined) { this._imageName = config.imageName; }
+        if (config.imageRoleArn !== undefined) { this._imageRoleArn = config.imageRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

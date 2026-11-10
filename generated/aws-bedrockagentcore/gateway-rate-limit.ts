@@ -103,11 +103,11 @@ export class CcGatewayRateLimit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayRateLimitProps) {
-        this._description = config.description;
-        this._dimensionKeys = config.dimensionKeys;
-        this._entries.internalValue = config.entries;
-        this._gatewayIdentifier = config.gatewayIdentifier;
-        this._rateLimitId = config.rateLimitId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dimensionKeys !== undefined) { this._dimensionKeys = config.dimensionKeys; }
+        if (config.entries !== undefined) { this._entries.internalValue = config.entries; }
+        if (config.gatewayIdentifier !== undefined) { this._gatewayIdentifier = config.gatewayIdentifier; }
+        if (config.rateLimitId !== undefined) { this._rateLimitId = config.rateLimitId; }
     }
 
     /** @internal */

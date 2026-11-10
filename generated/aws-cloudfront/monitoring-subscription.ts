@@ -85,8 +85,8 @@ export class CcMonitoringSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitoringSubscriptionProps) {
-        this._distributionId = config.distributionId;
-        this._monitoringSubscription.internalValue = config.monitoringSubscription;
+        if (config.distributionId !== undefined) { this._distributionId = config.distributionId; }
+        if (config.monitoringSubscription !== undefined) { this._monitoringSubscription.internalValue = config.monitoringSubscription; }
     }
 
     /** @internal */

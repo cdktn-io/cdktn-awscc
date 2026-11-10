@@ -124,11 +124,11 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBClusterParameterGroupProps) {
-        this._dbClusterParameterGroupName = config.dbClusterParameterGroupName;
-        this._description = config.description;
-        this._family = config.family;
-        this._parameters = config.parameters;
-        this._tags.internalValue = config.tags;
+        if (config.dbClusterParameterGroupName !== undefined) { this._dbClusterParameterGroupName = config.dbClusterParameterGroupName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.family !== undefined) { this._family = config.family; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

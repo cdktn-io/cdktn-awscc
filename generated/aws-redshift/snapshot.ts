@@ -96,10 +96,10 @@ export class CcSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSnapshotProps) {
-        this._clusterIdentifier = config.clusterIdentifier;
-        this._manualSnapshotRetentionPeriod = config.manualSnapshotRetentionPeriod;
-        this._snapshotIdentifier = config.snapshotIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.clusterIdentifier !== undefined) { this._clusterIdentifier = config.clusterIdentifier; }
+        if (config.manualSnapshotRetentionPeriod !== undefined) { this._manualSnapshotRetentionPeriod = config.manualSnapshotRetentionPeriod; }
+        if (config.snapshotIdentifier !== undefined) { this._snapshotIdentifier = config.snapshotIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

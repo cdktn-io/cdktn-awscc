@@ -83,8 +83,8 @@ export class CcPolicyPrincipalAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyPrincipalAttachmentProps) {
-        this._policyName = config.policyName;
-        this._principal = config.principal;
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
     }
 
     /** @internal */

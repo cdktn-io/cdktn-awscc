@@ -89,9 +89,9 @@ export class CcVectorBucketPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVectorBucketPolicyProps) {
-        this._policy = config.policy;
-        this._vectorBucketArn = config.vectorBucketArn;
-        this._vectorBucketName = config.vectorBucketName;
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.vectorBucketArn !== undefined) { this._vectorBucketArn = config.vectorBucketArn; }
+        if (config.vectorBucketName !== undefined) { this._vectorBucketName = config.vectorBucketName; }
     }
 
     /** @internal */

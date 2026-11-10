@@ -134,16 +134,16 @@ export class CcAddon extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAddonProps) {
-        this._addonName = config.addonName;
-        this._addonVersion = config.addonVersion;
-        this._clusterName = config.clusterName;
-        this._configurationValues = config.configurationValues;
-        this._namespaceConfig.internalValue = config.namespaceConfig;
-        this._podIdentityAssociations.internalValue = config.podIdentityAssociations;
-        this._preserveOnDelete = config.preserveOnDelete;
-        this._resolveConflicts = config.resolveConflicts;
-        this._serviceAccountRoleArn = config.serviceAccountRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.addonName !== undefined) { this._addonName = config.addonName; }
+        if (config.addonVersion !== undefined) { this._addonVersion = config.addonVersion; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.configurationValues !== undefined) { this._configurationValues = config.configurationValues; }
+        if (config.namespaceConfig !== undefined) { this._namespaceConfig.internalValue = config.namespaceConfig; }
+        if (config.podIdentityAssociations !== undefined) { this._podIdentityAssociations.internalValue = config.podIdentityAssociations; }
+        if (config.preserveOnDelete !== undefined) { this._preserveOnDelete = config.preserveOnDelete; }
+        if (config.resolveConflicts !== undefined) { this._resolveConflicts = config.resolveConflicts; }
+        if (config.serviceAccountRoleArn !== undefined) { this._serviceAccountRoleArn = config.serviceAccountRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -182,24 +182,24 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationProps) {
-        this._apiId = config.apiId;
-        this._connectionId = config.connectionId;
-        this._connectionType = config.connectionType;
-        this._contentHandlingStrategy = config.contentHandlingStrategy;
-        this._credentialsArn = config.credentialsArn;
-        this._description = config.description;
-        this._integrationMethod = config.integrationMethod;
-        this._integrationSubtype = config.integrationSubtype;
-        this._integrationType = config.integrationType;
-        this._integrationUri = config.integrationUri;
-        this._passthroughBehavior = config.passthroughBehavior;
-        this._payloadFormatVersion = config.payloadFormatVersion;
-        this._requestParameters = config.requestParameters;
-        this._requestTemplates = config.requestTemplates;
-        this._responseParameters.internalValue = config.responseParameters;
-        this._templateSelectionExpression = config.templateSelectionExpression;
-        this._timeoutInMillis = config.timeoutInMillis;
-        this._tlsConfig.internalValue = config.tlsConfig;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.connectionId !== undefined) { this._connectionId = config.connectionId; }
+        if (config.connectionType !== undefined) { this._connectionType = config.connectionType; }
+        if (config.contentHandlingStrategy !== undefined) { this._contentHandlingStrategy = config.contentHandlingStrategy; }
+        if (config.credentialsArn !== undefined) { this._credentialsArn = config.credentialsArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.integrationMethod !== undefined) { this._integrationMethod = config.integrationMethod; }
+        if (config.integrationSubtype !== undefined) { this._integrationSubtype = config.integrationSubtype; }
+        if (config.integrationType !== undefined) { this._integrationType = config.integrationType; }
+        if (config.integrationUri !== undefined) { this._integrationUri = config.integrationUri; }
+        if (config.passthroughBehavior !== undefined) { this._passthroughBehavior = config.passthroughBehavior; }
+        if (config.payloadFormatVersion !== undefined) { this._payloadFormatVersion = config.payloadFormatVersion; }
+        if (config.requestParameters !== undefined) { this._requestParameters = config.requestParameters; }
+        if (config.requestTemplates !== undefined) { this._requestTemplates = config.requestTemplates; }
+        if (config.responseParameters !== undefined) { this._responseParameters.internalValue = config.responseParameters; }
+        if (config.templateSelectionExpression !== undefined) { this._templateSelectionExpression = config.templateSelectionExpression; }
+        if (config.timeoutInMillis !== undefined) { this._timeoutInMillis = config.timeoutInMillis; }
+        if (config.tlsConfig !== undefined) { this._tlsConfig.internalValue = config.tlsConfig; }
     }
 
     /** @internal */

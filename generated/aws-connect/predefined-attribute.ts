@@ -103,11 +103,11 @@ export class CcPredefinedAttribute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPredefinedAttributeProps) {
-        this._attributeConfiguration.internalValue = config.attributeConfiguration;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._purposes = config.purposes;
-        this._values.internalValue = config.values;
+        if (config.attributeConfiguration !== undefined) { this._attributeConfiguration.internalValue = config.attributeConfiguration; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.purposes !== undefined) { this._purposes = config.purposes; }
+        if (config.values !== undefined) { this._values.internalValue = config.values; }
     }
 
     /** @internal */

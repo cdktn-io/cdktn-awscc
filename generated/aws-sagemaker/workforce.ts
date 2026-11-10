@@ -118,13 +118,13 @@ export class CcWorkforce extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkforceProps) {
-        this._cognitoConfig.internalValue = config.cognitoConfig;
-        this._ipAddressType = config.ipAddressType;
-        this._oidcConfig.internalValue = config.oidcConfig;
-        this._sourceIpConfig.internalValue = config.sourceIpConfig;
-        this._tags.internalValue = config.tags;
-        this._workforceName = config.workforceName;
-        this._workforceVpcConfig.internalValue = config.workforceVpcConfig;
+        if (config.cognitoConfig !== undefined) { this._cognitoConfig.internalValue = config.cognitoConfig; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.oidcConfig !== undefined) { this._oidcConfig.internalValue = config.oidcConfig; }
+        if (config.sourceIpConfig !== undefined) { this._sourceIpConfig.internalValue = config.sourceIpConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workforceName !== undefined) { this._workforceName = config.workforceName; }
+        if (config.workforceVpcConfig !== undefined) { this._workforceVpcConfig.internalValue = config.workforceVpcConfig; }
     }
 
     /** @internal */

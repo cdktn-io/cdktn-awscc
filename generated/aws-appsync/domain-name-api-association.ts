@@ -79,8 +79,8 @@ export class CcDomainNameApiAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainNameApiAssociationProps) {
-        this._apiId = config.apiId;
-        this._domainName = config.domainName;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
     }
 
     /** @internal */

@@ -117,13 +117,13 @@ export class CcAgentSpace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentSpaceProps) {
-        this._description = config.description;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._locale = config.locale;
-        this._name = config.name;
-        this._operatorApp.internalValue = config.operatorApp;
-        this._preferences.internalValue = config.preferences;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.locale !== undefined) { this._locale = config.locale; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operatorApp !== undefined) { this._operatorApp.internalValue = config.operatorApp; }
+        if (config.preferences !== undefined) { this._preferences.internalValue = config.preferences; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

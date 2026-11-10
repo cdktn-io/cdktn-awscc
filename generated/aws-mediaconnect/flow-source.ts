@@ -189,25 +189,25 @@ export class CcFlowSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowSourceProps) {
-        this._decryption.internalValue = config.decryption;
-        this._description = config.description;
-        this._entitlementArn = config.entitlementArn;
-        this._flowArn = config.flowArn;
-        this._gatewayBridgeSource.internalValue = config.gatewayBridgeSource;
-        this._ingestPort = config.ingestPort;
-        this._maxBitrate = config.maxBitrate;
-        this._maxLatency = config.maxLatency;
-        this._minLatency = config.minLatency;
-        this._name = config.name;
-        this._protocol = config.protocol;
-        this._senderControlPort = config.senderControlPort;
-        this._senderIpAddress = config.senderIpAddress;
-        this._sourceListenerAddress = config.sourceListenerAddress;
-        this._sourceListenerPort = config.sourceListenerPort;
-        this._streamId = config.streamId;
-        this._tags.internalValue = config.tags;
-        this._vpcInterfaceName = config.vpcInterfaceName;
-        this._whitelistCidr = config.whitelistCidr;
+        if (config.decryption !== undefined) { this._decryption.internalValue = config.decryption; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.entitlementArn !== undefined) { this._entitlementArn = config.entitlementArn; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.gatewayBridgeSource !== undefined) { this._gatewayBridgeSource.internalValue = config.gatewayBridgeSource; }
+        if (config.ingestPort !== undefined) { this._ingestPort = config.ingestPort; }
+        if (config.maxBitrate !== undefined) { this._maxBitrate = config.maxBitrate; }
+        if (config.maxLatency !== undefined) { this._maxLatency = config.maxLatency; }
+        if (config.minLatency !== undefined) { this._minLatency = config.minLatency; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.senderControlPort !== undefined) { this._senderControlPort = config.senderControlPort; }
+        if (config.senderIpAddress !== undefined) { this._senderIpAddress = config.senderIpAddress; }
+        if (config.sourceListenerAddress !== undefined) { this._sourceListenerAddress = config.sourceListenerAddress; }
+        if (config.sourceListenerPort !== undefined) { this._sourceListenerPort = config.sourceListenerPort; }
+        if (config.streamId !== undefined) { this._streamId = config.streamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcInterfaceName !== undefined) { this._vpcInterfaceName = config.vpcInterfaceName; }
+        if (config.whitelistCidr !== undefined) { this._whitelistCidr = config.whitelistCidr; }
     }
 
     /** @internal */

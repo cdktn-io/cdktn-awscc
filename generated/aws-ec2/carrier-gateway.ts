@@ -84,8 +84,8 @@ export class CcCarrierGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCarrierGatewayProps) {
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

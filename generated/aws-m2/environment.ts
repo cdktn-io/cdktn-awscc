@@ -156,20 +156,20 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._description = config.description;
-        this._engineType = config.engineType;
-        this._engineVersion = config.engineVersion;
-        this._highAvailabilityConfig.internalValue = config.highAvailabilityConfig;
-        this._instanceType = config.instanceType;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._networkType = config.networkType;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._securityGroupIds = config.securityGroupIds;
-        this._storageConfigurations.internalValue = config.storageConfigurations;
-        this._subnetIds = config.subnetIds;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engineType !== undefined) { this._engineType = config.engineType; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.highAvailabilityConfig !== undefined) { this._highAvailabilityConfig.internalValue = config.highAvailabilityConfig; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.storageConfigurations !== undefined) { this._storageConfigurations.internalValue = config.storageConfigurations; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

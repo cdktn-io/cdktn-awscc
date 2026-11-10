@@ -120,14 +120,14 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayVirtualInterfaceProps) {
-        this._localAddress = config.localAddress;
-        this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
-        this._outpostLagId = config.outpostLagId;
-        this._peerAddress = config.peerAddress;
-        this._peerBgpAsn = config.peerBgpAsn;
-        this._peerBgpAsnExtended = config.peerBgpAsnExtended;
-        this._tags.internalValue = config.tags;
-        this._vlan = config.vlan;
+        if (config.localAddress !== undefined) { this._localAddress = config.localAddress; }
+        if (config.localGatewayVirtualInterfaceGroupId !== undefined) { this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId; }
+        if (config.outpostLagId !== undefined) { this._outpostLagId = config.outpostLagId; }
+        if (config.peerAddress !== undefined) { this._peerAddress = config.peerAddress; }
+        if (config.peerBgpAsn !== undefined) { this._peerBgpAsn = config.peerBgpAsn; }
+        if (config.peerBgpAsnExtended !== undefined) { this._peerBgpAsnExtended = config.peerBgpAsnExtended; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vlan !== undefined) { this._vlan = config.vlan; }
     }
 
     /** @internal */

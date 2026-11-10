@@ -83,8 +83,8 @@ export class CcTableBucketPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableBucketPolicyProps) {
-        this._resourcePolicy = config.resourcePolicy;
-        this._tableBucketArn = config.tableBucketArn;
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy = config.resourcePolicy; }
+        if (config.tableBucketArn !== undefined) { this._tableBucketArn = config.tableBucketArn; }
     }
 
     /** @internal */

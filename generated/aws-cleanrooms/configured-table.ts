@@ -125,14 +125,14 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfiguredTableProps) {
-        this._allowedColumns = config.allowedColumns;
-        this._analysisMethod = config.analysisMethod;
-        this._analysisRules.internalValue = config.analysisRules;
-        this._description = config.description;
-        this._name = config.name;
-        this._selectedAnalysisMethods = config.selectedAnalysisMethods;
-        this._tableReference.internalValue = config.tableReference;
-        this._tags.internalValue = config.tags;
+        if (config.allowedColumns !== undefined) { this._allowedColumns = config.allowedColumns; }
+        if (config.analysisMethod !== undefined) { this._analysisMethod = config.analysisMethod; }
+        if (config.analysisRules !== undefined) { this._analysisRules.internalValue = config.analysisRules; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.selectedAnalysisMethods !== undefined) { this._selectedAnalysisMethods = config.selectedAnalysisMethods; }
+        if (config.tableReference !== undefined) { this._tableReference.internalValue = config.tableReference; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

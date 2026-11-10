@@ -114,13 +114,13 @@ export class CcDelivery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeliveryProps) {
-        this._deliveryDestinationArn = config.deliveryDestinationArn;
-        this._deliverySourceName = config.deliverySourceName;
-        this._fieldDelimiter = config.fieldDelimiter;
-        this._recordFields = config.recordFields;
-        this._s3EnableHiveCompatiblePath = config.s3EnableHiveCompatiblePath;
-        this._s3SuffixPath = config.s3SuffixPath;
-        this._tags.internalValue = config.tags;
+        if (config.deliveryDestinationArn !== undefined) { this._deliveryDestinationArn = config.deliveryDestinationArn; }
+        if (config.deliverySourceName !== undefined) { this._deliverySourceName = config.deliverySourceName; }
+        if (config.fieldDelimiter !== undefined) { this._fieldDelimiter = config.fieldDelimiter; }
+        if (config.recordFields !== undefined) { this._recordFields = config.recordFields; }
+        if (config.s3EnableHiveCompatiblePath !== undefined) { this._s3EnableHiveCompatiblePath = config.s3EnableHiveCompatiblePath; }
+        if (config.s3SuffixPath !== undefined) { this._s3SuffixPath = config.s3SuffixPath; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

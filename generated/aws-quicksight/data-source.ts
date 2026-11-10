@@ -174,19 +174,19 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._alternateDataSourceParameters.internalValue = config.alternateDataSourceParameters;
-        this._awsAccountId = config.awsAccountId;
-        this._credentials.internalValue = config.credentials;
-        this._dataSourceId = config.dataSourceId;
-        this._dataSourceParameters.internalValue = config.dataSourceParameters;
-        this._errorInfo.internalValue = config.errorInfo;
-        this._folderArns = config.folderArns;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._sslProperties.internalValue = config.sslProperties;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._vpcConnectionProperties.internalValue = config.vpcConnectionProperties;
+        if (config.alternateDataSourceParameters !== undefined) { this._alternateDataSourceParameters.internalValue = config.alternateDataSourceParameters; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.credentials !== undefined) { this._credentials.internalValue = config.credentials; }
+        if (config.dataSourceId !== undefined) { this._dataSourceId = config.dataSourceId; }
+        if (config.dataSourceParameters !== undefined) { this._dataSourceParameters.internalValue = config.dataSourceParameters; }
+        if (config.errorInfo !== undefined) { this._errorInfo.internalValue = config.errorInfo; }
+        if (config.folderArns !== undefined) { this._folderArns = config.folderArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.sslProperties !== undefined) { this._sslProperties.internalValue = config.sslProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vpcConnectionProperties !== undefined) { this._vpcConnectionProperties.internalValue = config.vpcConnectionProperties; }
     }
 
     /** @internal */

@@ -111,12 +111,12 @@ export class CcSafetyRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSafetyRuleProps = {}) {
-        this._assertionRule.internalValue = config.assertionRule;
-        this._controlPanelArn = config.controlPanelArn;
-        this._gatingRule.internalValue = config.gatingRule;
-        this._name = config.name;
-        this._ruleConfig.internalValue = config.ruleConfig;
-        this._tags.internalValue = config.tags;
+        if (config.assertionRule !== undefined) { this._assertionRule.internalValue = config.assertionRule; }
+        if (config.controlPanelArn !== undefined) { this._controlPanelArn = config.controlPanelArn; }
+        if (config.gatingRule !== undefined) { this._gatingRule.internalValue = config.gatingRule; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ruleConfig !== undefined) { this._ruleConfig.internalValue = config.ruleConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

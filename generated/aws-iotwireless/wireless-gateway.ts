@@ -115,13 +115,13 @@ export class CcWirelessGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWirelessGatewayProps) {
-        this._description = config.description;
-        this._lastUplinkReceivedAt = config.lastUplinkReceivedAt;
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._thingArn = config.thingArn;
-        this._thingName = config.thingName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.lastUplinkReceivedAt !== undefined) { this._lastUplinkReceivedAt = config.lastUplinkReceivedAt; }
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thingArn !== undefined) { this._thingArn = config.thingArn; }
+        if (config.thingName !== undefined) { this._thingName = config.thingName; }
     }
 
     /** @internal */

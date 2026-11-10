@@ -108,12 +108,12 @@ export class CcRunCache extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRunCacheProps = {}) {
-        this._cacheBehavior = config.cacheBehavior;
-        this._cacheBucketOwnerId = config.cacheBucketOwnerId;
-        this._cacheS3Location = config.cacheS3Location;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.cacheBehavior !== undefined) { this._cacheBehavior = config.cacheBehavior; }
+        if (config.cacheBucketOwnerId !== undefined) { this._cacheBucketOwnerId = config.cacheBucketOwnerId; }
+        if (config.cacheS3Location !== undefined) { this._cacheS3Location = config.cacheS3Location; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

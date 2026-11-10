@@ -129,14 +129,14 @@ export class CcConfigRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigRuleProps) {
-        this._compliance.internalValue = config.compliance;
-        this._configRuleName = config.configRuleName;
-        this._description = config.description;
-        this._evaluationModes.internalValue = config.evaluationModes;
-        this._inputParameters = config.inputParameters;
-        this._maximumExecutionFrequency = config.maximumExecutionFrequency;
-        this._scope.internalValue = config.scope;
-        this._source.internalValue = config.source;
+        if (config.compliance !== undefined) { this._compliance.internalValue = config.compliance; }
+        if (config.configRuleName !== undefined) { this._configRuleName = config.configRuleName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.evaluationModes !== undefined) { this._evaluationModes.internalValue = config.evaluationModes; }
+        if (config.inputParameters !== undefined) { this._inputParameters = config.inputParameters; }
+        if (config.maximumExecutionFrequency !== undefined) { this._maximumExecutionFrequency = config.maximumExecutionFrequency; }
+        if (config.scope !== undefined) { this._scope.internalValue = config.scope; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
     }
 
     /** @internal */

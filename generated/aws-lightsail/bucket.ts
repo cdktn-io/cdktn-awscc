@@ -115,13 +115,13 @@ export class CcBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBucketProps) {
-        this._accessRules.internalValue = config.accessRules;
-        this._bucketName = config.bucketName;
-        this._bundleId = config.bundleId;
-        this._objectVersioning = config.objectVersioning;
-        this._readOnlyAccessAccounts = config.readOnlyAccessAccounts;
-        this._resourcesReceivingAccess = config.resourcesReceivingAccess;
-        this._tags.internalValue = config.tags;
+        if (config.accessRules !== undefined) { this._accessRules.internalValue = config.accessRules; }
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.bundleId !== undefined) { this._bundleId = config.bundleId; }
+        if (config.objectVersioning !== undefined) { this._objectVersioning = config.objectVersioning; }
+        if (config.readOnlyAccessAccounts !== undefined) { this._readOnlyAccessAccounts = config.readOnlyAccessAccounts; }
+        if (config.resourcesReceivingAccess !== undefined) { this._resourcesReceivingAccess = config.resourcesReceivingAccess; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

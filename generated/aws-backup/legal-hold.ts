@@ -98,10 +98,10 @@ export class CcLegalHold extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLegalHoldProps) {
-        this._description = config.description;
-        this._recoveryPointSelection.internalValue = config.recoveryPointSelection;
-        this._tags.internalValue = config.tags;
-        this._title = config.title;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.recoveryPointSelection !== undefined) { this._recoveryPointSelection.internalValue = config.recoveryPointSelection; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.title !== undefined) { this._title = config.title; }
     }
 
     /** @internal */

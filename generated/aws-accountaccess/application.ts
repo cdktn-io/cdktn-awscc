@@ -86,8 +86,8 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._identitySource.internalValue = config.identitySource;
-        this._tags.internalValue = config.tags;
+        if (config.identitySource !== undefined) { this._identitySource.internalValue = config.identitySource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

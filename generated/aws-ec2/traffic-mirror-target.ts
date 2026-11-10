@@ -102,11 +102,11 @@ export class CcTrafficMirrorTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficMirrorTargetProps = {}) {
-        this._description = config.description;
-        this._gatewayLoadBalancerEndpointId = config.gatewayLoadBalancerEndpointId;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._networkLoadBalancerArn = config.networkLoadBalancerArn;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.gatewayLoadBalancerEndpointId !== undefined) { this._gatewayLoadBalancerEndpointId = config.gatewayLoadBalancerEndpointId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.networkLoadBalancerArn !== undefined) { this._networkLoadBalancerArn = config.networkLoadBalancerArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

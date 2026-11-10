@@ -83,9 +83,9 @@ export class CcUserPoolReplica extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolReplicaProps) {
-        this._regionName = config.regionName;
-        this._userPoolId = config.userPoolId;
-        this._userPoolTagsAtCreate = config.userPoolTagsAtCreate;
+        if (config.regionName !== undefined) { this._regionName = config.regionName; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+        if (config.userPoolTagsAtCreate !== undefined) { this._userPoolTagsAtCreate = config.userPoolTagsAtCreate; }
     }
 
     /** @internal */

@@ -93,10 +93,10 @@ export class CcLiveSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLiveSourceProps) {
-        this._httpPackageConfigurations.internalValue = config.httpPackageConfigurations;
-        this._liveSourceName = config.liveSourceName;
-        this._sourceLocationName = config.sourceLocationName;
-        this._tags.internalValue = config.tags;
+        if (config.httpPackageConfigurations !== undefined) { this._httpPackageConfigurations.internalValue = config.httpPackageConfigurations; }
+        if (config.liveSourceName !== undefined) { this._liveSourceName = config.liveSourceName; }
+        if (config.sourceLocationName !== undefined) { this._sourceLocationName = config.sourceLocationName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

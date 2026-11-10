@@ -104,14 +104,14 @@ export class CcAuthorizer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAuthorizerProps) {
-        this._authorizerFunctionArn = config.authorizerFunctionArn;
-        this._authorizerName = config.authorizerName;
-        this._enableCachingForHttp = config.enableCachingForHttp;
-        this._signingDisabled = config.signingDisabled;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._tokenKeyName = config.tokenKeyName;
-        this._tokenSigningPublicKeys = config.tokenSigningPublicKeys;
+        if (config.authorizerFunctionArn !== undefined) { this._authorizerFunctionArn = config.authorizerFunctionArn; }
+        if (config.authorizerName !== undefined) { this._authorizerName = config.authorizerName; }
+        if (config.enableCachingForHttp !== undefined) { this._enableCachingForHttp = config.enableCachingForHttp; }
+        if (config.signingDisabled !== undefined) { this._signingDisabled = config.signingDisabled; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tokenKeyName !== undefined) { this._tokenKeyName = config.tokenKeyName; }
+        if (config.tokenSigningPublicKeys !== undefined) { this._tokenSigningPublicKeys = config.tokenSigningPublicKeys; }
     }
 
     /** @internal */

@@ -108,14 +108,14 @@ export class CcLaunchProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLaunchProfileProps) {
-        this._description = config.description;
-        this._ec2SubnetIds = config.ec2SubnetIds;
-        this._launchProfileProtocolVersions = config.launchProfileProtocolVersions;
-        this._name = config.name;
-        this._streamConfiguration.internalValue = config.streamConfiguration;
-        this._studioComponentIds = config.studioComponentIds;
-        this._studioId = config.studioId;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ec2SubnetIds !== undefined) { this._ec2SubnetIds = config.ec2SubnetIds; }
+        if (config.launchProfileProtocolVersions !== undefined) { this._launchProfileProtocolVersions = config.launchProfileProtocolVersions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.streamConfiguration !== undefined) { this._streamConfiguration.internalValue = config.streamConfiguration; }
+        if (config.studioComponentIds !== undefined) { this._studioComponentIds = config.studioComponentIds; }
+        if (config.studioId !== undefined) { this._studioId = config.studioId; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

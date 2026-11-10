@@ -97,12 +97,12 @@ export class CcRestoreTestingPlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRestoreTestingPlanProps) {
-        this._recoveryPointSelection.internalValue = config.recoveryPointSelection;
-        this._restoreTestingPlanName = config.restoreTestingPlanName;
-        this._scheduleExpression = config.scheduleExpression;
-        this._scheduleExpressionTimezone = config.scheduleExpressionTimezone;
-        this._startWindowHours = config.startWindowHours;
-        this._tags.internalValue = config.tags;
+        if (config.recoveryPointSelection !== undefined) { this._recoveryPointSelection.internalValue = config.recoveryPointSelection; }
+        if (config.restoreTestingPlanName !== undefined) { this._restoreTestingPlanName = config.restoreTestingPlanName; }
+        if (config.scheduleExpression !== undefined) { this._scheduleExpression = config.scheduleExpression; }
+        if (config.scheduleExpressionTimezone !== undefined) { this._scheduleExpressionTimezone = config.scheduleExpressionTimezone; }
+        if (config.startWindowHours !== undefined) { this._startWindowHours = config.startWindowHours; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

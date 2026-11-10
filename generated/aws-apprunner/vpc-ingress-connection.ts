@@ -95,10 +95,10 @@ export class CcVpcIngressConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcIngressConnectionProps) {
-        this._ingressVpcConfiguration.internalValue = config.ingressVpcConfiguration;
-        this._serviceArn = config.serviceArn;
-        this._tags.internalValue = config.tags;
-        this._vpcIngressConnectionName = config.vpcIngressConnectionName;
+        if (config.ingressVpcConfiguration !== undefined) { this._ingressVpcConfiguration.internalValue = config.ingressVpcConfiguration; }
+        if (config.serviceArn !== undefined) { this._serviceArn = config.serviceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcIngressConnectionName !== undefined) { this._vpcIngressConnectionName = config.vpcIngressConnectionName; }
     }
 
     /** @internal */

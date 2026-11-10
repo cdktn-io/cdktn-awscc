@@ -102,11 +102,11 @@ export class CcDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDestinationProps) {
-        this._destinationName = config.destinationName;
-        this._destinationPolicy = config.destinationPolicy;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._targetArn = config.targetArn;
+        if (config.destinationName !== undefined) { this._destinationName = config.destinationName; }
+        if (config.destinationPolicy !== undefined) { this._destinationPolicy = config.destinationPolicy; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetArn !== undefined) { this._targetArn = config.targetArn; }
     }
 
     /** @internal */

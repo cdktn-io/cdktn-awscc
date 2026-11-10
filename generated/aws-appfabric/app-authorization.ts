@@ -112,12 +112,12 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppAuthorizationProps) {
-        this._app = config.app;
-        this._appBundleIdentifier = config.appBundleIdentifier;
-        this._authType = config.authType;
-        this._credential.internalValue = config.credential;
-        this._tags.internalValue = config.tags;
-        this._tenant.internalValue = config.tenant;
+        if (config.app !== undefined) { this._app = config.app; }
+        if (config.appBundleIdentifier !== undefined) { this._appBundleIdentifier = config.appBundleIdentifier; }
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.credential !== undefined) { this._credential.internalValue = config.credential; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tenant !== undefined) { this._tenant.internalValue = config.tenant; }
     }
 
     /** @internal */

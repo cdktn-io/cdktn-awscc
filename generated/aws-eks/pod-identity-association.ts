@@ -120,14 +120,14 @@ export class CcPodIdentityAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPodIdentityAssociationProps) {
-        this._clusterName = config.clusterName;
-        this._disableSessionTags = config.disableSessionTags;
-        this._namespace = config.namespace;
-        this._policy = config.policy;
-        this._roleArn = config.roleArn;
-        this._serviceAccount = config.serviceAccount;
-        this._tags.internalValue = config.tags;
-        this._targetRoleArn = config.targetRoleArn;
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.disableSessionTags !== undefined) { this._disableSessionTags = config.disableSessionTags; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.serviceAccount !== undefined) { this._serviceAccount = config.serviceAccount; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetRoleArn !== undefined) { this._targetRoleArn = config.targetRoleArn; }
     }
 
     /** @internal */

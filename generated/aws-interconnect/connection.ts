@@ -122,14 +122,14 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps) {
-        this._activationKey = config.activationKey;
-        this._attachPoint.internalValue = config.attachPoint;
-        this._bandwidth = config.bandwidth;
-        this._description = config.description;
-        this._environmentId = config.environmentId;
-        this._remoteAccount.internalValue = config.remoteAccount;
-        this._remoteOwnerAccount = config.remoteOwnerAccount;
-        this._tags.internalValue = config.tags;
+        if (config.activationKey !== undefined) { this._activationKey = config.activationKey; }
+        if (config.attachPoint !== undefined) { this._attachPoint.internalValue = config.attachPoint; }
+        if (config.bandwidth !== undefined) { this._bandwidth = config.bandwidth; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environmentId !== undefined) { this._environmentId = config.environmentId; }
+        if (config.remoteAccount !== undefined) { this._remoteAccount.internalValue = config.remoteAccount; }
+        if (config.remoteOwnerAccount !== undefined) { this._remoteOwnerAccount = config.remoteOwnerAccount; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -132,14 +132,14 @@ export class CcBotAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBotAliasProps) {
-        this._botAliasLocaleSettings.internalValue = config.botAliasLocaleSettings;
-        this._botAliasName = config.botAliasName;
-        this._botAliasTags.internalValue = config.botAliasTags;
-        this._botId = config.botId;
-        this._botVersion = config.botVersion;
-        this._conversationLogSettings.internalValue = config.conversationLogSettings;
-        this._description = config.description;
-        this._sentimentAnalysisSettings.internalValue = config.sentimentAnalysisSettings;
+        if (config.botAliasLocaleSettings !== undefined) { this._botAliasLocaleSettings.internalValue = config.botAliasLocaleSettings; }
+        if (config.botAliasName !== undefined) { this._botAliasName = config.botAliasName; }
+        if (config.botAliasTags !== undefined) { this._botAliasTags.internalValue = config.botAliasTags; }
+        if (config.botId !== undefined) { this._botId = config.botId; }
+        if (config.botVersion !== undefined) { this._botVersion = config.botVersion; }
+        if (config.conversationLogSettings !== undefined) { this._conversationLogSettings.internalValue = config.conversationLogSettings; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.sentimentAnalysisSettings !== undefined) { this._sentimentAnalysisSettings.internalValue = config.sentimentAnalysisSettings; }
     }
 
     /** @internal */

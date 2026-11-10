@@ -101,11 +101,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceProps) {
-        this._description = config.description;
-        this._role = config.role;
-        this._s3Location = config.s3Location;
-        this._tags = config.tags;
-        this._workspaceId = config.workspaceId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.s3Location !== undefined) { this._s3Location = config.s3Location; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workspaceId !== undefined) { this._workspaceId = config.workspaceId; }
     }
 
     /** @internal */

@@ -92,7 +92,7 @@ export class CcResponseHeadersPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResponseHeadersPolicyProps) {
-        this._responseHeadersPolicyConfig.internalValue = config.responseHeadersPolicyConfig;
+        if (config.responseHeadersPolicyConfig !== undefined) { this._responseHeadersPolicyConfig.internalValue = config.responseHeadersPolicyConfig; }
     }
 
     /** @internal */

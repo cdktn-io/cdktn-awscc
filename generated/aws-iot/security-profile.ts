@@ -129,14 +129,14 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityProfileProps = {}) {
-        this._additionalMetricsToRetainV2.internalValue = config.additionalMetricsToRetainV2;
-        this._alertTargets.internalValue = config.alertTargets;
-        this._behaviors.internalValue = config.behaviors;
-        this._metricsExportConfig.internalValue = config.metricsExportConfig;
-        this._securityProfileDescription = config.securityProfileDescription;
-        this._securityProfileName = config.securityProfileName;
-        this._tags.internalValue = config.tags;
-        this._targetArns = config.targetArns;
+        if (config.additionalMetricsToRetainV2 !== undefined) { this._additionalMetricsToRetainV2.internalValue = config.additionalMetricsToRetainV2; }
+        if (config.alertTargets !== undefined) { this._alertTargets.internalValue = config.alertTargets; }
+        if (config.behaviors !== undefined) { this._behaviors.internalValue = config.behaviors; }
+        if (config.metricsExportConfig !== undefined) { this._metricsExportConfig.internalValue = config.metricsExportConfig; }
+        if (config.securityProfileDescription !== undefined) { this._securityProfileDescription = config.securityProfileDescription; }
+        if (config.securityProfileName !== undefined) { this._securityProfileName = config.securityProfileName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetArns !== undefined) { this._targetArns = config.targetArns; }
     }
 
     /** @internal */

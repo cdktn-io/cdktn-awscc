@@ -154,19 +154,19 @@ export class CcObjectType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcObjectTypeProps) {
-        this._allowProfileCreation = config.allowProfileCreation;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._encryptionKey = config.encryptionKey;
-        this._expirationDays = config.expirationDays;
-        this._fields.internalValue = config.fields;
-        this._keys.internalValue = config.keys;
-        this._maxProfileObjectCount = config.maxProfileObjectCount;
-        this._objectTypeName = config.objectTypeName;
-        this._sourceLastUpdatedTimestampFormat = config.sourceLastUpdatedTimestampFormat;
-        this._sourcePriority = config.sourcePriority;
-        this._tags.internalValue = config.tags;
-        this._templateId = config.templateId;
+        if (config.allowProfileCreation !== undefined) { this._allowProfileCreation = config.allowProfileCreation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey = config.encryptionKey; }
+        if (config.expirationDays !== undefined) { this._expirationDays = config.expirationDays; }
+        if (config.fields !== undefined) { this._fields.internalValue = config.fields; }
+        if (config.keys !== undefined) { this._keys.internalValue = config.keys; }
+        if (config.maxProfileObjectCount !== undefined) { this._maxProfileObjectCount = config.maxProfileObjectCount; }
+        if (config.objectTypeName !== undefined) { this._objectTypeName = config.objectTypeName; }
+        if (config.sourceLastUpdatedTimestampFormat !== undefined) { this._sourceLastUpdatedTimestampFormat = config.sourceLastUpdatedTimestampFormat; }
+        if (config.sourcePriority !== undefined) { this._sourcePriority = config.sourcePriority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateId !== undefined) { this._templateId = config.templateId; }
     }
 
     /** @internal */

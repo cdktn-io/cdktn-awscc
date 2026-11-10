@@ -121,13 +121,13 @@ export class CcCapability extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapabilityProps) {
-        this._capabilityName = config.capabilityName;
-        this._clusterName = config.clusterName;
-        this._configuration.internalValue = config.configuration;
-        this._deletePropagationPolicy = config.deletePropagationPolicy;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.capabilityName !== undefined) { this._capabilityName = config.capabilityName; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.deletePropagationPolicy !== undefined) { this._deletePropagationPolicy = config.deletePropagationPolicy; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

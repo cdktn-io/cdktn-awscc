@@ -158,23 +158,23 @@ export class CcFirewall extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallProps) {
-        this._availabilityZoneChangeProtection = config.availabilityZoneChangeProtection;
-        this._availabilityZoneMappings.internalValue = config.availabilityZoneMappings;
-        this._deleteProtection = config.deleteProtection;
-        this._description = config.description;
-        this._enabledAnalysisTypes = config.enabledAnalysisTypes;
-        this._firewallName = config.firewallName;
-        this._firewallPolicyArn = config.firewallPolicyArn;
-        this._firewallPolicyChangeProtection = config.firewallPolicyChangeProtection;
-        this._natGatewayMappings.internalValue = config.natGatewayMappings;
-        this._noSourcePreservation = config.noSourcePreservation;
-        this._proxySettings.internalValue = config.proxySettings;
-        this._subnetChangeProtection = config.subnetChangeProtection;
-        this._subnetMappings.internalValue = config.subnetMappings;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._vpcEndpoint.internalValue = config.vpcEndpoint;
-        this._vpcId = config.vpcId;
+        if (config.availabilityZoneChangeProtection !== undefined) { this._availabilityZoneChangeProtection = config.availabilityZoneChangeProtection; }
+        if (config.availabilityZoneMappings !== undefined) { this._availabilityZoneMappings.internalValue = config.availabilityZoneMappings; }
+        if (config.deleteProtection !== undefined) { this._deleteProtection = config.deleteProtection; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enabledAnalysisTypes !== undefined) { this._enabledAnalysisTypes = config.enabledAnalysisTypes; }
+        if (config.firewallName !== undefined) { this._firewallName = config.firewallName; }
+        if (config.firewallPolicyArn !== undefined) { this._firewallPolicyArn = config.firewallPolicyArn; }
+        if (config.firewallPolicyChangeProtection !== undefined) { this._firewallPolicyChangeProtection = config.firewallPolicyChangeProtection; }
+        if (config.natGatewayMappings !== undefined) { this._natGatewayMappings.internalValue = config.natGatewayMappings; }
+        if (config.noSourcePreservation !== undefined) { this._noSourcePreservation = config.noSourcePreservation; }
+        if (config.proxySettings !== undefined) { this._proxySettings.internalValue = config.proxySettings; }
+        if (config.subnetChangeProtection !== undefined) { this._subnetChangeProtection = config.subnetChangeProtection; }
+        if (config.subnetMappings !== undefined) { this._subnetMappings.internalValue = config.subnetMappings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.vpcEndpoint !== undefined) { this._vpcEndpoint.internalValue = config.vpcEndpoint; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

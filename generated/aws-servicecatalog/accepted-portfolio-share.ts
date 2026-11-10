@@ -83,8 +83,8 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAcceptedPortfolioShareProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._portfolioId = config.portfolioId;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
     }
 
     /** @internal */

@@ -95,10 +95,10 @@ export class CcSyncJob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSyncJobProps) {
-        this._syncRole = config.syncRole;
-        this._syncSource = config.syncSource;
-        this._tags = config.tags;
-        this._workspaceId = config.workspaceId;
+        if (config.syncRole !== undefined) { this._syncRole = config.syncRole; }
+        if (config.syncSource !== undefined) { this._syncSource = config.syncSource; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workspaceId !== undefined) { this._workspaceId = config.workspaceId; }
     }
 
     /** @internal */

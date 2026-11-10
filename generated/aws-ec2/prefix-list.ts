@@ -103,11 +103,11 @@ export class CcPrefixList extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrefixListProps) {
-        this._addressFamily = config.addressFamily;
-        this._entries.internalValue = config.entries;
-        this._maxEntries = config.maxEntries;
-        this._prefixListName = config.prefixListName;
-        this._tags.internalValue = config.tags;
+        if (config.addressFamily !== undefined) { this._addressFamily = config.addressFamily; }
+        if (config.entries !== undefined) { this._entries.internalValue = config.entries; }
+        if (config.maxEntries !== undefined) { this._maxEntries = config.maxEntries; }
+        if (config.prefixListName !== undefined) { this._prefixListName = config.prefixListName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

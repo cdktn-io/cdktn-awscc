@@ -130,15 +130,15 @@ export class CcInferenceScheduler extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInferenceSchedulerProps) {
-        this._dataDelayOffsetInMinutes = config.dataDelayOffsetInMinutes;
-        this._dataInputConfiguration.internalValue = config.dataInputConfiguration;
-        this._dataOutputConfiguration.internalValue = config.dataOutputConfiguration;
-        this._dataUploadFrequency = config.dataUploadFrequency;
-        this._inferenceSchedulerName = config.inferenceSchedulerName;
-        this._modelName = config.modelName;
-        this._roleArn = config.roleArn;
-        this._serverSideKmsKeyId = config.serverSideKmsKeyId;
-        this._tags.internalValue = config.tags;
+        if (config.dataDelayOffsetInMinutes !== undefined) { this._dataDelayOffsetInMinutes = config.dataDelayOffsetInMinutes; }
+        if (config.dataInputConfiguration !== undefined) { this._dataInputConfiguration.internalValue = config.dataInputConfiguration; }
+        if (config.dataOutputConfiguration !== undefined) { this._dataOutputConfiguration.internalValue = config.dataOutputConfiguration; }
+        if (config.dataUploadFrequency !== undefined) { this._dataUploadFrequency = config.dataUploadFrequency; }
+        if (config.inferenceSchedulerName !== undefined) { this._inferenceSchedulerName = config.inferenceSchedulerName; }
+        if (config.modelName !== undefined) { this._modelName = config.modelName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.serverSideKmsKeyId !== undefined) { this._serverSideKmsKeyId = config.serverSideKmsKeyId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

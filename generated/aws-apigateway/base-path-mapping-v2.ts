@@ -95,10 +95,10 @@ export class CcBasePathMappingV2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBasePathMappingV2Props) {
-        this._basePath = config.basePath;
-        this._domainNameArn = config.domainNameArn;
-        this._restApiId = config.restApiId;
-        this._stage = config.stage;
+        if (config.basePath !== undefined) { this._basePath = config.basePath; }
+        if (config.domainNameArn !== undefined) { this._domainNameArn = config.domainNameArn; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.stage !== undefined) { this._stage = config.stage; }
     }
 
     /** @internal */

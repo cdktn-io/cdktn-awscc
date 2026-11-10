@@ -155,19 +155,19 @@ export class CcMLTransform extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMLTransformProps) {
-        this._description = config.description;
-        this._glueVersion = config.glueVersion;
-        this._inputRecordTables.internalValue = config.inputRecordTables;
-        this._maxCapacity = config.maxCapacity;
-        this._maxRetries = config.maxRetries;
-        this._name = config.name;
-        this._numberOfWorkers = config.numberOfWorkers;
-        this._role = config.role;
-        this._tags = config.tags;
-        this._timeout = config.timeout;
-        this._transformEncryption.internalValue = config.transformEncryption;
-        this._transformParameters.internalValue = config.transformParameters;
-        this._workerType = config.workerType;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.glueVersion !== undefined) { this._glueVersion = config.glueVersion; }
+        if (config.inputRecordTables !== undefined) { this._inputRecordTables.internalValue = config.inputRecordTables; }
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.maxRetries !== undefined) { this._maxRetries = config.maxRetries; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.numberOfWorkers !== undefined) { this._numberOfWorkers = config.numberOfWorkers; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
+        if (config.transformEncryption !== undefined) { this._transformEncryption.internalValue = config.transformEncryption; }
+        if (config.transformParameters !== undefined) { this._transformParameters.internalValue = config.transformParameters; }
+        if (config.workerType !== undefined) { this._workerType = config.workerType; }
     }
 
     /** @internal */

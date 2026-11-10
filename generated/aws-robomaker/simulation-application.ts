@@ -121,14 +121,14 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSimulationApplicationProps) {
-        this._currentRevisionId = config.currentRevisionId;
-        this._environment = config.environment;
-        this._name = config.name;
-        this._renderingEngine.internalValue = config.renderingEngine;
-        this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite;
-        this._simulationSoftwareSuite.internalValue = config.simulationSoftwareSuite;
-        this._sources.internalValue = config.sources;
-        this._tags = config.tags;
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.renderingEngine !== undefined) { this._renderingEngine.internalValue = config.renderingEngine; }
+        if (config.robotSoftwareSuite !== undefined) { this._robotSoftwareSuite.internalValue = config.robotSoftwareSuite; }
+        if (config.simulationSoftwareSuite !== undefined) { this._simulationSoftwareSuite.internalValue = config.simulationSoftwareSuite; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

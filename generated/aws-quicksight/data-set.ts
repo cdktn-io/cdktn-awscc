@@ -170,20 +170,20 @@ export class CcDataSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSetProps = {}) {
-        this._awsAccountId = config.awsAccountId;
-        this._columnGroups.internalValue = config.columnGroups;
-        this._columnLevelPermissionRules.internalValue = config.columnLevelPermissionRules;
-        this._dataSetId = config.dataSetId;
-        this._dataSetUsageConfiguration.internalValue = config.dataSetUsageConfiguration;
-        this._fieldFolders.internalValue = config.fieldFolders;
-        this._importMode = config.importMode;
-        this._ingestionWaitPolicy.internalValue = config.ingestionWaitPolicy;
-        this._logicalTableMap.internalValue = config.logicalTableMap;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._physicalTableMap.internalValue = config.physicalTableMap;
-        this._rowLevelPermissionDataSet.internalValue = config.rowLevelPermissionDataSet;
-        this._tags.internalValue = config.tags;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.columnGroups !== undefined) { this._columnGroups.internalValue = config.columnGroups; }
+        if (config.columnLevelPermissionRules !== undefined) { this._columnLevelPermissionRules.internalValue = config.columnLevelPermissionRules; }
+        if (config.dataSetId !== undefined) { this._dataSetId = config.dataSetId; }
+        if (config.dataSetUsageConfiguration !== undefined) { this._dataSetUsageConfiguration.internalValue = config.dataSetUsageConfiguration; }
+        if (config.fieldFolders !== undefined) { this._fieldFolders.internalValue = config.fieldFolders; }
+        if (config.importMode !== undefined) { this._importMode = config.importMode; }
+        if (config.ingestionWaitPolicy !== undefined) { this._ingestionWaitPolicy.internalValue = config.ingestionWaitPolicy; }
+        if (config.logicalTableMap !== undefined) { this._logicalTableMap.internalValue = config.logicalTableMap; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.physicalTableMap !== undefined) { this._physicalTableMap.internalValue = config.physicalTableMap; }
+        if (config.rowLevelPermissionDataSet !== undefined) { this._rowLevelPermissionDataSet.internalValue = config.rowLevelPermissionDataSet; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

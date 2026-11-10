@@ -110,14 +110,14 @@ export class CcFlywheel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlywheelProps) {
-        this._activeModelArn = config.activeModelArn;
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._dataLakeS3Uri = config.dataLakeS3Uri;
-        this._dataSecurityConfig.internalValue = config.dataSecurityConfig;
-        this._flywheelName = config.flywheelName;
-        this._modelType = config.modelType;
-        this._tags.internalValue = config.tags;
-        this._taskConfig.internalValue = config.taskConfig;
+        if (config.activeModelArn !== undefined) { this._activeModelArn = config.activeModelArn; }
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.dataLakeS3Uri !== undefined) { this._dataLakeS3Uri = config.dataLakeS3Uri; }
+        if (config.dataSecurityConfig !== undefined) { this._dataSecurityConfig.internalValue = config.dataSecurityConfig; }
+        if (config.flywheelName !== undefined) { this._flywheelName = config.flywheelName; }
+        if (config.modelType !== undefined) { this._modelType = config.modelType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskConfig !== undefined) { this._taskConfig.internalValue = config.taskConfig; }
     }
 
     /** @internal */

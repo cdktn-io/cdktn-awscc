@@ -106,12 +106,12 @@ export class CcEnvironmentTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentTemplateProps = {}) {
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._encryptionKey = config.encryptionKey;
-        this._name = config.name;
-        this._provisioning = config.provisioning;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey = config.encryptionKey; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.provisioning !== undefined) { this._provisioning = config.provisioning; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

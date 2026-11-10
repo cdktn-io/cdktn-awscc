@@ -130,15 +130,15 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps = {}) {
-        this._description = config.description;
-        this._dnsConfig.internalValue = config.dnsConfig;
-        this._healthCheckConfig.internalValue = config.healthCheckConfig;
-        this._healthCheckCustomConfig.internalValue = config.healthCheckCustomConfig;
-        this._name = config.name;
-        this._namespaceId = config.namespaceId;
-        this._serviceAttributes = config.serviceAttributes;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnsConfig !== undefined) { this._dnsConfig.internalValue = config.dnsConfig; }
+        if (config.healthCheckConfig !== undefined) { this._healthCheckConfig.internalValue = config.healthCheckConfig; }
+        if (config.healthCheckCustomConfig !== undefined) { this._healthCheckCustomConfig.internalValue = config.healthCheckCustomConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.namespaceId !== undefined) { this._namespaceId = config.namespaceId; }
+        if (config.serviceAttributes !== undefined) { this._serviceAttributes = config.serviceAttributes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

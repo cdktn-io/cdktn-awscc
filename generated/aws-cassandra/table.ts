@@ -170,21 +170,21 @@ export class CcTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableProps) {
-        this._autoScalingSpecifications.internalValue = config.autoScalingSpecifications;
-        this._billingMode.internalValue = config.billingMode;
-        this._cdcSpecification.internalValue = config.cdcSpecification;
-        this._clientSideTimestampsEnabled = config.clientSideTimestampsEnabled;
-        this._clusteringKeyColumns.internalValue = config.clusteringKeyColumns;
-        this._defaultTimeToLive = config.defaultTimeToLive;
-        this._encryptionSpecification.internalValue = config.encryptionSpecification;
-        this._keyspaceName = config.keyspaceName;
-        this._partitionKeyColumns.internalValue = config.partitionKeyColumns;
-        this._pointInTimeRecoveryEnabled = config.pointInTimeRecoveryEnabled;
-        this._regularColumns.internalValue = config.regularColumns;
-        this._replicaSpecifications.internalValue = config.replicaSpecifications;
-        this._tableName = config.tableName;
-        this._tags.internalValue = config.tags;
-        this._warmThroughput.internalValue = config.warmThroughput;
+        if (config.autoScalingSpecifications !== undefined) { this._autoScalingSpecifications.internalValue = config.autoScalingSpecifications; }
+        if (config.billingMode !== undefined) { this._billingMode.internalValue = config.billingMode; }
+        if (config.cdcSpecification !== undefined) { this._cdcSpecification.internalValue = config.cdcSpecification; }
+        if (config.clientSideTimestampsEnabled !== undefined) { this._clientSideTimestampsEnabled = config.clientSideTimestampsEnabled; }
+        if (config.clusteringKeyColumns !== undefined) { this._clusteringKeyColumns.internalValue = config.clusteringKeyColumns; }
+        if (config.defaultTimeToLive !== undefined) { this._defaultTimeToLive = config.defaultTimeToLive; }
+        if (config.encryptionSpecification !== undefined) { this._encryptionSpecification.internalValue = config.encryptionSpecification; }
+        if (config.keyspaceName !== undefined) { this._keyspaceName = config.keyspaceName; }
+        if (config.partitionKeyColumns !== undefined) { this._partitionKeyColumns.internalValue = config.partitionKeyColumns; }
+        if (config.pointInTimeRecoveryEnabled !== undefined) { this._pointInTimeRecoveryEnabled = config.pointInTimeRecoveryEnabled; }
+        if (config.regularColumns !== undefined) { this._regularColumns.internalValue = config.regularColumns; }
+        if (config.replicaSpecifications !== undefined) { this._replicaSpecifications.internalValue = config.replicaSpecifications; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.warmThroughput !== undefined) { this._warmThroughput.internalValue = config.warmThroughput; }
     }
 
     /** @internal */

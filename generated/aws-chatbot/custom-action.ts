@@ -95,11 +95,11 @@ export class CcCustomAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomActionProps) {
-        this._actionName = config.actionName;
-        this._aliasName = config.aliasName;
-        this._attachments.internalValue = config.attachments;
-        this._definition.internalValue = config.definition;
-        this._tags.internalValue = config.tags;
+        if (config.actionName !== undefined) { this._actionName = config.actionName; }
+        if (config.aliasName !== undefined) { this._aliasName = config.aliasName; }
+        if (config.attachments !== undefined) { this._attachments.internalValue = config.attachments; }
+        if (config.definition !== undefined) { this._definition.internalValue = config.definition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcMultiRegionAccessPointPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiRegionAccessPointPolicyProps) {
-        this._mrapName = config.mrapName;
-        this._policy = config.policy;
+        if (config.mrapName !== undefined) { this._mrapName = config.mrapName; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
     }
 
     /** @internal */

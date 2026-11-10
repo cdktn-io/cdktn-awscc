@@ -104,11 +104,11 @@ export class CcCodeSecurityIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCodeSecurityIntegrationProps = {}) {
-        this._createIntegrationDetails.internalValue = config.createIntegrationDetails;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._updateIntegrationDetails.internalValue = config.updateIntegrationDetails;
+        if (config.createIntegrationDetails !== undefined) { this._createIntegrationDetails.internalValue = config.createIntegrationDetails; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.updateIntegrationDetails !== undefined) { this._updateIntegrationDetails.internalValue = config.updateIntegrationDetails; }
     }
 
     /** @internal */

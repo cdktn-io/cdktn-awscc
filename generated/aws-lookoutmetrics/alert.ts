@@ -104,11 +104,11 @@ export class CcAlert extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlertProps) {
-        this._action.internalValue = config.action;
-        this._alertDescription = config.alertDescription;
-        this._alertName = config.alertName;
-        this._alertSensitivityThreshold = config.alertSensitivityThreshold;
-        this._anomalyDetectorArn = config.anomalyDetectorArn;
+        if (config.action !== undefined) { this._action.internalValue = config.action; }
+        if (config.alertDescription !== undefined) { this._alertDescription = config.alertDescription; }
+        if (config.alertName !== undefined) { this._alertName = config.alertName; }
+        if (config.alertSensitivityThreshold !== undefined) { this._alertSensitivityThreshold = config.alertSensitivityThreshold; }
+        if (config.anomalyDetectorArn !== undefined) { this._anomalyDetectorArn = config.anomalyDetectorArn; }
     }
 
     /** @internal */

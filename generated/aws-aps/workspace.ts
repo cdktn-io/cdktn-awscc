@@ -122,13 +122,13 @@ export class CcWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceProps = {}) {
-        this._alertManagerDefinition = config.alertManagerDefinition;
-        this._alias = config.alias;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._queryLoggingConfiguration.internalValue = config.queryLoggingConfiguration;
-        this._tags.internalValue = config.tags;
-        this._workspaceConfiguration.internalValue = config.workspaceConfiguration;
+        if (config.alertManagerDefinition !== undefined) { this._alertManagerDefinition = config.alertManagerDefinition; }
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.queryLoggingConfiguration !== undefined) { this._queryLoggingConfiguration.internalValue = config.queryLoggingConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workspaceConfiguration !== undefined) { this._workspaceConfiguration.internalValue = config.workspaceConfiguration; }
     }
 
     /** @internal */

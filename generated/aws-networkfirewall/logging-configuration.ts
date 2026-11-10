@@ -91,10 +91,10 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoggingConfigurationProps) {
-        this._enableMonitoringDashboard = config.enableMonitoringDashboard;
-        this._firewallArn = config.firewallArn;
-        this._firewallName = config.firewallName;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
+        if (config.enableMonitoringDashboard !== undefined) { this._enableMonitoringDashboard = config.enableMonitoringDashboard; }
+        if (config.firewallArn !== undefined) { this._firewallArn = config.firewallArn; }
+        if (config.firewallName !== undefined) { this._firewallName = config.firewallName; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
     }
 
     /** @internal */

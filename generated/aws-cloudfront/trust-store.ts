@@ -98,10 +98,10 @@ export class CcTrustStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrustStoreProps) {
-        this._caCertificatesBundleSource.internalValue = config.caCertificatesBundleSource;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._useClientCertificateOcspEndpoint = config.useClientCertificateOcspEndpoint;
+        if (config.caCertificatesBundleSource !== undefined) { this._caCertificatesBundleSource.internalValue = config.caCertificatesBundleSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useClientCertificateOcspEndpoint !== undefined) { this._useClientCertificateOcspEndpoint = config.useClientCertificateOcspEndpoint; }
     }
 
     /** @internal */

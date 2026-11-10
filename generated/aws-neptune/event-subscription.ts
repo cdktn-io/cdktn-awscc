@@ -114,13 +114,13 @@ export class CcEventSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventSubscriptionProps) {
-        this._enabled = config.enabled;
-        this._eventCategories = config.eventCategories;
-        this._snsTopicArn = config.snsTopicArn;
-        this._sourceIds = config.sourceIds;
-        this._sourceType = config.sourceType;
-        this._subscriptionName = config.subscriptionName;
-        this._tags.internalValue = config.tags;
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.eventCategories !== undefined) { this._eventCategories = config.eventCategories; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
+        if (config.sourceIds !== undefined) { this._sourceIds = config.sourceIds; }
+        if (config.sourceType !== undefined) { this._sourceType = config.sourceType; }
+        if (config.subscriptionName !== undefined) { this._subscriptionName = config.subscriptionName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

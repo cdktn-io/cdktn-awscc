@@ -95,10 +95,10 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayRouteProps = {}) {
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._localGatewayRouteTableId = config.localGatewayRouteTableId;
-        this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
-        this._networkInterfaceId = config.networkInterfaceId;
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.localGatewayRouteTableId !== undefined) { this._localGatewayRouteTableId = config.localGatewayRouteTableId; }
+        if (config.localGatewayVirtualInterfaceGroupId !== undefined) { this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
     }
 
     /** @internal */

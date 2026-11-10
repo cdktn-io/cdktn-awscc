@@ -126,15 +126,15 @@ export class CcHost extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostProps) {
-        this._assetId = config.assetId;
-        this._autoPlacement = config.autoPlacement;
-        this._availabilityZone = config.availabilityZone;
-        this._hostMaintenance = config.hostMaintenance;
-        this._hostRecovery = config.hostRecovery;
-        this._instanceFamily = config.instanceFamily;
-        this._instanceType = config.instanceType;
-        this._outpostArn = config.outpostArn;
-        this._tags.internalValue = config.tags;
+        if (config.assetId !== undefined) { this._assetId = config.assetId; }
+        if (config.autoPlacement !== undefined) { this._autoPlacement = config.autoPlacement; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.hostMaintenance !== undefined) { this._hostMaintenance = config.hostMaintenance; }
+        if (config.hostRecovery !== undefined) { this._hostRecovery = config.hostRecovery; }
+        if (config.instanceFamily !== undefined) { this._instanceFamily = config.instanceFamily; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.outpostArn !== undefined) { this._outpostArn = config.outpostArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

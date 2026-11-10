@@ -133,16 +133,16 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._desiredSoftwareSetId = config.desiredSoftwareSetId;
-        this._desktopArn = config.desktopArn;
-        this._desktopEndpoint = config.desktopEndpoint;
-        this._deviceCreationTags.internalValue = config.deviceCreationTags;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._maintenanceWindow.internalValue = config.maintenanceWindow;
-        this._name = config.name;
-        this._softwareSetUpdateMode = config.softwareSetUpdateMode;
-        this._softwareSetUpdateSchedule = config.softwareSetUpdateSchedule;
-        this._tags.internalValue = config.tags;
+        if (config.desiredSoftwareSetId !== undefined) { this._desiredSoftwareSetId = config.desiredSoftwareSetId; }
+        if (config.desktopArn !== undefined) { this._desktopArn = config.desktopArn; }
+        if (config.desktopEndpoint !== undefined) { this._desktopEndpoint = config.desktopEndpoint; }
+        if (config.deviceCreationTags !== undefined) { this._deviceCreationTags.internalValue = config.deviceCreationTags; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.maintenanceWindow !== undefined) { this._maintenanceWindow.internalValue = config.maintenanceWindow; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.softwareSetUpdateMode !== undefined) { this._softwareSetUpdateMode = config.softwareSetUpdateMode; }
+        if (config.softwareSetUpdateSchedule !== undefined) { this._softwareSetUpdateSchedule = config.softwareSetUpdateSchedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

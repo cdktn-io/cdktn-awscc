@@ -127,15 +127,15 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps) {
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._certificateExport = config.certificateExport;
-        this._certificateTransparencyLoggingPreference = config.certificateTransparencyLoggingPreference;
-        this._domainName = config.domainName;
-        this._domainValidationOptions.internalValue = config.domainValidationOptions;
-        this._keyAlgorithm = config.keyAlgorithm;
-        this._subjectAlternativeNames = config.subjectAlternativeNames;
-        this._tags.internalValue = config.tags;
-        this._validationMethod = config.validationMethod;
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.certificateExport !== undefined) { this._certificateExport = config.certificateExport; }
+        if (config.certificateTransparencyLoggingPreference !== undefined) { this._certificateTransparencyLoggingPreference = config.certificateTransparencyLoggingPreference; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainValidationOptions !== undefined) { this._domainValidationOptions.internalValue = config.domainValidationOptions; }
+        if (config.keyAlgorithm !== undefined) { this._keyAlgorithm = config.keyAlgorithm; }
+        if (config.subjectAlternativeNames !== undefined) { this._subjectAlternativeNames = config.subjectAlternativeNames; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.validationMethod !== undefined) { this._validationMethod = config.validationMethod; }
     }
 
     /** @internal */

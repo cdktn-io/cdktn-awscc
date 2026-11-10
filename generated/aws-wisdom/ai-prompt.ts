@@ -109,15 +109,15 @@ export class CcAIPrompt extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAIPromptProps) {
-        this._apiFormat = config.apiFormat;
-        this._assistantId = config.assistantId;
-        this._description = config.description;
-        this._modelId = config.modelId;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._templateConfiguration.internalValue = config.templateConfiguration;
-        this._templateType = config.templateType;
-        this._type = config.type;
+        if (config.apiFormat !== undefined) { this._apiFormat = config.apiFormat; }
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.modelId !== undefined) { this._modelId = config.modelId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.templateConfiguration !== undefined) { this._templateConfiguration.internalValue = config.templateConfiguration; }
+        if (config.templateType !== undefined) { this._templateType = config.templateType; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

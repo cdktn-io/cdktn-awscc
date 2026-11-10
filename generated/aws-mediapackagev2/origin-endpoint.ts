@@ -175,21 +175,21 @@ export class CcOriginEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOriginEndpointProps) {
-        this._channelGroupName = config.channelGroupName;
-        this._channelName = config.channelName;
-        this._containerType = config.containerType;
-        this._dashManifests.internalValue = config.dashManifests;
-        this._description = config.description;
-        this._forceEndpointErrorConfiguration.internalValue = config.forceEndpointErrorConfiguration;
-        this._hlsManifests.internalValue = config.hlsManifests;
-        this._lowLatencyHlsManifests.internalValue = config.lowLatencyHlsManifests;
-        this._mssManifests.internalValue = config.mssManifests;
-        this._originEndpointName = config.originEndpointName;
-        this._segment.internalValue = config.segment;
-        this._startoverWindowSeconds = config.startoverWindowSeconds;
-        this._streamNameOutputMode = config.streamNameOutputMode;
-        this._tags.internalValue = config.tags;
-        this._uriSeparator = config.uriSeparator;
+        if (config.channelGroupName !== undefined) { this._channelGroupName = config.channelGroupName; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.containerType !== undefined) { this._containerType = config.containerType; }
+        if (config.dashManifests !== undefined) { this._dashManifests.internalValue = config.dashManifests; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.forceEndpointErrorConfiguration !== undefined) { this._forceEndpointErrorConfiguration.internalValue = config.forceEndpointErrorConfiguration; }
+        if (config.hlsManifests !== undefined) { this._hlsManifests.internalValue = config.hlsManifests; }
+        if (config.lowLatencyHlsManifests !== undefined) { this._lowLatencyHlsManifests.internalValue = config.lowLatencyHlsManifests; }
+        if (config.mssManifests !== undefined) { this._mssManifests.internalValue = config.mssManifests; }
+        if (config.originEndpointName !== undefined) { this._originEndpointName = config.originEndpointName; }
+        if (config.segment !== undefined) { this._segment.internalValue = config.segment; }
+        if (config.startoverWindowSeconds !== undefined) { this._startoverWindowSeconds = config.startoverWindowSeconds; }
+        if (config.streamNameOutputMode !== undefined) { this._streamNameOutputMode = config.streamNameOutputMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uriSeparator !== undefined) { this._uriSeparator = config.uriSeparator; }
     }
 
     /** @internal */

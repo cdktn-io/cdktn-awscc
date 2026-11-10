@@ -93,9 +93,9 @@ export class CcPlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPlanProps = {}) {
-        this._contactId = config.contactId;
-        this._rotationIds = config.rotationIds;
-        this._stages.internalValue = config.stages;
+        if (config.contactId !== undefined) { this._contactId = config.contactId; }
+        if (config.rotationIds !== undefined) { this._rotationIds = config.rotationIds; }
+        if (config.stages !== undefined) { this._stages.internalValue = config.stages; }
     }
 
     /** @internal */

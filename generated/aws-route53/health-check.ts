@@ -86,8 +86,8 @@ export class CcHealthCheck extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHealthCheckProps) {
-        this._healthCheckConfig.internalValue = config.healthCheckConfig;
-        this._healthCheckTags.internalValue = config.healthCheckTags;
+        if (config.healthCheckConfig !== undefined) { this._healthCheckConfig.internalValue = config.healthCheckConfig; }
+        if (config.healthCheckTags !== undefined) { this._healthCheckTags.internalValue = config.healthCheckTags; }
     }
 
     /** @internal */

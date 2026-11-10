@@ -98,10 +98,10 @@ export class CcPackagingGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPackagingGroupProps) {
-        this._authorization.internalValue = config.authorization;
-        this._egressAccessLogs.internalValue = config.egressAccessLogs;
-        this._packagingGroupId = config.packagingGroupId;
-        this._tags.internalValue = config.tags;
+        if (config.authorization !== undefined) { this._authorization.internalValue = config.authorization; }
+        if (config.egressAccessLogs !== undefined) { this._egressAccessLogs.internalValue = config.egressAccessLogs; }
+        if (config.packagingGroupId !== undefined) { this._packagingGroupId = config.packagingGroupId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

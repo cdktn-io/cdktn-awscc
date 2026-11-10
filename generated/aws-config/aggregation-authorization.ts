@@ -90,9 +90,9 @@ export class CcAggregationAuthorization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAggregationAuthorizationProps) {
-        this._authorizedAccountId = config.authorizedAccountId;
-        this._authorizedAwsRegion = config.authorizedAwsRegion;
-        this._tags.internalValue = config.tags;
+        if (config.authorizedAccountId !== undefined) { this._authorizedAccountId = config.authorizedAccountId; }
+        if (config.authorizedAwsRegion !== undefined) { this._authorizedAwsRegion = config.authorizedAwsRegion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

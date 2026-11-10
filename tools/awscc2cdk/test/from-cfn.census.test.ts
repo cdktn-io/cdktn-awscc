@@ -102,6 +102,50 @@ full("fromCfn census over all generated classes", () => {
     expect(problems).toEqual([]);
     expect(n).toBeGreaterThan(5000);
   });
+
+  it("every settable property at EVERY nesting level survives rendering (a wrong nested TS name would be dropped by the struct mapper)", () => {
+    const stack = new TerraformStack(Testing.app(), "deep");
+    const problems: string[] = [];
+    let leaves = 0;
+    let n = 0;
+    for (const K of classes) {
+      const shape = K._CFN_SHAPE;
+      const sentinels: string[] = [];
+      // a value for a type code; string leaves carry a unique sentinel that must show up in the output
+      const fill = (code: string, where: string, onPath: number[]): any => {
+        switch (code[0]) {
+          case "s": { const s = `leaf${leaves++}@${where}`; sentinels.push(s); return s; }
+          case "n": return 1;
+          case "b": return true;
+          case "j": { const s = `leaf${leaves++}@${where}`; sentinels.push(s); return { a: s }; }
+          case "[": case "(": { const el = fill(code.slice(1, -1), `${where}[]`, onPath); return el === undefined ? undefined : [el]; }
+          case "<": { const el = fill(code.slice(1, -1), `${where}{}`, onPath); return el === undefined ? undefined : { k: el }; }
+          case "@": return level(Number(code.slice(1)), where, onPath);
+          default: return undefined; // 'a' and '!' have no uniform sample
+        }
+      };
+      const level = (id: number, where: string, onPath: number[]): any => {
+        if (onPath.filter((x) => x === id).length > 1) return undefined; // recursion: two laps are enough
+        const out: Record<string, any> = {};
+        for (const [cfn, entry] of Object.entries<any>(shape.l[id])) {
+          if (entry === 0) continue;
+          const code = entry === 1 ? "s" : typeof entry === "string" ? entry : entry[0];
+          const v = fill(code, `${where}.${cfn}`, [...onPath, id]);
+          if (v !== undefined) out[cfn] = v;
+        }
+        return out;
+      };
+      const props = level(0, "", []);
+      try {
+        const rendered = JSON.stringify(K._fromCfn(stack, `d${n++}`, props).synthesizeAttributes());
+        for (const s of sentinels) if (!rendered.includes(s)) problems.push(`${K.name}: ${s} was dropped`);
+      } catch (e) {
+        problems.push(`${K.name}: ${(e as Error).message}`);
+      }
+    }
+    expect(problems).toEqual([]);
+    expect(leaves).toBeGreaterThan(20000);
+  });
 });
 
 const snakeOf = (cfn: string): string =>

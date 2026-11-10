@@ -132,16 +132,16 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProfileProps = {}) {
-        this._availabilityZone = config.availabilityZone;
-        this._description = config.description;
-        this._instanceProfileIdentifier = config.instanceProfileIdentifier;
-        this._instanceProfileName = config.instanceProfileName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._networkType = config.networkType;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._subnetGroupIdentifier = config.subnetGroupIdentifier;
-        this._tags.internalValue = config.tags;
-        this._vpcSecurityGroups = config.vpcSecurityGroups;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceProfileIdentifier !== undefined) { this._instanceProfileIdentifier = config.instanceProfileIdentifier; }
+        if (config.instanceProfileName !== undefined) { this._instanceProfileName = config.instanceProfileName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.subnetGroupIdentifier !== undefined) { this._subnetGroupIdentifier = config.subnetGroupIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSecurityGroups !== undefined) { this._vpcSecurityGroups = config.vpcSecurityGroups; }
     }
 
     /** @internal */

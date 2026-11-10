@@ -84,8 +84,8 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceMetricsConfigurationProps) {
-        this._metricSelections.internalValue = config.metricSelections;
-        this._resourceArn = config.resourceArn;
+        if (config.metricSelections !== undefined) { this._metricSelections.internalValue = config.metricSelections; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
     }
 
     /** @internal */

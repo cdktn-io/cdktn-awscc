@@ -128,19 +128,19 @@ export class CcDomainConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainConfigurationProps = {}) {
-        this._applicationProtocol = config.applicationProtocol;
-        this._authenticationType = config.authenticationType;
-        this._authorizerConfig.internalValue = config.authorizerConfig;
-        this._clientCertificateConfig.internalValue = config.clientCertificateConfig;
-        this._domainConfigurationName = config.domainConfigurationName;
-        this._domainConfigurationStatus = config.domainConfigurationStatus;
-        this._domainName = config.domainName;
-        this._serverCertificateArns = config.serverCertificateArns;
-        this._serverCertificateConfig.internalValue = config.serverCertificateConfig;
-        this._serviceType = config.serviceType;
-        this._tags.internalValue = config.tags;
-        this._tlsConfig.internalValue = config.tlsConfig;
-        this._validationCertificateArn = config.validationCertificateArn;
+        if (config.applicationProtocol !== undefined) { this._applicationProtocol = config.applicationProtocol; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.authorizerConfig !== undefined) { this._authorizerConfig.internalValue = config.authorizerConfig; }
+        if (config.clientCertificateConfig !== undefined) { this._clientCertificateConfig.internalValue = config.clientCertificateConfig; }
+        if (config.domainConfigurationName !== undefined) { this._domainConfigurationName = config.domainConfigurationName; }
+        if (config.domainConfigurationStatus !== undefined) { this._domainConfigurationStatus = config.domainConfigurationStatus; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.serverCertificateArns !== undefined) { this._serverCertificateArns = config.serverCertificateArns; }
+        if (config.serverCertificateConfig !== undefined) { this._serverCertificateConfig.internalValue = config.serverCertificateConfig; }
+        if (config.serviceType !== undefined) { this._serviceType = config.serviceType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsConfig !== undefined) { this._tlsConfig.internalValue = config.tlsConfig; }
+        if (config.validationCertificateArn !== undefined) { this._validationCertificateArn = config.validationCertificateArn; }
     }
 
     /** @internal */

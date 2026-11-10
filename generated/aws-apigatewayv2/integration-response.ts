@@ -116,13 +116,13 @@ export class CcIntegrationResponse extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationResponseProps) {
-        this._apiId = config.apiId;
-        this._contentHandlingStrategy = config.contentHandlingStrategy;
-        this._integrationId = config.integrationId;
-        this._integrationResponseKey = config.integrationResponseKey;
-        this._responseParameters = config.responseParameters;
-        this._responseTemplates = config.responseTemplates;
-        this._templateSelectionExpression = config.templateSelectionExpression;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.contentHandlingStrategy !== undefined) { this._contentHandlingStrategy = config.contentHandlingStrategy; }
+        if (config.integrationId !== undefined) { this._integrationId = config.integrationId; }
+        if (config.integrationResponseKey !== undefined) { this._integrationResponseKey = config.integrationResponseKey; }
+        if (config.responseParameters !== undefined) { this._responseParameters = config.responseParameters; }
+        if (config.responseTemplates !== undefined) { this._responseTemplates = config.responseTemplates; }
+        if (config.templateSelectionExpression !== undefined) { this._templateSelectionExpression = config.templateSelectionExpression; }
     }
 
     /** @internal */

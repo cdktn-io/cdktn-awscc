@@ -132,14 +132,14 @@ export class CcSegmentDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSegmentDefinitionProps) {
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._domainName = config.domainName;
-        this._segmentDefinitionName = config.segmentDefinitionName;
-        this._segmentGroups.internalValue = config.segmentGroups;
-        this._segmentSort.internalValue = config.segmentSort;
-        this._segmentSqlQuery = config.segmentSqlQuery;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.segmentDefinitionName !== undefined) { this._segmentDefinitionName = config.segmentDefinitionName; }
+        if (config.segmentGroups !== undefined) { this._segmentGroups.internalValue = config.segmentGroups; }
+        if (config.segmentSort !== undefined) { this._segmentSort.internalValue = config.segmentSort; }
+        if (config.segmentSqlQuery !== undefined) { this._segmentSqlQuery = config.segmentSqlQuery; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -101,11 +101,11 @@ export class CcContactChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactChannelProps = {}) {
-        this._channelAddress = config.channelAddress;
-        this._channelName = config.channelName;
-        this._channelType = config.channelType;
-        this._contactId = config.contactId;
-        this._deferActivation = config.deferActivation;
+        if (config.channelAddress !== undefined) { this._channelAddress = config.channelAddress; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.channelType !== undefined) { this._channelType = config.channelType; }
+        if (config.contactId !== undefined) { this._contactId = config.contactId; }
+        if (config.deferActivation !== undefined) { this._deferActivation = config.deferActivation; }
     }
 
     /** @internal */

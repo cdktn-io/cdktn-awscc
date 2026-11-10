@@ -175,20 +175,20 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoadBalancerProps = {}) {
-        this._enableCapacityReservationProvisionStabilize = config.enableCapacityReservationProvisionStabilize;
-        this._enablePrefixForIpv6SourceNat = config.enablePrefixForIpv6SourceNat;
-        this._enforceSecurityGroupInboundRulesOnPrivateLinkTraffic = config.enforceSecurityGroupInboundRulesOnPrivateLinkTraffic;
-        this._ipAddressType = config.ipAddressType;
-        this._ipv4IpamPoolId = config.ipv4IpamPoolId;
-        this._loadBalancerAttributes.internalValue = config.loadBalancerAttributes;
-        this._minimumLoadBalancerCapacity.internalValue = config.minimumLoadBalancerCapacity;
-        this._name = config.name;
-        this._scheme = config.scheme;
-        this._securityGroups = config.securityGroups;
-        this._subnetMappings.internalValue = config.subnetMappings;
-        this._subnets = config.subnets;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.enableCapacityReservationProvisionStabilize !== undefined) { this._enableCapacityReservationProvisionStabilize = config.enableCapacityReservationProvisionStabilize; }
+        if (config.enablePrefixForIpv6SourceNat !== undefined) { this._enablePrefixForIpv6SourceNat = config.enablePrefixForIpv6SourceNat; }
+        if (config.enforceSecurityGroupInboundRulesOnPrivateLinkTraffic !== undefined) { this._enforceSecurityGroupInboundRulesOnPrivateLinkTraffic = config.enforceSecurityGroupInboundRulesOnPrivateLinkTraffic; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipv4IpamPoolId !== undefined) { this._ipv4IpamPoolId = config.ipv4IpamPoolId; }
+        if (config.loadBalancerAttributes !== undefined) { this._loadBalancerAttributes.internalValue = config.loadBalancerAttributes; }
+        if (config.minimumLoadBalancerCapacity !== undefined) { this._minimumLoadBalancerCapacity.internalValue = config.minimumLoadBalancerCapacity; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scheme !== undefined) { this._scheme = config.scheme; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.subnetMappings !== undefined) { this._subnetMappings.internalValue = config.subnetMappings; }
+        if (config.subnets !== undefined) { this._subnets = config.subnets; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

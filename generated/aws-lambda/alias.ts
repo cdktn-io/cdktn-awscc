@@ -110,12 +110,12 @@ export class CcAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAliasProps) {
-        this._description = config.description;
-        this._functionName = config.functionName;
-        this._functionVersion = config.functionVersion;
-        this._name = config.name;
-        this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig;
-        this._routingConfig.internalValue = config.routingConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionVersion !== undefined) { this._functionVersion = config.functionVersion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.provisionedConcurrencyConfig !== undefined) { this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig; }
+        if (config.routingConfig !== undefined) { this._routingConfig.internalValue = config.routingConfig; }
     }
 
     /** @internal */

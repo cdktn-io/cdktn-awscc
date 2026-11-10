@@ -107,12 +107,12 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoadBalancerTlsCertificateProps) {
-        this._certificateAlternativeNames = config.certificateAlternativeNames;
-        this._certificateDomainName = config.certificateDomainName;
-        this._certificateName = config.certificateName;
-        this._httpsRedirectionEnabled = config.httpsRedirectionEnabled;
-        this._isAttached = config.isAttached;
-        this._loadBalancerName = config.loadBalancerName;
+        if (config.certificateAlternativeNames !== undefined) { this._certificateAlternativeNames = config.certificateAlternativeNames; }
+        if (config.certificateDomainName !== undefined) { this._certificateDomainName = config.certificateDomainName; }
+        if (config.certificateName !== undefined) { this._certificateName = config.certificateName; }
+        if (config.httpsRedirectionEnabled !== undefined) { this._httpsRedirectionEnabled = config.httpsRedirectionEnabled; }
+        if (config.isAttached !== undefined) { this._isAttached = config.isAttached; }
+        if (config.loadBalancerName !== undefined) { this._loadBalancerName = config.loadBalancerName; }
     }
 
     /** @internal */

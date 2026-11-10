@@ -140,17 +140,17 @@ export class CcAuthorizer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAuthorizerProps) {
-        this._apiId = config.apiId;
-        this._authorizerCredentialsArn = config.authorizerCredentialsArn;
-        this._authorizerPayloadFormatVersion = config.authorizerPayloadFormatVersion;
-        this._authorizerResultTtlInSeconds = config.authorizerResultTtlInSeconds;
-        this._authorizerType = config.authorizerType;
-        this._authorizerUri = config.authorizerUri;
-        this._enableSimpleResponses = config.enableSimpleResponses;
-        this._identitySource = config.identitySource;
-        this._identityValidationExpression = config.identityValidationExpression;
-        this._jwtConfiguration.internalValue = config.jwtConfiguration;
-        this._name = config.name;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.authorizerCredentialsArn !== undefined) { this._authorizerCredentialsArn = config.authorizerCredentialsArn; }
+        if (config.authorizerPayloadFormatVersion !== undefined) { this._authorizerPayloadFormatVersion = config.authorizerPayloadFormatVersion; }
+        if (config.authorizerResultTtlInSeconds !== undefined) { this._authorizerResultTtlInSeconds = config.authorizerResultTtlInSeconds; }
+        if (config.authorizerType !== undefined) { this._authorizerType = config.authorizerType; }
+        if (config.authorizerUri !== undefined) { this._authorizerUri = config.authorizerUri; }
+        if (config.enableSimpleResponses !== undefined) { this._enableSimpleResponses = config.enableSimpleResponses; }
+        if (config.identitySource !== undefined) { this._identitySource = config.identitySource; }
+        if (config.identityValidationExpression !== undefined) { this._identityValidationExpression = config.identityValidationExpression; }
+        if (config.jwtConfiguration !== undefined) { this._jwtConfiguration.internalValue = config.jwtConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

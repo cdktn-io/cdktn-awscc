@@ -85,9 +85,9 @@ export class CcDataTableRecord extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataTableRecordProps) {
-        this._dataTableArn = config.dataTableArn;
-        this._dataTableRecord.internalValue = config.dataTableRecord;
-        this._instanceArn = config.instanceArn;
+        if (config.dataTableArn !== undefined) { this._dataTableArn = config.dataTableArn; }
+        if (config.dataTableRecord !== undefined) { this._dataTableRecord.internalValue = config.dataTableRecord; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
     }
 
     /** @internal */

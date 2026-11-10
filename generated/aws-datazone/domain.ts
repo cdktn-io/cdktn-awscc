@@ -121,14 +121,14 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps) {
-        this._description = config.description;
-        this._domainExecutionRole = config.domainExecutionRole;
-        this._domainVersion = config.domainVersion;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._name = config.name;
-        this._serviceRole = config.serviceRole;
-        this._singleSignOn.internalValue = config.singleSignOn;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainExecutionRole !== undefined) { this._domainExecutionRole = config.domainExecutionRole; }
+        if (config.domainVersion !== undefined) { this._domainVersion = config.domainVersion; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serviceRole !== undefined) { this._serviceRole = config.serviceRole; }
+        if (config.singleSignOn !== undefined) { this._singleSignOn.internalValue = config.singleSignOn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

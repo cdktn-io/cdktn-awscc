@@ -86,8 +86,8 @@ export class CcDataCatalogEncryptionSettings extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataCatalogEncryptionSettingsProps) {
-        this._catalogId = config.catalogId;
-        this._dataCatalogEncryptionSettings.internalValue = config.dataCatalogEncryptionSettings;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.dataCatalogEncryptionSettings !== undefined) { this._dataCatalogEncryptionSettings.internalValue = config.dataCatalogEncryptionSettings; }
     }
 
     /** @internal */

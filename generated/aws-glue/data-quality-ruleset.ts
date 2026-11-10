@@ -108,12 +108,12 @@ export class CcDataQualityRuleset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataQualityRulesetProps) {
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._name = config.name;
-        this._ruleset = config.ruleset;
-        this._tags = config.tags;
-        this._targetTable.internalValue = config.targetTable;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ruleset !== undefined) { this._ruleset = config.ruleset; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetTable !== undefined) { this._targetTable.internalValue = config.targetTable; }
     }
 
     /** @internal */

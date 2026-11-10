@@ -99,10 +99,10 @@ export class CcFramework extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFrameworkProps) {
-        this._frameworkControls.internalValue = config.frameworkControls;
-        this._frameworkDescription = config.frameworkDescription;
-        this._frameworkName = config.frameworkName;
-        this._frameworkTags.internalValue = config.frameworkTags;
+        if (config.frameworkControls !== undefined) { this._frameworkControls.internalValue = config.frameworkControls; }
+        if (config.frameworkDescription !== undefined) { this._frameworkDescription = config.frameworkDescription; }
+        if (config.frameworkName !== undefined) { this._frameworkName = config.frameworkName; }
+        if (config.frameworkTags !== undefined) { this._frameworkTags.internalValue = config.frameworkTags; }
     }
 
     /** @internal */

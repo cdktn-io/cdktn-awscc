@@ -83,8 +83,8 @@ export class CcStackFleetAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackFleetAssociationProps) {
-        this._fleetName = config.fleetName;
-        this._stackName = config.stackName;
+        if (config.fleetName !== undefined) { this._fleetName = config.fleetName; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
     }
 
     /** @internal */

@@ -83,9 +83,9 @@ export class CcSecretTargetAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecretTargetAttachmentProps) {
-        this._secretId = config.secretId;
-        this._targetId = config.targetId;
-        this._targetType = config.targetType;
+        if (config.secretId !== undefined) { this._secretId = config.secretId; }
+        if (config.targetId !== undefined) { this._targetId = config.targetId; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
     }
 
     /** @internal */

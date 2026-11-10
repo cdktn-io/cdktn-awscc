@@ -98,10 +98,10 @@ export class CcOwner extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOwnerProps) {
-        this._domainIdentifier = config.domainIdentifier;
-        this._entityIdentifier = config.entityIdentifier;
-        this._entityType = config.entityType;
-        this._owner.internalValue = config.owner;
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.entityIdentifier !== undefined) { this._entityIdentifier = config.entityIdentifier; }
+        if (config.entityType !== undefined) { this._entityType = config.entityType; }
+        if (config.owner !== undefined) { this._owner.internalValue = config.owner; }
     }
 
     /** @internal */

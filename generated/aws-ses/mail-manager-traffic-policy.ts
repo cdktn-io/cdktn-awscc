@@ -103,11 +103,11 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerTrafficPolicyProps) {
-        this._defaultAction = config.defaultAction;
-        this._maxMessageSizeBytes = config.maxMessageSizeBytes;
-        this._policyStatements.internalValue = config.policyStatements;
-        this._tags.internalValue = config.tags;
-        this._trafficPolicyName = config.trafficPolicyName;
+        if (config.defaultAction !== undefined) { this._defaultAction = config.defaultAction; }
+        if (config.maxMessageSizeBytes !== undefined) { this._maxMessageSizeBytes = config.maxMessageSizeBytes; }
+        if (config.policyStatements !== undefined) { this._policyStatements.internalValue = config.policyStatements; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficPolicyName !== undefined) { this._trafficPolicyName = config.trafficPolicyName; }
     }
 
     /** @internal */

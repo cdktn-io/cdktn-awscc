@@ -83,8 +83,8 @@ export class CcSecurityConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityConfigurationProps) {
-        this._name = config.name;
-        this._securityConfiguration = config.securityConfiguration;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.securityConfiguration !== undefined) { this._securityConfiguration = config.securityConfiguration; }
     }
 
     /** @internal */

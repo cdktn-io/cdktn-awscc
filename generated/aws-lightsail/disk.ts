@@ -111,12 +111,12 @@ export class CcDisk extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDiskProps) {
-        this._addOns.internalValue = config.addOns;
-        this._availabilityZone = config.availabilityZone;
-        this._diskName = config.diskName;
-        this._location.internalValue = config.location;
-        this._sizeInGb = config.sizeInGb;
-        this._tags.internalValue = config.tags;
+        if (config.addOns !== undefined) { this._addOns.internalValue = config.addOns; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.diskName !== undefined) { this._diskName = config.diskName; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.sizeInGb !== undefined) { this._sizeInGb = config.sizeInGb; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

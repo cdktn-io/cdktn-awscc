@@ -90,9 +90,9 @@ export class CcMatchmakingRuleSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMatchmakingRuleSetProps) {
-        this._name = config.name;
-        this._ruleSetBody = config.ruleSetBody;
-        this._tags.internalValue = config.tags;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ruleSetBody !== undefined) { this._ruleSetBody = config.ruleSetBody; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

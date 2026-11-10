@@ -96,10 +96,10 @@ export class CcStudioLifecycleConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStudioLifecycleConfigProps) {
-        this._studioLifecycleConfigAppType = config.studioLifecycleConfigAppType;
-        this._studioLifecycleConfigContent = config.studioLifecycleConfigContent;
-        this._studioLifecycleConfigName = config.studioLifecycleConfigName;
-        this._tags.internalValue = config.tags;
+        if (config.studioLifecycleConfigAppType !== undefined) { this._studioLifecycleConfigAppType = config.studioLifecycleConfigAppType; }
+        if (config.studioLifecycleConfigContent !== undefined) { this._studioLifecycleConfigContent = config.studioLifecycleConfigContent; }
+        if (config.studioLifecycleConfigName !== undefined) { this._studioLifecycleConfigName = config.studioLifecycleConfigName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

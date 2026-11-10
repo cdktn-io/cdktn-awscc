@@ -163,18 +163,18 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLifecyclePolicyProps = {}) {
-        this._copyTags = config.copyTags;
-        this._createInterval = config.createInterval;
-        this._crossRegionCopyTargets.internalValue = config.crossRegionCopyTargets;
-        this._defaultPolicy = config.defaultPolicy;
-        this._description = config.description;
-        this._exclusions.internalValue = config.exclusions;
-        this._executionRoleArn = config.executionRoleArn;
-        this._extendDeletion = config.extendDeletion;
-        this._policyDetails.internalValue = config.policyDetails;
-        this._retainInterval = config.retainInterval;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
+        if (config.copyTags !== undefined) { this._copyTags = config.copyTags; }
+        if (config.createInterval !== undefined) { this._createInterval = config.createInterval; }
+        if (config.crossRegionCopyTargets !== undefined) { this._crossRegionCopyTargets.internalValue = config.crossRegionCopyTargets; }
+        if (config.defaultPolicy !== undefined) { this._defaultPolicy = config.defaultPolicy; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.exclusions !== undefined) { this._exclusions.internalValue = config.exclusions; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.extendDeletion !== undefined) { this._extendDeletion = config.extendDeletion; }
+        if (config.policyDetails !== undefined) { this._policyDetails.internalValue = config.policyDetails; }
+        if (config.retainInterval !== undefined) { this._retainInterval = config.retainInterval; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

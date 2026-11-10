@@ -97,10 +97,10 @@ export class CcKeyValueStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyValueStoreProps) {
-        this._comment = config.comment;
-        this._importSource.internalValue = config.importSource;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.comment !== undefined) { this._comment = config.comment; }
+        if (config.importSource !== undefined) { this._importSource.internalValue = config.importSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

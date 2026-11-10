@@ -110,12 +110,12 @@ export class CcNode extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNodeProps) {
-        this._clusterId = config.clusterId;
-        this._name = config.name;
-        this._nodeInterfaceMappings.internalValue = config.nodeInterfaceMappings;
-        this._role = config.role;
-        this._sdiSourceMappings.internalValue = config.sdiSourceMappings;
-        this._tags.internalValue = config.tags;
+        if (config.clusterId !== undefined) { this._clusterId = config.clusterId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nodeInterfaceMappings !== undefined) { this._nodeInterfaceMappings.internalValue = config.nodeInterfaceMappings; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.sdiSourceMappings !== undefined) { this._sdiSourceMappings.internalValue = config.sdiSourceMappings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

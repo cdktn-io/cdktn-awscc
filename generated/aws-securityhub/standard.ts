@@ -85,8 +85,8 @@ export class CcStandard extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStandardProps) {
-        this._disabledStandardsControls.internalValue = config.disabledStandardsControls;
-        this._standardsArn = config.standardsArn;
+        if (config.disabledStandardsControls !== undefined) { this._disabledStandardsControls.internalValue = config.disabledStandardsControls; }
+        if (config.standardsArn !== undefined) { this._standardsArn = config.standardsArn; }
     }
 
     /** @internal */

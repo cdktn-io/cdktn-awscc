@@ -163,15 +163,15 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationV2Props) {
-        this._applicationConfiguration.internalValue = config.applicationConfiguration;
-        this._applicationDescription = config.applicationDescription;
-        this._applicationMaintenanceConfiguration.internalValue = config.applicationMaintenanceConfiguration;
-        this._applicationMode = config.applicationMode;
-        this._applicationName = config.applicationName;
-        this._runConfiguration.internalValue = config.runConfiguration;
-        this._runtimeEnvironment = config.runtimeEnvironment;
-        this._serviceExecutionRole = config.serviceExecutionRole;
-        this._tags.internalValue = config.tags;
+        if (config.applicationConfiguration !== undefined) { this._applicationConfiguration.internalValue = config.applicationConfiguration; }
+        if (config.applicationDescription !== undefined) { this._applicationDescription = config.applicationDescription; }
+        if (config.applicationMaintenanceConfiguration !== undefined) { this._applicationMaintenanceConfiguration.internalValue = config.applicationMaintenanceConfiguration; }
+        if (config.applicationMode !== undefined) { this._applicationMode = config.applicationMode; }
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.runConfiguration !== undefined) { this._runConfiguration.internalValue = config.runConfiguration; }
+        if (config.runtimeEnvironment !== undefined) { this._runtimeEnvironment = config.runtimeEnvironment; }
+        if (config.serviceExecutionRole !== undefined) { this._serviceExecutionRole = config.serviceExecutionRole; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

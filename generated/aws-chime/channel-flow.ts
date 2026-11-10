@@ -99,10 +99,10 @@ export class CcChannelFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelFlowProps) {
-        this._appInstanceArn = config.appInstanceArn;
-        this._name = config.name;
-        this._processors.internalValue = config.processors;
-        this._tags.internalValue = config.tags;
+        if (config.appInstanceArn !== undefined) { this._appInstanceArn = config.appInstanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.processors !== undefined) { this._processors.internalValue = config.processors; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

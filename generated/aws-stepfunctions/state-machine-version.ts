@@ -83,9 +83,9 @@ export class CcStateMachineVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStateMachineVersionProps) {
-        this._description = config.description;
-        this._stateMachineArn = config.stateMachineArn;
-        this._stateMachineRevisionId = config.stateMachineRevisionId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.stateMachineArn !== undefined) { this._stateMachineArn = config.stateMachineArn; }
+        if (config.stateMachineRevisionId !== undefined) { this._stateMachineRevisionId = config.stateMachineRevisionId; }
     }
 
     /** @internal */

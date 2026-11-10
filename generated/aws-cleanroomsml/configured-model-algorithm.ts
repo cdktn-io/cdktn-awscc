@@ -105,13 +105,13 @@ export class CcConfiguredModelAlgorithm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfiguredModelAlgorithmProps) {
-        this._description = config.description;
-        this._inferenceContainerConfig.internalValue = config.inferenceContainerConfig;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._trainingContainerConfig.internalValue = config.trainingContainerConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inferenceContainerConfig !== undefined) { this._inferenceContainerConfig.internalValue = config.inferenceContainerConfig; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trainingContainerConfig !== undefined) { this._trainingContainerConfig.internalValue = config.trainingContainerConfig; }
     }
 
     /** @internal */

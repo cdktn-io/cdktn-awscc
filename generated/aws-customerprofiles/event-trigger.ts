@@ -125,14 +125,14 @@ export class CcEventTrigger extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventTriggerProps) {
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._eventTriggerConditions.internalValue = config.eventTriggerConditions;
-        this._eventTriggerLimits.internalValue = config.eventTriggerLimits;
-        this._eventTriggerName = config.eventTriggerName;
-        this._objectTypeName = config.objectTypeName;
-        this._segmentFilter = config.segmentFilter;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.eventTriggerConditions !== undefined) { this._eventTriggerConditions.internalValue = config.eventTriggerConditions; }
+        if (config.eventTriggerLimits !== undefined) { this._eventTriggerLimits.internalValue = config.eventTriggerLimits; }
+        if (config.eventTriggerName !== undefined) { this._eventTriggerName = config.eventTriggerName; }
+        if (config.objectTypeName !== undefined) { this._objectTypeName = config.objectTypeName; }
+        if (config.segmentFilter !== undefined) { this._segmentFilter = config.segmentFilter; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

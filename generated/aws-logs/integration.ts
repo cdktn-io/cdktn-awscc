@@ -91,9 +91,9 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationProps) {
-        this._integrationName = config.integrationName;
-        this._integrationType = config.integrationType;
-        this._resourceConfig.internalValue = config.resourceConfig;
+        if (config.integrationName !== undefined) { this._integrationName = config.integrationName; }
+        if (config.integrationType !== undefined) { this._integrationType = config.integrationType; }
+        if (config.resourceConfig !== undefined) { this._resourceConfig.internalValue = config.resourceConfig; }
     }
 
     /** @internal */

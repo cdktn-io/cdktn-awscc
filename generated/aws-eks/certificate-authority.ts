@@ -77,7 +77,7 @@ export class CcCertificateAuthority extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateAuthorityProps) {
-        this._clusterName = config.clusterName;
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
     }
 
     /** @internal */

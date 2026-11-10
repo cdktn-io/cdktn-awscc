@@ -141,16 +141,16 @@ export class CcTopic extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicProps = {}) {
-        this._awsAccountId = config.awsAccountId;
-        this._configOptions.internalValue = config.configOptions;
-        this._customInstructions.internalValue = config.customInstructions;
-        this._dataSets.internalValue = config.dataSets;
-        this._description = config.description;
-        this._folderArns = config.folderArns;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._topicId = config.topicId;
-        this._userExperienceVersion = config.userExperienceVersion;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.configOptions !== undefined) { this._configOptions.internalValue = config.configOptions; }
+        if (config.customInstructions !== undefined) { this._customInstructions.internalValue = config.customInstructions; }
+        if (config.dataSets !== undefined) { this._dataSets.internalValue = config.dataSets; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.folderArns !== undefined) { this._folderArns = config.folderArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topicId !== undefined) { this._topicId = config.topicId; }
+        if (config.userExperienceVersion !== undefined) { this._userExperienceVersion = config.userExperienceVersion; }
     }
 
     /** @internal */

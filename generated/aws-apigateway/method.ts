@@ -131,19 +131,19 @@ export class CcMethod extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMethodProps) {
-        this._apiKeyRequired = config.apiKeyRequired;
-        this._authorizationScopes = config.authorizationScopes;
-        this._authorizationType = config.authorizationType;
-        this._authorizerId = config.authorizerId;
-        this._httpMethod = config.httpMethod;
-        this._integration.internalValue = config.integration;
-        this._methodResponses.internalValue = config.methodResponses;
-        this._operationName = config.operationName;
-        this._requestModels = config.requestModels;
-        this._requestParameters = config.requestParameters;
-        this._requestValidatorId = config.requestValidatorId;
-        this._resourceId = config.resourceId;
-        this._restApiId = config.restApiId;
+        if (config.apiKeyRequired !== undefined) { this._apiKeyRequired = config.apiKeyRequired; }
+        if (config.authorizationScopes !== undefined) { this._authorizationScopes = config.authorizationScopes; }
+        if (config.authorizationType !== undefined) { this._authorizationType = config.authorizationType; }
+        if (config.authorizerId !== undefined) { this._authorizerId = config.authorizerId; }
+        if (config.httpMethod !== undefined) { this._httpMethod = config.httpMethod; }
+        if (config.integration !== undefined) { this._integration.internalValue = config.integration; }
+        if (config.methodResponses !== undefined) { this._methodResponses.internalValue = config.methodResponses; }
+        if (config.operationName !== undefined) { this._operationName = config.operationName; }
+        if (config.requestModels !== undefined) { this._requestModels = config.requestModels; }
+        if (config.requestParameters !== undefined) { this._requestParameters = config.requestParameters; }
+        if (config.requestValidatorId !== undefined) { this._requestValidatorId = config.requestValidatorId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
     }
 
     /** @internal */

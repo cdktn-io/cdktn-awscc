@@ -105,12 +105,12 @@ export class CcAutomatedReasoningPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutomatedReasoningPolicyProps) {
-        this._description = config.description;
-        this._forceDelete = config.forceDelete;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._policyDefinition.internalValue = config.policyDefinition;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.forceDelete !== undefined) { this._forceDelete = config.forceDelete; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyDefinition !== undefined) { this._policyDefinition.internalValue = config.policyDefinition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

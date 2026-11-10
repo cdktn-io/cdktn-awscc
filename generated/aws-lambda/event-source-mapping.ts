@@ -287,34 +287,34 @@ export class CcEventSourceMapping extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventSourceMappingProps) {
-        this._amazonManagedKafkaEventSourceConfig.internalValue = config.amazonManagedKafkaEventSourceConfig;
-        this._batchSize = config.batchSize;
-        this._bisectBatchOnFunctionError = config.bisectBatchOnFunctionError;
-        this._destinationConfig.internalValue = config.destinationConfig;
-        this._documentDbEventSourceConfig.internalValue = config.documentDbEventSourceConfig;
-        this._enabled = config.enabled;
-        this._eventSourceArn = config.eventSourceArn;
-        this._filterCriteria.internalValue = config.filterCriteria;
-        this._functionName = config.functionName;
-        this._functionResponseTypes = config.functionResponseTypes;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._loggingConfig.internalValue = config.loggingConfig;
-        this._maximumBatchingWindowInSeconds = config.maximumBatchingWindowInSeconds;
-        this._maximumRecordAgeInSeconds = config.maximumRecordAgeInSeconds;
-        this._maximumRetryAttempts = config.maximumRetryAttempts;
-        this._metricsConfig.internalValue = config.metricsConfig;
-        this._parallelizationFactor = config.parallelizationFactor;
-        this._provisionedPollerConfig.internalValue = config.provisionedPollerConfig;
-        this._queues = config.queues;
-        this._scalingConfig.internalValue = config.scalingConfig;
-        this._selfManagedEventSource.internalValue = config.selfManagedEventSource;
-        this._selfManagedKafkaEventSourceConfig.internalValue = config.selfManagedKafkaEventSourceConfig;
-        this._sourceAccessConfigurations.internalValue = config.sourceAccessConfigurations;
-        this._startingPosition = config.startingPosition;
-        this._startingPositionTimestamp = config.startingPositionTimestamp;
-        this._tags.internalValue = config.tags;
-        this._topics = config.topics;
-        this._tumblingWindowInSeconds = config.tumblingWindowInSeconds;
+        if (config.amazonManagedKafkaEventSourceConfig !== undefined) { this._amazonManagedKafkaEventSourceConfig.internalValue = config.amazonManagedKafkaEventSourceConfig; }
+        if (config.batchSize !== undefined) { this._batchSize = config.batchSize; }
+        if (config.bisectBatchOnFunctionError !== undefined) { this._bisectBatchOnFunctionError = config.bisectBatchOnFunctionError; }
+        if (config.destinationConfig !== undefined) { this._destinationConfig.internalValue = config.destinationConfig; }
+        if (config.documentDbEventSourceConfig !== undefined) { this._documentDbEventSourceConfig.internalValue = config.documentDbEventSourceConfig; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.eventSourceArn !== undefined) { this._eventSourceArn = config.eventSourceArn; }
+        if (config.filterCriteria !== undefined) { this._filterCriteria.internalValue = config.filterCriteria; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionResponseTypes !== undefined) { this._functionResponseTypes = config.functionResponseTypes; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.loggingConfig !== undefined) { this._loggingConfig.internalValue = config.loggingConfig; }
+        if (config.maximumBatchingWindowInSeconds !== undefined) { this._maximumBatchingWindowInSeconds = config.maximumBatchingWindowInSeconds; }
+        if (config.maximumRecordAgeInSeconds !== undefined) { this._maximumRecordAgeInSeconds = config.maximumRecordAgeInSeconds; }
+        if (config.maximumRetryAttempts !== undefined) { this._maximumRetryAttempts = config.maximumRetryAttempts; }
+        if (config.metricsConfig !== undefined) { this._metricsConfig.internalValue = config.metricsConfig; }
+        if (config.parallelizationFactor !== undefined) { this._parallelizationFactor = config.parallelizationFactor; }
+        if (config.provisionedPollerConfig !== undefined) { this._provisionedPollerConfig.internalValue = config.provisionedPollerConfig; }
+        if (config.queues !== undefined) { this._queues = config.queues; }
+        if (config.scalingConfig !== undefined) { this._scalingConfig.internalValue = config.scalingConfig; }
+        if (config.selfManagedEventSource !== undefined) { this._selfManagedEventSource.internalValue = config.selfManagedEventSource; }
+        if (config.selfManagedKafkaEventSourceConfig !== undefined) { this._selfManagedKafkaEventSourceConfig.internalValue = config.selfManagedKafkaEventSourceConfig; }
+        if (config.sourceAccessConfigurations !== undefined) { this._sourceAccessConfigurations.internalValue = config.sourceAccessConfigurations; }
+        if (config.startingPosition !== undefined) { this._startingPosition = config.startingPosition; }
+        if (config.startingPositionTimestamp !== undefined) { this._startingPositionTimestamp = config.startingPositionTimestamp; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topics !== undefined) { this._topics = config.topics; }
+        if (config.tumblingWindowInSeconds !== undefined) { this._tumblingWindowInSeconds = config.tumblingWindowInSeconds; }
     }
 
     /** @internal */

@@ -97,10 +97,10 @@ export class CcEnforcedGuardrailConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnforcedGuardrailConfigurationProps) {
-        this._guardrailIdentifier = config.guardrailIdentifier;
-        this._guardrailVersion = config.guardrailVersion;
-        this._modelEnforcement.internalValue = config.modelEnforcement;
-        this._selectiveContentGuarding.internalValue = config.selectiveContentGuarding;
+        if (config.guardrailIdentifier !== undefined) { this._guardrailIdentifier = config.guardrailIdentifier; }
+        if (config.guardrailVersion !== undefined) { this._guardrailVersion = config.guardrailVersion; }
+        if (config.modelEnforcement !== undefined) { this._modelEnforcement.internalValue = config.modelEnforcement; }
+        if (config.selectiveContentGuarding !== undefined) { this._selectiveContentGuarding.internalValue = config.selectiveContentGuarding; }
     }
 
     /** @internal */

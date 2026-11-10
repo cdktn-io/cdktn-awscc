@@ -103,11 +103,11 @@ export class CcMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitorProps) {
-        this._localResources.internalValue = config.localResources;
-        this._monitorName = config.monitorName;
-        this._remoteResources.internalValue = config.remoteResources;
-        this._scopeArn = config.scopeArn;
-        this._tags.internalValue = config.tags;
+        if (config.localResources !== undefined) { this._localResources.internalValue = config.localResources; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.remoteResources !== undefined) { this._remoteResources.internalValue = config.remoteResources; }
+        if (config.scopeArn !== undefined) { this._scopeArn = config.scopeArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

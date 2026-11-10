@@ -121,15 +121,15 @@ export class CcActionConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcActionConnectorProps) {
-        this._actionConnectorId = config.actionConnectorId;
-        this._authenticationConfig.internalValue = config.authenticationConfig;
-        this._awsAccountId = config.awsAccountId;
-        this._description = config.description;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._vpcConnectionArn = config.vpcConnectionArn;
+        if (config.actionConnectorId !== undefined) { this._actionConnectorId = config.actionConnectorId; }
+        if (config.authenticationConfig !== undefined) { this._authenticationConfig.internalValue = config.authenticationConfig; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vpcConnectionArn !== undefined) { this._vpcConnectionArn = config.vpcConnectionArn; }
     }
 
     /** @internal */

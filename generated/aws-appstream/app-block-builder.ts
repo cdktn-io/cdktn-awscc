@@ -122,18 +122,18 @@ export class CcAppBlockBuilder extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppBlockBuilderProps) {
-        this._accessEndpoints.internalValue = config.accessEndpoints;
-        this._appBlockArns = config.appBlockArns;
-        this._description = config.description;
-        this._disableImdsv1 = config.disableImdsv1;
-        this._displayName = config.displayName;
-        this._enableDefaultInternetAccess = config.enableDefaultInternetAccess;
-        this._iamRoleArn = config.iamRoleArn;
-        this._instanceType = config.instanceType;
-        this._name = config.name;
-        this._platform = config.platform;
-        this._tags.internalValue = config.tags;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.accessEndpoints !== undefined) { this._accessEndpoints.internalValue = config.accessEndpoints; }
+        if (config.appBlockArns !== undefined) { this._appBlockArns = config.appBlockArns; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableImdsv1 !== undefined) { this._disableImdsv1 = config.disableImdsv1; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.enableDefaultInternetAccess !== undefined) { this._enableDefaultInternetAccess = config.enableDefaultInternetAccess; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

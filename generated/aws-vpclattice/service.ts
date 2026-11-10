@@ -101,13 +101,13 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps = {}) {
-        this._authType = config.authType;
-        this._certificateArn = config.certificateArn;
-        this._customDomainName = config.customDomainName;
-        this._dnsEntry.internalValue = config.dnsEntry;
-        this._idleTimeoutSeconds = config.idleTimeoutSeconds;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.customDomainName !== undefined) { this._customDomainName = config.customDomainName; }
+        if (config.dnsEntry !== undefined) { this._dnsEntry.internalValue = config.dnsEntry; }
+        if (config.idleTimeoutSeconds !== undefined) { this._idleTimeoutSeconds = config.idleTimeoutSeconds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

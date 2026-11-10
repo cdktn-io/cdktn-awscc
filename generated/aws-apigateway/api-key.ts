@@ -108,14 +108,14 @@ export class CcApiKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiKeyProps = {}) {
-        this._customerId = config.customerId;
-        this._description = config.description;
-        this._enabled = config.enabled;
-        this._generateDistinctId = config.generateDistinctId;
-        this._name = config.name;
-        this._stageKeys.internalValue = config.stageKeys;
-        this._tags.internalValue = config.tags;
-        this._value = config.value;
+        if (config.customerId !== undefined) { this._customerId = config.customerId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.generateDistinctId !== undefined) { this._generateDistinctId = config.generateDistinctId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stageKeys !== undefined) { this._stageKeys.internalValue = config.stageKeys; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.value !== undefined) { this._value = config.value; }
     }
 
     /** @internal */

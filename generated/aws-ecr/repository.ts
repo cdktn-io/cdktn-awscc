@@ -133,15 +133,15 @@ export class CcRepository extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryProps = {}) {
-        this._emptyOnDelete = config.emptyOnDelete;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration;
-        this._imageTagMutability = config.imageTagMutability;
-        this._imageTagMutabilityExclusionFilters.internalValue = config.imageTagMutabilityExclusionFilters;
-        this._lifecyclePolicy.internalValue = config.lifecyclePolicy;
-        this._repositoryName = config.repositoryName;
-        this._repositoryPolicyText = config.repositoryPolicyText;
-        this._tags.internalValue = config.tags;
+        if (config.emptyOnDelete !== undefined) { this._emptyOnDelete = config.emptyOnDelete; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.imageScanningConfiguration !== undefined) { this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration; }
+        if (config.imageTagMutability !== undefined) { this._imageTagMutability = config.imageTagMutability; }
+        if (config.imageTagMutabilityExclusionFilters !== undefined) { this._imageTagMutabilityExclusionFilters.internalValue = config.imageTagMutabilityExclusionFilters; }
+        if (config.lifecyclePolicy !== undefined) { this._lifecyclePolicy.internalValue = config.lifecyclePolicy; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.repositoryPolicyText !== undefined) { this._repositoryPolicyText = config.repositoryPolicyText; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

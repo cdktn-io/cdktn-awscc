@@ -99,13 +99,13 @@ export class CcStreamingImage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamingImageProps) {
-        this._description = config.description;
-        this._ec2ImageId = config.ec2ImageId;
-        this._encryptionConfigurationKeyArn = config.encryptionConfigurationKeyArn;
-        this._encryptionConfigurationKeyType = config.encryptionConfigurationKeyType;
-        this._name = config.name;
-        this._studioId = config.studioId;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ec2ImageId !== undefined) { this._ec2ImageId = config.ec2ImageId; }
+        if (config.encryptionConfigurationKeyArn !== undefined) { this._encryptionConfigurationKeyArn = config.encryptionConfigurationKeyArn; }
+        if (config.encryptionConfigurationKeyType !== undefined) { this._encryptionConfigurationKeyType = config.encryptionConfigurationKeyType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.studioId !== undefined) { this._studioId = config.studioId; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -94,11 +94,11 @@ export class CcUserPoolDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolDomainProps) {
-        this._customDomainConfig.internalValue = config.customDomainConfig;
-        this._domain = config.domain;
-        this._managedLoginVersion = config.managedLoginVersion;
-        this._routing.internalValue = config.routing;
-        this._userPoolId = config.userPoolId;
+        if (config.customDomainConfig !== undefined) { this._customDomainConfig.internalValue = config.customDomainConfig; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.managedLoginVersion !== undefined) { this._managedLoginVersion = config.managedLoginVersion; }
+        if (config.routing !== undefined) { this._routing.internalValue = config.routing; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

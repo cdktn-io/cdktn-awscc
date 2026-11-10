@@ -77,7 +77,7 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryPolicyProps) {
-        this._policyText = config.policyText;
+        if (config.policyText !== undefined) { this._policyText = config.policyText; }
     }
 
     /** @internal */

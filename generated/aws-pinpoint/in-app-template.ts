@@ -101,12 +101,12 @@ export class CcInAppTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInAppTemplateProps) {
-        this._content.internalValue = config.content;
-        this._customConfig = config.customConfig;
-        this._layout = config.layout;
-        this._tags = config.tags;
-        this._templateDescription = config.templateDescription;
-        this._templateName = config.templateName;
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.customConfig !== undefined) { this._customConfig = config.customConfig; }
+        if (config.layout !== undefined) { this._layout = config.layout; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.templateDescription !== undefined) { this._templateDescription = config.templateDescription; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
     }
 
     /** @internal */

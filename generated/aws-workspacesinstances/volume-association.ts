@@ -95,10 +95,10 @@ export class CcVolumeAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeAssociationProps) {
-        this._device = config.device;
-        this._disassociateMode = config.disassociateMode;
-        this._volumeId = config.volumeId;
-        this._workspaceInstanceId = config.workspaceInstanceId;
+        if (config.device !== undefined) { this._device = config.device; }
+        if (config.disassociateMode !== undefined) { this._disassociateMode = config.disassociateMode; }
+        if (config.volumeId !== undefined) { this._volumeId = config.volumeId; }
+        if (config.workspaceInstanceId !== undefined) { this._workspaceInstanceId = config.workspaceInstanceId; }
     }
 
     /** @internal */

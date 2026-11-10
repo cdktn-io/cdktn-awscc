@@ -96,10 +96,10 @@ export class CcInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProps = {}) {
-        this._instanceDescription = config.instanceDescription;
-        this._instanceName = config.instanceName;
-        this._tags.internalValue = config.tags;
-        this._webAppDnsDomain = config.webAppDnsDomain;
+        if (config.instanceDescription !== undefined) { this._instanceDescription = config.instanceDescription; }
+        if (config.instanceName !== undefined) { this._instanceName = config.instanceName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.webAppDnsDomain !== undefined) { this._webAppDnsDomain = config.webAppDnsDomain; }
     }
 
     /** @internal */

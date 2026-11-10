@@ -98,11 +98,11 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnomalyMonitorProps) {
-        this._monitorDimension = config.monitorDimension;
-        this._monitorName = config.monitorName;
-        this._monitorSpecification = config.monitorSpecification;
-        this._monitorType = config.monitorType;
-        this._resourceTags.internalValue = config.resourceTags;
+        if (config.monitorDimension !== undefined) { this._monitorDimension = config.monitorDimension; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.monitorSpecification !== undefined) { this._monitorSpecification = config.monitorSpecification; }
+        if (config.monitorType !== undefined) { this._monitorType = config.monitorType; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
     }
 
     /** @internal */

@@ -86,8 +86,8 @@ export class CcExport extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExportProps) {
-        this._export.internalValue = config.export;
-        this._tags.internalValue = config.tags;
+        if (config.export !== undefined) { this._export.internalValue = config.export; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

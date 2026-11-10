@@ -106,11 +106,11 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentConfigProps = {}) {
-        this._computePlatform = config.computePlatform;
-        this._deploymentConfigName = config.deploymentConfigName;
-        this._minimumHealthyHosts.internalValue = config.minimumHealthyHosts;
-        this._trafficRoutingConfig.internalValue = config.trafficRoutingConfig;
-        this._zonalConfig.internalValue = config.zonalConfig;
+        if (config.computePlatform !== undefined) { this._computePlatform = config.computePlatform; }
+        if (config.deploymentConfigName !== undefined) { this._deploymentConfigName = config.deploymentConfigName; }
+        if (config.minimumHealthyHosts !== undefined) { this._minimumHealthyHosts.internalValue = config.minimumHealthyHosts; }
+        if (config.trafficRoutingConfig !== undefined) { this._trafficRoutingConfig.internalValue = config.trafficRoutingConfig; }
+        if (config.zonalConfig !== undefined) { this._zonalConfig.internalValue = config.zonalConfig; }
     }
 
     /** @internal */

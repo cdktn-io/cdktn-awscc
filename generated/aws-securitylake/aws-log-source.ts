@@ -95,10 +95,10 @@ export class CcAwsLogSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAwsLogSourceProps) {
-        this._accounts = config.accounts;
-        this._dataLakeArn = config.dataLakeArn;
-        this._sourceName = config.sourceName;
-        this._sourceVersion = config.sourceVersion;
+        if (config.accounts !== undefined) { this._accounts = config.accounts; }
+        if (config.dataLakeArn !== undefined) { this._dataLakeArn = config.dataLakeArn; }
+        if (config.sourceName !== undefined) { this._sourceName = config.sourceName; }
+        if (config.sourceVersion !== undefined) { this._sourceVersion = config.sourceVersion; }
     }
 
     /** @internal */

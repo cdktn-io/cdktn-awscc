@@ -109,12 +109,12 @@ export class CcContext extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContextProps) {
-        this._contextName = config.contextName;
-        this._contextType = config.contextType;
-        this._description = config.description;
-        this._properties = config.properties;
-        this._source.internalValue = config.source;
-        this._tags.internalValue = config.tags;
+        if (config.contextName !== undefined) { this._contextName = config.contextName; }
+        if (config.contextType !== undefined) { this._contextType = config.contextType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.properties !== undefined) { this._properties = config.properties; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

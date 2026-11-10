@@ -126,15 +126,15 @@ export class CcSubscriptionTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriptionTargetProps) {
-        this._applicableAssetTypes = config.applicableAssetTypes;
-        this._authorizedPrincipals = config.authorizedPrincipals;
-        this._domainIdentifier = config.domainIdentifier;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._manageAccessRole = config.manageAccessRole;
-        this._name = config.name;
-        this._providerName = config.providerName;
-        this._subscriptionTargetConfig.internalValue = config.subscriptionTargetConfig;
-        this._type = config.type;
+        if (config.applicableAssetTypes !== undefined) { this._applicableAssetTypes = config.applicableAssetTypes; }
+        if (config.authorizedPrincipals !== undefined) { this._authorizedPrincipals = config.authorizedPrincipals; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.manageAccessRole !== undefined) { this._manageAccessRole = config.manageAccessRole; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.subscriptionTargetConfig !== undefined) { this._subscriptionTargetConfig.internalValue = config.subscriptionTargetConfig; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

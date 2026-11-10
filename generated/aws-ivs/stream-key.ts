@@ -84,8 +84,8 @@ export class CcStreamKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamKeyProps) {
-        this._channelArn = config.channelArn;
-        this._tags.internalValue = config.tags;
+        if (config.channelArn !== undefined) { this._channelArn = config.channelArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

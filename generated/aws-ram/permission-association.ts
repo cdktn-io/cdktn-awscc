@@ -89,9 +89,9 @@ export class CcPermissionAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPermissionAssociationProps) {
-        this._permissionArn = config.permissionArn;
-        this._replace = config.replace;
-        this._resourceShareArn = config.resourceShareArn;
+        if (config.permissionArn !== undefined) { this._permissionArn = config.permissionArn; }
+        if (config.replace !== undefined) { this._replace = config.replace; }
+        if (config.resourceShareArn !== undefined) { this._resourceShareArn = config.resourceShareArn; }
     }
 
     /** @internal */

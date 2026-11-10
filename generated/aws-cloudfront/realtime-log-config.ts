@@ -98,10 +98,10 @@ export class CcRealtimeLogConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRealtimeLogConfigProps) {
-        this._endPoints.internalValue = config.endPoints;
-        this._fields = config.fields;
-        this._name = config.name;
-        this._samplingRate = config.samplingRate;
+        if (config.endPoints !== undefined) { this._endPoints.internalValue = config.endPoints; }
+        if (config.fields !== undefined) { this._fields = config.fields; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.samplingRate !== undefined) { this._samplingRate = config.samplingRate; }
     }
 
     /** @internal */

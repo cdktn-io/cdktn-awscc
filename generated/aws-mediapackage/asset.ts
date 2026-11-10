@@ -115,13 +115,13 @@ export class CcAsset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssetProps) {
-        this._assetId = config.assetId;
-        this._egressEndpoints.internalValue = config.egressEndpoints;
-        this._packagingGroupId = config.packagingGroupId;
-        this._resourceId = config.resourceId;
-        this._sourceArn = config.sourceArn;
-        this._sourceRoleArn = config.sourceRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.assetId !== undefined) { this._assetId = config.assetId; }
+        if (config.egressEndpoints !== undefined) { this._egressEndpoints.internalValue = config.egressEndpoints; }
+        if (config.packagingGroupId !== undefined) { this._packagingGroupId = config.packagingGroupId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
+        if (config.sourceRoleArn !== undefined) { this._sourceRoleArn = config.sourceRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcSlackWorkspaceConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSlackWorkspaceConfigurationProps) {
-        this._teamId = config.teamId;
-        this._versionId = config.versionId;
+        if (config.teamId !== undefined) { this._teamId = config.teamId; }
+        if (config.versionId !== undefined) { this._versionId = config.versionId; }
     }
 
     /** @internal */

@@ -162,21 +162,21 @@ export class CcChangeSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChangeSetProps) {
-        this._capabilities = config.capabilities;
-        this._changeSetName = config.changeSetName;
-        this._changeSetType = config.changeSetType;
-        this._deploymentMode = config.deploymentMode;
-        this._description = config.description;
-        this._importExistingResources = config.importExistingResources;
-        this._includeNestedStacks = config.includeNestedStacks;
-        this._notificationArNs = config.notificationArNs;
-        this._onStackFailure = config.onStackFailure;
-        this._roleArn = config.roleArn;
-        this._stackName = config.stackName;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateUrl = config.templateUrl;
-        this._usePreviousTemplate = config.usePreviousTemplate;
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.changeSetName !== undefined) { this._changeSetName = config.changeSetName; }
+        if (config.changeSetType !== undefined) { this._changeSetType = config.changeSetType; }
+        if (config.deploymentMode !== undefined) { this._deploymentMode = config.deploymentMode; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.importExistingResources !== undefined) { this._importExistingResources = config.importExistingResources; }
+        if (config.includeNestedStacks !== undefined) { this._includeNestedStacks = config.includeNestedStacks; }
+        if (config.notificationArNs !== undefined) { this._notificationArNs = config.notificationArNs; }
+        if (config.onStackFailure !== undefined) { this._onStackFailure = config.onStackFailure; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateUrl !== undefined) { this._templateUrl = config.templateUrl; }
+        if (config.usePreviousTemplate !== undefined) { this._usePreviousTemplate = config.usePreviousTemplate; }
     }
 
     /** @internal */

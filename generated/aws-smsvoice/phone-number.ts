@@ -136,16 +136,16 @@ export class CcPhoneNumber extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPhoneNumberProps) {
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._isoCountryCode = config.isoCountryCode;
-        this._mandatoryKeywords.internalValue = config.mandatoryKeywords;
-        this._numberCapabilities = config.numberCapabilities;
-        this._numberType = config.numberType;
-        this._optOutListName = config.optOutListName;
-        this._optionalKeywords.internalValue = config.optionalKeywords;
-        this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled;
-        this._tags.internalValue = config.tags;
-        this._twoWay.internalValue = config.twoWay;
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.isoCountryCode !== undefined) { this._isoCountryCode = config.isoCountryCode; }
+        if (config.mandatoryKeywords !== undefined) { this._mandatoryKeywords.internalValue = config.mandatoryKeywords; }
+        if (config.numberCapabilities !== undefined) { this._numberCapabilities = config.numberCapabilities; }
+        if (config.numberType !== undefined) { this._numberType = config.numberType; }
+        if (config.optOutListName !== undefined) { this._optOutListName = config.optOutListName; }
+        if (config.optionalKeywords !== undefined) { this._optionalKeywords.internalValue = config.optionalKeywords; }
+        if (config.selfManagedOptOutsEnabled !== undefined) { this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.twoWay !== undefined) { this._twoWay.internalValue = config.twoWay; }
     }
 
     /** @internal */

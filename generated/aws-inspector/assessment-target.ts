@@ -79,8 +79,8 @@ export class CcAssessmentTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssessmentTargetProps = {}) {
-        this._assessmentTargetName = config.assessmentTargetName;
-        this._resourceGroupArn = config.resourceGroupArn;
+        if (config.assessmentTargetName !== undefined) { this._assessmentTargetName = config.assessmentTargetName; }
+        if (config.resourceGroupArn !== undefined) { this._resourceGroupArn = config.resourceGroupArn; }
     }
 
     /** @internal */

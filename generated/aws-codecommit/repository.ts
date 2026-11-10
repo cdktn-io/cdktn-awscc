@@ -111,12 +111,12 @@ export class CcRepository extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryProps) {
-        this._code.internalValue = config.code;
-        this._kmsKeyId = config.kmsKeyId;
-        this._repositoryDescription = config.repositoryDescription;
-        this._repositoryName = config.repositoryName;
-        this._tags.internalValue = config.tags;
-        this._triggers.internalValue = config.triggers;
+        if (config.code !== undefined) { this._code.internalValue = config.code; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.repositoryDescription !== undefined) { this._repositoryDescription = config.repositoryDescription; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.triggers !== undefined) { this._triggers.internalValue = config.triggers; }
     }
 
     /** @internal */

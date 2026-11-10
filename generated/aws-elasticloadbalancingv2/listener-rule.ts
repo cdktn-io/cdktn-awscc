@@ -126,12 +126,12 @@ export class CcListenerRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcListenerRuleProps) {
-        this._actions.internalValue = config.actions;
-        this._conditions.internalValue = config.conditions;
-        this._listenerArn = config.listenerArn;
-        this._priority = config.priority;
-        this._tags.internalValue = config.tags;
-        this._transforms.internalValue = config.transforms;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.conditions !== undefined) { this._conditions.internalValue = config.conditions; }
+        if (config.listenerArn !== undefined) { this._listenerArn = config.listenerArn; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transforms !== undefined) { this._transforms.internalValue = config.transforms; }
     }
 
     /** @internal */

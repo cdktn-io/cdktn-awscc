@@ -90,9 +90,9 @@ export class CcDBSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBSnapshotProps) {
-        this._dbInstanceIdentifier = config.dbInstanceIdentifier;
-        this._dbSnapshotIdentifier = config.dbSnapshotIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.dbInstanceIdentifier !== undefined) { this._dbInstanceIdentifier = config.dbInstanceIdentifier; }
+        if (config.dbSnapshotIdentifier !== undefined) { this._dbSnapshotIdentifier = config.dbSnapshotIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

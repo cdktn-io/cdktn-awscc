@@ -123,12 +123,12 @@ export class CcEvaluator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEvaluatorProps) {
-        this._description = config.description;
-        this._evaluatorConfig.internalValue = config.evaluatorConfig;
-        this._evaluatorName = config.evaluatorName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._level = config.level;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.evaluatorConfig !== undefined) { this._evaluatorConfig.internalValue = config.evaluatorConfig; }
+        if (config.evaluatorName !== undefined) { this._evaluatorName = config.evaluatorName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.level !== undefined) { this._level = config.level; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

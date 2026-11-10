@@ -120,16 +120,16 @@ export class CcWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkflowProps) {
-        this._code.internalValue = config.code;
-        this._definitionS3Location.internalValue = config.definitionS3Location;
-        this._description = config.description;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._name = config.name;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags = config.tags;
-        this._triggerMode = config.triggerMode;
+        if (config.code !== undefined) { this._code.internalValue = config.code; }
+        if (config.definitionS3Location !== undefined) { this._definitionS3Location.internalValue = config.definitionS3Location; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.triggerMode !== undefined) { this._triggerMode = config.triggerMode; }
     }
 
     /** @internal */

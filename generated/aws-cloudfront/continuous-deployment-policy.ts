@@ -82,7 +82,7 @@ export class CcContinuousDeploymentPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContinuousDeploymentPolicyProps) {
-        this._continuousDeploymentPolicyConfig.internalValue = config.continuousDeploymentPolicyConfig;
+        if (config.continuousDeploymentPolicyConfig !== undefined) { this._continuousDeploymentPolicyConfig.internalValue = config.continuousDeploymentPolicyConfig; }
     }
 
     /** @internal */

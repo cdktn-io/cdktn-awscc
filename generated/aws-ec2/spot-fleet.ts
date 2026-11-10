@@ -108,8 +108,8 @@ export class CcSpotFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSpotFleetProps) {
-        this._spotFleetRequestConfigData.internalValue = config.spotFleetRequestConfigData;
-        this._tags.internalValue = config.tags;
+        if (config.spotFleetRequestConfigData !== undefined) { this._spotFleetRequestConfigData.internalValue = config.spotFleetRequestConfigData; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -104,11 +104,11 @@ export class CcContentAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContentAssociationProps) {
-        this._association.internalValue = config.association;
-        this._associationType = config.associationType;
-        this._contentId = config.contentId;
-        this._knowledgeBaseId = config.knowledgeBaseId;
-        this._tags.internalValue = config.tags;
+        if (config.association !== undefined) { this._association.internalValue = config.association; }
+        if (config.associationType !== undefined) { this._associationType = config.associationType; }
+        if (config.contentId !== undefined) { this._contentId = config.contentId; }
+        if (config.knowledgeBaseId !== undefined) { this._knowledgeBaseId = config.knowledgeBaseId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

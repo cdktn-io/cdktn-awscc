@@ -395,58 +395,58 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._allowVersionUpgrade = config.allowVersionUpgrade;
-        this._aquaConfigurationStatus = config.aquaConfigurationStatus;
-        this._automatedSnapshotRetentionPeriod = config.automatedSnapshotRetentionPeriod;
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneRelocation = config.availabilityZoneRelocation;
-        this._availabilityZoneRelocationStatus = config.availabilityZoneRelocationStatus;
-        this._classic = config.classic;
-        this._clusterIdentifier = config.clusterIdentifier;
-        this._clusterParameterGroupName = config.clusterParameterGroupName;
-        this._clusterSecurityGroups = config.clusterSecurityGroups;
-        this._clusterSubnetGroupName = config.clusterSubnetGroupName;
-        this._clusterType = config.clusterType;
-        this._clusterVersion = config.clusterVersion;
-        this._dbName = config.dbName;
-        this._deferMaintenance = config.deferMaintenance;
-        this._deferMaintenanceDuration = config.deferMaintenanceDuration;
-        this._deferMaintenanceEndTime = config.deferMaintenanceEndTime;
-        this._deferMaintenanceStartTime = config.deferMaintenanceStartTime;
-        this._destinationRegion = config.destinationRegion;
-        this._elasticIp = config.elasticIp;
-        this._encrypted = config.encrypted;
-        this._endpoint.internalValue = config.endpoint;
-        this._enhancedVpcRouting = config.enhancedVpcRouting;
-        this._hsmClientCertificateIdentifier = config.hsmClientCertificateIdentifier;
-        this._hsmConfigurationIdentifier = config.hsmConfigurationIdentifier;
-        this._iamRoles = config.iamRoles;
-        this._kmsKeyId = config.kmsKeyId;
-        this._loggingProperties.internalValue = config.loggingProperties;
-        this._maintenanceTrackName = config.maintenanceTrackName;
-        this._manageMasterPassword = config.manageMasterPassword;
-        this._manualSnapshotRetentionPeriod = config.manualSnapshotRetentionPeriod;
-        this._masterPasswordSecretKmsKeyId = config.masterPasswordSecretKmsKeyId;
-        this._masterUserPassword = config.masterUserPassword;
-        this._masterUsername = config.masterUsername;
-        this._multiAz = config.multiAz;
-        this._namespaceResourcePolicy = config.namespaceResourcePolicy;
-        this._nodeType = config.nodeType;
-        this._numberOfNodes = config.numberOfNodes;
-        this._ownerAccount = config.ownerAccount;
-        this._port = config.port;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._resourceAction = config.resourceAction;
-        this._revisionTarget = config.revisionTarget;
-        this._rotateEncryptionKey = config.rotateEncryptionKey;
-        this._snapshotClusterIdentifier = config.snapshotClusterIdentifier;
-        this._snapshotCopyGrantName = config.snapshotCopyGrantName;
-        this._snapshotCopyManual = config.snapshotCopyManual;
-        this._snapshotCopyRetentionPeriod = config.snapshotCopyRetentionPeriod;
-        this._snapshotIdentifier = config.snapshotIdentifier;
-        this._tags.internalValue = config.tags;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
+        if (config.allowVersionUpgrade !== undefined) { this._allowVersionUpgrade = config.allowVersionUpgrade; }
+        if (config.aquaConfigurationStatus !== undefined) { this._aquaConfigurationStatus = config.aquaConfigurationStatus; }
+        if (config.automatedSnapshotRetentionPeriod !== undefined) { this._automatedSnapshotRetentionPeriod = config.automatedSnapshotRetentionPeriod; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneRelocation !== undefined) { this._availabilityZoneRelocation = config.availabilityZoneRelocation; }
+        if (config.availabilityZoneRelocationStatus !== undefined) { this._availabilityZoneRelocationStatus = config.availabilityZoneRelocationStatus; }
+        if (config.classic !== undefined) { this._classic = config.classic; }
+        if (config.clusterIdentifier !== undefined) { this._clusterIdentifier = config.clusterIdentifier; }
+        if (config.clusterParameterGroupName !== undefined) { this._clusterParameterGroupName = config.clusterParameterGroupName; }
+        if (config.clusterSecurityGroups !== undefined) { this._clusterSecurityGroups = config.clusterSecurityGroups; }
+        if (config.clusterSubnetGroupName !== undefined) { this._clusterSubnetGroupName = config.clusterSubnetGroupName; }
+        if (config.clusterType !== undefined) { this._clusterType = config.clusterType; }
+        if (config.clusterVersion !== undefined) { this._clusterVersion = config.clusterVersion; }
+        if (config.dbName !== undefined) { this._dbName = config.dbName; }
+        if (config.deferMaintenance !== undefined) { this._deferMaintenance = config.deferMaintenance; }
+        if (config.deferMaintenanceDuration !== undefined) { this._deferMaintenanceDuration = config.deferMaintenanceDuration; }
+        if (config.deferMaintenanceEndTime !== undefined) { this._deferMaintenanceEndTime = config.deferMaintenanceEndTime; }
+        if (config.deferMaintenanceStartTime !== undefined) { this._deferMaintenanceStartTime = config.deferMaintenanceStartTime; }
+        if (config.destinationRegion !== undefined) { this._destinationRegion = config.destinationRegion; }
+        if (config.elasticIp !== undefined) { this._elasticIp = config.elasticIp; }
+        if (config.encrypted !== undefined) { this._encrypted = config.encrypted; }
+        if (config.endpoint !== undefined) { this._endpoint.internalValue = config.endpoint; }
+        if (config.enhancedVpcRouting !== undefined) { this._enhancedVpcRouting = config.enhancedVpcRouting; }
+        if (config.hsmClientCertificateIdentifier !== undefined) { this._hsmClientCertificateIdentifier = config.hsmClientCertificateIdentifier; }
+        if (config.hsmConfigurationIdentifier !== undefined) { this._hsmConfigurationIdentifier = config.hsmConfigurationIdentifier; }
+        if (config.iamRoles !== undefined) { this._iamRoles = config.iamRoles; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.loggingProperties !== undefined) { this._loggingProperties.internalValue = config.loggingProperties; }
+        if (config.maintenanceTrackName !== undefined) { this._maintenanceTrackName = config.maintenanceTrackName; }
+        if (config.manageMasterPassword !== undefined) { this._manageMasterPassword = config.manageMasterPassword; }
+        if (config.manualSnapshotRetentionPeriod !== undefined) { this._manualSnapshotRetentionPeriod = config.manualSnapshotRetentionPeriod; }
+        if (config.masterPasswordSecretKmsKeyId !== undefined) { this._masterPasswordSecretKmsKeyId = config.masterPasswordSecretKmsKeyId; }
+        if (config.masterUserPassword !== undefined) { this._masterUserPassword = config.masterUserPassword; }
+        if (config.masterUsername !== undefined) { this._masterUsername = config.masterUsername; }
+        if (config.multiAz !== undefined) { this._multiAz = config.multiAz; }
+        if (config.namespaceResourcePolicy !== undefined) { this._namespaceResourcePolicy = config.namespaceResourcePolicy; }
+        if (config.nodeType !== undefined) { this._nodeType = config.nodeType; }
+        if (config.numberOfNodes !== undefined) { this._numberOfNodes = config.numberOfNodes; }
+        if (config.ownerAccount !== undefined) { this._ownerAccount = config.ownerAccount; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.resourceAction !== undefined) { this._resourceAction = config.resourceAction; }
+        if (config.revisionTarget !== undefined) { this._revisionTarget = config.revisionTarget; }
+        if (config.rotateEncryptionKey !== undefined) { this._rotateEncryptionKey = config.rotateEncryptionKey; }
+        if (config.snapshotClusterIdentifier !== undefined) { this._snapshotClusterIdentifier = config.snapshotClusterIdentifier; }
+        if (config.snapshotCopyGrantName !== undefined) { this._snapshotCopyGrantName = config.snapshotCopyGrantName; }
+        if (config.snapshotCopyManual !== undefined) { this._snapshotCopyManual = config.snapshotCopyManual; }
+        if (config.snapshotCopyRetentionPeriod !== undefined) { this._snapshotCopyRetentionPeriod = config.snapshotCopyRetentionPeriod; }
+        if (config.snapshotIdentifier !== undefined) { this._snapshotIdentifier = config.snapshotIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
     }
 
     /** @internal */

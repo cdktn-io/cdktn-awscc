@@ -102,13 +102,13 @@ export class CcFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFilterProps) {
-        this._action = config.action;
-        this._description = config.description;
-        this._detectorId = config.detectorId;
-        this._findingCriteria.internalValue = config.findingCriteria;
-        this._name = config.name;
-        this._rank = config.rank;
-        this._tags.internalValue = config.tags;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.findingCriteria !== undefined) { this._findingCriteria.internalValue = config.findingCriteria; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rank !== undefined) { this._rank = config.rank; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

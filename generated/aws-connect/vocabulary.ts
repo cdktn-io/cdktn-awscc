@@ -102,11 +102,11 @@ export class CcVocabulary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVocabularyProps) {
-        this._content = config.content;
-        this._instanceId = config.instanceId;
-        this._languageCode = config.languageCode;
-        this._tags.internalValue = config.tags;
-        this._vocabularyName = config.vocabularyName;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vocabularyName !== undefined) { this._vocabularyName = config.vocabularyName; }
     }
 
     /** @internal */

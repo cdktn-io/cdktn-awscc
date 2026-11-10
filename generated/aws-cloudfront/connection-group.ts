@@ -102,11 +102,11 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionGroupProps) {
-        this._anycastIpListId = config.anycastIpListId;
-        this._enabled = config.enabled;
-        this._ipv6Enabled = config.ipv6Enabled;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.anycastIpListId !== undefined) { this._anycastIpListId = config.anycastIpListId; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.ipv6Enabled !== undefined) { this._ipv6Enabled = config.ipv6Enabled; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

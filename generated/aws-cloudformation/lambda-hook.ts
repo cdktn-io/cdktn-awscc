@@ -136,16 +136,16 @@ export class CcLambdaHook extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLambdaHookProps) {
-        this._alias = config.alias;
-        this._autoUpdate = config.autoUpdate;
-        this._executionRole = config.executionRole;
-        this._failureMode = config.failureMode;
-        this._hookStatus = config.hookStatus;
-        this._lambdaFunction = config.lambdaFunction;
-        this._loggingConfig.internalValue = config.loggingConfig;
-        this._stackFilters.internalValue = config.stackFilters;
-        this._targetFilters.internalValue = config.targetFilters;
-        this._targetOperations = config.targetOperations;
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.autoUpdate !== undefined) { this._autoUpdate = config.autoUpdate; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.failureMode !== undefined) { this._failureMode = config.failureMode; }
+        if (config.hookStatus !== undefined) { this._hookStatus = config.hookStatus; }
+        if (config.lambdaFunction !== undefined) { this._lambdaFunction = config.lambdaFunction; }
+        if (config.loggingConfig !== undefined) { this._loggingConfig.internalValue = config.loggingConfig; }
+        if (config.stackFilters !== undefined) { this._stackFilters.internalValue = config.stackFilters; }
+        if (config.targetFilters !== undefined) { this._targetFilters.internalValue = config.targetFilters; }
+        if (config.targetOperations !== undefined) { this._targetOperations = config.targetOperations; }
     }
 
     /** @internal */

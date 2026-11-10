@@ -101,11 +101,11 @@ export class CcRetrievalInstruction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRetrievalInstructionProps) {
-        this._customerEncryptionKeyArn = config.customerEncryptionKeyArn;
-        this._description = config.description;
-        this._instruction.internalValue = config.instruction;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.customerEncryptionKeyArn !== undefined) { this._customerEncryptionKeyArn = config.customerEncryptionKeyArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instruction !== undefined) { this._instruction.internalValue = config.instruction; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -108,12 +108,12 @@ export class CcProfileAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfileAssociationProps) {
-        this._arn = config.arn;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._profileId = config.profileId;
-        this._resourceId = config.resourceId;
-        this._tags.internalValue = config.tags;
+        if (config.arn !== undefined) { this._arn = config.arn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.profileId !== undefined) { this._profileId = config.profileId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

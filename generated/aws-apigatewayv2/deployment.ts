@@ -89,9 +89,9 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._apiId = config.apiId;
-        this._description = config.description;
-        this._stageName = config.stageName;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.stageName !== undefined) { this._stageName = config.stageName; }
     }
 
     /** @internal */

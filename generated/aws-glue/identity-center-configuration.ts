@@ -89,9 +89,9 @@ export class CcIdentityCenterConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityCenterConfigurationProps) {
-        this._instanceArn = config.instanceArn;
-        this._scopes = config.scopes;
-        this._userBackgroundSessionsEnabled = config.userBackgroundSessionsEnabled;
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.scopes !== undefined) { this._scopes = config.scopes; }
+        if (config.userBackgroundSessionsEnabled !== undefined) { this._userBackgroundSessionsEnabled = config.userBackgroundSessionsEnabled; }
     }
 
     /** @internal */

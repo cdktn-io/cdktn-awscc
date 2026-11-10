@@ -104,11 +104,11 @@ export class CcRelatedItem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRelatedItemProps) {
-        this._caseId = config.caseId;
-        this._content.internalValue = config.content;
-        this._domainId = config.domainId;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.caseId !== undefined) { this._caseId = config.caseId; }
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

@@ -95,10 +95,10 @@ export class CcAccessProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessProfileProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._spaceId = config.spaceId;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.spaceId !== undefined) { this._spaceId = config.spaceId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

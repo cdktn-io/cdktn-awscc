@@ -103,10 +103,10 @@ export class CcResourceSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceSetProps) {
-        this._resourceSetName = config.resourceSetName;
-        this._resourceSetType = config.resourceSetType;
-        this._resources.internalValue = config.resources;
-        this._tags.internalValue = config.tags;
+        if (config.resourceSetName !== undefined) { this._resourceSetName = config.resourceSetName; }
+        if (config.resourceSetType !== undefined) { this._resourceSetType = config.resourceSetType; }
+        if (config.resources !== undefined) { this._resources.internalValue = config.resources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

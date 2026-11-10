@@ -111,12 +111,12 @@ export class CcRotation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRotationProps) {
-        this._contactIds = config.contactIds;
-        this._name = config.name;
-        this._recurrence.internalValue = config.recurrence;
-        this._startTime = config.startTime;
-        this._tags.internalValue = config.tags;
-        this._timeZoneId = config.timeZoneId;
+        if (config.contactIds !== undefined) { this._contactIds = config.contactIds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recurrence !== undefined) { this._recurrence.internalValue = config.recurrence; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeZoneId !== undefined) { this._timeZoneId = config.timeZoneId; }
     }
 
     /** @internal */

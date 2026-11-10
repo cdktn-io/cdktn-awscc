@@ -108,12 +108,12 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventBusPolicyProps) {
-        this._action = config.action;
-        this._condition.internalValue = config.condition;
-        this._eventBusName = config.eventBusName;
-        this._principal = config.principal;
-        this._statement = config.statement;
-        this._statementId = config.statementId;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.condition !== undefined) { this._condition.internalValue = config.condition; }
+        if (config.eventBusName !== undefined) { this._eventBusName = config.eventBusName; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.statement !== undefined) { this._statement = config.statement; }
+        if (config.statementId !== undefined) { this._statementId = config.statementId; }
     }
 
     /** @internal */

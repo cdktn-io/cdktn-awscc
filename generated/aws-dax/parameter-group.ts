@@ -89,9 +89,9 @@ export class CcParameterGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcParameterGroupProps = {}) {
-        this._description = config.description;
-        this._parameterGroupName = config.parameterGroupName;
-        this._parameterNameValues = config.parameterNameValues;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.parameterGroupName !== undefined) { this._parameterGroupName = config.parameterGroupName; }
+        if (config.parameterNameValues !== undefined) { this._parameterNameValues = config.parameterNameValues; }
     }
 
     /** @internal */

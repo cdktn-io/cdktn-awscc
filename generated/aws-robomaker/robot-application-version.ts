@@ -81,8 +81,8 @@ export class CcRobotApplicationVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRobotApplicationVersionProps) {
-        this._application = config.application;
-        this._currentRevisionId = config.currentRevisionId;
+        if (config.application !== undefined) { this._application = config.application; }
+        if (config.currentRevisionId !== undefined) { this._currentRevisionId = config.currentRevisionId; }
     }
 
     /** @internal */

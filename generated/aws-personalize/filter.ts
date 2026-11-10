@@ -96,10 +96,10 @@ export class CcFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFilterProps) {
-        this._datasetGroupArn = config.datasetGroupArn;
-        this._filterExpression = config.filterExpression;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.datasetGroupArn !== undefined) { this._datasetGroupArn = config.datasetGroupArn; }
+        if (config.filterExpression !== undefined) { this._filterExpression = config.filterExpression; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

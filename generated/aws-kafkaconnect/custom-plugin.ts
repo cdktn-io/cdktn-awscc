@@ -104,11 +104,11 @@ export class CcCustomPlugin extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomPluginProps) {
-        this._contentType = config.contentType;
-        this._description = config.description;
-        this._location.internalValue = config.location;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.contentType !== undefined) { this._contentType = config.contentType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

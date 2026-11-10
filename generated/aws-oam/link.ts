@@ -95,11 +95,11 @@ export class CcLink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLinkProps) {
-        this._labelTemplate = config.labelTemplate;
-        this._linkConfiguration.internalValue = config.linkConfiguration;
-        this._resourceTypes = config.resourceTypes;
-        this._sinkIdentifier = config.sinkIdentifier;
-        this._tags = config.tags;
+        if (config.labelTemplate !== undefined) { this._labelTemplate = config.labelTemplate; }
+        if (config.linkConfiguration !== undefined) { this._linkConfiguration.internalValue = config.linkConfiguration; }
+        if (config.resourceTypes !== undefined) { this._resourceTypes = config.resourceTypes; }
+        if (config.sinkIdentifier !== undefined) { this._sinkIdentifier = config.sinkIdentifier; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

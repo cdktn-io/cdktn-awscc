@@ -132,11 +132,11 @@ export class CcDBParameterGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBParameterGroupProps) {
-        this._dbParameterGroupName = config.dbParameterGroupName;
-        this._description = config.description;
-        this._family = config.family;
-        this._parameters = config.parameters;
-        this._tags.internalValue = config.tags;
+        if (config.dbParameterGroupName !== undefined) { this._dbParameterGroupName = config.dbParameterGroupName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.family !== undefined) { this._family = config.family; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

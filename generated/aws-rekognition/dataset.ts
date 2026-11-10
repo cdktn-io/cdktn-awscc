@@ -90,9 +90,9 @@ export class CcDataset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatasetProps) {
-        this._datasetType = config.datasetType;
-        this._projectArn = config.projectArn;
-        this._tags.internalValue = config.tags;
+        if (config.datasetType !== undefined) { this._datasetType = config.datasetType; }
+        if (config.projectArn !== undefined) { this._projectArn = config.projectArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

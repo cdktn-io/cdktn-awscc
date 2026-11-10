@@ -102,11 +102,11 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceConnectEndpointProps) {
-        this._clientToken = config.clientToken;
-        this._preserveClientIp = config.preserveClientIp;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.preserveClientIp !== undefined) { this._preserveClientIp = config.preserveClientIp; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

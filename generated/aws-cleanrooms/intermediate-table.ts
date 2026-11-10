@@ -111,13 +111,13 @@ export class CcIntermediateTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntermediateTableProps) {
-        this._analysisRules.internalValue = config.analysisRules;
-        this._description = config.description;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._name = config.name;
-        this._populationAnalysisConfiguration.internalValue = config.populationAnalysisConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.analysisRules !== undefined) { this._analysisRules.internalValue = config.analysisRules; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.populationAnalysisConfiguration !== undefined) { this._populationAnalysisConfiguration.internalValue = config.populationAnalysisConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

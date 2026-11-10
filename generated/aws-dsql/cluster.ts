@@ -101,11 +101,11 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps = {}) {
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._kmsEncryptionKey = config.kmsEncryptionKey;
-        this._multiRegionProperties.internalValue = config.multiRegionProperties;
-        this._policyDocument = config.policyDocument;
-        this._tags.internalValue = config.tags;
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.kmsEncryptionKey !== undefined) { this._kmsEncryptionKey = config.kmsEncryptionKey; }
+        if (config.multiRegionProperties !== undefined) { this._multiRegionProperties.internalValue = config.multiRegionProperties; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

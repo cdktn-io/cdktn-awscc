@@ -91,9 +91,9 @@ export class CcWirelessDeviceImportTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWirelessDeviceImportTaskProps) {
-        this._destinationName = config.destinationName;
-        this._sidewalk.internalValue = config.sidewalk;
-        this._tags.internalValue = config.tags;
+        if (config.destinationName !== undefined) { this._destinationName = config.destinationName; }
+        if (config.sidewalk !== undefined) { this._sidewalk.internalValue = config.sidewalk; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

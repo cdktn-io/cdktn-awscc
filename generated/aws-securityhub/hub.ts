@@ -95,10 +95,10 @@ export class CcHub extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHubProps = {}) {
-        this._autoEnableControls = config.autoEnableControls;
-        this._controlFindingGenerator = config.controlFindingGenerator;
-        this._enableDefaultStandards = config.enableDefaultStandards;
-        this._tags = config.tags;
+        if (config.autoEnableControls !== undefined) { this._autoEnableControls = config.autoEnableControls; }
+        if (config.controlFindingGenerator !== undefined) { this._controlFindingGenerator = config.controlFindingGenerator; }
+        if (config.enableDefaultStandards !== undefined) { this._enableDefaultStandards = config.enableDefaultStandards; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -132,13 +132,13 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps) {
-        this._apiPassthrough.internalValue = config.apiPassthrough;
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._certificateSigningRequest = config.certificateSigningRequest;
-        this._signingAlgorithm = config.signingAlgorithm;
-        this._templateArn = config.templateArn;
-        this._validity.internalValue = config.validity;
-        this._validityNotBefore.internalValue = config.validityNotBefore;
+        if (config.apiPassthrough !== undefined) { this._apiPassthrough.internalValue = config.apiPassthrough; }
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.certificateSigningRequest !== undefined) { this._certificateSigningRequest = config.certificateSigningRequest; }
+        if (config.signingAlgorithm !== undefined) { this._signingAlgorithm = config.signingAlgorithm; }
+        if (config.templateArn !== undefined) { this._templateArn = config.templateArn; }
+        if (config.validity !== undefined) { this._validity.internalValue = config.validity; }
+        if (config.validityNotBefore !== undefined) { this._validityNotBefore.internalValue = config.validityNotBefore; }
     }
 
     /** @internal */

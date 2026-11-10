@@ -104,14 +104,14 @@ export class CcDnsView extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDnsViewProps) {
-        this._clientToken = config.clientToken;
-        this._description = config.description;
-        this._dnssecValidation = config.dnssecValidation;
-        this._ednsClientSubnet = config.ednsClientSubnet;
-        this._firewallRulesFailOpen = config.firewallRulesFailOpen;
-        this._globalResolverId = config.globalResolverId;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnssecValidation !== undefined) { this._dnssecValidation = config.dnssecValidation; }
+        if (config.ednsClientSubnet !== undefined) { this._ednsClientSubnet = config.ednsClientSubnet; }
+        if (config.firewallRulesFailOpen !== undefined) { this._firewallRulesFailOpen = config.firewallRulesFailOpen; }
+        if (config.globalResolverId !== undefined) { this._globalResolverId = config.globalResolverId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

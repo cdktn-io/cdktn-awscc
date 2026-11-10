@@ -104,11 +104,11 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps = {}) {
-        this._clusterType = config.clusterType;
-        this._instanceRoleArn = config.instanceRoleArn;
-        this._name = config.name;
-        this._networkSettings.internalValue = config.networkSettings;
-        this._tags.internalValue = config.tags;
+        if (config.clusterType !== undefined) { this._clusterType = config.clusterType; }
+        if (config.instanceRoleArn !== undefined) { this._instanceRoleArn = config.instanceRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkSettings !== undefined) { this._networkSettings.internalValue = config.networkSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

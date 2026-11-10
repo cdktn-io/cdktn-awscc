@@ -83,9 +83,9 @@ export class CcUserPoolUICustomizationAttachment extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcUserPoolUICustomizationAttachmentProps) {
-        this._clientId = config.clientId;
-        this._css = config.css;
-        this._userPoolId = config.userPoolId;
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.css !== undefined) { this._css = config.css; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

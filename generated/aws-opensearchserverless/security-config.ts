@@ -110,12 +110,12 @@ export class CcSecurityConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityConfigProps = {}) {
-        this._description = config.description;
-        this._iamFederationOptions.internalValue = config.iamFederationOptions;
-        this._iamIdentityCenterOptions.internalValue = config.iamIdentityCenterOptions;
-        this._name = config.name;
-        this._samlOptions.internalValue = config.samlOptions;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.iamFederationOptions !== undefined) { this._iamFederationOptions.internalValue = config.iamFederationOptions; }
+        if (config.iamIdentityCenterOptions !== undefined) { this._iamIdentityCenterOptions.internalValue = config.iamIdentityCenterOptions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.samlOptions !== undefined) { this._samlOptions.internalValue = config.samlOptions; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

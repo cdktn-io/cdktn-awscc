@@ -135,16 +135,16 @@ export class CcGuardHook extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGuardHookProps) {
-        this._alias = config.alias;
-        this._executionRole = config.executionRole;
-        this._failureMode = config.failureMode;
-        this._hookStatus = config.hookStatus;
-        this._logBucket = config.logBucket;
-        this._options.internalValue = config.options;
-        this._ruleLocation.internalValue = config.ruleLocation;
-        this._stackFilters.internalValue = config.stackFilters;
-        this._targetFilters.internalValue = config.targetFilters;
-        this._targetOperations = config.targetOperations;
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.failureMode !== undefined) { this._failureMode = config.failureMode; }
+        if (config.hookStatus !== undefined) { this._hookStatus = config.hookStatus; }
+        if (config.logBucket !== undefined) { this._logBucket = config.logBucket; }
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.ruleLocation !== undefined) { this._ruleLocation.internalValue = config.ruleLocation; }
+        if (config.stackFilters !== undefined) { this._stackFilters.internalValue = config.stackFilters; }
+        if (config.targetFilters !== undefined) { this._targetFilters.internalValue = config.targetFilters; }
+        if (config.targetOperations !== undefined) { this._targetOperations = config.targetOperations; }
     }
 
     /** @internal */

@@ -109,11 +109,11 @@ export class CcTableOptimizer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableOptimizerProps) {
-        this._catalogId = config.catalogId;
-        this._databaseName = config.databaseName;
-        this._tableName = config.tableName;
-        this._tableOptimizerConfiguration.internalValue = config.tableOptimizerConfiguration;
-        this._type = config.type;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tableOptimizerConfiguration !== undefined) { this._tableOptimizerConfiguration.internalValue = config.tableOptimizerConfiguration; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

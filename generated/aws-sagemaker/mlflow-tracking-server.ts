@@ -120,14 +120,14 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMlflowTrackingServerProps) {
-        this._artifactStoreUri = config.artifactStoreUri;
-        this._automaticModelRegistration = config.automaticModelRegistration;
-        this._mlflowVersion = config.mlflowVersion;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._trackingServerName = config.trackingServerName;
-        this._trackingServerSize = config.trackingServerSize;
-        this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
+        if (config.artifactStoreUri !== undefined) { this._artifactStoreUri = config.artifactStoreUri; }
+        if (config.automaticModelRegistration !== undefined) { this._automaticModelRegistration = config.automaticModelRegistration; }
+        if (config.mlflowVersion !== undefined) { this._mlflowVersion = config.mlflowVersion; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackingServerName !== undefined) { this._trackingServerName = config.trackingServerName; }
+        if (config.trackingServerSize !== undefined) { this._trackingServerSize = config.trackingServerSize; }
+        if (config.weeklyMaintenanceWindowStart !== undefined) { this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart; }
     }
 
     /** @internal */

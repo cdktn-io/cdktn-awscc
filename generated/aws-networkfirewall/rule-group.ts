@@ -123,13 +123,13 @@ export class CcRuleGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleGroupProps) {
-        this._capacity = config.capacity;
-        this._description = config.description;
-        this._ruleGroup.internalValue = config.ruleGroup;
-        this._ruleGroupName = config.ruleGroupName;
-        this._summaryConfiguration.internalValue = config.summaryConfiguration;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.capacity !== undefined) { this._capacity = config.capacity; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ruleGroup !== undefined) { this._ruleGroup.internalValue = config.ruleGroup; }
+        if (config.ruleGroupName !== undefined) { this._ruleGroupName = config.ruleGroupName; }
+        if (config.summaryConfiguration !== undefined) { this._summaryConfiguration.internalValue = config.summaryConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

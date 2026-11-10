@@ -89,9 +89,9 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourcePolicyProps) {
-        this._blockPublicPolicy = config.blockPublicPolicy;
-        this._resourcePolicy = config.resourcePolicy;
-        this._secretId = config.secretId;
+        if (config.blockPublicPolicy !== undefined) { this._blockPublicPolicy = config.blockPublicPolicy; }
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy = config.resourcePolicy; }
+        if (config.secretId !== undefined) { this._secretId = config.secretId; }
     }
 
     /** @internal */

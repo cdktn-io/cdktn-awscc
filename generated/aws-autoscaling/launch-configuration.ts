@@ -188,25 +188,25 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLaunchConfigurationProps) {
-        this._associatePublicIpAddress = config.associatePublicIpAddress;
-        this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
-        this._classicLinkVpcId = config.classicLinkVpcId;
-        this._classicLinkVpcSecurityGroups = config.classicLinkVpcSecurityGroups;
-        this._ebsOptimized = config.ebsOptimized;
-        this._iamInstanceProfile = config.iamInstanceProfile;
-        this._imageId = config.imageId;
-        this._instanceId = config.instanceId;
-        this._instanceMonitoring = config.instanceMonitoring;
-        this._instanceType = config.instanceType;
-        this._kernelId = config.kernelId;
-        this._keyName = config.keyName;
-        this._launchConfigurationName = config.launchConfigurationName;
-        this._metadataOptions.internalValue = config.metadataOptions;
-        this._placementTenancy = config.placementTenancy;
-        this._ramDiskId = config.ramDiskId;
-        this._securityGroups = config.securityGroups;
-        this._spotPrice = config.spotPrice;
-        this._userData = config.userData;
+        if (config.associatePublicIpAddress !== undefined) { this._associatePublicIpAddress = config.associatePublicIpAddress; }
+        if (config.blockDeviceMappings !== undefined) { this._blockDeviceMappings.internalValue = config.blockDeviceMappings; }
+        if (config.classicLinkVpcId !== undefined) { this._classicLinkVpcId = config.classicLinkVpcId; }
+        if (config.classicLinkVpcSecurityGroups !== undefined) { this._classicLinkVpcSecurityGroups = config.classicLinkVpcSecurityGroups; }
+        if (config.ebsOptimized !== undefined) { this._ebsOptimized = config.ebsOptimized; }
+        if (config.iamInstanceProfile !== undefined) { this._iamInstanceProfile = config.iamInstanceProfile; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.instanceMonitoring !== undefined) { this._instanceMonitoring = config.instanceMonitoring; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.kernelId !== undefined) { this._kernelId = config.kernelId; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.launchConfigurationName !== undefined) { this._launchConfigurationName = config.launchConfigurationName; }
+        if (config.metadataOptions !== undefined) { this._metadataOptions.internalValue = config.metadataOptions; }
+        if (config.placementTenancy !== undefined) { this._placementTenancy = config.placementTenancy; }
+        if (config.ramDiskId !== undefined) { this._ramDiskId = config.ramDiskId; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.spotPrice !== undefined) { this._spotPrice = config.spotPrice; }
+        if (config.userData !== undefined) { this._userData = config.userData; }
     }
 
     /** @internal */

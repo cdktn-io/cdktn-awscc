@@ -92,9 +92,9 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProfileProps) {
-        this._instanceProfileName = config.instanceProfileName;
-        this._path = config.path;
-        this._roles = config.roles;
+        if (config.instanceProfileName !== undefined) { this._instanceProfileName = config.instanceProfileName; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.roles !== undefined) { this._roles = config.roles; }
     }
 
     /** @internal */

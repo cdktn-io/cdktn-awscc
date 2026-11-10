@@ -83,8 +83,8 @@ export class CcBackup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBackupProps) {
-        this._backupName = config.backupName;
-        this._tableName = config.tableName;
+        if (config.backupName !== undefined) { this._backupName = config.backupName; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
     }
 
     /** @internal */

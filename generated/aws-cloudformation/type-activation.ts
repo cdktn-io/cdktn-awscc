@@ -134,16 +134,16 @@ export class CcTypeActivation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTypeActivationProps = {}) {
-        this._autoUpdate = config.autoUpdate;
-        this._executionRoleArn = config.executionRoleArn;
-        this._loggingConfig.internalValue = config.loggingConfig;
-        this._majorVersion = config.majorVersion;
-        this._publicTypeArn = config.publicTypeArn;
-        this._publisherId = config.publisherId;
-        this._type = config.type;
-        this._typeName = config.typeName;
-        this._typeNameAlias = config.typeNameAlias;
-        this._versionBump = config.versionBump;
+        if (config.autoUpdate !== undefined) { this._autoUpdate = config.autoUpdate; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.loggingConfig !== undefined) { this._loggingConfig.internalValue = config.loggingConfig; }
+        if (config.majorVersion !== undefined) { this._majorVersion = config.majorVersion; }
+        if (config.publicTypeArn !== undefined) { this._publicTypeArn = config.publicTypeArn; }
+        if (config.publisherId !== undefined) { this._publisherId = config.publisherId; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
+        if (config.typeNameAlias !== undefined) { this._typeNameAlias = config.typeNameAlias; }
+        if (config.versionBump !== undefined) { this._versionBump = config.versionBump; }
     }
 
     /** @internal */

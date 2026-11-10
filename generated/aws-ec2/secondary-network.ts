@@ -90,9 +90,9 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecondaryNetworkProps) {
-        this._ipv4CidrBlock = config.ipv4CidrBlock;
-        this._networkType = config.networkType;
-        this._tags.internalValue = config.tags;
+        if (config.ipv4CidrBlock !== undefined) { this._ipv4CidrBlock = config.ipv4CidrBlock; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

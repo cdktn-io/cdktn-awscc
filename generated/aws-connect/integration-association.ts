@@ -114,13 +114,13 @@ export class CcIntegrationAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationAssociationProps) {
-        this._instanceId = config.instanceId;
-        this._integrationArn = config.integrationArn;
-        this._integrationType = config.integrationType;
-        this._sourceApplicationName = config.sourceApplicationName;
-        this._sourceApplicationUrl = config.sourceApplicationUrl;
-        this._sourceType = config.sourceType;
-        this._tags.internalValue = config.tags;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.integrationArn !== undefined) { this._integrationArn = config.integrationArn; }
+        if (config.integrationType !== undefined) { this._integrationType = config.integrationType; }
+        if (config.sourceApplicationName !== undefined) { this._sourceApplicationName = config.sourceApplicationName; }
+        if (config.sourceApplicationUrl !== undefined) { this._sourceApplicationUrl = config.sourceApplicationUrl; }
+        if (config.sourceType !== undefined) { this._sourceType = config.sourceType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -133,21 +133,21 @@ export class CcCapacityReservation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityReservationProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._ebsOptimized = config.ebsOptimized;
-        this._endDate = config.endDate;
-        this._endDateType = config.endDateType;
-        this._ephemeralStorage = config.ephemeralStorage;
-        this._instanceCount = config.instanceCount;
-        this._instanceMatchCriteria = config.instanceMatchCriteria;
-        this._instancePlatform = config.instancePlatform;
-        this._instanceType = config.instanceType;
-        this._outPostArn = config.outPostArn;
-        this._placementGroupArn = config.placementGroupArn;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._tenancy = config.tenancy;
-        this._unusedReservationBillingOwnerId = config.unusedReservationBillingOwnerId;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.ebsOptimized !== undefined) { this._ebsOptimized = config.ebsOptimized; }
+        if (config.endDate !== undefined) { this._endDate = config.endDate; }
+        if (config.endDateType !== undefined) { this._endDateType = config.endDateType; }
+        if (config.ephemeralStorage !== undefined) { this._ephemeralStorage = config.ephemeralStorage; }
+        if (config.instanceCount !== undefined) { this._instanceCount = config.instanceCount; }
+        if (config.instanceMatchCriteria !== undefined) { this._instanceMatchCriteria = config.instanceMatchCriteria; }
+        if (config.instancePlatform !== undefined) { this._instancePlatform = config.instancePlatform; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.outPostArn !== undefined) { this._outPostArn = config.outPostArn; }
+        if (config.placementGroupArn !== undefined) { this._placementGroupArn = config.placementGroupArn; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.tenancy !== undefined) { this._tenancy = config.tenancy; }
+        if (config.unusedReservationBillingOwnerId !== undefined) { this._unusedReservationBillingOwnerId = config.unusedReservationBillingOwnerId; }
     }
 
     /** @internal */

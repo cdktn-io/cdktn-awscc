@@ -97,12 +97,12 @@ export class CcRunGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRunGroupProps = {}) {
-        this._maxCpus = config.maxCpus;
-        this._maxDuration = config.maxDuration;
-        this._maxGpus = config.maxGpus;
-        this._maxRuns = config.maxRuns;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.maxCpus !== undefined) { this._maxCpus = config.maxCpus; }
+        if (config.maxDuration !== undefined) { this._maxDuration = config.maxDuration; }
+        if (config.maxGpus !== undefined) { this._maxGpus = config.maxGpus; }
+        if (config.maxRuns !== undefined) { this._maxRuns = config.maxRuns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

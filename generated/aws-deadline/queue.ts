@@ -127,17 +127,17 @@ export class CcQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueProps) {
-        this._allowedStorageProfileIds = config.allowedStorageProfileIds;
-        this._defaultBudgetAction = config.defaultBudgetAction;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._jobAttachmentSettings.internalValue = config.jobAttachmentSettings;
-        this._jobRunAsUser.internalValue = config.jobRunAsUser;
-        this._requiredFileSystemLocationNames = config.requiredFileSystemLocationNames;
-        this._roleArn = config.roleArn;
-        this._schedulingConfiguration.internalValue = config.schedulingConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.allowedStorageProfileIds !== undefined) { this._allowedStorageProfileIds = config.allowedStorageProfileIds; }
+        if (config.defaultBudgetAction !== undefined) { this._defaultBudgetAction = config.defaultBudgetAction; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.jobAttachmentSettings !== undefined) { this._jobAttachmentSettings.internalValue = config.jobAttachmentSettings; }
+        if (config.jobRunAsUser !== undefined) { this._jobRunAsUser.internalValue = config.jobRunAsUser; }
+        if (config.requiredFileSystemLocationNames !== undefined) { this._requiredFileSystemLocationNames = config.requiredFileSystemLocationNames; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.schedulingConfiguration !== undefined) { this._schedulingConfiguration.internalValue = config.schedulingConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -112,15 +112,15 @@ export class CcTracker extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrackerProps) {
-        this._description = config.description;
-        this._eventBridgeEnabled = config.eventBridgeEnabled;
-        this._kmsKeyEnableGeospatialQueries = config.kmsKeyEnableGeospatialQueries;
-        this._kmsKeyId = config.kmsKeyId;
-        this._positionFiltering = config.positionFiltering;
-        this._pricingPlan = config.pricingPlan;
-        this._pricingPlanDataSource = config.pricingPlanDataSource;
-        this._tags.internalValue = config.tags;
-        this._trackerName = config.trackerName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBridgeEnabled !== undefined) { this._eventBridgeEnabled = config.eventBridgeEnabled; }
+        if (config.kmsKeyEnableGeospatialQueries !== undefined) { this._kmsKeyEnableGeospatialQueries = config.kmsKeyEnableGeospatialQueries; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.positionFiltering !== undefined) { this._positionFiltering = config.positionFiltering; }
+        if (config.pricingPlan !== undefined) { this._pricingPlan = config.pricingPlan; }
+        if (config.pricingPlanDataSource !== undefined) { this._pricingPlanDataSource = config.pricingPlanDataSource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackerName !== undefined) { this._trackerName = config.trackerName; }
     }
 
     /** @internal */

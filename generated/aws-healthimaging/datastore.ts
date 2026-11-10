@@ -89,9 +89,9 @@ export class CcDatastore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatastoreProps = {}) {
-        this._datastoreName = config.datastoreName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._tags = config.tags;
+        if (config.datastoreName !== undefined) { this._datastoreName = config.datastoreName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

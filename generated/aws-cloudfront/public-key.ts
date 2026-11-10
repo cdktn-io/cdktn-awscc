@@ -78,7 +78,7 @@ export class CcPublicKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublicKeyProps) {
-        this._publicKeyConfig.internalValue = config.publicKeyConfig;
+        if (config.publicKeyConfig !== undefined) { this._publicKeyConfig.internalValue = config.publicKeyConfig; }
     }
 
     /** @internal */

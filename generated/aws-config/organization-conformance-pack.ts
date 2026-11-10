@@ -121,14 +121,14 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationConformancePackProps) {
-        this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters;
-        this._deliveryS3Bucket = config.deliveryS3Bucket;
-        this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix;
-        this._excludedAccounts = config.excludedAccounts;
-        this._organizationConformancePackName = config.organizationConformancePackName;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateS3Uri = config.templateS3Uri;
+        if (config.conformancePackInputParameters !== undefined) { this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters; }
+        if (config.deliveryS3Bucket !== undefined) { this._deliveryS3Bucket = config.deliveryS3Bucket; }
+        if (config.deliveryS3KeyPrefix !== undefined) { this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix; }
+        if (config.excludedAccounts !== undefined) { this._excludedAccounts = config.excludedAccounts; }
+        if (config.organizationConformancePackName !== undefined) { this._organizationConformancePackName = config.organizationConformancePackName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateS3Uri !== undefined) { this._templateS3Uri = config.templateS3Uri; }
     }
 
     /** @internal */

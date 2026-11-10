@@ -144,18 +144,18 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._blueGreenDeploymentName = config.blueGreenDeploymentName;
-        this._source = config.source;
-        this._tags.internalValue = config.tags;
-        this._targetAllocatedStorage = config.targetAllocatedStorage;
-        this._targetDbClusterParameterGroupName = config.targetDbClusterParameterGroupName;
-        this._targetDbInstanceClass = config.targetDbInstanceClass;
-        this._targetDbParameterGroupName = config.targetDbParameterGroupName;
-        this._targetEngineVersion = config.targetEngineVersion;
-        this._targetIops = config.targetIops;
-        this._targetStorageThroughput = config.targetStorageThroughput;
-        this._targetStorageType = config.targetStorageType;
-        this._upgradeTargetStorageConfig = config.upgradeTargetStorageConfig;
+        if (config.blueGreenDeploymentName !== undefined) { this._blueGreenDeploymentName = config.blueGreenDeploymentName; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetAllocatedStorage !== undefined) { this._targetAllocatedStorage = config.targetAllocatedStorage; }
+        if (config.targetDbClusterParameterGroupName !== undefined) { this._targetDbClusterParameterGroupName = config.targetDbClusterParameterGroupName; }
+        if (config.targetDbInstanceClass !== undefined) { this._targetDbInstanceClass = config.targetDbInstanceClass; }
+        if (config.targetDbParameterGroupName !== undefined) { this._targetDbParameterGroupName = config.targetDbParameterGroupName; }
+        if (config.targetEngineVersion !== undefined) { this._targetEngineVersion = config.targetEngineVersion; }
+        if (config.targetIops !== undefined) { this._targetIops = config.targetIops; }
+        if (config.targetStorageThroughput !== undefined) { this._targetStorageThroughput = config.targetStorageThroughput; }
+        if (config.targetStorageType !== undefined) { this._targetStorageType = config.targetStorageType; }
+        if (config.upgradeTargetStorageConfig !== undefined) { this._upgradeTargetStorageConfig = config.upgradeTargetStorageConfig; }
     }
 
     /** @internal */

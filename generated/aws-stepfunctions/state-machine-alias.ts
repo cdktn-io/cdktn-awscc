@@ -101,11 +101,11 @@ export class CcStateMachineAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStateMachineAliasProps = {}) {
-        this._deploymentPreference.internalValue = config.deploymentPreference;
-        this._description = config.description;
-        this._name = config.name;
-        this._routingConfiguration.internalValue = config.routingConfiguration;
-        this._stateMachineArn = config.stateMachineArn;
+        if (config.deploymentPreference !== undefined) { this._deploymentPreference.internalValue = config.deploymentPreference; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routingConfiguration !== undefined) { this._routingConfiguration.internalValue = config.routingConfiguration; }
+        if (config.stateMachineArn !== undefined) { this._stateMachineArn = config.stateMachineArn; }
     }
 
     /** @internal */

@@ -92,11 +92,11 @@ export class CcWarmPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWarmPoolProps) {
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._instanceReusePolicy.internalValue = config.instanceReusePolicy;
-        this._maxGroupPreparedCapacity = config.maxGroupPreparedCapacity;
-        this._minSize = config.minSize;
-        this._poolState = config.poolState;
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.instanceReusePolicy !== undefined) { this._instanceReusePolicy.internalValue = config.instanceReusePolicy; }
+        if (config.maxGroupPreparedCapacity !== undefined) { this._maxGroupPreparedCapacity = config.maxGroupPreparedCapacity; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.poolState !== undefined) { this._poolState = config.poolState; }
     }
 
     /** @internal */

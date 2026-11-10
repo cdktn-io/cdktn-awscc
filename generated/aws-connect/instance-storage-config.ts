@@ -110,13 +110,13 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceStorageConfigProps) {
-        this._instanceArn = config.instanceArn;
-        this._kinesisFirehoseConfig.internalValue = config.kinesisFirehoseConfig;
-        this._kinesisStreamConfig.internalValue = config.kinesisStreamConfig;
-        this._kinesisVideoStreamConfig.internalValue = config.kinesisVideoStreamConfig;
-        this._resourceType = config.resourceType;
-        this._s3Config.internalValue = config.s3Config;
-        this._storageType = config.storageType;
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.kinesisFirehoseConfig !== undefined) { this._kinesisFirehoseConfig.internalValue = config.kinesisFirehoseConfig; }
+        if (config.kinesisStreamConfig !== undefined) { this._kinesisStreamConfig.internalValue = config.kinesisStreamConfig; }
+        if (config.kinesisVideoStreamConfig !== undefined) { this._kinesisVideoStreamConfig.internalValue = config.kinesisVideoStreamConfig; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.s3Config !== undefined) { this._s3Config.internalValue = config.s3Config; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
     }
 
     /** @internal */

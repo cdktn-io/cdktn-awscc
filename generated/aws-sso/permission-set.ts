@@ -126,16 +126,16 @@ export class CcPermissionSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPermissionSetProps) {
-        this._customerManagedPolicyReferences.internalValue = config.customerManagedPolicyReferences;
-        this._description = config.description;
-        this._inlinePolicy = config.inlinePolicy;
-        this._instanceArn = config.instanceArn;
-        this._managedPolicies = config.managedPolicies;
-        this._name = config.name;
-        this._permissionsBoundary.internalValue = config.permissionsBoundary;
-        this._relayStateType = config.relayStateType;
-        this._sessionDuration = config.sessionDuration;
-        this._tags.internalValue = config.tags;
+        if (config.customerManagedPolicyReferences !== undefined) { this._customerManagedPolicyReferences.internalValue = config.customerManagedPolicyReferences; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inlinePolicy !== undefined) { this._inlinePolicy = config.inlinePolicy; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.managedPolicies !== undefined) { this._managedPolicies = config.managedPolicies; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissionsBoundary !== undefined) { this._permissionsBoundary.internalValue = config.permissionsBoundary; }
+        if (config.relayStateType !== undefined) { this._relayStateType = config.relayStateType; }
+        if (config.sessionDuration !== undefined) { this._sessionDuration = config.sessionDuration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

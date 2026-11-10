@@ -83,8 +83,8 @@ export class CcSession extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSessionProps = {}) {
-        this._findingPublishingFrequency = config.findingPublishingFrequency;
-        this._status = config.status;
+        if (config.findingPublishingFrequency !== undefined) { this._findingPublishingFrequency = config.findingPublishingFrequency; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

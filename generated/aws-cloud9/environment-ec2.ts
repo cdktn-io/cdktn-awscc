@@ -133,16 +133,16 @@ export class CcEnvironmentEC2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentEC2Props = {}) {
-        this._automaticStopTimeMinutes = config.automaticStopTimeMinutes;
-        this._connectionType = config.connectionType;
-        this._description = config.description;
-        this._imageId = config.imageId;
-        this._instanceType = config.instanceType;
-        this._name = config.name;
-        this._ownerArn = config.ownerArn;
-        this._repositories.internalValue = config.repositories;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        if (config.automaticStopTimeMinutes !== undefined) { this._automaticStopTimeMinutes = config.automaticStopTimeMinutes; }
+        if (config.connectionType !== undefined) { this._connectionType = config.connectionType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ownerArn !== undefined) { this._ownerArn = config.ownerArn; }
+        if (config.repositories !== undefined) { this._repositories.internalValue = config.repositories; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

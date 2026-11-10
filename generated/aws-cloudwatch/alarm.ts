@@ -258,33 +258,33 @@ export class CcAlarm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlarmProps = {}) {
-        this._actionConfiguration.internalValue = config.actionConfiguration;
-        this._actionsEnabled = config.actionsEnabled;
-        this._alarmActions = config.alarmActions;
-        this._alarmDescription = config.alarmDescription;
-        this._alarmName = config.alarmName;
-        this._comparisonOperator = config.comparisonOperator;
-        this._datapointsToAlarm = config.datapointsToAlarm;
-        this._dimensions.internalValue = config.dimensions;
-        this._evaluateLowSampleCountPercentile = config.evaluateLowSampleCountPercentile;
-        this._evaluationCriteria.internalValue = config.evaluationCriteria;
-        this._evaluationInterval = config.evaluationInterval;
-        this._evaluationPeriods = config.evaluationPeriods;
-        this._evaluationWindow.internalValue = config.evaluationWindow;
-        this._extendedStatistic = config.extendedStatistic;
-        this._insufficientDataActions = config.insufficientDataActions;
-        this._metricName = config.metricName;
-        this._metrics.internalValue = config.metrics;
-        this._namespace = config.namespace;
-        this._okActions = config.okActions;
-        this._period = config.period;
-        this._statistic = config.statistic;
-        this._tags.internalValue = config.tags;
-        this._threshold = config.threshold;
-        this._thresholdMetricId = config.thresholdMetricId;
-        this._treatMissingData = config.treatMissingData;
-        this._unit = config.unit;
-        this._warmUpConfiguration.internalValue = config.warmUpConfiguration;
+        if (config.actionConfiguration !== undefined) { this._actionConfiguration.internalValue = config.actionConfiguration; }
+        if (config.actionsEnabled !== undefined) { this._actionsEnabled = config.actionsEnabled; }
+        if (config.alarmActions !== undefined) { this._alarmActions = config.alarmActions; }
+        if (config.alarmDescription !== undefined) { this._alarmDescription = config.alarmDescription; }
+        if (config.alarmName !== undefined) { this._alarmName = config.alarmName; }
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.datapointsToAlarm !== undefined) { this._datapointsToAlarm = config.datapointsToAlarm; }
+        if (config.dimensions !== undefined) { this._dimensions.internalValue = config.dimensions; }
+        if (config.evaluateLowSampleCountPercentile !== undefined) { this._evaluateLowSampleCountPercentile = config.evaluateLowSampleCountPercentile; }
+        if (config.evaluationCriteria !== undefined) { this._evaluationCriteria.internalValue = config.evaluationCriteria; }
+        if (config.evaluationInterval !== undefined) { this._evaluationInterval = config.evaluationInterval; }
+        if (config.evaluationPeriods !== undefined) { this._evaluationPeriods = config.evaluationPeriods; }
+        if (config.evaluationWindow !== undefined) { this._evaluationWindow.internalValue = config.evaluationWindow; }
+        if (config.extendedStatistic !== undefined) { this._extendedStatistic = config.extendedStatistic; }
+        if (config.insufficientDataActions !== undefined) { this._insufficientDataActions = config.insufficientDataActions; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.metrics !== undefined) { this._metrics.internalValue = config.metrics; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.okActions !== undefined) { this._okActions = config.okActions; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.thresholdMetricId !== undefined) { this._thresholdMetricId = config.thresholdMetricId; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
+        if (config.unit !== undefined) { this._unit = config.unit; }
+        if (config.warmUpConfiguration !== undefined) { this._warmUpConfiguration.internalValue = config.warmUpConfiguration; }
     }
 
     /** @internal */

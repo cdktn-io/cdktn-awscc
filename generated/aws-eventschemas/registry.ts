@@ -90,9 +90,9 @@ export class CcRegistry extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryProps = {}) {
-        this._description = config.description;
-        this._registryName = config.registryName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.registryName !== undefined) { this._registryName = config.registryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcHarnessEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHarnessEndpointProps) {
-        this._description = config.description;
-        this._endpointName = config.endpointName;
-        this._harnessId = config.harnessId;
-        this._tags.internalValue = config.tags;
-        this._targetVersion = config.targetVersion;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.harnessId !== undefined) { this._harnessId = config.harnessId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetVersion !== undefined) { this._targetVersion = config.targetVersion; }
     }
 
     /** @internal */

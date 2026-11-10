@@ -114,15 +114,15 @@ export class CcMailManagerIngressPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerIngressPointProps) {
-        this._ingressPointConfiguration.internalValue = config.ingressPointConfiguration;
-        this._ingressPointName = config.ingressPointName;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._ruleSetId = config.ruleSetId;
-        this._statusToUpdate = config.statusToUpdate;
-        this._tags.internalValue = config.tags;
-        this._tlsPolicy = config.tlsPolicy;
-        this._trafficPolicyId = config.trafficPolicyId;
-        this._type = config.type;
+        if (config.ingressPointConfiguration !== undefined) { this._ingressPointConfiguration.internalValue = config.ingressPointConfiguration; }
+        if (config.ingressPointName !== undefined) { this._ingressPointName = config.ingressPointName; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.ruleSetId !== undefined) { this._ruleSetId = config.ruleSetId; }
+        if (config.statusToUpdate !== undefined) { this._statusToUpdate = config.statusToUpdate; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsPolicy !== undefined) { this._tlsPolicy = config.tlsPolicy; }
+        if (config.trafficPolicyId !== undefined) { this._trafficPolicyId = config.trafficPolicyId; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

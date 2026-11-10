@@ -130,20 +130,20 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledQueryProps) {
-        this._description = config.description;
-        this._destinationConfiguration.internalValue = config.destinationConfiguration;
-        this._executionRoleArn = config.executionRoleArn;
-        this._logGroupIdentifiers = config.logGroupIdentifiers;
-        this._name = config.name;
-        this._queryLanguage = config.queryLanguage;
-        this._queryString = config.queryString;
-        this._scheduleEndTime = config.scheduleEndTime;
-        this._scheduleExpression = config.scheduleExpression;
-        this._scheduleStartTime = config.scheduleStartTime;
-        this._startTimeOffset = config.startTimeOffset;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._timezone = config.timezone;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationConfiguration !== undefined) { this._destinationConfiguration.internalValue = config.destinationConfiguration; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.logGroupIdentifiers !== undefined) { this._logGroupIdentifiers = config.logGroupIdentifiers; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.queryLanguage !== undefined) { this._queryLanguage = config.queryLanguage; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.scheduleEndTime !== undefined) { this._scheduleEndTime = config.scheduleEndTime; }
+        if (config.scheduleExpression !== undefined) { this._scheduleExpression = config.scheduleExpression; }
+        if (config.scheduleStartTime !== undefined) { this._scheduleStartTime = config.scheduleStartTime; }
+        if (config.startTimeOffset !== undefined) { this._startTimeOffset = config.startTimeOffset; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timezone !== undefined) { this._timezone = config.timezone; }
     }
 
     /** @internal */

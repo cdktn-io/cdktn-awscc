@@ -79,8 +79,8 @@ export class CcWebACLAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebACLAssociationProps) {
-        this._resourceArn = config.resourceArn;
-        this._webAclArn = config.webAclArn;
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.webAclArn !== undefined) { this._webAclArn = config.webAclArn; }
     }
 
     /** @internal */

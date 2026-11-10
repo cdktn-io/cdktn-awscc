@@ -90,9 +90,9 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps = {}) {
-        this._applicationName = config.applicationName;
-        this._computePlatform = config.computePlatform;
-        this._tags.internalValue = config.tags;
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.computePlatform !== undefined) { this._computePlatform = config.computePlatform; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

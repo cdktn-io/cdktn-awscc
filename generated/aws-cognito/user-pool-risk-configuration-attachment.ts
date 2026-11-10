@@ -99,11 +99,11 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcUserPoolRiskConfigurationAttachmentProps) {
-        this._accountTakeoverRiskConfiguration.internalValue = config.accountTakeoverRiskConfiguration;
-        this._clientId = config.clientId;
-        this._compromisedCredentialsRiskConfiguration.internalValue = config.compromisedCredentialsRiskConfiguration;
-        this._riskExceptionConfiguration.internalValue = config.riskExceptionConfiguration;
-        this._userPoolId = config.userPoolId;
+        if (config.accountTakeoverRiskConfiguration !== undefined) { this._accountTakeoverRiskConfiguration.internalValue = config.accountTakeoverRiskConfiguration; }
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.compromisedCredentialsRiskConfiguration !== undefined) { this._compromisedCredentialsRiskConfiguration.internalValue = config.compromisedCredentialsRiskConfiguration; }
+        if (config.riskExceptionConfiguration !== undefined) { this._riskExceptionConfiguration.internalValue = config.riskExceptionConfiguration; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

@@ -127,15 +127,15 @@ export class CcAgentProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentProfileProps) {
-        this._aggregationConfiguration.internalValue = config.aggregationConfiguration;
-        this._businessOverview = config.businessOverview;
-        this._deletionProtection = config.deletionProtection;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._executionRoleArn = config.executionRoleArn;
-        this._name = config.name;
-        this._pillars = config.pillars;
-        this._tags.internalValue = config.tags;
+        if (config.aggregationConfiguration !== undefined) { this._aggregationConfiguration.internalValue = config.aggregationConfiguration; }
+        if (config.businessOverview !== undefined) { this._businessOverview = config.businessOverview; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.pillars !== undefined) { this._pillars = config.pillars; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -106,11 +106,11 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._providerConfiguration.internalValue = config.providerConfiguration;
-        this._providerName = config.providerName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerConfiguration !== undefined) { this._providerConfiguration.internalValue = config.providerConfiguration; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

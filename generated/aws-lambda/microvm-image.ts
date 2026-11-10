@@ -154,20 +154,20 @@ export class CcMicrovmImage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMicrovmImageProps) {
-        this._additionalOsCapabilities = config.additionalOsCapabilities;
-        this._baseImageArn = config.baseImageArn;
-        this._baseImageVersion = config.baseImageVersion;
-        this._buildRoleArn = config.buildRoleArn;
-        this._codeArtifact.internalValue = config.codeArtifact;
-        this._cpuConfigurations.internalValue = config.cpuConfigurations;
-        this._description = config.description;
-        this._egressNetworkConnectors = config.egressNetworkConnectors;
-        this._environmentVariables.internalValue = config.environmentVariables;
-        this._hooks.internalValue = config.hooks;
-        this._logging.internalValue = config.logging;
-        this._name = config.name;
-        this._resources.internalValue = config.resources;
-        this._tags.internalValue = config.tags;
+        if (config.additionalOsCapabilities !== undefined) { this._additionalOsCapabilities = config.additionalOsCapabilities; }
+        if (config.baseImageArn !== undefined) { this._baseImageArn = config.baseImageArn; }
+        if (config.baseImageVersion !== undefined) { this._baseImageVersion = config.baseImageVersion; }
+        if (config.buildRoleArn !== undefined) { this._buildRoleArn = config.buildRoleArn; }
+        if (config.codeArtifact !== undefined) { this._codeArtifact.internalValue = config.codeArtifact; }
+        if (config.cpuConfigurations !== undefined) { this._cpuConfigurations.internalValue = config.cpuConfigurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.egressNetworkConnectors !== undefined) { this._egressNetworkConnectors = config.egressNetworkConnectors; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables.internalValue = config.environmentVariables; }
+        if (config.hooks !== undefined) { this._hooks.internalValue = config.hooks; }
+        if (config.logging !== undefined) { this._logging.internalValue = config.logging; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resources !== undefined) { this._resources.internalValue = config.resources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

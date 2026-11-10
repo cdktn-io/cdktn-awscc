@@ -154,19 +154,19 @@ export class CcResolverEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverEndpointProps) {
-        this._direction = config.direction;
-        this._dns64Enabled = config.dns64Enabled;
-        this._ipAddresses.internalValue = config.ipAddresses;
-        this._ipv6InternetAccessEnabled = config.ipv6InternetAccessEnabled;
-        this._name = config.name;
-        this._outpostArn = config.outpostArn;
-        this._preferredInstanceType = config.preferredInstanceType;
-        this._protocols = config.protocols;
-        this._resolverEndpointType = config.resolverEndpointType;
-        this._rniEnhancedMetricsEnabled = config.rniEnhancedMetricsEnabled;
-        this._securityGroupIds = config.securityGroupIds;
-        this._tags.internalValue = config.tags;
-        this._targetNameServerMetricsEnabled = config.targetNameServerMetricsEnabled;
+        if (config.direction !== undefined) { this._direction = config.direction; }
+        if (config.dns64Enabled !== undefined) { this._dns64Enabled = config.dns64Enabled; }
+        if (config.ipAddresses !== undefined) { this._ipAddresses.internalValue = config.ipAddresses; }
+        if (config.ipv6InternetAccessEnabled !== undefined) { this._ipv6InternetAccessEnabled = config.ipv6InternetAccessEnabled; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outpostArn !== undefined) { this._outpostArn = config.outpostArn; }
+        if (config.preferredInstanceType !== undefined) { this._preferredInstanceType = config.preferredInstanceType; }
+        if (config.protocols !== undefined) { this._protocols = config.protocols; }
+        if (config.resolverEndpointType !== undefined) { this._resolverEndpointType = config.resolverEndpointType; }
+        if (config.rniEnhancedMetricsEnabled !== undefined) { this._rniEnhancedMetricsEnabled = config.rniEnhancedMetricsEnabled; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetNameServerMetricsEnabled !== undefined) { this._targetNameServerMetricsEnabled = config.targetNameServerMetricsEnabled; }
     }
 
     /** @internal */

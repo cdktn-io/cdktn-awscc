@@ -102,11 +102,11 @@ export class CcAutoScalingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutoScalingConfigurationProps = {}) {
-        this._autoScalingConfigurationName = config.autoScalingConfigurationName;
-        this._maxConcurrency = config.maxConcurrency;
-        this._maxSize = config.maxSize;
-        this._minSize = config.minSize;
-        this._tags.internalValue = config.tags;
+        if (config.autoScalingConfigurationName !== undefined) { this._autoScalingConfigurationName = config.autoScalingConfigurationName; }
+        if (config.maxConcurrency !== undefined) { this._maxConcurrency = config.maxConcurrency; }
+        if (config.maxSize !== undefined) { this._maxSize = config.maxSize; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

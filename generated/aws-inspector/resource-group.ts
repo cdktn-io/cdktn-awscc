@@ -76,7 +76,7 @@ export class CcResourceGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceGroupProps) {
-        this._resourceGroupTags.internalValue = config.resourceGroupTags;
+        if (config.resourceGroupTags !== undefined) { this._resourceGroupTags.internalValue = config.resourceGroupTags; }
     }
 
     /** @internal */

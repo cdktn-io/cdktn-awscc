@@ -99,12 +99,12 @@ export class CcPlaceIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPlaceIndexProps) {
-        this._dataSource = config.dataSource;
-        this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
-        this._description = config.description;
-        this._indexName = config.indexName;
-        this._pricingPlan = config.pricingPlan;
-        this._tags.internalValue = config.tags;
+        if (config.dataSource !== undefined) { this._dataSource = config.dataSource; }
+        if (config.dataSourceConfiguration !== undefined) { this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.indexName !== undefined) { this._indexName = config.indexName; }
+        if (config.pricingPlan !== undefined) { this._pricingPlan = config.pricingPlan; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

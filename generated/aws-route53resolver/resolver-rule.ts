@@ -115,13 +115,13 @@ export class CcResolverRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverRuleProps) {
-        this._delegationRecord = config.delegationRecord;
-        this._domainName = config.domainName;
-        this._name = config.name;
-        this._resolverEndpointId = config.resolverEndpointId;
-        this._ruleType = config.ruleType;
-        this._tags.internalValue = config.tags;
-        this._targetIps.internalValue = config.targetIps;
+        if (config.delegationRecord !== undefined) { this._delegationRecord = config.delegationRecord; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resolverEndpointId !== undefined) { this._resolverEndpointId = config.resolverEndpointId; }
+        if (config.ruleType !== undefined) { this._ruleType = config.ruleType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetIps !== undefined) { this._targetIps.internalValue = config.targetIps; }
     }
 
     /** @internal */

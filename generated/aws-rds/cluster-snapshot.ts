@@ -90,9 +90,9 @@ export class CcClusterSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterSnapshotProps) {
-        this._dbClusterIdentifier = config.dbClusterIdentifier;
-        this._dbClusterSnapshotIdentifier = config.dbClusterSnapshotIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.dbClusterIdentifier !== undefined) { this._dbClusterIdentifier = config.dbClusterIdentifier; }
+        if (config.dbClusterSnapshotIdentifier !== undefined) { this._dbClusterSnapshotIdentifier = config.dbClusterSnapshotIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

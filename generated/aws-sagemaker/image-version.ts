@@ -137,17 +137,17 @@ export class CcImageVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImageVersionProps) {
-        this._alias = config.alias;
-        this._aliases = config.aliases;
-        this._baseImage = config.baseImage;
-        this._horovod = config.horovod;
-        this._imageName = config.imageName;
-        this._jobType = config.jobType;
-        this._mlFramework = config.mlFramework;
-        this._processor = config.processor;
-        this._programmingLang = config.programmingLang;
-        this._releaseNotes = config.releaseNotes;
-        this._vendorGuidance = config.vendorGuidance;
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.aliases !== undefined) { this._aliases = config.aliases; }
+        if (config.baseImage !== undefined) { this._baseImage = config.baseImage; }
+        if (config.horovod !== undefined) { this._horovod = config.horovod; }
+        if (config.imageName !== undefined) { this._imageName = config.imageName; }
+        if (config.jobType !== undefined) { this._jobType = config.jobType; }
+        if (config.mlFramework !== undefined) { this._mlFramework = config.mlFramework; }
+        if (config.processor !== undefined) { this._processor = config.processor; }
+        if (config.programmingLang !== undefined) { this._programmingLang = config.programmingLang; }
+        if (config.releaseNotes !== undefined) { this._releaseNotes = config.releaseNotes; }
+        if (config.vendorGuidance !== undefined) { this._vendorGuidance = config.vendorGuidance; }
     }
 
     /** @internal */

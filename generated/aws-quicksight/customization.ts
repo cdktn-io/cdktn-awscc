@@ -90,9 +90,9 @@ export class CcCustomization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomizationProps) {
-        this._defaultTheme = config.defaultTheme;
-        this._namespace = config.namespace;
-        this._tags.internalValue = config.tags;
+        if (config.defaultTheme !== undefined) { this._defaultTheme = config.defaultTheme; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

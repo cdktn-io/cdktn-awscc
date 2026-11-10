@@ -103,11 +103,11 @@ export class CcEventInvokeConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventInvokeConfigProps) {
-        this._destinationConfig.internalValue = config.destinationConfig;
-        this._functionName = config.functionName;
-        this._maximumEventAgeInSeconds = config.maximumEventAgeInSeconds;
-        this._maximumRetryAttempts = config.maximumRetryAttempts;
-        this._qualifier = config.qualifier;
+        if (config.destinationConfig !== undefined) { this._destinationConfig.internalValue = config.destinationConfig; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.maximumEventAgeInSeconds !== undefined) { this._maximumEventAgeInSeconds = config.maximumEventAgeInSeconds; }
+        if (config.maximumRetryAttempts !== undefined) { this._maximumRetryAttempts = config.maximumRetryAttempts; }
+        if (config.qualifier !== undefined) { this._qualifier = config.qualifier; }
     }
 
     /** @internal */

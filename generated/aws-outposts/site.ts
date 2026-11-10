@@ -102,13 +102,13 @@ export class CcSite extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSiteProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._notes = config.notes;
-        this._operatingAddress.internalValue = config.operatingAddress;
-        this._rackPhysicalProperties.internalValue = config.rackPhysicalProperties;
-        this._shippingAddress.internalValue = config.shippingAddress;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.notes !== undefined) { this._notes = config.notes; }
+        if (config.operatingAddress !== undefined) { this._operatingAddress.internalValue = config.operatingAddress; }
+        if (config.rackPhysicalProperties !== undefined) { this._rackPhysicalProperties.internalValue = config.rackPhysicalProperties; }
+        if (config.shippingAddress !== undefined) { this._shippingAddress.internalValue = config.shippingAddress; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -314,34 +314,34 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps = {}) {
-        this._availabilityZoneRebalancing = config.availabilityZoneRebalancing;
-        this._capacityProviderStrategy.internalValue = config.capacityProviderStrategy;
-        this._cluster = config.cluster;
-        this._deploymentConfiguration.internalValue = config.deploymentConfiguration;
-        this._deploymentController.internalValue = config.deploymentController;
-        this._desiredCount = config.desiredCount;
-        this._enableEcsManagedTags = config.enableEcsManagedTags;
-        this._enableExecuteCommand = config.enableExecuteCommand;
-        this._forceNewDeployment.internalValue = config.forceNewDeployment;
-        this._gatewayConnectors.internalValue = config.gatewayConnectors;
-        this._healthCheckGracePeriodSeconds = config.healthCheckGracePeriodSeconds;
-        this._launchType = config.launchType;
-        this._loadBalancers.internalValue = config.loadBalancers;
-        this._monitoring.internalValue = config.monitoring;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._placementConstraints.internalValue = config.placementConstraints;
-        this._placementStrategies.internalValue = config.placementStrategies;
-        this._platformVersion = config.platformVersion;
-        this._propagateTags = config.propagateTags;
-        this._role = config.role;
-        this._schedulingStrategy = config.schedulingStrategy;
-        this._serviceConnectConfiguration.internalValue = config.serviceConnectConfiguration;
-        this._serviceName = config.serviceName;
-        this._serviceRegistries.internalValue = config.serviceRegistries;
-        this._tags.internalValue = config.tags;
-        this._taskDefinition = config.taskDefinition;
-        this._volumeConfigurations.internalValue = config.volumeConfigurations;
-        this._vpcLatticeConfigurations.internalValue = config.vpcLatticeConfigurations;
+        if (config.availabilityZoneRebalancing !== undefined) { this._availabilityZoneRebalancing = config.availabilityZoneRebalancing; }
+        if (config.capacityProviderStrategy !== undefined) { this._capacityProviderStrategy.internalValue = config.capacityProviderStrategy; }
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.deploymentConfiguration !== undefined) { this._deploymentConfiguration.internalValue = config.deploymentConfiguration; }
+        if (config.deploymentController !== undefined) { this._deploymentController.internalValue = config.deploymentController; }
+        if (config.desiredCount !== undefined) { this._desiredCount = config.desiredCount; }
+        if (config.enableEcsManagedTags !== undefined) { this._enableEcsManagedTags = config.enableEcsManagedTags; }
+        if (config.enableExecuteCommand !== undefined) { this._enableExecuteCommand = config.enableExecuteCommand; }
+        if (config.forceNewDeployment !== undefined) { this._forceNewDeployment.internalValue = config.forceNewDeployment; }
+        if (config.gatewayConnectors !== undefined) { this._gatewayConnectors.internalValue = config.gatewayConnectors; }
+        if (config.healthCheckGracePeriodSeconds !== undefined) { this._healthCheckGracePeriodSeconds = config.healthCheckGracePeriodSeconds; }
+        if (config.launchType !== undefined) { this._launchType = config.launchType; }
+        if (config.loadBalancers !== undefined) { this._loadBalancers.internalValue = config.loadBalancers; }
+        if (config.monitoring !== undefined) { this._monitoring.internalValue = config.monitoring; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.placementConstraints !== undefined) { this._placementConstraints.internalValue = config.placementConstraints; }
+        if (config.placementStrategies !== undefined) { this._placementStrategies.internalValue = config.placementStrategies; }
+        if (config.platformVersion !== undefined) { this._platformVersion = config.platformVersion; }
+        if (config.propagateTags !== undefined) { this._propagateTags = config.propagateTags; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.schedulingStrategy !== undefined) { this._schedulingStrategy = config.schedulingStrategy; }
+        if (config.serviceConnectConfiguration !== undefined) { this._serviceConnectConfiguration.internalValue = config.serviceConnectConfiguration; }
+        if (config.serviceName !== undefined) { this._serviceName = config.serviceName; }
+        if (config.serviceRegistries !== undefined) { this._serviceRegistries.internalValue = config.serviceRegistries; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskDefinition !== undefined) { this._taskDefinition = config.taskDefinition; }
+        if (config.volumeConfigurations !== undefined) { this._volumeConfigurations.internalValue = config.volumeConfigurations; }
+        if (config.vpcLatticeConfigurations !== undefined) { this._vpcLatticeConfigurations.internalValue = config.vpcLatticeConfigurations; }
     }
 
     /** @internal */

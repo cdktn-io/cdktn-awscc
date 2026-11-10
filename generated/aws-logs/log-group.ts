@@ -118,12 +118,12 @@ export class CcLogGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLogGroupProps = {}) {
-        this._dataProtectionPolicy = config.dataProtectionPolicy;
-        this._kmsKeyId = config.kmsKeyId;
-        this._logGroupClass = config.logGroupClass;
-        this._logGroupName = config.logGroupName;
-        this._retentionInDays = config.retentionInDays;
-        this._tags.internalValue = config.tags;
+        if (config.dataProtectionPolicy !== undefined) { this._dataProtectionPolicy = config.dataProtectionPolicy; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.logGroupClass !== undefined) { this._logGroupClass = config.logGroupClass; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.retentionInDays !== undefined) { this._retentionInDays = config.retentionInDays; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

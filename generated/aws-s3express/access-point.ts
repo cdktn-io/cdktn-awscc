@@ -121,14 +121,14 @@ export class CcAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPointProps) {
-        this._bucket = config.bucket;
-        this._bucketAccountId = config.bucketAccountId;
-        this._name = config.name;
-        this._policy = config.policy;
-        this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration;
-        this._scope.internalValue = config.scope;
-        this._tags.internalValue = config.tags;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.bucketAccountId !== undefined) { this._bucketAccountId = config.bucketAccountId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.publicAccessBlockConfiguration !== undefined) { this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration; }
+        if (config.scope !== undefined) { this._scope.internalValue = config.scope; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
     }
 
     /** @internal */

@@ -79,8 +79,8 @@ export class CcServicePrincipalName extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServicePrincipalNameProps) {
-        this._connectorArn = config.connectorArn;
-        this._directoryRegistrationArn = config.directoryRegistrationArn;
+        if (config.connectorArn !== undefined) { this._connectorArn = config.connectorArn; }
+        if (config.directoryRegistrationArn !== undefined) { this._directoryRegistrationArn = config.directoryRegistrationArn; }
     }
 
     /** @internal */

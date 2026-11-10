@@ -127,19 +127,19 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceConfigurationProps) {
-        this._allowAssociationToSharableServiceNetwork = config.allowAssociationToSharableServiceNetwork;
-        this._customDomainName = config.customDomainName;
-        this._domainVerificationId = config.domainVerificationId;
-        this._groupDomain = config.groupDomain;
-        this._name = config.name;
-        this._portRanges = config.portRanges;
-        this._protocolType = config.protocolType;
-        this._resourceConfigurationAuthType = config.resourceConfigurationAuthType;
-        this._resourceConfigurationDefinition.internalValue = config.resourceConfigurationDefinition;
-        this._resourceConfigurationGroupId = config.resourceConfigurationGroupId;
-        this._resourceConfigurationType = config.resourceConfigurationType;
-        this._resourceGatewayId = config.resourceGatewayId;
-        this._tags.internalValue = config.tags;
+        if (config.allowAssociationToSharableServiceNetwork !== undefined) { this._allowAssociationToSharableServiceNetwork = config.allowAssociationToSharableServiceNetwork; }
+        if (config.customDomainName !== undefined) { this._customDomainName = config.customDomainName; }
+        if (config.domainVerificationId !== undefined) { this._domainVerificationId = config.domainVerificationId; }
+        if (config.groupDomain !== undefined) { this._groupDomain = config.groupDomain; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.portRanges !== undefined) { this._portRanges = config.portRanges; }
+        if (config.protocolType !== undefined) { this._protocolType = config.protocolType; }
+        if (config.resourceConfigurationAuthType !== undefined) { this._resourceConfigurationAuthType = config.resourceConfigurationAuthType; }
+        if (config.resourceConfigurationDefinition !== undefined) { this._resourceConfigurationDefinition.internalValue = config.resourceConfigurationDefinition; }
+        if (config.resourceConfigurationGroupId !== undefined) { this._resourceConfigurationGroupId = config.resourceConfigurationGroupId; }
+        if (config.resourceConfigurationType !== undefined) { this._resourceConfigurationType = config.resourceConfigurationType; }
+        if (config.resourceGatewayId !== undefined) { this._resourceGatewayId = config.resourceGatewayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

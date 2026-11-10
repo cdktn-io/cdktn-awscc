@@ -126,15 +126,15 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoadBalancerProps) {
-        this._attachedInstances = config.attachedInstances;
-        this._healthCheckPath = config.healthCheckPath;
-        this._instancePort = config.instancePort;
-        this._ipAddressType = config.ipAddressType;
-        this._loadBalancerName = config.loadBalancerName;
-        this._sessionStickinessEnabled = config.sessionStickinessEnabled;
-        this._sessionStickinessLbCookieDurationSeconds = config.sessionStickinessLbCookieDurationSeconds;
-        this._tags.internalValue = config.tags;
-        this._tlsPolicyName = config.tlsPolicyName;
+        if (config.attachedInstances !== undefined) { this._attachedInstances = config.attachedInstances; }
+        if (config.healthCheckPath !== undefined) { this._healthCheckPath = config.healthCheckPath; }
+        if (config.instancePort !== undefined) { this._instancePort = config.instancePort; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.loadBalancerName !== undefined) { this._loadBalancerName = config.loadBalancerName; }
+        if (config.sessionStickinessEnabled !== undefined) { this._sessionStickinessEnabled = config.sessionStickinessEnabled; }
+        if (config.sessionStickinessLbCookieDurationSeconds !== undefined) { this._sessionStickinessLbCookieDurationSeconds = config.sessionStickinessLbCookieDurationSeconds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsPolicyName !== undefined) { this._tlsPolicyName = config.tlsPolicyName; }
     }
 
     /** @internal */

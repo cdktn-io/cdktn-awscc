@@ -90,9 +90,9 @@ export class CcACL extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcACLProps) {
-        this._aclName = config.aclName;
-        this._tags.internalValue = config.tags;
-        this._userNames = config.userNames;
+        if (config.aclName !== undefined) { this._aclName = config.aclName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userNames !== undefined) { this._userNames = config.userNames; }
     }
 
     /** @internal */

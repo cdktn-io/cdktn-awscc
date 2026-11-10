@@ -103,11 +103,11 @@ export class CcCodeSecurityScanConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCodeSecurityScanConfigurationProps = {}) {
-        this._configuration.internalValue = config.configuration;
-        this._level = config.level;
-        this._name = config.name;
-        this._scopeSettings.internalValue = config.scopeSettings;
-        this._tags = config.tags;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.level !== undefined) { this._level = config.level; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scopeSettings !== undefined) { this._scopeSettings.internalValue = config.scopeSettings; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -100,11 +100,11 @@ export class CcSamplingRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSamplingRuleProps = {}) {
-        this._ruleName = config.ruleName;
-        this._samplingRule.internalValue = config.samplingRule;
-        this._samplingRuleRecord.internalValue = config.samplingRuleRecord;
-        this._samplingRuleUpdate.internalValue = config.samplingRuleUpdate;
-        this._tags.internalValue = config.tags;
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
+        if (config.samplingRule !== undefined) { this._samplingRule.internalValue = config.samplingRule; }
+        if (config.samplingRuleRecord !== undefined) { this._samplingRuleRecord.internalValue = config.samplingRuleRecord; }
+        if (config.samplingRuleUpdate !== undefined) { this._samplingRuleUpdate.internalValue = config.samplingRuleUpdate; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

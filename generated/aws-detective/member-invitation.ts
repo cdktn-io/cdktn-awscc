@@ -101,11 +101,11 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMemberInvitationProps) {
-        this._disableEmailNotification = config.disableEmailNotification;
-        this._graphArn = config.graphArn;
-        this._memberEmailAddress = config.memberEmailAddress;
-        this._memberId = config.memberId;
-        this._message = config.message;
+        if (config.disableEmailNotification !== undefined) { this._disableEmailNotification = config.disableEmailNotification; }
+        if (config.graphArn !== undefined) { this._graphArn = config.graphArn; }
+        if (config.memberEmailAddress !== undefined) { this._memberEmailAddress = config.memberEmailAddress; }
+        if (config.memberId !== undefined) { this._memberId = config.memberId; }
+        if (config.message !== undefined) { this._message = config.message; }
     }
 
     /** @internal */

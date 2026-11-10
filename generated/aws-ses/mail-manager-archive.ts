@@ -89,10 +89,10 @@ export class CcMailManagerArchive extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerArchiveProps = {}) {
-        this._archiveName = config.archiveName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._retention.internalValue = config.retention;
-        this._tags.internalValue = config.tags;
+        if (config.archiveName !== undefined) { this._archiveName = config.archiveName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.retention !== undefined) { this._retention.internalValue = config.retention; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

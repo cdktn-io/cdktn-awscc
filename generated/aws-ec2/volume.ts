@@ -212,21 +212,21 @@ export class CcVolume extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeProps = {}) {
-        this._autoEnableIo = config.autoEnableIo;
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._encrypted = config.encrypted;
-        this._iops = config.iops;
-        this._kmsKeyId = config.kmsKeyId;
-        this._multiAttachEnabled = config.multiAttachEnabled;
-        this._outpostArn = config.outpostArn;
-        this._size = config.size;
-        this._snapshotId = config.snapshotId;
-        this._sourceVolumeId = config.sourceVolumeId;
-        this._tags.internalValue = config.tags;
-        this._throughput = config.throughput;
-        this._volumeInitializationRate = config.volumeInitializationRate;
-        this._volumeType = config.volumeType;
+        if (config.autoEnableIo !== undefined) { this._autoEnableIo = config.autoEnableIo; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.encrypted !== undefined) { this._encrypted = config.encrypted; }
+        if (config.iops !== undefined) { this._iops = config.iops; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.multiAttachEnabled !== undefined) { this._multiAttachEnabled = config.multiAttachEnabled; }
+        if (config.outpostArn !== undefined) { this._outpostArn = config.outpostArn; }
+        if (config.size !== undefined) { this._size = config.size; }
+        if (config.snapshotId !== undefined) { this._snapshotId = config.snapshotId; }
+        if (config.sourceVolumeId !== undefined) { this._sourceVolumeId = config.sourceVolumeId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.throughput !== undefined) { this._throughput = config.throughput; }
+        if (config.volumeInitializationRate !== undefined) { this._volumeInitializationRate = config.volumeInitializationRate; }
+        if (config.volumeType !== undefined) { this._volumeType = config.volumeType; }
     }
 
     /** @internal */

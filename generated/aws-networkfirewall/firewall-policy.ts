@@ -100,10 +100,10 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallPolicyProps) {
-        this._description = config.description;
-        this._firewallPolicy.internalValue = config.firewallPolicy;
-        this._firewallPolicyName = config.firewallPolicyName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.firewallPolicy !== undefined) { this._firewallPolicy.internalValue = config.firewallPolicy; }
+        if (config.firewallPolicyName !== undefined) { this._firewallPolicyName = config.firewallPolicyName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

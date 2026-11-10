@@ -125,13 +125,13 @@ export class CcSpace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSpaceProps) {
-        this._domainId = config.domainId;
-        this._ownershipSettings.internalValue = config.ownershipSettings;
-        this._spaceDisplayName = config.spaceDisplayName;
-        this._spaceName = config.spaceName;
-        this._spaceSettings.internalValue = config.spaceSettings;
-        this._spaceSharingSettings.internalValue = config.spaceSharingSettings;
-        this._tags.internalValue = config.tags;
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.ownershipSettings !== undefined) { this._ownershipSettings.internalValue = config.ownershipSettings; }
+        if (config.spaceDisplayName !== undefined) { this._spaceDisplayName = config.spaceDisplayName; }
+        if (config.spaceName !== undefined) { this._spaceName = config.spaceName; }
+        if (config.spaceSettings !== undefined) { this._spaceSettings.internalValue = config.spaceSettings; }
+        if (config.spaceSharingSettings !== undefined) { this._spaceSharingSettings.internalValue = config.spaceSharingSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

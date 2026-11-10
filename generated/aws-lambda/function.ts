@@ -288,37 +288,37 @@ export class CcFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFunctionProps) {
-        this._architectures = config.architectures;
-        this._capacityProviderConfig.internalValue = config.capacityProviderConfig;
-        this._code.internalValue = config.code;
-        this._codeSigningConfigArn = config.codeSigningConfigArn;
-        this._deadLetterConfig.internalValue = config.deadLetterConfig;
-        this._description = config.description;
-        this._durableConfig.internalValue = config.durableConfig;
-        this._environment.internalValue = config.environment;
-        this._ephemeralStorage.internalValue = config.ephemeralStorage;
-        this._fileSystemConfigs.internalValue = config.fileSystemConfigs;
-        this._functionName = config.functionName;
-        this._functionScalingConfig.internalValue = config.functionScalingConfig;
-        this._handler = config.handler;
-        this._imageConfig.internalValue = config.imageConfig;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._layers = config.layers;
-        this._loggingConfig.internalValue = config.loggingConfig;
-        this._memorySize = config.memorySize;
-        this._packageType = config.packageType;
-        this._publishToLatestPublished = config.publishToLatestPublished;
-        this._recursiveLoop = config.recursiveLoop;
-        this._reservedConcurrentExecutions = config.reservedConcurrentExecutions;
-        this._role = config.role;
-        this._runtime = config.runtime;
-        this._runtimeManagementConfig.internalValue = config.runtimeManagementConfig;
-        this._snapStart.internalValue = config.snapStart;
-        this._tags.internalValue = config.tags;
-        this._tenancyConfig.internalValue = config.tenancyConfig;
-        this._timeout = config.timeout;
-        this._tracingConfig.internalValue = config.tracingConfig;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.architectures !== undefined) { this._architectures = config.architectures; }
+        if (config.capacityProviderConfig !== undefined) { this._capacityProviderConfig.internalValue = config.capacityProviderConfig; }
+        if (config.code !== undefined) { this._code.internalValue = config.code; }
+        if (config.codeSigningConfigArn !== undefined) { this._codeSigningConfigArn = config.codeSigningConfigArn; }
+        if (config.deadLetterConfig !== undefined) { this._deadLetterConfig.internalValue = config.deadLetterConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.durableConfig !== undefined) { this._durableConfig.internalValue = config.durableConfig; }
+        if (config.environment !== undefined) { this._environment.internalValue = config.environment; }
+        if (config.ephemeralStorage !== undefined) { this._ephemeralStorage.internalValue = config.ephemeralStorage; }
+        if (config.fileSystemConfigs !== undefined) { this._fileSystemConfigs.internalValue = config.fileSystemConfigs; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionScalingConfig !== undefined) { this._functionScalingConfig.internalValue = config.functionScalingConfig; }
+        if (config.handler !== undefined) { this._handler = config.handler; }
+        if (config.imageConfig !== undefined) { this._imageConfig.internalValue = config.imageConfig; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.layers !== undefined) { this._layers = config.layers; }
+        if (config.loggingConfig !== undefined) { this._loggingConfig.internalValue = config.loggingConfig; }
+        if (config.memorySize !== undefined) { this._memorySize = config.memorySize; }
+        if (config.packageType !== undefined) { this._packageType = config.packageType; }
+        if (config.publishToLatestPublished !== undefined) { this._publishToLatestPublished = config.publishToLatestPublished; }
+        if (config.recursiveLoop !== undefined) { this._recursiveLoop = config.recursiveLoop; }
+        if (config.reservedConcurrentExecutions !== undefined) { this._reservedConcurrentExecutions = config.reservedConcurrentExecutions; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.runtime !== undefined) { this._runtime = config.runtime; }
+        if (config.runtimeManagementConfig !== undefined) { this._runtimeManagementConfig.internalValue = config.runtimeManagementConfig; }
+        if (config.snapStart !== undefined) { this._snapStart.internalValue = config.snapStart; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tenancyConfig !== undefined) { this._tenancyConfig.internalValue = config.tenancyConfig; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
+        if (config.tracingConfig !== undefined) { this._tracingConfig.internalValue = config.tracingConfig; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

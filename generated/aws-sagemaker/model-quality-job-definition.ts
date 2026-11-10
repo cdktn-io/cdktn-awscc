@@ -155,17 +155,17 @@ export class CcModelQualityJobDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelQualityJobDefinitionProps) {
-        this._endpointName = config.endpointName;
-        this._jobDefinitionName = config.jobDefinitionName;
-        this._jobResources.internalValue = config.jobResources;
-        this._modelQualityAppSpecification.internalValue = config.modelQualityAppSpecification;
-        this._modelQualityBaselineConfig.internalValue = config.modelQualityBaselineConfig;
-        this._modelQualityJobInput.internalValue = config.modelQualityJobInput;
-        this._modelQualityJobOutputConfig.internalValue = config.modelQualityJobOutputConfig;
-        this._networkConfig.internalValue = config.networkConfig;
-        this._roleArn = config.roleArn;
-        this._stoppingCondition.internalValue = config.stoppingCondition;
-        this._tags.internalValue = config.tags;
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.jobDefinitionName !== undefined) { this._jobDefinitionName = config.jobDefinitionName; }
+        if (config.jobResources !== undefined) { this._jobResources.internalValue = config.jobResources; }
+        if (config.modelQualityAppSpecification !== undefined) { this._modelQualityAppSpecification.internalValue = config.modelQualityAppSpecification; }
+        if (config.modelQualityBaselineConfig !== undefined) { this._modelQualityBaselineConfig.internalValue = config.modelQualityBaselineConfig; }
+        if (config.modelQualityJobInput !== undefined) { this._modelQualityJobInput.internalValue = config.modelQualityJobInput; }
+        if (config.modelQualityJobOutputConfig !== undefined) { this._modelQualityJobOutputConfig.internalValue = config.modelQualityJobOutputConfig; }
+        if (config.networkConfig !== undefined) { this._networkConfig.internalValue = config.networkConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stoppingCondition !== undefined) { this._stoppingCondition.internalValue = config.stoppingCondition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

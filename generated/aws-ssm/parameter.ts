@@ -130,15 +130,15 @@ export class CcParameter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcParameterProps) {
-        this._allowedPattern = config.allowedPattern;
-        this._dataType = config.dataType;
-        this._description = config.description;
-        this._name = config.name;
-        this._policies = config.policies;
-        this._tags = config.tags;
-        this._tier = config.tier;
-        this._type = config.type;
-        this._value = config.value;
+        if (config.allowedPattern !== undefined) { this._allowedPattern = config.allowedPattern; }
+        if (config.dataType !== undefined) { this._dataType = config.dataType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policies !== undefined) { this._policies = config.policies; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.value !== undefined) { this._value = config.value; }
     }
 
     /** @internal */

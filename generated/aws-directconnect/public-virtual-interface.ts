@@ -121,14 +121,14 @@ export class CcPublicVirtualInterface extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublicVirtualInterfaceProps) {
-        this._allocatePublicVirtualInterfaceRoleArn = config.allocatePublicVirtualInterfaceRoleArn;
-        this._bgpPeers.internalValue = config.bgpPeers;
-        this._connectionId = config.connectionId;
-        this._rateLimit = config.rateLimit;
-        this._routeFilterPrefixes = config.routeFilterPrefixes;
-        this._tags.internalValue = config.tags;
-        this._virtualInterfaceName = config.virtualInterfaceName;
-        this._vlan = config.vlan;
+        if (config.allocatePublicVirtualInterfaceRoleArn !== undefined) { this._allocatePublicVirtualInterfaceRoleArn = config.allocatePublicVirtualInterfaceRoleArn; }
+        if (config.bgpPeers !== undefined) { this._bgpPeers.internalValue = config.bgpPeers; }
+        if (config.connectionId !== undefined) { this._connectionId = config.connectionId; }
+        if (config.rateLimit !== undefined) { this._rateLimit = config.rateLimit; }
+        if (config.routeFilterPrefixes !== undefined) { this._routeFilterPrefixes = config.routeFilterPrefixes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtualInterfaceName !== undefined) { this._virtualInterfaceName = config.virtualInterfaceName; }
+        if (config.vlan !== undefined) { this._vlan = config.vlan; }
     }
 
     /** @internal */

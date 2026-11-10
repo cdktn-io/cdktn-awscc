@@ -101,11 +101,11 @@ export class CcWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkflowProps = {}) {
-        this._defaultRunProperties = config.defaultRunProperties;
-        this._description = config.description;
-        this._maxConcurrentRuns = config.maxConcurrentRuns;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.defaultRunProperties !== undefined) { this._defaultRunProperties = config.defaultRunProperties; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.maxConcurrentRuns !== undefined) { this._maxConcurrentRuns = config.maxConcurrentRuns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

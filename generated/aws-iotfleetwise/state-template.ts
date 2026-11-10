@@ -100,13 +100,13 @@ export class CcStateTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStateTemplateProps) {
-        this._dataExtraDimensions = config.dataExtraDimensions;
-        this._description = config.description;
-        this._metadataExtraDimensions = config.metadataExtraDimensions;
-        this._name = config.name;
-        this._signalCatalogArn = config.signalCatalogArn;
-        this._stateTemplateProperties = config.stateTemplateProperties;
-        this._tags.internalValue = config.tags;
+        if (config.dataExtraDimensions !== undefined) { this._dataExtraDimensions = config.dataExtraDimensions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.metadataExtraDimensions !== undefined) { this._metadataExtraDimensions = config.metadataExtraDimensions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.signalCatalogArn !== undefined) { this._signalCatalogArn = config.signalCatalogArn; }
+        if (config.stateTemplateProperties !== undefined) { this._stateTemplateProperties = config.stateTemplateProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

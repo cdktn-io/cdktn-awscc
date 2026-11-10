@@ -108,12 +108,12 @@ export class CcEnvironmentActions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentActionsProps) {
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._identifier = config.identifier;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.identifier !== undefined) { this._identifier = config.identifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
     }
 
     /** @internal */

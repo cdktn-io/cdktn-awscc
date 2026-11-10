@@ -126,15 +126,15 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficMirrorSessionProps) {
-        this._description = config.description;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._ownerId = config.ownerId;
-        this._packetLength = config.packetLength;
-        this._sessionNumber = config.sessionNumber;
-        this._tags.internalValue = config.tags;
-        this._trafficMirrorFilterId = config.trafficMirrorFilterId;
-        this._trafficMirrorTargetId = config.trafficMirrorTargetId;
-        this._virtualNetworkId = config.virtualNetworkId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.ownerId !== undefined) { this._ownerId = config.ownerId; }
+        if (config.packetLength !== undefined) { this._packetLength = config.packetLength; }
+        if (config.sessionNumber !== undefined) { this._sessionNumber = config.sessionNumber; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficMirrorFilterId !== undefined) { this._trafficMirrorFilterId = config.trafficMirrorFilterId; }
+        if (config.trafficMirrorTargetId !== undefined) { this._trafficMirrorTargetId = config.trafficMirrorTargetId; }
+        if (config.virtualNetworkId !== undefined) { this._virtualNetworkId = config.virtualNetworkId; }
     }
 
     /** @internal */

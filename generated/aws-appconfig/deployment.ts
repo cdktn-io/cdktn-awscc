@@ -125,15 +125,15 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._applicationId = config.applicationId;
-        this._configurationProfileId = config.configurationProfileId;
-        this._configurationVersion = config.configurationVersion;
-        this._deploymentStrategyId = config.deploymentStrategyId;
-        this._description = config.description;
-        this._dynamicExtensionParameters.internalValue = config.dynamicExtensionParameters;
-        this._environmentId = config.environmentId;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configurationProfileId !== undefined) { this._configurationProfileId = config.configurationProfileId; }
+        if (config.configurationVersion !== undefined) { this._configurationVersion = config.configurationVersion; }
+        if (config.deploymentStrategyId !== undefined) { this._deploymentStrategyId = config.deploymentStrategyId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dynamicExtensionParameters !== undefined) { this._dynamicExtensionParameters.internalValue = config.dynamicExtensionParameters; }
+        if (config.environmentId !== undefined) { this._environmentId = config.environmentId; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

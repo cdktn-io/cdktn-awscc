@@ -101,11 +101,11 @@ export class CcBackupAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBackupAccessPointProps) {
-        this._accessPointInTime = config.accessPointInTime;
-        this._accessPointPolicy = config.accessPointPolicy;
-        this._name = config.name;
-        this._recoveryPointArn = config.recoveryPointArn;
-        this._tags.internalValue = config.tags;
+        if (config.accessPointInTime !== undefined) { this._accessPointInTime = config.accessPointInTime; }
+        if (config.accessPointPolicy !== undefined) { this._accessPointPolicy = config.accessPointPolicy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recoveryPointArn !== undefined) { this._recoveryPointArn = config.recoveryPointArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

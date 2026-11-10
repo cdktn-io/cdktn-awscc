@@ -113,13 +113,13 @@ export class CcQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueProps = {}) {
-        this._concurrentJobs = config.concurrentJobs;
-        this._description = config.description;
-        this._maximumConcurrentFeeds = config.maximumConcurrentFeeds;
-        this._name = config.name;
-        this._pricingPlan = config.pricingPlan;
-        this._status = config.status;
-        this._tags = config.tags;
+        if (config.concurrentJobs !== undefined) { this._concurrentJobs = config.concurrentJobs; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.maximumConcurrentFeeds !== undefined) { this._maximumConcurrentFeeds = config.maximumConcurrentFeeds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.pricingPlan !== undefined) { this._pricingPlan = config.pricingPlan; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

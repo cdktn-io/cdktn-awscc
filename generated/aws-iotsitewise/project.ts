@@ -102,11 +102,11 @@ export class CcProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectProps) {
-        this._assetIds = config.assetIds;
-        this._portalId = config.portalId;
-        this._projectDescription = config.projectDescription;
-        this._projectName = config.projectName;
-        this._tags.internalValue = config.tags;
+        if (config.assetIds !== undefined) { this._assetIds = config.assetIds; }
+        if (config.portalId !== undefined) { this._portalId = config.portalId; }
+        if (config.projectDescription !== undefined) { this._projectDescription = config.projectDescription; }
+        if (config.projectName !== undefined) { this._projectName = config.projectName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

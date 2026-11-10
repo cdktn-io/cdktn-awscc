@@ -111,12 +111,12 @@ export class CcRecommender extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRecommenderProps) {
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._recommenderConfig.internalValue = config.recommenderConfig;
-        this._recommenderName = config.recommenderName;
-        this._recommenderRecipeName = config.recommenderRecipeName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.recommenderConfig !== undefined) { this._recommenderConfig.internalValue = config.recommenderConfig; }
+        if (config.recommenderName !== undefined) { this._recommenderName = config.recommenderName; }
+        if (config.recommenderRecipeName !== undefined) { this._recommenderRecipeName = config.recommenderRecipeName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

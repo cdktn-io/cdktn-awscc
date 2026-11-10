@@ -90,9 +90,9 @@ export class CcRouteServerEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteServerEndpointProps) {
-        this._routeServerId = config.routeServerId;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        if (config.routeServerId !== undefined) { this._routeServerId = config.routeServerId; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

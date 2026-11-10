@@ -121,18 +121,18 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._appBlockArn = config.appBlockArn;
-        this._attributesToDelete = config.attributesToDelete;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._iconS3Location.internalValue = config.iconS3Location;
-        this._instanceFamilies = config.instanceFamilies;
-        this._launchParameters = config.launchParameters;
-        this._launchPath = config.launchPath;
-        this._name = config.name;
-        this._platforms = config.platforms;
-        this._tags.internalValue = config.tags;
-        this._workingDirectory = config.workingDirectory;
+        if (config.appBlockArn !== undefined) { this._appBlockArn = config.appBlockArn; }
+        if (config.attributesToDelete !== undefined) { this._attributesToDelete = config.attributesToDelete; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.iconS3Location !== undefined) { this._iconS3Location.internalValue = config.iconS3Location; }
+        if (config.instanceFamilies !== undefined) { this._instanceFamilies = config.instanceFamilies; }
+        if (config.launchParameters !== undefined) { this._launchParameters = config.launchParameters; }
+        if (config.launchPath !== undefined) { this._launchPath = config.launchPath; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platforms !== undefined) { this._platforms = config.platforms; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcAgentAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentAliasProps) {
-        this._agentAliasName = config.agentAliasName;
-        this._agentId = config.agentId;
-        this._description = config.description;
-        this._routingConfiguration.internalValue = config.routingConfiguration;
-        this._tags = config.tags;
+        if (config.agentAliasName !== undefined) { this._agentAliasName = config.agentAliasName; }
+        if (config.agentId !== undefined) { this._agentId = config.agentId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.routingConfiguration !== undefined) { this._routingConfiguration.internalValue = config.routingConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

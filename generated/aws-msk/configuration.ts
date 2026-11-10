@@ -92,11 +92,11 @@ export class CcConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationProps) {
-        this._description = config.description;
-        this._kafkaVersionsList = config.kafkaVersionsList;
-        this._latestRevision.internalValue = config.latestRevision;
-        this._name = config.name;
-        this._serverProperties = config.serverProperties;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kafkaVersionsList !== undefined) { this._kafkaVersionsList = config.kafkaVersionsList; }
+        if (config.latestRevision !== undefined) { this._latestRevision.internalValue = config.latestRevision; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serverProperties !== undefined) { this._serverProperties = config.serverProperties; }
     }
 
     /** @internal */

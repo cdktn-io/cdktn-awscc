@@ -84,8 +84,8 @@ export class CcCollection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCollectionProps) {
-        this._collectionId = config.collectionId;
-        this._tags.internalValue = config.tags;
+        if (config.collectionId !== undefined) { this._collectionId = config.collectionId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

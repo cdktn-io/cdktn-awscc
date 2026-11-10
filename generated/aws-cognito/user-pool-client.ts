@@ -166,29 +166,29 @@ export class CcUserPoolClient extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolClientProps) {
-        this._accessTokenValidity = config.accessTokenValidity;
-        this._allowedOAuthFlows = config.allowedOAuthFlows;
-        this._allowedOAuthFlowsUserPoolClient = config.allowedOAuthFlowsUserPoolClient;
-        this._allowedOAuthScopes = config.allowedOAuthScopes;
-        this._analyticsConfiguration.internalValue = config.analyticsConfiguration;
-        this._authSessionValidity = config.authSessionValidity;
-        this._callbackUrLs = config.callbackUrLs;
-        this._clientName = config.clientName;
-        this._defaultRedirectUri = config.defaultRedirectUri;
-        this._enablePropagateAdditionalUserContextData = config.enablePropagateAdditionalUserContextData;
-        this._enableTokenRevocation = config.enableTokenRevocation;
-        this._explicitAuthFlows = config.explicitAuthFlows;
-        this._generateSecret = config.generateSecret;
-        this._idTokenValidity = config.idTokenValidity;
-        this._logoutUrLs = config.logoutUrLs;
-        this._preventUserExistenceErrors = config.preventUserExistenceErrors;
-        this._readAttributes = config.readAttributes;
-        this._refreshTokenRotation.internalValue = config.refreshTokenRotation;
-        this._refreshTokenValidity = config.refreshTokenValidity;
-        this._supportedIdentityProviders = config.supportedIdentityProviders;
-        this._tokenValidityUnits.internalValue = config.tokenValidityUnits;
-        this._userPoolId = config.userPoolId;
-        this._writeAttributes = config.writeAttributes;
+        if (config.accessTokenValidity !== undefined) { this._accessTokenValidity = config.accessTokenValidity; }
+        if (config.allowedOAuthFlows !== undefined) { this._allowedOAuthFlows = config.allowedOAuthFlows; }
+        if (config.allowedOAuthFlowsUserPoolClient !== undefined) { this._allowedOAuthFlowsUserPoolClient = config.allowedOAuthFlowsUserPoolClient; }
+        if (config.allowedOAuthScopes !== undefined) { this._allowedOAuthScopes = config.allowedOAuthScopes; }
+        if (config.analyticsConfiguration !== undefined) { this._analyticsConfiguration.internalValue = config.analyticsConfiguration; }
+        if (config.authSessionValidity !== undefined) { this._authSessionValidity = config.authSessionValidity; }
+        if (config.callbackUrLs !== undefined) { this._callbackUrLs = config.callbackUrLs; }
+        if (config.clientName !== undefined) { this._clientName = config.clientName; }
+        if (config.defaultRedirectUri !== undefined) { this._defaultRedirectUri = config.defaultRedirectUri; }
+        if (config.enablePropagateAdditionalUserContextData !== undefined) { this._enablePropagateAdditionalUserContextData = config.enablePropagateAdditionalUserContextData; }
+        if (config.enableTokenRevocation !== undefined) { this._enableTokenRevocation = config.enableTokenRevocation; }
+        if (config.explicitAuthFlows !== undefined) { this._explicitAuthFlows = config.explicitAuthFlows; }
+        if (config.generateSecret !== undefined) { this._generateSecret = config.generateSecret; }
+        if (config.idTokenValidity !== undefined) { this._idTokenValidity = config.idTokenValidity; }
+        if (config.logoutUrLs !== undefined) { this._logoutUrLs = config.logoutUrLs; }
+        if (config.preventUserExistenceErrors !== undefined) { this._preventUserExistenceErrors = config.preventUserExistenceErrors; }
+        if (config.readAttributes !== undefined) { this._readAttributes = config.readAttributes; }
+        if (config.refreshTokenRotation !== undefined) { this._refreshTokenRotation.internalValue = config.refreshTokenRotation; }
+        if (config.refreshTokenValidity !== undefined) { this._refreshTokenValidity = config.refreshTokenValidity; }
+        if (config.supportedIdentityProviders !== undefined) { this._supportedIdentityProviders = config.supportedIdentityProviders; }
+        if (config.tokenValidityUnits !== undefined) { this._tokenValidityUnits.internalValue = config.tokenValidityUnits; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+        if (config.writeAttributes !== undefined) { this._writeAttributes = config.writeAttributes; }
     }
 
     /** @internal */

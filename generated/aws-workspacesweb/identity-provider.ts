@@ -92,11 +92,11 @@ export class CcIdentityProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityProviderProps) {
-        this._identityProviderDetails = config.identityProviderDetails;
-        this._identityProviderName = config.identityProviderName;
-        this._identityProviderType = config.identityProviderType;
-        this._portalArn = config.portalArn;
-        this._tags.internalValue = config.tags;
+        if (config.identityProviderDetails !== undefined) { this._identityProviderDetails = config.identityProviderDetails; }
+        if (config.identityProviderName !== undefined) { this._identityProviderName = config.identityProviderName; }
+        if (config.identityProviderType !== undefined) { this._identityProviderType = config.identityProviderType; }
+        if (config.portalArn !== undefined) { this._portalArn = config.portalArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

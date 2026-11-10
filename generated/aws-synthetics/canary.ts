@@ -201,26 +201,26 @@ export class CcCanary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCanaryProps) {
-        this._artifactConfig.internalValue = config.artifactConfig;
-        this._artifactS3Location = config.artifactS3Location;
-        this._browserConfigs.internalValue = config.browserConfigs;
-        this._code.internalValue = config.code;
-        this._deleteLambdaResourcesOnCanaryDeletion = config.deleteLambdaResourcesOnCanaryDeletion;
-        this._dryRunAndUpdate = config.dryRunAndUpdate;
-        this._executionRoleArn = config.executionRoleArn;
-        this._failureRetentionPeriod = config.failureRetentionPeriod;
-        this._name = config.name;
-        this._provisionedResourceCleanup = config.provisionedResourceCleanup;
-        this._resourcesToReplicateTags = config.resourcesToReplicateTags;
-        this._runConfig.internalValue = config.runConfig;
-        this._runtimeVersion = config.runtimeVersion;
-        this._schedule.internalValue = config.schedule;
-        this._startCanaryAfterCreation = config.startCanaryAfterCreation;
-        this._successRetentionPeriod = config.successRetentionPeriod;
-        this._tags.internalValue = config.tags;
-        this._visualReference.internalValue = config.visualReference;
-        this._visualReferences.internalValue = config.visualReferences;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.artifactConfig !== undefined) { this._artifactConfig.internalValue = config.artifactConfig; }
+        if (config.artifactS3Location !== undefined) { this._artifactS3Location = config.artifactS3Location; }
+        if (config.browserConfigs !== undefined) { this._browserConfigs.internalValue = config.browserConfigs; }
+        if (config.code !== undefined) { this._code.internalValue = config.code; }
+        if (config.deleteLambdaResourcesOnCanaryDeletion !== undefined) { this._deleteLambdaResourcesOnCanaryDeletion = config.deleteLambdaResourcesOnCanaryDeletion; }
+        if (config.dryRunAndUpdate !== undefined) { this._dryRunAndUpdate = config.dryRunAndUpdate; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.failureRetentionPeriod !== undefined) { this._failureRetentionPeriod = config.failureRetentionPeriod; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.provisionedResourceCleanup !== undefined) { this._provisionedResourceCleanup = config.provisionedResourceCleanup; }
+        if (config.resourcesToReplicateTags !== undefined) { this._resourcesToReplicateTags = config.resourcesToReplicateTags; }
+        if (config.runConfig !== undefined) { this._runConfig.internalValue = config.runConfig; }
+        if (config.runtimeVersion !== undefined) { this._runtimeVersion = config.runtimeVersion; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.startCanaryAfterCreation !== undefined) { this._startCanaryAfterCreation = config.startCanaryAfterCreation; }
+        if (config.successRetentionPeriod !== undefined) { this._successRetentionPeriod = config.successRetentionPeriod; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.visualReference !== undefined) { this._visualReference.internalValue = config.visualReference; }
+        if (config.visualReferences !== undefined) { this._visualReferences.internalValue = config.visualReferences; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

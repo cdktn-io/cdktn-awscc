@@ -167,16 +167,16 @@ export class CcFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowProps) {
-        this._description = config.description;
-        this._destinationFlowConfigList.internalValue = config.destinationFlowConfigList;
-        this._flowName = config.flowName;
-        this._flowStatus = config.flowStatus;
-        this._kmsArn = config.kmsArn;
-        this._metadataCatalogConfig.internalValue = config.metadataCatalogConfig;
-        this._sourceFlowConfig.internalValue = config.sourceFlowConfig;
-        this._tags.internalValue = config.tags;
-        this._tasks.internalValue = config.tasks;
-        this._triggerConfig.internalValue = config.triggerConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationFlowConfigList !== undefined) { this._destinationFlowConfigList.internalValue = config.destinationFlowConfigList; }
+        if (config.flowName !== undefined) { this._flowName = config.flowName; }
+        if (config.flowStatus !== undefined) { this._flowStatus = config.flowStatus; }
+        if (config.kmsArn !== undefined) { this._kmsArn = config.kmsArn; }
+        if (config.metadataCatalogConfig !== undefined) { this._metadataCatalogConfig.internalValue = config.metadataCatalogConfig; }
+        if (config.sourceFlowConfig !== undefined) { this._sourceFlowConfig.internalValue = config.sourceFlowConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tasks !== undefined) { this._tasks.internalValue = config.tasks; }
+        if (config.triggerConfig !== undefined) { this._triggerConfig.internalValue = config.triggerConfig; }
     }
 
     /** @internal */

@@ -90,9 +90,9 @@ export class CcClusterSubnetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterSubnetGroupProps) {
-        this._description = config.description;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

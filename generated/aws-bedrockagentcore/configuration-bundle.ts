@@ -122,14 +122,14 @@ export class CcConfigurationBundle extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationBundleProps) {
-        this._branchName = config.branchName;
-        this._bundleName = config.bundleName;
-        this._commitMessage = config.commitMessage;
-        this._components.internalValue = config.components;
-        this._createdBy.internalValue = config.createdBy;
-        this._description = config.description;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._tags.internalValue = config.tags;
+        if (config.branchName !== undefined) { this._branchName = config.branchName; }
+        if (config.bundleName !== undefined) { this._bundleName = config.bundleName; }
+        if (config.commitMessage !== undefined) { this._commitMessage = config.commitMessage; }
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.createdBy !== undefined) { this._createdBy.internalValue = config.createdBy; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

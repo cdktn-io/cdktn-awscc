@@ -143,17 +143,17 @@ export class CcPipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipelineProps) {
-        this._bufferOptions.internalValue = config.bufferOptions;
-        this._encryptionAtRestOptions.internalValue = config.encryptionAtRestOptions;
-        this._logPublishingOptions.internalValue = config.logPublishingOptions;
-        this._maxUnits = config.maxUnits;
-        this._minUnits = config.minUnits;
-        this._pipelineConfigurationBody = config.pipelineConfigurationBody;
-        this._pipelineName = config.pipelineName;
-        this._pipelineRoleArn = config.pipelineRoleArn;
-        this._resourcePolicy.internalValue = config.resourcePolicy;
-        this._tags.internalValue = config.tags;
-        this._vpcOptions.internalValue = config.vpcOptions;
+        if (config.bufferOptions !== undefined) { this._bufferOptions.internalValue = config.bufferOptions; }
+        if (config.encryptionAtRestOptions !== undefined) { this._encryptionAtRestOptions.internalValue = config.encryptionAtRestOptions; }
+        if (config.logPublishingOptions !== undefined) { this._logPublishingOptions.internalValue = config.logPublishingOptions; }
+        if (config.maxUnits !== undefined) { this._maxUnits = config.maxUnits; }
+        if (config.minUnits !== undefined) { this._minUnits = config.minUnits; }
+        if (config.pipelineConfigurationBody !== undefined) { this._pipelineConfigurationBody = config.pipelineConfigurationBody; }
+        if (config.pipelineName !== undefined) { this._pipelineName = config.pipelineName; }
+        if (config.pipelineRoleArn !== undefined) { this._pipelineRoleArn = config.pipelineRoleArn; }
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy.internalValue = config.resourcePolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcOptions !== undefined) { this._vpcOptions.internalValue = config.vpcOptions; }
     }
 
     /** @internal */

@@ -88,10 +88,10 @@ export class CcConfigurationManager extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationManagerProps) {
-        this._configurationDefinitions.internalValue = config.configurationDefinitions;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.configurationDefinitions !== undefined) { this._configurationDefinitions.internalValue = config.configurationDefinitions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

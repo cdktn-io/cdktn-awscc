@@ -109,12 +109,12 @@ export class CcNotification extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotificationProps) {
-        this._content.internalValue = config.content;
-        this._expiresAt = config.expiresAt;
-        this._instanceArn = config.instanceArn;
-        this._priority = config.priority;
-        this._recipients = config.recipients;
-        this._tags.internalValue = config.tags;
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.recipients !== undefined) { this._recipients = config.recipients; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

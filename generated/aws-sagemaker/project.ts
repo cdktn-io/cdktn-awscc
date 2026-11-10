@@ -112,12 +112,12 @@ export class CcProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectProps) {
-        this._projectDescription = config.projectDescription;
-        this._projectName = config.projectName;
-        this._serviceCatalogProvisionedProductDetails.internalValue = config.serviceCatalogProvisionedProductDetails;
-        this._serviceCatalogProvisioningDetails.internalValue = config.serviceCatalogProvisioningDetails;
-        this._tags.internalValue = config.tags;
-        this._templateProviderDetails.internalValue = config.templateProviderDetails;
+        if (config.projectDescription !== undefined) { this._projectDescription = config.projectDescription; }
+        if (config.projectName !== undefined) { this._projectName = config.projectName; }
+        if (config.serviceCatalogProvisionedProductDetails !== undefined) { this._serviceCatalogProvisionedProductDetails.internalValue = config.serviceCatalogProvisionedProductDetails; }
+        if (config.serviceCatalogProvisioningDetails !== undefined) { this._serviceCatalogProvisioningDetails.internalValue = config.serviceCatalogProvisioningDetails; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateProviderDetails !== undefined) { this._templateProviderDetails.internalValue = config.templateProviderDetails; }
     }
 
     /** @internal */

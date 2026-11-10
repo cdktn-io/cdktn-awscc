@@ -77,7 +77,7 @@ export class CcSnapshotBlockPublicAccess extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSnapshotBlockPublicAccessProps) {
-        this._state = config.state;
+        if (config.state !== undefined) { this._state = config.state; }
     }
 
     /** @internal */

@@ -108,12 +108,12 @@ export class CcRepositoryAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryAssociationProps) {
-        this._bucketName = config.bucketName;
-        this._connectionArn = config.connectionArn;
-        this._name = config.name;
-        this._owner = config.owner;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.owner !== undefined) { this._owner = config.owner; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

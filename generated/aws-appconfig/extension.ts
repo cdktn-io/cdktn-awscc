@@ -103,12 +103,12 @@ export class CcExtension extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExtensionProps) {
-        this._actions.internalValue = config.actions;
-        this._description = config.description;
-        this._latestVersionNumber = config.latestVersionNumber;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._tags.internalValue = config.tags;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.latestVersionNumber !== undefined) { this._latestVersionNumber = config.latestVersionNumber; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

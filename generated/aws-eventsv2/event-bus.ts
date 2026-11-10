@@ -104,11 +104,11 @@ export class CcEventBus extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventBusProps) {
-        this._description = config.description;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._name = config.name;
-        this._storageConfiguration.internalValue = config.storageConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.storageConfiguration !== undefined) { this._storageConfiguration.internalValue = config.storageConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

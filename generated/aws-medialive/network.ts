@@ -98,10 +98,10 @@ export class CcNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkProps) {
-        this._ipPools.internalValue = config.ipPools;
-        this._name = config.name;
-        this._routes.internalValue = config.routes;
-        this._tags.internalValue = config.tags;
+        if (config.ipPools !== undefined) { this._ipPools.internalValue = config.ipPools; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routes !== undefined) { this._routes.internalValue = config.routes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -163,21 +163,21 @@ export class CcDatabase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatabaseProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._backupRetention = config.backupRetention;
-        this._caCertificateIdentifier = config.caCertificateIdentifier;
-        this._masterDatabaseName = config.masterDatabaseName;
-        this._masterUserPassword = config.masterUserPassword;
-        this._masterUsername = config.masterUsername;
-        this._preferredBackupWindow = config.preferredBackupWindow;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._relationalDatabaseBlueprintId = config.relationalDatabaseBlueprintId;
-        this._relationalDatabaseBundleId = config.relationalDatabaseBundleId;
-        this._relationalDatabaseName = config.relationalDatabaseName;
-        this._relationalDatabaseParameters.internalValue = config.relationalDatabaseParameters;
-        this._rotateMasterUserPassword = config.rotateMasterUserPassword;
-        this._tags.internalValue = config.tags;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.backupRetention !== undefined) { this._backupRetention = config.backupRetention; }
+        if (config.caCertificateIdentifier !== undefined) { this._caCertificateIdentifier = config.caCertificateIdentifier; }
+        if (config.masterDatabaseName !== undefined) { this._masterDatabaseName = config.masterDatabaseName; }
+        if (config.masterUserPassword !== undefined) { this._masterUserPassword = config.masterUserPassword; }
+        if (config.masterUsername !== undefined) { this._masterUsername = config.masterUsername; }
+        if (config.preferredBackupWindow !== undefined) { this._preferredBackupWindow = config.preferredBackupWindow; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.relationalDatabaseBlueprintId !== undefined) { this._relationalDatabaseBlueprintId = config.relationalDatabaseBlueprintId; }
+        if (config.relationalDatabaseBundleId !== undefined) { this._relationalDatabaseBundleId = config.relationalDatabaseBundleId; }
+        if (config.relationalDatabaseName !== undefined) { this._relationalDatabaseName = config.relationalDatabaseName; }
+        if (config.relationalDatabaseParameters !== undefined) { this._relationalDatabaseParameters.internalValue = config.relationalDatabaseParameters; }
+        if (config.rotateMasterUserPassword !== undefined) { this._rotateMasterUserPassword = config.rotateMasterUserPassword; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

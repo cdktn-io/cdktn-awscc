@@ -83,8 +83,8 @@ export class CcApprovedOrigin extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApprovedOriginProps) {
-        this._instanceId = config.instanceId;
-        this._origin = config.origin;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.origin !== undefined) { this._origin = config.origin; }
     }
 
     /** @internal */

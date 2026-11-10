@@ -90,9 +90,9 @@ export class CcLocalGatewayRouteTableVirtualInterfaceGroupAssociation extends cd
 
     /** @internal */
     public _hydrate(config: CcLocalGatewayRouteTableVirtualInterfaceGroupAssociationProps) {
-        this._localGatewayRouteTableId = config.localGatewayRouteTableId;
-        this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
-        this._tags.internalValue = config.tags;
+        if (config.localGatewayRouteTableId !== undefined) { this._localGatewayRouteTableId = config.localGatewayRouteTableId; }
+        if (config.localGatewayVirtualInterfaceGroupId !== undefined) { this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

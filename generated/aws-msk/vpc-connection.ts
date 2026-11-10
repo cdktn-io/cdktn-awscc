@@ -101,12 +101,12 @@ export class CcVpcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcConnectionProps) {
-        this._authentication = config.authentication;
-        this._clientSubnets = config.clientSubnets;
-        this._securityGroups = config.securityGroups;
-        this._tags = config.tags;
-        this._targetClusterArn = config.targetClusterArn;
-        this._vpcId = config.vpcId;
+        if (config.authentication !== undefined) { this._authentication = config.authentication; }
+        if (config.clientSubnets !== undefined) { this._clientSubnets = config.clientSubnets; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetClusterArn !== undefined) { this._targetClusterArn = config.targetClusterArn; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

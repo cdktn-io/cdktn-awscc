@@ -127,13 +127,13 @@ export class CcScraper extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScraperProps) {
-        this._alias = config.alias;
-        this._destination.internalValue = config.destination;
-        this._roleConfiguration.internalValue = config.roleConfiguration;
-        this._scrapeConfiguration.internalValue = config.scrapeConfiguration;
-        this._scraperLoggingConfiguration.internalValue = config.scraperLoggingConfiguration;
-        this._source.internalValue = config.source;
-        this._tags.internalValue = config.tags;
+        if (config.alias !== undefined) { this._alias = config.alias; }
+        if (config.destination !== undefined) { this._destination.internalValue = config.destination; }
+        if (config.roleConfiguration !== undefined) { this._roleConfiguration.internalValue = config.roleConfiguration; }
+        if (config.scrapeConfiguration !== undefined) { this._scrapeConfiguration.internalValue = config.scrapeConfiguration; }
+        if (config.scraperLoggingConfiguration !== undefined) { this._scraperLoggingConfiguration.internalValue = config.scraperLoggingConfiguration; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

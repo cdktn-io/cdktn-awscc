@@ -83,8 +83,8 @@ export class CcGuardrailVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGuardrailVersionProps) {
-        this._description = config.description;
-        this._guardrailIdentifier = config.guardrailIdentifier;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.guardrailIdentifier !== undefined) { this._guardrailIdentifier = config.guardrailIdentifier; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcContactFlowModuleVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactFlowModuleVersionProps) {
-        this._contactFlowModuleId = config.contactFlowModuleId;
-        this._description = config.description;
+        if (config.contactFlowModuleId !== undefined) { this._contactFlowModuleId = config.contactFlowModuleId; }
+        if (config.description !== undefined) { this._description = config.description; }
     }
 
     /** @internal */

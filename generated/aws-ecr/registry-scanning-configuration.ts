@@ -85,8 +85,8 @@ export class CcRegistryScanningConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryScanningConfigurationProps) {
-        this._rules.internalValue = config.rules;
-        this._scanType = config.scanType;
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.scanType !== undefined) { this._scanType = config.scanType; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcVPNConnectionRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPNConnectionRouteProps) {
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._vpnConnectionId = config.vpnConnectionId;
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.vpnConnectionId !== undefined) { this._vpnConnectionId = config.vpnConnectionId; }
     }
 
     /** @internal */

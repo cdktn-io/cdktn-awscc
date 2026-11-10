@@ -115,13 +115,13 @@ export class CcLocationEFS extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationEFSProps) {
-        this._accessPointArn = config.accessPointArn;
-        this._ec2Config.internalValue = config.ec2Config;
-        this._efsFilesystemArn = config.efsFilesystemArn;
-        this._fileSystemAccessRoleArn = config.fileSystemAccessRoleArn;
-        this._inTransitEncryption = config.inTransitEncryption;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.accessPointArn !== undefined) { this._accessPointArn = config.accessPointArn; }
+        if (config.ec2Config !== undefined) { this._ec2Config.internalValue = config.ec2Config; }
+        if (config.efsFilesystemArn !== undefined) { this._efsFilesystemArn = config.efsFilesystemArn; }
+        if (config.fileSystemAccessRoleArn !== undefined) { this._fileSystemAccessRoleArn = config.fileSystemAccessRoleArn; }
+        if (config.inTransitEncryption !== undefined) { this._inTransitEncryption = config.inTransitEncryption; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

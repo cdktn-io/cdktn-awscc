@@ -87,8 +87,8 @@ export class CcAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPointProps) {
-        this._name = config.name;
-        this._objectLambdaConfiguration.internalValue = config.objectLambdaConfiguration;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.objectLambdaConfiguration !== undefined) { this._objectLambdaConfiguration.internalValue = config.objectLambdaConfiguration; }
     }
 
     /** @internal */

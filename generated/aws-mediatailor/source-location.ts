@@ -110,12 +110,12 @@ export class CcSourceLocation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSourceLocationProps) {
-        this._accessConfiguration.internalValue = config.accessConfiguration;
-        this._defaultSegmentDeliveryConfiguration.internalValue = config.defaultSegmentDeliveryConfiguration;
-        this._httpConfiguration.internalValue = config.httpConfiguration;
-        this._segmentDeliveryConfigurations.internalValue = config.segmentDeliveryConfigurations;
-        this._sourceLocationName = config.sourceLocationName;
-        this._tags.internalValue = config.tags;
+        if (config.accessConfiguration !== undefined) { this._accessConfiguration.internalValue = config.accessConfiguration; }
+        if (config.defaultSegmentDeliveryConfiguration !== undefined) { this._defaultSegmentDeliveryConfiguration.internalValue = config.defaultSegmentDeliveryConfiguration; }
+        if (config.httpConfiguration !== undefined) { this._httpConfiguration.internalValue = config.httpConfiguration; }
+        if (config.segmentDeliveryConfigurations !== undefined) { this._segmentDeliveryConfigurations.internalValue = config.segmentDeliveryConfigurations; }
+        if (config.sourceLocationName !== undefined) { this._sourceLocationName = config.sourceLocationName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -133,15 +133,15 @@ export class CcBrowserCustom extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBrowserCustomProps) {
-        this._browserSigning.internalValue = config.browserSigning;
-        this._certificates.internalValue = config.certificates;
-        this._description = config.description;
-        this._enterprisePolicies.internalValue = config.enterprisePolicies;
-        this._executionRoleArn = config.executionRoleArn;
-        this._name = config.name;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._recordingConfig.internalValue = config.recordingConfig;
-        this._tags = config.tags;
+        if (config.browserSigning !== undefined) { this._browserSigning.internalValue = config.browserSigning; }
+        if (config.certificates !== undefined) { this._certificates.internalValue = config.certificates; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enterprisePolicies !== undefined) { this._enterprisePolicies.internalValue = config.enterprisePolicies; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.recordingConfig !== undefined) { this._recordingConfig.internalValue = config.recordingConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

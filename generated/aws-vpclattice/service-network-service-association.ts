@@ -89,10 +89,10 @@ export class CcServiceNetworkServiceAssociation extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcServiceNetworkServiceAssociationProps = {}) {
-        this._dnsEntry.internalValue = config.dnsEntry;
-        this._serviceIdentifier = config.serviceIdentifier;
-        this._serviceNetworkIdentifier = config.serviceNetworkIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.dnsEntry !== undefined) { this._dnsEntry.internalValue = config.dnsEntry; }
+        if (config.serviceIdentifier !== undefined) { this._serviceIdentifier = config.serviceIdentifier; }
+        if (config.serviceNetworkIdentifier !== undefined) { this._serviceNetworkIdentifier = config.serviceNetworkIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

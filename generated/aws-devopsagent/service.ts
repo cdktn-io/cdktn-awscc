@@ -143,14 +143,14 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps) {
-        this._exchangeUrlPrivateConnectionName = config.exchangeUrlPrivateConnectionName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._privateConnectionName = config.privateConnectionName;
-        this._serviceDetails.internalValue = config.serviceDetails;
-        this._serviceType = config.serviceType;
-        this._tags.internalValue = config.tags;
-        this._targetUrlPrivateConnectionName = config.targetUrlPrivateConnectionName;
+        if (config.exchangeUrlPrivateConnectionName !== undefined) { this._exchangeUrlPrivateConnectionName = config.exchangeUrlPrivateConnectionName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.privateConnectionName !== undefined) { this._privateConnectionName = config.privateConnectionName; }
+        if (config.serviceDetails !== undefined) { this._serviceDetails.internalValue = config.serviceDetails; }
+        if (config.serviceType !== undefined) { this._serviceType = config.serviceType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetUrlPrivateConnectionName !== undefined) { this._targetUrlPrivateConnectionName = config.targetUrlPrivateConnectionName; }
     }
 
     /** @internal */

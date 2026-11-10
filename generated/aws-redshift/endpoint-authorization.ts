@@ -95,10 +95,10 @@ export class CcEndpointAuthorization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointAuthorizationProps) {
-        this._account = config.account;
-        this._clusterIdentifier = config.clusterIdentifier;
-        this._force = config.force;
-        this._vpcIds = config.vpcIds;
+        if (config.account !== undefined) { this._account = config.account; }
+        if (config.clusterIdentifier !== undefined) { this._clusterIdentifier = config.clusterIdentifier; }
+        if (config.force !== undefined) { this._force = config.force; }
+        if (config.vpcIds !== undefined) { this._vpcIds = config.vpcIds; }
     }
 
     /** @internal */

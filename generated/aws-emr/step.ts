@@ -109,12 +109,12 @@ export class CcStep extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStepProps) {
-        this._actionOnFailure = config.actionOnFailure;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._hadoopJarStep.internalValue = config.hadoopJarStep;
-        this._jobFlowId = config.jobFlowId;
-        this._logUri = config.logUri;
-        this._name = config.name;
+        if (config.actionOnFailure !== undefined) { this._actionOnFailure = config.actionOnFailure; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.hadoopJarStep !== undefined) { this._hadoopJarStep.internalValue = config.hadoopJarStep; }
+        if (config.jobFlowId !== undefined) { this._jobFlowId = config.jobFlowId; }
+        if (config.logUri !== undefined) { this._logUri = config.logUri; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

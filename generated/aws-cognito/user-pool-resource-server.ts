@@ -88,10 +88,10 @@ export class CcUserPoolResourceServer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolResourceServerProps) {
-        this._identifier = config.identifier;
-        this._name = config.name;
-        this._scopes.internalValue = config.scopes;
-        this._userPoolId = config.userPoolId;
+        if (config.identifier !== undefined) { this._identifier = config.identifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scopes !== undefined) { this._scopes.internalValue = config.scopes; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

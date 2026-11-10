@@ -102,11 +102,11 @@ export class CcRepositoryLink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryLinkProps) {
-        this._connectionArn = config.connectionArn;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._ownerId = config.ownerId;
-        this._repositoryName = config.repositoryName;
-        this._tags.internalValue = config.tags;
+        if (config.connectionArn !== undefined) { this._connectionArn = config.connectionArn; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.ownerId !== undefined) { this._ownerId = config.ownerId; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

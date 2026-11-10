@@ -90,9 +90,9 @@ export class CcGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayProps) {
-        this._egressCidrBlocks = config.egressCidrBlocks;
-        this._name = config.name;
-        this._networks.internalValue = config.networks;
+        if (config.egressCidrBlocks !== undefined) { this._egressCidrBlocks = config.egressCidrBlocks; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networks !== undefined) { this._networks.internalValue = config.networks; }
     }
 
     /** @internal */

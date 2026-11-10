@@ -161,19 +161,19 @@ export class CcCustomDBEngineVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomDBEngineVersionProps) {
-        this._databaseInstallationFiles = config.databaseInstallationFiles;
-        this._databaseInstallationFilesS3BucketName = config.databaseInstallationFilesS3BucketName;
-        this._databaseInstallationFilesS3Prefix = config.databaseInstallationFilesS3Prefix;
-        this._description = config.description;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._imageId = config.imageId;
-        this._kmsKeyId = config.kmsKeyId;
-        this._manifest = config.manifest;
-        this._sourceCustomDbEngineVersionIdentifier = config.sourceCustomDbEngineVersionIdentifier;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._useAwsProvidedLatestImage = config.useAwsProvidedLatestImage;
+        if (config.databaseInstallationFiles !== undefined) { this._databaseInstallationFiles = config.databaseInstallationFiles; }
+        if (config.databaseInstallationFilesS3BucketName !== undefined) { this._databaseInstallationFilesS3BucketName = config.databaseInstallationFilesS3BucketName; }
+        if (config.databaseInstallationFilesS3Prefix !== undefined) { this._databaseInstallationFilesS3Prefix = config.databaseInstallationFilesS3Prefix; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.manifest !== undefined) { this._manifest = config.manifest; }
+        if (config.sourceCustomDbEngineVersionIdentifier !== undefined) { this._sourceCustomDbEngineVersionIdentifier = config.sourceCustomDbEngineVersionIdentifier; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useAwsProvidedLatestImage !== undefined) { this._useAwsProvidedLatestImage = config.useAwsProvidedLatestImage; }
     }
 
     /** @internal */

@@ -91,9 +91,9 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcMediaPipelineKinesisVideoStreamPoolProps) {
-        this._poolName = config.poolName;
-        this._streamConfiguration.internalValue = config.streamConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.poolName !== undefined) { this._poolName = config.poolName; }
+        if (config.streamConfiguration !== undefined) { this._streamConfiguration.internalValue = config.streamConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

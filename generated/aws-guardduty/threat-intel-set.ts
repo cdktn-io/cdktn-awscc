@@ -100,13 +100,13 @@ export class CcThreatIntelSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThreatIntelSetProps) {
-        this._activate = config.activate;
-        this._detectorId = config.detectorId;
-        this._expectedBucketOwner = config.expectedBucketOwner;
-        this._format = config.format;
-        this._location = config.location;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.activate !== undefined) { this._activate = config.activate; }
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.expectedBucketOwner !== undefined) { this._expectedBucketOwner = config.expectedBucketOwner; }
+        if (config.format !== undefined) { this._format = config.format; }
+        if (config.location !== undefined) { this._location = config.location; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

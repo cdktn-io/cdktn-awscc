@@ -127,15 +127,15 @@ export class CcFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetProps) {
-        this._configuration.internalValue = config.configuration;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._farmId = config.farmId;
-        this._hostConfiguration.internalValue = config.hostConfiguration;
-        this._maxWorkerCount = config.maxWorkerCount;
-        this._minWorkerCount = config.minWorkerCount;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.hostConfiguration !== undefined) { this._hostConfiguration.internalValue = config.hostConfiguration; }
+        if (config.maxWorkerCount !== undefined) { this._maxWorkerCount = config.maxWorkerCount; }
+        if (config.minWorkerCount !== undefined) { this._minWorkerCount = config.minWorkerCount; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

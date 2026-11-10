@@ -115,13 +115,13 @@ export class CcApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppProps) {
-        this._appName = config.appName;
-        this._appType = config.appType;
-        this._domainId = config.domainId;
-        this._recoveryMode = config.recoveryMode;
-        this._resourceSpec.internalValue = config.resourceSpec;
-        this._tags.internalValue = config.tags;
-        this._userProfileName = config.userProfileName;
+        if (config.appName !== undefined) { this._appName = config.appName; }
+        if (config.appType !== undefined) { this._appType = config.appType; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.recoveryMode !== undefined) { this._recoveryMode = config.recoveryMode; }
+        if (config.resourceSpec !== undefined) { this._resourceSpec.internalValue = config.resourceSpec; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userProfileName !== undefined) { this._userProfileName = config.userProfileName; }
     }
 
     /** @internal */

@@ -123,14 +123,14 @@ export class CcTestCase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTestCaseProps) {
-        this._content = config.content;
-        this._description = config.description;
-        this._entryPoint.internalValue = config.entryPoint;
-        this._initializationData = config.initializationData;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.entryPoint !== undefined) { this._entryPoint.internalValue = config.entryPoint; }
+        if (config.initializationData !== undefined) { this._initializationData = config.initializationData; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

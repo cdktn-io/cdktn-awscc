@@ -112,12 +112,12 @@ export class CcRecordingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRecordingConfigurationProps) {
-        this._destinationConfiguration.internalValue = config.destinationConfiguration;
-        this._name = config.name;
-        this._recordingReconnectWindowSeconds = config.recordingReconnectWindowSeconds;
-        this._renditionConfiguration.internalValue = config.renditionConfiguration;
-        this._tags.internalValue = config.tags;
-        this._thumbnailConfiguration.internalValue = config.thumbnailConfiguration;
+        if (config.destinationConfiguration !== undefined) { this._destinationConfiguration.internalValue = config.destinationConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recordingReconnectWindowSeconds !== undefined) { this._recordingReconnectWindowSeconds = config.recordingReconnectWindowSeconds; }
+        if (config.renditionConfiguration !== undefined) { this._renditionConfiguration.internalValue = config.renditionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thumbnailConfiguration !== undefined) { this._thumbnailConfiguration.internalValue = config.thumbnailConfiguration; }
     }
 
     /** @internal */

@@ -117,17 +117,17 @@ export class CcOAuthClientApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOAuthClientApplicationProps) {
-        this._clientId = config.clientId;
-        this._clientSecret = config.clientSecret;
-        this._dataSourceType = config.dataSourceType;
-        this._identityProviderVpcConnectionProperties.internalValue = config.identityProviderVpcConnectionProperties;
-        this._name = config.name;
-        this._oAuthAuthorizationEndpointUrl = config.oAuthAuthorizationEndpointUrl;
-        this._oAuthClientApplicationId = config.oAuthClientApplicationId;
-        this._oAuthClientAuthenticationType = config.oAuthClientAuthenticationType;
-        this._oAuthScopes = config.oAuthScopes;
-        this._oAuthTokenEndpointUrl = config.oAuthTokenEndpointUrl;
-        this._tags.internalValue = config.tags;
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.clientSecret !== undefined) { this._clientSecret = config.clientSecret; }
+        if (config.dataSourceType !== undefined) { this._dataSourceType = config.dataSourceType; }
+        if (config.identityProviderVpcConnectionProperties !== undefined) { this._identityProviderVpcConnectionProperties.internalValue = config.identityProviderVpcConnectionProperties; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.oAuthAuthorizationEndpointUrl !== undefined) { this._oAuthAuthorizationEndpointUrl = config.oAuthAuthorizationEndpointUrl; }
+        if (config.oAuthClientApplicationId !== undefined) { this._oAuthClientApplicationId = config.oAuthClientApplicationId; }
+        if (config.oAuthClientAuthenticationType !== undefined) { this._oAuthClientAuthenticationType = config.oAuthClientAuthenticationType; }
+        if (config.oAuthScopes !== undefined) { this._oAuthScopes = config.oAuthScopes; }
+        if (config.oAuthTokenEndpointUrl !== undefined) { this._oAuthTokenEndpointUrl = config.oAuthTokenEndpointUrl; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

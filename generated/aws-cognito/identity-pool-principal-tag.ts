@@ -87,10 +87,10 @@ export class CcIdentityPoolPrincipalTag extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityPoolPrincipalTagProps) {
-        this._identityPoolId = config.identityPoolId;
-        this._identityProviderName = config.identityProviderName;
-        this._principalTags = config.principalTags;
-        this._useDefaults = config.useDefaults;
+        if (config.identityPoolId !== undefined) { this._identityPoolId = config.identityPoolId; }
+        if (config.identityProviderName !== undefined) { this._identityProviderName = config.identityProviderName; }
+        if (config.principalTags !== undefined) { this._principalTags = config.principalTags; }
+        if (config.useDefaults !== undefined) { this._useDefaults = config.useDefaults; }
     }
 
     /** @internal */

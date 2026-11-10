@@ -99,11 +99,11 @@ export class CcPreset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPresetProps) {
-        this._category = config.category;
-        this._description = config.description;
-        this._name = config.name;
-        this._settingsJson = config.settingsJson;
-        this._tags = config.tags;
+        if (config.category !== undefined) { this._category = config.category; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.settingsJson !== undefined) { this._settingsJson = config.settingsJson; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

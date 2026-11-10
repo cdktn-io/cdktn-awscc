@@ -83,8 +83,8 @@ export class CcClusterPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterPolicyProps) {
-        this._clusterArn = config.clusterArn;
-        this._policy = config.policy;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
     }
 
     /** @internal */

@@ -81,7 +81,7 @@ export class CcOriginRequestPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOriginRequestPolicyProps) {
-        this._originRequestPolicyConfig.internalValue = config.originRequestPolicyConfig;
+        if (config.originRequestPolicyConfig !== undefined) { this._originRequestPolicyConfig.internalValue = config.originRequestPolicyConfig; }
     }
 
     /** @internal */

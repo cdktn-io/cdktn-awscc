@@ -95,10 +95,10 @@ export class CcIPAMScope extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMScopeProps) {
-        this._description = config.description;
-        this._externalAuthorityConfiguration.internalValue = config.externalAuthorityConfiguration;
-        this._ipamId = config.ipamId;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.externalAuthorityConfiguration !== undefined) { this._externalAuthorityConfiguration.internalValue = config.externalAuthorityConfiguration; }
+        if (config.ipamId !== undefined) { this._ipamId = config.ipamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

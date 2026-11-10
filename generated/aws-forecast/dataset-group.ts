@@ -96,10 +96,10 @@ export class CcDatasetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatasetGroupProps) {
-        this._datasetArns = config.datasetArns;
-        this._datasetGroupName = config.datasetGroupName;
-        this._domain = config.domain;
-        this._tags.internalValue = config.tags;
+        if (config.datasetArns !== undefined) { this._datasetArns = config.datasetArns; }
+        if (config.datasetGroupName !== undefined) { this._datasetGroupName = config.datasetGroupName; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

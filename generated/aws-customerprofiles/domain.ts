@@ -102,11 +102,11 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps) {
-        this._deadLetterQueueUrl = config.deadLetterQueueUrl;
-        this._defaultEncryptionKey = config.defaultEncryptionKey;
-        this._defaultExpirationDays = config.defaultExpirationDays;
-        this._domainName = config.domainName;
-        this._tags.internalValue = config.tags;
+        if (config.deadLetterQueueUrl !== undefined) { this._deadLetterQueueUrl = config.deadLetterQueueUrl; }
+        if (config.defaultEncryptionKey !== undefined) { this._defaultEncryptionKey = config.defaultEncryptionKey; }
+        if (config.defaultExpirationDays !== undefined) { this._defaultExpirationDays = config.defaultExpirationDays; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

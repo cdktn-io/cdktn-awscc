@@ -90,10 +90,10 @@ export class CcCertificateProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProviderProps) {
-        this._accountDefaultForOperations = config.accountDefaultForOperations;
-        this._certificateProviderName = config.certificateProviderName;
-        this._lambdaFunctionArn = config.lambdaFunctionArn;
-        this._tags.internalValue = config.tags;
+        if (config.accountDefaultForOperations !== undefined) { this._accountDefaultForOperations = config.accountDefaultForOperations; }
+        if (config.certificateProviderName !== undefined) { this._certificateProviderName = config.certificateProviderName; }
+        if (config.lambdaFunctionArn !== undefined) { this._lambdaFunctionArn = config.lambdaFunctionArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

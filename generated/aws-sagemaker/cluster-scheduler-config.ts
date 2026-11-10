@@ -104,11 +104,11 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterSchedulerConfigProps) {
-        this._clusterArn = config.clusterArn;
-        this._description = config.description;
-        this._name = config.name;
-        this._schedulerConfig.internalValue = config.schedulerConfig;
-        this._tags.internalValue = config.tags;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schedulerConfig !== undefined) { this._schedulerConfig.internalValue = config.schedulerConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

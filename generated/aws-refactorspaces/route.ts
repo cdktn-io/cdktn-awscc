@@ -104,13 +104,13 @@ export class CcRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteProps) {
-        this._applicationIdentifier = config.applicationIdentifier;
-        this._defaultRoute.internalValue = config.defaultRoute;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._routeType = config.routeType;
-        this._serviceIdentifier = config.serviceIdentifier;
-        this._tags.internalValue = config.tags;
-        this._uriPathRoute.internalValue = config.uriPathRoute;
+        if (config.applicationIdentifier !== undefined) { this._applicationIdentifier = config.applicationIdentifier; }
+        if (config.defaultRoute !== undefined) { this._defaultRoute.internalValue = config.defaultRoute; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.routeType !== undefined) { this._routeType = config.routeType; }
+        if (config.serviceIdentifier !== undefined) { this._serviceIdentifier = config.serviceIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uriPathRoute !== undefined) { this._uriPathRoute.internalValue = config.uriPathRoute; }
     }
 
     /** @internal */

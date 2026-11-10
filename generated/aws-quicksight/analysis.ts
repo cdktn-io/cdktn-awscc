@@ -136,15 +136,15 @@ export class CcAnalysis extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnalysisProps) {
-        this._analysisId = config.analysisId;
-        this._awsAccountId = config.awsAccountId;
-        this._errors.internalValue = config.errors;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._permissions.internalValue = config.permissions;
-        this._sourceEntity.internalValue = config.sourceEntity;
-        this._tags.internalValue = config.tags;
-        this._themeArn = config.themeArn;
+        if (config.analysisId !== undefined) { this._analysisId = config.analysisId; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.errors !== undefined) { this._errors.internalValue = config.errors; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.sourceEntity !== undefined) { this._sourceEntity.internalValue = config.sourceEntity; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.themeArn !== undefined) { this._themeArn = config.themeArn; }
     }
 
     /** @internal */

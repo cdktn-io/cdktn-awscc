@@ -104,11 +104,11 @@ export class CcProfilingGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfilingGroupProps) {
-        this._agentPermissions.internalValue = config.agentPermissions;
-        this._anomalyDetectionNotificationConfiguration.internalValue = config.anomalyDetectionNotificationConfiguration;
-        this._computePlatform = config.computePlatform;
-        this._profilingGroupName = config.profilingGroupName;
-        this._tags.internalValue = config.tags;
+        if (config.agentPermissions !== undefined) { this._agentPermissions.internalValue = config.agentPermissions; }
+        if (config.anomalyDetectionNotificationConfiguration !== undefined) { this._anomalyDetectionNotificationConfiguration.internalValue = config.anomalyDetectionNotificationConfiguration; }
+        if (config.computePlatform !== undefined) { this._computePlatform = config.computePlatform; }
+        if (config.profilingGroupName !== undefined) { this._profilingGroupName = config.profilingGroupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

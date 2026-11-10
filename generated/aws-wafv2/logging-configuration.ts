@@ -102,10 +102,10 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoggingConfigurationProps) {
-        this._logDestinationConfigs = config.logDestinationConfigs;
-        this._loggingFilter.internalValue = config.loggingFilter;
-        this._redactedFields.internalValue = config.redactedFields;
-        this._resourceArn = config.resourceArn;
+        if (config.logDestinationConfigs !== undefined) { this._logDestinationConfigs = config.logDestinationConfigs; }
+        if (config.loggingFilter !== undefined) { this._loggingFilter.internalValue = config.loggingFilter; }
+        if (config.redactedFields !== undefined) { this._redactedFields.internalValue = config.redactedFields; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
     }
 
     /** @internal */

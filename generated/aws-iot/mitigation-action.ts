@@ -100,10 +100,10 @@ export class CcMitigationAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMitigationActionProps) {
-        this._actionName = config.actionName;
-        this._actionParams.internalValue = config.actionParams;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.actionName !== undefined) { this._actionName = config.actionName; }
+        if (config.actionParams !== undefined) { this._actionParams.internalValue = config.actionParams; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

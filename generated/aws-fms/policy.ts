@@ -149,21 +149,21 @@ export class CcPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyProps) {
-        this._deleteAllPolicyResources = config.deleteAllPolicyResources;
-        this._excludeMap.internalValue = config.excludeMap;
-        this._excludeResourceTags = config.excludeResourceTags;
-        this._includeMap.internalValue = config.includeMap;
-        this._policyDescription = config.policyDescription;
-        this._policyName = config.policyName;
-        this._remediationEnabled = config.remediationEnabled;
-        this._resourceSetIds = config.resourceSetIds;
-        this._resourceTagLogicalOperator = config.resourceTagLogicalOperator;
-        this._resourceTags.internalValue = config.resourceTags;
-        this._resourceType = config.resourceType;
-        this._resourceTypeList = config.resourceTypeList;
-        this._resourcesCleanUp = config.resourcesCleanUp;
-        this._securityServicePolicyData.internalValue = config.securityServicePolicyData;
-        this._tags.internalValue = config.tags;
+        if (config.deleteAllPolicyResources !== undefined) { this._deleteAllPolicyResources = config.deleteAllPolicyResources; }
+        if (config.excludeMap !== undefined) { this._excludeMap.internalValue = config.excludeMap; }
+        if (config.excludeResourceTags !== undefined) { this._excludeResourceTags = config.excludeResourceTags; }
+        if (config.includeMap !== undefined) { this._includeMap.internalValue = config.includeMap; }
+        if (config.policyDescription !== undefined) { this._policyDescription = config.policyDescription; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.remediationEnabled !== undefined) { this._remediationEnabled = config.remediationEnabled; }
+        if (config.resourceSetIds !== undefined) { this._resourceSetIds = config.resourceSetIds; }
+        if (config.resourceTagLogicalOperator !== undefined) { this._resourceTagLogicalOperator = config.resourceTagLogicalOperator; }
+        if (config.resourceTags !== undefined) { this._resourceTags.internalValue = config.resourceTags; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.resourceTypeList !== undefined) { this._resourceTypeList = config.resourceTypeList; }
+        if (config.resourcesCleanUp !== undefined) { this._resourcesCleanUp = config.resourcesCleanUp; }
+        if (config.securityServicePolicyData !== undefined) { this._securityServicePolicyData.internalValue = config.securityServicePolicyData; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

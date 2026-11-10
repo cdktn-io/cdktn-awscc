@@ -174,23 +174,23 @@ export class CcOdbNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOdbNetworkProps = {}) {
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._backupSubnetCidr = config.backupSubnetCidr;
-        this._clientSubnetCidr = config.clientSubnetCidr;
-        this._crossRegionS3RestoreSources = config.crossRegionS3RestoreSources;
-        this._customDomainName = config.customDomainName;
-        this._defaultDnsPrefix = config.defaultDnsPrefix;
-        this._deleteAssociatedResources = config.deleteAssociatedResources;
-        this._displayName = config.displayName;
-        this._kmsAccess = config.kmsAccess;
-        this._kmsPolicyDocument = config.kmsPolicyDocument;
-        this._s3Access = config.s3Access;
-        this._s3PolicyDocument = config.s3PolicyDocument;
-        this._stsAccess = config.stsAccess;
-        this._stsPolicyDocument = config.stsPolicyDocument;
-        this._tags.internalValue = config.tags;
-        this._zeroEtlAccess = config.zeroEtlAccess;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.backupSubnetCidr !== undefined) { this._backupSubnetCidr = config.backupSubnetCidr; }
+        if (config.clientSubnetCidr !== undefined) { this._clientSubnetCidr = config.clientSubnetCidr; }
+        if (config.crossRegionS3RestoreSources !== undefined) { this._crossRegionS3RestoreSources = config.crossRegionS3RestoreSources; }
+        if (config.customDomainName !== undefined) { this._customDomainName = config.customDomainName; }
+        if (config.defaultDnsPrefix !== undefined) { this._defaultDnsPrefix = config.defaultDnsPrefix; }
+        if (config.deleteAssociatedResources !== undefined) { this._deleteAssociatedResources = config.deleteAssociatedResources; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.kmsAccess !== undefined) { this._kmsAccess = config.kmsAccess; }
+        if (config.kmsPolicyDocument !== undefined) { this._kmsPolicyDocument = config.kmsPolicyDocument; }
+        if (config.s3Access !== undefined) { this._s3Access = config.s3Access; }
+        if (config.s3PolicyDocument !== undefined) { this._s3PolicyDocument = config.s3PolicyDocument; }
+        if (config.stsAccess !== undefined) { this._stsAccess = config.stsAccess; }
+        if (config.stsPolicyDocument !== undefined) { this._stsPolicyDocument = config.stsPolicyDocument; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.zeroEtlAccess !== undefined) { this._zeroEtlAccess = config.zeroEtlAccess; }
     }
 
     /** @internal */

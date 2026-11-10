@@ -121,14 +121,14 @@ export class CcDetector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDetectorProps) {
-        this._associatedModels.internalValue = config.associatedModels;
-        this._description = config.description;
-        this._detectorId = config.detectorId;
-        this._detectorVersionStatus = config.detectorVersionStatus;
-        this._eventType.internalValue = config.eventType;
-        this._ruleExecutionMode = config.ruleExecutionMode;
-        this._rules.internalValue = config.rules;
-        this._tags.internalValue = config.tags;
+        if (config.associatedModels !== undefined) { this._associatedModels.internalValue = config.associatedModels; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.detectorVersionStatus !== undefined) { this._detectorVersionStatus = config.detectorVersionStatus; }
+        if (config.eventType !== undefined) { this._eventType.internalValue = config.eventType; }
+        if (config.ruleExecutionMode !== undefined) { this._ruleExecutionMode = config.ruleExecutionMode; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

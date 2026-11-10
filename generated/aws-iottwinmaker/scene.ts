@@ -113,13 +113,13 @@ export class CcScene extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSceneProps) {
-        this._capabilities = config.capabilities;
-        this._contentLocation = config.contentLocation;
-        this._description = config.description;
-        this._sceneId = config.sceneId;
-        this._sceneMetadata = config.sceneMetadata;
-        this._tags = config.tags;
-        this._workspaceId = config.workspaceId;
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.contentLocation !== undefined) { this._contentLocation = config.contentLocation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.sceneId !== undefined) { this._sceneId = config.sceneId; }
+        if (config.sceneMetadata !== undefined) { this._sceneMetadata = config.sceneMetadata; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workspaceId !== undefined) { this._workspaceId = config.workspaceId; }
     }
 
     /** @internal */

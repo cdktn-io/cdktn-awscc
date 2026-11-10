@@ -101,13 +101,13 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps) {
-        this._appId = config.appId;
-        this._autoSubDomainCreationPatterns = config.autoSubDomainCreationPatterns;
-        this._autoSubDomainIamRole = config.autoSubDomainIamRole;
-        this._certificateSettings.internalValue = config.certificateSettings;
-        this._domainName = config.domainName;
-        this._enableAutoSubDomain = config.enableAutoSubDomain;
-        this._subDomainSettings.internalValue = config.subDomainSettings;
+        if (config.appId !== undefined) { this._appId = config.appId; }
+        if (config.autoSubDomainCreationPatterns !== undefined) { this._autoSubDomainCreationPatterns = config.autoSubDomainCreationPatterns; }
+        if (config.autoSubDomainIamRole !== undefined) { this._autoSubDomainIamRole = config.autoSubDomainIamRole; }
+        if (config.certificateSettings !== undefined) { this._certificateSettings.internalValue = config.certificateSettings; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.enableAutoSubDomain !== undefined) { this._enableAutoSubDomain = config.enableAutoSubDomain; }
+        if (config.subDomainSettings !== undefined) { this._subDomainSettings.internalValue = config.subDomainSettings; }
     }
 
     /** @internal */

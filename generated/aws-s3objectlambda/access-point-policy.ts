@@ -83,8 +83,8 @@ export class CcAccessPointPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPointPolicyProps) {
-        this._objectLambdaAccessPoint = config.objectLambdaAccessPoint;
-        this._policyDocument = config.policyDocument;
+        if (config.objectLambdaAccessPoint !== undefined) { this._objectLambdaAccessPoint = config.objectLambdaAccessPoint; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
     }
 
     /** @internal */

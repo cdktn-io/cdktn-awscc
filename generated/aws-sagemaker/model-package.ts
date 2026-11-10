@@ -258,32 +258,32 @@ export class CcModelPackage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelPackageProps = {}) {
-        this._additionalInferenceSpecifications.internalValue = config.additionalInferenceSpecifications;
-        this._additionalInferenceSpecificationsToAdd.internalValue = config.additionalInferenceSpecificationsToAdd;
-        this._approvalDescription = config.approvalDescription;
-        this._certifyForMarketplace = config.certifyForMarketplace;
-        this._clientToken = config.clientToken;
-        this._customerMetadataProperties = config.customerMetadataProperties;
-        this._domain = config.domain;
-        this._driftCheckBaselines.internalValue = config.driftCheckBaselines;
-        this._inferenceSpecification.internalValue = config.inferenceSpecification;
-        this._metadataProperties.internalValue = config.metadataProperties;
-        this._modelApprovalStatus = config.modelApprovalStatus;
-        this._modelCard.internalValue = config.modelCard;
-        this._modelMetrics.internalValue = config.modelMetrics;
-        this._modelPackageDescription = config.modelPackageDescription;
-        this._modelPackageGroupName = config.modelPackageGroupName;
-        this._modelPackageName = config.modelPackageName;
-        this._modelPackageStatusDetails.internalValue = config.modelPackageStatusDetails;
-        this._modelPackageVersion = config.modelPackageVersion;
-        this._samplePayloadUrl = config.samplePayloadUrl;
-        this._securityConfig.internalValue = config.securityConfig;
-        this._skipModelValidation = config.skipModelValidation;
-        this._sourceAlgorithmSpecification.internalValue = config.sourceAlgorithmSpecification;
-        this._sourceUri = config.sourceUri;
-        this._tags.internalValue = config.tags;
-        this._task = config.task;
-        this._validationSpecification.internalValue = config.validationSpecification;
+        if (config.additionalInferenceSpecifications !== undefined) { this._additionalInferenceSpecifications.internalValue = config.additionalInferenceSpecifications; }
+        if (config.additionalInferenceSpecificationsToAdd !== undefined) { this._additionalInferenceSpecificationsToAdd.internalValue = config.additionalInferenceSpecificationsToAdd; }
+        if (config.approvalDescription !== undefined) { this._approvalDescription = config.approvalDescription; }
+        if (config.certifyForMarketplace !== undefined) { this._certifyForMarketplace = config.certifyForMarketplace; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.customerMetadataProperties !== undefined) { this._customerMetadataProperties = config.customerMetadataProperties; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.driftCheckBaselines !== undefined) { this._driftCheckBaselines.internalValue = config.driftCheckBaselines; }
+        if (config.inferenceSpecification !== undefined) { this._inferenceSpecification.internalValue = config.inferenceSpecification; }
+        if (config.metadataProperties !== undefined) { this._metadataProperties.internalValue = config.metadataProperties; }
+        if (config.modelApprovalStatus !== undefined) { this._modelApprovalStatus = config.modelApprovalStatus; }
+        if (config.modelCard !== undefined) { this._modelCard.internalValue = config.modelCard; }
+        if (config.modelMetrics !== undefined) { this._modelMetrics.internalValue = config.modelMetrics; }
+        if (config.modelPackageDescription !== undefined) { this._modelPackageDescription = config.modelPackageDescription; }
+        if (config.modelPackageGroupName !== undefined) { this._modelPackageGroupName = config.modelPackageGroupName; }
+        if (config.modelPackageName !== undefined) { this._modelPackageName = config.modelPackageName; }
+        if (config.modelPackageStatusDetails !== undefined) { this._modelPackageStatusDetails.internalValue = config.modelPackageStatusDetails; }
+        if (config.modelPackageVersion !== undefined) { this._modelPackageVersion = config.modelPackageVersion; }
+        if (config.samplePayloadUrl !== undefined) { this._samplePayloadUrl = config.samplePayloadUrl; }
+        if (config.securityConfig !== undefined) { this._securityConfig.internalValue = config.securityConfig; }
+        if (config.skipModelValidation !== undefined) { this._skipModelValidation = config.skipModelValidation; }
+        if (config.sourceAlgorithmSpecification !== undefined) { this._sourceAlgorithmSpecification.internalValue = config.sourceAlgorithmSpecification; }
+        if (config.sourceUri !== undefined) { this._sourceUri = config.sourceUri; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.task !== undefined) { this._task = config.task; }
+        if (config.validationSpecification !== undefined) { this._validationSpecification.internalValue = config.validationSpecification; }
     }
 
     /** @internal */

@@ -115,13 +115,13 @@ export class CcLink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLinkProps) {
-        this._bandwidth.internalValue = config.bandwidth;
-        this._description = config.description;
-        this._globalNetworkId = config.globalNetworkId;
-        this._providerName = config.providerName;
-        this._siteId = config.siteId;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.bandwidth !== undefined) { this._bandwidth.internalValue = config.bandwidth; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.siteId !== undefined) { this._siteId = config.siteId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

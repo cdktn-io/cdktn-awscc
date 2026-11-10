@@ -96,10 +96,10 @@ export class CcVPCBlockPublicAccessExclusion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCBlockPublicAccessExclusionProps) {
-        this._internetGatewayExclusionMode = config.internetGatewayExclusionMode;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.internetGatewayExclusionMode !== undefined) { this._internetGatewayExclusionMode = config.internetGatewayExclusionMode; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

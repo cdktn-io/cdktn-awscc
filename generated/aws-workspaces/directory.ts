@@ -199,25 +199,25 @@ export class CcDirectory extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectoryProps = {}) {
-        this._activeDirectoryConfig.internalValue = config.activeDirectoryConfig;
-        this._certificateBasedAuthProperties.internalValue = config.certificateBasedAuthProperties;
-        this._enableSelfService = config.enableSelfService;
-        this._endpointEncryptionMode = config.endpointEncryptionMode;
-        this._idcInstanceArn = config.idcInstanceArn;
-        this._ipGroupIds = config.ipGroupIds;
-        this._microsoftEntraConfig.internalValue = config.microsoftEntraConfig;
-        this._samlProperties.internalValue = config.samlProperties;
-        this._selfservicePermissions.internalValue = config.selfservicePermissions;
-        this._streamingProperties.internalValue = config.streamingProperties;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._tenancy = config.tenancy;
-        this._userIdentityType = config.userIdentityType;
-        this._workspaceAccessProperties.internalValue = config.workspaceAccessProperties;
-        this._workspaceCreationProperties.internalValue = config.workspaceCreationProperties;
-        this._workspaceDirectoryDescription = config.workspaceDirectoryDescription;
-        this._workspaceDirectoryName = config.workspaceDirectoryName;
-        this._workspaceType = config.workspaceType;
+        if (config.activeDirectoryConfig !== undefined) { this._activeDirectoryConfig.internalValue = config.activeDirectoryConfig; }
+        if (config.certificateBasedAuthProperties !== undefined) { this._certificateBasedAuthProperties.internalValue = config.certificateBasedAuthProperties; }
+        if (config.enableSelfService !== undefined) { this._enableSelfService = config.enableSelfService; }
+        if (config.endpointEncryptionMode !== undefined) { this._endpointEncryptionMode = config.endpointEncryptionMode; }
+        if (config.idcInstanceArn !== undefined) { this._idcInstanceArn = config.idcInstanceArn; }
+        if (config.ipGroupIds !== undefined) { this._ipGroupIds = config.ipGroupIds; }
+        if (config.microsoftEntraConfig !== undefined) { this._microsoftEntraConfig.internalValue = config.microsoftEntraConfig; }
+        if (config.samlProperties !== undefined) { this._samlProperties.internalValue = config.samlProperties; }
+        if (config.selfservicePermissions !== undefined) { this._selfservicePermissions.internalValue = config.selfservicePermissions; }
+        if (config.streamingProperties !== undefined) { this._streamingProperties.internalValue = config.streamingProperties; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tenancy !== undefined) { this._tenancy = config.tenancy; }
+        if (config.userIdentityType !== undefined) { this._userIdentityType = config.userIdentityType; }
+        if (config.workspaceAccessProperties !== undefined) { this._workspaceAccessProperties.internalValue = config.workspaceAccessProperties; }
+        if (config.workspaceCreationProperties !== undefined) { this._workspaceCreationProperties.internalValue = config.workspaceCreationProperties; }
+        if (config.workspaceDirectoryDescription !== undefined) { this._workspaceDirectoryDescription = config.workspaceDirectoryDescription; }
+        if (config.workspaceDirectoryName !== undefined) { this._workspaceDirectoryName = config.workspaceDirectoryName; }
+        if (config.workspaceType !== undefined) { this._workspaceType = config.workspaceType; }
     }
 
     /** @internal */

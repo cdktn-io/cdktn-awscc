@@ -90,10 +90,10 @@ export class CcStoredQuery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStoredQueryProps) {
-        this._queryDescription = config.queryDescription;
-        this._queryExpression = config.queryExpression;
-        this._queryName = config.queryName;
-        this._tags.internalValue = config.tags;
+        if (config.queryDescription !== undefined) { this._queryDescription = config.queryDescription; }
+        if (config.queryExpression !== undefined) { this._queryExpression = config.queryExpression; }
+        if (config.queryName !== undefined) { this._queryName = config.queryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -140,17 +140,17 @@ export class CcCloudExadataInfrastructure extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudExadataInfrastructureProps = {}) {
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._computeCount = config.computeCount;
-        this._customerContactsToSendToOci.internalValue = config.customerContactsToSendToOci;
-        this._databaseServerType = config.databaseServerType;
-        this._displayName = config.displayName;
-        this._maintenanceWindow.internalValue = config.maintenanceWindow;
-        this._shape = config.shape;
-        this._storageCount = config.storageCount;
-        this._storageServerType = config.storageServerType;
-        this._tags.internalValue = config.tags;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.computeCount !== undefined) { this._computeCount = config.computeCount; }
+        if (config.customerContactsToSendToOci !== undefined) { this._customerContactsToSendToOci.internalValue = config.customerContactsToSendToOci; }
+        if (config.databaseServerType !== undefined) { this._databaseServerType = config.databaseServerType; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.maintenanceWindow !== undefined) { this._maintenanceWindow.internalValue = config.maintenanceWindow; }
+        if (config.shape !== undefined) { this._shape = config.shape; }
+        if (config.storageCount !== undefined) { this._storageCount = config.storageCount; }
+        if (config.storageServerType !== undefined) { this._storageServerType = config.storageServerType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

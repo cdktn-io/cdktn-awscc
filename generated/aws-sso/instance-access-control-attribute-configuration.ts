@@ -90,9 +90,9 @@ export class CcInstanceAccessControlAttributeConfiguration extends cdktn.Terrafo
 
     /** @internal */
     public _hydrate(config: CcInstanceAccessControlAttributeConfigurationProps) {
-        this._accessControlAttributes.internalValue = config.accessControlAttributes;
-        this._instanceAccessControlAttributeConfiguration.internalValue = config.instanceAccessControlAttributeConfiguration;
-        this._instanceArn = config.instanceArn;
+        if (config.accessControlAttributes !== undefined) { this._accessControlAttributes.internalValue = config.accessControlAttributes; }
+        if (config.instanceAccessControlAttributeConfiguration !== undefined) { this._instanceAccessControlAttributeConfiguration.internalValue = config.instanceAccessControlAttributeConfiguration; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
     }
 
     /** @internal */

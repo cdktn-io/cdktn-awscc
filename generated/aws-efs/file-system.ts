@@ -170,19 +170,19 @@ export class CcFileSystem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFileSystemProps = {}) {
-        this._availabilityZoneName = config.availabilityZoneName;
-        this._backupPolicy.internalValue = config.backupPolicy;
-        this._bypassPolicyLockoutSafetyCheck = config.bypassPolicyLockoutSafetyCheck;
-        this._encrypted = config.encrypted;
-        this._fileSystemPolicy = config.fileSystemPolicy;
-        this._fileSystemProtection.internalValue = config.fileSystemProtection;
-        this._fileSystemTags.internalValue = config.fileSystemTags;
-        this._kmsKeyId = config.kmsKeyId;
-        this._lifecyclePolicies.internalValue = config.lifecyclePolicies;
-        this._performanceMode = config.performanceMode;
-        this._provisionedThroughputInMibps = config.provisionedThroughputInMibps;
-        this._replicationConfiguration.internalValue = config.replicationConfiguration;
-        this._throughputMode = config.throughputMode;
+        if (config.availabilityZoneName !== undefined) { this._availabilityZoneName = config.availabilityZoneName; }
+        if (config.backupPolicy !== undefined) { this._backupPolicy.internalValue = config.backupPolicy; }
+        if (config.bypassPolicyLockoutSafetyCheck !== undefined) { this._bypassPolicyLockoutSafetyCheck = config.bypassPolicyLockoutSafetyCheck; }
+        if (config.encrypted !== undefined) { this._encrypted = config.encrypted; }
+        if (config.fileSystemPolicy !== undefined) { this._fileSystemPolicy = config.fileSystemPolicy; }
+        if (config.fileSystemProtection !== undefined) { this._fileSystemProtection.internalValue = config.fileSystemProtection; }
+        if (config.fileSystemTags !== undefined) { this._fileSystemTags.internalValue = config.fileSystemTags; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.lifecyclePolicies !== undefined) { this._lifecyclePolicies.internalValue = config.lifecyclePolicies; }
+        if (config.performanceMode !== undefined) { this._performanceMode = config.performanceMode; }
+        if (config.provisionedThroughputInMibps !== undefined) { this._provisionedThroughputInMibps = config.provisionedThroughputInMibps; }
+        if (config.replicationConfiguration !== undefined) { this._replicationConfiguration.internalValue = config.replicationConfiguration; }
+        if (config.throughputMode !== undefined) { this._throughputMode = config.throughputMode; }
     }
 
     /** @internal */

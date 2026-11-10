@@ -95,10 +95,10 @@ export class CcSchemaMapping extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchemaMappingProps) {
-        this._description = config.description;
-        this._mappedInputFields.internalValue = config.mappedInputFields;
-        this._schemaName = config.schemaName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.mappedInputFields !== undefined) { this._mappedInputFields.internalValue = config.mappedInputFields; }
+        if (config.schemaName !== undefined) { this._schemaName = config.schemaName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

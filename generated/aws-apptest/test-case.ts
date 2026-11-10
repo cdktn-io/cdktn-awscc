@@ -108,10 +108,10 @@ export class CcTestCase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTestCaseProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._steps.internalValue = config.steps;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.steps !== undefined) { this._steps.internalValue = config.steps; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

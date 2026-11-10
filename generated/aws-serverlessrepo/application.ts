@@ -137,17 +137,17 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._author = config.author;
-        this._description = config.description;
-        this._homePageUrl = config.homePageUrl;
-        this._labels = config.labels;
-        this._licenseBody = config.licenseBody;
-        this._name = config.name;
-        this._readmeBody = config.readmeBody;
-        this._semanticVersion = config.semanticVersion;
-        this._sourceCodeUrl = config.sourceCodeUrl;
-        this._spdxLicenseId = config.spdxLicenseId;
-        this._templateBody = config.templateBody;
+        if (config.author !== undefined) { this._author = config.author; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.homePageUrl !== undefined) { this._homePageUrl = config.homePageUrl; }
+        if (config.labels !== undefined) { this._labels = config.labels; }
+        if (config.licenseBody !== undefined) { this._licenseBody = config.licenseBody; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.readmeBody !== undefined) { this._readmeBody = config.readmeBody; }
+        if (config.semanticVersion !== undefined) { this._semanticVersion = config.semanticVersion; }
+        if (config.sourceCodeUrl !== undefined) { this._sourceCodeUrl = config.sourceCodeUrl; }
+        if (config.spdxLicenseId !== undefined) { this._spdxLicenseId = config.spdxLicenseId; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
     }
 
     /** @internal */

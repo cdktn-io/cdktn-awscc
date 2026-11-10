@@ -135,13 +135,13 @@ export class CcMonitoringSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitoringScheduleProps) {
-        this._endpointName = config.endpointName;
-        this._failureReason = config.failureReason;
-        this._lastMonitoringExecutionSummary.internalValue = config.lastMonitoringExecutionSummary;
-        this._monitoringScheduleConfig.internalValue = config.monitoringScheduleConfig;
-        this._monitoringScheduleName = config.monitoringScheduleName;
-        this._monitoringScheduleStatus = config.monitoringScheduleStatus;
-        this._tags.internalValue = config.tags;
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.failureReason !== undefined) { this._failureReason = config.failureReason; }
+        if (config.lastMonitoringExecutionSummary !== undefined) { this._lastMonitoringExecutionSummary.internalValue = config.lastMonitoringExecutionSummary; }
+        if (config.monitoringScheduleConfig !== undefined) { this._monitoringScheduleConfig.internalValue = config.monitoringScheduleConfig; }
+        if (config.monitoringScheduleName !== undefined) { this._monitoringScheduleName = config.monitoringScheduleName; }
+        if (config.monitoringScheduleStatus !== undefined) { this._monitoringScheduleStatus = config.monitoringScheduleStatus; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

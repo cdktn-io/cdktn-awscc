@@ -91,8 +91,8 @@ export class CcScalingPlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScalingPlanProps) {
-        this._applicationSource.internalValue = config.applicationSource;
-        this._scalingInstructions.internalValue = config.scalingInstructions;
+        if (config.applicationSource !== undefined) { this._applicationSource.internalValue = config.applicationSource; }
+        if (config.scalingInstructions !== undefined) { this._scalingInstructions.internalValue = config.scalingInstructions; }
     }
 
     /** @internal */

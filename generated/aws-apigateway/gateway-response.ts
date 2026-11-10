@@ -91,11 +91,11 @@ export class CcGatewayResponse extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayResponseProps) {
-        this._responseParameters = config.responseParameters;
-        this._responseTemplates = config.responseTemplates;
-        this._responseType = config.responseType;
-        this._restApiId = config.restApiId;
-        this._statusCode = config.statusCode;
+        if (config.responseParameters !== undefined) { this._responseParameters = config.responseParameters; }
+        if (config.responseTemplates !== undefined) { this._responseTemplates = config.responseTemplates; }
+        if (config.responseType !== undefined) { this._responseType = config.responseType; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.statusCode !== undefined) { this._statusCode = config.statusCode; }
     }
 
     /** @internal */

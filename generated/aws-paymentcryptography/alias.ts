@@ -79,8 +79,8 @@ export class CcAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAliasProps) {
-        this._aliasName = config.aliasName;
-        this._keyArn = config.keyArn;
+        if (config.aliasName !== undefined) { this._aliasName = config.aliasName; }
+        if (config.keyArn !== undefined) { this._keyArn = config.keyArn; }
     }
 
     /** @internal */

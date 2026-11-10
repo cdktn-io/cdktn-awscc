@@ -130,15 +130,15 @@ export class CcPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPoolProps) {
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._mandatoryKeywords.internalValue = config.mandatoryKeywords;
-        this._optOutListName = config.optOutListName;
-        this._optionalKeywords.internalValue = config.optionalKeywords;
-        this._originationIdentities = config.originationIdentities;
-        this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled;
-        this._sharedRoutesEnabled = config.sharedRoutesEnabled;
-        this._tags.internalValue = config.tags;
-        this._twoWay.internalValue = config.twoWay;
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.mandatoryKeywords !== undefined) { this._mandatoryKeywords.internalValue = config.mandatoryKeywords; }
+        if (config.optOutListName !== undefined) { this._optOutListName = config.optOutListName; }
+        if (config.optionalKeywords !== undefined) { this._optionalKeywords.internalValue = config.optionalKeywords; }
+        if (config.originationIdentities !== undefined) { this._originationIdentities = config.originationIdentities; }
+        if (config.selfManagedOptOutsEnabled !== undefined) { this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled; }
+        if (config.sharedRoutesEnabled !== undefined) { this._sharedRoutesEnabled = config.sharedRoutesEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.twoWay !== undefined) { this._twoWay.internalValue = config.twoWay; }
     }
 
     /** @internal */

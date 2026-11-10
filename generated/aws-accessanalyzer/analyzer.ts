@@ -109,11 +109,11 @@ export class CcAnalyzer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnalyzerProps) {
-        this._analyzerConfiguration.internalValue = config.analyzerConfiguration;
-        this._analyzerName = config.analyzerName;
-        this._archiveRules.internalValue = config.archiveRules;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.analyzerConfiguration !== undefined) { this._analyzerConfiguration.internalValue = config.analyzerConfiguration; }
+        if (config.analyzerName !== undefined) { this._analyzerName = config.analyzerName; }
+        if (config.archiveRules !== undefined) { this._archiveRules.internalValue = config.archiveRules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

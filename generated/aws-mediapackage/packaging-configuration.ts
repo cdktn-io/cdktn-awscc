@@ -126,13 +126,13 @@ export class CcPackagingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPackagingConfigurationProps) {
-        this._cmafPackage.internalValue = config.cmafPackage;
-        this._dashPackage.internalValue = config.dashPackage;
-        this._hlsPackage.internalValue = config.hlsPackage;
-        this._mssPackage.internalValue = config.mssPackage;
-        this._packagingConfigurationId = config.packagingConfigurationId;
-        this._packagingGroupId = config.packagingGroupId;
-        this._tags.internalValue = config.tags;
+        if (config.cmafPackage !== undefined) { this._cmafPackage.internalValue = config.cmafPackage; }
+        if (config.dashPackage !== undefined) { this._dashPackage.internalValue = config.dashPackage; }
+        if (config.hlsPackage !== undefined) { this._hlsPackage.internalValue = config.hlsPackage; }
+        if (config.mssPackage !== undefined) { this._mssPackage.internalValue = config.mssPackage; }
+        if (config.packagingConfigurationId !== undefined) { this._packagingConfigurationId = config.packagingConfigurationId; }
+        if (config.packagingGroupId !== undefined) { this._packagingGroupId = config.packagingGroupId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

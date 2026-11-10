@@ -132,16 +132,16 @@ export class CcSlackChannelConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSlackChannelConfigurationProps) {
-        this._configurationName = config.configurationName;
-        this._customizationResourceArns = config.customizationResourceArns;
-        this._guardrailPolicies = config.guardrailPolicies;
-        this._iamRoleArn = config.iamRoleArn;
-        this._loggingLevel = config.loggingLevel;
-        this._slackChannelId = config.slackChannelId;
-        this._slackWorkspaceId = config.slackWorkspaceId;
-        this._snsTopicArns = config.snsTopicArns;
-        this._tags.internalValue = config.tags;
-        this._userRoleRequired = config.userRoleRequired;
+        if (config.configurationName !== undefined) { this._configurationName = config.configurationName; }
+        if (config.customizationResourceArns !== undefined) { this._customizationResourceArns = config.customizationResourceArns; }
+        if (config.guardrailPolicies !== undefined) { this._guardrailPolicies = config.guardrailPolicies; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.loggingLevel !== undefined) { this._loggingLevel = config.loggingLevel; }
+        if (config.slackChannelId !== undefined) { this._slackChannelId = config.slackChannelId; }
+        if (config.slackWorkspaceId !== undefined) { this._slackWorkspaceId = config.slackWorkspaceId; }
+        if (config.snsTopicArns !== undefined) { this._snsTopicArns = config.snsTopicArns; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userRoleRequired !== undefined) { this._userRoleRequired = config.userRoleRequired; }
     }
 
     /** @internal */

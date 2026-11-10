@@ -94,11 +94,11 @@ export class CcRouteCalculator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteCalculatorProps) {
-        this._calculatorName = config.calculatorName;
-        this._dataSource = config.dataSource;
-        this._description = config.description;
-        this._pricingPlan = config.pricingPlan;
-        this._tags.internalValue = config.tags;
+        if (config.calculatorName !== undefined) { this._calculatorName = config.calculatorName; }
+        if (config.dataSource !== undefined) { this._dataSource = config.dataSource; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.pricingPlan !== undefined) { this._pricingPlan = config.pricingPlan; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

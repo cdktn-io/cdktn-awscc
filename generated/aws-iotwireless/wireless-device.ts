@@ -135,15 +135,15 @@ export class CcWirelessDevice extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWirelessDeviceProps) {
-        this._description = config.description;
-        this._destinationName = config.destinationName;
-        this._lastUplinkReceivedAt = config.lastUplinkReceivedAt;
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._positioning = config.positioning;
-        this._tags.internalValue = config.tags;
-        this._thingArn = config.thingArn;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationName !== undefined) { this._destinationName = config.destinationName; }
+        if (config.lastUplinkReceivedAt !== undefined) { this._lastUplinkReceivedAt = config.lastUplinkReceivedAt; }
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.positioning !== undefined) { this._positioning = config.positioning; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.thingArn !== undefined) { this._thingArn = config.thingArn; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

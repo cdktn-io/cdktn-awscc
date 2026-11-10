@@ -165,19 +165,19 @@ export class CcGuardrail extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGuardrailProps) {
-        this._automatedReasoningPolicyConfig.internalValue = config.automatedReasoningPolicyConfig;
-        this._blockedInputMessaging = config.blockedInputMessaging;
-        this._blockedOutputsMessaging = config.blockedOutputsMessaging;
-        this._contentPolicyConfig.internalValue = config.contentPolicyConfig;
-        this._contextualGroundingPolicyConfig.internalValue = config.contextualGroundingPolicyConfig;
-        this._crossRegionConfig.internalValue = config.crossRegionConfig;
-        this._description = config.description;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._sensitiveInformationPolicyConfig.internalValue = config.sensitiveInformationPolicyConfig;
-        this._tags.internalValue = config.tags;
-        this._topicPolicyConfig.internalValue = config.topicPolicyConfig;
-        this._wordPolicyConfig.internalValue = config.wordPolicyConfig;
+        if (config.automatedReasoningPolicyConfig !== undefined) { this._automatedReasoningPolicyConfig.internalValue = config.automatedReasoningPolicyConfig; }
+        if (config.blockedInputMessaging !== undefined) { this._blockedInputMessaging = config.blockedInputMessaging; }
+        if (config.blockedOutputsMessaging !== undefined) { this._blockedOutputsMessaging = config.blockedOutputsMessaging; }
+        if (config.contentPolicyConfig !== undefined) { this._contentPolicyConfig.internalValue = config.contentPolicyConfig; }
+        if (config.contextualGroundingPolicyConfig !== undefined) { this._contextualGroundingPolicyConfig.internalValue = config.contextualGroundingPolicyConfig; }
+        if (config.crossRegionConfig !== undefined) { this._crossRegionConfig.internalValue = config.crossRegionConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sensitiveInformationPolicyConfig !== undefined) { this._sensitiveInformationPolicyConfig.internalValue = config.sensitiveInformationPolicyConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topicPolicyConfig !== undefined) { this._topicPolicyConfig.internalValue = config.topicPolicyConfig; }
+        if (config.wordPolicyConfig !== undefined) { this._wordPolicyConfig.internalValue = config.wordPolicyConfig; }
     }
 
     /** @internal */

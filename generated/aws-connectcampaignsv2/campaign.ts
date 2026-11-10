@@ -166,17 +166,17 @@ export class CcCampaign extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCampaignProps) {
-        this._channelSubtypeConfig.internalValue = config.channelSubtypeConfig;
-        this._communicationLimitsOverride.internalValue = config.communicationLimitsOverride;
-        this._communicationTimeConfig.internalValue = config.communicationTimeConfig;
-        this._connectCampaignFlowArn = config.connectCampaignFlowArn;
-        this._connectInstanceId = config.connectInstanceId;
-        this._entryLimitsConfig.internalValue = config.entryLimitsConfig;
-        this._name = config.name;
-        this._schedule.internalValue = config.schedule;
-        this._source.internalValue = config.source;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.channelSubtypeConfig !== undefined) { this._channelSubtypeConfig.internalValue = config.channelSubtypeConfig; }
+        if (config.communicationLimitsOverride !== undefined) { this._communicationLimitsOverride.internalValue = config.communicationLimitsOverride; }
+        if (config.communicationTimeConfig !== undefined) { this._communicationTimeConfig.internalValue = config.communicationTimeConfig; }
+        if (config.connectCampaignFlowArn !== undefined) { this._connectCampaignFlowArn = config.connectCampaignFlowArn; }
+        if (config.connectInstanceId !== undefined) { this._connectInstanceId = config.connectInstanceId; }
+        if (config.entryLimitsConfig !== undefined) { this._entryLimitsConfig.internalValue = config.entryLimitsConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

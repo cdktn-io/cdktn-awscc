@@ -89,9 +89,9 @@ export class CcModuleDefaultVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModuleDefaultVersionProps = {}) {
-        this._arn = config.arn;
-        this._moduleName = config.moduleName;
-        this._versionId = config.versionId;
+        if (config.arn !== undefined) { this._arn = config.arn; }
+        if (config.moduleName !== undefined) { this._moduleName = config.moduleName; }
+        if (config.versionId !== undefined) { this._versionId = config.versionId; }
     }
 
     /** @internal */

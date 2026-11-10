@@ -95,10 +95,10 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeAttachmentProps) {
-        this._device = config.device;
-        this._ebsCardIndex = config.ebsCardIndex;
-        this._instanceId = config.instanceId;
-        this._volumeId = config.volumeId;
+        if (config.device !== undefined) { this._device = config.device; }
+        if (config.ebsCardIndex !== undefined) { this._ebsCardIndex = config.ebsCardIndex; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.volumeId !== undefined) { this._volumeId = config.volumeId; }
     }
 
     /** @internal */

@@ -79,8 +79,8 @@ export class CcChallenge extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChallengeProps) {
-        this._connectorArn = config.connectorArn;
-        this._tags = config.tags;
+        if (config.connectorArn !== undefined) { this._connectorArn = config.connectorArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

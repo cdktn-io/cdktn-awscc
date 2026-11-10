@@ -182,24 +182,24 @@ export class CcApi extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiProps = {}) {
-        this._apiKeySelectionExpression = config.apiKeySelectionExpression;
-        this._basePath = config.basePath;
-        this._body = config.body;
-        this._bodyS3Location.internalValue = config.bodyS3Location;
-        this._corsConfiguration.internalValue = config.corsConfiguration;
-        this._credentialsArn = config.credentialsArn;
-        this._description = config.description;
-        this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint;
-        this._disableSchemaValidation = config.disableSchemaValidation;
-        this._failOnWarnings = config.failOnWarnings;
-        this._ipAddressType = config.ipAddressType;
-        this._name = config.name;
-        this._protocolType = config.protocolType;
-        this._routeKey = config.routeKey;
-        this._routeSelectionExpression = config.routeSelectionExpression;
-        this._tags = config.tags;
-        this._target = config.target;
-        this._version = config.version;
+        if (config.apiKeySelectionExpression !== undefined) { this._apiKeySelectionExpression = config.apiKeySelectionExpression; }
+        if (config.basePath !== undefined) { this._basePath = config.basePath; }
+        if (config.body !== undefined) { this._body = config.body; }
+        if (config.bodyS3Location !== undefined) { this._bodyS3Location.internalValue = config.bodyS3Location; }
+        if (config.corsConfiguration !== undefined) { this._corsConfiguration.internalValue = config.corsConfiguration; }
+        if (config.credentialsArn !== undefined) { this._credentialsArn = config.credentialsArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableExecuteApiEndpoint !== undefined) { this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint; }
+        if (config.disableSchemaValidation !== undefined) { this._disableSchemaValidation = config.disableSchemaValidation; }
+        if (config.failOnWarnings !== undefined) { this._failOnWarnings = config.failOnWarnings; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.protocolType !== undefined) { this._protocolType = config.protocolType; }
+        if (config.routeKey !== undefined) { this._routeKey = config.routeKey; }
+        if (config.routeSelectionExpression !== undefined) { this._routeSelectionExpression = config.routeSelectionExpression; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.target !== undefined) { this._target = config.target; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

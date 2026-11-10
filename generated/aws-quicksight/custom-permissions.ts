@@ -89,10 +89,10 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomPermissionsProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._capabilities.internalValue = config.capabilities;
-        this._customPermissionsName = config.customPermissionsName;
-        this._tags.internalValue = config.tags;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.capabilities !== undefined) { this._capabilities.internalValue = config.capabilities; }
+        if (config.customPermissionsName !== undefined) { this._customPermissionsName = config.customPermissionsName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

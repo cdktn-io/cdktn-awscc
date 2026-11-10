@@ -175,19 +175,19 @@ export class CcPipe extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipeProps) {
-        this._description = config.description;
-        this._desiredState = config.desiredState;
-        this._enrichment = config.enrichment;
-        this._enrichmentParameters.internalValue = config.enrichmentParameters;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._source = config.source;
-        this._sourceParameters.internalValue = config.sourceParameters;
-        this._tags = config.tags;
-        this._target = config.target;
-        this._targetParameters.internalValue = config.targetParameters;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.desiredState !== undefined) { this._desiredState = config.desiredState; }
+        if (config.enrichment !== undefined) { this._enrichment = config.enrichment; }
+        if (config.enrichmentParameters !== undefined) { this._enrichmentParameters.internalValue = config.enrichmentParameters; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.sourceParameters !== undefined) { this._sourceParameters.internalValue = config.sourceParameters; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.target !== undefined) { this._target = config.target; }
+        if (config.targetParameters !== undefined) { this._targetParameters.internalValue = config.targetParameters; }
     }
 
     /** @internal */

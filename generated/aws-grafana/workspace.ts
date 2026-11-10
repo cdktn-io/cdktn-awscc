@@ -186,24 +186,24 @@ export class CcWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceProps) {
-        this._accountAccessType = config.accountAccessType;
-        this._authenticationProviders = config.authenticationProviders;
-        this._clientToken = config.clientToken;
-        this._dataSources = config.dataSources;
-        this._description = config.description;
-        this._grafanaVersion = config.grafanaVersion;
-        this._name = config.name;
-        this._networkAccessControl.internalValue = config.networkAccessControl;
-        this._notificationDestinations = config.notificationDestinations;
-        this._organizationRoleName = config.organizationRoleName;
-        this._organizationalUnits = config.organizationalUnits;
-        this._permissionType = config.permissionType;
-        this._pluginAdminEnabled = config.pluginAdminEnabled;
-        this._roleArn = config.roleArn;
-        this._samlConfiguration.internalValue = config.samlConfiguration;
-        this._stackSetName = config.stackSetName;
-        this._tags.internalValue = config.tags;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        if (config.accountAccessType !== undefined) { this._accountAccessType = config.accountAccessType; }
+        if (config.authenticationProviders !== undefined) { this._authenticationProviders = config.authenticationProviders; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.dataSources !== undefined) { this._dataSources = config.dataSources; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.grafanaVersion !== undefined) { this._grafanaVersion = config.grafanaVersion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkAccessControl !== undefined) { this._networkAccessControl.internalValue = config.networkAccessControl; }
+        if (config.notificationDestinations !== undefined) { this._notificationDestinations = config.notificationDestinations; }
+        if (config.organizationRoleName !== undefined) { this._organizationRoleName = config.organizationRoleName; }
+        if (config.organizationalUnits !== undefined) { this._organizationalUnits = config.organizationalUnits; }
+        if (config.permissionType !== undefined) { this._permissionType = config.permissionType; }
+        if (config.pluginAdminEnabled !== undefined) { this._pluginAdminEnabled = config.pluginAdminEnabled; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.samlConfiguration !== undefined) { this._samlConfiguration.internalValue = config.samlConfiguration; }
+        if (config.stackSetName !== undefined) { this._stackSetName = config.stackSetName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
     }
 
     /** @internal */

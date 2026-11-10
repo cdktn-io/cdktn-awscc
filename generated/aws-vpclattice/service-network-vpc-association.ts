@@ -97,12 +97,12 @@ export class CcServiceNetworkVpcAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceNetworkVpcAssociationProps = {}) {
-        this._dnsOptions.internalValue = config.dnsOptions;
-        this._privateDnsEnabled = config.privateDnsEnabled;
-        this._securityGroupIds = config.securityGroupIds;
-        this._serviceNetworkIdentifier = config.serviceNetworkIdentifier;
-        this._tags.internalValue = config.tags;
-        this._vpcIdentifier = config.vpcIdentifier;
+        if (config.dnsOptions !== undefined) { this._dnsOptions.internalValue = config.dnsOptions; }
+        if (config.privateDnsEnabled !== undefined) { this._privateDnsEnabled = config.privateDnsEnabled; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.serviceNetworkIdentifier !== undefined) { this._serviceNetworkIdentifier = config.serviceNetworkIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcIdentifier !== undefined) { this._vpcIdentifier = config.vpcIdentifier; }
     }
 
     /** @internal */

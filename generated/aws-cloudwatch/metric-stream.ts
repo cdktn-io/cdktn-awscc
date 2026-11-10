@@ -129,15 +129,15 @@ export class CcMetricStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMetricStreamProps = {}) {
-        this._excludeFilters.internalValue = config.excludeFilters;
-        this._firehoseArn = config.firehoseArn;
-        this._includeFilters.internalValue = config.includeFilters;
-        this._includeLinkedAccountsMetrics = config.includeLinkedAccountsMetrics;
-        this._name = config.name;
-        this._outputFormat = config.outputFormat;
-        this._roleArn = config.roleArn;
-        this._statisticsConfigurations.internalValue = config.statisticsConfigurations;
-        this._tags.internalValue = config.tags;
+        if (config.excludeFilters !== undefined) { this._excludeFilters.internalValue = config.excludeFilters; }
+        if (config.firehoseArn !== undefined) { this._firehoseArn = config.firehoseArn; }
+        if (config.includeFilters !== undefined) { this._includeFilters.internalValue = config.includeFilters; }
+        if (config.includeLinkedAccountsMetrics !== undefined) { this._includeLinkedAccountsMetrics = config.includeLinkedAccountsMetrics; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputFormat !== undefined) { this._outputFormat = config.outputFormat; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.statisticsConfigurations !== undefined) { this._statisticsConfigurations.internalValue = config.statisticsConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

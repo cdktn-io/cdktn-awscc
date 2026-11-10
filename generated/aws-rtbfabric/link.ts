@@ -116,13 +116,13 @@ export class CcLink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLinkProps) {
-        this._gatewayId = config.gatewayId;
-        this._httpResponderAllowed = config.httpResponderAllowed;
-        this._linkAttributes.internalValue = config.linkAttributes;
-        this._linkLogSettings.internalValue = config.linkLogSettings;
-        this._moduleConfigurationList.internalValue = config.moduleConfigurationList;
-        this._peerGatewayId = config.peerGatewayId;
-        this._tags.internalValue = config.tags;
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.httpResponderAllowed !== undefined) { this._httpResponderAllowed = config.httpResponderAllowed; }
+        if (config.linkAttributes !== undefined) { this._linkAttributes.internalValue = config.linkAttributes; }
+        if (config.linkLogSettings !== undefined) { this._linkLogSettings.internalValue = config.linkLogSettings; }
+        if (config.moduleConfigurationList !== undefined) { this._moduleConfigurationList.internalValue = config.moduleConfigurationList; }
+        if (config.peerGatewayId !== undefined) { this._peerGatewayId = config.peerGatewayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

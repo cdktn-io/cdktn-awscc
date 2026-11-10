@@ -122,14 +122,14 @@ export class CcEventBus extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventBusProps) {
-        this._deadLetterConfig.internalValue = config.deadLetterConfig;
-        this._description = config.description;
-        this._eventSourceName = config.eventSourceName;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._logConfig.internalValue = config.logConfig;
-        this._name = config.name;
-        this._policy = config.policy;
-        this._tags.internalValue = config.tags;
+        if (config.deadLetterConfig !== undefined) { this._deadLetterConfig.internalValue = config.deadLetterConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventSourceName !== undefined) { this._eventSourceName = config.eventSourceName; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.logConfig !== undefined) { this._logConfig.internalValue = config.logConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -100,10 +100,10 @@ export class CcApiGatewayManagedOverrides extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiGatewayManagedOverridesProps) {
-        this._apiId = config.apiId;
-        this._integration.internalValue = config.integration;
-        this._route.internalValue = config.route;
-        this._stage.internalValue = config.stage;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.integration !== undefined) { this._integration.internalValue = config.integration; }
+        if (config.route !== undefined) { this._route.internalValue = config.route; }
+        if (config.stage !== undefined) { this._stage.internalValue = config.stage; }
     }
 
     /** @internal */

@@ -86,9 +86,9 @@ export class CcSoftwarePackage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSoftwarePackageProps = {}) {
-        this._description = config.description;
-        this._packageName = config.packageName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.packageName !== undefined) { this._packageName = config.packageName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

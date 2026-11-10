@@ -133,16 +133,16 @@ export class CcFuotaTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFuotaTaskProps) {
-        this._associateMulticastGroup = config.associateMulticastGroup;
-        this._associateWirelessDevice = config.associateWirelessDevice;
-        this._description = config.description;
-        this._disassociateMulticastGroup = config.disassociateMulticastGroup;
-        this._disassociateWirelessDevice = config.disassociateWirelessDevice;
-        this._firmwareUpdateImage = config.firmwareUpdateImage;
-        this._firmwareUpdateRole = config.firmwareUpdateRole;
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.associateMulticastGroup !== undefined) { this._associateMulticastGroup = config.associateMulticastGroup; }
+        if (config.associateWirelessDevice !== undefined) { this._associateWirelessDevice = config.associateWirelessDevice; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disassociateMulticastGroup !== undefined) { this._disassociateMulticastGroup = config.disassociateMulticastGroup; }
+        if (config.disassociateWirelessDevice !== undefined) { this._disassociateWirelessDevice = config.disassociateWirelessDevice; }
+        if (config.firmwareUpdateImage !== undefined) { this._firmwareUpdateImage = config.firmwareUpdateImage; }
+        if (config.firmwareUpdateRole !== undefined) { this._firmwareUpdateRole = config.firmwareUpdateRole; }
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

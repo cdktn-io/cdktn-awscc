@@ -108,11 +108,11 @@ export class CcCaseRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCaseRuleProps) {
-        this._description = config.description;
-        this._domainId = config.domainId;
-        this._name = config.name;
-        this._rule.internalValue = config.rule;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rule !== undefined) { this._rule.internalValue = config.rule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

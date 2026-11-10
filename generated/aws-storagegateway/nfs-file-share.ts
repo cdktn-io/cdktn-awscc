@@ -200,27 +200,27 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNFSFileShareProps) {
-        this._auditDestinationArn = config.auditDestinationArn;
-        this._bucketRegion = config.bucketRegion;
-        this._cacheAttributes.internalValue = config.cacheAttributes;
-        this._clientList = config.clientList;
-        this._defaultStorageClass = config.defaultStorageClass;
-        this._encryptionType = config.encryptionType;
-        this._fileShareName = config.fileShareName;
-        this._gatewayArn = config.gatewayArn;
-        this._guessMimeTypeEnabled = config.guessMimeTypeEnabled;
-        this._kmsEncrypted = config.kmsEncrypted;
-        this._kmsKey = config.kmsKey;
-        this._locationArn = config.locationArn;
-        this._nfsFileShareDefaults.internalValue = config.nfsFileShareDefaults;
-        this._notificationPolicy = config.notificationPolicy;
-        this._objectAcl = config.objectAcl;
-        this._readOnly = config.readOnly;
-        this._requesterPays = config.requesterPays;
-        this._role = config.role;
-        this._squash = config.squash;
-        this._tags.internalValue = config.tags;
-        this._vpcEndpointDnsName = config.vpcEndpointDnsName;
+        if (config.auditDestinationArn !== undefined) { this._auditDestinationArn = config.auditDestinationArn; }
+        if (config.bucketRegion !== undefined) { this._bucketRegion = config.bucketRegion; }
+        if (config.cacheAttributes !== undefined) { this._cacheAttributes.internalValue = config.cacheAttributes; }
+        if (config.clientList !== undefined) { this._clientList = config.clientList; }
+        if (config.defaultStorageClass !== undefined) { this._defaultStorageClass = config.defaultStorageClass; }
+        if (config.encryptionType !== undefined) { this._encryptionType = config.encryptionType; }
+        if (config.fileShareName !== undefined) { this._fileShareName = config.fileShareName; }
+        if (config.gatewayArn !== undefined) { this._gatewayArn = config.gatewayArn; }
+        if (config.guessMimeTypeEnabled !== undefined) { this._guessMimeTypeEnabled = config.guessMimeTypeEnabled; }
+        if (config.kmsEncrypted !== undefined) { this._kmsEncrypted = config.kmsEncrypted; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.locationArn !== undefined) { this._locationArn = config.locationArn; }
+        if (config.nfsFileShareDefaults !== undefined) { this._nfsFileShareDefaults.internalValue = config.nfsFileShareDefaults; }
+        if (config.notificationPolicy !== undefined) { this._notificationPolicy = config.notificationPolicy; }
+        if (config.objectAcl !== undefined) { this._objectAcl = config.objectAcl; }
+        if (config.readOnly !== undefined) { this._readOnly = config.readOnly; }
+        if (config.requesterPays !== undefined) { this._requesterPays = config.requesterPays; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.squash !== undefined) { this._squash = config.squash; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcEndpointDnsName !== undefined) { this._vpcEndpointDnsName = config.vpcEndpointDnsName; }
     }
 
     /** @internal */

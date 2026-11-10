@@ -101,11 +101,11 @@ export class CcEndpointAccess extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointAccessProps) {
-        this._clusterIdentifier = config.clusterIdentifier;
-        this._endpointName = config.endpointName;
-        this._resourceOwner = config.resourceOwner;
-        this._subnetGroupName = config.subnetGroupName;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
+        if (config.clusterIdentifier !== undefined) { this._clusterIdentifier = config.clusterIdentifier; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.resourceOwner !== undefined) { this._resourceOwner = config.resourceOwner; }
+        if (config.subnetGroupName !== undefined) { this._subnetGroupName = config.subnetGroupName; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
     }
 
     /** @internal */

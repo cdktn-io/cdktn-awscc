@@ -167,22 +167,22 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcReplicationConfigurationTemplateProps) {
-        this._associateDefaultSecurityGroup = config.associateDefaultSecurityGroup;
-        this._bandwidthThrottling = config.bandwidthThrottling;
-        this._createPublicIp = config.createPublicIp;
-        this._dataPlaneRouting = config.dataPlaneRouting;
-        this._defaultLargeStagingDiskType = config.defaultLargeStagingDiskType;
-        this._ebsEncryption = config.ebsEncryption;
-        this._ebsEncryptionKeyArn = config.ebsEncryptionKeyArn;
-        this._internetProtocol = config.internetProtocol;
-        this._replicationServerInstanceType = config.replicationServerInstanceType;
-        this._replicationServersSecurityGroupsIDs = config.replicationServersSecurityGroupsIDs;
-        this._stagingAreaSubnetId = config.stagingAreaSubnetId;
-        this._stagingAreaTags = config.stagingAreaTags;
-        this._storeSnapshotOnLocalZone = config.storeSnapshotOnLocalZone;
-        this._tags.internalValue = config.tags;
-        this._useDedicatedReplicationServer = config.useDedicatedReplicationServer;
-        this._useFipsEndpoint = config.useFipsEndpoint;
+        if (config.associateDefaultSecurityGroup !== undefined) { this._associateDefaultSecurityGroup = config.associateDefaultSecurityGroup; }
+        if (config.bandwidthThrottling !== undefined) { this._bandwidthThrottling = config.bandwidthThrottling; }
+        if (config.createPublicIp !== undefined) { this._createPublicIp = config.createPublicIp; }
+        if (config.dataPlaneRouting !== undefined) { this._dataPlaneRouting = config.dataPlaneRouting; }
+        if (config.defaultLargeStagingDiskType !== undefined) { this._defaultLargeStagingDiskType = config.defaultLargeStagingDiskType; }
+        if (config.ebsEncryption !== undefined) { this._ebsEncryption = config.ebsEncryption; }
+        if (config.ebsEncryptionKeyArn !== undefined) { this._ebsEncryptionKeyArn = config.ebsEncryptionKeyArn; }
+        if (config.internetProtocol !== undefined) { this._internetProtocol = config.internetProtocol; }
+        if (config.replicationServerInstanceType !== undefined) { this._replicationServerInstanceType = config.replicationServerInstanceType; }
+        if (config.replicationServersSecurityGroupsIDs !== undefined) { this._replicationServersSecurityGroupsIDs = config.replicationServersSecurityGroupsIDs; }
+        if (config.stagingAreaSubnetId !== undefined) { this._stagingAreaSubnetId = config.stagingAreaSubnetId; }
+        if (config.stagingAreaTags !== undefined) { this._stagingAreaTags = config.stagingAreaTags; }
+        if (config.storeSnapshotOnLocalZone !== undefined) { this._storeSnapshotOnLocalZone = config.storeSnapshotOnLocalZone; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useDedicatedReplicationServer !== undefined) { this._useDedicatedReplicationServer = config.useDedicatedReplicationServer; }
+        if (config.useFipsEndpoint !== undefined) { this._useFipsEndpoint = config.useFipsEndpoint; }
     }
 
     /** @internal */

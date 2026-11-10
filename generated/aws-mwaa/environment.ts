@@ -250,32 +250,32 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._airflowConfigurationOptions = config.airflowConfigurationOptions;
-        this._airflowVersion = config.airflowVersion;
-        this._dagS3Path = config.dagS3Path;
-        this._endpointManagement = config.endpointManagement;
-        this._environmentClass = config.environmentClass;
-        this._executionRoleArn = config.executionRoleArn;
-        this._kmsKey = config.kmsKey;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._maxWebservers = config.maxWebservers;
-        this._maxWorkers = config.maxWorkers;
-        this._minWebservers = config.minWebservers;
-        this._minWorkers = config.minWorkers;
-        this._name = config.name;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._pluginsS3ObjectVersion = config.pluginsS3ObjectVersion;
-        this._pluginsS3Path = config.pluginsS3Path;
-        this._requirementsS3ObjectVersion = config.requirementsS3ObjectVersion;
-        this._requirementsS3Path = config.requirementsS3Path;
-        this._schedulers = config.schedulers;
-        this._sourceBucketArn = config.sourceBucketArn;
-        this._startupScriptS3ObjectVersion = config.startupScriptS3ObjectVersion;
-        this._startupScriptS3Path = config.startupScriptS3Path;
-        this._tags = config.tags;
-        this._webserverAccessMode = config.webserverAccessMode;
-        this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
-        this._workerReplacementStrategy = config.workerReplacementStrategy;
+        if (config.airflowConfigurationOptions !== undefined) { this._airflowConfigurationOptions = config.airflowConfigurationOptions; }
+        if (config.airflowVersion !== undefined) { this._airflowVersion = config.airflowVersion; }
+        if (config.dagS3Path !== undefined) { this._dagS3Path = config.dagS3Path; }
+        if (config.endpointManagement !== undefined) { this._endpointManagement = config.endpointManagement; }
+        if (config.environmentClass !== undefined) { this._environmentClass = config.environmentClass; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.maxWebservers !== undefined) { this._maxWebservers = config.maxWebservers; }
+        if (config.maxWorkers !== undefined) { this._maxWorkers = config.maxWorkers; }
+        if (config.minWebservers !== undefined) { this._minWebservers = config.minWebservers; }
+        if (config.minWorkers !== undefined) { this._minWorkers = config.minWorkers; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.pluginsS3ObjectVersion !== undefined) { this._pluginsS3ObjectVersion = config.pluginsS3ObjectVersion; }
+        if (config.pluginsS3Path !== undefined) { this._pluginsS3Path = config.pluginsS3Path; }
+        if (config.requirementsS3ObjectVersion !== undefined) { this._requirementsS3ObjectVersion = config.requirementsS3ObjectVersion; }
+        if (config.requirementsS3Path !== undefined) { this._requirementsS3Path = config.requirementsS3Path; }
+        if (config.schedulers !== undefined) { this._schedulers = config.schedulers; }
+        if (config.sourceBucketArn !== undefined) { this._sourceBucketArn = config.sourceBucketArn; }
+        if (config.startupScriptS3ObjectVersion !== undefined) { this._startupScriptS3ObjectVersion = config.startupScriptS3ObjectVersion; }
+        if (config.startupScriptS3Path !== undefined) { this._startupScriptS3Path = config.startupScriptS3Path; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.webserverAccessMode !== undefined) { this._webserverAccessMode = config.webserverAccessMode; }
+        if (config.weeklyMaintenanceWindowStart !== undefined) { this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart; }
+        if (config.workerReplacementStrategy !== undefined) { this._workerReplacementStrategy = config.workerReplacementStrategy; }
     }
 
     /** @internal */

@@ -122,14 +122,14 @@ export class CcConformancePack extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConformancePackProps) {
-        this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters;
-        this._conformancePackName = config.conformancePackName;
-        this._deliveryS3Bucket = config.deliveryS3Bucket;
-        this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateS3Uri = config.templateS3Uri;
-        this._templateSsmDocumentDetails.internalValue = config.templateSsmDocumentDetails;
+        if (config.conformancePackInputParameters !== undefined) { this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters; }
+        if (config.conformancePackName !== undefined) { this._conformancePackName = config.conformancePackName; }
+        if (config.deliveryS3Bucket !== undefined) { this._deliveryS3Bucket = config.deliveryS3Bucket; }
+        if (config.deliveryS3KeyPrefix !== undefined) { this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateS3Uri !== undefined) { this._templateS3Uri = config.templateS3Uri; }
+        if (config.templateSsmDocumentDetails !== undefined) { this._templateSsmDocumentDetails.internalValue = config.templateSsmDocumentDetails; }
     }
 
     /** @internal */

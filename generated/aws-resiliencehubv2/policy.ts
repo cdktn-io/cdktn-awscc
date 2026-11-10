@@ -121,15 +121,15 @@ export class CcPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyProps) {
-        this._availabilitySlo.internalValue = config.availabilitySlo;
-        this._dataRecovery.internalValue = config.dataRecovery;
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._multiAz.internalValue = config.multiAz;
-        this._multiRegion.internalValue = config.multiRegion;
-        this._name = config.name;
-        this._sharingEnabled = config.sharingEnabled;
-        this._tags.internalValue = config.tags;
+        if (config.availabilitySlo !== undefined) { this._availabilitySlo.internalValue = config.availabilitySlo; }
+        if (config.dataRecovery !== undefined) { this._dataRecovery.internalValue = config.dataRecovery; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.multiAz !== undefined) { this._multiAz.internalValue = config.multiAz; }
+        if (config.multiRegion !== undefined) { this._multiRegion.internalValue = config.multiRegion; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sharingEnabled !== undefined) { this._sharingEnabled = config.sharingEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

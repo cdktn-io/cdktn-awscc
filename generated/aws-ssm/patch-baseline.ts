@@ -167,21 +167,21 @@ export class CcPatchBaseline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPatchBaselineProps) {
-        this._approvalRules.internalValue = config.approvalRules;
-        this._approvedPatches = config.approvedPatches;
-        this._approvedPatchesComplianceLevel = config.approvedPatchesComplianceLevel;
-        this._approvedPatchesEnableNonSecurity = config.approvedPatchesEnableNonSecurity;
-        this._availableSecurityUpdatesComplianceStatus = config.availableSecurityUpdatesComplianceStatus;
-        this._defaultBaseline = config.defaultBaseline;
-        this._description = config.description;
-        this._globalFilters.internalValue = config.globalFilters;
-        this._name = config.name;
-        this._operatingSystem = config.operatingSystem;
-        this._patchGroups = config.patchGroups;
-        this._rejectedPatches = config.rejectedPatches;
-        this._rejectedPatchesAction = config.rejectedPatchesAction;
-        this._sources.internalValue = config.sources;
-        this._tags.internalValue = config.tags;
+        if (config.approvalRules !== undefined) { this._approvalRules.internalValue = config.approvalRules; }
+        if (config.approvedPatches !== undefined) { this._approvedPatches = config.approvedPatches; }
+        if (config.approvedPatchesComplianceLevel !== undefined) { this._approvedPatchesComplianceLevel = config.approvedPatchesComplianceLevel; }
+        if (config.approvedPatchesEnableNonSecurity !== undefined) { this._approvedPatchesEnableNonSecurity = config.approvedPatchesEnableNonSecurity; }
+        if (config.availableSecurityUpdatesComplianceStatus !== undefined) { this._availableSecurityUpdatesComplianceStatus = config.availableSecurityUpdatesComplianceStatus; }
+        if (config.defaultBaseline !== undefined) { this._defaultBaseline = config.defaultBaseline; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.globalFilters !== undefined) { this._globalFilters.internalValue = config.globalFilters; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operatingSystem !== undefined) { this._operatingSystem = config.operatingSystem; }
+        if (config.patchGroups !== undefined) { this._patchGroups = config.patchGroups; }
+        if (config.rejectedPatches !== undefined) { this._rejectedPatches = config.rejectedPatches; }
+        if (config.rejectedPatchesAction !== undefined) { this._rejectedPatchesAction = config.rejectedPatchesAction; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

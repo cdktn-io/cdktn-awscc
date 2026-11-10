@@ -167,21 +167,21 @@ export class CcContainerRecipe extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContainerRecipeProps = {}) {
-        this._components.internalValue = config.components;
-        this._containerType = config.containerType;
-        this._description = config.description;
-        this._dockerfileTemplateData = config.dockerfileTemplateData;
-        this._dockerfileTemplateUri = config.dockerfileTemplateUri;
-        this._imageOsVersionOverride = config.imageOsVersionOverride;
-        this._instanceConfiguration.internalValue = config.instanceConfiguration;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._parentImage = config.parentImage;
-        this._platformOverride = config.platformOverride;
-        this._tags = config.tags;
-        this._targetRepository.internalValue = config.targetRepository;
-        this._version = config.version;
-        this._workingDirectory = config.workingDirectory;
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.containerType !== undefined) { this._containerType = config.containerType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dockerfileTemplateData !== undefined) { this._dockerfileTemplateData = config.dockerfileTemplateData; }
+        if (config.dockerfileTemplateUri !== undefined) { this._dockerfileTemplateUri = config.dockerfileTemplateUri; }
+        if (config.imageOsVersionOverride !== undefined) { this._imageOsVersionOverride = config.imageOsVersionOverride; }
+        if (config.instanceConfiguration !== undefined) { this._instanceConfiguration.internalValue = config.instanceConfiguration; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentImage !== undefined) { this._parentImage = config.parentImage; }
+        if (config.platformOverride !== undefined) { this._platformOverride = config.platformOverride; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetRepository !== undefined) { this._targetRepository.internalValue = config.targetRepository; }
+        if (config.version !== undefined) { this._version = config.version; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
     }
 
     /** @internal */

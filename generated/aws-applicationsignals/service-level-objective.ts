@@ -141,14 +141,14 @@ export class CcServiceLevelObjective extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceLevelObjectiveProps) {
-        this._burnRateConfigurations.internalValue = config.burnRateConfigurations;
-        this._description = config.description;
-        this._exclusionWindows.internalValue = config.exclusionWindows;
-        this._goal.internalValue = config.goal;
-        this._name = config.name;
-        this._requestBasedSli.internalValue = config.requestBasedSli;
-        this._sli.internalValue = config.sli;
-        this._tags.internalValue = config.tags;
+        if (config.burnRateConfigurations !== undefined) { this._burnRateConfigurations.internalValue = config.burnRateConfigurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.exclusionWindows !== undefined) { this._exclusionWindows.internalValue = config.exclusionWindows; }
+        if (config.goal !== undefined) { this._goal.internalValue = config.goal; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.requestBasedSli !== undefined) { this._requestBasedSli.internalValue = config.requestBasedSli; }
+        if (config.sli !== undefined) { this._sli.internalValue = config.sli; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

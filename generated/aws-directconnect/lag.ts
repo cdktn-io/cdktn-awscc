@@ -114,13 +114,13 @@ export class CcLag extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLagProps) {
-        this._connectionsBandwidth = config.connectionsBandwidth;
-        this._lagName = config.lagName;
-        this._location = config.location;
-        this._minimumLinks = config.minimumLinks;
-        this._providerName = config.providerName;
-        this._requestMacSec = config.requestMacSec;
-        this._tags.internalValue = config.tags;
+        if (config.connectionsBandwidth !== undefined) { this._connectionsBandwidth = config.connectionsBandwidth; }
+        if (config.lagName !== undefined) { this._lagName = config.lagName; }
+        if (config.location !== undefined) { this._location = config.location; }
+        if (config.minimumLinks !== undefined) { this._minimumLinks = config.minimumLinks; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.requestMacSec !== undefined) { this._requestMacSec = config.requestMacSec; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

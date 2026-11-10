@@ -95,10 +95,10 @@ export class CcConsumableResource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConsumableResourceProps) {
-        this._consumableResourceName = config.consumableResourceName;
-        this._resourceType = config.resourceType;
-        this._tags = config.tags;
-        this._totalQuantity = config.totalQuantity;
+        if (config.consumableResourceName !== undefined) { this._consumableResourceName = config.consumableResourceName; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.totalQuantity !== undefined) { this._totalQuantity = config.totalQuantity; }
     }
 
     /** @internal */

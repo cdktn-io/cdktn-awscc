@@ -77,7 +77,7 @@ export class CcTelemetryEnrichment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTelemetryEnrichmentProps) {
-        this._scope = config.scope;
+        if (config.scope !== undefined) { this._scope = config.scope; }
     }
 
     /** @internal */

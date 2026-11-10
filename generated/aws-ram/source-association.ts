@@ -83,8 +83,8 @@ export class CcSourceAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSourceAssociationProps) {
-        this._resourceShareArn = config.resourceShareArn;
-        this._sourceId = config.sourceId;
+        if (config.resourceShareArn !== undefined) { this._resourceShareArn = config.resourceShareArn; }
+        if (config.sourceId !== undefined) { this._sourceId = config.sourceId; }
     }
 
     /** @internal */

@@ -133,15 +133,15 @@ export class CcSecurityGroupEgress extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityGroupEgressProps) {
-        this._cidrIp = config.cidrIp;
-        this._cidrIpv6 = config.cidrIpv6;
-        this._description = config.description;
-        this._destinationPrefixListId = config.destinationPrefixListId;
-        this._destinationSecurityGroupId = config.destinationSecurityGroupId;
-        this._fromPort = config.fromPort;
-        this._groupId = config.groupId;
-        this._ipProtocol = config.ipProtocol;
-        this._toPort = config.toPort;
+        if (config.cidrIp !== undefined) { this._cidrIp = config.cidrIp; }
+        if (config.cidrIpv6 !== undefined) { this._cidrIpv6 = config.cidrIpv6; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationPrefixListId !== undefined) { this._destinationPrefixListId = config.destinationPrefixListId; }
+        if (config.destinationSecurityGroupId !== undefined) { this._destinationSecurityGroupId = config.destinationSecurityGroupId; }
+        if (config.fromPort !== undefined) { this._fromPort = config.fromPort; }
+        if (config.groupId !== undefined) { this._groupId = config.groupId; }
+        if (config.ipProtocol !== undefined) { this._ipProtocol = config.ipProtocol; }
+        if (config.toPort !== undefined) { this._toPort = config.toPort; }
     }
 
     /** @internal */

@@ -82,7 +82,7 @@ export class CcCachePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCachePolicyProps) {
-        this._cachePolicyConfig.internalValue = config.cachePolicyConfig;
+        if (config.cachePolicyConfig !== undefined) { this._cachePolicyConfig.internalValue = config.cachePolicyConfig; }
     }
 
     /** @internal */

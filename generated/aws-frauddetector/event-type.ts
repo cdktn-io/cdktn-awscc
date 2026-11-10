@@ -104,12 +104,12 @@ export class CcEventType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventTypeProps) {
-        this._description = config.description;
-        this._entityTypes.internalValue = config.entityTypes;
-        this._eventVariables.internalValue = config.eventVariables;
-        this._labels.internalValue = config.labels;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.entityTypes !== undefined) { this._entityTypes.internalValue = config.entityTypes; }
+        if (config.eventVariables !== undefined) { this._eventVariables.internalValue = config.eventVariables; }
+        if (config.labels !== undefined) { this._labels.internalValue = config.labels; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

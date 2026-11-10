@@ -183,24 +183,24 @@ export class CcNetworkInterface extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkInterfaceProps) {
-        this._connectionTrackingSpecification.internalValue = config.connectionTrackingSpecification;
-        this._description = config.description;
-        this._enablePrimaryIpv6 = config.enablePrimaryIpv6;
-        this._groupSet = config.groupSet;
-        this._interfaceType = config.interfaceType;
-        this._ipv4PrefixCount = config.ipv4PrefixCount;
-        this._ipv4Prefixes.internalValue = config.ipv4Prefixes;
-        this._ipv6AddressCount = config.ipv6AddressCount;
-        this._ipv6Addresses.internalValue = config.ipv6Addresses;
-        this._ipv6PrefixCount = config.ipv6PrefixCount;
-        this._ipv6Prefixes.internalValue = config.ipv6Prefixes;
-        this._privateIpAddress = config.privateIpAddress;
-        this._privateIpAddresses.internalValue = config.privateIpAddresses;
-        this._publicIpDnsHostnameTypeSpecification = config.publicIpDnsHostnameTypeSpecification;
-        this._secondaryPrivateIpAddressCount = config.secondaryPrivateIpAddressCount;
-        this._sourceDestCheck = config.sourceDestCheck;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        if (config.connectionTrackingSpecification !== undefined) { this._connectionTrackingSpecification.internalValue = config.connectionTrackingSpecification; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enablePrimaryIpv6 !== undefined) { this._enablePrimaryIpv6 = config.enablePrimaryIpv6; }
+        if (config.groupSet !== undefined) { this._groupSet = config.groupSet; }
+        if (config.interfaceType !== undefined) { this._interfaceType = config.interfaceType; }
+        if (config.ipv4PrefixCount !== undefined) { this._ipv4PrefixCount = config.ipv4PrefixCount; }
+        if (config.ipv4Prefixes !== undefined) { this._ipv4Prefixes.internalValue = config.ipv4Prefixes; }
+        if (config.ipv6AddressCount !== undefined) { this._ipv6AddressCount = config.ipv6AddressCount; }
+        if (config.ipv6Addresses !== undefined) { this._ipv6Addresses.internalValue = config.ipv6Addresses; }
+        if (config.ipv6PrefixCount !== undefined) { this._ipv6PrefixCount = config.ipv6PrefixCount; }
+        if (config.ipv6Prefixes !== undefined) { this._ipv6Prefixes.internalValue = config.ipv6Prefixes; }
+        if (config.privateIpAddress !== undefined) { this._privateIpAddress = config.privateIpAddress; }
+        if (config.privateIpAddresses !== undefined) { this._privateIpAddresses.internalValue = config.privateIpAddresses; }
+        if (config.publicIpDnsHostnameTypeSpecification !== undefined) { this._publicIpDnsHostnameTypeSpecification = config.publicIpDnsHostnameTypeSpecification; }
+        if (config.secondaryPrivateIpAddressCount !== undefined) { this._secondaryPrivateIpAddressCount = config.secondaryPrivateIpAddressCount; }
+        if (config.sourceDestCheck !== undefined) { this._sourceDestCheck = config.sourceDestCheck; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

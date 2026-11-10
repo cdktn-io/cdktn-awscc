@@ -109,14 +109,14 @@ export class CcCACertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCACertificateProps) {
-        this._autoRegistrationStatus = config.autoRegistrationStatus;
-        this._caCertificatePem = config.caCertificatePem;
-        this._certificateMode = config.certificateMode;
-        this._registrationConfig.internalValue = config.registrationConfig;
-        this._removeAutoRegistration = config.removeAutoRegistration;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._verificationCertificatePem = config.verificationCertificatePem;
+        if (config.autoRegistrationStatus !== undefined) { this._autoRegistrationStatus = config.autoRegistrationStatus; }
+        if (config.caCertificatePem !== undefined) { this._caCertificatePem = config.caCertificatePem; }
+        if (config.certificateMode !== undefined) { this._certificateMode = config.certificateMode; }
+        if (config.registrationConfig !== undefined) { this._registrationConfig.internalValue = config.registrationConfig; }
+        if (config.removeAutoRegistration !== undefined) { this._removeAutoRegistration = config.removeAutoRegistration; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.verificationCertificatePem !== undefined) { this._verificationCertificatePem = config.verificationCertificatePem; }
     }
 
     /** @internal */

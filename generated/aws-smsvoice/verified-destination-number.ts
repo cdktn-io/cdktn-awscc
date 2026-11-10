@@ -84,8 +84,8 @@ export class CcVerifiedDestinationNumber extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVerifiedDestinationNumberProps) {
-        this._destinationPhoneNumber = config.destinationPhoneNumber;
-        this._tags.internalValue = config.tags;
+        if (config.destinationPhoneNumber !== undefined) { this._destinationPhoneNumber = config.destinationPhoneNumber; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

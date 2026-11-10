@@ -108,11 +108,11 @@ export class CcLocationFSxONTAP extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationFSxONTAPProps) {
-        this._protocol.internalValue = config.protocol;
-        this._securityGroupArns = config.securityGroupArns;
-        this._storageVirtualMachineArn = config.storageVirtualMachineArn;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.protocol !== undefined) { this._protocol.internalValue = config.protocol; }
+        if (config.securityGroupArns !== undefined) { this._securityGroupArns = config.securityGroupArns; }
+        if (config.storageVirtualMachineArn !== undefined) { this._storageVirtualMachineArn = config.storageVirtualMachineArn; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

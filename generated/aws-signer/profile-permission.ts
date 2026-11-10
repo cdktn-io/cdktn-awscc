@@ -91,11 +91,11 @@ export class CcProfilePermission extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfilePermissionProps) {
-        this._action = config.action;
-        this._principal = config.principal;
-        this._profileName = config.profileName;
-        this._profileVersion = config.profileVersion;
-        this._statementId = config.statementId;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.profileName !== undefined) { this._profileName = config.profileName; }
+        if (config.profileVersion !== undefined) { this._profileVersion = config.profileVersion; }
+        if (config.statementId !== undefined) { this._statementId = config.statementId; }
     }
 
     /** @internal */

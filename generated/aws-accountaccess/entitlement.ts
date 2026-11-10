@@ -87,8 +87,8 @@ export class CcEntitlement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEntitlementProps) {
-        this._applicationArn = config.applicationArn;
-        this._entitlement.internalValue = config.entitlement;
+        if (config.applicationArn !== undefined) { this._applicationArn = config.applicationArn; }
+        if (config.entitlement !== undefined) { this._entitlement.internalValue = config.entitlement; }
     }
 
     /** @internal */

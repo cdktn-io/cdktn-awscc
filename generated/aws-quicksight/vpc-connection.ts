@@ -108,15 +108,15 @@ export class CcVPCConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCConnectionProps = {}) {
-        this._availabilityStatus = config.availabilityStatus;
-        this._awsAccountId = config.awsAccountId;
-        this._dnsResolvers = config.dnsResolvers;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._vpcConnectionId = config.vpcConnectionId;
+        if (config.availabilityStatus !== undefined) { this._availabilityStatus = config.availabilityStatus; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.dnsResolvers !== undefined) { this._dnsResolvers = config.dnsResolvers; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConnectionId !== undefined) { this._vpcConnectionId = config.vpcConnectionId; }
     }
 
     /** @internal */

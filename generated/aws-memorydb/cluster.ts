@@ -251,35 +251,35 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._aclName = config.aclName;
-        this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
-        this._clusterEndpoint.internalValue = config.clusterEndpoint;
-        this._clusterName = config.clusterName;
-        this._dataTiering = config.dataTiering;
-        this._description = config.description;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._finalSnapshotName = config.finalSnapshotName;
-        this._ipDiscovery = config.ipDiscovery;
-        this._kmsKeyId = config.kmsKeyId;
-        this._maintenanceWindow = config.maintenanceWindow;
-        this._multiRegionClusterName = config.multiRegionClusterName;
-        this._networkType = config.networkType;
-        this._nodeType = config.nodeType;
-        this._numReplicasPerShard = config.numReplicasPerShard;
-        this._numShards = config.numShards;
-        this._parameterGroupName = config.parameterGroupName;
-        this._port = config.port;
-        this._securityGroupIds = config.securityGroupIds;
-        this._snapshotArns = config.snapshotArns;
-        this._snapshotName = config.snapshotName;
-        this._snapshotRetentionLimit = config.snapshotRetentionLimit;
-        this._snapshotWindow = config.snapshotWindow;
-        this._snsTopicArn = config.snsTopicArn;
-        this._snsTopicStatus = config.snsTopicStatus;
-        this._subnetGroupName = config.subnetGroupName;
-        this._tags.internalValue = config.tags;
-        this._tlsEnabled = config.tlsEnabled;
+        if (config.aclName !== undefined) { this._aclName = config.aclName; }
+        if (config.autoMinorVersionUpgrade !== undefined) { this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade; }
+        if (config.clusterEndpoint !== undefined) { this._clusterEndpoint.internalValue = config.clusterEndpoint; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.dataTiering !== undefined) { this._dataTiering = config.dataTiering; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.finalSnapshotName !== undefined) { this._finalSnapshotName = config.finalSnapshotName; }
+        if (config.ipDiscovery !== undefined) { this._ipDiscovery = config.ipDiscovery; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.maintenanceWindow !== undefined) { this._maintenanceWindow = config.maintenanceWindow; }
+        if (config.multiRegionClusterName !== undefined) { this._multiRegionClusterName = config.multiRegionClusterName; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.nodeType !== undefined) { this._nodeType = config.nodeType; }
+        if (config.numReplicasPerShard !== undefined) { this._numReplicasPerShard = config.numReplicasPerShard; }
+        if (config.numShards !== undefined) { this._numShards = config.numShards; }
+        if (config.parameterGroupName !== undefined) { this._parameterGroupName = config.parameterGroupName; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.snapshotArns !== undefined) { this._snapshotArns = config.snapshotArns; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.snapshotRetentionLimit !== undefined) { this._snapshotRetentionLimit = config.snapshotRetentionLimit; }
+        if (config.snapshotWindow !== undefined) { this._snapshotWindow = config.snapshotWindow; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
+        if (config.snsTopicStatus !== undefined) { this._snsTopicStatus = config.snsTopicStatus; }
+        if (config.subnetGroupName !== undefined) { this._subnetGroupName = config.subnetGroupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsEnabled !== undefined) { this._tlsEnabled = config.tlsEnabled; }
     }
 
     /** @internal */

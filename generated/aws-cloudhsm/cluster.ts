@@ -109,12 +109,12 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._backupRetentionPolicy.internalValue = config.backupRetentionPolicy;
-        this._hsmType = config.hsmType;
-        this._mode = config.mode;
-        this._networkType = config.networkType;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
+        if (config.backupRetentionPolicy !== undefined) { this._backupRetentionPolicy.internalValue = config.backupRetentionPolicy; }
+        if (config.hsmType !== undefined) { this._hsmType = config.hsmType; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

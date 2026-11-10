@@ -89,9 +89,9 @@ export class CcSchemaVersionMetadata extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchemaVersionMetadataProps) {
-        this._key = config.key;
-        this._schemaVersionId = config.schemaVersionId;
-        this._value = config.value;
+        if (config.key !== undefined) { this._key = config.key; }
+        if (config.schemaVersionId !== undefined) { this._schemaVersionId = config.schemaVersionId; }
+        if (config.value !== undefined) { this._value = config.value; }
     }
 
     /** @internal */

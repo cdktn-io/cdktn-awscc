@@ -83,9 +83,9 @@ export class CcQueueLimitAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueLimitAssociationProps) {
-        this._farmId = config.farmId;
-        this._limitId = config.limitId;
-        this._queueId = config.queueId;
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.limitId !== undefined) { this._limitId = config.limitId; }
+        if (config.queueId !== undefined) { this._queueId = config.queueId; }
     }
 
     /** @internal */

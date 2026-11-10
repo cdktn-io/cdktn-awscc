@@ -84,8 +84,8 @@ export class CcOrganizationalUnitAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationalUnitAssociationProps) {
-        this._notificationConfigurationArn = config.notificationConfigurationArn;
-        this._organizationalUnitId = config.organizationalUnitId;
+        if (config.notificationConfigurationArn !== undefined) { this._notificationConfigurationArn = config.notificationConfigurationArn; }
+        if (config.organizationalUnitId !== undefined) { this._organizationalUnitId = config.organizationalUnitId; }
     }
 
     /** @internal */

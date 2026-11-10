@@ -89,9 +89,9 @@ export class CcRoutingControl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRoutingControlProps) {
-        this._clusterArn = config.clusterArn;
-        this._controlPanelArn = config.controlPanelArn;
-        this._name = config.name;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.controlPanelArn !== undefined) { this._controlPanelArn = config.controlPanelArn; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

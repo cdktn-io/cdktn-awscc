@@ -347,44 +347,44 @@ export class CcAutoScalingGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutoScalingGroupProps) {
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._availabilityZoneDistribution.internalValue = config.availabilityZoneDistribution;
-        this._availabilityZoneIds = config.availabilityZoneIds;
-        this._availabilityZoneImpairmentPolicy.internalValue = config.availabilityZoneImpairmentPolicy;
-        this._availabilityZones = config.availabilityZones;
-        this._capacityRebalance = config.capacityRebalance;
-        this._capacityReservationSpecification.internalValue = config.capacityReservationSpecification;
-        this._context = config.context;
-        this._cooldown = config.cooldown;
-        this._defaultInstanceWarmup = config.defaultInstanceWarmup;
-        this._deletionProtection = config.deletionProtection;
-        this._desiredCapacity = config.desiredCapacity;
-        this._desiredCapacityType = config.desiredCapacityType;
-        this._healthCheckGracePeriod = config.healthCheckGracePeriod;
-        this._healthCheckType = config.healthCheckType;
-        this._instanceId = config.instanceId;
-        this._instanceLifecyclePolicy.internalValue = config.instanceLifecyclePolicy;
-        this._instanceMaintenancePolicy.internalValue = config.instanceMaintenancePolicy;
-        this._launchConfigurationName = config.launchConfigurationName;
-        this._launchTemplate.internalValue = config.launchTemplate;
-        this._lifecycleHookSpecificationList.internalValue = config.lifecycleHookSpecificationList;
-        this._loadBalancerNames = config.loadBalancerNames;
-        this._maxInstanceLifetime = config.maxInstanceLifetime;
-        this._maxSize = config.maxSize;
-        this._metricsCollection.internalValue = config.metricsCollection;
-        this._minSize = config.minSize;
-        this._mixedInstancesPolicy.internalValue = config.mixedInstancesPolicy;
-        this._newInstancesProtectedFromScaleIn = config.newInstancesProtectedFromScaleIn;
-        this._notificationConfiguration.internalValue = config.notificationConfiguration;
-        this._notificationConfigurations.internalValue = config.notificationConfigurations;
-        this._placementGroup = config.placementGroup;
-        this._serviceLinkedRoleArn = config.serviceLinkedRoleArn;
-        this._skipZonalShiftValidation = config.skipZonalShiftValidation;
-        this._tags.internalValue = config.tags;
-        this._targetGroupArNs = config.targetGroupArNs;
-        this._terminationPolicies = config.terminationPolicies;
-        this._trafficSources.internalValue = config.trafficSources;
-        this._vpcZoneIdentifier = config.vpcZoneIdentifier;
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.availabilityZoneDistribution !== undefined) { this._availabilityZoneDistribution.internalValue = config.availabilityZoneDistribution; }
+        if (config.availabilityZoneIds !== undefined) { this._availabilityZoneIds = config.availabilityZoneIds; }
+        if (config.availabilityZoneImpairmentPolicy !== undefined) { this._availabilityZoneImpairmentPolicy.internalValue = config.availabilityZoneImpairmentPolicy; }
+        if (config.availabilityZones !== undefined) { this._availabilityZones = config.availabilityZones; }
+        if (config.capacityRebalance !== undefined) { this._capacityRebalance = config.capacityRebalance; }
+        if (config.capacityReservationSpecification !== undefined) { this._capacityReservationSpecification.internalValue = config.capacityReservationSpecification; }
+        if (config.context !== undefined) { this._context = config.context; }
+        if (config.cooldown !== undefined) { this._cooldown = config.cooldown; }
+        if (config.defaultInstanceWarmup !== undefined) { this._defaultInstanceWarmup = config.defaultInstanceWarmup; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.desiredCapacity !== undefined) { this._desiredCapacity = config.desiredCapacity; }
+        if (config.desiredCapacityType !== undefined) { this._desiredCapacityType = config.desiredCapacityType; }
+        if (config.healthCheckGracePeriod !== undefined) { this._healthCheckGracePeriod = config.healthCheckGracePeriod; }
+        if (config.healthCheckType !== undefined) { this._healthCheckType = config.healthCheckType; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.instanceLifecyclePolicy !== undefined) { this._instanceLifecyclePolicy.internalValue = config.instanceLifecyclePolicy; }
+        if (config.instanceMaintenancePolicy !== undefined) { this._instanceMaintenancePolicy.internalValue = config.instanceMaintenancePolicy; }
+        if (config.launchConfigurationName !== undefined) { this._launchConfigurationName = config.launchConfigurationName; }
+        if (config.launchTemplate !== undefined) { this._launchTemplate.internalValue = config.launchTemplate; }
+        if (config.lifecycleHookSpecificationList !== undefined) { this._lifecycleHookSpecificationList.internalValue = config.lifecycleHookSpecificationList; }
+        if (config.loadBalancerNames !== undefined) { this._loadBalancerNames = config.loadBalancerNames; }
+        if (config.maxInstanceLifetime !== undefined) { this._maxInstanceLifetime = config.maxInstanceLifetime; }
+        if (config.maxSize !== undefined) { this._maxSize = config.maxSize; }
+        if (config.metricsCollection !== undefined) { this._metricsCollection.internalValue = config.metricsCollection; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.mixedInstancesPolicy !== undefined) { this._mixedInstancesPolicy.internalValue = config.mixedInstancesPolicy; }
+        if (config.newInstancesProtectedFromScaleIn !== undefined) { this._newInstancesProtectedFromScaleIn = config.newInstancesProtectedFromScaleIn; }
+        if (config.notificationConfiguration !== undefined) { this._notificationConfiguration.internalValue = config.notificationConfiguration; }
+        if (config.notificationConfigurations !== undefined) { this._notificationConfigurations.internalValue = config.notificationConfigurations; }
+        if (config.placementGroup !== undefined) { this._placementGroup = config.placementGroup; }
+        if (config.serviceLinkedRoleArn !== undefined) { this._serviceLinkedRoleArn = config.serviceLinkedRoleArn; }
+        if (config.skipZonalShiftValidation !== undefined) { this._skipZonalShiftValidation = config.skipZonalShiftValidation; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetGroupArNs !== undefined) { this._targetGroupArNs = config.targetGroupArNs; }
+        if (config.terminationPolicies !== undefined) { this._terminationPolicies = config.terminationPolicies; }
+        if (config.trafficSources !== undefined) { this._trafficSources.internalValue = config.trafficSources; }
+        if (config.vpcZoneIdentifier !== undefined) { this._vpcZoneIdentifier = config.vpcZoneIdentifier; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcBillScenario extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBillScenarioProps = {}) {
-        this._costCategoryGroupSharingPreferenceArn = config.costCategoryGroupSharingPreferenceArn;
-        this._expiresAt = config.expiresAt;
-        this._groupSharingPreference = config.groupSharingPreference;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.costCategoryGroupSharingPreferenceArn !== undefined) { this._costCategoryGroupSharingPreferenceArn = config.costCategoryGroupSharingPreferenceArn; }
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.groupSharingPreference !== undefined) { this._groupSharingPreference = config.groupSharingPreference; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

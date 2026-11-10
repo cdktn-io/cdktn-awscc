@@ -132,15 +132,15 @@ export class CcHoursOfOperation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHoursOfOperationProps) {
-        this._childHoursOfOperations.internalValue = config.childHoursOfOperations;
-        this._config.internalValue = config.config;
-        this._description = config.description;
-        this._hoursOfOperationOverrides.internalValue = config.hoursOfOperationOverrides;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._parentHoursOfOperations.internalValue = config.parentHoursOfOperations;
-        this._tags.internalValue = config.tags;
-        this._timeZone = config.timeZone;
+        if (config.childHoursOfOperations !== undefined) { this._childHoursOfOperations.internalValue = config.childHoursOfOperations; }
+        if (config.config !== undefined) { this._config.internalValue = config.config; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.hoursOfOperationOverrides !== undefined) { this._hoursOfOperationOverrides.internalValue = config.hoursOfOperationOverrides; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentHoursOfOperations !== undefined) { this._parentHoursOfOperations.internalValue = config.parentHoursOfOperations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeZone !== undefined) { this._timeZone = config.timeZone; }
     }
 
     /** @internal */

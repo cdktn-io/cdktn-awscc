@@ -117,16 +117,16 @@ export class CcProjectProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectProfileProps) {
-        this._allowCustomProjectResourceTags = config.allowCustomProjectResourceTags;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._domainUnitIdentifier = config.domainUnitIdentifier;
-        this._environmentConfigurations.internalValue = config.environmentConfigurations;
-        this._name = config.name;
-        this._projectResourceTags.internalValue = config.projectResourceTags;
-        this._projectResourceTagsDescription = config.projectResourceTagsDescription;
-        this._status = config.status;
-        this._useDefaultConfigurations = config.useDefaultConfigurations;
+        if (config.allowCustomProjectResourceTags !== undefined) { this._allowCustomProjectResourceTags = config.allowCustomProjectResourceTags; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.domainUnitIdentifier !== undefined) { this._domainUnitIdentifier = config.domainUnitIdentifier; }
+        if (config.environmentConfigurations !== undefined) { this._environmentConfigurations.internalValue = config.environmentConfigurations; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectResourceTags !== undefined) { this._projectResourceTags.internalValue = config.projectResourceTags; }
+        if (config.projectResourceTagsDescription !== undefined) { this._projectResourceTagsDescription = config.projectResourceTagsDescription; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.useDefaultConfigurations !== undefined) { this._useDefaultConfigurations = config.useDefaultConfigurations; }
     }
 
     /** @internal */

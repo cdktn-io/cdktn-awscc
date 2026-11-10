@@ -95,10 +95,10 @@ export class CcInboundExternalLink extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInboundExternalLinkProps) {
-        this._gatewayId = config.gatewayId;
-        this._linkAttributes.internalValue = config.linkAttributes;
-        this._linkLogSettings.internalValue = config.linkLogSettings;
-        this._tags.internalValue = config.tags;
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.linkAttributes !== undefined) { this._linkAttributes.internalValue = config.linkAttributes; }
+        if (config.linkLogSettings !== undefined) { this._linkLogSettings.internalValue = config.linkLogSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

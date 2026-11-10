@@ -137,14 +137,14 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps) {
-        this._channelName = config.channelName;
-        this._clusterArn = config.clusterArn;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._icebergDestinationConfiguration.internalValue = config.icebergDestinationConfiguration;
-        this._loggingInfo.internalValue = config.loggingInfo;
-        this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration;
-        this._tags = config.tags;
-        this._topicConfigurationList.internalValue = config.topicConfigurationList;
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.icebergDestinationConfiguration !== undefined) { this._icebergDestinationConfiguration.internalValue = config.icebergDestinationConfiguration; }
+        if (config.loggingInfo !== undefined) { this._loggingInfo.internalValue = config.loggingInfo; }
+        if (config.s3DestinationConfiguration !== undefined) { this._s3DestinationConfiguration.internalValue = config.s3DestinationConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.topicConfigurationList !== undefined) { this._topicConfigurationList.internalValue = config.topicConfigurationList; }
     }
 
     /** @internal */

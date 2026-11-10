@@ -105,10 +105,10 @@ export class CcDistributionConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDistributionConfigurationProps) {
-        this._description = config.description;
-        this._distributions.internalValue = config.distributions;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.distributions !== undefined) { this._distributions.internalValue = config.distributions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -108,12 +108,12 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBClusterEndpointProps) {
-        this._customEndpointType = config.customEndpointType;
-        this._dbClusterEndpointIdentifier = config.dbClusterEndpointIdentifier;
-        this._dbClusterIdentifier = config.dbClusterIdentifier;
-        this._excludedMembers = config.excludedMembers;
-        this._staticMembers = config.staticMembers;
-        this._tags.internalValue = config.tags;
+        if (config.customEndpointType !== undefined) { this._customEndpointType = config.customEndpointType; }
+        if (config.dbClusterEndpointIdentifier !== undefined) { this._dbClusterEndpointIdentifier = config.dbClusterEndpointIdentifier; }
+        if (config.dbClusterIdentifier !== undefined) { this._dbClusterIdentifier = config.dbClusterIdentifier; }
+        if (config.excludedMembers !== undefined) { this._excludedMembers = config.excludedMembers; }
+        if (config.staticMembers !== undefined) { this._staticMembers = config.staticMembers; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

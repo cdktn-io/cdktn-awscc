@@ -134,16 +134,16 @@ export class CcDevice extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeviceProps) {
-        this._awsLocation.internalValue = config.awsLocation;
-        this._description = config.description;
-        this._globalNetworkId = config.globalNetworkId;
-        this._location.internalValue = config.location;
-        this._model = config.model;
-        this._serialNumber = config.serialNumber;
-        this._siteId = config.siteId;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._vendor = config.vendor;
+        if (config.awsLocation !== undefined) { this._awsLocation.internalValue = config.awsLocation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.model !== undefined) { this._model = config.model; }
+        if (config.serialNumber !== undefined) { this._serialNumber = config.serialNumber; }
+        if (config.siteId !== undefined) { this._siteId = config.siteId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vendor !== undefined) { this._vendor = config.vendor; }
     }
 
     /** @internal */

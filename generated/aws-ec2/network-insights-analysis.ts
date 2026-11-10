@@ -84,9 +84,9 @@ export class CcNetworkInsightsAnalysis extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkInsightsAnalysisProps) {
-        this._filterInArns = config.filterInArns;
-        this._networkInsightsPathId = config.networkInsightsPathId;
-        this._tags.internalValue = config.tags;
+        if (config.filterInArns !== undefined) { this._filterInArns = config.filterInArns; }
+        if (config.networkInsightsPathId !== undefined) { this._networkInsightsPathId = config.networkInsightsPathId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

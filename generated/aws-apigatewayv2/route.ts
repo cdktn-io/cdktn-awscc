@@ -143,18 +143,18 @@ export class CcRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteProps) {
-        this._apiId = config.apiId;
-        this._apiKeyRequired = config.apiKeyRequired;
-        this._authorizationScopes = config.authorizationScopes;
-        this._authorizationType = config.authorizationType;
-        this._authorizerId = config.authorizerId;
-        this._modelSelectionExpression = config.modelSelectionExpression;
-        this._operationName = config.operationName;
-        this._requestModels = config.requestModels;
-        this._requestParameters = config.requestParameters;
-        this._routeKey = config.routeKey;
-        this._routeResponseSelectionExpression = config.routeResponseSelectionExpression;
-        this._target = config.target;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.apiKeyRequired !== undefined) { this._apiKeyRequired = config.apiKeyRequired; }
+        if (config.authorizationScopes !== undefined) { this._authorizationScopes = config.authorizationScopes; }
+        if (config.authorizationType !== undefined) { this._authorizationType = config.authorizationType; }
+        if (config.authorizerId !== undefined) { this._authorizerId = config.authorizerId; }
+        if (config.modelSelectionExpression !== undefined) { this._modelSelectionExpression = config.modelSelectionExpression; }
+        if (config.operationName !== undefined) { this._operationName = config.operationName; }
+        if (config.requestModels !== undefined) { this._requestModels = config.requestModels; }
+        if (config.requestParameters !== undefined) { this._requestParameters = config.requestParameters; }
+        if (config.routeKey !== undefined) { this._routeKey = config.routeKey; }
+        if (config.routeResponseSelectionExpression !== undefined) { this._routeResponseSelectionExpression = config.routeResponseSelectionExpression; }
+        if (config.target !== undefined) { this._target = config.target; }
     }
 
     /** @internal */

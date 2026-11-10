@@ -95,10 +95,10 @@ export class CcTargetAccountConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTargetAccountConfigurationProps) {
-        this._accountId = config.accountId;
-        this._description = config.description;
-        this._experimentTemplateId = config.experimentTemplateId;
-        this._roleArn = config.roleArn;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.experimentTemplateId !== undefined) { this._experimentTemplateId = config.experimentTemplateId; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

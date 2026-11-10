@@ -107,12 +107,12 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPaymentConnectorProps) {
-        this._connectorName = config.connectorName;
-        this._connectorType = config.connectorType;
-        this._credentialProviderConfigurations.internalValue = config.credentialProviderConfigurations;
-        this._description = config.description;
-        this._paymentManagerId = config.paymentManagerId;
-        this._provisionMode = config.provisionMode;
+        if (config.connectorName !== undefined) { this._connectorName = config.connectorName; }
+        if (config.connectorType !== undefined) { this._connectorType = config.connectorType; }
+        if (config.credentialProviderConfigurations !== undefined) { this._credentialProviderConfigurations.internalValue = config.credentialProviderConfigurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.paymentManagerId !== undefined) { this._paymentManagerId = config.paymentManagerId; }
+        if (config.provisionMode !== undefined) { this._provisionMode = config.provisionMode; }
     }
 
     /** @internal */

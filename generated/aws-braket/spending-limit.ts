@@ -97,10 +97,10 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSpendingLimitProps) {
-        this._deviceArn = config.deviceArn;
-        this._spendingLimit = config.spendingLimit;
-        this._tags.internalValue = config.tags;
-        this._timePeriod.internalValue = config.timePeriod;
+        if (config.deviceArn !== undefined) { this._deviceArn = config.deviceArn; }
+        if (config.spendingLimit !== undefined) { this._spendingLimit = config.spendingLimit; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timePeriod !== undefined) { this._timePeriod.internalValue = config.timePeriod; }
     }
 
     /** @internal */

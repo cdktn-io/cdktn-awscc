@@ -88,9 +88,9 @@ export class CcAutomatedReasoningPolicyVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutomatedReasoningPolicyVersionProps) {
-        this._lastUpdatedDefinitionHash = config.lastUpdatedDefinitionHash;
-        this._policyArn = config.policyArn;
-        this._tags.internalValue = config.tags;
+        if (config.lastUpdatedDefinitionHash !== undefined) { this._lastUpdatedDefinitionHash = config.lastUpdatedDefinitionHash; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

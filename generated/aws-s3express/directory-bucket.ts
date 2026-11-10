@@ -127,14 +127,14 @@ export class CcDirectoryBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectoryBucketProps) {
-        this._bucketEncryption.internalValue = config.bucketEncryption;
-        this._bucketName = config.bucketName;
-        this._dataRedundancy = config.dataRedundancy;
-        this._inventoryConfigurations.internalValue = config.inventoryConfigurations;
-        this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
-        this._locationName = config.locationName;
-        this._metricsConfigurations.internalValue = config.metricsConfigurations;
-        this._tags.internalValue = config.tags;
+        if (config.bucketEncryption !== undefined) { this._bucketEncryption.internalValue = config.bucketEncryption; }
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.dataRedundancy !== undefined) { this._dataRedundancy = config.dataRedundancy; }
+        if (config.inventoryConfigurations !== undefined) { this._inventoryConfigurations.internalValue = config.inventoryConfigurations; }
+        if (config.lifecycleConfiguration !== undefined) { this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration; }
+        if (config.locationName !== undefined) { this._locationName = config.locationName; }
+        if (config.metricsConfigurations !== undefined) { this._metricsConfigurations.internalValue = config.metricsConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

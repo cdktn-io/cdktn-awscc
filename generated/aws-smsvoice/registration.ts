@@ -84,8 +84,8 @@ export class CcRegistration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistrationProps) {
-        this._registrationType = config.registrationType;
-        this._tags.internalValue = config.tags;
+        if (config.registrationType !== undefined) { this._registrationType = config.registrationType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -97,10 +97,10 @@ export class CcAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAliasProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._routingStrategy.internalValue = config.routingStrategy;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.routingStrategy !== undefined) { this._routingStrategy.internalValue = config.routingStrategy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

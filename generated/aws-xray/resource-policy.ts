@@ -89,9 +89,9 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourcePolicyProps) {
-        this._bypassPolicyLockoutCheck = config.bypassPolicyLockoutCheck;
-        this._policyDocument = config.policyDocument;
-        this._policyName = config.policyName;
+        if (config.bypassPolicyLockoutCheck !== undefined) { this._bypassPolicyLockoutCheck = config.bypassPolicyLockoutCheck; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
     }
 
     /** @internal */

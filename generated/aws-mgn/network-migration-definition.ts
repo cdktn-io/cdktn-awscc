@@ -124,14 +124,14 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkMigrationDefinitionProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._scopeTags = config.scopeTags;
-        this._sourceConfigurations.internalValue = config.sourceConfigurations;
-        this._tags.internalValue = config.tags;
-        this._targetDeployment = config.targetDeployment;
-        this._targetNetwork.internalValue = config.targetNetwork;
-        this._targetS3Configuration.internalValue = config.targetS3Configuration;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scopeTags !== undefined) { this._scopeTags = config.scopeTags; }
+        if (config.sourceConfigurations !== undefined) { this._sourceConfigurations.internalValue = config.sourceConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDeployment !== undefined) { this._targetDeployment = config.targetDeployment; }
+        if (config.targetNetwork !== undefined) { this._targetNetwork.internalValue = config.targetNetwork; }
+        if (config.targetS3Configuration !== undefined) { this._targetS3Configuration.internalValue = config.targetS3Configuration; }
     }
 
     /** @internal */

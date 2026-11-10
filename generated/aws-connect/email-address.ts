@@ -109,12 +109,12 @@ export class CcEmailAddress extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEmailAddressProps) {
-        this._aliasConfigurations.internalValue = config.aliasConfigurations;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._emailAddress = config.emailAddress;
-        this._instanceArn = config.instanceArn;
-        this._tags.internalValue = config.tags;
+        if (config.aliasConfigurations !== undefined) { this._aliasConfigurations.internalValue = config.aliasConfigurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.emailAddress !== undefined) { this._emailAddress = config.emailAddress; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

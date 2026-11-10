@@ -138,16 +138,16 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRedshiftIdcApplicationProps) {
-        this._applicationType = config.applicationType;
-        this._authorizedTokenIssuerList.internalValue = config.authorizedTokenIssuerList;
-        this._iamRoleArn = config.iamRoleArn;
-        this._idcDisplayName = config.idcDisplayName;
-        this._idcInstanceArn = config.idcInstanceArn;
-        this._identityNamespace = config.identityNamespace;
-        this._redshiftIdcApplicationName = config.redshiftIdcApplicationName;
-        this._serviceIntegrations.internalValue = config.serviceIntegrations;
-        this._ssoTagKeys = config.ssoTagKeys;
-        this._tags.internalValue = config.tags;
+        if (config.applicationType !== undefined) { this._applicationType = config.applicationType; }
+        if (config.authorizedTokenIssuerList !== undefined) { this._authorizedTokenIssuerList.internalValue = config.authorizedTokenIssuerList; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.idcDisplayName !== undefined) { this._idcDisplayName = config.idcDisplayName; }
+        if (config.idcInstanceArn !== undefined) { this._idcInstanceArn = config.idcInstanceArn; }
+        if (config.identityNamespace !== undefined) { this._identityNamespace = config.identityNamespace; }
+        if (config.redshiftIdcApplicationName !== undefined) { this._redshiftIdcApplicationName = config.redshiftIdcApplicationName; }
+        if (config.serviceIntegrations !== undefined) { this._serviceIntegrations.internalValue = config.serviceIntegrations; }
+        if (config.ssoTagKeys !== undefined) { this._ssoTagKeys = config.ssoTagKeys; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

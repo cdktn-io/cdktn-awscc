@@ -115,14 +115,14 @@ export class CcMembership extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMembershipProps) {
-        this._collaborationIdentifier = config.collaborationIdentifier;
-        this._defaultJobResultConfiguration.internalValue = config.defaultJobResultConfiguration;
-        this._defaultResultConfiguration.internalValue = config.defaultResultConfiguration;
-        this._isMetricsEnabled = config.isMetricsEnabled;
-        this._jobLogStatus = config.jobLogStatus;
-        this._paymentConfiguration.internalValue = config.paymentConfiguration;
-        this._queryLogStatus = config.queryLogStatus;
-        this._tags.internalValue = config.tags;
+        if (config.collaborationIdentifier !== undefined) { this._collaborationIdentifier = config.collaborationIdentifier; }
+        if (config.defaultJobResultConfiguration !== undefined) { this._defaultJobResultConfiguration.internalValue = config.defaultJobResultConfiguration; }
+        if (config.defaultResultConfiguration !== undefined) { this._defaultResultConfiguration.internalValue = config.defaultResultConfiguration; }
+        if (config.isMetricsEnabled !== undefined) { this._isMetricsEnabled = config.isMetricsEnabled; }
+        if (config.jobLogStatus !== undefined) { this._jobLogStatus = config.jobLogStatus; }
+        if (config.paymentConfiguration !== undefined) { this._paymentConfiguration.internalValue = config.paymentConfiguration; }
+        if (config.queryLogStatus !== undefined) { this._queryLogStatus = config.queryLogStatus; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

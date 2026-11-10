@@ -143,16 +143,16 @@ export class CcWorkspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceProps) {
-        this._associations = config.associations;
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._media.internalValue = config.media;
-        this._name = config.name;
-        this._pages.internalValue = config.pages;
-        this._tags.internalValue = config.tags;
-        this._theme.internalValue = config.theme;
-        this._title = config.title;
-        this._visibility = config.visibility;
+        if (config.associations !== undefined) { this._associations = config.associations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.media !== undefined) { this._media.internalValue = config.media; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.pages !== undefined) { this._pages.internalValue = config.pages; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.theme !== undefined) { this._theme.internalValue = config.theme; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.visibility !== undefined) { this._visibility = config.visibility; }
     }
 
     /** @internal */

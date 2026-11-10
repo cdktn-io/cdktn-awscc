@@ -162,19 +162,19 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._assetFormsInput.internalValue = config.assetFormsInput;
-        this._configuration.internalValue = config.configuration;
-        this._connectionIdentifier = config.connectionIdentifier;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._enableSetting = config.enableSetting;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._name = config.name;
-        this._projectIdentifier = config.projectIdentifier;
-        this._publishOnImport = config.publishOnImport;
-        this._recommendation.internalValue = config.recommendation;
-        this._schedule.internalValue = config.schedule;
-        this._type = config.type;
+        if (config.assetFormsInput !== undefined) { this._assetFormsInput.internalValue = config.assetFormsInput; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.connectionIdentifier !== undefined) { this._connectionIdentifier = config.connectionIdentifier; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.enableSetting !== undefined) { this._enableSetting = config.enableSetting; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
+        if (config.publishOnImport !== undefined) { this._publishOnImport = config.publishOnImport; }
+        if (config.recommendation !== undefined) { this._recommendation.internalValue = config.recommendation; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

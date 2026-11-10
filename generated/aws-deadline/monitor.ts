@@ -100,12 +100,12 @@ export class CcMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitorProps) {
-        this._displayName = config.displayName;
-        this._identityCenterInstanceArn = config.identityCenterInstanceArn;
-        this._identityCenterRegion = config.identityCenterRegion;
-        this._roleArn = config.roleArn;
-        this._subdomain = config.subdomain;
-        this._tags.internalValue = config.tags;
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.identityCenterInstanceArn !== undefined) { this._identityCenterInstanceArn = config.identityCenterInstanceArn; }
+        if (config.identityCenterRegion !== undefined) { this._identityCenterRegion = config.identityCenterRegion; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.subdomain !== undefined) { this._subdomain = config.subdomain; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

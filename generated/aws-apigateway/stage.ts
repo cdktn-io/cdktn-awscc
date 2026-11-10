@@ -136,20 +136,20 @@ export class CcStage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStageProps) {
-        this._accessLogSetting.internalValue = config.accessLogSetting;
-        this._cacheClusterEnabled = config.cacheClusterEnabled;
-        this._cacheClusterSize = config.cacheClusterSize;
-        this._canarySetting.internalValue = config.canarySetting;
-        this._clientCertificateId = config.clientCertificateId;
-        this._deploymentId = config.deploymentId;
-        this._description = config.description;
-        this._documentationVersion = config.documentationVersion;
-        this._methodSettings.internalValue = config.methodSettings;
-        this._restApiId = config.restApiId;
-        this._stageName = config.stageName;
-        this._tags.internalValue = config.tags;
-        this._tracingEnabled = config.tracingEnabled;
-        this._variables = config.variables;
+        if (config.accessLogSetting !== undefined) { this._accessLogSetting.internalValue = config.accessLogSetting; }
+        if (config.cacheClusterEnabled !== undefined) { this._cacheClusterEnabled = config.cacheClusterEnabled; }
+        if (config.cacheClusterSize !== undefined) { this._cacheClusterSize = config.cacheClusterSize; }
+        if (config.canarySetting !== undefined) { this._canarySetting.internalValue = config.canarySetting; }
+        if (config.clientCertificateId !== undefined) { this._clientCertificateId = config.clientCertificateId; }
+        if (config.deploymentId !== undefined) { this._deploymentId = config.deploymentId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.documentationVersion !== undefined) { this._documentationVersion = config.documentationVersion; }
+        if (config.methodSettings !== undefined) { this._methodSettings.internalValue = config.methodSettings; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.stageName !== undefined) { this._stageName = config.stageName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tracingEnabled !== undefined) { this._tracingEnabled = config.tracingEnabled; }
+        if (config.variables !== undefined) { this._variables = config.variables; }
     }
 
     /** @internal */

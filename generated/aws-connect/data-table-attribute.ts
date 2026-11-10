@@ -101,13 +101,13 @@ export class CcDataTableAttribute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataTableAttributeProps) {
-        this._dataTableArn = config.dataTableArn;
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._primary = config.primary;
-        this._validation.internalValue = config.validation;
-        this._valueType = config.valueType;
+        if (config.dataTableArn !== undefined) { this._dataTableArn = config.dataTableArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.primary !== undefined) { this._primary = config.primary; }
+        if (config.validation !== undefined) { this._validation.internalValue = config.validation; }
+        if (config.valueType !== undefined) { this._valueType = config.valueType; }
     }
 
     /** @internal */

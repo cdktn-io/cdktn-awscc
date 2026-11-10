@@ -102,12 +102,12 @@ export class CcUserPoolRegionalConfigurationAttachment extends cdktn.TerraformRe
 
     /** @internal */
     public _hydrate(config: CcUserPoolRegionalConfigurationAttachmentProps) {
-        this._emailConfiguration.internalValue = config.emailConfiguration;
-        this._lambdaConfig.internalValue = config.lambdaConfig;
-        this._smsConfiguration.internalValue = config.smsConfiguration;
-        this._status = config.status;
-        this._userPoolId = config.userPoolId;
-        this._userPoolTags = config.userPoolTags;
+        if (config.emailConfiguration !== undefined) { this._emailConfiguration.internalValue = config.emailConfiguration; }
+        if (config.lambdaConfig !== undefined) { this._lambdaConfig.internalValue = config.lambdaConfig; }
+        if (config.smsConfiguration !== undefined) { this._smsConfiguration.internalValue = config.smsConfiguration; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+        if (config.userPoolTags !== undefined) { this._userPoolTags = config.userPoolTags; }
     }
 
     /** @internal */

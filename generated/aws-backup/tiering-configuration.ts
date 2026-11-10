@@ -88,10 +88,10 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTieringConfigurationProps) {
-        this._backupVaultName = config.backupVaultName;
-        this._resourceSelection.internalValue = config.resourceSelection;
-        this._tieringConfigurationName = config.tieringConfigurationName;
-        this._tieringConfigurationTags = config.tieringConfigurationTags;
+        if (config.backupVaultName !== undefined) { this._backupVaultName = config.backupVaultName; }
+        if (config.resourceSelection !== undefined) { this._resourceSelection.internalValue = config.resourceSelection; }
+        if (config.tieringConfigurationName !== undefined) { this._tieringConfigurationName = config.tieringConfigurationName; }
+        if (config.tieringConfigurationTags !== undefined) { this._tieringConfigurationTags = config.tieringConfigurationTags; }
     }
 
     /** @internal */

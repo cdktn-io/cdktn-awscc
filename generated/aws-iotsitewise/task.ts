@@ -108,11 +108,11 @@ export class CcTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTaskProps) {
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
-        this._taskConfiguration.internalValue = config.taskConfiguration;
-        this._taskName = config.taskName;
-        this._workspaceName = config.workspaceName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskConfiguration !== undefined) { this._taskConfiguration.internalValue = config.taskConfiguration; }
+        if (config.taskName !== undefined) { this._taskName = config.taskName; }
+        if (config.workspaceName !== undefined) { this._workspaceName = config.workspaceName; }
     }
 
     /** @internal */

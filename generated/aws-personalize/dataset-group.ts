@@ -102,11 +102,11 @@ export class CcDatasetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatasetGroupProps) {
-        this._domain = config.domain;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

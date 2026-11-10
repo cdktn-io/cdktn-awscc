@@ -127,20 +127,20 @@ export class CcFirewallRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallRuleProps) {
-        this._action = config.action;
-        this._blockOverrideDnsType = config.blockOverrideDnsType;
-        this._blockOverrideDomain = config.blockOverrideDomain;
-        this._blockOverrideTtl = config.blockOverrideTtl;
-        this._blockResponse = config.blockResponse;
-        this._clientToken = config.clientToken;
-        this._confidenceThreshold = config.confidenceThreshold;
-        this._description = config.description;
-        this._dnsAdvancedProtection = config.dnsAdvancedProtection;
-        this._dnsViewId = config.dnsViewId;
-        this._firewallDomainListId = config.firewallDomainListId;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._qType = config.qType;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.blockOverrideDnsType !== undefined) { this._blockOverrideDnsType = config.blockOverrideDnsType; }
+        if (config.blockOverrideDomain !== undefined) { this._blockOverrideDomain = config.blockOverrideDomain; }
+        if (config.blockOverrideTtl !== undefined) { this._blockOverrideTtl = config.blockOverrideTtl; }
+        if (config.blockResponse !== undefined) { this._blockResponse = config.blockResponse; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.confidenceThreshold !== undefined) { this._confidenceThreshold = config.confidenceThreshold; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnsAdvancedProtection !== undefined) { this._dnsAdvancedProtection = config.dnsAdvancedProtection; }
+        if (config.dnsViewId !== undefined) { this._dnsViewId = config.dnsViewId; }
+        if (config.firewallDomainListId !== undefined) { this._firewallDomainListId = config.firewallDomainListId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.qType !== undefined) { this._qType = config.qType; }
     }
 
     /** @internal */

@@ -109,13 +109,13 @@ export class CcLogAnomalyDetector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLogAnomalyDetectorProps = {}) {
-        this._accountId = config.accountId;
-        this._anomalyVisibilityTime = config.anomalyVisibilityTime;
-        this._detectorName = config.detectorName;
-        this._evaluationFrequency = config.evaluationFrequency;
-        this._filterPattern = config.filterPattern;
-        this._kmsKeyId = config.kmsKeyId;
-        this._logGroupArnList = config.logGroupArnList;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.anomalyVisibilityTime !== undefined) { this._anomalyVisibilityTime = config.anomalyVisibilityTime; }
+        if (config.detectorName !== undefined) { this._detectorName = config.detectorName; }
+        if (config.evaluationFrequency !== undefined) { this._evaluationFrequency = config.evaluationFrequency; }
+        if (config.filterPattern !== undefined) { this._filterPattern = config.filterPattern; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.logGroupArnList !== undefined) { this._logGroupArnList = config.logGroupArnList; }
     }
 
     /** @internal */

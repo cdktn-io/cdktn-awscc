@@ -90,9 +90,9 @@ export class CcStreamConsumer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamConsumerProps) {
-        this._consumerName = config.consumerName;
-        this._streamArn = config.streamArn;
-        this._tags.internalValue = config.tags;
+        if (config.consumerName !== undefined) { this._consumerName = config.consumerName; }
+        if (config.streamArn !== undefined) { this._streamArn = config.streamArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -163,24 +163,24 @@ export class CcRestApi extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRestApiProps = {}) {
-        this._apiKeySourceType = config.apiKeySourceType;
-        this._binaryMediaTypes = config.binaryMediaTypes;
-        this._body = config.body;
-        this._bodyS3Location.internalValue = config.bodyS3Location;
-        this._cloneFrom = config.cloneFrom;
-        this._description = config.description;
-        this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint;
-        this._endpointAccessMode = config.endpointAccessMode;
-        this._endpointConfiguration.internalValue = config.endpointConfiguration;
-        this._failOnWarnings = config.failOnWarnings;
-        this._minimumCompressionSize = config.minimumCompressionSize;
-        this._mode = config.mode;
-        this._name = config.name;
-        this._parameters = config.parameters;
-        this._policy = config.policy;
-        this._securityPolicy = config.securityPolicy;
-        this._tags.internalValue = config.tags;
-        this._version = config.version;
+        if (config.apiKeySourceType !== undefined) { this._apiKeySourceType = config.apiKeySourceType; }
+        if (config.binaryMediaTypes !== undefined) { this._binaryMediaTypes = config.binaryMediaTypes; }
+        if (config.body !== undefined) { this._body = config.body; }
+        if (config.bodyS3Location !== undefined) { this._bodyS3Location.internalValue = config.bodyS3Location; }
+        if (config.cloneFrom !== undefined) { this._cloneFrom = config.cloneFrom; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableExecuteApiEndpoint !== undefined) { this._disableExecuteApiEndpoint = config.disableExecuteApiEndpoint; }
+        if (config.endpointAccessMode !== undefined) { this._endpointAccessMode = config.endpointAccessMode; }
+        if (config.endpointConfiguration !== undefined) { this._endpointConfiguration.internalValue = config.endpointConfiguration; }
+        if (config.failOnWarnings !== undefined) { this._failOnWarnings = config.failOnWarnings; }
+        if (config.minimumCompressionSize !== undefined) { this._minimumCompressionSize = config.minimumCompressionSize; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.securityPolicy !== undefined) { this._securityPolicy = config.securityPolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

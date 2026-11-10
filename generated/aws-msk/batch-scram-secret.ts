@@ -79,8 +79,8 @@ export class CcBatchScramSecret extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBatchScramSecretProps) {
-        this._clusterArn = config.clusterArn;
-        this._secretArnList = config.secretArnList;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.secretArnList !== undefined) { this._secretArnList = config.secretArnList; }
     }
 
     /** @internal */

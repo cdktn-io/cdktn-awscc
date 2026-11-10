@@ -102,11 +102,11 @@ export class CcAsset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssetProps) {
-        this._agentSpaceId = config.agentSpaceId;
-        this._assetType = config.assetType;
-        this._files.internalValue = config.files;
-        this._metadata = config.metadata;
-        this._zip = config.zip;
+        if (config.agentSpaceId !== undefined) { this._agentSpaceId = config.agentSpaceId; }
+        if (config.assetType !== undefined) { this._assetType = config.assetType; }
+        if (config.files !== undefined) { this._files.internalValue = config.files; }
+        if (config.metadata !== undefined) { this._metadata = config.metadata; }
+        if (config.zip !== undefined) { this._zip = config.zip; }
     }
 
     /** @internal */

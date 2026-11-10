@@ -122,14 +122,14 @@ export class CcAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcActionProps) {
-        this._actionName = config.actionName;
-        this._actionType = config.actionType;
-        this._description = config.description;
-        this._metadataProperties.internalValue = config.metadataProperties;
-        this._properties = config.properties;
-        this._source.internalValue = config.source;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.actionName !== undefined) { this._actionName = config.actionName; }
+        if (config.actionType !== undefined) { this._actionType = config.actionType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.metadataProperties !== undefined) { this._metadataProperties.internalValue = config.metadataProperties; }
+        if (config.properties !== undefined) { this._properties = config.properties; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

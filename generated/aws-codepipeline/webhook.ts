@@ -128,15 +128,15 @@ export class CcWebhook extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebhookProps) {
-        this._authentication = config.authentication;
-        this._authenticationConfiguration.internalValue = config.authenticationConfiguration;
-        this._filters.internalValue = config.filters;
-        this._name = config.name;
-        this._registerWithThirdParty = config.registerWithThirdParty;
-        this._tags.internalValue = config.tags;
-        this._targetAction = config.targetAction;
-        this._targetPipeline = config.targetPipeline;
-        this._targetPipelineVersion = config.targetPipelineVersion;
+        if (config.authentication !== undefined) { this._authentication = config.authentication; }
+        if (config.authenticationConfiguration !== undefined) { this._authenticationConfiguration.internalValue = config.authenticationConfiguration; }
+        if (config.filters !== undefined) { this._filters.internalValue = config.filters; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.registerWithThirdParty !== undefined) { this._registerWithThirdParty = config.registerWithThirdParty; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetAction !== undefined) { this._targetAction = config.targetAction; }
+        if (config.targetPipeline !== undefined) { this._targetPipeline = config.targetPipeline; }
+        if (config.targetPipelineVersion !== undefined) { this._targetPipelineVersion = config.targetPipelineVersion; }
     }
 
     /** @internal */

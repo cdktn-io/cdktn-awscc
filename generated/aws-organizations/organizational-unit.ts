@@ -90,9 +90,9 @@ export class CcOrganizationalUnit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationalUnitProps) {
-        this._name = config.name;
-        this._parentId = config.parentId;
-        this._tags.internalValue = config.tags;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentId !== undefined) { this._parentId = config.parentId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

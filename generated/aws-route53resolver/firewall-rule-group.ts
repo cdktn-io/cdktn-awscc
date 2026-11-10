@@ -94,9 +94,9 @@ export class CcFirewallRuleGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallRuleGroupProps = {}) {
-        this._firewallRules.internalValue = config.firewallRules;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.firewallRules !== undefined) { this._firewallRules.internalValue = config.firewallRules; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

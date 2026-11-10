@@ -110,12 +110,12 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStorageVirtualMachineProps) {
-        this._activeDirectoryConfiguration.internalValue = config.activeDirectoryConfiguration;
-        this._fileSystemId = config.fileSystemId;
-        this._name = config.name;
-        this._rootVolumeSecurityStyle = config.rootVolumeSecurityStyle;
-        this._svmAdminPassword = config.svmAdminPassword;
-        this._tags.internalValue = config.tags;
+        if (config.activeDirectoryConfiguration !== undefined) { this._activeDirectoryConfiguration.internalValue = config.activeDirectoryConfiguration; }
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rootVolumeSecurityStyle !== undefined) { this._rootVolumeSecurityStyle = config.rootVolumeSecurityStyle; }
+        if (config.svmAdminPassword !== undefined) { this._svmAdminPassword = config.svmAdminPassword; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

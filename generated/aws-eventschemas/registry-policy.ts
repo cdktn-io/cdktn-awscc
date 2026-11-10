@@ -83,9 +83,9 @@ export class CcRegistryPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryPolicyProps) {
-        this._policy = config.policy;
-        this._registryName = config.registryName;
-        this._revisionId = config.revisionId;
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.registryName !== undefined) { this._registryName = config.registryName; }
+        if (config.revisionId !== undefined) { this._revisionId = config.revisionId; }
     }
 
     /** @internal */

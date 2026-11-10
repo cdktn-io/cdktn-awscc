@@ -102,13 +102,13 @@ export class CcIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIndexProps) {
-        this._applicationId = config.applicationId;
-        this._capacityConfiguration.internalValue = config.capacityConfiguration;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._documentAttributeConfigurations.internalValue = config.documentAttributeConfigurations;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.capacityConfiguration !== undefined) { this._capacityConfiguration.internalValue = config.capacityConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.documentAttributeConfigurations !== undefined) { this._documentAttributeConfigurations.internalValue = config.documentAttributeConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

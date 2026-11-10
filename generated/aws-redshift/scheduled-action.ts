@@ -122,14 +122,14 @@ export class CcScheduledAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledActionProps) {
-        this._enable = config.enable;
-        this._endTime = config.endTime;
-        this._iamRole = config.iamRole;
-        this._schedule = config.schedule;
-        this._scheduledActionDescription = config.scheduledActionDescription;
-        this._scheduledActionName = config.scheduledActionName;
-        this._startTime = config.startTime;
-        this._targetAction.internalValue = config.targetAction;
+        if (config.enable !== undefined) { this._enable = config.enable; }
+        if (config.endTime !== undefined) { this._endTime = config.endTime; }
+        if (config.iamRole !== undefined) { this._iamRole = config.iamRole; }
+        if (config.schedule !== undefined) { this._schedule = config.schedule; }
+        if (config.scheduledActionDescription !== undefined) { this._scheduledActionDescription = config.scheduledActionDescription; }
+        if (config.scheduledActionName !== undefined) { this._scheduledActionName = config.scheduledActionName; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.targetAction !== undefined) { this._targetAction.internalValue = config.targetAction; }
     }
 
     /** @internal */

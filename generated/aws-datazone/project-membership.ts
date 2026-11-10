@@ -88,10 +88,10 @@ export class CcProjectMembership extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProjectMembershipProps) {
-        this._designation = config.designation;
-        this._domainIdentifier = config.domainIdentifier;
-        this._member.internalValue = config.member;
-        this._projectIdentifier = config.projectIdentifier;
+        if (config.designation !== undefined) { this._designation = config.designation; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.member !== undefined) { this._member.internalValue = config.member; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
     }
 
     /** @internal */

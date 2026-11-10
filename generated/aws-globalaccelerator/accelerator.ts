@@ -118,14 +118,14 @@ export class CcAccelerator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAcceleratorProps) {
-        this._enabled = config.enabled;
-        this._flowLogsEnabled = config.flowLogsEnabled;
-        this._flowLogsS3Bucket = config.flowLogsS3Bucket;
-        this._flowLogsS3Prefix = config.flowLogsS3Prefix;
-        this._ipAddressType = config.ipAddressType;
-        this._ipAddresses = config.ipAddresses;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.flowLogsEnabled !== undefined) { this._flowLogsEnabled = config.flowLogsEnabled; }
+        if (config.flowLogsS3Bucket !== undefined) { this._flowLogsS3Bucket = config.flowLogsS3Bucket; }
+        if (config.flowLogsS3Prefix !== undefined) { this._flowLogsS3Prefix = config.flowLogsS3Prefix; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipAddresses !== undefined) { this._ipAddresses = config.ipAddresses; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

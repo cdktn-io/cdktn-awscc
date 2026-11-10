@@ -544,3 +544,44 @@ describe("the generated tree stays free of aws-cdk-lib", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("literals next to tokens are escaped for Terraform", () => {
+  it("a token-bearing IAM document keeps a quote, a backslash and a backslash-n in its literals (HCL-quoted inside jsonencode)", () => {
+    const stack = newStack();
+    const arn = new TerraformVariable(stack, "arn", { type: "string" });
+    CcRole()._fromCfn(stack, "R", {
+      AssumeRolePolicyDocument: {
+        Statement: [{ Resource: [arn.stringValue], Condition: { x: 'a"b', y: "C:\\dir", z: "a\\nb*", w: "line\nbreak", h: "${aws:username}" } }],
+      },
+    });
+    expect(bodyOf(stack, "awscc_iam_role", "R").assume_role_policy_document).toBe(
+      '${jsonencode({"Statement" = [{"Resource" = [var.arn], "Condition" = {"x" = "a\\"b", "y" = "C:\\\\dir", "z" = "a\\\\nb*", "w" = "line\\nbreak", "h" = "$${aws:username}"}}]})}',
+    );
+  });
+
+  it("a string mixing a token with a literal ${ escapes only the literal part", () => {
+    const stack = newStack();
+    const arn = new TerraformVariable(stack, "arn", { type: "string" });
+    CcRole()._fromCfn(stack, "R", { Description: `arn:\${${"aws:username"}}:${arn.stringValue}` });
+    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("arn:$${aws:username}:${var.arn}");
+  });
+});
+
+describe("numbers", () => {
+  it("NaN and Infinity are refused instead of rendering as null", () => {
+    for (const bad of [NaN, Infinity]) {
+      expect(failure(() => CcQueue()._fromCfn(newStack(), "Q", { DelaySeconds: bad }))).toMatchObject({ path: "DelaySeconds" });
+    }
+  });
+});
+
+describe("hydrating a handle that already holds values", () => {
+  it("keeps what the user set through setters, and what an earlier hydrate set", () => {
+    const stack = newStack();
+    const q = new (CcQueue())(stack, "Q", {});
+    q.queueName = "set-by-user";
+    q._hydrateFromCfn({ VisibilityTimeout: 5 });
+    q._hydrateFromCfn({ DelaySeconds: 3 });
+    expect(bodyOf(stack, "awscc_sqs_queue", "Q")).toEqual({ queue_name: "set-by-user", visibility_timeout: 5, delay_seconds: 3 });
+  });
+});

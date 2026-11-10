@@ -90,9 +90,9 @@ export class CcCustomDetectionRuleAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomDetectionRuleAssociationProps) {
-        this._mode = config.mode;
-        this._ruleId = config.ruleId;
-        this._tags.internalValue = config.tags;
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.ruleId !== undefined) { this._ruleId = config.ruleId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

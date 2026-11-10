@@ -95,12 +95,12 @@ export class CcArchive extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcArchiveProps) {
-        this._archiveName = config.archiveName;
-        this._description = config.description;
-        this._eventPattern = config.eventPattern;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._retentionDays = config.retentionDays;
-        this._sourceArn = config.sourceArn;
+        if (config.archiveName !== undefined) { this._archiveName = config.archiveName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventPattern !== undefined) { this._eventPattern = config.eventPattern; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.retentionDays !== undefined) { this._retentionDays = config.retentionDays; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
     }
 
     /** @internal */

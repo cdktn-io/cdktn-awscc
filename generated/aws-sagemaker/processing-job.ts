@@ -154,17 +154,17 @@ export class CcProcessingJob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProcessingJobProps) {
-        this._appSpecification.internalValue = config.appSpecification;
-        this._environment = config.environment;
-        this._experimentConfig.internalValue = config.experimentConfig;
-        this._networkConfig.internalValue = config.networkConfig;
-        this._processingInputs.internalValue = config.processingInputs;
-        this._processingJobName = config.processingJobName;
-        this._processingOutputConfig.internalValue = config.processingOutputConfig;
-        this._processingResources.internalValue = config.processingResources;
-        this._roleArn = config.roleArn;
-        this._stoppingCondition.internalValue = config.stoppingCondition;
-        this._tags.internalValue = config.tags;
+        if (config.appSpecification !== undefined) { this._appSpecification.internalValue = config.appSpecification; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.experimentConfig !== undefined) { this._experimentConfig.internalValue = config.experimentConfig; }
+        if (config.networkConfig !== undefined) { this._networkConfig.internalValue = config.networkConfig; }
+        if (config.processingInputs !== undefined) { this._processingInputs.internalValue = config.processingInputs; }
+        if (config.processingJobName !== undefined) { this._processingJobName = config.processingJobName; }
+        if (config.processingOutputConfig !== undefined) { this._processingOutputConfig.internalValue = config.processingOutputConfig; }
+        if (config.processingResources !== undefined) { this._processingResources.internalValue = config.processingResources; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stoppingCondition !== undefined) { this._stoppingCondition.internalValue = config.stoppingCondition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

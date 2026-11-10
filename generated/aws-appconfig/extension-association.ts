@@ -94,11 +94,11 @@ export class CcExtensionAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExtensionAssociationProps = {}) {
-        this._extensionIdentifier = config.extensionIdentifier;
-        this._extensionVersionNumber = config.extensionVersionNumber;
-        this._parameters = config.parameters;
-        this._resourceIdentifier = config.resourceIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.extensionIdentifier !== undefined) { this._extensionIdentifier = config.extensionIdentifier; }
+        if (config.extensionVersionNumber !== undefined) { this._extensionVersionNumber = config.extensionVersionNumber; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

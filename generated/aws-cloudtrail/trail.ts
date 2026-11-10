@@ -176,23 +176,23 @@ export class CcTrail extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrailProps) {
-        this._advancedEventSelectors.internalValue = config.advancedEventSelectors;
-        this._aggregationConfigurations.internalValue = config.aggregationConfigurations;
-        this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn;
-        this._cloudwatchLogsRoleArn = config.cloudwatchLogsRoleArn;
-        this._enableLogFileValidation = config.enableLogFileValidation;
-        this._eventSelectors.internalValue = config.eventSelectors;
-        this._includeGlobalServiceEvents = config.includeGlobalServiceEvents;
-        this._insightSelectors.internalValue = config.insightSelectors;
-        this._isLogging = config.isLogging;
-        this._isMultiRegionTrail = config.isMultiRegionTrail;
-        this._isOrganizationTrail = config.isOrganizationTrail;
-        this._kmsKeyId = config.kmsKeyId;
-        this._s3BucketName = config.s3BucketName;
-        this._s3KeyPrefix = config.s3KeyPrefix;
-        this._snsTopicName = config.snsTopicName;
-        this._tags.internalValue = config.tags;
-        this._trailName = config.trailName;
+        if (config.advancedEventSelectors !== undefined) { this._advancedEventSelectors.internalValue = config.advancedEventSelectors; }
+        if (config.aggregationConfigurations !== undefined) { this._aggregationConfigurations.internalValue = config.aggregationConfigurations; }
+        if (config.cloudwatchLogsLogGroupArn !== undefined) { this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn; }
+        if (config.cloudwatchLogsRoleArn !== undefined) { this._cloudwatchLogsRoleArn = config.cloudwatchLogsRoleArn; }
+        if (config.enableLogFileValidation !== undefined) { this._enableLogFileValidation = config.enableLogFileValidation; }
+        if (config.eventSelectors !== undefined) { this._eventSelectors.internalValue = config.eventSelectors; }
+        if (config.includeGlobalServiceEvents !== undefined) { this._includeGlobalServiceEvents = config.includeGlobalServiceEvents; }
+        if (config.insightSelectors !== undefined) { this._insightSelectors.internalValue = config.insightSelectors; }
+        if (config.isLogging !== undefined) { this._isLogging = config.isLogging; }
+        if (config.isMultiRegionTrail !== undefined) { this._isMultiRegionTrail = config.isMultiRegionTrail; }
+        if (config.isOrganizationTrail !== undefined) { this._isOrganizationTrail = config.isOrganizationTrail; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.s3BucketName !== undefined) { this._s3BucketName = config.s3BucketName; }
+        if (config.s3KeyPrefix !== undefined) { this._s3KeyPrefix = config.s3KeyPrefix; }
+        if (config.snsTopicName !== undefined) { this._snsTopicName = config.snsTopicName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trailName !== undefined) { this._trailName = config.trailName; }
     }
 
     /** @internal */

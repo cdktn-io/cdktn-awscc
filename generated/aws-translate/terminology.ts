@@ -110,12 +110,12 @@ export class CcTerminology extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTerminologyProps) {
-        this._description = config.description;
-        this._encryptionKey.internalValue = config.encryptionKey;
-        this._mergeStrategy = config.mergeStrategy;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._terminologyData.internalValue = config.terminologyData;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey.internalValue = config.encryptionKey; }
+        if (config.mergeStrategy !== undefined) { this._mergeStrategy = config.mergeStrategy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.terminologyData !== undefined) { this._terminologyData.internalValue = config.terminologyData; }
     }
 
     /** @internal */

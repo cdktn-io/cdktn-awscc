@@ -111,12 +111,12 @@ export class CcArtifact extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcArtifactProps) {
-        this._artifactName = config.artifactName;
-        this._artifactType = config.artifactType;
-        this._metadataProperties.internalValue = config.metadataProperties;
-        this._properties = config.properties;
-        this._source.internalValue = config.source;
-        this._tags.internalValue = config.tags;
+        if (config.artifactName !== undefined) { this._artifactName = config.artifactName; }
+        if (config.artifactType !== undefined) { this._artifactType = config.artifactType; }
+        if (config.metadataProperties !== undefined) { this._metadataProperties.internalValue = config.metadataProperties; }
+        if (config.properties !== undefined) { this._properties = config.properties; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

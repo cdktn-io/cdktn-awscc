@@ -96,12 +96,12 @@ export class CcManagedLoginBranding extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcManagedLoginBrandingProps) {
-        this._assets.internalValue = config.assets;
-        this._clientId = config.clientId;
-        this._returnMergedResources = config.returnMergedResources;
-        this._settings = config.settings;
-        this._useCognitoProvidedValues = config.useCognitoProvidedValues;
-        this._userPoolId = config.userPoolId;
+        if (config.assets !== undefined) { this._assets.internalValue = config.assets; }
+        if (config.clientId !== undefined) { this._clientId = config.clientId; }
+        if (config.returnMergedResources !== undefined) { this._returnMergedResources = config.returnMergedResources; }
+        if (config.settings !== undefined) { this._settings = config.settings; }
+        if (config.useCognitoProvidedValues !== undefined) { this._useCognitoProvidedValues = config.useCognitoProvidedValues; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

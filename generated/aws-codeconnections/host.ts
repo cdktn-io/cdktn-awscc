@@ -103,11 +103,11 @@ export class CcHost extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostProps) {
-        this._name = config.name;
-        this._providerEndpoint = config.providerEndpoint;
-        this._providerType = config.providerType;
-        this._tags.internalValue = config.tags;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerEndpoint !== undefined) { this._providerEndpoint = config.providerEndpoint; }
+        if (config.providerType !== undefined) { this._providerType = config.providerType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
     }
 
     /** @internal */

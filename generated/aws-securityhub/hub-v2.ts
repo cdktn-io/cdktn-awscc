@@ -84,8 +84,8 @@ export class CcHubV2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHubV2Props = {}) {
-        this._networkScanning.internalValue = config.networkScanning;
-        this._tags = config.tags;
+        if (config.networkScanning !== undefined) { this._networkScanning.internalValue = config.networkScanning; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

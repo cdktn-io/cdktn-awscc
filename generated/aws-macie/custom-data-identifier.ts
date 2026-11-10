@@ -114,13 +114,13 @@ export class CcCustomDataIdentifier extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomDataIdentifierProps) {
-        this._description = config.description;
-        this._ignoreWords = config.ignoreWords;
-        this._keywords = config.keywords;
-        this._maximumMatchDistance = config.maximumMatchDistance;
-        this._name = config.name;
-        this._regex = config.regex;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ignoreWords !== undefined) { this._ignoreWords = config.ignoreWords; }
+        if (config.keywords !== undefined) { this._keywords = config.keywords; }
+        if (config.maximumMatchDistance !== undefined) { this._maximumMatchDistance = config.maximumMatchDistance; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.regex !== undefined) { this._regex = config.regex; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

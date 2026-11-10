@@ -77,7 +77,7 @@ export class CcCertificateAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateAssociationProps) {
-        this._arn = config.arn;
+        if (config.arn !== undefined) { this._arn = config.arn; }
     }
 
     /** @internal */

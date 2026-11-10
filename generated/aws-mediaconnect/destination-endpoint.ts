@@ -95,10 +95,10 @@ export class CcDestinationEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDestinationEndpointProps) {
-        this._configuration.internalValue = config.configuration;
-        this._description = config.description;
-        this._regionName = config.regionName;
-        this._tags.internalValue = config.tags;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.regionName !== undefined) { this._regionName = config.regionName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

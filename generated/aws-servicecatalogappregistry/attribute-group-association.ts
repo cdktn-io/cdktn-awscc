@@ -83,8 +83,8 @@ export class CcAttributeGroupAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAttributeGroupAssociationProps) {
-        this._application = config.application;
-        this._attributeGroup = config.attributeGroup;
+        if (config.application !== undefined) { this._application = config.application; }
+        if (config.attributeGroup !== undefined) { this._attributeGroup = config.attributeGroup; }
     }
 
     /** @internal */

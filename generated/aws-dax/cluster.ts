@@ -132,21 +132,21 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._availabilityZones = config.availabilityZones;
-        this._clusterEndpointEncryptionType = config.clusterEndpointEncryptionType;
-        this._clusterName = config.clusterName;
-        this._description = config.description;
-        this._iamRoleArn = config.iamRoleArn;
-        this._networkType = config.networkType;
-        this._nodeType = config.nodeType;
-        this._notificationTopicArn = config.notificationTopicArn;
-        this._parameterGroupName = config.parameterGroupName;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._replicationFactor = config.replicationFactor;
-        this._securityGroupIds = config.securityGroupIds;
-        this._sseSpecification.internalValue = config.sseSpecification;
-        this._subnetGroupName = config.subnetGroupName;
-        this._tags = config.tags;
+        if (config.availabilityZones !== undefined) { this._availabilityZones = config.availabilityZones; }
+        if (config.clusterEndpointEncryptionType !== undefined) { this._clusterEndpointEncryptionType = config.clusterEndpointEncryptionType; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.iamRoleArn !== undefined) { this._iamRoleArn = config.iamRoleArn; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.nodeType !== undefined) { this._nodeType = config.nodeType; }
+        if (config.notificationTopicArn !== undefined) { this._notificationTopicArn = config.notificationTopicArn; }
+        if (config.parameterGroupName !== undefined) { this._parameterGroupName = config.parameterGroupName; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.replicationFactor !== undefined) { this._replicationFactor = config.replicationFactor; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.sseSpecification !== undefined) { this._sseSpecification.internalValue = config.sseSpecification; }
+        if (config.subnetGroupName !== undefined) { this._subnetGroupName = config.subnetGroupName; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

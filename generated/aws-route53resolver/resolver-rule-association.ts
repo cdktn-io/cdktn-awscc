@@ -90,9 +90,9 @@ export class CcResolverRuleAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverRuleAssociationProps) {
-        this._name = config.name;
-        this._resolverRuleId = config.resolverRuleId;
-        this._vpcId = config.vpcId;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resolverRuleId !== undefined) { this._resolverRuleId = config.resolverRuleId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

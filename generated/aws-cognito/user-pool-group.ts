@@ -91,11 +91,11 @@ export class CcUserPoolGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolGroupProps) {
-        this._description = config.description;
-        this._groupName = config.groupName;
-        this._precedence = config.precedence;
-        this._roleArn = config.roleArn;
-        this._userPoolId = config.userPoolId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.precedence !== undefined) { this._precedence = config.precedence; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

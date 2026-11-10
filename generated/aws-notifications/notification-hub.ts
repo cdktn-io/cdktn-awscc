@@ -77,7 +77,7 @@ export class CcNotificationHub extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotificationHubProps) {
-        this._region = config.region;
+        if (config.region !== undefined) { this._region = config.region; }
     }
 
     /** @internal */

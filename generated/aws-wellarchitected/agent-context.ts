@@ -95,10 +95,10 @@ export class CcAgentContext extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentContextProps) {
-        this._content = config.content;
-        this._contextType = config.contextType;
-        this._profileArn = config.profileArn;
-        this._title = config.title;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.contextType !== undefined) { this._contextType = config.contextType; }
+        if (config.profileArn !== undefined) { this._profileArn = config.profileArn; }
+        if (config.title !== undefined) { this._title = config.title; }
     }
 
     /** @internal */

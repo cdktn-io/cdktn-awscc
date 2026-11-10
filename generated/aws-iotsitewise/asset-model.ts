@@ -140,15 +140,15 @@ export class CcAssetModel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssetModelProps) {
-        this._assetModelCompositeModels.internalValue = config.assetModelCompositeModels;
-        this._assetModelDescription = config.assetModelDescription;
-        this._assetModelExternalId = config.assetModelExternalId;
-        this._assetModelHierarchies.internalValue = config.assetModelHierarchies;
-        this._assetModelName = config.assetModelName;
-        this._assetModelProperties.internalValue = config.assetModelProperties;
-        this._assetModelType = config.assetModelType;
-        this._enforcedAssetModelInterfaceRelationships.internalValue = config.enforcedAssetModelInterfaceRelationships;
-        this._tags.internalValue = config.tags;
+        if (config.assetModelCompositeModels !== undefined) { this._assetModelCompositeModels.internalValue = config.assetModelCompositeModels; }
+        if (config.assetModelDescription !== undefined) { this._assetModelDescription = config.assetModelDescription; }
+        if (config.assetModelExternalId !== undefined) { this._assetModelExternalId = config.assetModelExternalId; }
+        if (config.assetModelHierarchies !== undefined) { this._assetModelHierarchies.internalValue = config.assetModelHierarchies; }
+        if (config.assetModelName !== undefined) { this._assetModelName = config.assetModelName; }
+        if (config.assetModelProperties !== undefined) { this._assetModelProperties.internalValue = config.assetModelProperties; }
+        if (config.assetModelType !== undefined) { this._assetModelType = config.assetModelType; }
+        if (config.enforcedAssetModelInterfaceRelationships !== undefined) { this._enforcedAssetModelInterfaceRelationships.internalValue = config.enforcedAssetModelInterfaceRelationships; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

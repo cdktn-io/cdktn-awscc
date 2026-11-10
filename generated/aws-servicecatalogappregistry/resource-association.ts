@@ -89,9 +89,9 @@ export class CcResourceAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceAssociationProps) {
-        this._application = config.application;
-        this._resource = config.resource;
-        this._resourceType = config.resourceType;
+        if (config.application !== undefined) { this._application = config.application; }
+        if (config.resource !== undefined) { this._resource = config.resource; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
     }
 
     /** @internal */

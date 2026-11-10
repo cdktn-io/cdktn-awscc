@@ -132,21 +132,21 @@ export class CcStack extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackProps) {
-        this._capabilities = config.capabilities;
-        this._description = config.description;
-        this._disableRollback = config.disableRollback;
-        this._enableTerminationProtection = config.enableTerminationProtection;
-        this._notificationArNs = config.notificationArNs;
-        this._parameters = config.parameters;
-        this._roleArn = config.roleArn;
-        this._stackName = config.stackName;
-        this._stackPolicyBody = config.stackPolicyBody;
-        this._stackPolicyUrl = config.stackPolicyUrl;
-        this._stackStatusReason = config.stackStatusReason;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateUrl = config.templateUrl;
-        this._timeoutInMinutes = config.timeoutInMinutes;
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.disableRollback !== undefined) { this._disableRollback = config.disableRollback; }
+        if (config.enableTerminationProtection !== undefined) { this._enableTerminationProtection = config.enableTerminationProtection; }
+        if (config.notificationArNs !== undefined) { this._notificationArNs = config.notificationArNs; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
+        if (config.stackPolicyBody !== undefined) { this._stackPolicyBody = config.stackPolicyBody; }
+        if (config.stackPolicyUrl !== undefined) { this._stackPolicyUrl = config.stackPolicyUrl; }
+        if (config.stackStatusReason !== undefined) { this._stackStatusReason = config.stackStatusReason; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateUrl !== undefined) { this._templateUrl = config.templateUrl; }
+        if (config.timeoutInMinutes !== undefined) { this._timeoutInMinutes = config.timeoutInMinutes; }
     }
 
     /** @internal */

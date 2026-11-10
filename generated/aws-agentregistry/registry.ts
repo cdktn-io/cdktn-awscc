@@ -142,16 +142,16 @@ export class CcRegistry extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryProps) {
-        this._approvalConfiguration.internalValue = config.approvalConfiguration;
-        this._authorizerType = config.authorizerType;
-        this._autoDetectionEnabled = config.autoDetectionEnabled;
-        this._autoDetectionScope = config.autoDetectionScope;
-        this._customMetadataSchemaConfiguration.internalValue = config.customMetadataSchemaConfiguration;
-        this._description = config.description;
-        this._discoveryConfiguration.internalValue = config.discoveryConfiguration;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.approvalConfiguration !== undefined) { this._approvalConfiguration.internalValue = config.approvalConfiguration; }
+        if (config.authorizerType !== undefined) { this._authorizerType = config.authorizerType; }
+        if (config.autoDetectionEnabled !== undefined) { this._autoDetectionEnabled = config.autoDetectionEnabled; }
+        if (config.autoDetectionScope !== undefined) { this._autoDetectionScope = config.autoDetectionScope; }
+        if (config.customMetadataSchemaConfiguration !== undefined) { this._customMetadataSchemaConfiguration.internalValue = config.customMetadataSchemaConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.discoveryConfiguration !== undefined) { this._discoveryConfiguration.internalValue = config.discoveryConfiguration; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

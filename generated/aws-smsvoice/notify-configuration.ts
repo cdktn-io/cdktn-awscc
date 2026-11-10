@@ -120,14 +120,14 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotifyConfigurationProps) {
-        this._defaultTemplateId = config.defaultTemplateId;
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._displayName = config.displayName;
-        this._enabledChannels = config.enabledChannels;
-        this._enabledCountries = config.enabledCountries;
-        this._poolId = config.poolId;
-        this._tags.internalValue = config.tags;
-        this._useCase = config.useCase;
+        if (config.defaultTemplateId !== undefined) { this._defaultTemplateId = config.defaultTemplateId; }
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.enabledChannels !== undefined) { this._enabledChannels = config.enabledChannels; }
+        if (config.enabledCountries !== undefined) { this._enabledCountries = config.enabledCountries; }
+        if (config.poolId !== undefined) { this._poolId = config.poolId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useCase !== undefined) { this._useCase = config.useCase; }
     }
 
     /** @internal */

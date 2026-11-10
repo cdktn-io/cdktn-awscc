@@ -182,21 +182,21 @@ export class CcJobDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobDefinitionProps) {
-        this._consumableResourceProperties.internalValue = config.consumableResourceProperties;
-        this._containerProperties.internalValue = config.containerProperties;
-        this._ecsProperties.internalValue = config.ecsProperties;
-        this._eksProperties.internalValue = config.eksProperties;
-        this._jobDefinitionName = config.jobDefinitionName;
-        this._nodeProperties.internalValue = config.nodeProperties;
-        this._parameters = config.parameters;
-        this._platformCapabilities = config.platformCapabilities;
-        this._propagateTags = config.propagateTags;
-        this._resourceRetentionPolicy.internalValue = config.resourceRetentionPolicy;
-        this._retryStrategy.internalValue = config.retryStrategy;
-        this._schedulingPriority = config.schedulingPriority;
-        this._tags = config.tags;
-        this._timeout.internalValue = config.timeout;
-        this._type = config.type;
+        if (config.consumableResourceProperties !== undefined) { this._consumableResourceProperties.internalValue = config.consumableResourceProperties; }
+        if (config.containerProperties !== undefined) { this._containerProperties.internalValue = config.containerProperties; }
+        if (config.ecsProperties !== undefined) { this._ecsProperties.internalValue = config.ecsProperties; }
+        if (config.eksProperties !== undefined) { this._eksProperties.internalValue = config.eksProperties; }
+        if (config.jobDefinitionName !== undefined) { this._jobDefinitionName = config.jobDefinitionName; }
+        if (config.nodeProperties !== undefined) { this._nodeProperties.internalValue = config.nodeProperties; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.platformCapabilities !== undefined) { this._platformCapabilities = config.platformCapabilities; }
+        if (config.propagateTags !== undefined) { this._propagateTags = config.propagateTags; }
+        if (config.resourceRetentionPolicy !== undefined) { this._resourceRetentionPolicy.internalValue = config.resourceRetentionPolicy; }
+        if (config.retryStrategy !== undefined) { this._retryStrategy.internalValue = config.retryStrategy; }
+        if (config.schedulingPriority !== undefined) { this._schedulingPriority = config.schedulingPriority; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.timeout !== undefined) { this._timeout.internalValue = config.timeout; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

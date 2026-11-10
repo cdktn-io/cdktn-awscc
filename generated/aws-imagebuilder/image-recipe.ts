@@ -143,17 +143,17 @@ export class CcImageRecipe extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImageRecipeProps) {
-        this._additionalInstanceConfiguration.internalValue = config.additionalInstanceConfiguration;
-        this._amiTags = config.amiTags;
-        this._amiWatermarks = config.amiWatermarks;
-        this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
-        this._components.internalValue = config.components;
-        this._description = config.description;
-        this._name = config.name;
-        this._parentImage = config.parentImage;
-        this._tags = config.tags;
-        this._version = config.version;
-        this._workingDirectory = config.workingDirectory;
+        if (config.additionalInstanceConfiguration !== undefined) { this._additionalInstanceConfiguration.internalValue = config.additionalInstanceConfiguration; }
+        if (config.amiTags !== undefined) { this._amiTags = config.amiTags; }
+        if (config.amiWatermarks !== undefined) { this._amiWatermarks = config.amiWatermarks; }
+        if (config.blockDeviceMappings !== undefined) { this._blockDeviceMappings.internalValue = config.blockDeviceMappings; }
+        if (config.components !== undefined) { this._components.internalValue = config.components; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentImage !== undefined) { this._parentImage = config.parentImage; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
+        if (config.workingDirectory !== undefined) { this._workingDirectory = config.workingDirectory; }
     }
 
     /** @internal */

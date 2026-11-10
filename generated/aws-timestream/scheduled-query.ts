@@ -143,16 +143,16 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledQueryProps) {
-        this._clientToken = config.clientToken;
-        this._errorReportConfiguration.internalValue = config.errorReportConfiguration;
-        this._kmsKeyId = config.kmsKeyId;
-        this._notificationConfiguration.internalValue = config.notificationConfiguration;
-        this._queryString = config.queryString;
-        this._scheduleConfiguration.internalValue = config.scheduleConfiguration;
-        this._scheduledQueryExecutionRoleArn = config.scheduledQueryExecutionRoleArn;
-        this._scheduledQueryName = config.scheduledQueryName;
-        this._tags.internalValue = config.tags;
-        this._targetConfiguration.internalValue = config.targetConfiguration;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.errorReportConfiguration !== undefined) { this._errorReportConfiguration.internalValue = config.errorReportConfiguration; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.notificationConfiguration !== undefined) { this._notificationConfiguration.internalValue = config.notificationConfiguration; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.scheduleConfiguration !== undefined) { this._scheduleConfiguration.internalValue = config.scheduleConfiguration; }
+        if (config.scheduledQueryExecutionRoleArn !== undefined) { this._scheduledQueryExecutionRoleArn = config.scheduledQueryExecutionRoleArn; }
+        if (config.scheduledQueryName !== undefined) { this._scheduledQueryName = config.scheduledQueryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetConfiguration !== undefined) { this._targetConfiguration.internalValue = config.targetConfiguration; }
     }
 
     /** @internal */

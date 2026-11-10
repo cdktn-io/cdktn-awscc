@@ -128,15 +128,15 @@ export class CcLocationFSxWindows extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationFSxWindowsProps) {
-        this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
-        this._customSecretConfig.internalValue = config.customSecretConfig;
-        this._domain = config.domain;
-        this._fsxFilesystemArn = config.fsxFilesystemArn;
-        this._password = config.password;
-        this._securityGroupArns = config.securityGroupArns;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
-        this._user = config.user;
+        if (config.cmkSecretConfig !== undefined) { this._cmkSecretConfig.internalValue = config.cmkSecretConfig; }
+        if (config.customSecretConfig !== undefined) { this._customSecretConfig.internalValue = config.customSecretConfig; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.fsxFilesystemArn !== undefined) { this._fsxFilesystemArn = config.fsxFilesystemArn; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.securityGroupArns !== undefined) { this._securityGroupArns = config.securityGroupArns; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.user !== undefined) { this._user = config.user; }
     }
 
     /** @internal */

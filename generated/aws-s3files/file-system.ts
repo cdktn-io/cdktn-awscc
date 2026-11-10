@@ -107,14 +107,14 @@ export class CcFileSystem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFileSystemProps) {
-        this._acceptBucketWarning = config.acceptBucketWarning;
-        this._bucket = config.bucket;
-        this._clientToken = config.clientToken;
-        this._kmsKeyId = config.kmsKeyId;
-        this._prefix = config.prefix;
-        this._roleArn = config.roleArn;
-        this._synchronizationConfiguration.internalValue = config.synchronizationConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.acceptBucketWarning !== undefined) { this._acceptBucketWarning = config.acceptBucketWarning; }
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.prefix !== undefined) { this._prefix = config.prefix; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.synchronizationConfiguration !== undefined) { this._synchronizationConfiguration.internalValue = config.synchronizationConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

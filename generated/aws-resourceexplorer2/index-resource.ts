@@ -79,8 +79,8 @@ export class CcIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIndexProps) {
-        this._tags = config.tags;
-        this._type = config.type;
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

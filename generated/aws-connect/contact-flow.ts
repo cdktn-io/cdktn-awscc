@@ -114,13 +114,13 @@ export class CcContactFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactFlowProps) {
-        this._content = config.content;
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

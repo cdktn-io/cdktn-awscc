@@ -120,13 +120,13 @@ export class CcBridge extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBridgeProps) {
-        this._egressGatewayBridge.internalValue = config.egressGatewayBridge;
-        this._ingressGatewayBridge.internalValue = config.ingressGatewayBridge;
-        this._name = config.name;
-        this._outputs.internalValue = config.outputs;
-        this._placementArn = config.placementArn;
-        this._sourceFailoverConfig.internalValue = config.sourceFailoverConfig;
-        this._sources.internalValue = config.sources;
+        if (config.egressGatewayBridge !== undefined) { this._egressGatewayBridge.internalValue = config.egressGatewayBridge; }
+        if (config.ingressGatewayBridge !== undefined) { this._ingressGatewayBridge.internalValue = config.ingressGatewayBridge; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputs !== undefined) { this._outputs.internalValue = config.outputs; }
+        if (config.placementArn !== undefined) { this._placementArn = config.placementArn; }
+        if (config.sourceFailoverConfig !== undefined) { this._sourceFailoverConfig.internalValue = config.sourceFailoverConfig; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
     }
 
     /** @internal */

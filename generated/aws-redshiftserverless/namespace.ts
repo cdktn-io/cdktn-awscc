@@ -169,22 +169,22 @@ export class CcNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNamespaceProps) {
-        this._adminPasswordSecretKmsKeyId = config.adminPasswordSecretKmsKeyId;
-        this._adminUserPassword = config.adminUserPassword;
-        this._adminUsername = config.adminUsername;
-        this._dbName = config.dbName;
-        this._defaultIamRoleArn = config.defaultIamRoleArn;
-        this._finalSnapshotName = config.finalSnapshotName;
-        this._finalSnapshotRetentionPeriod = config.finalSnapshotRetentionPeriod;
-        this._iamRoles = config.iamRoles;
-        this._kmsKeyId = config.kmsKeyId;
-        this._logExports = config.logExports;
-        this._manageAdminPassword = config.manageAdminPassword;
-        this._namespaceName = config.namespaceName;
-        this._namespaceResourcePolicy = config.namespaceResourcePolicy;
-        this._redshiftIdcApplicationArn = config.redshiftIdcApplicationArn;
-        this._snapshotCopyConfigurations.internalValue = config.snapshotCopyConfigurations;
-        this._tags.internalValue = config.tags;
+        if (config.adminPasswordSecretKmsKeyId !== undefined) { this._adminPasswordSecretKmsKeyId = config.adminPasswordSecretKmsKeyId; }
+        if (config.adminUserPassword !== undefined) { this._adminUserPassword = config.adminUserPassword; }
+        if (config.adminUsername !== undefined) { this._adminUsername = config.adminUsername; }
+        if (config.dbName !== undefined) { this._dbName = config.dbName; }
+        if (config.defaultIamRoleArn !== undefined) { this._defaultIamRoleArn = config.defaultIamRoleArn; }
+        if (config.finalSnapshotName !== undefined) { this._finalSnapshotName = config.finalSnapshotName; }
+        if (config.finalSnapshotRetentionPeriod !== undefined) { this._finalSnapshotRetentionPeriod = config.finalSnapshotRetentionPeriod; }
+        if (config.iamRoles !== undefined) { this._iamRoles = config.iamRoles; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.logExports !== undefined) { this._logExports = config.logExports; }
+        if (config.manageAdminPassword !== undefined) { this._manageAdminPassword = config.manageAdminPassword; }
+        if (config.namespaceName !== undefined) { this._namespaceName = config.namespaceName; }
+        if (config.namespaceResourcePolicy !== undefined) { this._namespaceResourcePolicy = config.namespaceResourcePolicy; }
+        if (config.redshiftIdcApplicationArn !== undefined) { this._redshiftIdcApplicationArn = config.redshiftIdcApplicationArn; }
+        if (config.snapshotCopyConfigurations !== undefined) { this._snapshotCopyConfigurations.internalValue = config.snapshotCopyConfigurations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

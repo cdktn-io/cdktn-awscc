@@ -154,20 +154,20 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._brokerNodeGroupInfo.internalValue = config.brokerNodeGroupInfo;
-        this._clientAuthentication.internalValue = config.clientAuthentication;
-        this._clusterName = config.clusterName;
-        this._configurationInfo.internalValue = config.configurationInfo;
-        this._encryptionInfo.internalValue = config.encryptionInfo;
-        this._enhancedMonitoring = config.enhancedMonitoring;
-        this._kafkaVersion = config.kafkaVersion;
-        this._loggingInfo.internalValue = config.loggingInfo;
-        this._numberOfBrokerNodes = config.numberOfBrokerNodes;
-        this._openMonitoring.internalValue = config.openMonitoring;
-        this._rebalancing.internalValue = config.rebalancing;
-        this._storageMode = config.storageMode;
-        this._tags = config.tags;
-        this._zookeeperAccess.internalValue = config.zookeeperAccess;
+        if (config.brokerNodeGroupInfo !== undefined) { this._brokerNodeGroupInfo.internalValue = config.brokerNodeGroupInfo; }
+        if (config.clientAuthentication !== undefined) { this._clientAuthentication.internalValue = config.clientAuthentication; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.configurationInfo !== undefined) { this._configurationInfo.internalValue = config.configurationInfo; }
+        if (config.encryptionInfo !== undefined) { this._encryptionInfo.internalValue = config.encryptionInfo; }
+        if (config.enhancedMonitoring !== undefined) { this._enhancedMonitoring = config.enhancedMonitoring; }
+        if (config.kafkaVersion !== undefined) { this._kafkaVersion = config.kafkaVersion; }
+        if (config.loggingInfo !== undefined) { this._loggingInfo.internalValue = config.loggingInfo; }
+        if (config.numberOfBrokerNodes !== undefined) { this._numberOfBrokerNodes = config.numberOfBrokerNodes; }
+        if (config.openMonitoring !== undefined) { this._openMonitoring.internalValue = config.openMonitoring; }
+        if (config.rebalancing !== undefined) { this._rebalancing.internalValue = config.rebalancing; }
+        if (config.storageMode !== undefined) { this._storageMode = config.storageMode; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.zookeeperAccess !== undefined) { this._zookeeperAccess.internalValue = config.zookeeperAccess; }
     }
 
     /** @internal */

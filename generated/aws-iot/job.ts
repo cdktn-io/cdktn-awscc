@@ -179,22 +179,22 @@ export class CcJob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobProps) {
-        this._abortConfig.internalValue = config.abortConfig;
-        this._description = config.description;
-        this._destinationPackageVersions = config.destinationPackageVersions;
-        this._document = config.document;
-        this._documentParameters = config.documentParameters;
-        this._documentSource = config.documentSource;
-        this._jobExecutionsRetryConfig.internalValue = config.jobExecutionsRetryConfig;
-        this._jobExecutionsRolloutConfig.internalValue = config.jobExecutionsRolloutConfig;
-        this._jobId = config.jobId;
-        this._jobTemplateArn = config.jobTemplateArn;
-        this._presignedUrlConfig.internalValue = config.presignedUrlConfig;
-        this._schedulingConfig.internalValue = config.schedulingConfig;
-        this._tags.internalValue = config.tags;
-        this._targetSelection = config.targetSelection;
-        this._targets = config.targets;
-        this._timeoutConfig.internalValue = config.timeoutConfig;
+        if (config.abortConfig !== undefined) { this._abortConfig.internalValue = config.abortConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationPackageVersions !== undefined) { this._destinationPackageVersions = config.destinationPackageVersions; }
+        if (config.document !== undefined) { this._document = config.document; }
+        if (config.documentParameters !== undefined) { this._documentParameters = config.documentParameters; }
+        if (config.documentSource !== undefined) { this._documentSource = config.documentSource; }
+        if (config.jobExecutionsRetryConfig !== undefined) { this._jobExecutionsRetryConfig.internalValue = config.jobExecutionsRetryConfig; }
+        if (config.jobExecutionsRolloutConfig !== undefined) { this._jobExecutionsRolloutConfig.internalValue = config.jobExecutionsRolloutConfig; }
+        if (config.jobId !== undefined) { this._jobId = config.jobId; }
+        if (config.jobTemplateArn !== undefined) { this._jobTemplateArn = config.jobTemplateArn; }
+        if (config.presignedUrlConfig !== undefined) { this._presignedUrlConfig.internalValue = config.presignedUrlConfig; }
+        if (config.schedulingConfig !== undefined) { this._schedulingConfig.internalValue = config.schedulingConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetSelection !== undefined) { this._targetSelection = config.targetSelection; }
+        if (config.targets !== undefined) { this._targets = config.targets; }
+        if (config.timeoutConfig !== undefined) { this._timeoutConfig.internalValue = config.timeoutConfig; }
     }
 
     /** @internal */

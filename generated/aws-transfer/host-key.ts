@@ -108,12 +108,12 @@ export class CcHostKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostKeyProps) {
-        this._description = config.description;
-        this._hostKeyBody = config.hostKeyBody;
-        this._kmsKey = config.kmsKey;
-        this._serverId = config.serverId;
-        this._storageType = config.storageType;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.hostKeyBody !== undefined) { this._hostKeyBody = config.hostKeyBody; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.serverId !== undefined) { this._serverId = config.serverId; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

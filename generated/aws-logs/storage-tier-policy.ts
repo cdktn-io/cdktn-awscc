@@ -77,7 +77,7 @@ export class CcStorageTierPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStorageTierPolicyProps) {
-        this._storageTier = config.storageTier;
+        if (config.storageTier !== undefined) { this._storageTier = config.storageTier; }
     }
 
     /** @internal */

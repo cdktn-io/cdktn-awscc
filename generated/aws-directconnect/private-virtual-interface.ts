@@ -139,17 +139,17 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrivateVirtualInterfaceProps) {
-        this._allocatePrivateVirtualInterfaceRoleArn = config.allocatePrivateVirtualInterfaceRoleArn;
-        this._bgpPeers.internalValue = config.bgpPeers;
-        this._connectionId = config.connectionId;
-        this._directConnectGatewayId = config.directConnectGatewayId;
-        this._enableSiteLink = config.enableSiteLink;
-        this._mtu = config.mtu;
-        this._rateLimit = config.rateLimit;
-        this._tags.internalValue = config.tags;
-        this._virtualGatewayId = config.virtualGatewayId;
-        this._virtualInterfaceName = config.virtualInterfaceName;
-        this._vlan = config.vlan;
+        if (config.allocatePrivateVirtualInterfaceRoleArn !== undefined) { this._allocatePrivateVirtualInterfaceRoleArn = config.allocatePrivateVirtualInterfaceRoleArn; }
+        if (config.bgpPeers !== undefined) { this._bgpPeers.internalValue = config.bgpPeers; }
+        if (config.connectionId !== undefined) { this._connectionId = config.connectionId; }
+        if (config.directConnectGatewayId !== undefined) { this._directConnectGatewayId = config.directConnectGatewayId; }
+        if (config.enableSiteLink !== undefined) { this._enableSiteLink = config.enableSiteLink; }
+        if (config.mtu !== undefined) { this._mtu = config.mtu; }
+        if (config.rateLimit !== undefined) { this._rateLimit = config.rateLimit; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtualGatewayId !== undefined) { this._virtualGatewayId = config.virtualGatewayId; }
+        if (config.virtualInterfaceName !== undefined) { this._virtualInterfaceName = config.virtualInterfaceName; }
+        if (config.vlan !== undefined) { this._vlan = config.vlan; }
     }
 
     /** @internal */

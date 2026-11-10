@@ -127,17 +127,17 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._applicationId = config.applicationId;
-        this._configuration = config.configuration;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._documentEnrichmentConfiguration.internalValue = config.documentEnrichmentConfiguration;
-        this._indexId = config.indexId;
-        this._mediaExtractionConfiguration.internalValue = config.mediaExtractionConfiguration;
-        this._roleArn = config.roleArn;
-        this._syncSchedule = config.syncSchedule;
-        this._tags.internalValue = config.tags;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configuration !== undefined) { this._configuration = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.documentEnrichmentConfiguration !== undefined) { this._documentEnrichmentConfiguration.internalValue = config.documentEnrichmentConfiguration; }
+        if (config.indexId !== undefined) { this._indexId = config.indexId; }
+        if (config.mediaExtractionConfiguration !== undefined) { this._mediaExtractionConfiguration.internalValue = config.mediaExtractionConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.syncSchedule !== undefined) { this._syncSchedule = config.syncSchedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
     }
 
     /** @internal */

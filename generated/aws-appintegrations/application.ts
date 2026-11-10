@@ -143,17 +143,17 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._applicationConfig.internalValue = config.applicationConfig;
-        this._applicationSourceConfig.internalValue = config.applicationSourceConfig;
-        this._applicationType = config.applicationType;
-        this._description = config.description;
-        this._iframeConfig.internalValue = config.iframeConfig;
-        this._initializationTimeout = config.initializationTimeout;
-        this._isService = config.isService;
-        this._name = config.name;
-        this._namespace = config.namespace;
-        this._permissions = config.permissions;
-        this._tags.internalValue = config.tags;
+        if (config.applicationConfig !== undefined) { this._applicationConfig.internalValue = config.applicationConfig; }
+        if (config.applicationSourceConfig !== undefined) { this._applicationSourceConfig.internalValue = config.applicationSourceConfig; }
+        if (config.applicationType !== undefined) { this._applicationType = config.applicationType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.iframeConfig !== undefined) { this._iframeConfig.internalValue = config.iframeConfig; }
+        if (config.initializationTimeout !== undefined) { this._initializationTimeout = config.initializationTimeout; }
+        if (config.isService !== undefined) { this._isService = config.isService; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.permissions !== undefined) { this._permissions = config.permissions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

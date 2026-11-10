@@ -121,13 +121,13 @@ export class CcTableBucket extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableBucketProps) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._metricsConfiguration.internalValue = config.metricsConfiguration;
-        this._replicationConfiguration.internalValue = config.replicationConfiguration;
-        this._storageClassConfiguration.internalValue = config.storageClassConfiguration;
-        this._tableBucketName = config.tableBucketName;
-        this._tags.internalValue = config.tags;
-        this._unreferencedFileRemoval.internalValue = config.unreferencedFileRemoval;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.metricsConfiguration !== undefined) { this._metricsConfiguration.internalValue = config.metricsConfiguration; }
+        if (config.replicationConfiguration !== undefined) { this._replicationConfiguration.internalValue = config.replicationConfiguration; }
+        if (config.storageClassConfiguration !== undefined) { this._storageClassConfiguration.internalValue = config.storageClassConfiguration; }
+        if (config.tableBucketName !== undefined) { this._tableBucketName = config.tableBucketName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.unreferencedFileRemoval !== undefined) { this._unreferencedFileRemoval.internalValue = config.unreferencedFileRemoval; }
     }
 
     /** @internal */

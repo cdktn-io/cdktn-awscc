@@ -144,16 +144,16 @@ export class CcTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableProps) {
-        this._compaction.internalValue = config.compaction;
-        this._icebergMetadata.internalValue = config.icebergMetadata;
-        this._namespace = config.namespace;
-        this._openTableFormat = config.openTableFormat;
-        this._snapshotManagement.internalValue = config.snapshotManagement;
-        this._storageClassConfiguration.internalValue = config.storageClassConfiguration;
-        this._tableBucketArn = config.tableBucketArn;
-        this._tableName = config.tableName;
-        this._tags.internalValue = config.tags;
-        this._withoutMetadata = config.withoutMetadata;
+        if (config.compaction !== undefined) { this._compaction.internalValue = config.compaction; }
+        if (config.icebergMetadata !== undefined) { this._icebergMetadata.internalValue = config.icebergMetadata; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.openTableFormat !== undefined) { this._openTableFormat = config.openTableFormat; }
+        if (config.snapshotManagement !== undefined) { this._snapshotManagement.internalValue = config.snapshotManagement; }
+        if (config.storageClassConfiguration !== undefined) { this._storageClassConfiguration.internalValue = config.storageClassConfiguration; }
+        if (config.tableBucketArn !== undefined) { this._tableBucketArn = config.tableBucketArn; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.withoutMetadata !== undefined) { this._withoutMetadata = config.withoutMetadata; }
     }
 
     /** @internal */

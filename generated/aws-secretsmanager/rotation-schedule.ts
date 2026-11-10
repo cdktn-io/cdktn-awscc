@@ -116,13 +116,13 @@ export class CcRotationSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRotationScheduleProps) {
-        this._externalSecretRotationMetadata.internalValue = config.externalSecretRotationMetadata;
-        this._externalSecretRotationRoleArn = config.externalSecretRotationRoleArn;
-        this._hostedRotationLambda.internalValue = config.hostedRotationLambda;
-        this._rotateImmediatelyOnUpdate = config.rotateImmediatelyOnUpdate;
-        this._rotationLambdaArn = config.rotationLambdaArn;
-        this._rotationRules.internalValue = config.rotationRules;
-        this._secretId = config.secretId;
+        if (config.externalSecretRotationMetadata !== undefined) { this._externalSecretRotationMetadata.internalValue = config.externalSecretRotationMetadata; }
+        if (config.externalSecretRotationRoleArn !== undefined) { this._externalSecretRotationRoleArn = config.externalSecretRotationRoleArn; }
+        if (config.hostedRotationLambda !== undefined) { this._hostedRotationLambda.internalValue = config.hostedRotationLambda; }
+        if (config.rotateImmediatelyOnUpdate !== undefined) { this._rotateImmediatelyOnUpdate = config.rotateImmediatelyOnUpdate; }
+        if (config.rotationLambdaArn !== undefined) { this._rotationLambdaArn = config.rotationLambdaArn; }
+        if (config.rotationRules !== undefined) { this._rotationRules.internalValue = config.rotationRules; }
+        if (config.secretId !== undefined) { this._secretId = config.secretId; }
     }
 
     /** @internal */

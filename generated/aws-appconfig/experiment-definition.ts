@@ -147,18 +147,18 @@ export class CcExperimentDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExperimentDefinitionProps) {
-        this._applicationIdentifier = config.applicationIdentifier;
-        this._audienceDescription = config.audienceDescription;
-        this._audienceRule = config.audienceRule;
-        this._configurationProfileIdentifier = config.configurationProfileIdentifier;
-        this._control.internalValue = config.control;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._flagKey = config.flagKey;
-        this._hypothesis = config.hypothesis;
-        this._launchCriteria = config.launchCriteria;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._treatments.internalValue = config.treatments;
+        if (config.applicationIdentifier !== undefined) { this._applicationIdentifier = config.applicationIdentifier; }
+        if (config.audienceDescription !== undefined) { this._audienceDescription = config.audienceDescription; }
+        if (config.audienceRule !== undefined) { this._audienceRule = config.audienceRule; }
+        if (config.configurationProfileIdentifier !== undefined) { this._configurationProfileIdentifier = config.configurationProfileIdentifier; }
+        if (config.control !== undefined) { this._control.internalValue = config.control; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.flagKey !== undefined) { this._flagKey = config.flagKey; }
+        if (config.hypothesis !== undefined) { this._hypothesis = config.hypothesis; }
+        if (config.launchCriteria !== undefined) { this._launchCriteria = config.launchCriteria; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.treatments !== undefined) { this._treatments.internalValue = config.treatments; }
     }
 
     /** @internal */

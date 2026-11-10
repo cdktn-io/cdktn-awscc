@@ -83,8 +83,8 @@ export class CcBackupSelection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBackupSelectionProps) {
-        this._backupPlanId = config.backupPlanId;
-        this._backupSelection.internalValue = config.backupSelection;
+        if (config.backupPlanId !== undefined) { this._backupPlanId = config.backupPlanId; }
+        if (config.backupSelection !== undefined) { this._backupSelection.internalValue = config.backupSelection; }
     }
 
     /** @internal */

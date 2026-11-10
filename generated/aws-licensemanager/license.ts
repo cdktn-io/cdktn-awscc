@@ -139,18 +139,18 @@ export class CcLicense extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLicenseProps) {
-        this._beneficiary = config.beneficiary;
-        this._consumptionConfiguration.internalValue = config.consumptionConfiguration;
-        this._entitlements.internalValue = config.entitlements;
-        this._homeRegion = config.homeRegion;
-        this._issuer.internalValue = config.issuer;
-        this._licenseMetadata.internalValue = config.licenseMetadata;
-        this._licenseName = config.licenseName;
-        this._productName = config.productName;
-        this._productSku = config.productSku;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._validity.internalValue = config.validity;
+        if (config.beneficiary !== undefined) { this._beneficiary = config.beneficiary; }
+        if (config.consumptionConfiguration !== undefined) { this._consumptionConfiguration.internalValue = config.consumptionConfiguration; }
+        if (config.entitlements !== undefined) { this._entitlements.internalValue = config.entitlements; }
+        if (config.homeRegion !== undefined) { this._homeRegion = config.homeRegion; }
+        if (config.issuer !== undefined) { this._issuer.internalValue = config.issuer; }
+        if (config.licenseMetadata !== undefined) { this._licenseMetadata.internalValue = config.licenseMetadata; }
+        if (config.licenseName !== undefined) { this._licenseName = config.licenseName; }
+        if (config.productName !== undefined) { this._productName = config.productName; }
+        if (config.productSku !== undefined) { this._productSku = config.productSku; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.validity !== undefined) { this._validity.internalValue = config.validity; }
     }
 
     /** @internal */

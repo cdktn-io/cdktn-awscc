@@ -91,9 +91,9 @@ export class CcTransitGatewayConnectPeer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayConnectPeerProps) {
-        this._connectPeerConfiguration.internalValue = config.connectPeerConfiguration;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
+        if (config.connectPeerConfiguration !== undefined) { this._connectPeerConfiguration.internalValue = config.connectPeerConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
     }
 
     /** @internal */

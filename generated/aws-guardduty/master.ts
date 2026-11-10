@@ -89,9 +89,9 @@ export class CcMaster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMasterProps) {
-        this._detectorId = config.detectorId;
-        this._invitationId = config.invitationId;
-        this._masterId = config.masterId;
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.invitationId !== undefined) { this._invitationId = config.invitationId; }
+        if (config.masterId !== undefined) { this._masterId = config.masterId; }
     }
 
     /** @internal */

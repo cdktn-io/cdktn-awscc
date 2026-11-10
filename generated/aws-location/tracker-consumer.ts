@@ -79,8 +79,8 @@ export class CcTrackerConsumer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrackerConsumerProps) {
-        this._consumerArn = config.consumerArn;
-        this._trackerName = config.trackerName;
+        if (config.consumerArn !== undefined) { this._consumerArn = config.consumerArn; }
+        if (config.trackerName !== undefined) { this._trackerName = config.trackerName; }
     }
 
     /** @internal */

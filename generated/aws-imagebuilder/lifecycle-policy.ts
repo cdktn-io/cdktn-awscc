@@ -128,14 +128,14 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLifecyclePolicyProps) {
-        this._description = config.description;
-        this._executionRole = config.executionRole;
-        this._name = config.name;
-        this._policyDetails.internalValue = config.policyDetails;
-        this._resourceSelection.internalValue = config.resourceSelection;
-        this._resourceType = config.resourceType;
-        this._status = config.status;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyDetails !== undefined) { this._policyDetails.internalValue = config.policyDetails; }
+        if (config.resourceSelection !== undefined) { this._resourceSelection.internalValue = config.resourceSelection; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

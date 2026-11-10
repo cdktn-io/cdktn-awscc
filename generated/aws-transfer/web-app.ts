@@ -111,13 +111,13 @@ export class CcWebApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebAppProps) {
-        this._accessEndpoint = config.accessEndpoint;
-        this._endpointDetails.internalValue = config.endpointDetails;
-        this._identityProviderDetails.internalValue = config.identityProviderDetails;
-        this._tags.internalValue = config.tags;
-        this._webAppCustomization.internalValue = config.webAppCustomization;
-        this._webAppEndpointPolicy = config.webAppEndpointPolicy;
-        this._webAppUnits.internalValue = config.webAppUnits;
+        if (config.accessEndpoint !== undefined) { this._accessEndpoint = config.accessEndpoint; }
+        if (config.endpointDetails !== undefined) { this._endpointDetails.internalValue = config.endpointDetails; }
+        if (config.identityProviderDetails !== undefined) { this._identityProviderDetails.internalValue = config.identityProviderDetails; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.webAppCustomization !== undefined) { this._webAppCustomization.internalValue = config.webAppCustomization; }
+        if (config.webAppEndpointPolicy !== undefined) { this._webAppEndpointPolicy = config.webAppEndpointPolicy; }
+        if (config.webAppUnits !== undefined) { this._webAppUnits.internalValue = config.webAppUnits; }
     }
 
     /** @internal */

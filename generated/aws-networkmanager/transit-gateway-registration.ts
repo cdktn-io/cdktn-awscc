@@ -83,8 +83,8 @@ export class CcTransitGatewayRegistration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayRegistrationProps) {
-        this._globalNetworkId = config.globalNetworkId;
-        this._transitGatewayArn = config.transitGatewayArn;
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.transitGatewayArn !== undefined) { this._transitGatewayArn = config.transitGatewayArn; }
     }
 
     /** @internal */

@@ -103,11 +103,11 @@ export class CcFpgaImage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFpgaImageProps = {}) {
-        this._description = config.description;
-        this._inputStorageLocation.internalValue = config.inputStorageLocation;
-        this._logsStorageLocation.internalValue = config.logsStorageLocation;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inputStorageLocation !== undefined) { this._inputStorageLocation.internalValue = config.inputStorageLocation; }
+        if (config.logsStorageLocation !== undefined) { this._logsStorageLocation.internalValue = config.logsStorageLocation; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

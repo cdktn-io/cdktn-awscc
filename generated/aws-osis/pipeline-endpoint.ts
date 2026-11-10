@@ -83,8 +83,8 @@ export class CcPipelineEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPipelineEndpointProps) {
-        this._pipelineArn = config.pipelineArn;
-        this._vpcOptions.internalValue = config.vpcOptions;
+        if (config.pipelineArn !== undefined) { this._pipelineArn = config.pipelineArn; }
+        if (config.vpcOptions !== undefined) { this._vpcOptions.internalValue = config.vpcOptions; }
     }
 
     /** @internal */

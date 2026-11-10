@@ -189,22 +189,22 @@ export class CcSubscriber extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriberProps) {
-        this._batchConfiguration.internalValue = config.batchConfiguration;
-        this._description = config.description;
-        this._eventBusArn = config.eventBusArn;
-        this._filterConfiguration.internalValue = config.filterConfiguration;
-        this._invokeConfiguration.internalValue = config.invokeConfiguration;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._name = config.name;
-        this._onFailureConfiguration.internalValue = config.onFailureConfiguration;
-        this._pointInTimeConfiguration.internalValue = config.pointInTimeConfiguration;
-        this._resumePosition = config.resumePosition;
-        this._retryPolicy.internalValue = config.retryPolicy;
-        this._startingPosition = config.startingPosition;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._transformer.internalValue = config.transformer;
-        this._type = config.type;
+        if (config.batchConfiguration !== undefined) { this._batchConfiguration.internalValue = config.batchConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBusArn !== undefined) { this._eventBusArn = config.eventBusArn; }
+        if (config.filterConfiguration !== undefined) { this._filterConfiguration.internalValue = config.filterConfiguration; }
+        if (config.invokeConfiguration !== undefined) { this._invokeConfiguration.internalValue = config.invokeConfiguration; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.onFailureConfiguration !== undefined) { this._onFailureConfiguration.internalValue = config.onFailureConfiguration; }
+        if (config.pointInTimeConfiguration !== undefined) { this._pointInTimeConfiguration.internalValue = config.pointInTimeConfiguration; }
+        if (config.resumePosition !== undefined) { this._resumePosition = config.resumePosition; }
+        if (config.retryPolicy !== undefined) { this._retryPolicy.internalValue = config.retryPolicy; }
+        if (config.startingPosition !== undefined) { this._startingPosition = config.startingPosition; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transformer !== undefined) { this._transformer.internalValue = config.transformer; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

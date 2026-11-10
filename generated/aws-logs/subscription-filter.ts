@@ -126,15 +126,15 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriptionFilterProps) {
-        this._applyOnTransformedLogs = config.applyOnTransformedLogs;
-        this._destinationArn = config.destinationArn;
-        this._distribution = config.distribution;
-        this._emitSystemFields = config.emitSystemFields;
-        this._fieldSelectionCriteria = config.fieldSelectionCriteria;
-        this._filterName = config.filterName;
-        this._filterPattern = config.filterPattern;
-        this._logGroupName = config.logGroupName;
-        this._roleArn = config.roleArn;
+        if (config.applyOnTransformedLogs !== undefined) { this._applyOnTransformedLogs = config.applyOnTransformedLogs; }
+        if (config.destinationArn !== undefined) { this._destinationArn = config.destinationArn; }
+        if (config.distribution !== undefined) { this._distribution = config.distribution; }
+        if (config.emitSystemFields !== undefined) { this._emitSystemFields = config.emitSystemFields; }
+        if (config.fieldSelectionCriteria !== undefined) { this._fieldSelectionCriteria = config.fieldSelectionCriteria; }
+        if (config.filterName !== undefined) { this._filterName = config.filterName; }
+        if (config.filterPattern !== undefined) { this._filterPattern = config.filterPattern; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

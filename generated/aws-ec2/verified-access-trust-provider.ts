@@ -136,16 +136,16 @@ export class CcVerifiedAccessTrustProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVerifiedAccessTrustProviderProps) {
-        this._description = config.description;
-        this._deviceOptions.internalValue = config.deviceOptions;
-        this._deviceTrustProviderType = config.deviceTrustProviderType;
-        this._nativeApplicationOidcOptions.internalValue = config.nativeApplicationOidcOptions;
-        this._oidcOptions.internalValue = config.oidcOptions;
-        this._policyReferenceName = config.policyReferenceName;
-        this._sseSpecification.internalValue = config.sseSpecification;
-        this._tags.internalValue = config.tags;
-        this._trustProviderType = config.trustProviderType;
-        this._userTrustProviderType = config.userTrustProviderType;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.deviceOptions !== undefined) { this._deviceOptions.internalValue = config.deviceOptions; }
+        if (config.deviceTrustProviderType !== undefined) { this._deviceTrustProviderType = config.deviceTrustProviderType; }
+        if (config.nativeApplicationOidcOptions !== undefined) { this._nativeApplicationOidcOptions.internalValue = config.nativeApplicationOidcOptions; }
+        if (config.oidcOptions !== undefined) { this._oidcOptions.internalValue = config.oidcOptions; }
+        if (config.policyReferenceName !== undefined) { this._policyReferenceName = config.policyReferenceName; }
+        if (config.sseSpecification !== undefined) { this._sseSpecification.internalValue = config.sseSpecification; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trustProviderType !== undefined) { this._trustProviderType = config.trustProviderType; }
+        if (config.userTrustProviderType !== undefined) { this._userTrustProviderType = config.userTrustProviderType; }
     }
 
     /** @internal */

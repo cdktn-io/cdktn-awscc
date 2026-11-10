@@ -107,12 +107,12 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPullThroughCacheRuleProps = {}) {
-        this._credentialArn = config.credentialArn;
-        this._customRoleArn = config.customRoleArn;
-        this._ecrRepositoryPrefix = config.ecrRepositoryPrefix;
-        this._upstreamRegistry = config.upstreamRegistry;
-        this._upstreamRegistryUrl = config.upstreamRegistryUrl;
-        this._upstreamRepositoryPrefix = config.upstreamRepositoryPrefix;
+        if (config.credentialArn !== undefined) { this._credentialArn = config.credentialArn; }
+        if (config.customRoleArn !== undefined) { this._customRoleArn = config.customRoleArn; }
+        if (config.ecrRepositoryPrefix !== undefined) { this._ecrRepositoryPrefix = config.ecrRepositoryPrefix; }
+        if (config.upstreamRegistry !== undefined) { this._upstreamRegistry = config.upstreamRegistry; }
+        if (config.upstreamRegistryUrl !== undefined) { this._upstreamRegistryUrl = config.upstreamRegistryUrl; }
+        if (config.upstreamRepositoryPrefix !== undefined) { this._upstreamRepositoryPrefix = config.upstreamRepositoryPrefix; }
     }
 
     /** @internal */

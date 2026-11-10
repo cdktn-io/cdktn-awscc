@@ -94,10 +94,10 @@ export class CcConfigurationAggregator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationAggregatorProps = {}) {
-        this._accountAggregationSources.internalValue = config.accountAggregationSources;
-        this._configurationAggregatorName = config.configurationAggregatorName;
-        this._organizationAggregationSource.internalValue = config.organizationAggregationSource;
-        this._tags.internalValue = config.tags;
+        if (config.accountAggregationSources !== undefined) { this._accountAggregationSources.internalValue = config.accountAggregationSources; }
+        if (config.configurationAggregatorName !== undefined) { this._configurationAggregatorName = config.configurationAggregatorName; }
+        if (config.organizationAggregationSource !== undefined) { this._organizationAggregationSource.internalValue = config.organizationAggregationSource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

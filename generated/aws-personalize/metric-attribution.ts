@@ -98,10 +98,10 @@ export class CcMetricAttribution extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMetricAttributionProps) {
-        this._datasetGroupArn = config.datasetGroupArn;
-        this._metrics.internalValue = config.metrics;
-        this._metricsOutputConfig.internalValue = config.metricsOutputConfig;
-        this._name = config.name;
+        if (config.datasetGroupArn !== undefined) { this._datasetGroupArn = config.datasetGroupArn; }
+        if (config.metrics !== undefined) { this._metrics.internalValue = config.metrics; }
+        if (config.metricsOutputConfig !== undefined) { this._metricsOutputConfig.internalValue = config.metricsOutputConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

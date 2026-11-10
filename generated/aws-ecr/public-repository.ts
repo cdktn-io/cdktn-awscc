@@ -98,10 +98,10 @@ export class CcPublicRepository extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublicRepositoryProps = {}) {
-        this._repositoryCatalogData.internalValue = config.repositoryCatalogData;
-        this._repositoryName = config.repositoryName;
-        this._repositoryPolicyText = config.repositoryPolicyText;
-        this._tags.internalValue = config.tags;
+        if (config.repositoryCatalogData !== undefined) { this._repositoryCatalogData.internalValue = config.repositoryCatalogData; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.repositoryPolicyText !== undefined) { this._repositoryPolicyText = config.repositoryPolicyText; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

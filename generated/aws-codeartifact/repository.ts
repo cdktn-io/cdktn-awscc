@@ -114,13 +114,13 @@ export class CcRepository extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRepositoryProps) {
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._externalConnections = config.externalConnections;
-        this._permissionsPolicyDocument = config.permissionsPolicyDocument;
-        this._repositoryName = config.repositoryName;
-        this._tags.internalValue = config.tags;
-        this._upstreams = config.upstreams;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.externalConnections !== undefined) { this._externalConnections = config.externalConnections; }
+        if (config.permissionsPolicyDocument !== undefined) { this._permissionsPolicyDocument = config.permissionsPolicyDocument; }
+        if (config.repositoryName !== undefined) { this._repositoryName = config.repositoryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.upstreams !== undefined) { this._upstreams = config.upstreams; }
     }
 
     /** @internal */

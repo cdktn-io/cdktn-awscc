@@ -96,10 +96,10 @@ export class CcSchema extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSchemaProps) {
-        this._domain = config.domain;
-        this._name = config.name;
-        this._schema = config.schema;
-        this._tags.internalValue = config.tags;
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schema !== undefined) { this._schema = config.schema; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

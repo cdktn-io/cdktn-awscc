@@ -113,12 +113,12 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeliveryDestinationProps) {
-        this._deliveryDestinationPolicy.internalValue = config.deliveryDestinationPolicy;
-        this._deliveryDestinationType = config.deliveryDestinationType;
-        this._destinationResourceArn = config.destinationResourceArn;
-        this._name = config.name;
-        this._outputFormat = config.outputFormat;
-        this._tags.internalValue = config.tags;
+        if (config.deliveryDestinationPolicy !== undefined) { this._deliveryDestinationPolicy.internalValue = config.deliveryDestinationPolicy; }
+        if (config.deliveryDestinationType !== undefined) { this._deliveryDestinationType = config.deliveryDestinationType; }
+        if (config.destinationResourceArn !== undefined) { this._destinationResourceArn = config.destinationResourceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputFormat !== undefined) { this._outputFormat = config.outputFormat; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

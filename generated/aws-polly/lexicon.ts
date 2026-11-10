@@ -83,8 +83,8 @@ export class CcLexicon extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLexiconProps) {
-        this._content = config.content;
-        this._name = config.name;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

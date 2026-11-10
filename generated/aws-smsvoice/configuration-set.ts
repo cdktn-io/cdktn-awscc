@@ -112,12 +112,12 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationSetProps = {}) {
-        this._configurationSetName = config.configurationSetName;
-        this._defaultSenderId = config.defaultSenderId;
-        this._eventDestinations.internalValue = config.eventDestinations;
-        this._messageFeedbackEnabled = config.messageFeedbackEnabled;
-        this._protectConfigurationId = config.protectConfigurationId;
-        this._tags.internalValue = config.tags;
+        if (config.configurationSetName !== undefined) { this._configurationSetName = config.configurationSetName; }
+        if (config.defaultSenderId !== undefined) { this._defaultSenderId = config.defaultSenderId; }
+        if (config.eventDestinations !== undefined) { this._eventDestinations.internalValue = config.eventDestinations; }
+        if (config.messageFeedbackEnabled !== undefined) { this._messageFeedbackEnabled = config.messageFeedbackEnabled; }
+        if (config.protectConfigurationId !== undefined) { this._protectConfigurationId = config.protectConfigurationId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

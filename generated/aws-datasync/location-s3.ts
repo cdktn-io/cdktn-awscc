@@ -103,11 +103,11 @@ export class CcLocationS3 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationS3Props) {
-        this._s3BucketArn = config.s3BucketArn;
-        this._s3Config.internalValue = config.s3Config;
-        this._s3StorageClass = config.s3StorageClass;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.s3BucketArn !== undefined) { this._s3BucketArn = config.s3BucketArn; }
+        if (config.s3Config !== undefined) { this._s3Config.internalValue = config.s3Config; }
+        if (config.s3StorageClass !== undefined) { this._s3StorageClass = config.s3StorageClass; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

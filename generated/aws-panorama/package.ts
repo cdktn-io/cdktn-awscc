@@ -91,9 +91,9 @@ export class CcPackage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPackageProps) {
-        this._packageName = config.packageName;
-        this._storageLocation.internalValue = config.storageLocation;
-        this._tags.internalValue = config.tags;
+        if (config.packageName !== undefined) { this._packageName = config.packageName; }
+        if (config.storageLocation !== undefined) { this._storageLocation.internalValue = config.storageLocation; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

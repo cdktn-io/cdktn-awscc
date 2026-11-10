@@ -95,10 +95,10 @@ export class CcKeySigningKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeySigningKeyProps) {
-        this._hostedZoneId = config.hostedZoneId;
-        this._keyManagementServiceArn = config.keyManagementServiceArn;
-        this._name = config.name;
-        this._status = config.status;
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
+        if (config.keyManagementServiceArn !== undefined) { this._keyManagementServiceArn = config.keyManagementServiceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

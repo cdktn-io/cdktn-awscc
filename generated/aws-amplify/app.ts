@@ -150,24 +150,24 @@ export class CcApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppProps) {
-        this._accessToken = config.accessToken;
-        this._autoBranchCreationConfig.internalValue = config.autoBranchCreationConfig;
-        this._basicAuthConfig.internalValue = config.basicAuthConfig;
-        this._buildSpec = config.buildSpec;
-        this._cacheConfig.internalValue = config.cacheConfig;
-        this._computeRoleArn = config.computeRoleArn;
-        this._customHeaders = config.customHeaders;
-        this._customRules.internalValue = config.customRules;
-        this._description = config.description;
-        this._enableBranchAutoDeletion = config.enableBranchAutoDeletion;
-        this._environmentVariables.internalValue = config.environmentVariables;
-        this._iamServiceRole = config.iamServiceRole;
-        this._jobConfig.internalValue = config.jobConfig;
-        this._name = config.name;
-        this._oauthToken = config.oauthToken;
-        this._platform = config.platform;
-        this._repository = config.repository;
-        this._tags.internalValue = config.tags;
+        if (config.accessToken !== undefined) { this._accessToken = config.accessToken; }
+        if (config.autoBranchCreationConfig !== undefined) { this._autoBranchCreationConfig.internalValue = config.autoBranchCreationConfig; }
+        if (config.basicAuthConfig !== undefined) { this._basicAuthConfig.internalValue = config.basicAuthConfig; }
+        if (config.buildSpec !== undefined) { this._buildSpec = config.buildSpec; }
+        if (config.cacheConfig !== undefined) { this._cacheConfig.internalValue = config.cacheConfig; }
+        if (config.computeRoleArn !== undefined) { this._computeRoleArn = config.computeRoleArn; }
+        if (config.customHeaders !== undefined) { this._customHeaders = config.customHeaders; }
+        if (config.customRules !== undefined) { this._customRules.internalValue = config.customRules; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableBranchAutoDeletion !== undefined) { this._enableBranchAutoDeletion = config.enableBranchAutoDeletion; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables.internalValue = config.environmentVariables; }
+        if (config.iamServiceRole !== undefined) { this._iamServiceRole = config.iamServiceRole; }
+        if (config.jobConfig !== undefined) { this._jobConfig.internalValue = config.jobConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.oauthToken !== undefined) { this._oauthToken = config.oauthToken; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.repository !== undefined) { this._repository = config.repository; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

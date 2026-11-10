@@ -96,10 +96,10 @@ export class CcUserHierarchyGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserHierarchyGroupProps) {
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._parentGroupArn = config.parentGroupArn;
-        this._tags.internalValue = config.tags;
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parentGroupArn !== undefined) { this._parentGroupArn = config.parentGroupArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

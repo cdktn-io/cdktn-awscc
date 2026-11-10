@@ -113,12 +113,12 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationProps) {
-        this._displayName = config.displayName;
-        this._kmsKeyId = config.kmsKeyId;
-        this._privateConnectionName = config.privateConnectionName;
-        this._providerInput.internalValue = config.providerInput;
-        this._providerName = config.providerName;
-        this._tags.internalValue = config.tags;
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.privateConnectionName !== undefined) { this._privateConnectionName = config.privateConnectionName; }
+        if (config.providerInput !== undefined) { this._providerInput.internalValue = config.providerInput; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

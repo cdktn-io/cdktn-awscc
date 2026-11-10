@@ -90,9 +90,9 @@ export class CcWorkloadIdentity extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkloadIdentityProps) {
-        this._allowedResourceOauth2ReturnUrls = config.allowedResourceOauth2ReturnUrls;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.allowedResourceOauth2ReturnUrls !== undefined) { this._allowedResourceOauth2ReturnUrls = config.allowedResourceOauth2ReturnUrls; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

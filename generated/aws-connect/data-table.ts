@@ -114,13 +114,13 @@ export class CcDataTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataTableProps) {
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._timeZone = config.timeZone;
-        this._valueLockLevel = config.valueLockLevel;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeZone !== undefined) { this._timeZone = config.timeZone; }
+        if (config.valueLockLevel !== undefined) { this._valueLockLevel = config.valueLockLevel; }
     }
 
     /** @internal */

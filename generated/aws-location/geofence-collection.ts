@@ -100,12 +100,12 @@ export class CcGeofenceCollection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGeofenceCollectionProps) {
-        this._collectionName = config.collectionName;
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._pricingPlan = config.pricingPlan;
-        this._pricingPlanDataSource = config.pricingPlanDataSource;
-        this._tags.internalValue = config.tags;
+        if (config.collectionName !== undefined) { this._collectionName = config.collectionName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.pricingPlan !== undefined) { this._pricingPlan = config.pricingPlan; }
+        if (config.pricingPlanDataSource !== undefined) { this._pricingPlanDataSource = config.pricingPlanDataSource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

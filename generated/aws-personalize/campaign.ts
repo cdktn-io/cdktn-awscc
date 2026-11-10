@@ -103,11 +103,11 @@ export class CcCampaign extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCampaignProps) {
-        this._campaignConfig.internalValue = config.campaignConfig;
-        this._minProvisionedTps = config.minProvisionedTps;
-        this._name = config.name;
-        this._solutionVersionArn = config.solutionVersionArn;
-        this._tags.internalValue = config.tags;
+        if (config.campaignConfig !== undefined) { this._campaignConfig.internalValue = config.campaignConfig; }
+        if (config.minProvisionedTps !== undefined) { this._minProvisionedTps = config.minProvisionedTps; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.solutionVersionArn !== undefined) { this._solutionVersionArn = config.solutionVersionArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

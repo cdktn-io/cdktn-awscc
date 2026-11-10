@@ -164,20 +164,20 @@ export class CcMaintenanceWindowTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMaintenanceWindowTaskProps) {
-        this._cutoffBehavior = config.cutoffBehavior;
-        this._description = config.description;
-        this._loggingInfo.internalValue = config.loggingInfo;
-        this._maxConcurrency = config.maxConcurrency;
-        this._maxErrors = config.maxErrors;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._serviceRoleArn = config.serviceRoleArn;
-        this._targets.internalValue = config.targets;
-        this._taskArn = config.taskArn;
-        this._taskInvocationParameters.internalValue = config.taskInvocationParameters;
-        this._taskParameters = config.taskParameters;
-        this._taskType = config.taskType;
-        this._windowId = config.windowId;
+        if (config.cutoffBehavior !== undefined) { this._cutoffBehavior = config.cutoffBehavior; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.loggingInfo !== undefined) { this._loggingInfo.internalValue = config.loggingInfo; }
+        if (config.maxConcurrency !== undefined) { this._maxConcurrency = config.maxConcurrency; }
+        if (config.maxErrors !== undefined) { this._maxErrors = config.maxErrors; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.serviceRoleArn !== undefined) { this._serviceRoleArn = config.serviceRoleArn; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
+        if (config.taskArn !== undefined) { this._taskArn = config.taskArn; }
+        if (config.taskInvocationParameters !== undefined) { this._taskInvocationParameters.internalValue = config.taskInvocationParameters; }
+        if (config.taskParameters !== undefined) { this._taskParameters = config.taskParameters; }
+        if (config.taskType !== undefined) { this._taskType = config.taskType; }
+        if (config.windowId !== undefined) { this._windowId = config.windowId; }
     }
 
     /** @internal */

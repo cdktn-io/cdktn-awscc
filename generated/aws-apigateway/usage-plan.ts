@@ -104,12 +104,12 @@ export class CcUsagePlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUsagePlanProps = {}) {
-        this._apiStages.internalValue = config.apiStages;
-        this._description = config.description;
-        this._quota.internalValue = config.quota;
-        this._tags.internalValue = config.tags;
-        this._throttle.internalValue = config.throttle;
-        this._usagePlanName = config.usagePlanName;
+        if (config.apiStages !== undefined) { this._apiStages.internalValue = config.apiStages; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.quota !== undefined) { this._quota.internalValue = config.quota; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.throttle !== undefined) { this._throttle.internalValue = config.throttle; }
+        if (config.usagePlanName !== undefined) { this._usagePlanName = config.usagePlanName; }
     }
 
     /** @internal */

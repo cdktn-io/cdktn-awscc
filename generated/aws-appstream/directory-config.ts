@@ -89,10 +89,10 @@ export class CcDirectoryConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectoryConfigProps) {
-        this._certificateBasedAuthProperties.internalValue = config.certificateBasedAuthProperties;
-        this._directoryName = config.directoryName;
-        this._organizationalUnitDistinguishedNames = config.organizationalUnitDistinguishedNames;
-        this._serviceAccountCredentials.internalValue = config.serviceAccountCredentials;
+        if (config.certificateBasedAuthProperties !== undefined) { this._certificateBasedAuthProperties.internalValue = config.certificateBasedAuthProperties; }
+        if (config.directoryName !== undefined) { this._directoryName = config.directoryName; }
+        if (config.organizationalUnitDistinguishedNames !== undefined) { this._organizationalUnitDistinguishedNames = config.organizationalUnitDistinguishedNames; }
+        if (config.serviceAccountCredentials !== undefined) { this._serviceAccountCredentials.internalValue = config.serviceAccountCredentials; }
     }
 
     /** @internal */

@@ -109,12 +109,12 @@ export class CcNetworkAnalyzerConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkAnalyzerConfigurationProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._traceContent.internalValue = config.traceContent;
-        this._wirelessDevices = config.wirelessDevices;
-        this._wirelessGateways = config.wirelessGateways;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.traceContent !== undefined) { this._traceContent.internalValue = config.traceContent; }
+        if (config.wirelessDevices !== undefined) { this._wirelessDevices = config.wirelessDevices; }
+        if (config.wirelessGateways !== undefined) { this._wirelessGateways = config.wirelessGateways; }
     }
 
     /** @internal */

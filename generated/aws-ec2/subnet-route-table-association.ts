@@ -84,8 +84,8 @@ export class CcSubnetRouteTableAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetRouteTableAssociationProps) {
-        this._routeTableId = config.routeTableId;
-        this._subnetId = config.subnetId;
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
     }
 
     /** @internal */

@@ -243,10 +243,11 @@ export class ResourceEmitter {
     // jsii compiles with noUnusedParameters: a resource with nothing settable leaves the parameter unread
     this.code.openBlock(`public _hydrate(${assignable.length > 0 ? "config" : "_config"}: ${resource.configStruct.attributeType})`);
     for (const att of assignable) {
+      // only keys that are present: a props-less handle hydrated later keeps what was set before
       if (att.setterType._type === "stored_class") {
-        this.code.line(`this.${att.storageName}.internalValue = config.${att.name};`);
+        this.code.line(`if (config.${att.name} !== undefined) { this.${att.storageName}.internalValue = config.${att.name}; }`);
       } else {
-        this.code.line(`this.${att.storageName} = config.${att.name};`);
+        this.code.line(`if (config.${att.name} !== undefined) { this.${att.storageName} = config.${att.name}; }`);
       }
     }
     this.code.closeBlock();

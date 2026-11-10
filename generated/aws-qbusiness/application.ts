@@ -134,20 +134,20 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._attachmentsConfiguration.internalValue = config.attachmentsConfiguration;
-        this._autoSubscriptionConfiguration.internalValue = config.autoSubscriptionConfiguration;
-        this._clientIdsForOidc = config.clientIdsForOidc;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._iamIdentityProviderArn = config.iamIdentityProviderArn;
-        this._identityCenterInstanceArn = config.identityCenterInstanceArn;
-        this._identityType = config.identityType;
-        this._personalizationConfiguration.internalValue = config.personalizationConfiguration;
-        this._qAppsConfiguration.internalValue = config.qAppsConfiguration;
-        this._quickSightConfiguration.internalValue = config.quickSightConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.attachmentsConfiguration !== undefined) { this._attachmentsConfiguration.internalValue = config.attachmentsConfiguration; }
+        if (config.autoSubscriptionConfiguration !== undefined) { this._autoSubscriptionConfiguration.internalValue = config.autoSubscriptionConfiguration; }
+        if (config.clientIdsForOidc !== undefined) { this._clientIdsForOidc = config.clientIdsForOidc; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.iamIdentityProviderArn !== undefined) { this._iamIdentityProviderArn = config.iamIdentityProviderArn; }
+        if (config.identityCenterInstanceArn !== undefined) { this._identityCenterInstanceArn = config.identityCenterInstanceArn; }
+        if (config.identityType !== undefined) { this._identityType = config.identityType; }
+        if (config.personalizationConfiguration !== undefined) { this._personalizationConfiguration.internalValue = config.personalizationConfiguration; }
+        if (config.qAppsConfiguration !== undefined) { this._qAppsConfiguration.internalValue = config.qAppsConfiguration; }
+        if (config.quickSightConfiguration !== undefined) { this._quickSightConfiguration.internalValue = config.quickSightConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

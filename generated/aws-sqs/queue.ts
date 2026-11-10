@@ -194,22 +194,22 @@ export class CcQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueProps = {}) {
-        this._contentBasedDeduplication = config.contentBasedDeduplication;
-        this._deduplicationScope = config.deduplicationScope;
-        this._delaySeconds = config.delaySeconds;
-        this._fifoQueue = config.fifoQueue;
-        this._fifoThroughputLimit = config.fifoThroughputLimit;
-        this._kmsDataKeyReusePeriodSeconds = config.kmsDataKeyReusePeriodSeconds;
-        this._kmsMasterKeyId = config.kmsMasterKeyId;
-        this._maximumMessageSize = config.maximumMessageSize;
-        this._messageRetentionPeriod = config.messageRetentionPeriod;
-        this._queueName = config.queueName;
-        this._receiveMessageWaitTimeSeconds = config.receiveMessageWaitTimeSeconds;
-        this._redriveAllowPolicy = config.redriveAllowPolicy;
-        this._redrivePolicy = config.redrivePolicy;
-        this._sqsManagedSseEnabled = config.sqsManagedSseEnabled;
-        this._tags.internalValue = config.tags;
-        this._visibilityTimeout = config.visibilityTimeout;
+        if (config.contentBasedDeduplication !== undefined) { this._contentBasedDeduplication = config.contentBasedDeduplication; }
+        if (config.deduplicationScope !== undefined) { this._deduplicationScope = config.deduplicationScope; }
+        if (config.delaySeconds !== undefined) { this._delaySeconds = config.delaySeconds; }
+        if (config.fifoQueue !== undefined) { this._fifoQueue = config.fifoQueue; }
+        if (config.fifoThroughputLimit !== undefined) { this._fifoThroughputLimit = config.fifoThroughputLimit; }
+        if (config.kmsDataKeyReusePeriodSeconds !== undefined) { this._kmsDataKeyReusePeriodSeconds = config.kmsDataKeyReusePeriodSeconds; }
+        if (config.kmsMasterKeyId !== undefined) { this._kmsMasterKeyId = config.kmsMasterKeyId; }
+        if (config.maximumMessageSize !== undefined) { this._maximumMessageSize = config.maximumMessageSize; }
+        if (config.messageRetentionPeriod !== undefined) { this._messageRetentionPeriod = config.messageRetentionPeriod; }
+        if (config.queueName !== undefined) { this._queueName = config.queueName; }
+        if (config.receiveMessageWaitTimeSeconds !== undefined) { this._receiveMessageWaitTimeSeconds = config.receiveMessageWaitTimeSeconds; }
+        if (config.redriveAllowPolicy !== undefined) { this._redriveAllowPolicy = config.redriveAllowPolicy; }
+        if (config.redrivePolicy !== undefined) { this._redrivePolicy = config.redrivePolicy; }
+        if (config.sqsManagedSseEnabled !== undefined) { this._sqsManagedSseEnabled = config.sqsManagedSseEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.visibilityTimeout !== undefined) { this._visibilityTimeout = config.visibilityTimeout; }
     }
 
     /** @internal */

@@ -106,11 +106,11 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationRecorderProps) {
-        this._name = config.name;
-        this._recordingGroup.internalValue = config.recordingGroup;
-        this._recordingMode.internalValue = config.recordingMode;
-        this._roleArn = config.roleArn;
-        this._startedOnCreate = config.startedOnCreate;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recordingGroup !== undefined) { this._recordingGroup.internalValue = config.recordingGroup; }
+        if (config.recordingMode !== undefined) { this._recordingMode.internalValue = config.recordingMode; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.startedOnCreate !== undefined) { this._startedOnCreate = config.startedOnCreate; }
     }
 
     /** @internal */

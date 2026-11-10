@@ -174,23 +174,23 @@ export class CcMatchmakingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMatchmakingConfigurationProps) {
-        this._acceptanceRequired = config.acceptanceRequired;
-        this._acceptanceTimeoutSeconds = config.acceptanceTimeoutSeconds;
-        this._additionalPlayerCount = config.additionalPlayerCount;
-        this._backfillMode = config.backfillMode;
-        this._creationTime = config.creationTime;
-        this._customEventData = config.customEventData;
-        this._description = config.description;
-        this._flexMatchMode = config.flexMatchMode;
-        this._gameProperties.internalValue = config.gameProperties;
-        this._gameSessionData = config.gameSessionData;
-        this._gameSessionQueueArns = config.gameSessionQueueArns;
-        this._name = config.name;
-        this._notificationTarget = config.notificationTarget;
-        this._requestTimeoutSeconds = config.requestTimeoutSeconds;
-        this._ruleSetArn = config.ruleSetArn;
-        this._ruleSetName = config.ruleSetName;
-        this._tags.internalValue = config.tags;
+        if (config.acceptanceRequired !== undefined) { this._acceptanceRequired = config.acceptanceRequired; }
+        if (config.acceptanceTimeoutSeconds !== undefined) { this._acceptanceTimeoutSeconds = config.acceptanceTimeoutSeconds; }
+        if (config.additionalPlayerCount !== undefined) { this._additionalPlayerCount = config.additionalPlayerCount; }
+        if (config.backfillMode !== undefined) { this._backfillMode = config.backfillMode; }
+        if (config.creationTime !== undefined) { this._creationTime = config.creationTime; }
+        if (config.customEventData !== undefined) { this._customEventData = config.customEventData; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.flexMatchMode !== undefined) { this._flexMatchMode = config.flexMatchMode; }
+        if (config.gameProperties !== undefined) { this._gameProperties.internalValue = config.gameProperties; }
+        if (config.gameSessionData !== undefined) { this._gameSessionData = config.gameSessionData; }
+        if (config.gameSessionQueueArns !== undefined) { this._gameSessionQueueArns = config.gameSessionQueueArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.notificationTarget !== undefined) { this._notificationTarget = config.notificationTarget; }
+        if (config.requestTimeoutSeconds !== undefined) { this._requestTimeoutSeconds = config.requestTimeoutSeconds; }
+        if (config.ruleSetArn !== undefined) { this._ruleSetArn = config.ruleSetArn; }
+        if (config.ruleSetName !== undefined) { this._ruleSetName = config.ruleSetName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

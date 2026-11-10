@@ -200,26 +200,26 @@ export class CcJob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobProps) {
-        this._dataCatalogOutputs.internalValue = config.dataCatalogOutputs;
-        this._databaseOutputs.internalValue = config.databaseOutputs;
-        this._datasetName = config.datasetName;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._encryptionMode = config.encryptionMode;
-        this._jobSample.internalValue = config.jobSample;
-        this._logSubscription = config.logSubscription;
-        this._maxCapacity = config.maxCapacity;
-        this._maxRetries = config.maxRetries;
-        this._name = config.name;
-        this._outputLocation.internalValue = config.outputLocation;
-        this._outputs.internalValue = config.outputs;
-        this._profileConfiguration.internalValue = config.profileConfiguration;
-        this._projectName = config.projectName;
-        this._recipe.internalValue = config.recipe;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._timeout = config.timeout;
-        this._type = config.type;
-        this._validationConfigurations.internalValue = config.validationConfigurations;
+        if (config.dataCatalogOutputs !== undefined) { this._dataCatalogOutputs.internalValue = config.dataCatalogOutputs; }
+        if (config.databaseOutputs !== undefined) { this._databaseOutputs.internalValue = config.databaseOutputs; }
+        if (config.datasetName !== undefined) { this._datasetName = config.datasetName; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.encryptionMode !== undefined) { this._encryptionMode = config.encryptionMode; }
+        if (config.jobSample !== undefined) { this._jobSample.internalValue = config.jobSample; }
+        if (config.logSubscription !== undefined) { this._logSubscription = config.logSubscription; }
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.maxRetries !== undefined) { this._maxRetries = config.maxRetries; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputLocation !== undefined) { this._outputLocation.internalValue = config.outputLocation; }
+        if (config.outputs !== undefined) { this._outputs.internalValue = config.outputs; }
+        if (config.profileConfiguration !== undefined) { this._profileConfiguration.internalValue = config.profileConfiguration; }
+        if (config.projectName !== undefined) { this._projectName = config.projectName; }
+        if (config.recipe !== undefined) { this._recipe.internalValue = config.recipe; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.validationConfigurations !== undefined) { this._validationConfigurations.internalValue = config.validationConfigurations; }
     }
 
     /** @internal */

@@ -108,14 +108,14 @@ export class CcDLPSetting extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDLPSettingProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._dlpSettingId = config.dlpSettingId;
-        this._enabled = config.enabled;
-        this._name = config.name;
-        this._providerConfig.internalValue = config.providerConfig;
-        this._providerOutageAction = config.providerOutageAction;
-        this._providerType = config.providerType;
-        this._tags.internalValue = config.tags;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.dlpSettingId !== undefined) { this._dlpSettingId = config.dlpSettingId; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerConfig !== undefined) { this._providerConfig.internalValue = config.providerConfig; }
+        if (config.providerOutageAction !== undefined) { this._providerOutageAction = config.providerOutageAction; }
+        if (config.providerType !== undefined) { this._providerType = config.providerType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

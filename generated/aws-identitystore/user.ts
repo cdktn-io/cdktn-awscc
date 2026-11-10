@@ -183,24 +183,24 @@ export class CcUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProps) {
-        this._addresses.internalValue = config.addresses;
-        this._birthdate = config.birthdate;
-        this._displayName = config.displayName;
-        this._emails.internalValue = config.emails;
-        this._identityStoreId = config.identityStoreId;
-        this._locale = config.locale;
-        this._name.internalValue = config.name;
-        this._nickName = config.nickName;
-        this._phoneNumbers.internalValue = config.phoneNumbers;
-        this._photos.internalValue = config.photos;
-        this._preferredLanguage = config.preferredLanguage;
-        this._profileUrl = config.profileUrl;
-        this._roles.internalValue = config.roles;
-        this._timezone = config.timezone;
-        this._title = config.title;
-        this._userName = config.userName;
-        this._userType = config.userType;
-        this._website = config.website;
+        if (config.addresses !== undefined) { this._addresses.internalValue = config.addresses; }
+        if (config.birthdate !== undefined) { this._birthdate = config.birthdate; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.emails !== undefined) { this._emails.internalValue = config.emails; }
+        if (config.identityStoreId !== undefined) { this._identityStoreId = config.identityStoreId; }
+        if (config.locale !== undefined) { this._locale = config.locale; }
+        if (config.name !== undefined) { this._name.internalValue = config.name; }
+        if (config.nickName !== undefined) { this._nickName = config.nickName; }
+        if (config.phoneNumbers !== undefined) { this._phoneNumbers.internalValue = config.phoneNumbers; }
+        if (config.photos !== undefined) { this._photos.internalValue = config.photos; }
+        if (config.preferredLanguage !== undefined) { this._preferredLanguage = config.preferredLanguage; }
+        if (config.profileUrl !== undefined) { this._profileUrl = config.profileUrl; }
+        if (config.roles !== undefined) { this._roles.internalValue = config.roles; }
+        if (config.timezone !== undefined) { this._timezone = config.timezone; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
+        if (config.userType !== undefined) { this._userType = config.userType; }
+        if (config.website !== undefined) { this._website = config.website; }
     }
 
     /** @internal */

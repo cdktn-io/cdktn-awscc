@@ -108,12 +108,12 @@ export class CcRecommenderFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRecommenderFilterProps) {
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._recommenderFilterExpression = config.recommenderFilterExpression;
-        this._recommenderFilterName = config.recommenderFilterName;
-        this._recommenderSchemaName = config.recommenderSchemaName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.recommenderFilterExpression !== undefined) { this._recommenderFilterExpression = config.recommenderFilterExpression; }
+        if (config.recommenderFilterName !== undefined) { this._recommenderFilterName = config.recommenderFilterName; }
+        if (config.recommenderSchemaName !== undefined) { this._recommenderSchemaName = config.recommenderSchemaName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

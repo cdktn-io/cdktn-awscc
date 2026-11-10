@@ -134,16 +134,16 @@ export class CcPortal extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPortalProps) {
-        this._alarms.internalValue = config.alarms;
-        this._notificationSenderEmail = config.notificationSenderEmail;
-        this._portalAuthMode = config.portalAuthMode;
-        this._portalContactEmail = config.portalContactEmail;
-        this._portalDescription = config.portalDescription;
-        this._portalName = config.portalName;
-        this._portalType = config.portalType;
-        this._portalTypeConfiguration.internalValue = config.portalTypeConfiguration;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.alarms !== undefined) { this._alarms.internalValue = config.alarms; }
+        if (config.notificationSenderEmail !== undefined) { this._notificationSenderEmail = config.notificationSenderEmail; }
+        if (config.portalAuthMode !== undefined) { this._portalAuthMode = config.portalAuthMode; }
+        if (config.portalContactEmail !== undefined) { this._portalContactEmail = config.portalContactEmail; }
+        if (config.portalDescription !== undefined) { this._portalDescription = config.portalDescription; }
+        if (config.portalName !== undefined) { this._portalName = config.portalName; }
+        if (config.portalType !== undefined) { this._portalType = config.portalType; }
+        if (config.portalTypeConfiguration !== undefined) { this._portalTypeConfiguration.internalValue = config.portalTypeConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

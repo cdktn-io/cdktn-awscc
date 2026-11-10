@@ -113,11 +113,11 @@ export class CcPrincipalPermissions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrincipalPermissionsProps) {
-        this._catalog = config.catalog;
-        this._permissions = config.permissions;
-        this._permissionsWithGrantOption = config.permissionsWithGrantOption;
-        this._principal.internalValue = config.principal;
-        this._resource.internalValue = config.resource;
+        if (config.catalog !== undefined) { this._catalog = config.catalog; }
+        if (config.permissions !== undefined) { this._permissions = config.permissions; }
+        if (config.permissionsWithGrantOption !== undefined) { this._permissionsWithGrantOption = config.permissionsWithGrantOption; }
+        if (config.principal !== undefined) { this._principal.internalValue = config.principal; }
+        if (config.resource !== undefined) { this._resource.internalValue = config.resource; }
     }
 
     /** @internal */

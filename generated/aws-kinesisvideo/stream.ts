@@ -115,13 +115,13 @@ export class CcStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamProps = {}) {
-        this._dataRetentionInHours = config.dataRetentionInHours;
-        this._deviceName = config.deviceName;
-        this._kmsKeyId = config.kmsKeyId;
-        this._mediaType = config.mediaType;
-        this._name = config.name;
-        this._streamStorageConfiguration.internalValue = config.streamStorageConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.dataRetentionInHours !== undefined) { this._dataRetentionInHours = config.dataRetentionInHours; }
+        if (config.deviceName !== undefined) { this._deviceName = config.deviceName; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.mediaType !== undefined) { this._mediaType = config.mediaType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.streamStorageConfiguration !== undefined) { this._streamStorageConfiguration.internalValue = config.streamStorageConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

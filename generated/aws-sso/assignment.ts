@@ -107,12 +107,12 @@ export class CcAssignment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssignmentProps) {
-        this._instanceArn = config.instanceArn;
-        this._permissionSetArn = config.permissionSetArn;
-        this._principalId = config.principalId;
-        this._principalType = config.principalType;
-        this._targetId = config.targetId;
-        this._targetType = config.targetType;
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.permissionSetArn !== undefined) { this._permissionSetArn = config.permissionSetArn; }
+        if (config.principalId !== undefined) { this._principalId = config.principalId; }
+        if (config.principalType !== undefined) { this._principalType = config.principalType; }
+        if (config.targetId !== undefined) { this._targetId = config.targetId; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
     }
 
     /** @internal */

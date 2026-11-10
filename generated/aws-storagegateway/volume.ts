@@ -126,15 +126,15 @@ export class CcVolume extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVolumeProps) {
-        this._gatewayArn = config.gatewayArn;
-        this._kmsEncrypted = config.kmsEncrypted;
-        this._kmsKey = config.kmsKey;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._snapshotId = config.snapshotId;
-        this._sourceVolumeArn = config.sourceVolumeArn;
-        this._tags.internalValue = config.tags;
-        this._targetName = config.targetName;
-        this._volumeSizeInBytes = config.volumeSizeInBytes;
+        if (config.gatewayArn !== undefined) { this._gatewayArn = config.gatewayArn; }
+        if (config.kmsEncrypted !== undefined) { this._kmsEncrypted = config.kmsEncrypted; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.snapshotId !== undefined) { this._snapshotId = config.snapshotId; }
+        if (config.sourceVolumeArn !== undefined) { this._sourceVolumeArn = config.sourceVolumeArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetName !== undefined) { this._targetName = config.targetName; }
+        if (config.volumeSizeInBytes !== undefined) { this._volumeSizeInBytes = config.volumeSizeInBytes; }
     }
 
     /** @internal */

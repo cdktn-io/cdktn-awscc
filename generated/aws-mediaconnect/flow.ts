@@ -169,18 +169,18 @@ export class CcFlow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._encodingConfig.internalValue = config.encodingConfig;
-        this._flowSize = config.flowSize;
-        this._maintenance.internalValue = config.maintenance;
-        this._mediaStreams.internalValue = config.mediaStreams;
-        this._name = config.name;
-        this._ndiConfig.internalValue = config.ndiConfig;
-        this._source.internalValue = config.source;
-        this._sourceFailoverConfig.internalValue = config.sourceFailoverConfig;
-        this._sourceMonitoringConfig.internalValue = config.sourceMonitoringConfig;
-        this._tags.internalValue = config.tags;
-        this._vpcInterfaces.internalValue = config.vpcInterfaces;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.encodingConfig !== undefined) { this._encodingConfig.internalValue = config.encodingConfig; }
+        if (config.flowSize !== undefined) { this._flowSize = config.flowSize; }
+        if (config.maintenance !== undefined) { this._maintenance.internalValue = config.maintenance; }
+        if (config.mediaStreams !== undefined) { this._mediaStreams.internalValue = config.mediaStreams; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ndiConfig !== undefined) { this._ndiConfig.internalValue = config.ndiConfig; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.sourceFailoverConfig !== undefined) { this._sourceFailoverConfig.internalValue = config.sourceFailoverConfig; }
+        if (config.sourceMonitoringConfig !== undefined) { this._sourceMonitoringConfig.internalValue = config.sourceMonitoringConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcInterfaces !== undefined) { this._vpcInterfaces.internalValue = config.vpcInterfaces; }
     }
 
     /** @internal */

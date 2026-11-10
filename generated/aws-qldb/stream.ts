@@ -103,13 +103,13 @@ export class CcStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStreamProps) {
-        this._exclusiveEndTime = config.exclusiveEndTime;
-        this._inclusiveStartTime = config.inclusiveStartTime;
-        this._kinesisConfiguration.internalValue = config.kinesisConfiguration;
-        this._ledgerName = config.ledgerName;
-        this._roleArn = config.roleArn;
-        this._streamName = config.streamName;
-        this._tags.internalValue = config.tags;
+        if (config.exclusiveEndTime !== undefined) { this._exclusiveEndTime = config.exclusiveEndTime; }
+        if (config.inclusiveStartTime !== undefined) { this._inclusiveStartTime = config.inclusiveStartTime; }
+        if (config.kinesisConfiguration !== undefined) { this._kinesisConfiguration.internalValue = config.kinesisConfiguration; }
+        if (config.ledgerName !== undefined) { this._ledgerName = config.ledgerName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.streamName !== undefined) { this._streamName = config.streamName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

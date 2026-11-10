@@ -150,15 +150,15 @@ export class CcDataAutomationProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataAutomationProjectProps) {
-        this._customOutputConfiguration.internalValue = config.customOutputConfiguration;
-        this._kmsEncryptionContext = config.kmsEncryptionContext;
-        this._kmsKeyId = config.kmsKeyId;
-        this._overrideConfiguration.internalValue = config.overrideConfiguration;
-        this._projectDescription = config.projectDescription;
-        this._projectName = config.projectName;
-        this._projectType = config.projectType;
-        this._standardOutputConfiguration.internalValue = config.standardOutputConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.customOutputConfiguration !== undefined) { this._customOutputConfiguration.internalValue = config.customOutputConfiguration; }
+        if (config.kmsEncryptionContext !== undefined) { this._kmsEncryptionContext = config.kmsEncryptionContext; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.overrideConfiguration !== undefined) { this._overrideConfiguration.internalValue = config.overrideConfiguration; }
+        if (config.projectDescription !== undefined) { this._projectDescription = config.projectDescription; }
+        if (config.projectName !== undefined) { this._projectName = config.projectName; }
+        if (config.projectType !== undefined) { this._projectType = config.projectType; }
+        if (config.standardOutputConfiguration !== undefined) { this._standardOutputConfiguration.internalValue = config.standardOutputConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

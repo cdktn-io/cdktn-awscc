@@ -89,9 +89,9 @@ export class CcApiKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiKeyProps) {
-        this._apiId = config.apiId;
-        this._description = config.description;
-        this._expires = config.expires;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.expires !== undefined) { this._expires = config.expires; }
     }
 
     /** @internal */

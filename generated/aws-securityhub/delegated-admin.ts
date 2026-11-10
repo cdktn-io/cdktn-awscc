@@ -77,7 +77,7 @@ export class CcDelegatedAdmin extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDelegatedAdminProps) {
-        this._adminAccountId = config.adminAccountId;
+        if (config.adminAccountId !== undefined) { this._adminAccountId = config.adminAccountId; }
     }
 
     /** @internal */

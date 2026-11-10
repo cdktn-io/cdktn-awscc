@@ -168,21 +168,21 @@ export class CcStackSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackSetProps) {
-        this._administrationRoleArn = config.administrationRoleArn;
-        this._autoDeployment.internalValue = config.autoDeployment;
-        this._callAs = config.callAs;
-        this._capabilities = config.capabilities;
-        this._description = config.description;
-        this._executionRoleName = config.executionRoleName;
-        this._managedExecution.internalValue = config.managedExecution;
-        this._operationPreferences.internalValue = config.operationPreferences;
-        this._parameters.internalValue = config.parameters;
-        this._permissionModel = config.permissionModel;
-        this._stackInstancesGroup.internalValue = config.stackInstancesGroup;
-        this._stackSetName = config.stackSetName;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateUrl = config.templateUrl;
+        if (config.administrationRoleArn !== undefined) { this._administrationRoleArn = config.administrationRoleArn; }
+        if (config.autoDeployment !== undefined) { this._autoDeployment.internalValue = config.autoDeployment; }
+        if (config.callAs !== undefined) { this._callAs = config.callAs; }
+        if (config.capabilities !== undefined) { this._capabilities = config.capabilities; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRoleName !== undefined) { this._executionRoleName = config.executionRoleName; }
+        if (config.managedExecution !== undefined) { this._managedExecution.internalValue = config.managedExecution; }
+        if (config.operationPreferences !== undefined) { this._operationPreferences.internalValue = config.operationPreferences; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.permissionModel !== undefined) { this._permissionModel = config.permissionModel; }
+        if (config.stackInstancesGroup !== undefined) { this._stackInstancesGroup.internalValue = config.stackInstancesGroup; }
+        if (config.stackSetName !== undefined) { this._stackSetName = config.stackSetName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateUrl !== undefined) { this._templateUrl = config.templateUrl; }
     }
 
     /** @internal */

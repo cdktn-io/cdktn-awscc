@@ -90,9 +90,9 @@ export class CcTrafficMirrorFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficMirrorFilterProps = {}) {
-        this._description = config.description;
-        this._networkServices = config.networkServices;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.networkServices !== undefined) { this._networkServices = config.networkServices; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -158,16 +158,16 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps) {
-        this._awsLocation.internalValue = config.awsLocation;
-        this._configurations.internalValue = config.configurations;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._enableTrustedIdentityPropagation = config.enableTrustedIdentityPropagation;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._name = config.name;
-        this._projectIdentifier = config.projectIdentifier;
-        this._props.internalValue = config.props;
-        this._scope = config.scope;
+        if (config.awsLocation !== undefined) { this._awsLocation.internalValue = config.awsLocation; }
+        if (config.configurations !== undefined) { this._configurations.internalValue = config.configurations; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.enableTrustedIdentityPropagation !== undefined) { this._enableTrustedIdentityPropagation = config.enableTrustedIdentityPropagation; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
+        if (config.props !== undefined) { this._props.internalValue = config.props; }
+        if (config.scope !== undefined) { this._scope = config.scope; }
     }
 
     /** @internal */

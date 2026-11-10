@@ -193,24 +193,24 @@ export class CcGraphQLApi extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGraphQLApiProps) {
-        this._additionalAuthenticationProviders.internalValue = config.additionalAuthenticationProviders;
-        this._apiType = config.apiType;
-        this._authenticationType = config.authenticationType;
-        this._enhancedMetricsConfig.internalValue = config.enhancedMetricsConfig;
-        this._environmentVariables = config.environmentVariables;
-        this._introspectionConfig = config.introspectionConfig;
-        this._lambdaAuthorizerConfig.internalValue = config.lambdaAuthorizerConfig;
-        this._logConfig.internalValue = config.logConfig;
-        this._mergedApiExecutionRoleArn = config.mergedApiExecutionRoleArn;
-        this._name = config.name;
-        this._openIdConnectConfig.internalValue = config.openIdConnectConfig;
-        this._ownerContact = config.ownerContact;
-        this._queryDepthLimit = config.queryDepthLimit;
-        this._resolverCountLimit = config.resolverCountLimit;
-        this._tags.internalValue = config.tags;
-        this._userPoolConfig.internalValue = config.userPoolConfig;
-        this._visibility = config.visibility;
-        this._xrayEnabled = config.xrayEnabled;
+        if (config.additionalAuthenticationProviders !== undefined) { this._additionalAuthenticationProviders.internalValue = config.additionalAuthenticationProviders; }
+        if (config.apiType !== undefined) { this._apiType = config.apiType; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.enhancedMetricsConfig !== undefined) { this._enhancedMetricsConfig.internalValue = config.enhancedMetricsConfig; }
+        if (config.environmentVariables !== undefined) { this._environmentVariables = config.environmentVariables; }
+        if (config.introspectionConfig !== undefined) { this._introspectionConfig = config.introspectionConfig; }
+        if (config.lambdaAuthorizerConfig !== undefined) { this._lambdaAuthorizerConfig.internalValue = config.lambdaAuthorizerConfig; }
+        if (config.logConfig !== undefined) { this._logConfig.internalValue = config.logConfig; }
+        if (config.mergedApiExecutionRoleArn !== undefined) { this._mergedApiExecutionRoleArn = config.mergedApiExecutionRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.openIdConnectConfig !== undefined) { this._openIdConnectConfig.internalValue = config.openIdConnectConfig; }
+        if (config.ownerContact !== undefined) { this._ownerContact = config.ownerContact; }
+        if (config.queryDepthLimit !== undefined) { this._queryDepthLimit = config.queryDepthLimit; }
+        if (config.resolverCountLimit !== undefined) { this._resolverCountLimit = config.resolverCountLimit; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userPoolConfig !== undefined) { this._userPoolConfig.internalValue = config.userPoolConfig; }
+        if (config.visibility !== undefined) { this._visibility = config.visibility; }
+        if (config.xrayEnabled !== undefined) { this._xrayEnabled = config.xrayEnabled; }
     }
 
     /** @internal */

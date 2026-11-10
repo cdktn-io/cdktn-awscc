@@ -134,17 +134,17 @@ export class CcAnalysisTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnalysisTemplateProps) {
-        this._analysisParameters.internalValue = config.analysisParameters;
-        this._description = config.description;
-        this._errorMessageConfiguration.internalValue = config.errorMessageConfiguration;
-        this._format = config.format;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._name = config.name;
-        this._schema.internalValue = config.schema;
-        this._source.internalValue = config.source;
-        this._sourceMetadata.internalValue = config.sourceMetadata;
-        this._syntheticDataParameters.internalValue = config.syntheticDataParameters;
-        this._tags.internalValue = config.tags;
+        if (config.analysisParameters !== undefined) { this._analysisParameters.internalValue = config.analysisParameters; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.errorMessageConfiguration !== undefined) { this._errorMessageConfiguration.internalValue = config.errorMessageConfiguration; }
+        if (config.format !== undefined) { this._format = config.format; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schema !== undefined) { this._schema.internalValue = config.schema; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.sourceMetadata !== undefined) { this._sourceMetadata.internalValue = config.sourceMetadata; }
+        if (config.syntheticDataParameters !== undefined) { this._syntheticDataParameters.internalValue = config.syntheticDataParameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

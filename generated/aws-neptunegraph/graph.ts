@@ -146,15 +146,15 @@ export class CcGraph extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGraphProps) {
-        this._deletionProtection = config.deletionProtection;
-        this._graphName = config.graphName;
-        this._importTask.internalValue = config.importTask;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._provisionedMemory = config.provisionedMemory;
-        this._publicConnectivity = config.publicConnectivity;
-        this._replicaCount = config.replicaCount;
-        this._tags.internalValue = config.tags;
-        this._vectorSearchConfiguration.internalValue = config.vectorSearchConfiguration;
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.graphName !== undefined) { this._graphName = config.graphName; }
+        if (config.importTask !== undefined) { this._importTask.internalValue = config.importTask; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.provisionedMemory !== undefined) { this._provisionedMemory = config.provisionedMemory; }
+        if (config.publicConnectivity !== undefined) { this._publicConnectivity = config.publicConnectivity; }
+        if (config.replicaCount !== undefined) { this._replicaCount = config.replicaCount; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vectorSearchConfiguration !== undefined) { this._vectorSearchConfiguration.internalValue = config.vectorSearchConfiguration; }
     }
 
     /** @internal */

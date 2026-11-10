@@ -95,10 +95,10 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayRouteProps) {
-        this._blackhole = config.blackhole;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
-        this._transitGatewayRouteTableId = config.transitGatewayRouteTableId;
+        if (config.blackhole !== undefined) { this._blackhole = config.blackhole; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
+        if (config.transitGatewayRouteTableId !== undefined) { this._transitGatewayRouteTableId = config.transitGatewayRouteTableId; }
     }
 
     /** @internal */

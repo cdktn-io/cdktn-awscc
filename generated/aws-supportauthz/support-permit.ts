@@ -113,12 +113,12 @@ export class CcSupportPermit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSupportPermitProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._permit.internalValue = config.permit;
-        this._signingKeyInfo.internalValue = config.signingKeyInfo;
-        this._supportCaseDisplayId = config.supportCaseDisplayId;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permit !== undefined) { this._permit.internalValue = config.permit; }
+        if (config.signingKeyInfo !== undefined) { this._signingKeyInfo.internalValue = config.signingKeyInfo; }
+        if (config.supportCaseDisplayId !== undefined) { this._supportCaseDisplayId = config.supportCaseDisplayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

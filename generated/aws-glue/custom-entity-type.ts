@@ -95,10 +95,10 @@ export class CcCustomEntityType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomEntityTypeProps = {}) {
-        this._contextWords = config.contextWords;
-        this._name = config.name;
-        this._regexString = config.regexString;
-        this._tags = config.tags;
+        if (config.contextWords !== undefined) { this._contextWords = config.contextWords; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.regexString !== undefined) { this._regexString = config.regexString; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

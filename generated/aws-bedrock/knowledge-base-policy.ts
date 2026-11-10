@@ -83,8 +83,8 @@ export class CcKnowledgeBasePolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKnowledgeBasePolicyProps) {
-        this._knowledgeBaseId = config.knowledgeBaseId;
-        this._policyDocument = config.policyDocument;
+        if (config.knowledgeBaseId !== undefined) { this._knowledgeBaseId = config.knowledgeBaseId; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
     }
 
     /** @internal */

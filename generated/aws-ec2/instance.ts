@@ -340,47 +340,47 @@ export class CcInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProps = {}) {
-        this._additionalInfo = config.additionalInfo;
-        this._affinity = config.affinity;
-        this._availabilityZone = config.availabilityZone;
-        this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
-        this._cpuOptions.internalValue = config.cpuOptions;
-        this._creditSpecification.internalValue = config.creditSpecification;
-        this._disableApiTermination = config.disableApiTermination;
-        this._ebsOptimized = config.ebsOptimized;
-        this._elasticGpuSpecifications.internalValue = config.elasticGpuSpecifications;
-        this._elasticInferenceAccelerators.internalValue = config.elasticInferenceAccelerators;
-        this._enclaveOptions.internalValue = config.enclaveOptions;
-        this._hibernationOptions.internalValue = config.hibernationOptions;
-        this._hostId = config.hostId;
-        this._hostResourceGroupArn = config.hostResourceGroupArn;
-        this._iamInstanceProfile = config.iamInstanceProfile;
-        this._imageId = config.imageId;
-        this._instanceInitiatedShutdownBehavior = config.instanceInitiatedShutdownBehavior;
-        this._instanceType = config.instanceType;
-        this._ipv6AddressCount = config.ipv6AddressCount;
-        this._ipv6Addresses.internalValue = config.ipv6Addresses;
-        this._kernelId = config.kernelId;
-        this._keyName = config.keyName;
-        this._launchTemplate.internalValue = config.launchTemplate;
-        this._licenseSpecifications.internalValue = config.licenseSpecifications;
-        this._metadataOptions.internalValue = config.metadataOptions;
-        this._monitoring = config.monitoring;
-        this._networkInterfaces.internalValue = config.networkInterfaces;
-        this._placementGroupName = config.placementGroupName;
-        this._privateDnsNameOptions.internalValue = config.privateDnsNameOptions;
-        this._privateIpAddress = config.privateIpAddress;
-        this._propagateTagsToVolumeOnCreation = config.propagateTagsToVolumeOnCreation;
-        this._ramdiskId = config.ramdiskId;
-        this._securityGroupIds = config.securityGroupIds;
-        this._securityGroups = config.securityGroups;
-        this._sourceDestCheck = config.sourceDestCheck;
-        this._ssmAssociations.internalValue = config.ssmAssociations;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
-        this._tenancy = config.tenancy;
-        this._userData = config.userData;
-        this._volumes.internalValue = config.volumes;
+        if (config.additionalInfo !== undefined) { this._additionalInfo = config.additionalInfo; }
+        if (config.affinity !== undefined) { this._affinity = config.affinity; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.blockDeviceMappings !== undefined) { this._blockDeviceMappings.internalValue = config.blockDeviceMappings; }
+        if (config.cpuOptions !== undefined) { this._cpuOptions.internalValue = config.cpuOptions; }
+        if (config.creditSpecification !== undefined) { this._creditSpecification.internalValue = config.creditSpecification; }
+        if (config.disableApiTermination !== undefined) { this._disableApiTermination = config.disableApiTermination; }
+        if (config.ebsOptimized !== undefined) { this._ebsOptimized = config.ebsOptimized; }
+        if (config.elasticGpuSpecifications !== undefined) { this._elasticGpuSpecifications.internalValue = config.elasticGpuSpecifications; }
+        if (config.elasticInferenceAccelerators !== undefined) { this._elasticInferenceAccelerators.internalValue = config.elasticInferenceAccelerators; }
+        if (config.enclaveOptions !== undefined) { this._enclaveOptions.internalValue = config.enclaveOptions; }
+        if (config.hibernationOptions !== undefined) { this._hibernationOptions.internalValue = config.hibernationOptions; }
+        if (config.hostId !== undefined) { this._hostId = config.hostId; }
+        if (config.hostResourceGroupArn !== undefined) { this._hostResourceGroupArn = config.hostResourceGroupArn; }
+        if (config.iamInstanceProfile !== undefined) { this._iamInstanceProfile = config.iamInstanceProfile; }
+        if (config.imageId !== undefined) { this._imageId = config.imageId; }
+        if (config.instanceInitiatedShutdownBehavior !== undefined) { this._instanceInitiatedShutdownBehavior = config.instanceInitiatedShutdownBehavior; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.ipv6AddressCount !== undefined) { this._ipv6AddressCount = config.ipv6AddressCount; }
+        if (config.ipv6Addresses !== undefined) { this._ipv6Addresses.internalValue = config.ipv6Addresses; }
+        if (config.kernelId !== undefined) { this._kernelId = config.kernelId; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.launchTemplate !== undefined) { this._launchTemplate.internalValue = config.launchTemplate; }
+        if (config.licenseSpecifications !== undefined) { this._licenseSpecifications.internalValue = config.licenseSpecifications; }
+        if (config.metadataOptions !== undefined) { this._metadataOptions.internalValue = config.metadataOptions; }
+        if (config.monitoring !== undefined) { this._monitoring = config.monitoring; }
+        if (config.networkInterfaces !== undefined) { this._networkInterfaces.internalValue = config.networkInterfaces; }
+        if (config.placementGroupName !== undefined) { this._placementGroupName = config.placementGroupName; }
+        if (config.privateDnsNameOptions !== undefined) { this._privateDnsNameOptions.internalValue = config.privateDnsNameOptions; }
+        if (config.privateIpAddress !== undefined) { this._privateIpAddress = config.privateIpAddress; }
+        if (config.propagateTagsToVolumeOnCreation !== undefined) { this._propagateTagsToVolumeOnCreation = config.propagateTagsToVolumeOnCreation; }
+        if (config.ramdiskId !== undefined) { this._ramdiskId = config.ramdiskId; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.sourceDestCheck !== undefined) { this._sourceDestCheck = config.sourceDestCheck; }
+        if (config.ssmAssociations !== undefined) { this._ssmAssociations.internalValue = config.ssmAssociations; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tenancy !== undefined) { this._tenancy = config.tenancy; }
+        if (config.userData !== undefined) { this._userData = config.userData; }
+        if (config.volumes !== undefined) { this._volumes.internalValue = config.volumes; }
     }
 
     /** @internal */

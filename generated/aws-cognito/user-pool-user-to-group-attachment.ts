@@ -83,9 +83,9 @@ export class CcUserPoolUserToGroupAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolUserToGroupAttachmentProps) {
-        this._groupName = config.groupName;
-        this._userPoolId = config.userPoolId;
-        this._username = config.username;
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+        if (config.username !== undefined) { this._username = config.username; }
     }
 
     /** @internal */

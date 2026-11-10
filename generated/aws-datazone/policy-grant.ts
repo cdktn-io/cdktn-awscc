@@ -107,12 +107,12 @@ export class CcPolicyGrant extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyGrantProps) {
-        this._detail.internalValue = config.detail;
-        this._domainIdentifier = config.domainIdentifier;
-        this._entityIdentifier = config.entityIdentifier;
-        this._entityType = config.entityType;
-        this._policyType = config.policyType;
-        this._principal.internalValue = config.principal;
+        if (config.detail !== undefined) { this._detail.internalValue = config.detail; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.entityIdentifier !== undefined) { this._entityIdentifier = config.entityIdentifier; }
+        if (config.entityType !== undefined) { this._entityType = config.entityType; }
+        if (config.policyType !== undefined) { this._policyType = config.policyType; }
+        if (config.principal !== undefined) { this._principal.internalValue = config.principal; }
     }
 
     /** @internal */

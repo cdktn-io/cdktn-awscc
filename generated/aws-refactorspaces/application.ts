@@ -99,12 +99,12 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._apiGatewayProxy.internalValue = config.apiGatewayProxy;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._name = config.name;
-        this._proxyType = config.proxyType;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.apiGatewayProxy !== undefined) { this._apiGatewayProxy.internalValue = config.apiGatewayProxy; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.proxyType !== undefined) { this._proxyType = config.proxyType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

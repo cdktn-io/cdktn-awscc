@@ -117,13 +117,13 @@ export class CcPackageGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPackageGroupProps) {
-        this._contactInfo = config.contactInfo;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._domainOwner = config.domainOwner;
-        this._originConfiguration.internalValue = config.originConfiguration;
-        this._pattern = config.pattern;
-        this._tags.internalValue = config.tags;
+        if (config.contactInfo !== undefined) { this._contactInfo = config.contactInfo; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainOwner !== undefined) { this._domainOwner = config.domainOwner; }
+        if (config.originConfiguration !== undefined) { this._originConfiguration.internalValue = config.originConfiguration; }
+        if (config.pattern !== undefined) { this._pattern = config.pattern; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -183,23 +183,23 @@ export class CcStack extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackProps = {}) {
-        this._accessEndpoints.internalValue = config.accessEndpoints;
-        this._agentAccessConfig.internalValue = config.agentAccessConfig;
-        this._applicationSettings.internalValue = config.applicationSettings;
-        this._attributesToDelete = config.attributesToDelete;
-        this._contentRedirection.internalValue = config.contentRedirection;
-        this._deleteStorageConnectors = config.deleteStorageConnectors;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._embedHostDomains = config.embedHostDomains;
-        this._feedbackUrl = config.feedbackUrl;
-        this._name = config.name;
-        this._redirectUrl = config.redirectUrl;
-        this._storageConnectorAuthentication = config.storageConnectorAuthentication;
-        this._storageConnectors.internalValue = config.storageConnectors;
-        this._streamingExperienceSettings.internalValue = config.streamingExperienceSettings;
-        this._tags.internalValue = config.tags;
-        this._userSettings.internalValue = config.userSettings;
+        if (config.accessEndpoints !== undefined) { this._accessEndpoints.internalValue = config.accessEndpoints; }
+        if (config.agentAccessConfig !== undefined) { this._agentAccessConfig.internalValue = config.agentAccessConfig; }
+        if (config.applicationSettings !== undefined) { this._applicationSettings.internalValue = config.applicationSettings; }
+        if (config.attributesToDelete !== undefined) { this._attributesToDelete = config.attributesToDelete; }
+        if (config.contentRedirection !== undefined) { this._contentRedirection.internalValue = config.contentRedirection; }
+        if (config.deleteStorageConnectors !== undefined) { this._deleteStorageConnectors = config.deleteStorageConnectors; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.embedHostDomains !== undefined) { this._embedHostDomains = config.embedHostDomains; }
+        if (config.feedbackUrl !== undefined) { this._feedbackUrl = config.feedbackUrl; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.redirectUrl !== undefined) { this._redirectUrl = config.redirectUrl; }
+        if (config.storageConnectorAuthentication !== undefined) { this._storageConnectorAuthentication = config.storageConnectorAuthentication; }
+        if (config.storageConnectors !== undefined) { this._storageConnectors.internalValue = config.storageConnectors; }
+        if (config.streamingExperienceSettings !== undefined) { this._streamingExperienceSettings.internalValue = config.streamingExperienceSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userSettings !== undefined) { this._userSettings.internalValue = config.userSettings; }
     }
 
     /** @internal */

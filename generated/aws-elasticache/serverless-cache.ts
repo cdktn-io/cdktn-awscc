@@ -184,24 +184,24 @@ export class CcServerlessCache extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServerlessCacheProps) {
-        this._cacheUsageLimits.internalValue = config.cacheUsageLimits;
-        this._connectionType = config.connectionType;
-        this._dailySnapshotTime = config.dailySnapshotTime;
-        this._description = config.description;
-        this._endpoint.internalValue = config.endpoint;
-        this._engine = config.engine;
-        this._finalSnapshotName = config.finalSnapshotName;
-        this._kmsKeyId = config.kmsKeyId;
-        this._majorEngineVersion = config.majorEngineVersion;
-        this._networkType = config.networkType;
-        this._readerEndpoint.internalValue = config.readerEndpoint;
-        this._securityGroupIds = config.securityGroupIds;
-        this._serverlessCacheName = config.serverlessCacheName;
-        this._snapshotArnsToRestore = config.snapshotArnsToRestore;
-        this._snapshotRetentionLimit = config.snapshotRetentionLimit;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._userGroupId = config.userGroupId;
+        if (config.cacheUsageLimits !== undefined) { this._cacheUsageLimits.internalValue = config.cacheUsageLimits; }
+        if (config.connectionType !== undefined) { this._connectionType = config.connectionType; }
+        if (config.dailySnapshotTime !== undefined) { this._dailySnapshotTime = config.dailySnapshotTime; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.endpoint !== undefined) { this._endpoint.internalValue = config.endpoint; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.finalSnapshotName !== undefined) { this._finalSnapshotName = config.finalSnapshotName; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.majorEngineVersion !== undefined) { this._majorEngineVersion = config.majorEngineVersion; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.readerEndpoint !== undefined) { this._readerEndpoint.internalValue = config.readerEndpoint; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.serverlessCacheName !== undefined) { this._serverlessCacheName = config.serverlessCacheName; }
+        if (config.snapshotArnsToRestore !== undefined) { this._snapshotArnsToRestore = config.snapshotArnsToRestore; }
+        if (config.snapshotRetentionLimit !== undefined) { this._snapshotRetentionLimit = config.snapshotRetentionLimit; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userGroupId !== undefined) { this._userGroupId = config.userGroupId; }
     }
 
     /** @internal */

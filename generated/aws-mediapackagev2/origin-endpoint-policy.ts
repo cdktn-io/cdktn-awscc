@@ -94,11 +94,11 @@ export class CcOriginEndpointPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOriginEndpointPolicyProps) {
-        this._cdnAuthConfiguration.internalValue = config.cdnAuthConfiguration;
-        this._channelGroupName = config.channelGroupName;
-        this._channelName = config.channelName;
-        this._originEndpointName = config.originEndpointName;
-        this._policy = config.policy;
+        if (config.cdnAuthConfiguration !== undefined) { this._cdnAuthConfiguration.internalValue = config.cdnAuthConfiguration; }
+        if (config.channelGroupName !== undefined) { this._channelGroupName = config.channelGroupName; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.originEndpointName !== undefined) { this._originEndpointName = config.originEndpointName; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
     }
 
     /** @internal */

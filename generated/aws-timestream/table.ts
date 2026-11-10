@@ -114,12 +114,12 @@ export class CcTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableProps) {
-        this._databaseName = config.databaseName;
-        this._magneticStoreWriteProperties.internalValue = config.magneticStoreWriteProperties;
-        this._retentionProperties.internalValue = config.retentionProperties;
-        this._schema.internalValue = config.schema;
-        this._tableName = config.tableName;
-        this._tags.internalValue = config.tags;
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.magneticStoreWriteProperties !== undefined) { this._magneticStoreWriteProperties.internalValue = config.magneticStoreWriteProperties; }
+        if (config.retentionProperties !== undefined) { this._retentionProperties.internalValue = config.retentionProperties; }
+        if (config.schema !== undefined) { this._schema.internalValue = config.schema; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

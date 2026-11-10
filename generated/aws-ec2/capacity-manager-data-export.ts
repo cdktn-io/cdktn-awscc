@@ -102,11 +102,11 @@ export class CcCapacityManagerDataExport extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityManagerDataExportProps) {
-        this._outputFormat = config.outputFormat;
-        this._s3BucketName = config.s3BucketName;
-        this._s3BucketPrefix = config.s3BucketPrefix;
-        this._schedule = config.schedule;
-        this._tags.internalValue = config.tags;
+        if (config.outputFormat !== undefined) { this._outputFormat = config.outputFormat; }
+        if (config.s3BucketName !== undefined) { this._s3BucketName = config.s3BucketName; }
+        if (config.s3BucketPrefix !== undefined) { this._s3BucketPrefix = config.s3BucketPrefix; }
+        if (config.schedule !== undefined) { this._schedule = config.schedule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

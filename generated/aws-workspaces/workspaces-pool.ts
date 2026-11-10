@@ -111,15 +111,15 @@ export class CcWorkspacesPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspacesPoolProps) {
-        this._applicationSettings.internalValue = config.applicationSettings;
-        this._bundleId = config.bundleId;
-        this._capacity.internalValue = config.capacity;
-        this._description = config.description;
-        this._directoryId = config.directoryId;
-        this._poolName = config.poolName;
-        this._runningMode = config.runningMode;
-        this._tags.internalValue = config.tags;
-        this._timeoutSettings.internalValue = config.timeoutSettings;
+        if (config.applicationSettings !== undefined) { this._applicationSettings.internalValue = config.applicationSettings; }
+        if (config.bundleId !== undefined) { this._bundleId = config.bundleId; }
+        if (config.capacity !== undefined) { this._capacity.internalValue = config.capacity; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.directoryId !== undefined) { this._directoryId = config.directoryId; }
+        if (config.poolName !== undefined) { this._poolName = config.poolName; }
+        if (config.runningMode !== undefined) { this._runningMode = config.runningMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeoutSettings !== undefined) { this._timeoutSettings.internalValue = config.timeoutSettings; }
     }
 
     /** @internal */

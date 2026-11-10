@@ -91,10 +91,10 @@ export class CcAttributeGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAttributeGroupProps) {
-        this._attributes = config.attributes;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.attributes !== undefined) { this._attributes = config.attributes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

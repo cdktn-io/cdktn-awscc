@@ -83,8 +83,8 @@ export class CcServiceSetting extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceSettingProps) {
-        this._settingId = config.settingId;
-        this._settingValue = config.settingValue;
+        if (config.settingId !== undefined) { this._settingId = config.settingId; }
+        if (config.settingValue !== undefined) { this._settingValue = config.settingValue; }
     }
 
     /** @internal */

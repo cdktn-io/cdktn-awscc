@@ -97,12 +97,12 @@ export class CcBackupVault extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBackupVaultProps) {
-        this._accessPolicy = config.accessPolicy;
-        this._backupVaultName = config.backupVaultName;
-        this._backupVaultTags = config.backupVaultTags;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._lockConfiguration.internalValue = config.lockConfiguration;
-        this._notifications.internalValue = config.notifications;
+        if (config.accessPolicy !== undefined) { this._accessPolicy = config.accessPolicy; }
+        if (config.backupVaultName !== undefined) { this._backupVaultName = config.backupVaultName; }
+        if (config.backupVaultTags !== undefined) { this._backupVaultTags = config.backupVaultTags; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.lockConfiguration !== undefined) { this._lockConfiguration.internalValue = config.lockConfiguration; }
+        if (config.notifications !== undefined) { this._notifications.internalValue = config.notifications; }
     }
 
     /** @internal */

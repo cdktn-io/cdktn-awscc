@@ -97,10 +97,10 @@ export class CcHookTypeConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHookTypeConfigProps = {}) {
-        this._configuration = config.configuration;
-        this._configurationAlias = config.configurationAlias;
-        this._typeArn = config.typeArn;
-        this._typeName = config.typeName;
+        if (config.configuration !== undefined) { this._configuration = config.configuration; }
+        if (config.configurationAlias !== undefined) { this._configurationAlias = config.configurationAlias; }
+        if (config.typeArn !== undefined) { this._typeArn = config.typeArn; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
     }
 
     /** @internal */

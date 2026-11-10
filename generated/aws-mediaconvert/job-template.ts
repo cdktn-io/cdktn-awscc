@@ -133,16 +133,16 @@ export class CcJobTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobTemplateProps) {
-        this._accelerationSettings.internalValue = config.accelerationSettings;
-        this._category = config.category;
-        this._description = config.description;
-        this._hopDestinations.internalValue = config.hopDestinations;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._queue = config.queue;
-        this._settingsJson = config.settingsJson;
-        this._statusUpdateInterval = config.statusUpdateInterval;
-        this._tags = config.tags;
+        if (config.accelerationSettings !== undefined) { this._accelerationSettings.internalValue = config.accelerationSettings; }
+        if (config.category !== undefined) { this._category = config.category; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.hopDestinations !== undefined) { this._hopDestinations.internalValue = config.hopDestinations; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.queue !== undefined) { this._queue = config.queue; }
+        if (config.settingsJson !== undefined) { this._settingsJson = config.settingsJson; }
+        if (config.statusUpdateInterval !== undefined) { this._statusUpdateInterval = config.statusUpdateInterval; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

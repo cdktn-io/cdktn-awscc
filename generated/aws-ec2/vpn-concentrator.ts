@@ -90,9 +90,9 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPNConcentratorProps) {
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._type = config.type;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

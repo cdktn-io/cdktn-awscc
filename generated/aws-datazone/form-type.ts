@@ -108,12 +108,12 @@ export class CcFormType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFormTypeProps) {
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._model.internalValue = config.model;
-        this._name = config.name;
-        this._owningProjectIdentifier = config.owningProjectIdentifier;
-        this._status = config.status;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.model !== undefined) { this._model.internalValue = config.model; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.owningProjectIdentifier !== undefined) { this._owningProjectIdentifier = config.owningProjectIdentifier; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

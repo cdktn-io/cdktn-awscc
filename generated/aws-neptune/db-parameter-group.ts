@@ -106,11 +106,11 @@ export class CcDBParameterGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBParameterGroupProps) {
-        this._description = config.description;
-        this._family = config.family;
-        this._name = config.name;
-        this._parameters = config.parameters;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.family !== undefined) { this._family = config.family; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

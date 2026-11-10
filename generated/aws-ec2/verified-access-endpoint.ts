@@ -174,22 +174,22 @@ export class CcVerifiedAccessEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVerifiedAccessEndpointProps) {
-        this._applicationDomain = config.applicationDomain;
-        this._attachmentType = config.attachmentType;
-        this._cidrOptions.internalValue = config.cidrOptions;
-        this._description = config.description;
-        this._domainCertificateArn = config.domainCertificateArn;
-        this._endpointDomainPrefix = config.endpointDomainPrefix;
-        this._endpointType = config.endpointType;
-        this._loadBalancerOptions.internalValue = config.loadBalancerOptions;
-        this._networkInterfaceOptions.internalValue = config.networkInterfaceOptions;
-        this._policyDocument = config.policyDocument;
-        this._policyEnabled = config.policyEnabled;
-        this._rdsOptions.internalValue = config.rdsOptions;
-        this._securityGroupIds = config.securityGroupIds;
-        this._sseSpecification.internalValue = config.sseSpecification;
-        this._tags.internalValue = config.tags;
-        this._verifiedAccessGroupId = config.verifiedAccessGroupId;
+        if (config.applicationDomain !== undefined) { this._applicationDomain = config.applicationDomain; }
+        if (config.attachmentType !== undefined) { this._attachmentType = config.attachmentType; }
+        if (config.cidrOptions !== undefined) { this._cidrOptions.internalValue = config.cidrOptions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainCertificateArn !== undefined) { this._domainCertificateArn = config.domainCertificateArn; }
+        if (config.endpointDomainPrefix !== undefined) { this._endpointDomainPrefix = config.endpointDomainPrefix; }
+        if (config.endpointType !== undefined) { this._endpointType = config.endpointType; }
+        if (config.loadBalancerOptions !== undefined) { this._loadBalancerOptions.internalValue = config.loadBalancerOptions; }
+        if (config.networkInterfaceOptions !== undefined) { this._networkInterfaceOptions.internalValue = config.networkInterfaceOptions; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.policyEnabled !== undefined) { this._policyEnabled = config.policyEnabled; }
+        if (config.rdsOptions !== undefined) { this._rdsOptions.internalValue = config.rdsOptions; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.sseSpecification !== undefined) { this._sseSpecification.internalValue = config.sseSpecification; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.verifiedAccessGroupId !== undefined) { this._verifiedAccessGroupId = config.verifiedAccessGroupId; }
     }
 
     /** @internal */

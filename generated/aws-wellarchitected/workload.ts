@@ -157,20 +157,20 @@ export class CcWorkload extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkloadProps) {
-        this._accountIds = config.accountIds;
-        this._architecturalDesign = config.architecturalDesign;
-        this._awsRegions = config.awsRegions;
-        this._description = config.description;
-        this._discoveryConfig.internalValue = config.discoveryConfig;
-        this._environment = config.environment;
-        this._industry = config.industry;
-        this._industryType = config.industryType;
-        this._lenses = config.lenses;
-        this._nonAwsRegions = config.nonAwsRegions;
-        this._notes = config.notes;
-        this._reviewOwner = config.reviewOwner;
-        this._tags.internalValue = config.tags;
-        this._workloadName = config.workloadName;
+        if (config.accountIds !== undefined) { this._accountIds = config.accountIds; }
+        if (config.architecturalDesign !== undefined) { this._architecturalDesign = config.architecturalDesign; }
+        if (config.awsRegions !== undefined) { this._awsRegions = config.awsRegions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.discoveryConfig !== undefined) { this._discoveryConfig.internalValue = config.discoveryConfig; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.industry !== undefined) { this._industry = config.industry; }
+        if (config.industryType !== undefined) { this._industryType = config.industryType; }
+        if (config.lenses !== undefined) { this._lenses = config.lenses; }
+        if (config.nonAwsRegions !== undefined) { this._nonAwsRegions = config.nonAwsRegions; }
+        if (config.notes !== undefined) { this._notes = config.notes; }
+        if (config.reviewOwner !== undefined) { this._reviewOwner = config.reviewOwner; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workloadName !== undefined) { this._workloadName = config.workloadName; }
     }
 
     /** @internal */

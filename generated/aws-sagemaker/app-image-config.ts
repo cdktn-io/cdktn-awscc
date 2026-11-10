@@ -107,11 +107,11 @@ export class CcAppImageConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppImageConfigProps) {
-        this._appImageConfigName = config.appImageConfigName;
-        this._codeEditorAppImageConfig.internalValue = config.codeEditorAppImageConfig;
-        this._jupyterLabAppImageConfig.internalValue = config.jupyterLabAppImageConfig;
-        this._kernelGatewayImageConfig.internalValue = config.kernelGatewayImageConfig;
-        this._tags.internalValue = config.tags;
+        if (config.appImageConfigName !== undefined) { this._appImageConfigName = config.appImageConfigName; }
+        if (config.codeEditorAppImageConfig !== undefined) { this._codeEditorAppImageConfig.internalValue = config.codeEditorAppImageConfig; }
+        if (config.jupyterLabAppImageConfig !== undefined) { this._jupyterLabAppImageConfig.internalValue = config.jupyterLabAppImageConfig; }
+        if (config.kernelGatewayImageConfig !== undefined) { this._kernelGatewayImageConfig.internalValue = config.kernelGatewayImageConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

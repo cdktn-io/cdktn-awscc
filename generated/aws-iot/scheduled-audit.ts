@@ -108,12 +108,12 @@ export class CcScheduledAudit extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledAuditProps) {
-        this._dayOfMonth = config.dayOfMonth;
-        this._dayOfWeek = config.dayOfWeek;
-        this._frequency = config.frequency;
-        this._scheduledAuditName = config.scheduledAuditName;
-        this._tags.internalValue = config.tags;
-        this._targetCheckNames = config.targetCheckNames;
+        if (config.dayOfMonth !== undefined) { this._dayOfMonth = config.dayOfMonth; }
+        if (config.dayOfWeek !== undefined) { this._dayOfWeek = config.dayOfWeek; }
+        if (config.frequency !== undefined) { this._frequency = config.frequency; }
+        if (config.scheduledAuditName !== undefined) { this._scheduledAuditName = config.scheduledAuditName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetCheckNames !== undefined) { this._targetCheckNames = config.targetCheckNames; }
     }
 
     /** @internal */

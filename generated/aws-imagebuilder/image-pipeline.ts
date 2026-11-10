@@ -175,22 +175,22 @@ export class CcImagePipeline extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImagePipelineProps = {}) {
-        this._containerRecipeArn = config.containerRecipeArn;
-        this._description = config.description;
-        this._distributionConfigurationArn = config.distributionConfigurationArn;
-        this._enhancedImageMetadataEnabled = config.enhancedImageMetadataEnabled;
-        this._executionRole = config.executionRole;
-        this._imageRecipeArn = config.imageRecipeArn;
-        this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration;
-        this._imageTags = config.imageTags;
-        this._imageTestsConfiguration.internalValue = config.imageTestsConfiguration;
-        this._infrastructureConfigurationArn = config.infrastructureConfigurationArn;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._name = config.name;
-        this._schedule.internalValue = config.schedule;
-        this._status = config.status;
-        this._tags = config.tags;
-        this._workflows.internalValue = config.workflows;
+        if (config.containerRecipeArn !== undefined) { this._containerRecipeArn = config.containerRecipeArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.distributionConfigurationArn !== undefined) { this._distributionConfigurationArn = config.distributionConfigurationArn; }
+        if (config.enhancedImageMetadataEnabled !== undefined) { this._enhancedImageMetadataEnabled = config.enhancedImageMetadataEnabled; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.imageRecipeArn !== undefined) { this._imageRecipeArn = config.imageRecipeArn; }
+        if (config.imageScanningConfiguration !== undefined) { this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration; }
+        if (config.imageTags !== undefined) { this._imageTags = config.imageTags; }
+        if (config.imageTestsConfiguration !== undefined) { this._imageTestsConfiguration.internalValue = config.imageTestsConfiguration; }
+        if (config.infrastructureConfigurationArn !== undefined) { this._infrastructureConfigurationArn = config.infrastructureConfigurationArn; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workflows !== undefined) { this._workflows.internalValue = config.workflows; }
     }
 
     /** @internal */

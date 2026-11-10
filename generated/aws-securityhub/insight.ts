@@ -98,9 +98,9 @@ export class CcInsight extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInsightProps) {
-        this._filters.internalValue = config.filters;
-        this._groupByAttribute = config.groupByAttribute;
-        this._name = config.name;
+        if (config.filters !== undefined) { this._filters.internalValue = config.filters; }
+        if (config.groupByAttribute !== undefined) { this._groupByAttribute = config.groupByAttribute; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

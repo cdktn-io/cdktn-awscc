@@ -169,25 +169,25 @@ export class CcAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssociationProps) {
-        this._applyOnlyAtCronInterval = config.applyOnlyAtCronInterval;
-        this._associationDispatchAssumeRole = config.associationDispatchAssumeRole;
-        this._associationName = config.associationName;
-        this._automationTargetParameterName = config.automationTargetParameterName;
-        this._calendarNames = config.calendarNames;
-        this._complianceSeverity = config.complianceSeverity;
-        this._documentVersion = config.documentVersion;
-        this._instanceId = config.instanceId;
-        this._maxConcurrency = config.maxConcurrency;
-        this._maxErrors = config.maxErrors;
-        this._name = config.name;
-        this._outputLocation.internalValue = config.outputLocation;
-        this._parameters = config.parameters;
-        this._scheduleExpression = config.scheduleExpression;
-        this._scheduleOffset = config.scheduleOffset;
-        this._syncCompliance = config.syncCompliance;
-        this._tags.internalValue = config.tags;
-        this._targets.internalValue = config.targets;
-        this._waitForSuccessTimeoutSeconds = config.waitForSuccessTimeoutSeconds;
+        if (config.applyOnlyAtCronInterval !== undefined) { this._applyOnlyAtCronInterval = config.applyOnlyAtCronInterval; }
+        if (config.associationDispatchAssumeRole !== undefined) { this._associationDispatchAssumeRole = config.associationDispatchAssumeRole; }
+        if (config.associationName !== undefined) { this._associationName = config.associationName; }
+        if (config.automationTargetParameterName !== undefined) { this._automationTargetParameterName = config.automationTargetParameterName; }
+        if (config.calendarNames !== undefined) { this._calendarNames = config.calendarNames; }
+        if (config.complianceSeverity !== undefined) { this._complianceSeverity = config.complianceSeverity; }
+        if (config.documentVersion !== undefined) { this._documentVersion = config.documentVersion; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.maxConcurrency !== undefined) { this._maxConcurrency = config.maxConcurrency; }
+        if (config.maxErrors !== undefined) { this._maxErrors = config.maxErrors; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputLocation !== undefined) { this._outputLocation.internalValue = config.outputLocation; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.scheduleExpression !== undefined) { this._scheduleExpression = config.scheduleExpression; }
+        if (config.scheduleOffset !== undefined) { this._scheduleOffset = config.scheduleOffset; }
+        if (config.syncCompliance !== undefined) { this._syncCompliance = config.syncCompliance; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
+        if (config.waitForSuccessTimeoutSeconds !== undefined) { this._waitForSuccessTimeoutSeconds = config.waitForSuccessTimeoutSeconds; }
     }
 
     /** @internal */

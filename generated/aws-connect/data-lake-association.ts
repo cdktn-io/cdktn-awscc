@@ -89,9 +89,9 @@ export class CcDataLakeAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataLakeAssociationProps) {
-        this._dataSetId = config.dataSetId;
-        this._instanceId = config.instanceId;
-        this._targetAccountId = config.targetAccountId;
+        if (config.dataSetId !== undefined) { this._dataSetId = config.dataSetId; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.targetAccountId !== undefined) { this._targetAccountId = config.targetAccountId; }
     }
 
     /** @internal */

@@ -151,18 +151,18 @@ export class CcTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTaskProps) {
-        this._cloudwatchLogGroupArn = config.cloudwatchLogGroupArn;
-        this._destinationLocationArn = config.destinationLocationArn;
-        this._excludes.internalValue = config.excludes;
-        this._includes.internalValue = config.includes;
-        this._manifestConfig.internalValue = config.manifestConfig;
-        this._name = config.name;
-        this._options.internalValue = config.options;
-        this._schedule.internalValue = config.schedule;
-        this._sourceLocationArn = config.sourceLocationArn;
-        this._tags.internalValue = config.tags;
-        this._taskMode = config.taskMode;
-        this._taskReportConfig.internalValue = config.taskReportConfig;
+        if (config.cloudwatchLogGroupArn !== undefined) { this._cloudwatchLogGroupArn = config.cloudwatchLogGroupArn; }
+        if (config.destinationLocationArn !== undefined) { this._destinationLocationArn = config.destinationLocationArn; }
+        if (config.excludes !== undefined) { this._excludes.internalValue = config.excludes; }
+        if (config.includes !== undefined) { this._includes.internalValue = config.includes; }
+        if (config.manifestConfig !== undefined) { this._manifestConfig.internalValue = config.manifestConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.sourceLocationArn !== undefined) { this._sourceLocationArn = config.sourceLocationArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskMode !== undefined) { this._taskMode = config.taskMode; }
+        if (config.taskReportConfig !== undefined) { this._taskReportConfig.internalValue = config.taskReportConfig; }
     }
 
     /** @internal */

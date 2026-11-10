@@ -95,10 +95,10 @@ export class CcFeed extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFeedProps) {
-        this._accessRoleArn = config.accessRoleArn;
-        this._name = config.name;
-        this._outputs.internalValue = config.outputs;
-        this._tags = config.tags;
+        if (config.accessRoleArn !== undefined) { this._accessRoleArn = config.accessRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outputs !== undefined) { this._outputs.internalValue = config.outputs; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

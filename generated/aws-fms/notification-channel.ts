@@ -83,8 +83,8 @@ export class CcNotificationChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotificationChannelProps) {
-        this._snsRoleName = config.snsRoleName;
-        this._snsTopicArn = config.snsTopicArn;
+        if (config.snsRoleName !== undefined) { this._snsRoleName = config.snsRoleName; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
     }
 
     /** @internal */

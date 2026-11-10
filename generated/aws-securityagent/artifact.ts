@@ -95,10 +95,10 @@ export class CcArtifact extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcArtifactProps) {
-        this._agentSpaceId = config.agentSpaceId;
-        this._artifactContent = config.artifactContent;
-        this._artifactType = config.artifactType;
-        this._fileName = config.fileName;
+        if (config.agentSpaceId !== undefined) { this._agentSpaceId = config.agentSpaceId; }
+        if (config.artifactContent !== undefined) { this._artifactContent = config.artifactContent; }
+        if (config.artifactType !== undefined) { this._artifactType = config.artifactType; }
+        if (config.fileName !== undefined) { this._fileName = config.fileName; }
     }
 
     /** @internal */

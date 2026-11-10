@@ -169,22 +169,22 @@ export class CcNotebookInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotebookInstanceProps) {
-        this._acceleratorTypes = config.acceleratorTypes;
-        this._additionalCodeRepositories = config.additionalCodeRepositories;
-        this._defaultCodeRepository = config.defaultCodeRepository;
-        this._directInternetAccess = config.directInternetAccess;
-        this._instanceMetadataServiceConfiguration.internalValue = config.instanceMetadataServiceConfiguration;
-        this._instanceType = config.instanceType;
-        this._kmsKeyId = config.kmsKeyId;
-        this._lifecycleConfigName = config.lifecycleConfigName;
-        this._notebookInstanceName = config.notebookInstanceName;
-        this._platformIdentifier = config.platformIdentifier;
-        this._roleArn = config.roleArn;
-        this._rootAccess = config.rootAccess;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
-        this._volumeSizeInGb = config.volumeSizeInGb;
+        if (config.acceleratorTypes !== undefined) { this._acceleratorTypes = config.acceleratorTypes; }
+        if (config.additionalCodeRepositories !== undefined) { this._additionalCodeRepositories = config.additionalCodeRepositories; }
+        if (config.defaultCodeRepository !== undefined) { this._defaultCodeRepository = config.defaultCodeRepository; }
+        if (config.directInternetAccess !== undefined) { this._directInternetAccess = config.directInternetAccess; }
+        if (config.instanceMetadataServiceConfiguration !== undefined) { this._instanceMetadataServiceConfiguration.internalValue = config.instanceMetadataServiceConfiguration; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.lifecycleConfigName !== undefined) { this._lifecycleConfigName = config.lifecycleConfigName; }
+        if (config.notebookInstanceName !== undefined) { this._notebookInstanceName = config.notebookInstanceName; }
+        if (config.platformIdentifier !== undefined) { this._platformIdentifier = config.platformIdentifier; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.rootAccess !== undefined) { this._rootAccess = config.rootAccess; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.volumeSizeInGb !== undefined) { this._volumeSizeInGb = config.volumeSizeInGb; }
     }
 
     /** @internal */

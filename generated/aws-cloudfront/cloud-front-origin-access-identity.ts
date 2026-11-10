@@ -78,7 +78,7 @@ export class CcCloudFrontOriginAccessIdentity extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudFrontOriginAccessIdentityProps) {
-        this._cloudfrontOriginAccessIdentityConfig.internalValue = config.cloudfrontOriginAccessIdentityConfig;
+        if (config.cloudfrontOriginAccessIdentityConfig !== undefined) { this._cloudfrontOriginAccessIdentityConfig.internalValue = config.cloudfrontOriginAccessIdentityConfig; }
     }
 
     /** @internal */

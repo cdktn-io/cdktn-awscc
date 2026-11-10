@@ -97,10 +97,10 @@ export class CcContactList extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactListProps = {}) {
-        this._contactListName = config.contactListName;
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
-        this._topics.internalValue = config.topics;
+        if (config.contactListName !== undefined) { this._contactListName = config.contactListName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.topics !== undefined) { this._topics.internalValue = config.topics; }
     }
 
     /** @internal */

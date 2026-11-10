@@ -79,8 +79,8 @@ export class CcAuthPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAuthPolicyProps) {
-        this._policy = config.policy;
-        this._resourceIdentifier = config.resourceIdentifier;
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
     }
 
     /** @internal */

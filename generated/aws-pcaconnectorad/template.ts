@@ -112,11 +112,11 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateProps) {
-        this._connectorArn = config.connectorArn;
-        this._definition.internalValue = config.definition;
-        this._name = config.name;
-        this._reenrollAllCertificateHolders = config.reenrollAllCertificateHolders;
-        this._tags = config.tags;
+        if (config.connectorArn !== undefined) { this._connectorArn = config.connectorArn; }
+        if (config.definition !== undefined) { this._definition.internalValue = config.definition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.reenrollAllCertificateHolders !== undefined) { this._reenrollAllCertificateHolders = config.reenrollAllCertificateHolders; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

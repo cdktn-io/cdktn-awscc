@@ -115,13 +115,13 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectAttachmentProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._edgeLocation = config.edgeLocation;
-        this._networkFunctionGroupName = config.networkFunctionGroupName;
-        this._options.internalValue = config.options;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._tags.internalValue = config.tags;
-        this._transportAttachmentId = config.transportAttachmentId;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.edgeLocation !== undefined) { this._edgeLocation = config.edgeLocation; }
+        if (config.networkFunctionGroupName !== undefined) { this._networkFunctionGroupName = config.networkFunctionGroupName; }
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transportAttachmentId !== undefined) { this._transportAttachmentId = config.transportAttachmentId; }
     }
 
     /** @internal */

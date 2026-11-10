@@ -97,12 +97,12 @@ export class CcAppInstanceUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppInstanceUserProps) {
-        this._appInstanceArn = config.appInstanceArn;
-        this._appInstanceUserId = config.appInstanceUserId;
-        this._expirationSettings.internalValue = config.expirationSettings;
-        this._metadata = config.metadata;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.appInstanceArn !== undefined) { this._appInstanceArn = config.appInstanceArn; }
+        if (config.appInstanceUserId !== undefined) { this._appInstanceUserId = config.appInstanceUserId; }
+        if (config.expirationSettings !== undefined) { this._expirationSettings.internalValue = config.expirationSettings; }
+        if (config.metadata !== undefined) { this._metadata = config.metadata; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

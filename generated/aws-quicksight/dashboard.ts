@@ -146,16 +146,16 @@ export class CcDashboard extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDashboardProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._dashboardId = config.dashboardId;
-        this._dashboardPublishOptions.internalValue = config.dashboardPublishOptions;
-        this._name = config.name;
-        this._parameters.internalValue = config.parameters;
-        this._permissions.internalValue = config.permissions;
-        this._sourceEntity.internalValue = config.sourceEntity;
-        this._tags.internalValue = config.tags;
-        this._themeArn = config.themeArn;
-        this._versionDescription = config.versionDescription;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.dashboardId !== undefined) { this._dashboardId = config.dashboardId; }
+        if (config.dashboardPublishOptions !== undefined) { this._dashboardPublishOptions.internalValue = config.dashboardPublishOptions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.sourceEntity !== undefined) { this._sourceEntity.internalValue = config.sourceEntity; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.themeArn !== undefined) { this._themeArn = config.themeArn; }
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
     }
 
     /** @internal */

@@ -187,15 +187,15 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScalingPolicyProps) {
-        this._policyName = config.policyName;
-        this._policyType = config.policyType;
-        this._predictiveScalingPolicyConfiguration.internalValue = config.predictiveScalingPolicyConfiguration;
-        this._resourceId = config.resourceId;
-        this._scalableDimension = config.scalableDimension;
-        this._scalingTargetId = config.scalingTargetId;
-        this._serviceNamespace = config.serviceNamespace;
-        this._stepScalingPolicyConfiguration.internalValue = config.stepScalingPolicyConfiguration;
-        this._targetTrackingScalingPolicyConfiguration.internalValue = config.targetTrackingScalingPolicyConfiguration;
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.policyType !== undefined) { this._policyType = config.policyType; }
+        if (config.predictiveScalingPolicyConfiguration !== undefined) { this._predictiveScalingPolicyConfiguration.internalValue = config.predictiveScalingPolicyConfiguration; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.scalableDimension !== undefined) { this._scalableDimension = config.scalableDimension; }
+        if (config.scalingTargetId !== undefined) { this._scalingTargetId = config.scalingTargetId; }
+        if (config.serviceNamespace !== undefined) { this._serviceNamespace = config.serviceNamespace; }
+        if (config.stepScalingPolicyConfiguration !== undefined) { this._stepScalingPolicyConfiguration.internalValue = config.stepScalingPolicyConfiguration; }
+        if (config.targetTrackingScalingPolicyConfiguration !== undefined) { this._targetTrackingScalingPolicyConfiguration.internalValue = config.targetTrackingScalingPolicyConfiguration; }
     }
 
     /** @internal */

@@ -102,11 +102,11 @@ export class CcPlacementGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPlacementGroupProps = {}) {
-        this._parentGroupId = config.parentGroupId;
-        this._partitionCount = config.partitionCount;
-        this._spreadLevel = config.spreadLevel;
-        this._strategy = config.strategy;
-        this._tags.internalValue = config.tags;
+        if (config.parentGroupId !== undefined) { this._parentGroupId = config.parentGroupId; }
+        if (config.partitionCount !== undefined) { this._partitionCount = config.partitionCount; }
+        if (config.spreadLevel !== undefined) { this._spreadLevel = config.spreadLevel; }
+        if (config.strategy !== undefined) { this._strategy = config.strategy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -99,11 +99,11 @@ export class CcBillingView extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBillingViewProps) {
-        this._dataFilterExpression.internalValue = config.dataFilterExpression;
-        this._description = config.description;
-        this._name = config.name;
-        this._sourceViews = config.sourceViews;
-        this._tags.internalValue = config.tags;
+        if (config.dataFilterExpression !== undefined) { this._dataFilterExpression.internalValue = config.dataFilterExpression; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sourceViews !== undefined) { this._sourceViews = config.sourceViews; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

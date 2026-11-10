@@ -104,14 +104,14 @@ export class CcUserPoolUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolUserProps) {
-        this._clientMetadata = config.clientMetadata;
-        this._desiredDeliveryMediums = config.desiredDeliveryMediums;
-        this._forceAliasCreation = config.forceAliasCreation;
-        this._messageAction = config.messageAction;
-        this._userAttributes.internalValue = config.userAttributes;
-        this._userPoolId = config.userPoolId;
-        this._username = config.username;
-        this._validationData.internalValue = config.validationData;
+        if (config.clientMetadata !== undefined) { this._clientMetadata = config.clientMetadata; }
+        if (config.desiredDeliveryMediums !== undefined) { this._desiredDeliveryMediums = config.desiredDeliveryMediums; }
+        if (config.forceAliasCreation !== undefined) { this._forceAliasCreation = config.forceAliasCreation; }
+        if (config.messageAction !== undefined) { this._messageAction = config.messageAction; }
+        if (config.userAttributes !== undefined) { this._userAttributes.internalValue = config.userAttributes; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
+        if (config.username !== undefined) { this._username = config.username; }
+        if (config.validationData !== undefined) { this._validationData.internalValue = config.validationData; }
     }
 
     /** @internal */

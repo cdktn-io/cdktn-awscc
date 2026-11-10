@@ -92,11 +92,11 @@ export class CcEntitlement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEntitlementProps) {
-        this._appVisibility = config.appVisibility;
-        this._attributes.internalValue = config.attributes;
-        this._description = config.description;
-        this._name = config.name;
-        this._stackName = config.stackName;
+        if (config.appVisibility !== undefined) { this._appVisibility = config.appVisibility; }
+        if (config.attributes !== undefined) { this._attributes.internalValue = config.attributes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
     }
 
     /** @internal */

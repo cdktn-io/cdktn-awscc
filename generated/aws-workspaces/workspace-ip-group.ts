@@ -97,10 +97,10 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceIpGroupProps) {
-        this._groupDesc = config.groupDesc;
-        this._groupName = config.groupName;
-        this._tags.internalValue = config.tags;
-        this._userRules.internalValue = config.userRules;
+        if (config.groupDesc !== undefined) { this._groupDesc = config.groupDesc; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userRules !== undefined) { this._userRules.internalValue = config.userRules; }
     }
 
     /** @internal */

@@ -130,16 +130,16 @@ export class CcDaemon extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDaemonProps = {}) {
-        this._capacityProviderArns = config.capacityProviderArns;
-        this._clusterArn = config.clusterArn;
-        this._critical = config.critical;
-        this._daemonName = config.daemonName;
-        this._daemonTaskDefinitionArn = config.daemonTaskDefinitionArn;
-        this._deploymentConfiguration.internalValue = config.deploymentConfiguration;
-        this._enableEcsManagedTags = config.enableEcsManagedTags;
-        this._enableExecuteCommand = config.enableExecuteCommand;
-        this._propagateTags = config.propagateTags;
-        this._tags.internalValue = config.tags;
+        if (config.capacityProviderArns !== undefined) { this._capacityProviderArns = config.capacityProviderArns; }
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.critical !== undefined) { this._critical = config.critical; }
+        if (config.daemonName !== undefined) { this._daemonName = config.daemonName; }
+        if (config.daemonTaskDefinitionArn !== undefined) { this._daemonTaskDefinitionArn = config.daemonTaskDefinitionArn; }
+        if (config.deploymentConfiguration !== undefined) { this._deploymentConfiguration.internalValue = config.deploymentConfiguration; }
+        if (config.enableEcsManagedTags !== undefined) { this._enableEcsManagedTags = config.enableEcsManagedTags; }
+        if (config.enableExecuteCommand !== undefined) { this._enableExecuteCommand = config.enableExecuteCommand; }
+        if (config.propagateTags !== undefined) { this._propagateTags = config.propagateTags; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

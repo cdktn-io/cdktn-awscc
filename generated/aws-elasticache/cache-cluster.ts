@@ -226,31 +226,31 @@ export class CcCacheCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCacheClusterProps) {
-        this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
-        this._azMode = config.azMode;
-        this._cacheNodeType = config.cacheNodeType;
-        this._cacheParameterGroupName = config.cacheParameterGroupName;
-        this._cacheSecurityGroupNames = config.cacheSecurityGroupNames;
-        this._cacheSubnetGroupName = config.cacheSubnetGroupName;
-        this._clusterName = config.clusterName;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._ipDiscovery = config.ipDiscovery;
-        this._logDeliveryConfigurations.internalValue = config.logDeliveryConfigurations;
-        this._networkType = config.networkType;
-        this._notificationTopicArn = config.notificationTopicArn;
-        this._numCacheNodes = config.numCacheNodes;
-        this._port = config.port;
-        this._preferredAvailabilityZone = config.preferredAvailabilityZone;
-        this._preferredAvailabilityZones = config.preferredAvailabilityZones;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._snapshotArns = config.snapshotArns;
-        this._snapshotName = config.snapshotName;
-        this._snapshotRetentionLimit = config.snapshotRetentionLimit;
-        this._snapshotWindow = config.snapshotWindow;
-        this._tags.internalValue = config.tags;
-        this._transitEncryptionEnabled = config.transitEncryptionEnabled;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
+        if (config.autoMinorVersionUpgrade !== undefined) { this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade; }
+        if (config.azMode !== undefined) { this._azMode = config.azMode; }
+        if (config.cacheNodeType !== undefined) { this._cacheNodeType = config.cacheNodeType; }
+        if (config.cacheParameterGroupName !== undefined) { this._cacheParameterGroupName = config.cacheParameterGroupName; }
+        if (config.cacheSecurityGroupNames !== undefined) { this._cacheSecurityGroupNames = config.cacheSecurityGroupNames; }
+        if (config.cacheSubnetGroupName !== undefined) { this._cacheSubnetGroupName = config.cacheSubnetGroupName; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.ipDiscovery !== undefined) { this._ipDiscovery = config.ipDiscovery; }
+        if (config.logDeliveryConfigurations !== undefined) { this._logDeliveryConfigurations.internalValue = config.logDeliveryConfigurations; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.notificationTopicArn !== undefined) { this._notificationTopicArn = config.notificationTopicArn; }
+        if (config.numCacheNodes !== undefined) { this._numCacheNodes = config.numCacheNodes; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.preferredAvailabilityZone !== undefined) { this._preferredAvailabilityZone = config.preferredAvailabilityZone; }
+        if (config.preferredAvailabilityZones !== undefined) { this._preferredAvailabilityZones = config.preferredAvailabilityZones; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.snapshotArns !== undefined) { this._snapshotArns = config.snapshotArns; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.snapshotRetentionLimit !== undefined) { this._snapshotRetentionLimit = config.snapshotRetentionLimit; }
+        if (config.snapshotWindow !== undefined) { this._snapshotWindow = config.snapshotWindow; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitEncryptionEnabled !== undefined) { this._transitEncryptionEnabled = config.transitEncryptionEnabled; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
     }
 
     /** @internal */

@@ -151,18 +151,18 @@ export class CcNatGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNatGatewayProps = {}) {
-        this._allocationId = config.allocationId;
-        this._availabilityMode = config.availabilityMode;
-        this._availabilityZoneAddresses.internalValue = config.availabilityZoneAddresses;
-        this._connectivityType = config.connectivityType;
-        this._maxDrainDurationSeconds = config.maxDrainDurationSeconds;
-        this._privateIpAddress = config.privateIpAddress;
-        this._secondaryAllocationIds = config.secondaryAllocationIds;
-        this._secondaryPrivateIpAddressCount = config.secondaryPrivateIpAddressCount;
-        this._secondaryPrivateIpAddresses = config.secondaryPrivateIpAddresses;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.allocationId !== undefined) { this._allocationId = config.allocationId; }
+        if (config.availabilityMode !== undefined) { this._availabilityMode = config.availabilityMode; }
+        if (config.availabilityZoneAddresses !== undefined) { this._availabilityZoneAddresses.internalValue = config.availabilityZoneAddresses; }
+        if (config.connectivityType !== undefined) { this._connectivityType = config.connectivityType; }
+        if (config.maxDrainDurationSeconds !== undefined) { this._maxDrainDurationSeconds = config.maxDrainDurationSeconds; }
+        if (config.privateIpAddress !== undefined) { this._privateIpAddress = config.privateIpAddress; }
+        if (config.secondaryAllocationIds !== undefined) { this._secondaryAllocationIds = config.secondaryAllocationIds; }
+        if (config.secondaryPrivateIpAddressCount !== undefined) { this._secondaryPrivateIpAddressCount = config.secondaryPrivateIpAddressCount; }
+        if (config.secondaryPrivateIpAddresses !== undefined) { this._secondaryPrivateIpAddresses = config.secondaryPrivateIpAddresses; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

@@ -93,10 +93,10 @@ export class CcServerlessCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServerlessClusterProps) {
-        this._clientAuthentication.internalValue = config.clientAuthentication;
-        this._clusterName = config.clusterName;
-        this._tags = config.tags;
-        this._vpcConfigs.internalValue = config.vpcConfigs;
+        if (config.clientAuthentication !== undefined) { this._clientAuthentication.internalValue = config.clientAuthentication; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.vpcConfigs !== undefined) { this._vpcConfigs.internalValue = config.vpcConfigs; }
     }
 
     /** @internal */

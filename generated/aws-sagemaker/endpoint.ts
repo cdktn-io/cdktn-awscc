@@ -122,13 +122,13 @@ export class CcEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointProps) {
-        this._deploymentConfig.internalValue = config.deploymentConfig;
-        this._endpointConfigName = config.endpointConfigName;
-        this._endpointName = config.endpointName;
-        this._excludeRetainedVariantProperties.internalValue = config.excludeRetainedVariantProperties;
-        this._retainAllVariantProperties = config.retainAllVariantProperties;
-        this._retainDeploymentConfig = config.retainDeploymentConfig;
-        this._tags.internalValue = config.tags;
+        if (config.deploymentConfig !== undefined) { this._deploymentConfig.internalValue = config.deploymentConfig; }
+        if (config.endpointConfigName !== undefined) { this._endpointConfigName = config.endpointConfigName; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.excludeRetainedVariantProperties !== undefined) { this._excludeRetainedVariantProperties.internalValue = config.excludeRetainedVariantProperties; }
+        if (config.retainAllVariantProperties !== undefined) { this._retainAllVariantProperties = config.retainAllVariantProperties; }
+        if (config.retainDeploymentConfig !== undefined) { this._retainDeploymentConfig = config.retainDeploymentConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -118,13 +118,13 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._sourceEntity.internalValue = config.sourceEntity;
-        this._tags.internalValue = config.tags;
-        this._templateId = config.templateId;
-        this._versionDescription = config.versionDescription;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.sourceEntity !== undefined) { this._sourceEntity.internalValue = config.sourceEntity; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateId !== undefined) { this._templateId = config.templateId; }
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
     }
 
     /** @internal */

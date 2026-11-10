@@ -97,10 +97,10 @@ export class CcDataAutomationLibrary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataAutomationLibraryProps) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._libraryDescription = config.libraryDescription;
-        this._libraryName = config.libraryName;
-        this._tags.internalValue = config.tags;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.libraryDescription !== undefined) { this._libraryDescription = config.libraryDescription; }
+        if (config.libraryName !== undefined) { this._libraryName = config.libraryName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

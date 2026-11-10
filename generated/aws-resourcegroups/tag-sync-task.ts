@@ -95,10 +95,10 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTagSyncTaskProps) {
-        this._group = config.group;
-        this._roleArn = config.roleArn;
-        this._tagKey = config.tagKey;
-        this._tagValue = config.tagValue;
+        if (config.group !== undefined) { this._group = config.group; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tagKey !== undefined) { this._tagKey = config.tagKey; }
+        if (config.tagValue !== undefined) { this._tagValue = config.tagValue; }
     }
 
     /** @internal */

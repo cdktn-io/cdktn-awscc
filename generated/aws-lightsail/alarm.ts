@@ -137,17 +137,17 @@ export class CcAlarm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlarmProps) {
-        this._alarmName = config.alarmName;
-        this._comparisonOperator = config.comparisonOperator;
-        this._contactProtocols = config.contactProtocols;
-        this._datapointsToAlarm = config.datapointsToAlarm;
-        this._evaluationPeriods = config.evaluationPeriods;
-        this._metricName = config.metricName;
-        this._monitoredResourceName = config.monitoredResourceName;
-        this._notificationEnabled = config.notificationEnabled;
-        this._notificationTriggers = config.notificationTriggers;
-        this._threshold = config.threshold;
-        this._treatMissingData = config.treatMissingData;
+        if (config.alarmName !== undefined) { this._alarmName = config.alarmName; }
+        if (config.comparisonOperator !== undefined) { this._comparisonOperator = config.comparisonOperator; }
+        if (config.contactProtocols !== undefined) { this._contactProtocols = config.contactProtocols; }
+        if (config.datapointsToAlarm !== undefined) { this._datapointsToAlarm = config.datapointsToAlarm; }
+        if (config.evaluationPeriods !== undefined) { this._evaluationPeriods = config.evaluationPeriods; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.monitoredResourceName !== undefined) { this._monitoredResourceName = config.monitoredResourceName; }
+        if (config.notificationEnabled !== undefined) { this._notificationEnabled = config.notificationEnabled; }
+        if (config.notificationTriggers !== undefined) { this._notificationTriggers = config.notificationTriggers; }
+        if (config.threshold !== undefined) { this._threshold = config.threshold; }
+        if (config.treatMissingData !== undefined) { this._treatMissingData = config.treatMissingData; }
     }
 
     /** @internal */

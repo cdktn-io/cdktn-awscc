@@ -89,9 +89,9 @@ export class CcGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupProps) {
-        this._description = config.description;
-        this._groupName = config.groupName;
-        this._namespace = config.namespace;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcStaticIp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStaticIpProps) {
-        this._attachedTo = config.attachedTo;
-        this._staticIpName = config.staticIpName;
+        if (config.attachedTo !== undefined) { this._attachedTo = config.attachedTo; }
+        if (config.staticIpName !== undefined) { this._staticIpName = config.staticIpName; }
     }
 
     /** @internal */

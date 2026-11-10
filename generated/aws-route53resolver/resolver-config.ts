@@ -83,8 +83,8 @@ export class CcResolverConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverConfigProps) {
-        this._autodefinedReverseFlag = config.autodefinedReverseFlag;
-        this._resourceId = config.resourceId;
+        if (config.autodefinedReverseFlag !== undefined) { this._autodefinedReverseFlag = config.autodefinedReverseFlag; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
     }
 
     /** @internal */

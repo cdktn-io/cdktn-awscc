@@ -220,27 +220,27 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentGroupProps) {
-        this._alarmConfiguration.internalValue = config.alarmConfiguration;
-        this._applicationName = config.applicationName;
-        this._autoRollbackConfiguration.internalValue = config.autoRollbackConfiguration;
-        this._autoScalingGroups = config.autoScalingGroups;
-        this._blueGreenDeploymentConfiguration.internalValue = config.blueGreenDeploymentConfiguration;
-        this._deployment.internalValue = config.deployment;
-        this._deploymentConfigName = config.deploymentConfigName;
-        this._deploymentGroupName = config.deploymentGroupName;
-        this._deploymentStyle.internalValue = config.deploymentStyle;
-        this._ec2DeploymentOptions.internalValue = config.ec2DeploymentOptions;
-        this._ec2TagFilters.internalValue = config.ec2TagFilters;
-        this._ec2TagSet.internalValue = config.ec2TagSet;
-        this._ecsServices.internalValue = config.ecsServices;
-        this._loadBalancerInfo.internalValue = config.loadBalancerInfo;
-        this._onPremisesInstanceTagFilters.internalValue = config.onPremisesInstanceTagFilters;
-        this._onPremisesTagSet.internalValue = config.onPremisesTagSet;
-        this._outdatedInstancesStrategy = config.outdatedInstancesStrategy;
-        this._serviceRoleArn = config.serviceRoleArn;
-        this._tags.internalValue = config.tags;
-        this._terminationHookEnabled = config.terminationHookEnabled;
-        this._triggerConfigurations.internalValue = config.triggerConfigurations;
+        if (config.alarmConfiguration !== undefined) { this._alarmConfiguration.internalValue = config.alarmConfiguration; }
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.autoRollbackConfiguration !== undefined) { this._autoRollbackConfiguration.internalValue = config.autoRollbackConfiguration; }
+        if (config.autoScalingGroups !== undefined) { this._autoScalingGroups = config.autoScalingGroups; }
+        if (config.blueGreenDeploymentConfiguration !== undefined) { this._blueGreenDeploymentConfiguration.internalValue = config.blueGreenDeploymentConfiguration; }
+        if (config.deployment !== undefined) { this._deployment.internalValue = config.deployment; }
+        if (config.deploymentConfigName !== undefined) { this._deploymentConfigName = config.deploymentConfigName; }
+        if (config.deploymentGroupName !== undefined) { this._deploymentGroupName = config.deploymentGroupName; }
+        if (config.deploymentStyle !== undefined) { this._deploymentStyle.internalValue = config.deploymentStyle; }
+        if (config.ec2DeploymentOptions !== undefined) { this._ec2DeploymentOptions.internalValue = config.ec2DeploymentOptions; }
+        if (config.ec2TagFilters !== undefined) { this._ec2TagFilters.internalValue = config.ec2TagFilters; }
+        if (config.ec2TagSet !== undefined) { this._ec2TagSet.internalValue = config.ec2TagSet; }
+        if (config.ecsServices !== undefined) { this._ecsServices.internalValue = config.ecsServices; }
+        if (config.loadBalancerInfo !== undefined) { this._loadBalancerInfo.internalValue = config.loadBalancerInfo; }
+        if (config.onPremisesInstanceTagFilters !== undefined) { this._onPremisesInstanceTagFilters.internalValue = config.onPremisesInstanceTagFilters; }
+        if (config.onPremisesTagSet !== undefined) { this._onPremisesTagSet.internalValue = config.onPremisesTagSet; }
+        if (config.outdatedInstancesStrategy !== undefined) { this._outdatedInstancesStrategy = config.outdatedInstancesStrategy; }
+        if (config.serviceRoleArn !== undefined) { this._serviceRoleArn = config.serviceRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.terminationHookEnabled !== undefined) { this._terminationHookEnabled = config.terminationHookEnabled; }
+        if (config.triggerConfigurations !== undefined) { this._triggerConfigurations.internalValue = config.triggerConfigurations; }
     }
 
     /** @internal */

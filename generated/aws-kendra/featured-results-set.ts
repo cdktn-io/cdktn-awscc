@@ -115,13 +115,13 @@ export class CcFeaturedResultsSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFeaturedResultsSetProps) {
-        this._description = config.description;
-        this._featuredDocuments.internalValue = config.featuredDocuments;
-        this._featuredResultsSetName = config.featuredResultsSetName;
-        this._indexId = config.indexId;
-        this._queryTexts = config.queryTexts;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.featuredDocuments !== undefined) { this._featuredDocuments.internalValue = config.featuredDocuments; }
+        if (config.featuredResultsSetName !== undefined) { this._featuredResultsSetName = config.featuredResultsSetName; }
+        if (config.indexId !== undefined) { this._indexId = config.indexId; }
+        if (config.queryTexts !== undefined) { this._queryTexts = config.queryTexts; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

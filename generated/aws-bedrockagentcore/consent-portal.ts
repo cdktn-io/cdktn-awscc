@@ -100,12 +100,12 @@ export class CcConsentPortal extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConsentPortalProps) {
-        this._description = config.description;
-        this._executionRoleArn = config.executionRoleArn;
-        this._idpConfig.internalValue = config.idpConfig;
-        this._name = config.name;
-        this._sources.internalValue = config.sources;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.idpConfig !== undefined) { this._idpConfig.internalValue = config.idpConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

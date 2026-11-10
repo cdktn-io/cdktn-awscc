@@ -129,15 +129,15 @@ export class CcExperimentTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcExperimentTemplateProps) {
-        this._actions.internalValue = config.actions;
-        this._description = config.description;
-        this._experimentOptions.internalValue = config.experimentOptions;
-        this._experimentReportConfiguration.internalValue = config.experimentReportConfiguration;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._roleArn = config.roleArn;
-        this._stopConditions.internalValue = config.stopConditions;
-        this._tags = config.tags;
-        this._targets.internalValue = config.targets;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.experimentOptions !== undefined) { this._experimentOptions.internalValue = config.experimentOptions; }
+        if (config.experimentReportConfiguration !== undefined) { this._experimentReportConfiguration.internalValue = config.experimentReportConfiguration; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stopConditions !== undefined) { this._stopConditions.internalValue = config.stopConditions; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
     }
 
     /** @internal */

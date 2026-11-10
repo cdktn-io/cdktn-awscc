@@ -122,18 +122,18 @@ export class CcWorkflowVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkflowVersionProps) {
-        this._accelerators = config.accelerators;
-        this._definitionUri = config.definitionUri;
-        this._description = config.description;
-        this._engine = config.engine;
-        this._main = config.main;
-        this._parameterTemplate.internalValue = config.parameterTemplate;
-        this._storageCapacity = config.storageCapacity;
-        this._storageType = config.storageType;
-        this._tags = config.tags;
-        this._versionName = config.versionName;
-        this._workflowBucketOwnerId = config.workflowBucketOwnerId;
-        this._workflowId = config.workflowId;
+        if (config.accelerators !== undefined) { this._accelerators = config.accelerators; }
+        if (config.definitionUri !== undefined) { this._definitionUri = config.definitionUri; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.main !== undefined) { this._main = config.main; }
+        if (config.parameterTemplate !== undefined) { this._parameterTemplate.internalValue = config.parameterTemplate; }
+        if (config.storageCapacity !== undefined) { this._storageCapacity = config.storageCapacity; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
+        if (config.workflowBucketOwnerId !== undefined) { this._workflowBucketOwnerId = config.workflowBucketOwnerId; }
+        if (config.workflowId !== undefined) { this._workflowId = config.workflowId; }
     }
 
     /** @internal */

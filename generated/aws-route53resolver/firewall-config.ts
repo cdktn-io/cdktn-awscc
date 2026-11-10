@@ -83,8 +83,8 @@ export class CcFirewallConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallConfigProps) {
-        this._firewallFailOpen = config.firewallFailOpen;
-        this._resourceId = config.resourceId;
+        if (config.firewallFailOpen !== undefined) { this._firewallFailOpen = config.firewallFailOpen; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
     }
 
     /** @internal */

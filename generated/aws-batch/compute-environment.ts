@@ -138,18 +138,18 @@ export class CcComputeEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcComputeEnvironmentProps) {
-        this._computeEnvironmentName = config.computeEnvironmentName;
-        this._computeResources.internalValue = config.computeResources;
-        this._context = config.context;
-        this._ecsSettings.internalValue = config.ecsSettings;
-        this._eksConfiguration.internalValue = config.eksConfiguration;
-        this._replaceComputeEnvironment = config.replaceComputeEnvironment;
-        this._serviceRole = config.serviceRole;
-        this._state = config.state;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._unmanagedvCpus = config.unmanagedvCpus;
-        this._updatePolicy.internalValue = config.updatePolicy;
+        if (config.computeEnvironmentName !== undefined) { this._computeEnvironmentName = config.computeEnvironmentName; }
+        if (config.computeResources !== undefined) { this._computeResources.internalValue = config.computeResources; }
+        if (config.context !== undefined) { this._context = config.context; }
+        if (config.ecsSettings !== undefined) { this._ecsSettings.internalValue = config.ecsSettings; }
+        if (config.eksConfiguration !== undefined) { this._eksConfiguration.internalValue = config.eksConfiguration; }
+        if (config.replaceComputeEnvironment !== undefined) { this._replaceComputeEnvironment = config.replaceComputeEnvironment; }
+        if (config.serviceRole !== undefined) { this._serviceRole = config.serviceRole; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.unmanagedvCpus !== undefined) { this._unmanagedvCpus = config.unmanagedvCpus; }
+        if (config.updatePolicy !== undefined) { this._updatePolicy.internalValue = config.updatePolicy; }
     }
 
     /** @internal */

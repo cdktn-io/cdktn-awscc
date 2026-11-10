@@ -174,23 +174,23 @@ export class CcStudio extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStudioProps) {
-        this._authMode = config.authMode;
-        this._defaultS3Location = config.defaultS3Location;
-        this._description = config.description;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._engineSecurityGroupId = config.engineSecurityGroupId;
-        this._idcInstanceArn = config.idcInstanceArn;
-        this._idcUserAssignment = config.idcUserAssignment;
-        this._idpAuthUrl = config.idpAuthUrl;
-        this._idpRelayStateParameterName = config.idpRelayStateParameterName;
-        this._name = config.name;
-        this._serviceRole = config.serviceRole;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._trustedIdentityPropagationEnabled = config.trustedIdentityPropagationEnabled;
-        this._userRole = config.userRole;
-        this._vpcId = config.vpcId;
-        this._workspaceSecurityGroupId = config.workspaceSecurityGroupId;
+        if (config.authMode !== undefined) { this._authMode = config.authMode; }
+        if (config.defaultS3Location !== undefined) { this._defaultS3Location = config.defaultS3Location; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.engineSecurityGroupId !== undefined) { this._engineSecurityGroupId = config.engineSecurityGroupId; }
+        if (config.idcInstanceArn !== undefined) { this._idcInstanceArn = config.idcInstanceArn; }
+        if (config.idcUserAssignment !== undefined) { this._idcUserAssignment = config.idcUserAssignment; }
+        if (config.idpAuthUrl !== undefined) { this._idpAuthUrl = config.idpAuthUrl; }
+        if (config.idpRelayStateParameterName !== undefined) { this._idpRelayStateParameterName = config.idpRelayStateParameterName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serviceRole !== undefined) { this._serviceRole = config.serviceRole; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trustedIdentityPropagationEnabled !== undefined) { this._trustedIdentityPropagationEnabled = config.trustedIdentityPropagationEnabled; }
+        if (config.userRole !== undefined) { this._userRole = config.userRole; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
+        if (config.workspaceSecurityGroupId !== undefined) { this._workspaceSecurityGroupId = config.workspaceSecurityGroupId; }
     }
 
     /** @internal */

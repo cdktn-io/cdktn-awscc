@@ -91,9 +91,9 @@ export class CcIdentitySource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentitySourceProps) {
-        this._configuration.internalValue = config.configuration;
-        this._policyStoreId = config.policyStoreId;
-        this._principalEntityType = config.principalEntityType;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.policyStoreId !== undefined) { this._policyStoreId = config.policyStoreId; }
+        if (config.principalEntityType !== undefined) { this._principalEntityType = config.principalEntityType; }
     }
 
     /** @internal */

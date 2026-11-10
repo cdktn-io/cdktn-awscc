@@ -86,9 +86,9 @@ export class CcIdentityPoolRoleAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentityPoolRoleAttachmentProps) {
-        this._identityPoolId = config.identityPoolId;
-        this._roleMappings.internalValue = config.roleMappings;
-        this._roles = config.roles;
+        if (config.identityPoolId !== undefined) { this._identityPoolId = config.identityPoolId; }
+        if (config.roleMappings !== undefined) { this._roleMappings.internalValue = config.roleMappings; }
+        if (config.roles !== undefined) { this._roles = config.roles; }
     }
 
     /** @internal */

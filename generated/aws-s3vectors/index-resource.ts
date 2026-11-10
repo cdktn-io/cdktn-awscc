@@ -128,15 +128,15 @@ export class CcIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIndexProps) {
-        this._dataType = config.dataType;
-        this._dimension = config.dimension;
-        this._distanceMetric = config.distanceMetric;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._indexName = config.indexName;
-        this._metadataConfiguration.internalValue = config.metadataConfiguration;
-        this._tags.internalValue = config.tags;
-        this._vectorBucketArn = config.vectorBucketArn;
-        this._vectorBucketName = config.vectorBucketName;
+        if (config.dataType !== undefined) { this._dataType = config.dataType; }
+        if (config.dimension !== undefined) { this._dimension = config.dimension; }
+        if (config.distanceMetric !== undefined) { this._distanceMetric = config.distanceMetric; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.indexName !== undefined) { this._indexName = config.indexName; }
+        if (config.metadataConfiguration !== undefined) { this._metadataConfiguration.internalValue = config.metadataConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vectorBucketArn !== undefined) { this._vectorBucketArn = config.vectorBucketArn; }
+        if (config.vectorBucketName !== undefined) { this._vectorBucketName = config.vectorBucketName; }
     }
 
     /** @internal */

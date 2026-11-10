@@ -131,14 +131,14 @@ export class CcResponsePlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResponsePlanProps) {
-        this._actions.internalValue = config.actions;
-        this._chatChannel.internalValue = config.chatChannel;
-        this._displayName = config.displayName;
-        this._engagements = config.engagements;
-        this._incidentTemplate.internalValue = config.incidentTemplate;
-        this._integrations.internalValue = config.integrations;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.chatChannel !== undefined) { this._chatChannel.internalValue = config.chatChannel; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.engagements !== undefined) { this._engagements = config.engagements; }
+        if (config.incidentTemplate !== undefined) { this._incidentTemplate.internalValue = config.incidentTemplate; }
+        if (config.integrations !== undefined) { this._integrations.internalValue = config.integrations; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

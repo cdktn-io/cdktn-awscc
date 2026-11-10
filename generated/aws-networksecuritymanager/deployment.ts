@@ -111,12 +111,12 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._associatedPolicyList.internalValue = config.associatedPolicyList;
-        this._associatedScopeList.internalValue = config.associatedScopeList;
-        this._deploymentConfiguration.internalValue = config.deploymentConfiguration;
-        this._deploymentDescription = config.deploymentDescription;
-        this._deploymentName = config.deploymentName;
-        this._tags.internalValue = config.tags;
+        if (config.associatedPolicyList !== undefined) { this._associatedPolicyList.internalValue = config.associatedPolicyList; }
+        if (config.associatedScopeList !== undefined) { this._associatedScopeList.internalValue = config.associatedScopeList; }
+        if (config.deploymentConfiguration !== undefined) { this._deploymentConfiguration.internalValue = config.deploymentConfiguration; }
+        if (config.deploymentDescription !== undefined) { this._deploymentDescription = config.deploymentDescription; }
+        if (config.deploymentName !== undefined) { this._deploymentName = config.deploymentName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

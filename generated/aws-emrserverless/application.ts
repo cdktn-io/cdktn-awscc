@@ -153,18 +153,18 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._architecture = config.architecture;
-        this._autoStartConfiguration.internalValue = config.autoStartConfiguration;
-        this._autoStopConfiguration.internalValue = config.autoStopConfiguration;
-        this._imageConfiguration.internalValue = config.imageConfiguration;
-        this._initialCapacity.internalValue = config.initialCapacity;
-        this._maximumCapacity.internalValue = config.maximumCapacity;
-        this._name = config.name;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._releaseLabel = config.releaseLabel;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._workerTypeSpecifications.internalValue = config.workerTypeSpecifications;
+        if (config.architecture !== undefined) { this._architecture = config.architecture; }
+        if (config.autoStartConfiguration !== undefined) { this._autoStartConfiguration.internalValue = config.autoStartConfiguration; }
+        if (config.autoStopConfiguration !== undefined) { this._autoStopConfiguration.internalValue = config.autoStopConfiguration; }
+        if (config.imageConfiguration !== undefined) { this._imageConfiguration.internalValue = config.imageConfiguration; }
+        if (config.initialCapacity !== undefined) { this._initialCapacity.internalValue = config.initialCapacity; }
+        if (config.maximumCapacity !== undefined) { this._maximumCapacity.internalValue = config.maximumCapacity; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.releaseLabel !== undefined) { this._releaseLabel = config.releaseLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.workerTypeSpecifications !== undefined) { this._workerTypeSpecifications.internalValue = config.workerTypeSpecifications; }
     }
 
     /** @internal */

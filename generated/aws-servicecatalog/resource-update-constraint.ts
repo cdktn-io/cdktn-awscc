@@ -101,11 +101,11 @@ export class CcResourceUpdateConstraint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceUpdateConstraintProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._portfolioId = config.portfolioId;
-        this._productId = config.productId;
-        this._tagUpdateOnProvisionedProduct = config.tagUpdateOnProvisionedProduct;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
+        if (config.tagUpdateOnProvisionedProduct !== undefined) { this._tagUpdateOnProvisionedProduct = config.tagUpdateOnProvisionedProduct; }
     }
 
     /** @internal */

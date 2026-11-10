@@ -104,11 +104,11 @@ export class CcParallelData extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcParallelDataProps) {
-        this._description = config.description;
-        this._encryptionKey.internalValue = config.encryptionKey;
-        this._name = config.name;
-        this._parallelDataConfig.internalValue = config.parallelDataConfig;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey.internalValue = config.encryptionKey; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.parallelDataConfig !== undefined) { this._parallelDataConfig.internalValue = config.parallelDataConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -121,17 +121,17 @@ export class CcWebExperience extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebExperienceProps) {
-        this._applicationId = config.applicationId;
-        this._browserExtensionConfiguration.internalValue = config.browserExtensionConfiguration;
-        this._customizationConfiguration.internalValue = config.customizationConfiguration;
-        this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration;
-        this._origins = config.origins;
-        this._roleArn = config.roleArn;
-        this._samplePromptsControlMode = config.samplePromptsControlMode;
-        this._subtitle = config.subtitle;
-        this._tags.internalValue = config.tags;
-        this._title = config.title;
-        this._welcomeMessage = config.welcomeMessage;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.browserExtensionConfiguration !== undefined) { this._browserExtensionConfiguration.internalValue = config.browserExtensionConfiguration; }
+        if (config.customizationConfiguration !== undefined) { this._customizationConfiguration.internalValue = config.customizationConfiguration; }
+        if (config.identityProviderConfiguration !== undefined) { this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration; }
+        if (config.origins !== undefined) { this._origins = config.origins; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.samplePromptsControlMode !== undefined) { this._samplePromptsControlMode = config.samplePromptsControlMode; }
+        if (config.subtitle !== undefined) { this._subtitle = config.subtitle; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.title !== undefined) { this._title = config.title; }
+        if (config.welcomeMessage !== undefined) { this._welcomeMessage = config.welcomeMessage; }
     }
 
     /** @internal */

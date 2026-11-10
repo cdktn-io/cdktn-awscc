@@ -95,10 +95,10 @@ export class CcStackUserAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStackUserAssociationProps) {
-        this._authenticationType = config.authenticationType;
-        this._sendEmailNotification = config.sendEmailNotification;
-        this._stackName = config.stackName;
-        this._userName = config.userName;
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.sendEmailNotification !== undefined) { this._sendEmailNotification = config.sendEmailNotification; }
+        if (config.stackName !== undefined) { this._stackName = config.stackName; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
     }
 
     /** @internal */

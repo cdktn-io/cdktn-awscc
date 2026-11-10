@@ -95,10 +95,10 @@ export class CcCustomerGatewayAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomerGatewayAssociationProps) {
-        this._customerGatewayArn = config.customerGatewayArn;
-        this._deviceId = config.deviceId;
-        this._globalNetworkId = config.globalNetworkId;
-        this._linkId = config.linkId;
+        if (config.customerGatewayArn !== undefined) { this._customerGatewayArn = config.customerGatewayArn; }
+        if (config.deviceId !== undefined) { this._deviceId = config.deviceId; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.linkId !== undefined) { this._linkId = config.linkId; }
     }
 
     /** @internal */

@@ -113,13 +113,13 @@ export class CcProbe extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProbeProps) {
-        this._destination = config.destination;
-        this._destinationPort = config.destinationPort;
-        this._monitorName = config.monitorName;
-        this._packetSize = config.packetSize;
-        this._protocol = config.protocol;
-        this._sourceArn = config.sourceArn;
-        this._tags.internalValue = config.tags;
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.destinationPort !== undefined) { this._destinationPort = config.destinationPort; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.packetSize !== undefined) { this._packetSize = config.packetSize; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

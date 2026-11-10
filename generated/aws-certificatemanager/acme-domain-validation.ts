@@ -99,10 +99,10 @@ export class CcAcmeDomainValidation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAcmeDomainValidationProps) {
-        this._acmeEndpointArn = config.acmeEndpointArn;
-        this._domainName = config.domainName;
-        this._prevalidationOptions.internalValue = config.prevalidationOptions;
-        this._tags.internalValue = config.tags;
+        if (config.acmeEndpointArn !== undefined) { this._acmeEndpointArn = config.acmeEndpointArn; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.prevalidationOptions !== undefined) { this._prevalidationOptions.internalValue = config.prevalidationOptions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

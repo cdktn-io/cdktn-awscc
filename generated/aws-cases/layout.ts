@@ -102,10 +102,10 @@ export class CcLayout extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLayoutProps) {
-        this._content.internalValue = config.content;
-        this._domainId = config.domainId;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

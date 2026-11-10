@@ -87,9 +87,9 @@ export class CcDocumentationPart extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDocumentationPartProps) {
-        this._location.internalValue = config.location;
-        this._properties = config.properties;
-        this._restApiId = config.restApiId;
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.properties !== undefined) { this._properties = config.properties; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
     }
 
     /** @internal */

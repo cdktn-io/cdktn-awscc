@@ -117,16 +117,16 @@ export class CcStateMachine extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStateMachineProps) {
-        this._definition = config.definition;
-        this._definitionS3Location.internalValue = config.definitionS3Location;
-        this._definitionString = config.definitionString;
-        this._definitionSubstitutions = config.definitionSubstitutions;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._roleArn = config.roleArn;
-        this._stateMachineName = config.stateMachineName;
-        this._stateMachineType = config.stateMachineType;
-        this._tags.internalValue = config.tags;
-        this._tracingConfiguration.internalValue = config.tracingConfiguration;
+        if (config.definition !== undefined) { this._definition = config.definition; }
+        if (config.definitionS3Location !== undefined) { this._definitionS3Location.internalValue = config.definitionS3Location; }
+        if (config.definitionString !== undefined) { this._definitionString = config.definitionString; }
+        if (config.definitionSubstitutions !== undefined) { this._definitionSubstitutions = config.definitionSubstitutions; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stateMachineName !== undefined) { this._stateMachineName = config.stateMachineName; }
+        if (config.stateMachineType !== undefined) { this._stateMachineType = config.stateMachineType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tracingConfiguration !== undefined) { this._tracingConfiguration.internalValue = config.tracingConfiguration; }
     }
 
     /** @internal */

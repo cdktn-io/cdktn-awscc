@@ -107,11 +107,11 @@ export class CcCampaign extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCampaignProps) {
-        this._connectInstanceArn = config.connectInstanceArn;
-        this._dialerConfig.internalValue = config.dialerConfig;
-        this._name = config.name;
-        this._outboundCallConfig.internalValue = config.outboundCallConfig;
-        this._tags.internalValue = config.tags;
+        if (config.connectInstanceArn !== undefined) { this._connectInstanceArn = config.connectInstanceArn; }
+        if (config.dialerConfig !== undefined) { this._dialerConfig.internalValue = config.dialerConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outboundCallConfig !== undefined) { this._outboundCallConfig.internalValue = config.outboundCallConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -197,24 +197,24 @@ export class CcVPNConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPNConnectionProps) {
-        this._customerGatewayId = config.customerGatewayId;
-        this._enableAcceleration = config.enableAcceleration;
-        this._localIpv4NetworkCidr = config.localIpv4NetworkCidr;
-        this._localIpv6NetworkCidr = config.localIpv6NetworkCidr;
-        this._outsideIpAddressType = config.outsideIpAddressType;
-        this._preSharedKeyStorage = config.preSharedKeyStorage;
-        this._remoteIpv4NetworkCidr = config.remoteIpv4NetworkCidr;
-        this._remoteIpv6NetworkCidr = config.remoteIpv6NetworkCidr;
-        this._staticRoutesOnly = config.staticRoutesOnly;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._transportTransitGatewayAttachmentId = config.transportTransitGatewayAttachmentId;
-        this._tunnelBandwidth = config.tunnelBandwidth;
-        this._tunnelInsideIpVersion = config.tunnelInsideIpVersion;
-        this._type = config.type;
-        this._vpnConcentratorId = config.vpnConcentratorId;
-        this._vpnGatewayId = config.vpnGatewayId;
-        this._vpnTunnelOptionsSpecifications.internalValue = config.vpnTunnelOptionsSpecifications;
+        if (config.customerGatewayId !== undefined) { this._customerGatewayId = config.customerGatewayId; }
+        if (config.enableAcceleration !== undefined) { this._enableAcceleration = config.enableAcceleration; }
+        if (config.localIpv4NetworkCidr !== undefined) { this._localIpv4NetworkCidr = config.localIpv4NetworkCidr; }
+        if (config.localIpv6NetworkCidr !== undefined) { this._localIpv6NetworkCidr = config.localIpv6NetworkCidr; }
+        if (config.outsideIpAddressType !== undefined) { this._outsideIpAddressType = config.outsideIpAddressType; }
+        if (config.preSharedKeyStorage !== undefined) { this._preSharedKeyStorage = config.preSharedKeyStorage; }
+        if (config.remoteIpv4NetworkCidr !== undefined) { this._remoteIpv4NetworkCidr = config.remoteIpv4NetworkCidr; }
+        if (config.remoteIpv6NetworkCidr !== undefined) { this._remoteIpv6NetworkCidr = config.remoteIpv6NetworkCidr; }
+        if (config.staticRoutesOnly !== undefined) { this._staticRoutesOnly = config.staticRoutesOnly; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.transportTransitGatewayAttachmentId !== undefined) { this._transportTransitGatewayAttachmentId = config.transportTransitGatewayAttachmentId; }
+        if (config.tunnelBandwidth !== undefined) { this._tunnelBandwidth = config.tunnelBandwidth; }
+        if (config.tunnelInsideIpVersion !== undefined) { this._tunnelInsideIpVersion = config.tunnelInsideIpVersion; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vpnConcentratorId !== undefined) { this._vpnConcentratorId = config.vpnConcentratorId; }
+        if (config.vpnGatewayId !== undefined) { this._vpnGatewayId = config.vpnGatewayId; }
+        if (config.vpnTunnelOptionsSpecifications !== undefined) { this._vpnTunnelOptionsSpecifications.internalValue = config.vpnTunnelOptionsSpecifications; }
     }
 
     /** @internal */

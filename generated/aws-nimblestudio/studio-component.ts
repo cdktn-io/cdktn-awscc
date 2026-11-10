@@ -119,16 +119,16 @@ export class CcStudioComponent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStudioComponentProps) {
-        this._configuration.internalValue = config.configuration;
-        this._description = config.description;
-        this._ec2SecurityGroupIds = config.ec2SecurityGroupIds;
-        this._initializationScripts.internalValue = config.initializationScripts;
-        this._name = config.name;
-        this._scriptParameters.internalValue = config.scriptParameters;
-        this._studioId = config.studioId;
-        this._subtype = config.subtype;
-        this._tags = config.tags;
-        this._type = config.type;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ec2SecurityGroupIds !== undefined) { this._ec2SecurityGroupIds = config.ec2SecurityGroupIds; }
+        if (config.initializationScripts !== undefined) { this._initializationScripts.internalValue = config.initializationScripts; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scriptParameters !== undefined) { this._scriptParameters.internalValue = config.scriptParameters; }
+        if (config.studioId !== undefined) { this._studioId = config.studioId; }
+        if (config.subtype !== undefined) { this._subtype = config.subtype; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

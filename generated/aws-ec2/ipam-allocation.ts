@@ -93,10 +93,10 @@ export class CcIPAMAllocation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMAllocationProps) {
-        this._cidr = config.cidr;
-        this._description = config.description;
-        this._ipamPoolId = config.ipamPoolId;
-        this._netmaskLength = config.netmaskLength;
+        if (config.cidr !== undefined) { this._cidr = config.cidr; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipamPoolId !== undefined) { this._ipamPoolId = config.ipamPoolId; }
+        if (config.netmaskLength !== undefined) { this._netmaskLength = config.netmaskLength; }
     }
 
     /** @internal */

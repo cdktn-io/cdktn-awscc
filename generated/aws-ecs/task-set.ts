@@ -144,18 +144,18 @@ export class CcTaskSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTaskSetProps) {
-        this._capacityProviderStrategy.internalValue = config.capacityProviderStrategy;
-        this._cluster = config.cluster;
-        this._externalId = config.externalId;
-        this._launchType = config.launchType;
-        this._loadBalancers.internalValue = config.loadBalancers;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._platformVersion = config.platformVersion;
-        this._scale.internalValue = config.scale;
-        this._service = config.service;
-        this._serviceRegistries.internalValue = config.serviceRegistries;
-        this._tags.internalValue = config.tags;
-        this._taskDefinition = config.taskDefinition;
+        if (config.capacityProviderStrategy !== undefined) { this._capacityProviderStrategy.internalValue = config.capacityProviderStrategy; }
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.externalId !== undefined) { this._externalId = config.externalId; }
+        if (config.launchType !== undefined) { this._launchType = config.launchType; }
+        if (config.loadBalancers !== undefined) { this._loadBalancers.internalValue = config.loadBalancers; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.platformVersion !== undefined) { this._platformVersion = config.platformVersion; }
+        if (config.scale !== undefined) { this._scale.internalValue = config.scale; }
+        if (config.service !== undefined) { this._service = config.service; }
+        if (config.serviceRegistries !== undefined) { this._serviceRegistries.internalValue = config.serviceRegistries; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskDefinition !== undefined) { this._taskDefinition = config.taskDefinition; }
     }
 
     /** @internal */

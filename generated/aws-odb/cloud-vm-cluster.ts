@@ -207,28 +207,28 @@ export class CcCloudVmCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudVmClusterProps = {}) {
-        this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId;
-        this._clusterName = config.clusterName;
-        this._cpuCoreCount = config.cpuCoreCount;
-        this._dataCollectionOptions.internalValue = config.dataCollectionOptions;
-        this._dataStorageSizeInTBs = config.dataStorageSizeInTBs;
-        this._dbNodeStorageSizeInGBs = config.dbNodeStorageSizeInGBs;
-        this._dbNodes.internalValue = config.dbNodes;
-        this._dbServers = config.dbServers;
-        this._displayName = config.displayName;
-        this._giVersion = config.giVersion;
-        this._hostname = config.hostname;
-        this._iamRoles.internalValue = config.iamRoles;
-        this._isLocalBackupEnabled = config.isLocalBackupEnabled;
-        this._isSparseDiskgroupEnabled = config.isSparseDiskgroupEnabled;
-        this._licenseModel = config.licenseModel;
-        this._memorySizeInGBs = config.memorySizeInGBs;
-        this._odbNetworkId = config.odbNetworkId;
-        this._scanListenerPortTcp = config.scanListenerPortTcp;
-        this._sshPublicKeys = config.sshPublicKeys;
-        this._systemVersion = config.systemVersion;
-        this._tags.internalValue = config.tags;
-        this._timeZone = config.timeZone;
+        if (config.cloudExadataInfrastructureId !== undefined) { this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.cpuCoreCount !== undefined) { this._cpuCoreCount = config.cpuCoreCount; }
+        if (config.dataCollectionOptions !== undefined) { this._dataCollectionOptions.internalValue = config.dataCollectionOptions; }
+        if (config.dataStorageSizeInTBs !== undefined) { this._dataStorageSizeInTBs = config.dataStorageSizeInTBs; }
+        if (config.dbNodeStorageSizeInGBs !== undefined) { this._dbNodeStorageSizeInGBs = config.dbNodeStorageSizeInGBs; }
+        if (config.dbNodes !== undefined) { this._dbNodes.internalValue = config.dbNodes; }
+        if (config.dbServers !== undefined) { this._dbServers = config.dbServers; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.giVersion !== undefined) { this._giVersion = config.giVersion; }
+        if (config.hostname !== undefined) { this._hostname = config.hostname; }
+        if (config.iamRoles !== undefined) { this._iamRoles.internalValue = config.iamRoles; }
+        if (config.isLocalBackupEnabled !== undefined) { this._isLocalBackupEnabled = config.isLocalBackupEnabled; }
+        if (config.isSparseDiskgroupEnabled !== undefined) { this._isSparseDiskgroupEnabled = config.isSparseDiskgroupEnabled; }
+        if (config.licenseModel !== undefined) { this._licenseModel = config.licenseModel; }
+        if (config.memorySizeInGBs !== undefined) { this._memorySizeInGBs = config.memorySizeInGBs; }
+        if (config.odbNetworkId !== undefined) { this._odbNetworkId = config.odbNetworkId; }
+        if (config.scanListenerPortTcp !== undefined) { this._scanListenerPortTcp = config.scanListenerPortTcp; }
+        if (config.sshPublicKeys !== undefined) { this._sshPublicKeys = config.sshPublicKeys; }
+        if (config.systemVersion !== undefined) { this._systemVersion = config.systemVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeZone !== undefined) { this._timeZone = config.timeZone; }
     }
 
     /** @internal */

@@ -77,7 +77,7 @@ export class CcResolverDNSSECConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverDNSSECConfigProps = {}) {
-        this._resourceId = config.resourceId;
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
     }
 
     /** @internal */

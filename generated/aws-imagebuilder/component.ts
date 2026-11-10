@@ -131,16 +131,16 @@ export class CcComponent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcComponentProps) {
-        this._changeDescription = config.changeDescription;
-        this._data = config.data;
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._platform = config.platform;
-        this._supportedOsVersions = config.supportedOsVersions;
-        this._tags = config.tags;
-        this._uri = config.uri;
-        this._version = config.version;
+        if (config.changeDescription !== undefined) { this._changeDescription = config.changeDescription; }
+        if (config.data !== undefined) { this._data = config.data; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.supportedOsVersions !== undefined) { this._supportedOsVersions = config.supportedOsVersions; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.uri !== undefined) { this._uri = config.uri; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

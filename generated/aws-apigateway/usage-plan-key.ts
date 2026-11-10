@@ -87,9 +87,9 @@ export class CcUsagePlanKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUsagePlanKeyProps) {
-        this._keyId = config.keyId;
-        this._keyType = config.keyType;
-        this._usagePlanId = config.usagePlanId;
+        if (config.keyId !== undefined) { this._keyId = config.keyId; }
+        if (config.keyType !== undefined) { this._keyType = config.keyType; }
+        if (config.usagePlanId !== undefined) { this._usagePlanId = config.usagePlanId; }
     }
 
     /** @internal */

@@ -95,12 +95,12 @@ export class CcUserPoolIdentityProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserPoolIdentityProviderProps) {
-        this._attributeMapping = config.attributeMapping;
-        this._idpIdentifiers = config.idpIdentifiers;
-        this._providerDetails = config.providerDetails;
-        this._providerName = config.providerName;
-        this._providerType = config.providerType;
-        this._userPoolId = config.userPoolId;
+        if (config.attributeMapping !== undefined) { this._attributeMapping = config.attributeMapping; }
+        if (config.idpIdentifiers !== undefined) { this._idpIdentifiers = config.idpIdentifiers; }
+        if (config.providerDetails !== undefined) { this._providerDetails = config.providerDetails; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.providerType !== undefined) { this._providerType = config.providerType; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

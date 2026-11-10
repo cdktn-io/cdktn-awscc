@@ -100,13 +100,13 @@ export class CcHypervisor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHypervisorProps = {}) {
-        this._host = config.host;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._logGroupArn = config.logGroupArn;
-        this._name = config.name;
-        this._password = config.password;
-        this._tags.internalValue = config.tags;
-        this._username = config.username;
+        if (config.host !== undefined) { this._host = config.host; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.logGroupArn !== undefined) { this._logGroupArn = config.logGroupArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.username !== undefined) { this._username = config.username; }
     }
 
     /** @internal */

@@ -89,9 +89,9 @@ export class CcViewVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcViewVersionProps) {
-        this._versionDescription = config.versionDescription;
-        this._viewArn = config.viewArn;
-        this._viewContentSha256 = config.viewContentSha256;
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
+        if (config.viewArn !== undefined) { this._viewArn = config.viewArn; }
+        if (config.viewContentSha256 !== undefined) { this._viewContentSha256 = config.viewContentSha256; }
     }
 
     /** @internal */

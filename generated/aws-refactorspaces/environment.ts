@@ -90,10 +90,10 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps = {}) {
-        this._description = config.description;
-        this._name = config.name;
-        this._networkFabricType = config.networkFabricType;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkFabricType !== undefined) { this._networkFabricType = config.networkFabricType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

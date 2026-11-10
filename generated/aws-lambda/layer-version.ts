@@ -108,12 +108,12 @@ export class CcLayerVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLayerVersionProps) {
-        this._compatibleArchitectures = config.compatibleArchitectures;
-        this._compatibleRuntimes = config.compatibleRuntimes;
-        this._content.internalValue = config.content;
-        this._description = config.description;
-        this._layerName = config.layerName;
-        this._licenseInfo = config.licenseInfo;
+        if (config.compatibleArchitectures !== undefined) { this._compatibleArchitectures = config.compatibleArchitectures; }
+        if (config.compatibleRuntimes !== undefined) { this._compatibleRuntimes = config.compatibleRuntimes; }
+        if (config.content !== undefined) { this._content.internalValue = config.content; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.layerName !== undefined) { this._layerName = config.layerName; }
+        if (config.licenseInfo !== undefined) { this._licenseInfo = config.licenseInfo; }
     }
 
     /** @internal */

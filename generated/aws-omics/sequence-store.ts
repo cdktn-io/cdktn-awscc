@@ -122,15 +122,15 @@ export class CcSequenceStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSequenceStoreProps) {
-        this._accessLogLocation = config.accessLogLocation;
-        this._description = config.description;
-        this._eTagAlgorithmFamily = config.eTagAlgorithmFamily;
-        this._fallbackLocation = config.fallbackLocation;
-        this._name = config.name;
-        this._propagatedSetLevelTags = config.propagatedSetLevelTags;
-        this._s3AccessPolicy = config.s3AccessPolicy;
-        this._sseConfig.internalValue = config.sseConfig;
-        this._tags = config.tags;
+        if (config.accessLogLocation !== undefined) { this._accessLogLocation = config.accessLogLocation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eTagAlgorithmFamily !== undefined) { this._eTagAlgorithmFamily = config.eTagAlgorithmFamily; }
+        if (config.fallbackLocation !== undefined) { this._fallbackLocation = config.fallbackLocation; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.propagatedSetLevelTags !== undefined) { this._propagatedSetLevelTags = config.propagatedSetLevelTags; }
+        if (config.s3AccessPolicy !== undefined) { this._s3AccessPolicy = config.s3AccessPolicy; }
+        if (config.sseConfig !== undefined) { this._sseConfig.internalValue = config.sseConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcChannelPlacementGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelPlacementGroupProps = {}) {
-        this._clusterId = config.clusterId;
-        this._name = config.name;
-        this._nodes = config.nodes;
-        this._tags.internalValue = config.tags;
+        if (config.clusterId !== undefined) { this._clusterId = config.clusterId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nodes !== undefined) { this._nodes = config.nodes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

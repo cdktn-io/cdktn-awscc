@@ -152,19 +152,19 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEC2FleetProps) {
-        this._context = config.context;
-        this._excessCapacityTerminationPolicy = config.excessCapacityTerminationPolicy;
-        this._launchTemplateConfigs.internalValue = config.launchTemplateConfigs;
-        this._onDemandOptions.internalValue = config.onDemandOptions;
-        this._replaceUnhealthyInstances = config.replaceUnhealthyInstances;
-        this._reservedCapacityOptions.internalValue = config.reservedCapacityOptions;
-        this._spotOptions.internalValue = config.spotOptions;
-        this._tagSpecifications.internalValue = config.tagSpecifications;
-        this._targetCapacitySpecification.internalValue = config.targetCapacitySpecification;
-        this._terminateInstancesWithExpiration = config.terminateInstancesWithExpiration;
-        this._type = config.type;
-        this._validFrom = config.validFrom;
-        this._validUntil = config.validUntil;
+        if (config.context !== undefined) { this._context = config.context; }
+        if (config.excessCapacityTerminationPolicy !== undefined) { this._excessCapacityTerminationPolicy = config.excessCapacityTerminationPolicy; }
+        if (config.launchTemplateConfigs !== undefined) { this._launchTemplateConfigs.internalValue = config.launchTemplateConfigs; }
+        if (config.onDemandOptions !== undefined) { this._onDemandOptions.internalValue = config.onDemandOptions; }
+        if (config.replaceUnhealthyInstances !== undefined) { this._replaceUnhealthyInstances = config.replaceUnhealthyInstances; }
+        if (config.reservedCapacityOptions !== undefined) { this._reservedCapacityOptions.internalValue = config.reservedCapacityOptions; }
+        if (config.spotOptions !== undefined) { this._spotOptions.internalValue = config.spotOptions; }
+        if (config.tagSpecifications !== undefined) { this._tagSpecifications.internalValue = config.tagSpecifications; }
+        if (config.targetCapacitySpecification !== undefined) { this._targetCapacitySpecification.internalValue = config.targetCapacitySpecification; }
+        if (config.terminateInstancesWithExpiration !== undefined) { this._terminateInstancesWithExpiration = config.terminateInstancesWithExpiration; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.validFrom !== undefined) { this._validFrom = config.validFrom; }
+        if (config.validUntil !== undefined) { this._validUntil = config.validUntil; }
     }
 
     /** @internal */

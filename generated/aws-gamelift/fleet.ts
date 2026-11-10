@@ -266,36 +266,36 @@ export class CcFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetProps) {
-        this._anywhereConfiguration.internalValue = config.anywhereConfiguration;
-        this._applyCapacity = config.applyCapacity;
-        this._buildId = config.buildId;
-        this._certificateConfiguration.internalValue = config.certificateConfiguration;
-        this._computeType = config.computeType;
-        this._description = config.description;
-        this._desiredEc2Instances = config.desiredEc2Instances;
-        this._ec2InboundPermissions.internalValue = config.ec2InboundPermissions;
-        this._ec2InstanceType = config.ec2InstanceType;
-        this._fleetType = config.fleetType;
-        this._instanceRoleArn = config.instanceRoleArn;
-        this._instanceRoleCredentialsProvider = config.instanceRoleCredentialsProvider;
-        this._locations.internalValue = config.locations;
-        this._logPaths = config.logPaths;
-        this._maxSize = config.maxSize;
-        this._metricGroups = config.metricGroups;
-        this._minSize = config.minSize;
-        this._name = config.name;
-        this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy;
-        this._peerVpcAwsAccountId = config.peerVpcAwsAccountId;
-        this._peerVpcId = config.peerVpcId;
-        this._playerGatewayConfiguration.internalValue = config.playerGatewayConfiguration;
-        this._playerGatewayMode = config.playerGatewayMode;
-        this._resourceCreationLimitPolicy.internalValue = config.resourceCreationLimitPolicy;
-        this._runtimeConfiguration.internalValue = config.runtimeConfiguration;
-        this._scalingPolicies.internalValue = config.scalingPolicies;
-        this._scriptId = config.scriptId;
-        this._serverLaunchParameters = config.serverLaunchParameters;
-        this._serverLaunchPath = config.serverLaunchPath;
-        this._tags.internalValue = config.tags;
+        if (config.anywhereConfiguration !== undefined) { this._anywhereConfiguration.internalValue = config.anywhereConfiguration; }
+        if (config.applyCapacity !== undefined) { this._applyCapacity = config.applyCapacity; }
+        if (config.buildId !== undefined) { this._buildId = config.buildId; }
+        if (config.certificateConfiguration !== undefined) { this._certificateConfiguration.internalValue = config.certificateConfiguration; }
+        if (config.computeType !== undefined) { this._computeType = config.computeType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.desiredEc2Instances !== undefined) { this._desiredEc2Instances = config.desiredEc2Instances; }
+        if (config.ec2InboundPermissions !== undefined) { this._ec2InboundPermissions.internalValue = config.ec2InboundPermissions; }
+        if (config.ec2InstanceType !== undefined) { this._ec2InstanceType = config.ec2InstanceType; }
+        if (config.fleetType !== undefined) { this._fleetType = config.fleetType; }
+        if (config.instanceRoleArn !== undefined) { this._instanceRoleArn = config.instanceRoleArn; }
+        if (config.instanceRoleCredentialsProvider !== undefined) { this._instanceRoleCredentialsProvider = config.instanceRoleCredentialsProvider; }
+        if (config.locations !== undefined) { this._locations.internalValue = config.locations; }
+        if (config.logPaths !== undefined) { this._logPaths = config.logPaths; }
+        if (config.maxSize !== undefined) { this._maxSize = config.maxSize; }
+        if (config.metricGroups !== undefined) { this._metricGroups = config.metricGroups; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.newGameSessionProtectionPolicy !== undefined) { this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy; }
+        if (config.peerVpcAwsAccountId !== undefined) { this._peerVpcAwsAccountId = config.peerVpcAwsAccountId; }
+        if (config.peerVpcId !== undefined) { this._peerVpcId = config.peerVpcId; }
+        if (config.playerGatewayConfiguration !== undefined) { this._playerGatewayConfiguration.internalValue = config.playerGatewayConfiguration; }
+        if (config.playerGatewayMode !== undefined) { this._playerGatewayMode = config.playerGatewayMode; }
+        if (config.resourceCreationLimitPolicy !== undefined) { this._resourceCreationLimitPolicy.internalValue = config.resourceCreationLimitPolicy; }
+        if (config.runtimeConfiguration !== undefined) { this._runtimeConfiguration.internalValue = config.runtimeConfiguration; }
+        if (config.scalingPolicies !== undefined) { this._scalingPolicies.internalValue = config.scalingPolicies; }
+        if (config.scriptId !== undefined) { this._scriptId = config.scriptId; }
+        if (config.serverLaunchParameters !== undefined) { this._serverLaunchParameters = config.serverLaunchParameters; }
+        if (config.serverLaunchPath !== undefined) { this._serverLaunchPath = config.serverLaunchPath; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

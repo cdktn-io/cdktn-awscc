@@ -136,16 +136,16 @@ export class CcTrigger extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTriggerProps) {
-        this._actions.internalValue = config.actions;
-        this._description = config.description;
-        this._eventBatchingCondition.internalValue = config.eventBatchingCondition;
-        this._name = config.name;
-        this._predicate.internalValue = config.predicate;
-        this._schedule = config.schedule;
-        this._startOnCreation = config.startOnCreation;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._workflowName = config.workflowName;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBatchingCondition !== undefined) { this._eventBatchingCondition.internalValue = config.eventBatchingCondition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.predicate !== undefined) { this._predicate.internalValue = config.predicate; }
+        if (config.schedule !== undefined) { this._schedule = config.schedule; }
+        if (config.startOnCreation !== undefined) { this._startOnCreation = config.startOnCreation; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.workflowName !== undefined) { this._workflowName = config.workflowName; }
     }
 
     /** @internal */

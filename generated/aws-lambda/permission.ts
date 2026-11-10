@@ -132,15 +132,15 @@ export class CcPermission extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPermissionProps) {
-        this._action = config.action;
-        this._eventSourceToken = config.eventSourceToken;
-        this._functionName = config.functionName;
-        this._functionUrlAuthType = config.functionUrlAuthType;
-        this._invokedViaFunctionUrl = config.invokedViaFunctionUrl;
-        this._principal = config.principal;
-        this._principalOrgId = config.principalOrgId;
-        this._sourceAccount = config.sourceAccount;
-        this._sourceArn = config.sourceArn;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.eventSourceToken !== undefined) { this._eventSourceToken = config.eventSourceToken; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionUrlAuthType !== undefined) { this._functionUrlAuthType = config.functionUrlAuthType; }
+        if (config.invokedViaFunctionUrl !== undefined) { this._invokedViaFunctionUrl = config.invokedViaFunctionUrl; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.principalOrgId !== undefined) { this._principalOrgId = config.principalOrgId; }
+        if (config.sourceAccount !== undefined) { this._sourceAccount = config.sourceAccount; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
     }
 
     /** @internal */

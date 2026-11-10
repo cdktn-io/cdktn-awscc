@@ -108,12 +108,12 @@ export class CcEventBridgeRuleTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventBridgeRuleTemplateProps) {
-        this._description = config.description;
-        this._eventTargets.internalValue = config.eventTargets;
-        this._eventType = config.eventType;
-        this._groupIdentifier = config.groupIdentifier;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventTargets !== undefined) { this._eventTargets.internalValue = config.eventTargets; }
+        if (config.eventType !== undefined) { this._eventType = config.eventType; }
+        if (config.groupIdentifier !== undefined) { this._groupIdentifier = config.groupIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

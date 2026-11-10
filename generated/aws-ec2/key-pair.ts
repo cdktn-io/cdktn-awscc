@@ -106,11 +106,11 @@ export class CcKeyPair extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyPairProps) {
-        this._keyFormat = config.keyFormat;
-        this._keyName = config.keyName;
-        this._keyType = config.keyType;
-        this._publicKeyMaterial = config.publicKeyMaterial;
-        this._tags.internalValue = config.tags;
+        if (config.keyFormat !== undefined) { this._keyFormat = config.keyFormat; }
+        if (config.keyName !== undefined) { this._keyName = config.keyName; }
+        if (config.keyType !== undefined) { this._keyType = config.keyType; }
+        if (config.publicKeyMaterial !== undefined) { this._publicKeyMaterial = config.publicKeyMaterial; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

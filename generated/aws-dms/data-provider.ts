@@ -129,14 +129,14 @@ export class CcDataProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataProviderProps) {
-        this._dataProviderIdentifier = config.dataProviderIdentifier;
-        this._dataProviderName = config.dataProviderName;
-        this._description = config.description;
-        this._engine = config.engine;
-        this._exactSettings = config.exactSettings;
-        this._settings.internalValue = config.settings;
-        this._tags.internalValue = config.tags;
-        this._virtual = config.virtual;
+        if (config.dataProviderIdentifier !== undefined) { this._dataProviderIdentifier = config.dataProviderIdentifier; }
+        if (config.dataProviderName !== undefined) { this._dataProviderName = config.dataProviderName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.exactSettings !== undefined) { this._exactSettings = config.exactSettings; }
+        if (config.settings !== undefined) { this._settings.internalValue = config.settings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.virtual !== undefined) { this._virtual = config.virtual; }
     }
 
     /** @internal */

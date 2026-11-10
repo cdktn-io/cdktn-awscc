@@ -96,10 +96,10 @@ export class CcWorkloadEstimate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkloadEstimateProps) {
-        this._expiresAt = config.expiresAt;
-        this._name = config.name;
-        this._rateType = config.rateType;
-        this._tags.internalValue = config.tags;
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.rateType !== undefined) { this._rateType = config.rateType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

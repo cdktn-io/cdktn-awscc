@@ -85,9 +85,9 @@ export class CcZonalAutoshiftConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcZonalAutoshiftConfigurationProps = {}) {
-        this._practiceRunConfiguration.internalValue = config.practiceRunConfiguration;
-        this._resourceIdentifier = config.resourceIdentifier;
-        this._zonalAutoshiftStatus = config.zonalAutoshiftStatus;
+        if (config.practiceRunConfiguration !== undefined) { this._practiceRunConfiguration.internalValue = config.practiceRunConfiguration; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
+        if (config.zonalAutoshiftStatus !== undefined) { this._zonalAutoshiftStatus = config.zonalAutoshiftStatus; }
     }
 
     /** @internal */

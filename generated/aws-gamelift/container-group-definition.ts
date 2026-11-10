@@ -141,16 +141,16 @@ export class CcContainerGroupDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContainerGroupDefinitionProps) {
-        this._containerGroupType = config.containerGroupType;
-        this._gameServerContainerDefinition.internalValue = config.gameServerContainerDefinition;
-        this._name = config.name;
-        this._operatingSystem = config.operatingSystem;
-        this._sourceVersionNumber = config.sourceVersionNumber;
-        this._supportContainerDefinitions.internalValue = config.supportContainerDefinitions;
-        this._tags.internalValue = config.tags;
-        this._totalMemoryLimitMebibytes = config.totalMemoryLimitMebibytes;
-        this._totalVcpuLimit = config.totalVcpuLimit;
-        this._versionDescription = config.versionDescription;
+        if (config.containerGroupType !== undefined) { this._containerGroupType = config.containerGroupType; }
+        if (config.gameServerContainerDefinition !== undefined) { this._gameServerContainerDefinition.internalValue = config.gameServerContainerDefinition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operatingSystem !== undefined) { this._operatingSystem = config.operatingSystem; }
+        if (config.sourceVersionNumber !== undefined) { this._sourceVersionNumber = config.sourceVersionNumber; }
+        if (config.supportContainerDefinitions !== undefined) { this._supportContainerDefinitions.internalValue = config.supportContainerDefinitions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.totalMemoryLimitMebibytes !== undefined) { this._totalMemoryLimitMebibytes = config.totalMemoryLimitMebibytes; }
+        if (config.totalVcpuLimit !== undefined) { this._totalVcpuLimit = config.totalVcpuLimit; }
+        if (config.versionDescription !== undefined) { this._versionDescription = config.versionDescription; }
     }
 
     /** @internal */

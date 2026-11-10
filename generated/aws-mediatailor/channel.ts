@@ -126,15 +126,15 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps) {
-        this._audiences = config.audiences;
-        this._channelName = config.channelName;
-        this._fillerSlate.internalValue = config.fillerSlate;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._outputs.internalValue = config.outputs;
-        this._playbackMode = config.playbackMode;
-        this._tags.internalValue = config.tags;
-        this._tier = config.tier;
-        this._timeShiftConfiguration.internalValue = config.timeShiftConfiguration;
+        if (config.audiences !== undefined) { this._audiences = config.audiences; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.fillerSlate !== undefined) { this._fillerSlate.internalValue = config.fillerSlate; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.outputs !== undefined) { this._outputs.internalValue = config.outputs; }
+        if (config.playbackMode !== undefined) { this._playbackMode = config.playbackMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
+        if (config.timeShiftConfiguration !== undefined) { this._timeShiftConfiguration.internalValue = config.timeShiftConfiguration; }
     }
 
     /** @internal */

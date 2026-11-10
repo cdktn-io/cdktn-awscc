@@ -130,13 +130,13 @@ export class CcAutomationRuleV2 extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutomationRuleV2Props) {
-        this._actions.internalValue = config.actions;
-        this._criteria.internalValue = config.criteria;
-        this._description = config.description;
-        this._ruleName = config.ruleName;
-        this._ruleOrder = config.ruleOrder;
-        this._ruleStatus = config.ruleStatus;
-        this._tags = config.tags;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.criteria !== undefined) { this._criteria.internalValue = config.criteria; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
+        if (config.ruleOrder !== undefined) { this._ruleOrder = config.ruleOrder; }
+        if (config.ruleStatus !== undefined) { this._ruleStatus = config.ruleStatus; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

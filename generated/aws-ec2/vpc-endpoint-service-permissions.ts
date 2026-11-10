@@ -79,8 +79,8 @@ export class CcVPCEndpointServicePermissions extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCEndpointServicePermissionsProps) {
-        this._allowedPrincipals = config.allowedPrincipals;
-        this._serviceId = config.serviceId;
+        if (config.allowedPrincipals !== undefined) { this._allowedPrincipals = config.allowedPrincipals; }
+        if (config.serviceId !== undefined) { this._serviceId = config.serviceId; }
     }
 
     /** @internal */

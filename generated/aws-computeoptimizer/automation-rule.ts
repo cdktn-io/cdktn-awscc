@@ -138,16 +138,16 @@ export class CcAutomationRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAutomationRuleProps) {
-        this._criteria.internalValue = config.criteria;
-        this._description = config.description;
-        this._name = config.name;
-        this._organizationConfiguration.internalValue = config.organizationConfiguration;
-        this._priority = config.priority;
-        this._recommendedActionTypes = config.recommendedActionTypes;
-        this._ruleType = config.ruleType;
-        this._schedule.internalValue = config.schedule;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.criteria !== undefined) { this._criteria.internalValue = config.criteria; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.organizationConfiguration !== undefined) { this._organizationConfiguration.internalValue = config.organizationConfiguration; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.recommendedActionTypes !== undefined) { this._recommendedActionTypes = config.recommendedActionTypes; }
+        if (config.ruleType !== undefined) { this._ruleType = config.ruleType; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcSignalingChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSignalingChannelProps = {}) {
-        this._messageTtlSeconds = config.messageTtlSeconds;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.messageTtlSeconds !== undefined) { this._messageTtlSeconds = config.messageTtlSeconds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

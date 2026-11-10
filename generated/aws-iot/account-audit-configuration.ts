@@ -103,10 +103,10 @@ export class CcAccountAuditConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountAuditConfigurationProps) {
-        this._accountId = config.accountId;
-        this._auditCheckConfigurations.internalValue = config.auditCheckConfigurations;
-        this._auditNotificationTargetConfigurations.internalValue = config.auditNotificationTargetConfigurations;
-        this._roleArn = config.roleArn;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.auditCheckConfigurations !== undefined) { this._auditCheckConfigurations.internalValue = config.auditCheckConfigurations; }
+        if (config.auditNotificationTargetConfigurations !== undefined) { this._auditNotificationTargetConfigurations.internalValue = config.auditNotificationTargetConfigurations; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

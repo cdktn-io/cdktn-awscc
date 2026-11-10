@@ -128,18 +128,18 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKnowledgeBaseProps) {
-        this._accessControlConfiguration.internalValue = config.accessControlConfiguration;
-        this._awsAccountId = config.awsAccountId;
-        this._dataSourceArn = config.dataSourceArn;
-        this._description = config.description;
-        this._isEmailNotificationOptedForIngestionFailures = config.isEmailNotificationOptedForIngestionFailures;
-        this._knowledgeBaseConfiguration.internalValue = config.knowledgeBaseConfiguration;
-        this._knowledgeBaseId = config.knowledgeBaseId;
-        this._mediaExtractionConfiguration.internalValue = config.mediaExtractionConfiguration;
-        this._name = config.name;
-        this._permissions.internalValue = config.permissions;
-        this._primaryOwnerArn = config.primaryOwnerArn;
-        this._tags.internalValue = config.tags;
+        if (config.accessControlConfiguration !== undefined) { this._accessControlConfiguration.internalValue = config.accessControlConfiguration; }
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.dataSourceArn !== undefined) { this._dataSourceArn = config.dataSourceArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.isEmailNotificationOptedForIngestionFailures !== undefined) { this._isEmailNotificationOptedForIngestionFailures = config.isEmailNotificationOptedForIngestionFailures; }
+        if (config.knowledgeBaseConfiguration !== undefined) { this._knowledgeBaseConfiguration.internalValue = config.knowledgeBaseConfiguration; }
+        if (config.knowledgeBaseId !== undefined) { this._knowledgeBaseId = config.knowledgeBaseId; }
+        if (config.mediaExtractionConfiguration !== undefined) { this._mediaExtractionConfiguration.internalValue = config.mediaExtractionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissions !== undefined) { this._permissions.internalValue = config.permissions; }
+        if (config.primaryOwnerArn !== undefined) { this._primaryOwnerArn = config.primaryOwnerArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

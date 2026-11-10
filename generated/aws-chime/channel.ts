@@ -146,18 +146,18 @@ export class CcChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelProps) {
-        this._appInstanceArn = config.appInstanceArn;
-        this._channelId = config.channelId;
-        this._chimeBearer = config.chimeBearer;
-        this._elasticChannelConfiguration.internalValue = config.elasticChannelConfiguration;
-        this._expirationSettings.internalValue = config.expirationSettings;
-        this._memberArns = config.memberArns;
-        this._metadata = config.metadata;
-        this._mode = config.mode;
-        this._moderatorArns = config.moderatorArns;
-        this._name = config.name;
-        this._privacy = config.privacy;
-        this._tags.internalValue = config.tags;
+        if (config.appInstanceArn !== undefined) { this._appInstanceArn = config.appInstanceArn; }
+        if (config.channelId !== undefined) { this._channelId = config.channelId; }
+        if (config.chimeBearer !== undefined) { this._chimeBearer = config.chimeBearer; }
+        if (config.elasticChannelConfiguration !== undefined) { this._elasticChannelConfiguration.internalValue = config.elasticChannelConfiguration; }
+        if (config.expirationSettings !== undefined) { this._expirationSettings.internalValue = config.expirationSettings; }
+        if (config.memberArns !== undefined) { this._memberArns = config.memberArns; }
+        if (config.metadata !== undefined) { this._metadata = config.metadata; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.moderatorArns !== undefined) { this._moderatorArns = config.moderatorArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.privacy !== undefined) { this._privacy = config.privacy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

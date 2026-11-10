@@ -101,11 +101,11 @@ export class CcTrafficPolicyInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficPolicyInstanceProps) {
-        this._hostedZoneId = config.hostedZoneId;
-        this._name = config.name;
-        this._trafficPolicyId = config.trafficPolicyId;
-        this._trafficPolicyVersion = config.trafficPolicyVersion;
-        this._ttl = config.ttl;
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.trafficPolicyId !== undefined) { this._trafficPolicyId = config.trafficPolicyId; }
+        if (config.trafficPolicyVersion !== undefined) { this._trafficPolicyVersion = config.trafficPolicyVersion; }
+        if (config.ttl !== undefined) { this._ttl = config.ttl; }
     }
 
     /** @internal */

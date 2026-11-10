@@ -95,11 +95,11 @@ export class CcTransitGatewayAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayAttachmentProps) {
-        this._options.internalValue = config.options;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._vpcId = config.vpcId;
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

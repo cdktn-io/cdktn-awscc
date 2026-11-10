@@ -130,12 +130,12 @@ export class CcOptionGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOptionGroupProps) {
-        this._engineName = config.engineName;
-        this._majorEngineVersion = config.majorEngineVersion;
-        this._optionConfigurations.internalValue = config.optionConfigurations;
-        this._optionGroupDescription = config.optionGroupDescription;
-        this._optionGroupName = config.optionGroupName;
-        this._tags.internalValue = config.tags;
+        if (config.engineName !== undefined) { this._engineName = config.engineName; }
+        if (config.majorEngineVersion !== undefined) { this._majorEngineVersion = config.majorEngineVersion; }
+        if (config.optionConfigurations !== undefined) { this._optionConfigurations.internalValue = config.optionConfigurations; }
+        if (config.optionGroupDescription !== undefined) { this._optionGroupDescription = config.optionGroupDescription; }
+        if (config.optionGroupName !== undefined) { this._optionGroupName = config.optionGroupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

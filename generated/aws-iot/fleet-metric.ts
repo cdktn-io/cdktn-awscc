@@ -133,16 +133,16 @@ export class CcFleetMetric extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFleetMetricProps) {
-        this._aggregationField = config.aggregationField;
-        this._aggregationType.internalValue = config.aggregationType;
-        this._description = config.description;
-        this._indexName = config.indexName;
-        this._metricName = config.metricName;
-        this._period = config.period;
-        this._queryString = config.queryString;
-        this._queryVersion = config.queryVersion;
-        this._tags.internalValue = config.tags;
-        this._unit = config.unit;
+        if (config.aggregationField !== undefined) { this._aggregationField = config.aggregationField; }
+        if (config.aggregationType !== undefined) { this._aggregationType.internalValue = config.aggregationType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.indexName !== undefined) { this._indexName = config.indexName; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.period !== undefined) { this._period = config.period; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.queryVersion !== undefined) { this._queryVersion = config.queryVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.unit !== undefined) { this._unit = config.unit; }
     }
 
     /** @internal */

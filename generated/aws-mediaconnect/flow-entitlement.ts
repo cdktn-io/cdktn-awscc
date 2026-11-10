@@ -121,14 +121,14 @@ export class CcFlowEntitlement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowEntitlementProps) {
-        this._dataTransferSubscriberFeePercent = config.dataTransferSubscriberFeePercent;
-        this._description = config.description;
-        this._encryption.internalValue = config.encryption;
-        this._entitlementStatus = config.entitlementStatus;
-        this._flowArn = config.flowArn;
-        this._name = config.name;
-        this._subscribers = config.subscribers;
-        this._tags.internalValue = config.tags;
+        if (config.dataTransferSubscriberFeePercent !== undefined) { this._dataTransferSubscriberFeePercent = config.dataTransferSubscriberFeePercent; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryption !== undefined) { this._encryption.internalValue = config.encryption; }
+        if (config.entitlementStatus !== undefined) { this._entitlementStatus = config.entitlementStatus; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.subscribers !== undefined) { this._subscribers = config.subscribers; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

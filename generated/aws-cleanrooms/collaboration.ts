@@ -140,21 +140,21 @@ export class CcCollaboration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCollaborationProps) {
-        this._allowedResultRegions = config.allowedResultRegions;
-        this._analyticsEngine = config.analyticsEngine;
-        this._autoApprovedChangeTypes = config.autoApprovedChangeTypes;
-        this._creatorDisplayName = config.creatorDisplayName;
-        this._creatorMemberAbilities = config.creatorMemberAbilities;
-        this._creatorMlMemberAbilities.internalValue = config.creatorMlMemberAbilities;
-        this._creatorPaymentConfiguration.internalValue = config.creatorPaymentConfiguration;
-        this._dataEncryptionMetadata.internalValue = config.dataEncryptionMetadata;
-        this._description = config.description;
-        this._isMetricsEnabled = config.isMetricsEnabled;
-        this._jobLogStatus = config.jobLogStatus;
-        this._members.internalValue = config.members;
-        this._name = config.name;
-        this._queryLogStatus = config.queryLogStatus;
-        this._tags.internalValue = config.tags;
+        if (config.allowedResultRegions !== undefined) { this._allowedResultRegions = config.allowedResultRegions; }
+        if (config.analyticsEngine !== undefined) { this._analyticsEngine = config.analyticsEngine; }
+        if (config.autoApprovedChangeTypes !== undefined) { this._autoApprovedChangeTypes = config.autoApprovedChangeTypes; }
+        if (config.creatorDisplayName !== undefined) { this._creatorDisplayName = config.creatorDisplayName; }
+        if (config.creatorMemberAbilities !== undefined) { this._creatorMemberAbilities = config.creatorMemberAbilities; }
+        if (config.creatorMlMemberAbilities !== undefined) { this._creatorMlMemberAbilities.internalValue = config.creatorMlMemberAbilities; }
+        if (config.creatorPaymentConfiguration !== undefined) { this._creatorPaymentConfiguration.internalValue = config.creatorPaymentConfiguration; }
+        if (config.dataEncryptionMetadata !== undefined) { this._dataEncryptionMetadata.internalValue = config.dataEncryptionMetadata; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.isMetricsEnabled !== undefined) { this._isMetricsEnabled = config.isMetricsEnabled; }
+        if (config.jobLogStatus !== undefined) { this._jobLogStatus = config.jobLogStatus; }
+        if (config.members !== undefined) { this._members.internalValue = config.members; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.queryLogStatus !== undefined) { this._queryLogStatus = config.queryLogStatus; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

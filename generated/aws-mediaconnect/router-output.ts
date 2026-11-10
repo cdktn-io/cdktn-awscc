@@ -147,16 +147,16 @@ export class CcRouterOutput extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouterOutputProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._configuration.internalValue = config.configuration;
-        this._fabricConfiguration.internalValue = config.fabricConfiguration;
-        this._maintenanceConfiguration.internalValue = config.maintenanceConfiguration;
-        this._maximumBitrate = config.maximumBitrate;
-        this._name = config.name;
-        this._regionName = config.regionName;
-        this._routingScope = config.routingScope;
-        this._tags.internalValue = config.tags;
-        this._tier = config.tier;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.fabricConfiguration !== undefined) { this._fabricConfiguration.internalValue = config.fabricConfiguration; }
+        if (config.maintenanceConfiguration !== undefined) { this._maintenanceConfiguration.internalValue = config.maintenanceConfiguration; }
+        if (config.maximumBitrate !== undefined) { this._maximumBitrate = config.maximumBitrate; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.regionName !== undefined) { this._regionName = config.regionName; }
+        if (config.routingScope !== undefined) { this._routingScope = config.routingScope; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
     }
 
     /** @internal */

@@ -100,10 +100,10 @@ export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPaymentCredentialProviderProps) {
-        this._credentialProviderVendor = config.credentialProviderVendor;
-        this._name = config.name;
-        this._providerConfigurationInput.internalValue = config.providerConfigurationInput;
-        this._tags.internalValue = config.tags;
+        if (config.credentialProviderVendor !== undefined) { this._credentialProviderVendor = config.credentialProviderVendor; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.providerConfigurationInput !== undefined) { this._providerConfigurationInput.internalValue = config.providerConfigurationInput; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

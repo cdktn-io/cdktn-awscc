@@ -108,12 +108,12 @@ export class CcBlueprint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBlueprintProps) {
-        this._blueprintName = config.blueprintName;
-        this._kmsEncryptionContext = config.kmsEncryptionContext;
-        this._kmsKeyId = config.kmsKeyId;
-        this._schema = config.schema;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.blueprintName !== undefined) { this._blueprintName = config.blueprintName; }
+        if (config.kmsEncryptionContext !== undefined) { this._kmsEncryptionContext = config.kmsEncryptionContext; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.schema !== undefined) { this._schema = config.schema; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

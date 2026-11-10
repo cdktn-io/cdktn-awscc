@@ -95,10 +95,10 @@ export class CcUserJourney extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserJourneyProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._policyArn = config.policyArn;
-        this._systemIdentifier = config.systemIdentifier;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
+        if (config.systemIdentifier !== undefined) { this._systemIdentifier = config.systemIdentifier; }
     }
 
     /** @internal */

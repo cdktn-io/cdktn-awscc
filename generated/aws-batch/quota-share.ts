@@ -116,13 +116,13 @@ export class CcQuotaShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQuotaShareProps) {
-        this._capacityLimits.internalValue = config.capacityLimits;
-        this._jobQueue = config.jobQueue;
-        this._preemptionConfiguration.internalValue = config.preemptionConfiguration;
-        this._quotaShareName = config.quotaShareName;
-        this._resourceSharingConfiguration.internalValue = config.resourceSharingConfiguration;
-        this._state = config.state;
-        this._tags = config.tags;
+        if (config.capacityLimits !== undefined) { this._capacityLimits.internalValue = config.capacityLimits; }
+        if (config.jobQueue !== undefined) { this._jobQueue = config.jobQueue; }
+        if (config.preemptionConfiguration !== undefined) { this._preemptionConfiguration.internalValue = config.preemptionConfiguration; }
+        if (config.quotaShareName !== undefined) { this._quotaShareName = config.quotaShareName; }
+        if (config.resourceSharingConfiguration !== undefined) { this._resourceSharingConfiguration.internalValue = config.resourceSharingConfiguration; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

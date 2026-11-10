@@ -110,12 +110,12 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationProps) {
-        this._credential.internalValue = config.credential;
-        this._integrationAttributes = config.integrationAttributes;
-        this._integrationType = config.integrationType;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.credential !== undefined) { this._credential.internalValue = config.credential; }
+        if (config.integrationAttributes !== undefined) { this._integrationAttributes = config.integrationAttributes; }
+        if (config.integrationType !== undefined) { this._integrationType = config.integrationType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

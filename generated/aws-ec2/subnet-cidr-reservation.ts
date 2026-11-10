@@ -102,11 +102,11 @@ export class CcSubnetCidrReservation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetCidrReservationProps) {
-        this._cidr = config.cidr;
-        this._description = config.description;
-        this._reservationType = config.reservationType;
-        this._subnetId = config.subnetId;
-        this._tags.internalValue = config.tags;
+        if (config.cidr !== undefined) { this._cidr = config.cidr; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.reservationType !== undefined) { this._reservationType = config.reservationType; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

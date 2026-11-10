@@ -83,8 +83,8 @@ export class CcContactMethod extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactMethodProps) {
-        this._contactEndpoint = config.contactEndpoint;
-        this._protocol = config.protocol;
+        if (config.contactEndpoint !== undefined) { this._contactEndpoint = config.contactEndpoint; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
     }
 
     /** @internal */

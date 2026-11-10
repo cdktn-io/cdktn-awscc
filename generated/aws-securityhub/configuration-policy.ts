@@ -101,10 +101,10 @@ export class CcConfigurationPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationPolicyProps) {
-        this._configurationPolicy.internalValue = config.configurationPolicy;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.configurationPolicy !== undefined) { this._configurationPolicy.internalValue = config.configurationPolicy; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

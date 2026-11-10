@@ -131,16 +131,16 @@ export class CcVPCCidrBlock extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVPCCidrBlockProps) {
-        this._amazonProvidedIpv6CidrBlock = config.amazonProvidedIpv6CidrBlock;
-        this._cidrBlock = config.cidrBlock;
-        this._ipv4IpamPoolId = config.ipv4IpamPoolId;
-        this._ipv4NetmaskLength = config.ipv4NetmaskLength;
-        this._ipv6CidrBlock = config.ipv6CidrBlock;
-        this._ipv6CidrBlockNetworkBorderGroup = config.ipv6CidrBlockNetworkBorderGroup;
-        this._ipv6IpamPoolId = config.ipv6IpamPoolId;
-        this._ipv6NetmaskLength = config.ipv6NetmaskLength;
-        this._ipv6Pool = config.ipv6Pool;
-        this._vpcId = config.vpcId;
+        if (config.amazonProvidedIpv6CidrBlock !== undefined) { this._amazonProvidedIpv6CidrBlock = config.amazonProvidedIpv6CidrBlock; }
+        if (config.cidrBlock !== undefined) { this._cidrBlock = config.cidrBlock; }
+        if (config.ipv4IpamPoolId !== undefined) { this._ipv4IpamPoolId = config.ipv4IpamPoolId; }
+        if (config.ipv4NetmaskLength !== undefined) { this._ipv4NetmaskLength = config.ipv4NetmaskLength; }
+        if (config.ipv6CidrBlock !== undefined) { this._ipv6CidrBlock = config.ipv6CidrBlock; }
+        if (config.ipv6CidrBlockNetworkBorderGroup !== undefined) { this._ipv6CidrBlockNetworkBorderGroup = config.ipv6CidrBlockNetworkBorderGroup; }
+        if (config.ipv6IpamPoolId !== undefined) { this._ipv6IpamPoolId = config.ipv6IpamPoolId; }
+        if (config.ipv6NetmaskLength !== undefined) { this._ipv6NetmaskLength = config.ipv6NetmaskLength; }
+        if (config.ipv6Pool !== undefined) { this._ipv6Pool = config.ipv6Pool; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

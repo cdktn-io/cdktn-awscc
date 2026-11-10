@@ -93,10 +93,10 @@ export class CcKeyspace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyspaceProps = {}) {
-        this._clientSideTimestampsEnabled = config.clientSideTimestampsEnabled;
-        this._keyspaceName = config.keyspaceName;
-        this._replicationSpecification.internalValue = config.replicationSpecification;
-        this._tags.internalValue = config.tags;
+        if (config.clientSideTimestampsEnabled !== undefined) { this._clientSideTimestampsEnabled = config.clientSideTimestampsEnabled; }
+        if (config.keyspaceName !== undefined) { this._keyspaceName = config.keyspaceName; }
+        if (config.replicationSpecification !== undefined) { this._replicationSpecification.internalValue = config.replicationSpecification; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

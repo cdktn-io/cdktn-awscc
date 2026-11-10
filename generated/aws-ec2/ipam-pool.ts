@@ -168,22 +168,22 @@ export class CcIPAMPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMPoolProps) {
-        this._addressFamily = config.addressFamily;
-        this._allocationDefaultNetmaskLength = config.allocationDefaultNetmaskLength;
-        this._allocationMaxNetmaskLength = config.allocationMaxNetmaskLength;
-        this._allocationMinNetmaskLength = config.allocationMinNetmaskLength;
-        this._allocationResourceTags.internalValue = config.allocationResourceTags;
-        this._autoImport = config.autoImport;
-        this._awsService = config.awsService;
-        this._description = config.description;
-        this._ipamScopeId = config.ipamScopeId;
-        this._locale = config.locale;
-        this._provisionedCidrs.internalValue = config.provisionedCidrs;
-        this._publicIpSource = config.publicIpSource;
-        this._publiclyAdvertisable = config.publiclyAdvertisable;
-        this._sourceIpamPoolId = config.sourceIpamPoolId;
-        this._sourceResource.internalValue = config.sourceResource;
-        this._tags.internalValue = config.tags;
+        if (config.addressFamily !== undefined) { this._addressFamily = config.addressFamily; }
+        if (config.allocationDefaultNetmaskLength !== undefined) { this._allocationDefaultNetmaskLength = config.allocationDefaultNetmaskLength; }
+        if (config.allocationMaxNetmaskLength !== undefined) { this._allocationMaxNetmaskLength = config.allocationMaxNetmaskLength; }
+        if (config.allocationMinNetmaskLength !== undefined) { this._allocationMinNetmaskLength = config.allocationMinNetmaskLength; }
+        if (config.allocationResourceTags !== undefined) { this._allocationResourceTags.internalValue = config.allocationResourceTags; }
+        if (config.autoImport !== undefined) { this._autoImport = config.autoImport; }
+        if (config.awsService !== undefined) { this._awsService = config.awsService; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.ipamScopeId !== undefined) { this._ipamScopeId = config.ipamScopeId; }
+        if (config.locale !== undefined) { this._locale = config.locale; }
+        if (config.provisionedCidrs !== undefined) { this._provisionedCidrs.internalValue = config.provisionedCidrs; }
+        if (config.publicIpSource !== undefined) { this._publicIpSource = config.publicIpSource; }
+        if (config.publiclyAdvertisable !== undefined) { this._publiclyAdvertisable = config.publiclyAdvertisable; }
+        if (config.sourceIpamPoolId !== undefined) { this._sourceIpamPoolId = config.sourceIpamPoolId; }
+        if (config.sourceResource !== undefined) { this._sourceResource.internalValue = config.sourceResource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

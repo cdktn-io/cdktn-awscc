@@ -166,21 +166,21 @@ export class CcLocationHDFS extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationHDFSProps) {
-        this._agentArns = config.agentArns;
-        this._authenticationType = config.authenticationType;
-        this._blockSize = config.blockSize;
-        this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
-        this._customSecretConfig.internalValue = config.customSecretConfig;
-        this._kerberosKeytab = config.kerberosKeytab;
-        this._kerberosKrb5Conf = config.kerberosKrb5Conf;
-        this._kerberosPrincipal = config.kerberosPrincipal;
-        this._kmsKeyProviderUri = config.kmsKeyProviderUri;
-        this._nameNodes.internalValue = config.nameNodes;
-        this._qopConfiguration.internalValue = config.qopConfiguration;
-        this._replicationFactor = config.replicationFactor;
-        this._simpleUser = config.simpleUser;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.agentArns !== undefined) { this._agentArns = config.agentArns; }
+        if (config.authenticationType !== undefined) { this._authenticationType = config.authenticationType; }
+        if (config.blockSize !== undefined) { this._blockSize = config.blockSize; }
+        if (config.cmkSecretConfig !== undefined) { this._cmkSecretConfig.internalValue = config.cmkSecretConfig; }
+        if (config.customSecretConfig !== undefined) { this._customSecretConfig.internalValue = config.customSecretConfig; }
+        if (config.kerberosKeytab !== undefined) { this._kerberosKeytab = config.kerberosKeytab; }
+        if (config.kerberosKrb5Conf !== undefined) { this._kerberosKrb5Conf = config.kerberosKrb5Conf; }
+        if (config.kerberosPrincipal !== undefined) { this._kerberosPrincipal = config.kerberosPrincipal; }
+        if (config.kmsKeyProviderUri !== undefined) { this._kmsKeyProviderUri = config.kmsKeyProviderUri; }
+        if (config.nameNodes !== undefined) { this._nameNodes.internalValue = config.nameNodes; }
+        if (config.qopConfiguration !== undefined) { this._qopConfiguration.internalValue = config.qopConfiguration; }
+        if (config.replicationFactor !== undefined) { this._replicationFactor = config.replicationFactor; }
+        if (config.simpleUser !== undefined) { this._simpleUser = config.simpleUser; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

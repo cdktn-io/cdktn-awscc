@@ -144,15 +144,15 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistryRecordProps) {
-        this._customMetadata = config.customMetadata;
-        this._description = config.description;
-        this._descriptors.internalValue = config.descriptors;
-        this._displayName = config.displayName;
-        this._name = config.name;
-        this._recordType = config.recordType;
-        this._recordVersion = config.recordVersion;
-        this._registryId = config.registryId;
-        this._tags.internalValue = config.tags;
+        if (config.customMetadata !== undefined) { this._customMetadata = config.customMetadata; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.descriptors !== undefined) { this._descriptors.internalValue = config.descriptors; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recordType !== undefined) { this._recordType = config.recordType; }
+        if (config.recordVersion !== undefined) { this._recordVersion = config.recordVersion; }
+        if (config.registryId !== undefined) { this._registryId = config.registryId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

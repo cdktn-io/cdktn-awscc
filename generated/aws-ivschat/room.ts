@@ -109,12 +109,12 @@ export class CcRoom extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRoomProps = {}) {
-        this._loggingConfigurationIdentifiers = config.loggingConfigurationIdentifiers;
-        this._maximumMessageLength = config.maximumMessageLength;
-        this._maximumMessageRatePerSecond = config.maximumMessageRatePerSecond;
-        this._messageReviewHandler.internalValue = config.messageReviewHandler;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.loggingConfigurationIdentifiers !== undefined) { this._loggingConfigurationIdentifiers = config.loggingConfigurationIdentifiers; }
+        if (config.maximumMessageLength !== undefined) { this._maximumMessageLength = config.maximumMessageLength; }
+        if (config.maximumMessageRatePerSecond !== undefined) { this._maximumMessageRatePerSecond = config.maximumMessageRatePerSecond; }
+        if (config.messageReviewHandler !== undefined) { this._messageReviewHandler.internalValue = config.messageReviewHandler; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

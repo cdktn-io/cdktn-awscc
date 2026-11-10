@@ -82,8 +82,8 @@ export class CcIdentitySource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdentitySourceProps) {
-        this._identitySourceParameters.internalValue = config.identitySourceParameters;
-        this._tags.internalValue = config.tags;
+        if (config.identitySourceParameters !== undefined) { this._identitySourceParameters.internalValue = config.identitySourceParameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

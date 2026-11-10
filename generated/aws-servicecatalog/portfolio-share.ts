@@ -95,10 +95,10 @@ export class CcPortfolioShare extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPortfolioShareProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._accountId = config.accountId;
-        this._portfolioId = config.portfolioId;
-        this._shareTagOptions = config.shareTagOptions;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.portfolioId !== undefined) { this._portfolioId = config.portfolioId; }
+        if (config.shareTagOptions !== undefined) { this._shareTagOptions = config.shareTagOptions; }
     }
 
     /** @internal */

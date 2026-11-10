@@ -125,15 +125,15 @@ export class CcSimpleAD extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSimpleADProps) {
-        this._createAlias = config.createAlias;
-        this._description = config.description;
-        this._enableSso = config.enableSso;
-        this._name = config.name;
-        this._password = config.password;
-        this._shortName = config.shortName;
-        this._size = config.size;
-        this._tags.internalValue = config.tags;
-        this._vpcSettings.internalValue = config.vpcSettings;
+        if (config.createAlias !== undefined) { this._createAlias = config.createAlias; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableSso !== undefined) { this._enableSso = config.enableSso; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.shortName !== undefined) { this._shortName = config.shortName; }
+        if (config.size !== undefined) { this._size = config.size; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSettings !== undefined) { this._vpcSettings.internalValue = config.vpcSettings; }
     }
 
     /** @internal */

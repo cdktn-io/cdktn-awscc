@@ -95,10 +95,10 @@ export class CcPreparedStatement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPreparedStatementProps) {
-        this._description = config.description;
-        this._queryStatement = config.queryStatement;
-        this._statementName = config.statementName;
-        this._workGroup = config.workGroup;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.queryStatement !== undefined) { this._queryStatement = config.queryStatement; }
+        if (config.statementName !== undefined) { this._statementName = config.statementName; }
+        if (config.workGroup !== undefined) { this._workGroup = config.workGroup; }
     }
 
     /** @internal */

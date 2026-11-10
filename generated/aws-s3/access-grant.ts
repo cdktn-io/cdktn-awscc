@@ -114,13 +114,13 @@ export class CcAccessGrant extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessGrantProps) {
-        this._accessGrantsLocationConfiguration.internalValue = config.accessGrantsLocationConfiguration;
-        this._accessGrantsLocationId = config.accessGrantsLocationId;
-        this._applicationArn = config.applicationArn;
-        this._grantee.internalValue = config.grantee;
-        this._permission = config.permission;
-        this._s3PrefixType = config.s3PrefixType;
-        this._tags.internalValue = config.tags;
+        if (config.accessGrantsLocationConfiguration !== undefined) { this._accessGrantsLocationConfiguration.internalValue = config.accessGrantsLocationConfiguration; }
+        if (config.accessGrantsLocationId !== undefined) { this._accessGrantsLocationId = config.accessGrantsLocationId; }
+        if (config.applicationArn !== undefined) { this._applicationArn = config.applicationArn; }
+        if (config.grantee !== undefined) { this._grantee.internalValue = config.grantee; }
+        if (config.permission !== undefined) { this._permission = config.permission; }
+        if (config.s3PrefixType !== undefined) { this._s3PrefixType = config.s3PrefixType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

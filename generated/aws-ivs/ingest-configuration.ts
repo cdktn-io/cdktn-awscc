@@ -108,12 +108,12 @@ export class CcIngestConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIngestConfigurationProps = {}) {
-        this._ingestProtocol = config.ingestProtocol;
-        this._insecureIngest = config.insecureIngest;
-        this._name = config.name;
-        this._stageArn = config.stageArn;
-        this._tags.internalValue = config.tags;
-        this._userId = config.userId;
+        if (config.ingestProtocol !== undefined) { this._ingestProtocol = config.ingestProtocol; }
+        if (config.insecureIngest !== undefined) { this._insecureIngest = config.insecureIngest; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stageArn !== undefined) { this._stageArn = config.stageArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userId !== undefined) { this._userId = config.userId; }
     }
 
     /** @internal */

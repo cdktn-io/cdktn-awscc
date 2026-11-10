@@ -77,7 +77,7 @@ export class CcPullTimeUpdateExclusion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPullTimeUpdateExclusionProps) {
-        this._principalArn = config.principalArn;
+        if (config.principalArn !== undefined) { this._principalArn = config.principalArn; }
     }
 
     /** @internal */

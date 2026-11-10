@@ -96,10 +96,10 @@ export class CcUseCase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUseCaseProps) {
-        this._instanceId = config.instanceId;
-        this._integrationAssociationId = config.integrationAssociationId;
-        this._tags.internalValue = config.tags;
-        this._useCaseType = config.useCaseType;
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.integrationAssociationId !== undefined) { this._integrationAssociationId = config.integrationAssociationId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useCaseType !== undefined) { this._useCaseType = config.useCaseType; }
     }
 
     /** @internal */

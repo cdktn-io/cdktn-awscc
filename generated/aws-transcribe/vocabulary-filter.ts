@@ -108,12 +108,12 @@ export class CcVocabularyFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVocabularyFilterProps) {
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._languageCode = config.languageCode;
-        this._tags.internalValue = config.tags;
-        this._vocabularyFilterFileUri = config.vocabularyFilterFileUri;
-        this._vocabularyFilterName = config.vocabularyFilterName;
-        this._words = config.words;
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vocabularyFilterFileUri !== undefined) { this._vocabularyFilterFileUri = config.vocabularyFilterFileUri; }
+        if (config.vocabularyFilterName !== undefined) { this._vocabularyFilterName = config.vocabularyFilterName; }
+        if (config.words !== undefined) { this._words = config.words; }
     }
 
     /** @internal */

@@ -95,10 +95,10 @@ export class CcLayerVersionPermission extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLayerVersionPermissionProps) {
-        this._action = config.action;
-        this._layerVersionArn = config.layerVersionArn;
-        this._organizationId = config.organizationId;
-        this._principal = config.principal;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.layerVersionArn !== undefined) { this._layerVersionArn = config.layerVersionArn; }
+        if (config.organizationId !== undefined) { this._organizationId = config.organizationId; }
+        if (config.principal !== undefined) { this._principal = config.principal; }
     }
 
     /** @internal */

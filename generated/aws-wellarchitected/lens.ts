@@ -90,9 +90,9 @@ export class CcLens extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLensProps = {}) {
-        this._jsonString = config.jsonString;
-        this._lensVersion = config.lensVersion;
-        this._tags.internalValue = config.tags;
+        if (config.jsonString !== undefined) { this._jsonString = config.jsonString; }
+        if (config.lensVersion !== undefined) { this._lensVersion = config.lensVersion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

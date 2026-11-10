@@ -105,11 +105,11 @@ export class CcGatewayRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayRuleProps) {
-        this._actions.internalValue = config.actions;
-        this._conditions.internalValue = config.conditions;
-        this._description = config.description;
-        this._gatewayIdentifier = config.gatewayIdentifier;
-        this._priority = config.priority;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.conditions !== undefined) { this._conditions.internalValue = config.conditions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.gatewayIdentifier !== undefined) { this._gatewayIdentifier = config.gatewayIdentifier; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
     }
 
     /** @internal */

@@ -109,11 +109,11 @@ export class CcIngestionDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIngestionDestinationProps) {
-        this._appBundleArn = config.appBundleArn;
-        this._destinationConfiguration.internalValue = config.destinationConfiguration;
-        this._ingestionArn = config.ingestionArn;
-        this._processingConfiguration.internalValue = config.processingConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.appBundleArn !== undefined) { this._appBundleArn = config.appBundleArn; }
+        if (config.destinationConfiguration !== undefined) { this._destinationConfiguration.internalValue = config.destinationConfiguration; }
+        if (config.ingestionArn !== undefined) { this._ingestionArn = config.ingestionArn; }
+        if (config.processingConfiguration !== undefined) { this._processingConfiguration.internalValue = config.processingConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

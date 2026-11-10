@@ -161,16 +161,16 @@ export class CcMemory extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMemoryProps) {
-        this._description = config.description;
-        this._encryptionKeyArn = config.encryptionKeyArn;
-        this._eventExpiryDuration = config.eventExpiryDuration;
-        this._indexedKeys.internalValue = config.indexedKeys;
-        this._memoryExecutionRoleArn = config.memoryExecutionRoleArn;
-        this._memoryStrategies.internalValue = config.memoryStrategies;
-        this._name = config.name;
-        this._namespaceKeys.internalValue = config.namespaceKeys;
-        this._streamDeliveryResources.internalValue = config.streamDeliveryResources;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionKeyArn !== undefined) { this._encryptionKeyArn = config.encryptionKeyArn; }
+        if (config.eventExpiryDuration !== undefined) { this._eventExpiryDuration = config.eventExpiryDuration; }
+        if (config.indexedKeys !== undefined) { this._indexedKeys.internalValue = config.indexedKeys; }
+        if (config.memoryExecutionRoleArn !== undefined) { this._memoryExecutionRoleArn = config.memoryExecutionRoleArn; }
+        if (config.memoryStrategies !== undefined) { this._memoryStrategies.internalValue = config.memoryStrategies; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.namespaceKeys !== undefined) { this._namespaceKeys.internalValue = config.namespaceKeys; }
+        if (config.streamDeliveryResources !== undefined) { this._streamDeliveryResources.internalValue = config.streamDeliveryResources; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

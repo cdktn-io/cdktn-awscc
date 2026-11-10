@@ -82,8 +82,8 @@ export class CcLocation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationProps) {
-        this._locationName = config.locationName;
-        this._tags.internalValue = config.tags;
+        if (config.locationName !== undefined) { this._locationName = config.locationName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

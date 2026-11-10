@@ -127,15 +127,15 @@ export class CcLaunchConfigurationTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLaunchConfigurationTemplateProps = {}) {
-        this._copyPrivateIp = config.copyPrivateIp;
-        this._copyTags = config.copyTags;
-        this._exportBucketArn = config.exportBucketArn;
-        this._launchDisposition = config.launchDisposition;
-        this._launchIntoSourceInstance = config.launchIntoSourceInstance;
-        this._licensing.internalValue = config.licensing;
-        this._postLaunchEnabled = config.postLaunchEnabled;
-        this._tags.internalValue = config.tags;
-        this._targetInstanceTypeRightSizingMethod = config.targetInstanceTypeRightSizingMethod;
+        if (config.copyPrivateIp !== undefined) { this._copyPrivateIp = config.copyPrivateIp; }
+        if (config.copyTags !== undefined) { this._copyTags = config.copyTags; }
+        if (config.exportBucketArn !== undefined) { this._exportBucketArn = config.exportBucketArn; }
+        if (config.launchDisposition !== undefined) { this._launchDisposition = config.launchDisposition; }
+        if (config.launchIntoSourceInstance !== undefined) { this._launchIntoSourceInstance = config.launchIntoSourceInstance; }
+        if (config.licensing !== undefined) { this._licensing.internalValue = config.licensing; }
+        if (config.postLaunchEnabled !== undefined) { this._postLaunchEnabled = config.postLaunchEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetInstanceTypeRightSizingMethod !== undefined) { this._targetInstanceTypeRightSizingMethod = config.targetInstanceTypeRightSizingMethod; }
     }
 
     /** @internal */

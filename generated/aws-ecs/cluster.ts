@@ -135,13 +135,13 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps = {}) {
-        this._capacityProviders = config.capacityProviders;
-        this._clusterName = config.clusterName;
-        this._clusterSettings.internalValue = config.clusterSettings;
-        this._configuration.internalValue = config.configuration;
-        this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy;
-        this._serviceConnectDefaults.internalValue = config.serviceConnectDefaults;
-        this._tags.internalValue = config.tags;
+        if (config.capacityProviders !== undefined) { this._capacityProviders = config.capacityProviders; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.clusterSettings !== undefined) { this._clusterSettings.internalValue = config.clusterSettings; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.defaultCapacityProviderStrategy !== undefined) { this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy; }
+        if (config.serviceConnectDefaults !== undefined) { this._serviceConnectDefaults.internalValue = config.serviceConnectDefaults; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

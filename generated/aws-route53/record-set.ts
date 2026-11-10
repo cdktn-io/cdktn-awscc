@@ -170,22 +170,22 @@ export class CcRecordSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRecordSetProps) {
-        this._aliasTarget.internalValue = config.aliasTarget;
-        this._cidrRoutingConfig.internalValue = config.cidrRoutingConfig;
-        this._comment = config.comment;
-        this._failover = config.failover;
-        this._geoLocation.internalValue = config.geoLocation;
-        this._healthCheckId = config.healthCheckId;
-        this._hostedZoneId = config.hostedZoneId;
-        this._hostedZoneName = config.hostedZoneName;
-        this._multiValueAnswer = config.multiValueAnswer;
-        this._name = config.name;
-        this._region = config.region;
-        this._resourceRecords = config.resourceRecords;
-        this._setIdentifier = config.setIdentifier;
-        this._ttl = config.ttl;
-        this._type = config.type;
-        this._weight = config.weight;
+        if (config.aliasTarget !== undefined) { this._aliasTarget.internalValue = config.aliasTarget; }
+        if (config.cidrRoutingConfig !== undefined) { this._cidrRoutingConfig.internalValue = config.cidrRoutingConfig; }
+        if (config.comment !== undefined) { this._comment = config.comment; }
+        if (config.failover !== undefined) { this._failover = config.failover; }
+        if (config.geoLocation !== undefined) { this._geoLocation.internalValue = config.geoLocation; }
+        if (config.healthCheckId !== undefined) { this._healthCheckId = config.healthCheckId; }
+        if (config.hostedZoneId !== undefined) { this._hostedZoneId = config.hostedZoneId; }
+        if (config.hostedZoneName !== undefined) { this._hostedZoneName = config.hostedZoneName; }
+        if (config.multiValueAnswer !== undefined) { this._multiValueAnswer = config.multiValueAnswer; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.region !== undefined) { this._region = config.region; }
+        if (config.resourceRecords !== undefined) { this._resourceRecords = config.resourceRecords; }
+        if (config.setIdentifier !== undefined) { this._setIdentifier = config.setIdentifier; }
+        if (config.ttl !== undefined) { this._ttl = config.ttl; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.weight !== undefined) { this._weight = config.weight; }
     }
 
     /** @internal */

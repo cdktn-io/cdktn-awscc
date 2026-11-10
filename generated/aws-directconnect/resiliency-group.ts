@@ -95,10 +95,10 @@ export class CcResiliencyGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResiliencyGroupProps) {
-        this._connectionArns = config.connectionArns;
-        this._intendedResiliencyModel = config.intendedResiliencyModel;
-        this._resiliencyGroupName = config.resiliencyGroupName;
-        this._tags.internalValue = config.tags;
+        if (config.connectionArns !== undefined) { this._connectionArns = config.connectionArns; }
+        if (config.intendedResiliencyModel !== undefined) { this._intendedResiliencyModel = config.intendedResiliencyModel; }
+        if (config.resiliencyGroupName !== undefined) { this._resiliencyGroupName = config.resiliencyGroupName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

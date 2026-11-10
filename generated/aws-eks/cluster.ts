@@ -235,29 +235,29 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._accessConfig.internalValue = config.accessConfig;
-        this._bootstrapSelfManagedAddons = config.bootstrapSelfManagedAddons;
-        this._computeConfig.internalValue = config.computeConfig;
-        this._controlPlaneScalingConfig.internalValue = config.controlPlaneScalingConfig;
-        this._deletionProtection = config.deletionProtection;
-        this._encryptionConfig.internalValue = config.encryptionConfig;
-        this._force = config.force;
-        this._kubeApiServerConfig.internalValue = config.kubeApiServerConfig;
-        this._kubeControllerManagerConfig.internalValue = config.kubeControllerManagerConfig;
-        this._kubeSchedulerConfig.internalValue = config.kubeSchedulerConfig;
-        this._kubernetesNetworkConfig.internalValue = config.kubernetesNetworkConfig;
-        this._logging.internalValue = config.logging;
-        this._name = config.name;
-        this._outpostConfig.internalValue = config.outpostConfig;
-        this._remoteNetworkConfig.internalValue = config.remoteNetworkConfig;
-        this._resourcesVpcConfig.internalValue = config.resourcesVpcConfig;
-        this._roleArn = config.roleArn;
-        this._rollbackConfig.internalValue = config.rollbackConfig;
-        this._storageConfig.internalValue = config.storageConfig;
-        this._tags.internalValue = config.tags;
-        this._upgradePolicy.internalValue = config.upgradePolicy;
-        this._version = config.version;
-        this._zonalShiftConfig.internalValue = config.zonalShiftConfig;
+        if (config.accessConfig !== undefined) { this._accessConfig.internalValue = config.accessConfig; }
+        if (config.bootstrapSelfManagedAddons !== undefined) { this._bootstrapSelfManagedAddons = config.bootstrapSelfManagedAddons; }
+        if (config.computeConfig !== undefined) { this._computeConfig.internalValue = config.computeConfig; }
+        if (config.controlPlaneScalingConfig !== undefined) { this._controlPlaneScalingConfig.internalValue = config.controlPlaneScalingConfig; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.encryptionConfig !== undefined) { this._encryptionConfig.internalValue = config.encryptionConfig; }
+        if (config.force !== undefined) { this._force = config.force; }
+        if (config.kubeApiServerConfig !== undefined) { this._kubeApiServerConfig.internalValue = config.kubeApiServerConfig; }
+        if (config.kubeControllerManagerConfig !== undefined) { this._kubeControllerManagerConfig.internalValue = config.kubeControllerManagerConfig; }
+        if (config.kubeSchedulerConfig !== undefined) { this._kubeSchedulerConfig.internalValue = config.kubeSchedulerConfig; }
+        if (config.kubernetesNetworkConfig !== undefined) { this._kubernetesNetworkConfig.internalValue = config.kubernetesNetworkConfig; }
+        if (config.logging !== undefined) { this._logging.internalValue = config.logging; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outpostConfig !== undefined) { this._outpostConfig.internalValue = config.outpostConfig; }
+        if (config.remoteNetworkConfig !== undefined) { this._remoteNetworkConfig.internalValue = config.remoteNetworkConfig; }
+        if (config.resourcesVpcConfig !== undefined) { this._resourcesVpcConfig.internalValue = config.resourcesVpcConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.rollbackConfig !== undefined) { this._rollbackConfig.internalValue = config.rollbackConfig; }
+        if (config.storageConfig !== undefined) { this._storageConfig.internalValue = config.storageConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.upgradePolicy !== undefined) { this._upgradePolicy.internalValue = config.upgradePolicy; }
+        if (config.version !== undefined) { this._version = config.version; }
+        if (config.zonalShiftConfig !== undefined) { this._zonalShiftConfig.internalValue = config.zonalShiftConfig; }
     }
 
     /** @internal */

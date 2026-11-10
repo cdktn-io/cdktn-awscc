@@ -92,9 +92,9 @@ export class CcComponentVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcComponentVersionProps = {}) {
-        this._inlineRecipe = config.inlineRecipe;
-        this._lambdaFunction.internalValue = config.lambdaFunction;
-        this._tags = config.tags;
+        if (config.inlineRecipe !== undefined) { this._inlineRecipe = config.inlineRecipe; }
+        if (config.lambdaFunction !== undefined) { this._lambdaFunction.internalValue = config.lambdaFunction; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

@@ -190,22 +190,22 @@ export class CcInput extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInputProps = {}) {
-        this._destinations.internalValue = config.destinations;
-        this._inputDevices.internalValue = config.inputDevices;
-        this._inputNetworkLocation = config.inputNetworkLocation;
-        this._inputSecurityGroups = config.inputSecurityGroups;
-        this._mediaConnectFlows.internalValue = config.mediaConnectFlows;
-        this._multicastSettings.internalValue = config.multicastSettings;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._routerSettings.internalValue = config.routerSettings;
-        this._sdiSources = config.sdiSources;
-        this._smpte2110ReceiverGroupSettings.internalValue = config.smpte2110ReceiverGroupSettings;
-        this._sources.internalValue = config.sources;
-        this._srtSettings.internalValue = config.srtSettings;
-        this._tags = config.tags;
-        this._type = config.type;
-        this._vpc.internalValue = config.vpc;
+        if (config.destinations !== undefined) { this._destinations.internalValue = config.destinations; }
+        if (config.inputDevices !== undefined) { this._inputDevices.internalValue = config.inputDevices; }
+        if (config.inputNetworkLocation !== undefined) { this._inputNetworkLocation = config.inputNetworkLocation; }
+        if (config.inputSecurityGroups !== undefined) { this._inputSecurityGroups = config.inputSecurityGroups; }
+        if (config.mediaConnectFlows !== undefined) { this._mediaConnectFlows.internalValue = config.mediaConnectFlows; }
+        if (config.multicastSettings !== undefined) { this._multicastSettings.internalValue = config.multicastSettings; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.routerSettings !== undefined) { this._routerSettings.internalValue = config.routerSettings; }
+        if (config.sdiSources !== undefined) { this._sdiSources = config.sdiSources; }
+        if (config.smpte2110ReceiverGroupSettings !== undefined) { this._smpte2110ReceiverGroupSettings.internalValue = config.smpte2110ReceiverGroupSettings; }
+        if (config.sources !== undefined) { this._sources.internalValue = config.sources; }
+        if (config.srtSettings !== undefined) { this._srtSettings.internalValue = config.srtSettings; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.vpc !== undefined) { this._vpc.internalValue = config.vpc; }
     }
 
     /** @internal */

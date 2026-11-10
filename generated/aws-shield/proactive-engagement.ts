@@ -86,8 +86,8 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProactiveEngagementProps) {
-        this._emergencyContactList.internalValue = config.emergencyContactList;
-        this._proactiveEngagementStatus = config.proactiveEngagementStatus;
+        if (config.emergencyContactList !== undefined) { this._emergencyContactList.internalValue = config.emergencyContactList; }
+        if (config.proactiveEngagementStatus !== undefined) { this._proactiveEngagementStatus = config.proactiveEngagementStatus; }
     }
 
     /** @internal */

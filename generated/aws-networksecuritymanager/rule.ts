@@ -108,12 +108,12 @@ export class CcRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleProps) {
-        this._configuration = config.configuration;
-        this._firewallType = config.firewallType;
-        this._ruleDescription = config.ruleDescription;
-        this._ruleName = config.ruleName;
-        this._ruleType = config.ruleType;
-        this._tags.internalValue = config.tags;
+        if (config.configuration !== undefined) { this._configuration = config.configuration; }
+        if (config.firewallType !== undefined) { this._firewallType = config.firewallType; }
+        if (config.ruleDescription !== undefined) { this._ruleDescription = config.ruleDescription; }
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
+        if (config.ruleType !== undefined) { this._ruleType = config.ruleType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

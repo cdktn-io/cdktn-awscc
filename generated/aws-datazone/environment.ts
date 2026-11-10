@@ -150,19 +150,19 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._deploymentOrder = config.deploymentOrder;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._environmentAccountIdentifier = config.environmentAccountIdentifier;
-        this._environmentAccountRegion = config.environmentAccountRegion;
-        this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier;
-        this._environmentConfigurationId = config.environmentConfigurationId;
-        this._environmentProfileIdentifier = config.environmentProfileIdentifier;
-        this._environmentRoleArn = config.environmentRoleArn;
-        this._glossaryTerms = config.glossaryTerms;
-        this._name = config.name;
-        this._projectIdentifier = config.projectIdentifier;
-        this._userParameters.internalValue = config.userParameters;
+        if (config.deploymentOrder !== undefined) { this._deploymentOrder = config.deploymentOrder; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.environmentAccountIdentifier !== undefined) { this._environmentAccountIdentifier = config.environmentAccountIdentifier; }
+        if (config.environmentAccountRegion !== undefined) { this._environmentAccountRegion = config.environmentAccountRegion; }
+        if (config.environmentBlueprintIdentifier !== undefined) { this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier; }
+        if (config.environmentConfigurationId !== undefined) { this._environmentConfigurationId = config.environmentConfigurationId; }
+        if (config.environmentProfileIdentifier !== undefined) { this._environmentProfileIdentifier = config.environmentProfileIdentifier; }
+        if (config.environmentRoleArn !== undefined) { this._environmentRoleArn = config.environmentRoleArn; }
+        if (config.glossaryTerms !== undefined) { this._glossaryTerms = config.glossaryTerms; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
+        if (config.userParameters !== undefined) { this._userParameters.internalValue = config.userParameters; }
     }
 
     /** @internal */

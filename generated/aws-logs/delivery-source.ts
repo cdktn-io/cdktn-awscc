@@ -102,11 +102,11 @@ export class CcDeliverySource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeliverySourceProps) {
-        this._deliverySourceConfiguration = config.deliverySourceConfiguration;
-        this._logType = config.logType;
-        this._name = config.name;
-        this._resourceArn = config.resourceArn;
-        this._tags.internalValue = config.tags;
+        if (config.deliverySourceConfiguration !== undefined) { this._deliverySourceConfiguration = config.deliverySourceConfiguration; }
+        if (config.logType !== undefined) { this._logType = config.logType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -87,10 +87,10 @@ export class CcRequestValidator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRequestValidatorProps) {
-        this._name = config.name;
-        this._restApiId = config.restApiId;
-        this._validateRequestBody = config.validateRequestBody;
-        this._validateRequestParameters = config.validateRequestParameters;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.validateRequestBody !== undefined) { this._validateRequestBody = config.validateRequestBody; }
+        if (config.validateRequestParameters !== undefined) { this._validateRequestParameters = config.validateRequestParameters; }
     }
 
     /** @internal */

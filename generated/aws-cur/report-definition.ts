@@ -148,19 +148,19 @@ export class CcReportDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReportDefinitionProps) {
-        this._additionalArtifacts = config.additionalArtifacts;
-        this._additionalSchemaElements = config.additionalSchemaElements;
-        this._billingViewArn = config.billingViewArn;
-        this._compression = config.compression;
-        this._format = config.format;
-        this._refreshClosedReports = config.refreshClosedReports;
-        this._reportName = config.reportName;
-        this._reportVersioning = config.reportVersioning;
-        this._s3Bucket = config.s3Bucket;
-        this._s3Prefix = config.s3Prefix;
-        this._s3Region = config.s3Region;
-        this._tags.internalValue = config.tags;
-        this._timeUnit = config.timeUnit;
+        if (config.additionalArtifacts !== undefined) { this._additionalArtifacts = config.additionalArtifacts; }
+        if (config.additionalSchemaElements !== undefined) { this._additionalSchemaElements = config.additionalSchemaElements; }
+        if (config.billingViewArn !== undefined) { this._billingViewArn = config.billingViewArn; }
+        if (config.compression !== undefined) { this._compression = config.compression; }
+        if (config.format !== undefined) { this._format = config.format; }
+        if (config.refreshClosedReports !== undefined) { this._refreshClosedReports = config.refreshClosedReports; }
+        if (config.reportName !== undefined) { this._reportName = config.reportName; }
+        if (config.reportVersioning !== undefined) { this._reportVersioning = config.reportVersioning; }
+        if (config.s3Bucket !== undefined) { this._s3Bucket = config.s3Bucket; }
+        if (config.s3Prefix !== undefined) { this._s3Prefix = config.s3Prefix; }
+        if (config.s3Region !== undefined) { this._s3Region = config.s3Region; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeUnit !== undefined) { this._timeUnit = config.timeUnit; }
     }
 
     /** @internal */

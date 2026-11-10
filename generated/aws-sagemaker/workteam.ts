@@ -112,12 +112,12 @@ export class CcWorkteam extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkteamProps) {
-        this._description = config.description;
-        this._memberDefinitions.internalValue = config.memberDefinitions;
-        this._notificationConfiguration.internalValue = config.notificationConfiguration;
-        this._tags.internalValue = config.tags;
-        this._workforceName = config.workforceName;
-        this._workteamName = config.workteamName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.memberDefinitions !== undefined) { this._memberDefinitions.internalValue = config.memberDefinitions; }
+        if (config.notificationConfiguration !== undefined) { this._notificationConfiguration.internalValue = config.notificationConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workforceName !== undefined) { this._workforceName = config.workforceName; }
+        if (config.workteamName !== undefined) { this._workteamName = config.workteamName; }
     }
 
     /** @internal */

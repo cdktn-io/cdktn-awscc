@@ -139,16 +139,16 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEntityRecognizerProps) {
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._inputDataConfig.internalValue = config.inputDataConfig;
-        this._languageCode = config.languageCode;
-        this._modelKmsKeyId = config.modelKmsKeyId;
-        this._modelPolicy = config.modelPolicy;
-        this._recognizerName = config.recognizerName;
-        this._tags.internalValue = config.tags;
-        this._versionName = config.versionName;
-        this._volumeKmsKeyId = config.volumeKmsKeyId;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.inputDataConfig !== undefined) { this._inputDataConfig.internalValue = config.inputDataConfig; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.modelKmsKeyId !== undefined) { this._modelKmsKeyId = config.modelKmsKeyId; }
+        if (config.modelPolicy !== undefined) { this._modelPolicy = config.modelPolicy; }
+        if (config.recognizerName !== undefined) { this._recognizerName = config.recognizerName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
+        if (config.volumeKmsKeyId !== undefined) { this._volumeKmsKeyId = config.volumeKmsKeyId; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

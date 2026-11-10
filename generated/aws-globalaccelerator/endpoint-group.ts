@@ -129,16 +129,16 @@ export class CcEndpointGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointGroupProps) {
-        this._endpointConfigurations.internalValue = config.endpointConfigurations;
-        this._endpointGroupRegion = config.endpointGroupRegion;
-        this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds;
-        this._healthCheckPath = config.healthCheckPath;
-        this._healthCheckPort = config.healthCheckPort;
-        this._healthCheckProtocol = config.healthCheckProtocol;
-        this._listenerArn = config.listenerArn;
-        this._portOverrides.internalValue = config.portOverrides;
-        this._thresholdCount = config.thresholdCount;
-        this._trafficDialPercentage = config.trafficDialPercentage;
+        if (config.endpointConfigurations !== undefined) { this._endpointConfigurations.internalValue = config.endpointConfigurations; }
+        if (config.endpointGroupRegion !== undefined) { this._endpointGroupRegion = config.endpointGroupRegion; }
+        if (config.healthCheckIntervalSeconds !== undefined) { this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds; }
+        if (config.healthCheckPath !== undefined) { this._healthCheckPath = config.healthCheckPath; }
+        if (config.healthCheckPort !== undefined) { this._healthCheckPort = config.healthCheckPort; }
+        if (config.healthCheckProtocol !== undefined) { this._healthCheckProtocol = config.healthCheckProtocol; }
+        if (config.listenerArn !== undefined) { this._listenerArn = config.listenerArn; }
+        if (config.portOverrides !== undefined) { this._portOverrides.internalValue = config.portOverrides; }
+        if (config.thresholdCount !== undefined) { this._thresholdCount = config.thresholdCount; }
+        if (config.trafficDialPercentage !== undefined) { this._trafficDialPercentage = config.trafficDialPercentage; }
     }
 
     /** @internal */

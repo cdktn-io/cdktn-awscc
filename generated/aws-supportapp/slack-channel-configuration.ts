@@ -119,14 +119,14 @@ export class CcSlackChannelConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSlackChannelConfigurationProps) {
-        this._channelId = config.channelId;
-        this._channelName = config.channelName;
-        this._channelRoleArn = config.channelRoleArn;
-        this._notifyOnAddCorrespondenceToCase = config.notifyOnAddCorrespondenceToCase;
-        this._notifyOnCaseSeverity = config.notifyOnCaseSeverity;
-        this._notifyOnCreateOrReopenCase = config.notifyOnCreateOrReopenCase;
-        this._notifyOnResolveCase = config.notifyOnResolveCase;
-        this._teamId = config.teamId;
+        if (config.channelId !== undefined) { this._channelId = config.channelId; }
+        if (config.channelName !== undefined) { this._channelName = config.channelName; }
+        if (config.channelRoleArn !== undefined) { this._channelRoleArn = config.channelRoleArn; }
+        if (config.notifyOnAddCorrespondenceToCase !== undefined) { this._notifyOnAddCorrespondenceToCase = config.notifyOnAddCorrespondenceToCase; }
+        if (config.notifyOnCaseSeverity !== undefined) { this._notifyOnCaseSeverity = config.notifyOnCaseSeverity; }
+        if (config.notifyOnCreateOrReopenCase !== undefined) { this._notifyOnCreateOrReopenCase = config.notifyOnCreateOrReopenCase; }
+        if (config.notifyOnResolveCase !== undefined) { this._notifyOnResolveCase = config.notifyOnResolveCase; }
+        if (config.teamId !== undefined) { this._teamId = config.teamId; }
     }
 
     /** @internal */

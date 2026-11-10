@@ -91,9 +91,9 @@ export class CcDevice extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeviceProps) {
-        this._device.internalValue = config.device;
-        this._deviceFleetName = config.deviceFleetName;
-        this._tags.internalValue = config.tags;
+        if (config.device !== undefined) { this._device.internalValue = config.device; }
+        if (config.deviceFleetName !== undefined) { this._deviceFleetName = config.deviceFleetName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

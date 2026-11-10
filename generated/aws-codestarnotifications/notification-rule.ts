@@ -112,16 +112,16 @@ export class CcNotificationRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotificationRuleProps) {
-        this._createdBy = config.createdBy;
-        this._detailType = config.detailType;
-        this._eventTypeId = config.eventTypeId;
-        this._eventTypeIds = config.eventTypeIds;
-        this._name = config.name;
-        this._resource = config.resource;
-        this._status = config.status;
-        this._tags = config.tags;
-        this._targetAddress = config.targetAddress;
-        this._targets.internalValue = config.targets;
+        if (config.createdBy !== undefined) { this._createdBy = config.createdBy; }
+        if (config.detailType !== undefined) { this._detailType = config.detailType; }
+        if (config.eventTypeId !== undefined) { this._eventTypeId = config.eventTypeId; }
+        if (config.eventTypeIds !== undefined) { this._eventTypeIds = config.eventTypeIds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resource !== undefined) { this._resource = config.resource; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targetAddress !== undefined) { this._targetAddress = config.targetAddress; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
     }
 
     /** @internal */

@@ -120,14 +120,14 @@ export class CcTape extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTapeProps) {
-        this._gatewayArn = config.gatewayArn;
-        this._kmsEncrypted = config.kmsEncrypted;
-        this._kmsKey = config.kmsKey;
-        this._poolId = config.poolId;
-        this._tags.internalValue = config.tags;
-        this._tapeBarcode = config.tapeBarcode;
-        this._tapeSizeInBytes = config.tapeSizeInBytes;
-        this._worm = config.worm;
+        if (config.gatewayArn !== undefined) { this._gatewayArn = config.gatewayArn; }
+        if (config.kmsEncrypted !== undefined) { this._kmsEncrypted = config.kmsEncrypted; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.poolId !== undefined) { this._poolId = config.poolId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tapeBarcode !== undefined) { this._tapeBarcode = config.tapeBarcode; }
+        if (config.tapeSizeInBytes !== undefined) { this._tapeSizeInBytes = config.tapeSizeInBytes; }
+        if (config.worm !== undefined) { this._worm = config.worm; }
     }
 
     /** @internal */

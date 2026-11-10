@@ -116,13 +116,13 @@ export class CcMetricFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMetricFilterProps) {
-        this._applyOnTransformedLogs = config.applyOnTransformedLogs;
-        this._emitSystemFieldDimensions = config.emitSystemFieldDimensions;
-        this._fieldSelectionCriteria = config.fieldSelectionCriteria;
-        this._filterName = config.filterName;
-        this._filterPattern = config.filterPattern;
-        this._logGroupName = config.logGroupName;
-        this._metricTransformations.internalValue = config.metricTransformations;
+        if (config.applyOnTransformedLogs !== undefined) { this._applyOnTransformedLogs = config.applyOnTransformedLogs; }
+        if (config.emitSystemFieldDimensions !== undefined) { this._emitSystemFieldDimensions = config.emitSystemFieldDimensions; }
+        if (config.fieldSelectionCriteria !== undefined) { this._fieldSelectionCriteria = config.fieldSelectionCriteria; }
+        if (config.filterName !== undefined) { this._filterName = config.filterName; }
+        if (config.filterPattern !== undefined) { this._filterPattern = config.filterPattern; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.metricTransformations !== undefined) { this._metricTransformations.internalValue = config.metricTransformations; }
     }
 
     /** @internal */

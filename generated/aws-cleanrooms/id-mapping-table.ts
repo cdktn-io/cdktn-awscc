@@ -97,12 +97,12 @@ export class CcIdMappingTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdMappingTableProps) {
-        this._description = config.description;
-        this._inputReferenceConfig.internalValue = config.inputReferenceConfig;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.inputReferenceConfig !== undefined) { this._inputReferenceConfig.internalValue = config.inputReferenceConfig; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

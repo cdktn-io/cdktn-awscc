@@ -82,8 +82,8 @@ export class CcAccessGrantsInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessGrantsInstanceProps = {}) {
-        this._identityCenterArn = config.identityCenterArn;
-        this._tags.internalValue = config.tags;
+        if (config.identityCenterArn !== undefined) { this._identityCenterArn = config.identityCenterArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -77,7 +77,7 @@ export class CcOrganizationAdmin extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationAdminProps) {
-        this._accountId = config.accountId;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
     }
 
     /** @internal */

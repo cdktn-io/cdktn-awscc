@@ -134,13 +134,13 @@ export class CcReplicator extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicatorProps) {
-        this._description = config.description;
-        this._kafkaClusters.internalValue = config.kafkaClusters;
-        this._logDelivery.internalValue = config.logDelivery;
-        this._replicationInfoList.internalValue = config.replicationInfoList;
-        this._replicatorName = config.replicatorName;
-        this._serviceExecutionRoleArn = config.serviceExecutionRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kafkaClusters !== undefined) { this._kafkaClusters.internalValue = config.kafkaClusters; }
+        if (config.logDelivery !== undefined) { this._logDelivery.internalValue = config.logDelivery; }
+        if (config.replicationInfoList !== undefined) { this._replicationInfoList.internalValue = config.replicationInfoList; }
+        if (config.replicatorName !== undefined) { this._replicatorName = config.replicatorName; }
+        if (config.serviceExecutionRoleArn !== undefined) { this._serviceExecutionRoleArn = config.serviceExecutionRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -145,20 +145,20 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._connectivityInfo.internalValue = config.connectivityInfo;
-        this._environmentName = config.environmentName;
-        this._hosts.internalValue = config.hosts;
-        this._initialVlans.internalValue = config.initialVlans;
-        this._kmsKeyId = config.kmsKeyId;
-        this._licenseInfo.internalValue = config.licenseInfo;
-        this._serviceAccessSecurityGroups.internalValue = config.serviceAccessSecurityGroups;
-        this._serviceAccessSubnetId = config.serviceAccessSubnetId;
-        this._siteId = config.siteId;
-        this._tags.internalValue = config.tags;
-        this._termsAccepted = config.termsAccepted;
-        this._vcfHostnames.internalValue = config.vcfHostnames;
-        this._vcfVersion = config.vcfVersion;
-        this._vpcId = config.vpcId;
+        if (config.connectivityInfo !== undefined) { this._connectivityInfo.internalValue = config.connectivityInfo; }
+        if (config.environmentName !== undefined) { this._environmentName = config.environmentName; }
+        if (config.hosts !== undefined) { this._hosts.internalValue = config.hosts; }
+        if (config.initialVlans !== undefined) { this._initialVlans.internalValue = config.initialVlans; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.licenseInfo !== undefined) { this._licenseInfo.internalValue = config.licenseInfo; }
+        if (config.serviceAccessSecurityGroups !== undefined) { this._serviceAccessSecurityGroups.internalValue = config.serviceAccessSecurityGroups; }
+        if (config.serviceAccessSubnetId !== undefined) { this._serviceAccessSubnetId = config.serviceAccessSubnetId; }
+        if (config.siteId !== undefined) { this._siteId = config.siteId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.termsAccepted !== undefined) { this._termsAccepted = config.termsAccepted; }
+        if (config.vcfHostnames !== undefined) { this._vcfHostnames.internalValue = config.vcfHostnames; }
+        if (config.vcfVersion !== undefined) { this._vcfVersion = config.vcfVersion; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

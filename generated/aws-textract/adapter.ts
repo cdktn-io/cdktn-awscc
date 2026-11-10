@@ -102,11 +102,11 @@ export class CcAdapter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAdapterProps) {
-        this._adapterName = config.adapterName;
-        this._autoUpdate = config.autoUpdate;
-        this._description = config.description;
-        this._featureTypes = config.featureTypes;
-        this._tags.internalValue = config.tags;
+        if (config.adapterName !== undefined) { this._adapterName = config.adapterName; }
+        if (config.autoUpdate !== undefined) { this._autoUpdate = config.autoUpdate; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.featureTypes !== undefined) { this._featureTypes = config.featureTypes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

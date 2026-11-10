@@ -87,10 +87,10 @@ export class CcDictionary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDictionaryProps) {
-        this._entries = config.entries;
-        this._language = config.language;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.entries !== undefined) { this._entries = config.entries; }
+        if (config.language !== undefined) { this._language = config.language; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

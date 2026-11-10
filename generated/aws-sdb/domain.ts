@@ -77,7 +77,7 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps = {}) {
-        this._description = config.description;
+        if (config.description !== undefined) { this._description = config.description; }
     }
 
     /** @internal */

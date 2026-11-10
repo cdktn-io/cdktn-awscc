@@ -101,11 +101,11 @@ export class CcRobot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRobotProps) {
-        this._architecture = config.architecture;
-        this._fleet = config.fleet;
-        this._greengrassGroupId = config.greengrassGroupId;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.architecture !== undefined) { this._architecture = config.architecture; }
+        if (config.fleet !== undefined) { this._fleet = config.fleet; }
+        if (config.greengrassGroupId !== undefined) { this._greengrassGroupId = config.greengrassGroupId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

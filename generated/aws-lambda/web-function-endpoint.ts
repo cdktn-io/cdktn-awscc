@@ -128,15 +128,15 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebFunctionEndpointProps) {
-        this._authType = config.authType;
-        this._description = config.description;
-        this._endpointName = config.endpointName;
-        this._endpointType = config.endpointType;
-        this._functionName = config.functionName;
-        this._regions = config.regions;
-        this._revisionWeights.internalValue = config.revisionWeights;
-        this._scalingConfig.internalValue = config.scalingConfig;
-        this._throttleConfig.internalValue = config.throttleConfig;
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.endpointType !== undefined) { this._endpointType = config.endpointType; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.revisionWeights !== undefined) { this._revisionWeights.internalValue = config.revisionWeights; }
+        if (config.scalingConfig !== undefined) { this._scalingConfig.internalValue = config.scalingConfig; }
+        if (config.throttleConfig !== undefined) { this._throttleConfig.internalValue = config.throttleConfig; }
     }
 
     /** @internal */

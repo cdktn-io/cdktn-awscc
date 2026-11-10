@@ -107,11 +107,11 @@ export class CcAccountPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountPolicyProps) {
-        this._policyDocument = config.policyDocument;
-        this._policyName = config.policyName;
-        this._policyType = config.policyType;
-        this._scope = config.scope;
-        this._selectionCriteria = config.selectionCriteria;
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
+        if (config.policyType !== undefined) { this._policyType = config.policyType; }
+        if (config.scope !== undefined) { this._scope = config.scope; }
+        if (config.selectionCriteria !== undefined) { this._selectionCriteria = config.selectionCriteria; }
     }
 
     /** @internal */

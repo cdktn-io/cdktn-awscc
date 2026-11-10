@@ -102,11 +102,11 @@ export class CcOutpostResolver extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOutpostResolverProps) {
-        this._instanceCount = config.instanceCount;
-        this._name = config.name;
-        this._outpostArn = config.outpostArn;
-        this._preferredInstanceType = config.preferredInstanceType;
-        this._tags.internalValue = config.tags;
+        if (config.instanceCount !== undefined) { this._instanceCount = config.instanceCount; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outpostArn !== undefined) { this._outpostArn = config.outpostArn; }
+        if (config.preferredInstanceType !== undefined) { this._preferredInstanceType = config.preferredInstanceType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

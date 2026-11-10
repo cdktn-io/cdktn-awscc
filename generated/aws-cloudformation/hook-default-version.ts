@@ -91,9 +91,9 @@ export class CcHookDefaultVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHookDefaultVersionProps = {}) {
-        this._typeName = config.typeName;
-        this._typeVersionArn = config.typeVersionArn;
-        this._versionId = config.versionId;
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
+        if (config.typeVersionArn !== undefined) { this._typeVersionArn = config.typeVersionArn; }
+        if (config.versionId !== undefined) { this._versionId = config.versionId; }
     }
 
     /** @internal */

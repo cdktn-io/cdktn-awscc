@@ -117,13 +117,13 @@ export class CcCustomerGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomerGatewayProps) {
-        this._bgpAsn = config.bgpAsn;
-        this._bgpAsnExtended = config.bgpAsnExtended;
-        this._certificateArn = config.certificateArn;
-        this._deviceName = config.deviceName;
-        this._ipAddress = config.ipAddress;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.bgpAsn !== undefined) { this._bgpAsn = config.bgpAsn; }
+        if (config.bgpAsnExtended !== undefined) { this._bgpAsnExtended = config.bgpAsnExtended; }
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.deviceName !== undefined) { this._deviceName = config.deviceName; }
+        if (config.ipAddress !== undefined) { this._ipAddress = config.ipAddress; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

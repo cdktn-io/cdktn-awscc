@@ -84,8 +84,8 @@ export class CcTrustStoreRevocation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrustStoreRevocationProps = {}) {
-        this._revocationContents.internalValue = config.revocationContents;
-        this._trustStoreArn = config.trustStoreArn;
+        if (config.revocationContents !== undefined) { this._revocationContents.internalValue = config.revocationContents; }
+        if (config.trustStoreArn !== undefined) { this._trustStoreArn = config.trustStoreArn; }
     }
 
     /** @internal */

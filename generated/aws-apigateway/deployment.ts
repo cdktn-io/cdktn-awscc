@@ -100,11 +100,11 @@ export class CcDeployment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentProps) {
-        this._deploymentCanarySettings.internalValue = config.deploymentCanarySettings;
-        this._description = config.description;
-        this._restApiId = config.restApiId;
-        this._stageDescription.internalValue = config.stageDescription;
-        this._stageName = config.stageName;
+        if (config.deploymentCanarySettings !== undefined) { this._deploymentCanarySettings.internalValue = config.deploymentCanarySettings; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
+        if (config.stageDescription !== undefined) { this._stageDescription.internalValue = config.stageDescription; }
+        if (config.stageName !== undefined) { this._stageName = config.stageName; }
     }
 
     /** @internal */

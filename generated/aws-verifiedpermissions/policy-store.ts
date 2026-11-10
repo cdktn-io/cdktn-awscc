@@ -102,12 +102,12 @@ export class CcPolicyStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPolicyStoreProps) {
-        this._deletionProtection.internalValue = config.deletionProtection;
-        this._description = config.description;
-        this._encryptionSettings.internalValue = config.encryptionSettings;
-        this._schema.internalValue = config.schema;
-        this._tags.internalValue = config.tags;
-        this._validationSettings.internalValue = config.validationSettings;
+        if (config.deletionProtection !== undefined) { this._deletionProtection.internalValue = config.deletionProtection; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.encryptionSettings !== undefined) { this._encryptionSettings.internalValue = config.encryptionSettings; }
+        if (config.schema !== undefined) { this._schema.internalValue = config.schema; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.validationSettings !== undefined) { this._validationSettings.internalValue = config.validationSettings; }
     }
 
     /** @internal */

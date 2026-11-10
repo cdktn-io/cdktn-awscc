@@ -85,8 +85,8 @@ export class CcVdmAttributes extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVdmAttributesProps = {}) {
-        this._dashboardAttributes.internalValue = config.dashboardAttributes;
-        this._guardianAttributes.internalValue = config.guardianAttributes;
+        if (config.dashboardAttributes !== undefined) { this._dashboardAttributes.internalValue = config.dashboardAttributes; }
+        if (config.guardianAttributes !== undefined) { this._guardianAttributes.internalValue = config.guardianAttributes; }
     }
 
     /** @internal */

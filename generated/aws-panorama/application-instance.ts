@@ -121,14 +121,14 @@ export class CcApplicationInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationInstanceProps) {
-        this._applicationInstanceIdToReplace = config.applicationInstanceIdToReplace;
-        this._defaultRuntimeContextDevice = config.defaultRuntimeContextDevice;
-        this._description = config.description;
-        this._manifestOverridesPayload.internalValue = config.manifestOverridesPayload;
-        this._manifestPayload.internalValue = config.manifestPayload;
-        this._name = config.name;
-        this._runtimeRoleArn = config.runtimeRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.applicationInstanceIdToReplace !== undefined) { this._applicationInstanceIdToReplace = config.applicationInstanceIdToReplace; }
+        if (config.defaultRuntimeContextDevice !== undefined) { this._defaultRuntimeContextDevice = config.defaultRuntimeContextDevice; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.manifestOverridesPayload !== undefined) { this._manifestOverridesPayload.internalValue = config.manifestOverridesPayload; }
+        if (config.manifestPayload !== undefined) { this._manifestPayload.internalValue = config.manifestPayload; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.runtimeRoleArn !== undefined) { this._runtimeRoleArn = config.runtimeRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

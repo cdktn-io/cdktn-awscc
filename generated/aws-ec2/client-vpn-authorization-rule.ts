@@ -101,11 +101,11 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClientVpnAuthorizationRuleProps) {
-        this._accessGroupId = config.accessGroupId;
-        this._authorizeAllGroups = config.authorizeAllGroups;
-        this._clientVpnEndpointId = config.clientVpnEndpointId;
-        this._description = config.description;
-        this._targetNetworkCidr = config.targetNetworkCidr;
+        if (config.accessGroupId !== undefined) { this._accessGroupId = config.accessGroupId; }
+        if (config.authorizeAllGroups !== undefined) { this._authorizeAllGroups = config.authorizeAllGroups; }
+        if (config.clientVpnEndpointId !== undefined) { this._clientVpnEndpointId = config.clientVpnEndpointId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.targetNetworkCidr !== undefined) { this._targetNetworkCidr = config.targetNetworkCidr; }
     }
 
     /** @internal */

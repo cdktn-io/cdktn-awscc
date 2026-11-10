@@ -96,9 +96,9 @@ export class CcEventAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventActionProps) {
-        this._action.internalValue = config.action;
-        this._event.internalValue = config.event;
-        this._tags.internalValue = config.tags;
+        if (config.action !== undefined) { this._action.internalValue = config.action; }
+        if (config.event !== undefined) { this._event.internalValue = config.event; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps) {
-        this._certificateName = config.certificateName;
-        this._domainName = config.domainName;
-        this._subjectAlternativeNames = config.subjectAlternativeNames;
-        this._tags.internalValue = config.tags;
+        if (config.certificateName !== undefined) { this._certificateName = config.certificateName; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.subjectAlternativeNames !== undefined) { this._subjectAlternativeNames = config.subjectAlternativeNames; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

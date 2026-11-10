@@ -121,14 +121,14 @@ export class CcMatchingWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMatchingWorkflowProps) {
-        this._description = config.description;
-        this._incrementalRunConfig.internalValue = config.incrementalRunConfig;
-        this._inputSourceConfig.internalValue = config.inputSourceConfig;
-        this._outputSourceConfig.internalValue = config.outputSourceConfig;
-        this._resolutionTechniques.internalValue = config.resolutionTechniques;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._workflowName = config.workflowName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.incrementalRunConfig !== undefined) { this._incrementalRunConfig.internalValue = config.incrementalRunConfig; }
+        if (config.inputSourceConfig !== undefined) { this._inputSourceConfig.internalValue = config.inputSourceConfig; }
+        if (config.outputSourceConfig !== undefined) { this._outputSourceConfig.internalValue = config.outputSourceConfig; }
+        if (config.resolutionTechniques !== undefined) { this._resolutionTechniques.internalValue = config.resolutionTechniques; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workflowName !== undefined) { this._workflowName = config.workflowName; }
     }
 
     /** @internal */

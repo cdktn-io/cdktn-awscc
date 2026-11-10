@@ -75,7 +75,7 @@ export class CcDefaultViewAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDefaultViewAssociationProps) {
-        this._viewArn = config.viewArn;
+        if (config.viewArn !== undefined) { this._viewArn = config.viewArn; }
     }
 
     /** @internal */

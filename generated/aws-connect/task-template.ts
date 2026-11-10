@@ -141,17 +141,17 @@ export class CcTaskTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTaskTemplateProps) {
-        this._clientToken = config.clientToken;
-        this._constraints.internalValue = config.constraints;
-        this._contactFlowArn = config.contactFlowArn;
-        this._defaults.internalValue = config.defaults;
-        this._description = config.description;
-        this._fields.internalValue = config.fields;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._selfAssignContactFlowArn = config.selfAssignContactFlowArn;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.constraints !== undefined) { this._constraints.internalValue = config.constraints; }
+        if (config.contactFlowArn !== undefined) { this._contactFlowArn = config.contactFlowArn; }
+        if (config.defaults !== undefined) { this._defaults.internalValue = config.defaults; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fields !== undefined) { this._fields.internalValue = config.fields; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.selfAssignContactFlowArn !== undefined) { this._selfAssignContactFlowArn = config.selfAssignContactFlowArn; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

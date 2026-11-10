@@ -98,8 +98,8 @@ export class CcWorkspaceInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkspaceInstanceProps = {}) {
-        this._managedInstance.internalValue = config.managedInstance;
-        this._tags.internalValue = config.tags;
+        if (config.managedInstance !== undefined) { this._managedInstance.internalValue = config.managedInstance; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

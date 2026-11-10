@@ -121,14 +121,14 @@ export class CcContactFlowModule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContactFlowModuleProps) {
-        this._content = config.content;
-        this._description = config.description;
-        this._externalInvocationConfiguration.internalValue = config.externalInvocationConfiguration;
-        this._instanceArn = config.instanceArn;
-        this._name = config.name;
-        this._settings = config.settings;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.externalInvocationConfiguration !== undefined) { this._externalInvocationConfiguration.internalValue = config.externalInvocationConfiguration; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.settings !== undefined) { this._settings = config.settings; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

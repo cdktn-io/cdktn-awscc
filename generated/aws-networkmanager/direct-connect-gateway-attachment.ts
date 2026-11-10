@@ -102,11 +102,11 @@ export class CcDirectConnectGatewayAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectConnectGatewayAttachmentProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._directConnectGatewayArn = config.directConnectGatewayArn;
-        this._edgeLocations = config.edgeLocations;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._tags.internalValue = config.tags;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.directConnectGatewayArn !== undefined) { this._directConnectGatewayArn = config.directConnectGatewayArn; }
+        if (config.edgeLocations !== undefined) { this._edgeLocations = config.edgeLocations; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

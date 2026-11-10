@@ -128,20 +128,20 @@ export class CcTransitGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayProps = {}) {
-        this._amazonSideAsn = config.amazonSideAsn;
-        this._associationDefaultRouteTableId = config.associationDefaultRouteTableId;
-        this._autoAcceptSharedAttachments = config.autoAcceptSharedAttachments;
-        this._defaultRouteTableAssociation = config.defaultRouteTableAssociation;
-        this._defaultRouteTablePropagation = config.defaultRouteTablePropagation;
-        this._description = config.description;
-        this._dnsSupport = config.dnsSupport;
-        this._encryptionSupport = config.encryptionSupport;
-        this._multicastSupport = config.multicastSupport;
-        this._propagationDefaultRouteTableId = config.propagationDefaultRouteTableId;
-        this._securityGroupReferencingSupport = config.securityGroupReferencingSupport;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayCidrBlocks = config.transitGatewayCidrBlocks;
-        this._vpnEcmpSupport = config.vpnEcmpSupport;
+        if (config.amazonSideAsn !== undefined) { this._amazonSideAsn = config.amazonSideAsn; }
+        if (config.associationDefaultRouteTableId !== undefined) { this._associationDefaultRouteTableId = config.associationDefaultRouteTableId; }
+        if (config.autoAcceptSharedAttachments !== undefined) { this._autoAcceptSharedAttachments = config.autoAcceptSharedAttachments; }
+        if (config.defaultRouteTableAssociation !== undefined) { this._defaultRouteTableAssociation = config.defaultRouteTableAssociation; }
+        if (config.defaultRouteTablePropagation !== undefined) { this._defaultRouteTablePropagation = config.defaultRouteTablePropagation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.dnsSupport !== undefined) { this._dnsSupport = config.dnsSupport; }
+        if (config.encryptionSupport !== undefined) { this._encryptionSupport = config.encryptionSupport; }
+        if (config.multicastSupport !== undefined) { this._multicastSupport = config.multicastSupport; }
+        if (config.propagationDefaultRouteTableId !== undefined) { this._propagationDefaultRouteTableId = config.propagationDefaultRouteTableId; }
+        if (config.securityGroupReferencingSupport !== undefined) { this._securityGroupReferencingSupport = config.securityGroupReferencingSupport; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayCidrBlocks !== undefined) { this._transitGatewayCidrBlocks = config.transitGatewayCidrBlocks; }
+        if (config.vpnEcmpSupport !== undefined) { this._vpnEcmpSupport = config.vpnEcmpSupport; }
     }
 
     /** @internal */

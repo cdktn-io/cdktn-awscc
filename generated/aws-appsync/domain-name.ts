@@ -90,10 +90,10 @@ export class CcDomainName extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainNameProps) {
-        this._certificateArn = config.certificateArn;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._tags.internalValue = config.tags;
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

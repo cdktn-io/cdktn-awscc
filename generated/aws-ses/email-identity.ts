@@ -119,13 +119,13 @@ export class CcEmailIdentity extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEmailIdentityProps) {
-        this._configurationSetAttributes.internalValue = config.configurationSetAttributes;
-        this._dkimAttributes.internalValue = config.dkimAttributes;
-        this._dkimSigningAttributes.internalValue = config.dkimSigningAttributes;
-        this._emailIdentity = config.emailIdentity;
-        this._feedbackAttributes.internalValue = config.feedbackAttributes;
-        this._mailFromAttributes.internalValue = config.mailFromAttributes;
-        this._tags.internalValue = config.tags;
+        if (config.configurationSetAttributes !== undefined) { this._configurationSetAttributes.internalValue = config.configurationSetAttributes; }
+        if (config.dkimAttributes !== undefined) { this._dkimAttributes.internalValue = config.dkimAttributes; }
+        if (config.dkimSigningAttributes !== undefined) { this._dkimSigningAttributes.internalValue = config.dkimSigningAttributes; }
+        if (config.emailIdentity !== undefined) { this._emailIdentity = config.emailIdentity; }
+        if (config.feedbackAttributes !== undefined) { this._feedbackAttributes.internalValue = config.feedbackAttributes; }
+        if (config.mailFromAttributes !== undefined) { this._mailFromAttributes.internalValue = config.mailFromAttributes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

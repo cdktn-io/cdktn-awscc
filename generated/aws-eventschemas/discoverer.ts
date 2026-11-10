@@ -96,10 +96,10 @@ export class CcDiscoverer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDiscovererProps) {
-        this._crossAccount = config.crossAccount;
-        this._description = config.description;
-        this._sourceArn = config.sourceArn;
-        this._tags.internalValue = config.tags;
+        if (config.crossAccount !== undefined) { this._crossAccount = config.crossAccount; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.sourceArn !== undefined) { this._sourceArn = config.sourceArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

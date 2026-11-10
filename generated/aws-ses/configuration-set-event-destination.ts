@@ -89,8 +89,8 @@ export class CcConfigurationSetEventDestination extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcConfigurationSetEventDestinationProps) {
-        this._configurationSetName = config.configurationSetName;
-        this._eventDestination.internalValue = config.eventDestination;
+        if (config.configurationSetName !== undefined) { this._configurationSetName = config.configurationSetName; }
+        if (config.eventDestination !== undefined) { this._eventDestination.internalValue = config.eventDestination; }
     }
 
     /** @internal */

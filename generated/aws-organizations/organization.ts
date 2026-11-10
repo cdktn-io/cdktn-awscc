@@ -77,7 +77,7 @@ export class CcOrganization extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOrganizationProps = {}) {
-        this._featureSet = config.featureSet;
+        if (config.featureSet !== undefined) { this._featureSet = config.featureSet; }
     }
 
     /** @internal */

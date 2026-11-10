@@ -109,12 +109,12 @@ export class CcBuild extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBuildProps = {}) {
-        this._name = config.name;
-        this._operatingSystem = config.operatingSystem;
-        this._serverSdkVersion = config.serverSdkVersion;
-        this._storageLocation.internalValue = config.storageLocation;
-        this._tags.internalValue = config.tags;
-        this._version = config.version;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.operatingSystem !== undefined) { this._operatingSystem = config.operatingSystem; }
+        if (config.serverSdkVersion !== undefined) { this._serverSdkVersion = config.serverSdkVersion; }
+        if (config.storageLocation !== undefined) { this._storageLocation.internalValue = config.storageLocation; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.version !== undefined) { this._version = config.version; }
     }
 
     /** @internal */

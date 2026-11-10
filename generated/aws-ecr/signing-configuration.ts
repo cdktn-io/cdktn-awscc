@@ -79,7 +79,7 @@ export class CcSigningConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSigningConfigurationProps) {
-        this._rules.internalValue = config.rules;
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
     }
 
     /** @internal */

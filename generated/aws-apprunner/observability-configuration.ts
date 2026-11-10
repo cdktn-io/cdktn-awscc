@@ -91,9 +91,9 @@ export class CcObservabilityConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcObservabilityConfigurationProps = {}) {
-        this._observabilityConfigurationName = config.observabilityConfigurationName;
-        this._tags.internalValue = config.tags;
-        this._traceConfiguration.internalValue = config.traceConfiguration;
+        if (config.observabilityConfigurationName !== undefined) { this._observabilityConfigurationName = config.observabilityConfigurationName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.traceConfiguration !== undefined) { this._traceConfiguration.internalValue = config.traceConfiguration; }
     }
 
     /** @internal */

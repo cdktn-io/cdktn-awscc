@@ -96,12 +96,12 @@ export class CcServerCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServerCertificateProps = {}) {
-        this._certificateBody = config.certificateBody;
-        this._certificateChain = config.certificateChain;
-        this._path = config.path;
-        this._privateKey = config.privateKey;
-        this._serverCertificateName = config.serverCertificateName;
-        this._tags.internalValue = config.tags;
+        if (config.certificateBody !== undefined) { this._certificateBody = config.certificateBody; }
+        if (config.certificateChain !== undefined) { this._certificateChain = config.certificateChain; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.privateKey !== undefined) { this._privateKey = config.privateKey; }
+        if (config.serverCertificateName !== undefined) { this._serverCertificateName = config.serverCertificateName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

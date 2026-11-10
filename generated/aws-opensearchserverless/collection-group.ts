@@ -107,12 +107,12 @@ export class CcCollectionGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCollectionGroupProps) {
-        this._capacityLimits.internalValue = config.capacityLimits;
-        this._description = config.description;
-        this._generation = config.generation;
-        this._name = config.name;
-        this._standbyReplicas = config.standbyReplicas;
-        this._tags.internalValue = config.tags;
+        if (config.capacityLimits !== undefined) { this._capacityLimits.internalValue = config.capacityLimits; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.generation !== undefined) { this._generation = config.generation; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.standbyReplicas !== undefined) { this._standbyReplicas = config.standbyReplicas; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -136,14 +136,14 @@ export class CcUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProps = {}) {
-        this._groups = config.groups;
-        this._loginProfile.internalValue = config.loginProfile;
-        this._managedPolicyArns = config.managedPolicyArns;
-        this._path = config.path;
-        this._permissionsBoundary = config.permissionsBoundary;
-        this._policies.internalValue = config.policies;
-        this._tags.internalValue = config.tags;
-        this._userName = config.userName;
+        if (config.groups !== undefined) { this._groups = config.groups; }
+        if (config.loginProfile !== undefined) { this._loginProfile.internalValue = config.loginProfile; }
+        if (config.managedPolicyArns !== undefined) { this._managedPolicyArns = config.managedPolicyArns; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.permissionsBoundary !== undefined) { this._permissionsBoundary = config.permissionsBoundary; }
+        if (config.policies !== undefined) { this._policies.internalValue = config.policies; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userName !== undefined) { this._userName = config.userName; }
     }
 
     /** @internal */

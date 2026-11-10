@@ -110,12 +110,12 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps = {}) {
-        this._authParameters.internalValue = config.authParameters;
-        this._authorizationType = config.authorizationType;
-        this._description = config.description;
-        this._invocationConnectivityParameters.internalValue = config.invocationConnectivityParameters;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._name = config.name;
+        if (config.authParameters !== undefined) { this._authParameters.internalValue = config.authParameters; }
+        if (config.authorizationType !== undefined) { this._authorizationType = config.authorizationType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.invocationConnectivityParameters !== undefined) { this._invocationConnectivityParameters.internalValue = config.invocationConnectivityParameters; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

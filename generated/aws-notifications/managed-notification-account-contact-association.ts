@@ -89,9 +89,9 @@ export class CcManagedNotificationAccountContactAssociation extends cdktn.Terraf
 
     /** @internal */
     public _hydrate(config: CcManagedNotificationAccountContactAssociationProps) {
-        this._contactIdentifier = config.contactIdentifier;
-        this._isSensitiveEventsSubscribed = config.isSensitiveEventsSubscribed;
-        this._managedNotificationConfigurationArn = config.managedNotificationConfigurationArn;
+        if (config.contactIdentifier !== undefined) { this._contactIdentifier = config.contactIdentifier; }
+        if (config.isSensitiveEventsSubscribed !== undefined) { this._isSensitiveEventsSubscribed = config.isSensitiveEventsSubscribed; }
+        if (config.managedNotificationConfigurationArn !== undefined) { this._managedNotificationConfigurationArn = config.managedNotificationConfigurationArn; }
     }
 
     /** @internal */

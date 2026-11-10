@@ -114,14 +114,14 @@ export class CcSoftwarePackageVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSoftwarePackageVersionProps) {
-        this._artifact.internalValue = config.artifact;
-        this._attributes = config.attributes;
-        this._description = config.description;
-        this._packageName = config.packageName;
-        this._recipe = config.recipe;
-        this._sbom.internalValue = config.sbom;
-        this._tags.internalValue = config.tags;
-        this._versionName = config.versionName;
+        if (config.artifact !== undefined) { this._artifact.internalValue = config.artifact; }
+        if (config.attributes !== undefined) { this._attributes = config.attributes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.packageName !== undefined) { this._packageName = config.packageName; }
+        if (config.recipe !== undefined) { this._recipe = config.recipe; }
+        if (config.sbom !== undefined) { this._sbom.internalValue = config.sbom; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
     }
 
     /** @internal */

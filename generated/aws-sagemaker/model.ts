@@ -130,14 +130,14 @@ export class CcModel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelProps = {}) {
-        this._containers.internalValue = config.containers;
-        this._enableNetworkIsolation = config.enableNetworkIsolation;
-        this._executionRoleArn = config.executionRoleArn;
-        this._inferenceExecutionConfig.internalValue = config.inferenceExecutionConfig;
-        this._modelName = config.modelName;
-        this._primaryContainer.internalValue = config.primaryContainer;
-        this._tags.internalValue = config.tags;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.containers !== undefined) { this._containers.internalValue = config.containers; }
+        if (config.enableNetworkIsolation !== undefined) { this._enableNetworkIsolation = config.enableNetworkIsolation; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.inferenceExecutionConfig !== undefined) { this._inferenceExecutionConfig.internalValue = config.inferenceExecutionConfig; }
+        if (config.modelName !== undefined) { this._modelName = config.modelName; }
+        if (config.primaryContainer !== undefined) { this._primaryContainer.internalValue = config.primaryContainer; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

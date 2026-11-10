@@ -168,18 +168,18 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointConfigProps) {
-        this._asyncInferenceConfig.internalValue = config.asyncInferenceConfig;
-        this._dataCaptureConfig.internalValue = config.dataCaptureConfig;
-        this._enableNetworkIsolation = config.enableNetworkIsolation;
-        this._endpointConfigName = config.endpointConfigName;
-        this._executionRoleArn = config.executionRoleArn;
-        this._explainerConfig.internalValue = config.explainerConfig;
-        this._kmsKeyId = config.kmsKeyId;
-        this._metricsConfig.internalValue = config.metricsConfig;
-        this._productionVariants.internalValue = config.productionVariants;
-        this._shadowProductionVariants.internalValue = config.shadowProductionVariants;
-        this._tags.internalValue = config.tags;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.asyncInferenceConfig !== undefined) { this._asyncInferenceConfig.internalValue = config.asyncInferenceConfig; }
+        if (config.dataCaptureConfig !== undefined) { this._dataCaptureConfig.internalValue = config.dataCaptureConfig; }
+        if (config.enableNetworkIsolation !== undefined) { this._enableNetworkIsolation = config.enableNetworkIsolation; }
+        if (config.endpointConfigName !== undefined) { this._endpointConfigName = config.endpointConfigName; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.explainerConfig !== undefined) { this._explainerConfig.internalValue = config.explainerConfig; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.metricsConfig !== undefined) { this._metricsConfig.internalValue = config.metricsConfig; }
+        if (config.productionVariants !== undefined) { this._productionVariants.internalValue = config.productionVariants; }
+        if (config.shadowProductionVariants !== undefined) { this._shadowProductionVariants.internalValue = config.shadowProductionVariants; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

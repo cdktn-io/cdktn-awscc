@@ -97,11 +97,11 @@ export class CcCapability extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapabilityProps) {
-        this._configuration.internalValue = config.configuration;
-        this._instructionsDocuments.internalValue = config.instructionsDocuments;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.instructionsDocuments !== undefined) { this._instructionsDocuments.internalValue = config.instructionsDocuments; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

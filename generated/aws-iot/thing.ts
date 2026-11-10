@@ -80,8 +80,8 @@ export class CcThing extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThingProps = {}) {
-        this._attributePayload.internalValue = config.attributePayload;
-        this._thingName = config.thingName;
+        if (config.attributePayload !== undefined) { this._attributePayload.internalValue = config.attributePayload; }
+        if (config.thingName !== undefined) { this._thingName = config.thingName; }
     }
 
     /** @internal */

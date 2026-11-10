@@ -95,10 +95,10 @@ export class CcClientVpnRoute extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClientVpnRouteProps) {
-        this._clientVpnEndpointId = config.clientVpnEndpointId;
-        this._description = config.description;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._targetVpcSubnetId = config.targetVpcSubnetId;
+        if (config.clientVpnEndpointId !== undefined) { this._clientVpnEndpointId = config.clientVpnEndpointId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.targetVpcSubnetId !== undefined) { this._targetVpcSubnetId = config.targetVpcSubnetId; }
     }
 
     /** @internal */

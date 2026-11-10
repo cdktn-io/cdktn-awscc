@@ -110,12 +110,12 @@ export class CcFindingsFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFindingsFilterProps) {
-        this._action = config.action;
-        this._description = config.description;
-        this._findingCriteria.internalValue = config.findingCriteria;
-        this._name = config.name;
-        this._position = config.position;
-        this._tags.internalValue = config.tags;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.findingCriteria !== undefined) { this._findingCriteria.internalValue = config.findingCriteria; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.position !== undefined) { this._position = config.position; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

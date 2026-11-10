@@ -80,8 +80,8 @@ export class CcMailManagerAddonSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerAddonSubscriptionProps) {
-        this._addonName = config.addonName;
-        this._tags.internalValue = config.tags;
+        if (config.addonName !== undefined) { this._addonName = config.addonName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

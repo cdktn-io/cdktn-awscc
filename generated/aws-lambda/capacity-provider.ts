@@ -132,15 +132,15 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityProviderProps) {
-        this._capacityProviderName = config.capacityProviderName;
-        this._capacityProviderScalingConfig.internalValue = config.capacityProviderScalingConfig;
-        this._instanceRequirements.internalValue = config.instanceRequirements;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._permissionsConfig.internalValue = config.permissionsConfig;
-        this._propagateTags.internalValue = config.propagateTags;
-        this._tags.internalValue = config.tags;
-        this._telemetryConfig.internalValue = config.telemetryConfig;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.capacityProviderName !== undefined) { this._capacityProviderName = config.capacityProviderName; }
+        if (config.capacityProviderScalingConfig !== undefined) { this._capacityProviderScalingConfig.internalValue = config.capacityProviderScalingConfig; }
+        if (config.instanceRequirements !== undefined) { this._instanceRequirements.internalValue = config.instanceRequirements; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.permissionsConfig !== undefined) { this._permissionsConfig.internalValue = config.permissionsConfig; }
+        if (config.propagateTags !== undefined) { this._propagateTags.internalValue = config.propagateTags; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.telemetryConfig !== undefined) { this._telemetryConfig.internalValue = config.telemetryConfig; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

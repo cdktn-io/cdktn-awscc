@@ -83,8 +83,8 @@ export class CcNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNamespaceProps) {
-        this._namespace = config.namespace;
-        this._tableBucketArn = config.tableBucketArn;
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.tableBucketArn !== undefined) { this._tableBucketArn = config.tableBucketArn; }
     }
 
     /** @internal */

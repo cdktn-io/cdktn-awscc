@@ -101,11 +101,11 @@ export class CcRuntimeEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuntimeEndpointProps) {
-        this._agentRuntimeId = config.agentRuntimeId;
-        this._agentRuntimeVersion = config.agentRuntimeVersion;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.agentRuntimeId !== undefined) { this._agentRuntimeId = config.agentRuntimeId; }
+        if (config.agentRuntimeVersion !== undefined) { this._agentRuntimeVersion = config.agentRuntimeVersion; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

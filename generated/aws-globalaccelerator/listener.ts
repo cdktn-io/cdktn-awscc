@@ -94,10 +94,10 @@ export class CcListener extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcListenerProps) {
-        this._acceleratorArn = config.acceleratorArn;
-        this._clientAffinity = config.clientAffinity;
-        this._portRanges.internalValue = config.portRanges;
-        this._protocol = config.protocol;
+        if (config.acceleratorArn !== undefined) { this._acceleratorArn = config.acceleratorArn; }
+        if (config.clientAffinity !== undefined) { this._clientAffinity = config.clientAffinity; }
+        if (config.portRanges !== undefined) { this._portRanges.internalValue = config.portRanges; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
     }
 
     /** @internal */

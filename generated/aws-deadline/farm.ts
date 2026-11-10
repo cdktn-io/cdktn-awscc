@@ -94,11 +94,11 @@ export class CcFarm extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFarmProps) {
-        this._costScaleFactor = config.costScaleFactor;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._tags.internalValue = config.tags;
+        if (config.costScaleFactor !== undefined) { this._costScaleFactor = config.costScaleFactor; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

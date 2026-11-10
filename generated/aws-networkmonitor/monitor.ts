@@ -90,9 +90,9 @@ export class CcMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitorProps) {
-        this._aggregationPeriod = config.aggregationPeriod;
-        this._monitorName = config.monitorName;
-        this._tags.internalValue = config.tags;
+        if (config.aggregationPeriod !== undefined) { this._aggregationPeriod = config.aggregationPeriod; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

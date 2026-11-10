@@ -83,9 +83,9 @@ export class CcSubnetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetGroupProps) {
-        this._description = config.description;
-        this._subnetGroupName = config.subnetGroupName;
-        this._subnetIds = config.subnetIds;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.subnetGroupName !== undefined) { this._subnetGroupName = config.subnetGroupName; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
     }
 
     /** @internal */

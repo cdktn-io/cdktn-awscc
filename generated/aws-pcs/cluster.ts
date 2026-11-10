@@ -115,12 +115,12 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._name = config.name;
-        this._networking.internalValue = config.networking;
-        this._scheduler.internalValue = config.scheduler;
-        this._size = config.size;
-        this._slurmConfiguration.internalValue = config.slurmConfiguration;
-        this._tags = config.tags;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networking !== undefined) { this._networking.internalValue = config.networking; }
+        if (config.scheduler !== undefined) { this._scheduler.internalValue = config.scheduler; }
+        if (config.size !== undefined) { this._size = config.size; }
+        if (config.slurmConfiguration !== undefined) { this._slurmConfiguration.internalValue = config.slurmConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

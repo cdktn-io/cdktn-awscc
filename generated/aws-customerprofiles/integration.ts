@@ -131,14 +131,14 @@ export class CcIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntegrationProps) {
-        this._domainName = config.domainName;
-        this._eventTriggerNames = config.eventTriggerNames;
-        this._flowDefinition.internalValue = config.flowDefinition;
-        this._objectTypeName = config.objectTypeName;
-        this._objectTypeNames.internalValue = config.objectTypeNames;
-        this._scope = config.scope;
-        this._tags.internalValue = config.tags;
-        this._uri = config.uri;
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.eventTriggerNames !== undefined) { this._eventTriggerNames = config.eventTriggerNames; }
+        if (config.flowDefinition !== undefined) { this._flowDefinition.internalValue = config.flowDefinition; }
+        if (config.objectTypeName !== undefined) { this._objectTypeName = config.objectTypeName; }
+        if (config.objectTypeNames !== undefined) { this._objectTypeNames.internalValue = config.objectTypeNames; }
+        if (config.scope !== undefined) { this._scope = config.scope; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uri !== undefined) { this._uri = config.uri; }
     }
 
     /** @internal */

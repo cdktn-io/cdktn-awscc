@@ -108,12 +108,12 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFirewallRuleGroupAssociationProps) {
-        this._firewallRuleGroupId = config.firewallRuleGroupId;
-        this._mutationProtection = config.mutationProtection;
-        this._name = config.name;
-        this._priority = config.priority;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.firewallRuleGroupId !== undefined) { this._firewallRuleGroupId = config.firewallRuleGroupId; }
+        if (config.mutationProtection !== undefined) { this._mutationProtection = config.mutationProtection; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

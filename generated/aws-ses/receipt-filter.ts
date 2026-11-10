@@ -79,7 +79,7 @@ export class CcReceiptFilter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReceiptFilterProps) {
-        this._filter.internalValue = config.filter;
+        if (config.filter !== undefined) { this._filter.internalValue = config.filter; }
     }
 
     /** @internal */

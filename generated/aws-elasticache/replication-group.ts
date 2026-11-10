@@ -319,46 +319,46 @@ export class CcReplicationGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicationGroupProps) {
-        this._atRestEncryptionEnabled = config.atRestEncryptionEnabled;
-        this._authToken = config.authToken;
-        this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
-        this._automaticFailoverEnabled = config.automaticFailoverEnabled;
-        this._cacheNodeType = config.cacheNodeType;
-        this._cacheParameterGroupName = config.cacheParameterGroupName;
-        this._cacheSecurityGroupNames = config.cacheSecurityGroupNames;
-        this._cacheSubnetGroupName = config.cacheSubnetGroupName;
-        this._clusterMode = config.clusterMode;
-        this._dataTieringEnabled = config.dataTieringEnabled;
-        this._durability = config.durability;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._globalReplicationGroupId = config.globalReplicationGroupId;
-        this._ipDiscovery = config.ipDiscovery;
-        this._kmsKeyId = config.kmsKeyId;
-        this._logDeliveryConfigurations.internalValue = config.logDeliveryConfigurations;
-        this._multiAzEnabled = config.multiAzEnabled;
-        this._networkType = config.networkType;
-        this._nodeGroupConfiguration.internalValue = config.nodeGroupConfiguration;
-        this._notificationTopicArn = config.notificationTopicArn;
-        this._numCacheClusters = config.numCacheClusters;
-        this._numNodeGroups = config.numNodeGroups;
-        this._port = config.port;
-        this._preferredCacheClusterAZs = config.preferredCacheClusterAZs;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._primaryClusterId = config.primaryClusterId;
-        this._replicasPerNodeGroup = config.replicasPerNodeGroup;
-        this._replicationGroupDescription = config.replicationGroupDescription;
-        this._replicationGroupId = config.replicationGroupId;
-        this._securityGroupIds = config.securityGroupIds;
-        this._snapshotArns = config.snapshotArns;
-        this._snapshotName = config.snapshotName;
-        this._snapshotRetentionLimit = config.snapshotRetentionLimit;
-        this._snapshotWindow = config.snapshotWindow;
-        this._snapshottingClusterId = config.snapshottingClusterId;
-        this._tags.internalValue = config.tags;
-        this._transitEncryptionEnabled = config.transitEncryptionEnabled;
-        this._transitEncryptionMode = config.transitEncryptionMode;
-        this._userGroupIds = config.userGroupIds;
+        if (config.atRestEncryptionEnabled !== undefined) { this._atRestEncryptionEnabled = config.atRestEncryptionEnabled; }
+        if (config.authToken !== undefined) { this._authToken = config.authToken; }
+        if (config.autoMinorVersionUpgrade !== undefined) { this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade; }
+        if (config.automaticFailoverEnabled !== undefined) { this._automaticFailoverEnabled = config.automaticFailoverEnabled; }
+        if (config.cacheNodeType !== undefined) { this._cacheNodeType = config.cacheNodeType; }
+        if (config.cacheParameterGroupName !== undefined) { this._cacheParameterGroupName = config.cacheParameterGroupName; }
+        if (config.cacheSecurityGroupNames !== undefined) { this._cacheSecurityGroupNames = config.cacheSecurityGroupNames; }
+        if (config.cacheSubnetGroupName !== undefined) { this._cacheSubnetGroupName = config.cacheSubnetGroupName; }
+        if (config.clusterMode !== undefined) { this._clusterMode = config.clusterMode; }
+        if (config.dataTieringEnabled !== undefined) { this._dataTieringEnabled = config.dataTieringEnabled; }
+        if (config.durability !== undefined) { this._durability = config.durability; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.globalReplicationGroupId !== undefined) { this._globalReplicationGroupId = config.globalReplicationGroupId; }
+        if (config.ipDiscovery !== undefined) { this._ipDiscovery = config.ipDiscovery; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.logDeliveryConfigurations !== undefined) { this._logDeliveryConfigurations.internalValue = config.logDeliveryConfigurations; }
+        if (config.multiAzEnabled !== undefined) { this._multiAzEnabled = config.multiAzEnabled; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.nodeGroupConfiguration !== undefined) { this._nodeGroupConfiguration.internalValue = config.nodeGroupConfiguration; }
+        if (config.notificationTopicArn !== undefined) { this._notificationTopicArn = config.notificationTopicArn; }
+        if (config.numCacheClusters !== undefined) { this._numCacheClusters = config.numCacheClusters; }
+        if (config.numNodeGroups !== undefined) { this._numNodeGroups = config.numNodeGroups; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.preferredCacheClusterAZs !== undefined) { this._preferredCacheClusterAZs = config.preferredCacheClusterAZs; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.primaryClusterId !== undefined) { this._primaryClusterId = config.primaryClusterId; }
+        if (config.replicasPerNodeGroup !== undefined) { this._replicasPerNodeGroup = config.replicasPerNodeGroup; }
+        if (config.replicationGroupDescription !== undefined) { this._replicationGroupDescription = config.replicationGroupDescription; }
+        if (config.replicationGroupId !== undefined) { this._replicationGroupId = config.replicationGroupId; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.snapshotArns !== undefined) { this._snapshotArns = config.snapshotArns; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.snapshotRetentionLimit !== undefined) { this._snapshotRetentionLimit = config.snapshotRetentionLimit; }
+        if (config.snapshotWindow !== undefined) { this._snapshotWindow = config.snapshotWindow; }
+        if (config.snapshottingClusterId !== undefined) { this._snapshottingClusterId = config.snapshottingClusterId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitEncryptionEnabled !== undefined) { this._transitEncryptionEnabled = config.transitEncryptionEnabled; }
+        if (config.transitEncryptionMode !== undefined) { this._transitEncryptionMode = config.transitEncryptionMode; }
+        if (config.userGroupIds !== undefined) { this._userGroupIds = config.userGroupIds; }
     }
 
     /** @internal */

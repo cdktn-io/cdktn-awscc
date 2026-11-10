@@ -107,12 +107,12 @@ export class CcPackageVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPackageVersionProps) {
-        this._markLatest = config.markLatest;
-        this._ownerAccount = config.ownerAccount;
-        this._packageId = config.packageId;
-        this._packageVersion = config.packageVersion;
-        this._patchVersion = config.patchVersion;
-        this._updatedLatestPatchVersion = config.updatedLatestPatchVersion;
+        if (config.markLatest !== undefined) { this._markLatest = config.markLatest; }
+        if (config.ownerAccount !== undefined) { this._ownerAccount = config.ownerAccount; }
+        if (config.packageId !== undefined) { this._packageId = config.packageId; }
+        if (config.packageVersion !== undefined) { this._packageVersion = config.packageVersion; }
+        if (config.patchVersion !== undefined) { this._patchVersion = config.patchVersion; }
+        if (config.updatedLatestPatchVersion !== undefined) { this._updatedLatestPatchVersion = config.updatedLatestPatchVersion; }
     }
 
     /** @internal */

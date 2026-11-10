@@ -87,8 +87,8 @@ export class CcBackupPlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBackupPlanProps) {
-        this._backupPlan.internalValue = config.backupPlan;
-        this._backupPlanTags = config.backupPlanTags;
+        if (config.backupPlan !== undefined) { this._backupPlan.internalValue = config.backupPlan; }
+        if (config.backupPlanTags !== undefined) { this._backupPlanTags = config.backupPlanTags; }
     }
 
     /** @internal */

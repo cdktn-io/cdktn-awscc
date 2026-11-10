@@ -104,13 +104,13 @@ export class CcVehicle extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVehicleProps) {
-        this._associationBehavior = config.associationBehavior;
-        this._attributes = config.attributes;
-        this._decoderManifestArn = config.decoderManifestArn;
-        this._modelManifestArn = config.modelManifestArn;
-        this._name = config.name;
-        this._stateTemplates.internalValue = config.stateTemplates;
-        this._tags.internalValue = config.tags;
+        if (config.associationBehavior !== undefined) { this._associationBehavior = config.associationBehavior; }
+        if (config.attributes !== undefined) { this._attributes = config.attributes; }
+        if (config.decoderManifestArn !== undefined) { this._decoderManifestArn = config.decoderManifestArn; }
+        if (config.modelManifestArn !== undefined) { this._modelManifestArn = config.modelManifestArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.stateTemplates !== undefined) { this._stateTemplates.internalValue = config.stateTemplates; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

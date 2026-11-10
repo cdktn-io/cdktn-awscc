@@ -141,19 +141,19 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOtaUpdateProps) {
-        this._additionalParameters = config.additionalParameters;
-        this._awsJobAbortConfig.internalValue = config.awsJobAbortConfig;
-        this._awsJobExecutionsRolloutConfig.internalValue = config.awsJobExecutionsRolloutConfig;
-        this._awsJobPresignedUrlConfig.internalValue = config.awsJobPresignedUrlConfig;
-        this._awsJobTimeoutConfig.internalValue = config.awsJobTimeoutConfig;
-        this._description = config.description;
-        this._files.internalValue = config.files;
-        this._otaUpdateId = config.otaUpdateId;
-        this._protocols = config.protocols;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._targetSelection = config.targetSelection;
-        this._targets = config.targets;
+        if (config.additionalParameters !== undefined) { this._additionalParameters = config.additionalParameters; }
+        if (config.awsJobAbortConfig !== undefined) { this._awsJobAbortConfig.internalValue = config.awsJobAbortConfig; }
+        if (config.awsJobExecutionsRolloutConfig !== undefined) { this._awsJobExecutionsRolloutConfig.internalValue = config.awsJobExecutionsRolloutConfig; }
+        if (config.awsJobPresignedUrlConfig !== undefined) { this._awsJobPresignedUrlConfig.internalValue = config.awsJobPresignedUrlConfig; }
+        if (config.awsJobTimeoutConfig !== undefined) { this._awsJobTimeoutConfig.internalValue = config.awsJobTimeoutConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.files !== undefined) { this._files.internalValue = config.files; }
+        if (config.otaUpdateId !== undefined) { this._otaUpdateId = config.otaUpdateId; }
+        if (config.protocols !== undefined) { this._protocols = config.protocols; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetSelection !== undefined) { this._targetSelection = config.targetSelection; }
+        if (config.targets !== undefined) { this._targets = config.targets; }
     }
 
     /** @internal */

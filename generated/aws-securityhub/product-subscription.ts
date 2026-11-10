@@ -77,7 +77,7 @@ export class CcProductSubscription extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProductSubscriptionProps) {
-        this._productArn = config.productArn;
+        if (config.productArn !== undefined) { this._productArn = config.productArn; }
     }
 
     /** @internal */

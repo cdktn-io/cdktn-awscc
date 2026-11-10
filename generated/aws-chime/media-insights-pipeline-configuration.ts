@@ -111,11 +111,11 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
 
     /** @internal */
     public _hydrate(config: CcMediaInsightsPipelineConfigurationProps) {
-        this._elements.internalValue = config.elements;
-        this._mediaInsightsPipelineConfigurationName = config.mediaInsightsPipelineConfigurationName;
-        this._realTimeAlertConfiguration.internalValue = config.realTimeAlertConfiguration;
-        this._resourceAccessRoleArn = config.resourceAccessRoleArn;
-        this._tags.internalValue = config.tags;
+        if (config.elements !== undefined) { this._elements.internalValue = config.elements; }
+        if (config.mediaInsightsPipelineConfigurationName !== undefined) { this._mediaInsightsPipelineConfigurationName = config.mediaInsightsPipelineConfigurationName; }
+        if (config.realTimeAlertConfiguration !== undefined) { this._realTimeAlertConfiguration.internalValue = config.realTimeAlertConfiguration; }
+        if (config.resourceAccessRoleArn !== undefined) { this._resourceAccessRoleArn = config.resourceAccessRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

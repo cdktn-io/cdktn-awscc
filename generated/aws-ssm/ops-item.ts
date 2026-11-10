@@ -114,13 +114,13 @@ export class CcOpsItem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOpsItemProps) {
-        this._category = config.category;
-        this._description = config.description;
-        this._priority = config.priority;
-        this._severity = config.severity;
-        this._source = config.source;
-        this._tags.internalValue = config.tags;
-        this._title = config.title;
+        if (config.category !== undefined) { this._category = config.category; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.severity !== undefined) { this._severity = config.severity; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.title !== undefined) { this._title = config.title; }
     }
 
     /** @internal */

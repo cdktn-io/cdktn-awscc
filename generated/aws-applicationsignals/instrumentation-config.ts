@@ -137,16 +137,16 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstrumentationConfigProps) {
-        this._attributeFilters = config.attributeFilters;
-        this._captureConfiguration.internalValue = config.captureConfiguration;
-        this._description = config.description;
-        this._environment = config.environment;
-        this._expiresAt = config.expiresAt;
-        this._instrumentationType = config.instrumentationType;
-        this._location.internalValue = config.location;
-        this._service = config.service;
-        this._signalType = config.signalType;
-        this._tags.internalValue = config.tags;
+        if (config.attributeFilters !== undefined) { this._attributeFilters = config.attributeFilters; }
+        if (config.captureConfiguration !== undefined) { this._captureConfiguration.internalValue = config.captureConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.environment !== undefined) { this._environment = config.environment; }
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.instrumentationType !== undefined) { this._instrumentationType = config.instrumentationType; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.service !== undefined) { this._service = config.service; }
+        if (config.signalType !== undefined) { this._signalType = config.signalType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

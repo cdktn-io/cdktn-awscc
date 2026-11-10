@@ -109,12 +109,12 @@ export class CcThesaurus extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThesaurusProps) {
-        this._description = config.description;
-        this._indexId = config.indexId;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._sourceS3Path.internalValue = config.sourceS3Path;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.indexId !== undefined) { this._indexId = config.indexId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.sourceS3Path !== undefined) { this._sourceS3Path.internalValue = config.sourceS3Path; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

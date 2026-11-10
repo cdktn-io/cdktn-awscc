@@ -110,9 +110,9 @@ export class CcMailManagerRuleSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMailManagerRuleSetProps) {
-        this._ruleSetName = config.ruleSetName;
-        this._rules.internalValue = config.rules;
-        this._tags.internalValue = config.tags;
+        if (config.ruleSetName !== undefined) { this._ruleSetName = config.ruleSetName; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -79,8 +79,8 @@ export class CcFileSystemPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFileSystemPolicyProps) {
-        this._fileSystemId = config.fileSystemId;
-        this._policy = config.policy;
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
     }
 
     /** @internal */

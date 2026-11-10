@@ -109,12 +109,12 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._applicationId = config.applicationId;
-        this._deletionProtectionCheck = config.deletionProtectionCheck;
-        this._description = config.description;
-        this._monitors.internalValue = config.monitors;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.deletionProtectionCheck !== undefined) { this._deletionProtectionCheck = config.deletionProtectionCheck; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.monitors !== undefined) { this._monitors.internalValue = config.monitors; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

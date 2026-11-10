@@ -104,11 +104,11 @@ export class CcLocationNFS extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationNFSProps) {
-        this._mountOptions.internalValue = config.mountOptions;
-        this._onPremConfig.internalValue = config.onPremConfig;
-        this._serverHostname = config.serverHostname;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.mountOptions !== undefined) { this._mountOptions.internalValue = config.mountOptions; }
+        if (config.onPremConfig !== undefined) { this._onPremConfig.internalValue = config.onPremConfig; }
+        if (config.serverHostname !== undefined) { this._serverHostname = config.serverHostname; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -120,14 +120,14 @@ export class CcEnvironmentProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProfileProps) {
-        this._awsAccountId = config.awsAccountId;
-        this._awsAccountRegion = config.awsAccountRegion;
-        this._description = config.description;
-        this._domainIdentifier = config.domainIdentifier;
-        this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier;
-        this._name = config.name;
-        this._projectIdentifier = config.projectIdentifier;
-        this._userParameters.internalValue = config.userParameters;
+        if (config.awsAccountId !== undefined) { this._awsAccountId = config.awsAccountId; }
+        if (config.awsAccountRegion !== undefined) { this._awsAccountRegion = config.awsAccountRegion; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.environmentBlueprintIdentifier !== undefined) { this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.projectIdentifier !== undefined) { this._projectIdentifier = config.projectIdentifier; }
+        if (config.userParameters !== undefined) { this._userParameters.internalValue = config.userParameters; }
     }
 
     /** @internal */

@@ -152,19 +152,19 @@ export class CcPartnerApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPartnerAppProps) {
-        this._appVersion = config.appVersion;
-        this._applicationConfig.internalValue = config.applicationConfig;
-        this._authType = config.authType;
-        this._clientToken = config.clientToken;
-        this._enableAutoMinorVersionUpgrade = config.enableAutoMinorVersionUpgrade;
-        this._enableIamSessionBasedIdentity = config.enableIamSessionBasedIdentity;
-        this._executionRoleArn = config.executionRoleArn;
-        this._kmsKeyId = config.kmsKeyId;
-        this._maintenanceConfig.internalValue = config.maintenanceConfig;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._tier = config.tier;
-        this._type = config.type;
+        if (config.appVersion !== undefined) { this._appVersion = config.appVersion; }
+        if (config.applicationConfig !== undefined) { this._applicationConfig.internalValue = config.applicationConfig; }
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.enableAutoMinorVersionUpgrade !== undefined) { this._enableAutoMinorVersionUpgrade = config.enableAutoMinorVersionUpgrade; }
+        if (config.enableIamSessionBasedIdentity !== undefined) { this._enableIamSessionBasedIdentity = config.enableIamSessionBasedIdentity; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.maintenanceConfig !== undefined) { this._maintenanceConfig.internalValue = config.maintenanceConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tier !== undefined) { this._tier = config.tier; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

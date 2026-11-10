@@ -114,13 +114,13 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMicrosoftADProps) {
-        this._createAlias = config.createAlias;
-        this._edition = config.edition;
-        this._enableSso = config.enableSso;
-        this._name = config.name;
-        this._password = config.password;
-        this._shortName = config.shortName;
-        this._vpcSettings.internalValue = config.vpcSettings;
+        if (config.createAlias !== undefined) { this._createAlias = config.createAlias; }
+        if (config.edition !== undefined) { this._edition = config.edition; }
+        if (config.enableSso !== undefined) { this._enableSso = config.enableSso; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.shortName !== undefined) { this._shortName = config.shortName; }
+        if (config.vpcSettings !== undefined) { this._vpcSettings.internalValue = config.vpcSettings; }
     }
 
     /** @internal */

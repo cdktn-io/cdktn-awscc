@@ -84,8 +84,8 @@ export class CcSuiteDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSuiteDefinitionProps) {
-        this._suiteDefinitionConfiguration.internalValue = config.suiteDefinitionConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.suiteDefinitionConfiguration !== undefined) { this._suiteDefinitionConfiguration.internalValue = config.suiteDefinitionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

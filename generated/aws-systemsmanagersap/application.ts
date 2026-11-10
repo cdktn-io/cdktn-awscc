@@ -116,15 +116,15 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._applicationId = config.applicationId;
-        this._applicationType = config.applicationType;
-        this._componentsInfo.internalValue = config.componentsInfo;
-        this._credentials.internalValue = config.credentials;
-        this._databaseArn = config.databaseArn;
-        this._instances = config.instances;
-        this._sapInstanceNumber = config.sapInstanceNumber;
-        this._sid = config.sid;
-        this._tags.internalValue = config.tags;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.applicationType !== undefined) { this._applicationType = config.applicationType; }
+        if (config.componentsInfo !== undefined) { this._componentsInfo.internalValue = config.componentsInfo; }
+        if (config.credentials !== undefined) { this._credentials.internalValue = config.credentials; }
+        if (config.databaseArn !== undefined) { this._databaseArn = config.databaseArn; }
+        if (config.instances !== undefined) { this._instances = config.instances; }
+        if (config.sapInstanceNumber !== undefined) { this._sapInstanceNumber = config.sapInstanceNumber; }
+        if (config.sid !== undefined) { this._sid = config.sid; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

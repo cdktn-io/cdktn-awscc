@@ -145,12 +145,12 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKnowledgeBaseProps) {
-        this._description = config.description;
-        this._knowledgeBaseConfiguration.internalValue = config.knowledgeBaseConfiguration;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._storageConfiguration.internalValue = config.storageConfiguration;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.knowledgeBaseConfiguration !== undefined) { this._knowledgeBaseConfiguration.internalValue = config.knowledgeBaseConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.storageConfiguration !== undefined) { this._storageConfiguration.internalValue = config.storageConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

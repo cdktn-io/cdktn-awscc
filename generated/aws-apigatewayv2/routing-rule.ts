@@ -101,10 +101,10 @@ export class CcRoutingRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRoutingRuleProps) {
-        this._actions.internalValue = config.actions;
-        this._conditions.internalValue = config.conditions;
-        this._domainNameArn = config.domainNameArn;
-        this._priority = config.priority;
+        if (config.actions !== undefined) { this._actions.internalValue = config.actions; }
+        if (config.conditions !== undefined) { this._conditions.internalValue = config.conditions; }
+        if (config.domainNameArn !== undefined) { this._domainNameArn = config.domainNameArn; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
     }
 
     /** @internal */

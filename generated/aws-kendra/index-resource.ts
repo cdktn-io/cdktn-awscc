@@ -137,16 +137,16 @@ export class CcIndex extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIndexProps) {
-        this._capacityUnits.internalValue = config.capacityUnits;
-        this._description = config.description;
-        this._documentMetadataConfigurations.internalValue = config.documentMetadataConfigurations;
-        this._edition = config.edition;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration;
-        this._tags.internalValue = config.tags;
-        this._userContextPolicy = config.userContextPolicy;
-        this._userTokenConfigurations.internalValue = config.userTokenConfigurations;
+        if (config.capacityUnits !== undefined) { this._capacityUnits.internalValue = config.capacityUnits; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.documentMetadataConfigurations !== undefined) { this._documentMetadataConfigurations.internalValue = config.documentMetadataConfigurations; }
+        if (config.edition !== undefined) { this._edition = config.edition; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.serverSideEncryptionConfiguration !== undefined) { this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userContextPolicy !== undefined) { this._userContextPolicy = config.userContextPolicy; }
+        if (config.userTokenConfigurations !== undefined) { this._userTokenConfigurations.internalValue = config.userTokenConfigurations; }
     }
 
     /** @internal */

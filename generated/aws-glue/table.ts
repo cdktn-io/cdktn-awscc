@@ -121,11 +121,11 @@ export class CcTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableProps) {
-        this._catalogId = config.catalogId;
-        this._databaseName = config.databaseName;
-        this._name = config.name;
-        this._openTableFormatInput.internalValue = config.openTableFormatInput;
-        this._tableInput.internalValue = config.tableInput;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.openTableFormatInput !== undefined) { this._openTableFormatInput.internalValue = config.openTableFormatInput; }
+        if (config.tableInput !== undefined) { this._tableInput.internalValue = config.tableInput; }
     }
 
     /** @internal */

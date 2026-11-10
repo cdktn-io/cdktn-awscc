@@ -104,11 +104,11 @@ export class CcReportPlan extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReportPlanProps) {
-        this._reportDeliveryChannel.internalValue = config.reportDeliveryChannel;
-        this._reportPlanDescription = config.reportPlanDescription;
-        this._reportPlanName = config.reportPlanName;
-        this._reportPlanTags.internalValue = config.reportPlanTags;
-        this._reportSetting.internalValue = config.reportSetting;
+        if (config.reportDeliveryChannel !== undefined) { this._reportDeliveryChannel.internalValue = config.reportDeliveryChannel; }
+        if (config.reportPlanDescription !== undefined) { this._reportPlanDescription = config.reportPlanDescription; }
+        if (config.reportPlanName !== undefined) { this._reportPlanName = config.reportPlanName; }
+        if (config.reportPlanTags !== undefined) { this._reportPlanTags.internalValue = config.reportPlanTags; }
+        if (config.reportSetting !== undefined) { this._reportSetting.internalValue = config.reportSetting; }
     }
 
     /** @internal */

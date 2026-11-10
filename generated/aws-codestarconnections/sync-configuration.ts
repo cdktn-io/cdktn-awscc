@@ -119,14 +119,14 @@ export class CcSyncConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSyncConfigurationProps) {
-        this._branch = config.branch;
-        this._configFile = config.configFile;
-        this._publishDeploymentStatus = config.publishDeploymentStatus;
-        this._repositoryLinkId = config.repositoryLinkId;
-        this._resourceName = config.resourceName;
-        this._roleArn = config.roleArn;
-        this._syncType = config.syncType;
-        this._triggerResourceUpdateOn = config.triggerResourceUpdateOn;
+        if (config.branch !== undefined) { this._branch = config.branch; }
+        if (config.configFile !== undefined) { this._configFile = config.configFile; }
+        if (config.publishDeploymentStatus !== undefined) { this._publishDeploymentStatus = config.publishDeploymentStatus; }
+        if (config.repositoryLinkId !== undefined) { this._repositoryLinkId = config.repositoryLinkId; }
+        if (config.resourceName !== undefined) { this._resourceName = config.resourceName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.syncType !== undefined) { this._syncType = config.syncType; }
+        if (config.triggerResourceUpdateOn !== undefined) { this._triggerResourceUpdateOn = config.triggerResourceUpdateOn; }
     }
 
     /** @internal */

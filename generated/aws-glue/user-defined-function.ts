@@ -114,13 +114,13 @@ export class CcUserDefinedFunction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserDefinedFunctionProps) {
-        this._className = config.className;
-        this._databaseName = config.databaseName;
-        this._functionName = config.functionName;
-        this._functionType = config.functionType;
-        this._ownerName = config.ownerName;
-        this._ownerType = config.ownerType;
-        this._resourceUris.internalValue = config.resourceUris;
+        if (config.className !== undefined) { this._className = config.className; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.functionType !== undefined) { this._functionType = config.functionType; }
+        if (config.ownerName !== undefined) { this._ownerName = config.ownerName; }
+        if (config.ownerType !== undefined) { this._ownerType = config.ownerType; }
+        if (config.resourceUris !== undefined) { this._resourceUris.internalValue = config.resourceUris; }
     }
 
     /** @internal */

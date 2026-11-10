@@ -99,10 +99,10 @@ export class CcBridgeSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBridgeSourceProps) {
-        this._bridgeArn = config.bridgeArn;
-        this._flowSource.internalValue = config.flowSource;
-        this._name = config.name;
-        this._networkSource.internalValue = config.networkSource;
+        if (config.bridgeArn !== undefined) { this._bridgeArn = config.bridgeArn; }
+        if (config.flowSource !== undefined) { this._flowSource.internalValue = config.flowSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkSource !== undefined) { this._networkSource.internalValue = config.networkSource; }
     }
 
     /** @internal */

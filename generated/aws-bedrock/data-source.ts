@@ -161,13 +161,13 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._dataDeletionPolicy = config.dataDeletionPolicy;
-        this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
-        this._description = config.description;
-        this._knowledgeBaseId = config.knowledgeBaseId;
-        this._name = config.name;
-        this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration;
-        this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration;
+        if (config.dataDeletionPolicy !== undefined) { this._dataDeletionPolicy = config.dataDeletionPolicy; }
+        if (config.dataSourceConfiguration !== undefined) { this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.knowledgeBaseId !== undefined) { this._knowledgeBaseId = config.knowledgeBaseId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serverSideEncryptionConfiguration !== undefined) { this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration; }
+        if (config.vectorIngestionConfiguration !== undefined) { this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration; }
     }
 
     /** @internal */

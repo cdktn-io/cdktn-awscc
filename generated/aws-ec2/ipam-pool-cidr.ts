@@ -89,9 +89,9 @@ export class CcIPAMPoolCidr extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMPoolCidrProps) {
-        this._cidr = config.cidr;
-        this._ipamPoolId = config.ipamPoolId;
-        this._netmaskLength = config.netmaskLength;
+        if (config.cidr !== undefined) { this._cidr = config.cidr; }
+        if (config.ipamPoolId !== undefined) { this._ipamPoolId = config.ipamPoolId; }
+        if (config.netmaskLength !== undefined) { this._netmaskLength = config.netmaskLength; }
     }
 
     /** @internal */

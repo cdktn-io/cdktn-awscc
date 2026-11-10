@@ -97,10 +97,10 @@ export class CcSecurityControl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityControlProps) {
-        this._lastUpdateReason = config.lastUpdateReason;
-        this._parameters.internalValue = config.parameters;
-        this._securityControlArn = config.securityControlArn;
-        this._securityControlId = config.securityControlId;
+        if (config.lastUpdateReason !== undefined) { this._lastUpdateReason = config.lastUpdateReason; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.securityControlArn !== undefined) { this._securityControlArn = config.securityControlArn; }
+        if (config.securityControlId !== undefined) { this._securityControlId = config.securityControlId; }
     }
 
     /** @internal */

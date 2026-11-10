@@ -87,8 +87,8 @@ export class CcSecurityConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityConfigurationProps) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._name = config.name;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

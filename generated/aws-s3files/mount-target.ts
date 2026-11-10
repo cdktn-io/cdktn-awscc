@@ -95,12 +95,12 @@ export class CcMountTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMountTargetProps) {
-        this._fileSystemId = config.fileSystemId;
-        this._ipAddressType = config.ipAddressType;
-        this._ipv4Address = config.ipv4Address;
-        this._ipv6Address = config.ipv6Address;
-        this._securityGroups = config.securityGroups;
-        this._subnetId = config.subnetId;
+        if (config.fileSystemId !== undefined) { this._fileSystemId = config.fileSystemId; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipv4Address !== undefined) { this._ipv4Address = config.ipv4Address; }
+        if (config.ipv6Address !== undefined) { this._ipv6Address = config.ipv6Address; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
     }
 
     /** @internal */

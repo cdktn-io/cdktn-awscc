@@ -109,12 +109,12 @@ export class CcDatastore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatastoreProps = {}) {
-        this._datastoreName = config.datastoreName;
-        this._datastorePartitions.internalValue = config.datastorePartitions;
-        this._datastoreStorage.internalValue = config.datastoreStorage;
-        this._fileFormatConfiguration.internalValue = config.fileFormatConfiguration;
-        this._retentionPeriod.internalValue = config.retentionPeriod;
-        this._tags.internalValue = config.tags;
+        if (config.datastoreName !== undefined) { this._datastoreName = config.datastoreName; }
+        if (config.datastorePartitions !== undefined) { this._datastorePartitions.internalValue = config.datastorePartitions; }
+        if (config.datastoreStorage !== undefined) { this._datastoreStorage.internalValue = config.datastoreStorage; }
+        if (config.fileFormatConfiguration !== undefined) { this._fileFormatConfiguration.internalValue = config.fileFormatConfiguration; }
+        if (config.retentionPeriod !== undefined) { this._retentionPeriod.internalValue = config.retentionPeriod; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

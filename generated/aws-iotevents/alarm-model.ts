@@ -147,15 +147,15 @@ export class CcAlarmModel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAlarmModelProps) {
-        this._alarmCapabilities.internalValue = config.alarmCapabilities;
-        this._alarmEventActions.internalValue = config.alarmEventActions;
-        this._alarmModelDescription = config.alarmModelDescription;
-        this._alarmModelName = config.alarmModelName;
-        this._alarmRule.internalValue = config.alarmRule;
-        this._key = config.key;
-        this._roleArn = config.roleArn;
-        this._severity = config.severity;
-        this._tags.internalValue = config.tags;
+        if (config.alarmCapabilities !== undefined) { this._alarmCapabilities.internalValue = config.alarmCapabilities; }
+        if (config.alarmEventActions !== undefined) { this._alarmEventActions.internalValue = config.alarmEventActions; }
+        if (config.alarmModelDescription !== undefined) { this._alarmModelDescription = config.alarmModelDescription; }
+        if (config.alarmModelName !== undefined) { this._alarmModelName = config.alarmModelName; }
+        if (config.alarmRule !== undefined) { this._alarmRule.internalValue = config.alarmRule; }
+        if (config.key !== undefined) { this._key = config.key; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.severity !== undefined) { this._severity = config.severity; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

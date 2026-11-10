@@ -1041,89 +1041,89 @@ export class CcDBInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBInstanceProps = {}) {
-        this._additionalStorageVolumes.internalValue = config.additionalStorageVolumes;
-        this._allocatedStorage = config.allocatedStorage;
-        this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade;
-        this._applyImmediately = config.applyImmediately;
-        this._associatedRoles.internalValue = config.associatedRoles;
-        this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
-        this._automaticBackupReplicationKmsKeyId = config.automaticBackupReplicationKmsKeyId;
-        this._automaticBackupReplicationRegion = config.automaticBackupReplicationRegion;
-        this._automaticBackupReplicationRetentionPeriod = config.automaticBackupReplicationRetentionPeriod;
-        this._availabilityZone = config.availabilityZone;
-        this._backupRetentionPeriod = config.backupRetentionPeriod;
-        this._backupTarget = config.backupTarget;
-        this._caCertificateIdentifier = config.caCertificateIdentifier;
-        this._certificateRotationRestart = config.certificateRotationRestart;
-        this._characterSetName = config.characterSetName;
-        this._copyTagsToSnapshot = config.copyTagsToSnapshot;
-        this._customIamInstanceProfile = config.customIamInstanceProfile;
-        this._databaseInsightsMode = config.databaseInsightsMode;
-        this._dbClusterIdentifier = config.dbClusterIdentifier;
-        this._dbClusterSnapshotIdentifier = config.dbClusterSnapshotIdentifier;
-        this._dbInstanceClass = config.dbInstanceClass;
-        this._dbInstanceIdentifier = config.dbInstanceIdentifier;
-        this._dbName = config.dbName;
-        this._dbParameterGroupName = config.dbParameterGroupName;
-        this._dbSecurityGroups = config.dbSecurityGroups;
-        this._dbSnapshotIdentifier = config.dbSnapshotIdentifier;
-        this._dbSubnetGroupName = config.dbSubnetGroupName;
-        this._dbSystemId = config.dbSystemId;
-        this._dedicatedLogVolume = config.dedicatedLogVolume;
-        this._deleteAutomatedBackups = config.deleteAutomatedBackups;
-        this._deletionProtection = config.deletionProtection;
-        this._domain = config.domain;
-        this._domainAuthSecretArn = config.domainAuthSecretArn;
-        this._domainDnsIps = config.domainDnsIps;
-        this._domainFqdn = config.domainFqdn;
-        this._domainIamRoleName = config.domainIamRoleName;
-        this._domainOu = config.domainOu;
-        this._enableCloudwatchLogsExports = config.enableCloudwatchLogsExports;
-        this._enableIamDatabaseAuthentication = config.enableIamDatabaseAuthentication;
-        this._enablePerformanceInsights = config.enablePerformanceInsights;
-        this._engine = config.engine;
-        this._engineLifecycleSupport = config.engineLifecycleSupport;
-        this._engineVersion = config.engineVersion;
-        this._iops = config.iops;
-        this._kmsKeyId = config.kmsKeyId;
-        this._licenseModel = config.licenseModel;
-        this._manageMasterUserPassword = config.manageMasterUserPassword;
-        this._masterUserAuthenticationType = config.masterUserAuthenticationType;
-        this._masterUserPassword = config.masterUserPassword;
-        this._masterUserSecret.internalValue = config.masterUserSecret;
-        this._masterUsername = config.masterUsername;
-        this._maxAllocatedStorage = config.maxAllocatedStorage;
-        this._monitoringInterval = config.monitoringInterval;
-        this._monitoringRoleArn = config.monitoringRoleArn;
-        this._multiAz = config.multiAz;
-        this._ncharCharacterSetName = config.ncharCharacterSetName;
-        this._networkType = config.networkType;
-        this._optionGroupName = config.optionGroupName;
-        this._performanceInsightsKmsKeyId = config.performanceInsightsKmsKeyId;
-        this._performanceInsightsRetentionPeriod = config.performanceInsightsRetentionPeriod;
-        this._port = config.port;
-        this._preferredBackupWindow = config.preferredBackupWindow;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._processorFeatures.internalValue = config.processorFeatures;
-        this._promotionTier = config.promotionTier;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._replicaMode = config.replicaMode;
-        this._restoreTime = config.restoreTime;
-        this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier;
-        this._sourceDbInstanceAutomatedBackupsArn = config.sourceDbInstanceAutomatedBackupsArn;
-        this._sourceDbInstanceIdentifier = config.sourceDbInstanceIdentifier;
-        this._sourceDbiResourceId = config.sourceDbiResourceId;
-        this._sourceRegion = config.sourceRegion;
-        this._storageEncrypted = config.storageEncrypted;
-        this._storageThroughput = config.storageThroughput;
-        this._storageType = config.storageType;
-        this._tags.internalValue = config.tags;
-        this._tdeCredentialArn = config.tdeCredentialArn;
-        this._tdeCredentialPassword = config.tdeCredentialPassword;
-        this._timezone = config.timezone;
-        this._useDefaultProcessorFeatures = config.useDefaultProcessorFeatures;
-        this._useLatestRestorableTime = config.useLatestRestorableTime;
-        this._vpcSecurityGroups = config.vpcSecurityGroups;
+        if (config.additionalStorageVolumes !== undefined) { this._additionalStorageVolumes.internalValue = config.additionalStorageVolumes; }
+        if (config.allocatedStorage !== undefined) { this._allocatedStorage = config.allocatedStorage; }
+        if (config.allowMajorVersionUpgrade !== undefined) { this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade; }
+        if (config.applyImmediately !== undefined) { this._applyImmediately = config.applyImmediately; }
+        if (config.associatedRoles !== undefined) { this._associatedRoles.internalValue = config.associatedRoles; }
+        if (config.autoMinorVersionUpgrade !== undefined) { this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade; }
+        if (config.automaticBackupReplicationKmsKeyId !== undefined) { this._automaticBackupReplicationKmsKeyId = config.automaticBackupReplicationKmsKeyId; }
+        if (config.automaticBackupReplicationRegion !== undefined) { this._automaticBackupReplicationRegion = config.automaticBackupReplicationRegion; }
+        if (config.automaticBackupReplicationRetentionPeriod !== undefined) { this._automaticBackupReplicationRetentionPeriod = config.automaticBackupReplicationRetentionPeriod; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.backupRetentionPeriod !== undefined) { this._backupRetentionPeriod = config.backupRetentionPeriod; }
+        if (config.backupTarget !== undefined) { this._backupTarget = config.backupTarget; }
+        if (config.caCertificateIdentifier !== undefined) { this._caCertificateIdentifier = config.caCertificateIdentifier; }
+        if (config.certificateRotationRestart !== undefined) { this._certificateRotationRestart = config.certificateRotationRestart; }
+        if (config.characterSetName !== undefined) { this._characterSetName = config.characterSetName; }
+        if (config.copyTagsToSnapshot !== undefined) { this._copyTagsToSnapshot = config.copyTagsToSnapshot; }
+        if (config.customIamInstanceProfile !== undefined) { this._customIamInstanceProfile = config.customIamInstanceProfile; }
+        if (config.databaseInsightsMode !== undefined) { this._databaseInsightsMode = config.databaseInsightsMode; }
+        if (config.dbClusterIdentifier !== undefined) { this._dbClusterIdentifier = config.dbClusterIdentifier; }
+        if (config.dbClusterSnapshotIdentifier !== undefined) { this._dbClusterSnapshotIdentifier = config.dbClusterSnapshotIdentifier; }
+        if (config.dbInstanceClass !== undefined) { this._dbInstanceClass = config.dbInstanceClass; }
+        if (config.dbInstanceIdentifier !== undefined) { this._dbInstanceIdentifier = config.dbInstanceIdentifier; }
+        if (config.dbName !== undefined) { this._dbName = config.dbName; }
+        if (config.dbParameterGroupName !== undefined) { this._dbParameterGroupName = config.dbParameterGroupName; }
+        if (config.dbSecurityGroups !== undefined) { this._dbSecurityGroups = config.dbSecurityGroups; }
+        if (config.dbSnapshotIdentifier !== undefined) { this._dbSnapshotIdentifier = config.dbSnapshotIdentifier; }
+        if (config.dbSubnetGroupName !== undefined) { this._dbSubnetGroupName = config.dbSubnetGroupName; }
+        if (config.dbSystemId !== undefined) { this._dbSystemId = config.dbSystemId; }
+        if (config.dedicatedLogVolume !== undefined) { this._dedicatedLogVolume = config.dedicatedLogVolume; }
+        if (config.deleteAutomatedBackups !== undefined) { this._deleteAutomatedBackups = config.deleteAutomatedBackups; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.domainAuthSecretArn !== undefined) { this._domainAuthSecretArn = config.domainAuthSecretArn; }
+        if (config.domainDnsIps !== undefined) { this._domainDnsIps = config.domainDnsIps; }
+        if (config.domainFqdn !== undefined) { this._domainFqdn = config.domainFqdn; }
+        if (config.domainIamRoleName !== undefined) { this._domainIamRoleName = config.domainIamRoleName; }
+        if (config.domainOu !== undefined) { this._domainOu = config.domainOu; }
+        if (config.enableCloudwatchLogsExports !== undefined) { this._enableCloudwatchLogsExports = config.enableCloudwatchLogsExports; }
+        if (config.enableIamDatabaseAuthentication !== undefined) { this._enableIamDatabaseAuthentication = config.enableIamDatabaseAuthentication; }
+        if (config.enablePerformanceInsights !== undefined) { this._enablePerformanceInsights = config.enablePerformanceInsights; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineLifecycleSupport !== undefined) { this._engineLifecycleSupport = config.engineLifecycleSupport; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.iops !== undefined) { this._iops = config.iops; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.licenseModel !== undefined) { this._licenseModel = config.licenseModel; }
+        if (config.manageMasterUserPassword !== undefined) { this._manageMasterUserPassword = config.manageMasterUserPassword; }
+        if (config.masterUserAuthenticationType !== undefined) { this._masterUserAuthenticationType = config.masterUserAuthenticationType; }
+        if (config.masterUserPassword !== undefined) { this._masterUserPassword = config.masterUserPassword; }
+        if (config.masterUserSecret !== undefined) { this._masterUserSecret.internalValue = config.masterUserSecret; }
+        if (config.masterUsername !== undefined) { this._masterUsername = config.masterUsername; }
+        if (config.maxAllocatedStorage !== undefined) { this._maxAllocatedStorage = config.maxAllocatedStorage; }
+        if (config.monitoringInterval !== undefined) { this._monitoringInterval = config.monitoringInterval; }
+        if (config.monitoringRoleArn !== undefined) { this._monitoringRoleArn = config.monitoringRoleArn; }
+        if (config.multiAz !== undefined) { this._multiAz = config.multiAz; }
+        if (config.ncharCharacterSetName !== undefined) { this._ncharCharacterSetName = config.ncharCharacterSetName; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.optionGroupName !== undefined) { this._optionGroupName = config.optionGroupName; }
+        if (config.performanceInsightsKmsKeyId !== undefined) { this._performanceInsightsKmsKeyId = config.performanceInsightsKmsKeyId; }
+        if (config.performanceInsightsRetentionPeriod !== undefined) { this._performanceInsightsRetentionPeriod = config.performanceInsightsRetentionPeriod; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.preferredBackupWindow !== undefined) { this._preferredBackupWindow = config.preferredBackupWindow; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.processorFeatures !== undefined) { this._processorFeatures.internalValue = config.processorFeatures; }
+        if (config.promotionTier !== undefined) { this._promotionTier = config.promotionTier; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.replicaMode !== undefined) { this._replicaMode = config.replicaMode; }
+        if (config.restoreTime !== undefined) { this._restoreTime = config.restoreTime; }
+        if (config.sourceDbClusterIdentifier !== undefined) { this._sourceDbClusterIdentifier = config.sourceDbClusterIdentifier; }
+        if (config.sourceDbInstanceAutomatedBackupsArn !== undefined) { this._sourceDbInstanceAutomatedBackupsArn = config.sourceDbInstanceAutomatedBackupsArn; }
+        if (config.sourceDbInstanceIdentifier !== undefined) { this._sourceDbInstanceIdentifier = config.sourceDbInstanceIdentifier; }
+        if (config.sourceDbiResourceId !== undefined) { this._sourceDbiResourceId = config.sourceDbiResourceId; }
+        if (config.sourceRegion !== undefined) { this._sourceRegion = config.sourceRegion; }
+        if (config.storageEncrypted !== undefined) { this._storageEncrypted = config.storageEncrypted; }
+        if (config.storageThroughput !== undefined) { this._storageThroughput = config.storageThroughput; }
+        if (config.storageType !== undefined) { this._storageType = config.storageType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tdeCredentialArn !== undefined) { this._tdeCredentialArn = config.tdeCredentialArn; }
+        if (config.tdeCredentialPassword !== undefined) { this._tdeCredentialPassword = config.tdeCredentialPassword; }
+        if (config.timezone !== undefined) { this._timezone = config.timezone; }
+        if (config.useDefaultProcessorFeatures !== undefined) { this._useDefaultProcessorFeatures = config.useDefaultProcessorFeatures; }
+        if (config.useLatestRestorableTime !== undefined) { this._useLatestRestorableTime = config.useLatestRestorableTime; }
+        if (config.vpcSecurityGroups !== undefined) { this._vpcSecurityGroups = config.vpcSecurityGroups; }
     }
 
     /** @internal */

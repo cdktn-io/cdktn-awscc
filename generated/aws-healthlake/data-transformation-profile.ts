@@ -112,12 +112,12 @@ export class CcDataTransformationProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataTransformationProfileProps) {
-        this._kmsKeyId = config.kmsKeyId;
-        this._profileDescription = config.profileDescription;
-        this._profileName = config.profileName;
-        this._source.internalValue = config.source;
-        this._sourceFormat = config.sourceFormat;
-        this._tags.internalValue = config.tags;
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.profileDescription !== undefined) { this._profileDescription = config.profileDescription; }
+        if (config.profileName !== undefined) { this._profileName = config.profileName; }
+        if (config.source !== undefined) { this._source.internalValue = config.source; }
+        if (config.sourceFormat !== undefined) { this._sourceFormat = config.sourceFormat; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

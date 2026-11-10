@@ -123,14 +123,14 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateProps) {
-        this._description = config.description;
-        this._domainId = config.domainId;
-        this._layoutConfiguration.internalValue = config.layoutConfiguration;
-        this._name = config.name;
-        this._requiredFields.internalValue = config.requiredFields;
-        this._rules.internalValue = config.rules;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.layoutConfiguration !== undefined) { this._layoutConfiguration.internalValue = config.layoutConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.requiredFields !== undefined) { this._requiredFields.internalValue = config.requiredFields; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

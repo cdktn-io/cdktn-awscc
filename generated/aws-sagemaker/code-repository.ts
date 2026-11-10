@@ -91,9 +91,9 @@ export class CcCodeRepository extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCodeRepositoryProps) {
-        this._codeRepositoryName = config.codeRepositoryName;
-        this._gitConfig.internalValue = config.gitConfig;
-        this._tags.internalValue = config.tags;
+        if (config.codeRepositoryName !== undefined) { this._codeRepositoryName = config.codeRepositoryName; }
+        if (config.gitConfig !== undefined) { this._gitConfig.internalValue = config.gitConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

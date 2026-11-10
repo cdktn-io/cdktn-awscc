@@ -114,13 +114,13 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBProxyEndpointProps) {
-        this._dbProxyEndpointName = config.dbProxyEndpointName;
-        this._dbProxyName = config.dbProxyName;
-        this._endpointNetworkType = config.endpointNetworkType;
-        this._tags.internalValue = config.tags;
-        this._targetRole = config.targetRole;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
-        this._vpcSubnetIds = config.vpcSubnetIds;
+        if (config.dbProxyEndpointName !== undefined) { this._dbProxyEndpointName = config.dbProxyEndpointName; }
+        if (config.dbProxyName !== undefined) { this._dbProxyName = config.dbProxyName; }
+        if (config.endpointNetworkType !== undefined) { this._endpointNetworkType = config.endpointNetworkType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetRole !== undefined) { this._targetRole = config.targetRole; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
+        if (config.vpcSubnetIds !== undefined) { this._vpcSubnetIds = config.vpcSubnetIds; }
     }
 
     /** @internal */

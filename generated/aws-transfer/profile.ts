@@ -96,10 +96,10 @@ export class CcProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfileProps) {
-        this._as2Id = config.as2Id;
-        this._certificateIds = config.certificateIds;
-        this._profileType = config.profileType;
-        this._tags.internalValue = config.tags;
+        if (config.as2Id !== undefined) { this._as2Id = config.as2Id; }
+        if (config.certificateIds !== undefined) { this._certificateIds = config.certificateIds; }
+        if (config.profileType !== undefined) { this._profileType = config.profileType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

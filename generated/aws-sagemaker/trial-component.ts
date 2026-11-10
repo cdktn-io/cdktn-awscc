@@ -124,14 +124,14 @@ export class CcTrialComponent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrialComponentProps) {
-        this._displayName = config.displayName;
-        this._inputArtifacts.internalValue = config.inputArtifacts;
-        this._metadataProperties.internalValue = config.metadataProperties;
-        this._outputArtifacts.internalValue = config.outputArtifacts;
-        this._parameters.internalValue = config.parameters;
-        this._status.internalValue = config.status;
-        this._tags.internalValue = config.tags;
-        this._trialComponentName = config.trialComponentName;
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.inputArtifacts !== undefined) { this._inputArtifacts.internalValue = config.inputArtifacts; }
+        if (config.metadataProperties !== undefined) { this._metadataProperties.internalValue = config.metadataProperties; }
+        if (config.outputArtifacts !== undefined) { this._outputArtifacts.internalValue = config.outputArtifacts; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.status !== undefined) { this._status.internalValue = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trialComponentName !== undefined) { this._trialComponentName = config.trialComponentName; }
     }
 
     /** @internal */

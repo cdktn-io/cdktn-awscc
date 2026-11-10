@@ -131,15 +131,15 @@ export class CcRoutingProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRoutingProfileProps) {
-        this._agentAvailabilityTimer = config.agentAvailabilityTimer;
-        this._defaultOutboundQueueArn = config.defaultOutboundQueueArn;
-        this._description = config.description;
-        this._instanceArn = config.instanceArn;
-        this._manualAssignmentQueueConfigs.internalValue = config.manualAssignmentQueueConfigs;
-        this._mediaConcurrencies.internalValue = config.mediaConcurrencies;
-        this._name = config.name;
-        this._queueConfigs.internalValue = config.queueConfigs;
-        this._tags.internalValue = config.tags;
+        if (config.agentAvailabilityTimer !== undefined) { this._agentAvailabilityTimer = config.agentAvailabilityTimer; }
+        if (config.defaultOutboundQueueArn !== undefined) { this._defaultOutboundQueueArn = config.defaultOutboundQueueArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.manualAssignmentQueueConfigs !== undefined) { this._manualAssignmentQueueConfigs.internalValue = config.manualAssignmentQueueConfigs; }
+        if (config.mediaConcurrencies !== undefined) { this._mediaConcurrencies.internalValue = config.mediaConcurrencies; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.queueConfigs !== undefined) { this._queueConfigs.internalValue = config.queueConfigs; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

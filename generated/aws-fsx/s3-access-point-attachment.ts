@@ -110,11 +110,11 @@ export class CcS3AccessPointAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcS3AccessPointAttachmentProps) {
-        this._name = config.name;
-        this._ontapConfiguration.internalValue = config.ontapConfiguration;
-        this._openZfsConfiguration.internalValue = config.openZfsConfiguration;
-        this._s3AccessPoint.internalValue = config.s3AccessPoint;
-        this._type = config.type;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ontapConfiguration !== undefined) { this._ontapConfiguration.internalValue = config.ontapConfiguration; }
+        if (config.openZfsConfiguration !== undefined) { this._openZfsConfiguration.internalValue = config.openZfsConfiguration; }
+        if (config.s3AccessPoint !== undefined) { this._s3AccessPoint.internalValue = config.s3AccessPoint; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

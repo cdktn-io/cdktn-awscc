@@ -99,10 +99,10 @@ export class CcClassifier extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClassifierProps = {}) {
-        this._csvClassifier.internalValue = config.csvClassifier;
-        this._grokClassifier.internalValue = config.grokClassifier;
-        this._jsonClassifier.internalValue = config.jsonClassifier;
-        this._xmlClassifier.internalValue = config.xmlClassifier;
+        if (config.csvClassifier !== undefined) { this._csvClassifier.internalValue = config.csvClassifier; }
+        if (config.grokClassifier !== undefined) { this._grokClassifier.internalValue = config.grokClassifier; }
+        if (config.jsonClassifier !== undefined) { this._jsonClassifier.internalValue = config.jsonClassifier; }
+        if (config.xmlClassifier !== undefined) { this._xmlClassifier.internalValue = config.xmlClassifier; }
     }
 
     /** @internal */

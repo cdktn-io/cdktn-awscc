@@ -101,11 +101,11 @@ export class CcResource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceProps) {
-        this._hybridAccessEnabled = config.hybridAccessEnabled;
-        this._resourceArn = config.resourceArn;
-        this._roleArn = config.roleArn;
-        this._useServiceLinkedRole = config.useServiceLinkedRole;
-        this._withFederation = config.withFederation;
+        if (config.hybridAccessEnabled !== undefined) { this._hybridAccessEnabled = config.hybridAccessEnabled; }
+        if (config.resourceArn !== undefined) { this._resourceArn = config.resourceArn; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.useServiceLinkedRole !== undefined) { this._useServiceLinkedRole = config.useServiceLinkedRole; }
+        if (config.withFederation !== undefined) { this._withFederation = config.withFederation; }
     }
 
     /** @internal */

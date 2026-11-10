@@ -76,7 +76,7 @@ export class CcGroupingConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupingConfigurationProps) {
-        this._groupingAttributeDefinitions.internalValue = config.groupingAttributeDefinitions;
+        if (config.groupingAttributeDefinitions !== undefined) { this._groupingAttributeDefinitions.internalValue = config.groupingAttributeDefinitions; }
     }
 
     /** @internal */

@@ -110,14 +110,14 @@ export class CcPlugin extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPluginProps) {
-        this._applicationId = config.applicationId;
-        this._authConfiguration.internalValue = config.authConfiguration;
-        this._customPluginConfiguration.internalValue = config.customPluginConfiguration;
-        this._displayName = config.displayName;
-        this._serverUrl = config.serverUrl;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.authConfiguration !== undefined) { this._authConfiguration.internalValue = config.authConfiguration; }
+        if (config.customPluginConfiguration !== undefined) { this._customPluginConfiguration.internalValue = config.customPluginConfiguration; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.serverUrl !== undefined) { this._serverUrl = config.serverUrl; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

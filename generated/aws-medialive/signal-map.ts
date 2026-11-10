@@ -109,13 +109,13 @@ export class CcSignalMap extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSignalMapProps) {
-        this._cloudwatchAlarmTemplateGroupIdentifiers = config.cloudwatchAlarmTemplateGroupIdentifiers;
-        this._description = config.description;
-        this._discoveryEntryPointArn = config.discoveryEntryPointArn;
-        this._eventBridgeRuleTemplateGroupIdentifiers = config.eventBridgeRuleTemplateGroupIdentifiers;
-        this._forceRediscovery = config.forceRediscovery;
-        this._name = config.name;
-        this._tags = config.tags;
+        if (config.cloudwatchAlarmTemplateGroupIdentifiers !== undefined) { this._cloudwatchAlarmTemplateGroupIdentifiers = config.cloudwatchAlarmTemplateGroupIdentifiers; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.discoveryEntryPointArn !== undefined) { this._discoveryEntryPointArn = config.discoveryEntryPointArn; }
+        if (config.eventBridgeRuleTemplateGroupIdentifiers !== undefined) { this._eventBridgeRuleTemplateGroupIdentifiers = config.eventBridgeRuleTemplateGroupIdentifiers; }
+        if (config.forceRediscovery !== undefined) { this._forceRediscovery = config.forceRediscovery; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

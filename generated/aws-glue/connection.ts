@@ -97,9 +97,9 @@ export class CcConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionProps) {
-        this._catalogId = config.catalogId;
-        this._connectionInput.internalValue = config.connectionInput;
-        this._tags = config.tags;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.connectionInput !== undefined) { this._connectionInput.internalValue = config.connectionInput; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

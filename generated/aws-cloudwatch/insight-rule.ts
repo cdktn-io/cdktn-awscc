@@ -92,11 +92,11 @@ export class CcInsightRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInsightRuleProps) {
-        this._applyOnTransformedLogs = config.applyOnTransformedLogs;
-        this._ruleBody = config.ruleBody;
-        this._ruleName = config.ruleName;
-        this._ruleState = config.ruleState;
-        this._tags.internalValue = config.tags;
+        if (config.applyOnTransformedLogs !== undefined) { this._applyOnTransformedLogs = config.applyOnTransformedLogs; }
+        if (config.ruleBody !== undefined) { this._ruleBody = config.ruleBody; }
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
+        if (config.ruleState !== undefined) { this._ruleState = config.ruleState; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -108,12 +108,12 @@ export class CcConfiguredModelAlgorithmAssociation extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcConfiguredModelAlgorithmAssociationProps) {
-        this._configuredModelAlgorithmArn = config.configuredModelAlgorithmArn;
-        this._description = config.description;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._name = config.name;
-        this._privacyConfiguration.internalValue = config.privacyConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.configuredModelAlgorithmArn !== undefined) { this._configuredModelAlgorithmArn = config.configuredModelAlgorithmArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.privacyConfiguration !== undefined) { this._privacyConfiguration.internalValue = config.privacyConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

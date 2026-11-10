@@ -162,19 +162,19 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps) {
-        this._assertions.internalValue = config.assertions;
-        this._associatedSystems.internalValue = config.associatedSystems;
-        this._dependencyDiscovery = config.dependencyDiscovery;
-        this._description = config.description;
-        this._devOpsAgentConfiguration.internalValue = config.devOpsAgentConfiguration;
-        this._inputSources.internalValue = config.inputSources;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._permissionModel.internalValue = config.permissionModel;
-        this._policyArn = config.policyArn;
-        this._regions = config.regions;
-        this._reportConfiguration.internalValue = config.reportConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.assertions !== undefined) { this._assertions.internalValue = config.assertions; }
+        if (config.associatedSystems !== undefined) { this._associatedSystems.internalValue = config.associatedSystems; }
+        if (config.dependencyDiscovery !== undefined) { this._dependencyDiscovery = config.dependencyDiscovery; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.devOpsAgentConfiguration !== undefined) { this._devOpsAgentConfiguration.internalValue = config.devOpsAgentConfiguration; }
+        if (config.inputSources !== undefined) { this._inputSources.internalValue = config.inputSources; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissionModel !== undefined) { this._permissionModel.internalValue = config.permissionModel; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
+        if (config.regions !== undefined) { this._regions = config.regions; }
+        if (config.reportConfiguration !== undefined) { this._reportConfiguration.internalValue = config.reportConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

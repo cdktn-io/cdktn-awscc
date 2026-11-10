@@ -109,12 +109,12 @@ export class CcSecurityRequirementPack extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityRequirementPackProps) {
-        this._description = config.description;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._securityRequirements.internalValue = config.securityRequirements;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.securityRequirements !== undefined) { this._securityRequirements.internalValue = config.securityRequirements; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

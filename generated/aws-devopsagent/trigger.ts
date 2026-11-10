@@ -103,11 +103,11 @@ export class CcTrigger extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTriggerProps) {
-        this._action = config.action;
-        this._agentSpaceId = config.agentSpaceId;
-        this._condition.internalValue = config.condition;
-        this._status = config.status;
-        this._type = config.type;
+        if (config.action !== undefined) { this._action = config.action; }
+        if (config.agentSpaceId !== undefined) { this._agentSpaceId = config.agentSpaceId; }
+        if (config.condition !== undefined) { this._condition.internalValue = config.condition; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

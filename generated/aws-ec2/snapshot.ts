@@ -89,9 +89,9 @@ export class CcSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSnapshotProps) {
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
-        this._volumeId = config.volumeId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.volumeId !== undefined) { this._volumeId = config.volumeId; }
     }
 
     /** @internal */

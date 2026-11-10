@@ -99,11 +99,11 @@ export class CcDetector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDetectorProps) {
-        this._dataSources.internalValue = config.dataSources;
-        this._enable = config.enable;
-        this._features.internalValue = config.features;
-        this._findingPublishingFrequency = config.findingPublishingFrequency;
-        this._tags.internalValue = config.tags;
+        if (config.dataSources !== undefined) { this._dataSources.internalValue = config.dataSources; }
+        if (config.enable !== undefined) { this._enable = config.enable; }
+        if (config.features !== undefined) { this._features.internalValue = config.features; }
+        if (config.findingPublishingFrequency !== undefined) { this._findingPublishingFrequency = config.findingPublishingFrequency; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -155,19 +155,19 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCloudFormationProductProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._distributor = config.distributor;
-        this._name = config.name;
-        this._owner = config.owner;
-        this._productType = config.productType;
-        this._provisioningArtifactParameters.internalValue = config.provisioningArtifactParameters;
-        this._replaceProvisioningArtifacts = config.replaceProvisioningArtifacts;
-        this._sourceConnection.internalValue = config.sourceConnection;
-        this._supportDescription = config.supportDescription;
-        this._supportEmail = config.supportEmail;
-        this._supportUrl = config.supportUrl;
-        this._tags.internalValue = config.tags;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.distributor !== undefined) { this._distributor = config.distributor; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.owner !== undefined) { this._owner = config.owner; }
+        if (config.productType !== undefined) { this._productType = config.productType; }
+        if (config.provisioningArtifactParameters !== undefined) { this._provisioningArtifactParameters.internalValue = config.provisioningArtifactParameters; }
+        if (config.replaceProvisioningArtifacts !== undefined) { this._replaceProvisioningArtifacts = config.replaceProvisioningArtifacts; }
+        if (config.sourceConnection !== undefined) { this._sourceConnection.internalValue = config.sourceConnection; }
+        if (config.supportDescription !== undefined) { this._supportDescription = config.supportDescription; }
+        if (config.supportEmail !== undefined) { this._supportEmail = config.supportEmail; }
+        if (config.supportUrl !== undefined) { this._supportUrl = config.supportUrl; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

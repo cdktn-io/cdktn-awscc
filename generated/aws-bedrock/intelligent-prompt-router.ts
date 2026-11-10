@@ -110,12 +110,12 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIntelligentPromptRouterProps) {
-        this._description = config.description;
-        this._fallbackModel.internalValue = config.fallbackModel;
-        this._models.internalValue = config.models;
-        this._promptRouterName = config.promptRouterName;
-        this._routingCriteria.internalValue = config.routingCriteria;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fallbackModel !== undefined) { this._fallbackModel.internalValue = config.fallbackModel; }
+        if (config.models !== undefined) { this._models.internalValue = config.models; }
+        if (config.promptRouterName !== undefined) { this._promptRouterName = config.promptRouterName; }
+        if (config.routingCriteria !== undefined) { this._routingCriteria.internalValue = config.routingCriteria; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

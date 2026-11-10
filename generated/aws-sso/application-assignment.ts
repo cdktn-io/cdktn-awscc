@@ -89,9 +89,9 @@ export class CcApplicationAssignment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationAssignmentProps) {
-        this._applicationArn = config.applicationArn;
-        this._principalId = config.principalId;
-        this._principalType = config.principalType;
+        if (config.applicationArn !== undefined) { this._applicationArn = config.applicationArn; }
+        if (config.principalId !== undefined) { this._principalId = config.principalId; }
+        if (config.principalType !== undefined) { this._principalType = config.principalType; }
     }
 
     /** @internal */

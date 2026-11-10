@@ -110,15 +110,15 @@ export class CcNetworkInsightsPath extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkInsightsPathProps) {
-        this._destination = config.destination;
-        this._destinationIp = config.destinationIp;
-        this._destinationPort = config.destinationPort;
-        this._filterAtDestination.internalValue = config.filterAtDestination;
-        this._filterAtSource.internalValue = config.filterAtSource;
-        this._protocol = config.protocol;
-        this._source = config.source;
-        this._sourceIp = config.sourceIp;
-        this._tags.internalValue = config.tags;
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.destinationIp !== undefined) { this._destinationIp = config.destinationIp; }
+        if (config.destinationPort !== undefined) { this._destinationPort = config.destinationPort; }
+        if (config.filterAtDestination !== undefined) { this._filterAtDestination.internalValue = config.filterAtDestination; }
+        if (config.filterAtSource !== undefined) { this._filterAtSource.internalValue = config.filterAtSource; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.sourceIp !== undefined) { this._sourceIp = config.sourceIp; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

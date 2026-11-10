@@ -108,11 +108,11 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWebFunctionRevisionProps) {
-        this._buildConfig.internalValue = config.buildConfig;
-        this._description = config.description;
-        this._functionName = config.functionName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._serviceConfig.internalValue = config.serviceConfig;
+        if (config.buildConfig !== undefined) { this._buildConfig.internalValue = config.buildConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.functionName !== undefined) { this._functionName = config.functionName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.serviceConfig !== undefined) { this._serviceConfig.internalValue = config.serviceConfig; }
     }
 
     /** @internal */

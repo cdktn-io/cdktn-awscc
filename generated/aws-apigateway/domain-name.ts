@@ -118,16 +118,16 @@ export class CcDomainName extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainNameProps = {}) {
-        this._certificateArn = config.certificateArn;
-        this._domainName = config.domainName;
-        this._endpointAccessMode = config.endpointAccessMode;
-        this._endpointConfiguration.internalValue = config.endpointConfiguration;
-        this._mutualTlsAuthentication.internalValue = config.mutualTlsAuthentication;
-        this._ownershipVerificationCertificateArn = config.ownershipVerificationCertificateArn;
-        this._regionalCertificateArn = config.regionalCertificateArn;
-        this._routingMode = config.routingMode;
-        this._securityPolicy = config.securityPolicy;
-        this._tags.internalValue = config.tags;
+        if (config.certificateArn !== undefined) { this._certificateArn = config.certificateArn; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.endpointAccessMode !== undefined) { this._endpointAccessMode = config.endpointAccessMode; }
+        if (config.endpointConfiguration !== undefined) { this._endpointConfiguration.internalValue = config.endpointConfiguration; }
+        if (config.mutualTlsAuthentication !== undefined) { this._mutualTlsAuthentication.internalValue = config.mutualTlsAuthentication; }
+        if (config.ownershipVerificationCertificateArn !== undefined) { this._ownershipVerificationCertificateArn = config.ownershipVerificationCertificateArn; }
+        if (config.regionalCertificateArn !== undefined) { this._regionalCertificateArn = config.regionalCertificateArn; }
+        if (config.routingMode !== undefined) { this._routingMode = config.routingMode; }
+        if (config.securityPolicy !== undefined) { this._securityPolicy = config.securityPolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcIpPoolRouteTableAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIpPoolRouteTableAssociationProps) {
-        this._publicIpv4Pool = config.publicIpv4Pool;
-        this._routeTableId = config.routeTableId;
+        if (config.publicIpv4Pool !== undefined) { this._publicIpv4Pool = config.publicIpv4Pool; }
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
     }
 
     /** @internal */

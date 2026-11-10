@@ -112,14 +112,14 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnomalyDetectorProps = {}) {
-        this._configuration.internalValue = config.configuration;
-        this._dimensions.internalValue = config.dimensions;
-        this._metricCharacteristics.internalValue = config.metricCharacteristics;
-        this._metricMathAnomalyDetector.internalValue = config.metricMathAnomalyDetector;
-        this._metricName = config.metricName;
-        this._namespace = config.namespace;
-        this._singleMetricAnomalyDetector.internalValue = config.singleMetricAnomalyDetector;
-        this._stat = config.stat;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.dimensions !== undefined) { this._dimensions.internalValue = config.dimensions; }
+        if (config.metricCharacteristics !== undefined) { this._metricCharacteristics.internalValue = config.metricCharacteristics; }
+        if (config.metricMathAnomalyDetector !== undefined) { this._metricMathAnomalyDetector.internalValue = config.metricMathAnomalyDetector; }
+        if (config.metricName !== undefined) { this._metricName = config.metricName; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.singleMetricAnomalyDetector !== undefined) { this._singleMetricAnomalyDetector.internalValue = config.singleMetricAnomalyDetector; }
+        if (config.stat !== undefined) { this._stat = config.stat; }
     }
 
     /** @internal */

@@ -88,10 +88,10 @@ export class CcVirtualMFADevice extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVirtualMFADeviceProps) {
-        this._path = config.path;
-        this._tags.internalValue = config.tags;
-        this._users = config.users;
-        this._virtualMfaDeviceName = config.virtualMfaDeviceName;
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.users !== undefined) { this._users = config.users; }
+        if (config.virtualMfaDeviceName !== undefined) { this._virtualMfaDeviceName = config.virtualMfaDeviceName; }
     }
 
     /** @internal */

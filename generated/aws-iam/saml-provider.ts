@@ -107,13 +107,13 @@ export class CcSAMLProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSAMLProviderProps = {}) {
-        this._addPrivateKey = config.addPrivateKey;
-        this._assertionEncryptionMode = config.assertionEncryptionMode;
-        this._name = config.name;
-        this._privateKeyList.internalValue = config.privateKeyList;
-        this._removePrivateKey = config.removePrivateKey;
-        this._samlMetadataDocument = config.samlMetadataDocument;
-        this._tags.internalValue = config.tags;
+        if (config.addPrivateKey !== undefined) { this._addPrivateKey = config.addPrivateKey; }
+        if (config.assertionEncryptionMode !== undefined) { this._assertionEncryptionMode = config.assertionEncryptionMode; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.privateKeyList !== undefined) { this._privateKeyList.internalValue = config.privateKeyList; }
+        if (config.removePrivateKey !== undefined) { this._removePrivateKey = config.removePrivateKey; }
+        if (config.samlMetadataDocument !== undefined) { this._samlMetadataDocument = config.samlMetadataDocument; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -188,24 +188,24 @@ export class CcContainerFleet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContainerFleetProps) {
-        this._billingType = config.billingType;
-        this._deploymentConfiguration.internalValue = config.deploymentConfiguration;
-        this._description = config.description;
-        this._fleetRoleArn = config.fleetRoleArn;
-        this._gameServerContainerGroupDefinitionName = config.gameServerContainerGroupDefinitionName;
-        this._gameServerContainerGroupsPerInstance = config.gameServerContainerGroupsPerInstance;
-        this._gameSessionCreationLimitPolicy.internalValue = config.gameSessionCreationLimitPolicy;
-        this._instanceConnectionPortRange.internalValue = config.instanceConnectionPortRange;
-        this._instanceInboundPermissions.internalValue = config.instanceInboundPermissions;
-        this._instanceType = config.instanceType;
-        this._locations.internalValue = config.locations;
-        this._logConfiguration.internalValue = config.logConfiguration;
-        this._metricGroups = config.metricGroups;
-        this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy;
-        this._perInstanceContainerGroupDefinitionName = config.perInstanceContainerGroupDefinitionName;
-        this._playerGatewayMode = config.playerGatewayMode;
-        this._scalingPolicies.internalValue = config.scalingPolicies;
-        this._tags.internalValue = config.tags;
+        if (config.billingType !== undefined) { this._billingType = config.billingType; }
+        if (config.deploymentConfiguration !== undefined) { this._deploymentConfiguration.internalValue = config.deploymentConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fleetRoleArn !== undefined) { this._fleetRoleArn = config.fleetRoleArn; }
+        if (config.gameServerContainerGroupDefinitionName !== undefined) { this._gameServerContainerGroupDefinitionName = config.gameServerContainerGroupDefinitionName; }
+        if (config.gameServerContainerGroupsPerInstance !== undefined) { this._gameServerContainerGroupsPerInstance = config.gameServerContainerGroupsPerInstance; }
+        if (config.gameSessionCreationLimitPolicy !== undefined) { this._gameSessionCreationLimitPolicy.internalValue = config.gameSessionCreationLimitPolicy; }
+        if (config.instanceConnectionPortRange !== undefined) { this._instanceConnectionPortRange.internalValue = config.instanceConnectionPortRange; }
+        if (config.instanceInboundPermissions !== undefined) { this._instanceInboundPermissions.internalValue = config.instanceInboundPermissions; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.locations !== undefined) { this._locations.internalValue = config.locations; }
+        if (config.logConfiguration !== undefined) { this._logConfiguration.internalValue = config.logConfiguration; }
+        if (config.metricGroups !== undefined) { this._metricGroups = config.metricGroups; }
+        if (config.newGameSessionProtectionPolicy !== undefined) { this._newGameSessionProtectionPolicy = config.newGameSessionProtectionPolicy; }
+        if (config.perInstanceContainerGroupDefinitionName !== undefined) { this._perInstanceContainerGroupDefinitionName = config.perInstanceContainerGroupDefinitionName; }
+        if (config.playerGatewayMode !== undefined) { this._playerGatewayMode = config.playerGatewayMode; }
+        if (config.scalingPolicies !== undefined) { this._scalingPolicies.internalValue = config.scalingPolicies; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

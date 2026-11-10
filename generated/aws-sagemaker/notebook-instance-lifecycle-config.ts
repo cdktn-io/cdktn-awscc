@@ -97,10 +97,10 @@ export class CcNotebookInstanceLifecycleConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotebookInstanceLifecycleConfigProps = {}) {
-        this._notebookInstanceLifecycleConfigName = config.notebookInstanceLifecycleConfigName;
-        this._onCreate.internalValue = config.onCreate;
-        this._onStart.internalValue = config.onStart;
-        this._tags.internalValue = config.tags;
+        if (config.notebookInstanceLifecycleConfigName !== undefined) { this._notebookInstanceLifecycleConfigName = config.notebookInstanceLifecycleConfigName; }
+        if (config.onCreate !== undefined) { this._onCreate.internalValue = config.onCreate; }
+        if (config.onStart !== undefined) { this._onStart.internalValue = config.onStart; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

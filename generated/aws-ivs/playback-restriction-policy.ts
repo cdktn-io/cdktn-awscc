@@ -102,11 +102,11 @@ export class CcPlaybackRestrictionPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPlaybackRestrictionPolicyProps = {}) {
-        this._allowedCountries = config.allowedCountries;
-        this._allowedOrigins = config.allowedOrigins;
-        this._enableStrictOriginEnforcement = config.enableStrictOriginEnforcement;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.allowedCountries !== undefined) { this._allowedCountries = config.allowedCountries; }
+        if (config.allowedOrigins !== undefined) { this._allowedOrigins = config.allowedOrigins; }
+        if (config.enableStrictOriginEnforcement !== undefined) { this._enableStrictOriginEnforcement = config.enableStrictOriginEnforcement; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQEV2IdcApplicationProps) {
-        this._idcDisplayName = config.idcDisplayName;
-        this._idcInstanceArn = config.idcInstanceArn;
-        this._qev2IdcApplicationName = config.qev2IdcApplicationName;
-        this._tags.internalValue = config.tags;
+        if (config.idcDisplayName !== undefined) { this._idcDisplayName = config.idcDisplayName; }
+        if (config.idcInstanceArn !== undefined) { this._idcInstanceArn = config.idcInstanceArn; }
+        if (config.qev2IdcApplicationName !== undefined) { this._qev2IdcApplicationName = config.qev2IdcApplicationName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

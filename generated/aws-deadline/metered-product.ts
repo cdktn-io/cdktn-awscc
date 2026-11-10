@@ -79,8 +79,8 @@ export class CcMeteredProduct extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMeteredProductProps = {}) {
-        this._licenseEndpointId = config.licenseEndpointId;
-        this._productId = config.productId;
+        if (config.licenseEndpointId !== undefined) { this._licenseEndpointId = config.licenseEndpointId; }
+        if (config.productId !== undefined) { this._productId = config.productId; }
     }
 
     /** @internal */

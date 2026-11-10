@@ -83,8 +83,8 @@ export class CcDRTAccess extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDRTAccessProps) {
-        this._logBucketList = config.logBucketList;
-        this._roleArn = config.roleArn;
+        if (config.logBucketList !== undefined) { this._logBucketList = config.logBucketList; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

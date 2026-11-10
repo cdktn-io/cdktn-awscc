@@ -96,10 +96,10 @@ export class CcGlobalNetwork extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGlobalNetworkProps = {}) {
-        this._createdAt = config.createdAt;
-        this._description = config.description;
-        this._state = config.state;
-        this._tags.internalValue = config.tags;
+        if (config.createdAt !== undefined) { this._createdAt = config.createdAt; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

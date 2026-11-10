@@ -93,11 +93,11 @@ export class CcVariantStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVariantStoreProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._reference.internalValue = config.reference;
-        this._sseConfig.internalValue = config.sseConfig;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.reference !== undefined) { this._reference.internalValue = config.reference; }
+        if (config.sseConfig !== undefined) { this._sseConfig.internalValue = config.sseConfig; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

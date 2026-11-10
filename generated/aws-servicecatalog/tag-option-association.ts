@@ -83,8 +83,8 @@ export class CcTagOptionAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTagOptionAssociationProps = {}) {
-        this._resourceId = config.resourceId;
-        this._tagOptionId = config.tagOptionId;
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.tagOptionId !== undefined) { this._tagOptionId = config.tagOptionId; }
     }
 
     /** @internal */

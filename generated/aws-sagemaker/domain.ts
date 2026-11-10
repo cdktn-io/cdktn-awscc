@@ -176,19 +176,19 @@ export class CcDomain extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainProps) {
-        this._appNetworkAccessType = config.appNetworkAccessType;
-        this._appSecurityGroupManagement = config.appSecurityGroupManagement;
-        this._authMode = config.authMode;
-        this._defaultSpaceSettings.internalValue = config.defaultSpaceSettings;
-        this._defaultUserSettings.internalValue = config.defaultUserSettings;
-        this._domainName = config.domainName;
-        this._domainSettings.internalValue = config.domainSettings;
-        this._homeEfsFileSystemCreation = config.homeEfsFileSystemCreation;
-        this._kmsKeyId = config.kmsKeyId;
-        this._subnetIds = config.subnetIds;
-        this._tagPropagation = config.tagPropagation;
-        this._tags.internalValue = config.tags;
-        this._vpcId = config.vpcId;
+        if (config.appNetworkAccessType !== undefined) { this._appNetworkAccessType = config.appNetworkAccessType; }
+        if (config.appSecurityGroupManagement !== undefined) { this._appSecurityGroupManagement = config.appSecurityGroupManagement; }
+        if (config.authMode !== undefined) { this._authMode = config.authMode; }
+        if (config.defaultSpaceSettings !== undefined) { this._defaultSpaceSettings.internalValue = config.defaultSpaceSettings; }
+        if (config.defaultUserSettings !== undefined) { this._defaultUserSettings.internalValue = config.defaultUserSettings; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.domainSettings !== undefined) { this._domainSettings.internalValue = config.domainSettings; }
+        if (config.homeEfsFileSystemCreation !== undefined) { this._homeEfsFileSystemCreation = config.homeEfsFileSystemCreation; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tagPropagation !== undefined) { this._tagPropagation = config.tagPropagation; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

@@ -92,9 +92,9 @@ export class CcReplicationSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicationSetProps) {
-        this._deletionProtected = config.deletionProtected;
-        this._regions.internalValue = config.regions;
-        this._tags.internalValue = config.tags;
+        if (config.deletionProtected !== undefined) { this._deletionProtected = config.deletionProtected; }
+        if (config.regions !== undefined) { this._regions.internalValue = config.regions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

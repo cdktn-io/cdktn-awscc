@@ -98,10 +98,10 @@ export class CcTunnel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTunnelProps = {}) {
-        this._description = config.description;
-        this._destinationConfig.internalValue = config.destinationConfig;
-        this._tags.internalValue = config.tags;
-        this._timeoutConfig.internalValue = config.timeoutConfig;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationConfig !== undefined) { this._destinationConfig.internalValue = config.destinationConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeoutConfig !== undefined) { this._timeoutConfig.internalValue = config.timeoutConfig; }
     }
 
     /** @internal */

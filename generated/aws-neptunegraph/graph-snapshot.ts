@@ -90,9 +90,9 @@ export class CcGraphSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGraphSnapshotProps) {
-        this._graphIdentifier = config.graphIdentifier;
-        this._snapshotName = config.snapshotName;
-        this._tags.internalValue = config.tags;
+        if (config.graphIdentifier !== undefined) { this._graphIdentifier = config.graphIdentifier; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

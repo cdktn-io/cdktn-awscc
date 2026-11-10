@@ -159,19 +159,19 @@ export class CcComputeNodeGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcComputeNodeGroupProps) {
-        this._amiId = config.amiId;
-        this._clusterId = config.clusterId;
-        this._customLaunchTemplate.internalValue = config.customLaunchTemplate;
-        this._iamInstanceProfileArn = config.iamInstanceProfileArn;
-        this._instanceConfigs.internalValue = config.instanceConfigs;
-        this._name = config.name;
-        this._nodeLifecycleActions.internalValue = config.nodeLifecycleActions;
-        this._purchaseOption = config.purchaseOption;
-        this._scalingConfiguration.internalValue = config.scalingConfiguration;
-        this._slurmConfiguration.internalValue = config.slurmConfiguration;
-        this._spotOptions.internalValue = config.spotOptions;
-        this._subnetIds = config.subnetIds;
-        this._tags = config.tags;
+        if (config.amiId !== undefined) { this._amiId = config.amiId; }
+        if (config.clusterId !== undefined) { this._clusterId = config.clusterId; }
+        if (config.customLaunchTemplate !== undefined) { this._customLaunchTemplate.internalValue = config.customLaunchTemplate; }
+        if (config.iamInstanceProfileArn !== undefined) { this._iamInstanceProfileArn = config.iamInstanceProfileArn; }
+        if (config.instanceConfigs !== undefined) { this._instanceConfigs.internalValue = config.instanceConfigs; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nodeLifecycleActions !== undefined) { this._nodeLifecycleActions.internalValue = config.nodeLifecycleActions; }
+        if (config.purchaseOption !== undefined) { this._purchaseOption = config.purchaseOption; }
+        if (config.scalingConfiguration !== undefined) { this._scalingConfiguration.internalValue = config.scalingConfiguration; }
+        if (config.slurmConfiguration !== undefined) { this._slurmConfiguration.internalValue = config.slurmConfiguration; }
+        if (config.spotOptions !== undefined) { this._spotOptions.internalValue = config.spotOptions; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

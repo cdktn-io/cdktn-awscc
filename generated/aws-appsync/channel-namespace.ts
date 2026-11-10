@@ -123,14 +123,14 @@ export class CcChannelNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelNamespaceProps) {
-        this._apiId = config.apiId;
-        this._codeHandlers = config.codeHandlers;
-        this._codeS3Location = config.codeS3Location;
-        this._handlerConfigs.internalValue = config.handlerConfigs;
-        this._name = config.name;
-        this._publishAuthModes.internalValue = config.publishAuthModes;
-        this._subscribeAuthModes.internalValue = config.subscribeAuthModes;
-        this._tags.internalValue = config.tags;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.codeHandlers !== undefined) { this._codeHandlers = config.codeHandlers; }
+        if (config.codeS3Location !== undefined) { this._codeS3Location = config.codeS3Location; }
+        if (config.handlerConfigs !== undefined) { this._handlerConfigs.internalValue = config.handlerConfigs; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.publishAuthModes !== undefined) { this._publishAuthModes.internalValue = config.publishAuthModes; }
+        if (config.subscribeAuthModes !== undefined) { this._subscribeAuthModes.internalValue = config.subscribeAuthModes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

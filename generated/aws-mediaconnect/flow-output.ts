@@ -217,29 +217,29 @@ export class CcFlowOutput extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowOutputProps) {
-        this._cidrAllowList = config.cidrAllowList;
-        this._description = config.description;
-        this._destination = config.destination;
-        this._encryption.internalValue = config.encryption;
-        this._flowArn = config.flowArn;
-        this._maxLatency = config.maxLatency;
-        this._mediaStreamOutputConfigurations.internalValue = config.mediaStreamOutputConfigurations;
-        this._minLatency = config.minLatency;
-        this._name = config.name;
-        this._ndiAudioReferenceLevel = config.ndiAudioReferenceLevel;
-        this._ndiOutputTimecodeSource = config.ndiOutputTimecodeSource;
-        this._ndiProgramName = config.ndiProgramName;
-        this._ndiSpeedHqQuality = config.ndiSpeedHqQuality;
-        this._outputStatus = config.outputStatus;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._remoteId = config.remoteId;
-        this._routerIntegrationState = config.routerIntegrationState;
-        this._routerIntegrationTransitEncryption.internalValue = config.routerIntegrationTransitEncryption;
-        this._smoothingLatency = config.smoothingLatency;
-        this._streamId = config.streamId;
-        this._tags.internalValue = config.tags;
-        this._vpcInterfaceAttachment.internalValue = config.vpcInterfaceAttachment;
+        if (config.cidrAllowList !== undefined) { this._cidrAllowList = config.cidrAllowList; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.encryption !== undefined) { this._encryption.internalValue = config.encryption; }
+        if (config.flowArn !== undefined) { this._flowArn = config.flowArn; }
+        if (config.maxLatency !== undefined) { this._maxLatency = config.maxLatency; }
+        if (config.mediaStreamOutputConfigurations !== undefined) { this._mediaStreamOutputConfigurations.internalValue = config.mediaStreamOutputConfigurations; }
+        if (config.minLatency !== undefined) { this._minLatency = config.minLatency; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ndiAudioReferenceLevel !== undefined) { this._ndiAudioReferenceLevel = config.ndiAudioReferenceLevel; }
+        if (config.ndiOutputTimecodeSource !== undefined) { this._ndiOutputTimecodeSource = config.ndiOutputTimecodeSource; }
+        if (config.ndiProgramName !== undefined) { this._ndiProgramName = config.ndiProgramName; }
+        if (config.ndiSpeedHqQuality !== undefined) { this._ndiSpeedHqQuality = config.ndiSpeedHqQuality; }
+        if (config.outputStatus !== undefined) { this._outputStatus = config.outputStatus; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.remoteId !== undefined) { this._remoteId = config.remoteId; }
+        if (config.routerIntegrationState !== undefined) { this._routerIntegrationState = config.routerIntegrationState; }
+        if (config.routerIntegrationTransitEncryption !== undefined) { this._routerIntegrationTransitEncryption.internalValue = config.routerIntegrationTransitEncryption; }
+        if (config.smoothingLatency !== undefined) { this._smoothingLatency = config.smoothingLatency; }
+        if (config.streamId !== undefined) { this._streamId = config.streamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcInterfaceAttachment !== undefined) { this._vpcInterfaceAttachment.internalValue = config.vpcInterfaceAttachment; }
     }
 
     /** @internal */

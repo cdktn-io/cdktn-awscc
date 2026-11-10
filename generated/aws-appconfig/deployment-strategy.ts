@@ -132,14 +132,14 @@ export class CcDeploymentStrategy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeploymentStrategyProps) {
-        this._deploymentDurationInMinutes = config.deploymentDurationInMinutes;
-        this._description = config.description;
-        this._finalBakeTimeInMinutes = config.finalBakeTimeInMinutes;
-        this._growthFactor = config.growthFactor;
-        this._growthType = config.growthType;
-        this._name = config.name;
-        this._replicateTo = config.replicateTo;
-        this._tags.internalValue = config.tags;
+        if (config.deploymentDurationInMinutes !== undefined) { this._deploymentDurationInMinutes = config.deploymentDurationInMinutes; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.finalBakeTimeInMinutes !== undefined) { this._finalBakeTimeInMinutes = config.finalBakeTimeInMinutes; }
+        if (config.growthFactor !== undefined) { this._growthFactor = config.growthFactor; }
+        if (config.growthType !== undefined) { this._growthType = config.growthType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.replicateTo !== undefined) { this._replicateTo = config.replicateTo; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -238,27 +238,27 @@ export class CcTable extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTableProps) {
-        this._attributeDefinitions.internalValue = config.attributeDefinitions;
-        this._billingMode = config.billingMode;
-        this._contributorInsightsSpecification.internalValue = config.contributorInsightsSpecification;
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._globalSecondaryIndexes.internalValue = config.globalSecondaryIndexes;
-        this._importSourceSpecification.internalValue = config.importSourceSpecification;
-        this._keySchema = config.keySchema;
-        this._kinesisStreamSpecification.internalValue = config.kinesisStreamSpecification;
-        this._localSecondaryIndexes.internalValue = config.localSecondaryIndexes;
-        this._onDemandThroughput.internalValue = config.onDemandThroughput;
-        this._pointInTimeRecoverySpecification.internalValue = config.pointInTimeRecoverySpecification;
-        this._provisionedThroughput.internalValue = config.provisionedThroughput;
-        this._resourcePolicy.internalValue = config.resourcePolicy;
-        this._sseSpecification.internalValue = config.sseSpecification;
-        this._streamSpecification.internalValue = config.streamSpecification;
-        this._tableClass = config.tableClass;
-        this._tableName = config.tableName;
-        this._tags.internalValue = config.tags;
-        this._timeToLiveSpecification.internalValue = config.timeToLiveSpecification;
-        this._vectorIndexes.internalValue = config.vectorIndexes;
-        this._warmThroughput.internalValue = config.warmThroughput;
+        if (config.attributeDefinitions !== undefined) { this._attributeDefinitions.internalValue = config.attributeDefinitions; }
+        if (config.billingMode !== undefined) { this._billingMode = config.billingMode; }
+        if (config.contributorInsightsSpecification !== undefined) { this._contributorInsightsSpecification.internalValue = config.contributorInsightsSpecification; }
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.globalSecondaryIndexes !== undefined) { this._globalSecondaryIndexes.internalValue = config.globalSecondaryIndexes; }
+        if (config.importSourceSpecification !== undefined) { this._importSourceSpecification.internalValue = config.importSourceSpecification; }
+        if (config.keySchema !== undefined) { this._keySchema = config.keySchema; }
+        if (config.kinesisStreamSpecification !== undefined) { this._kinesisStreamSpecification.internalValue = config.kinesisStreamSpecification; }
+        if (config.localSecondaryIndexes !== undefined) { this._localSecondaryIndexes.internalValue = config.localSecondaryIndexes; }
+        if (config.onDemandThroughput !== undefined) { this._onDemandThroughput.internalValue = config.onDemandThroughput; }
+        if (config.pointInTimeRecoverySpecification !== undefined) { this._pointInTimeRecoverySpecification.internalValue = config.pointInTimeRecoverySpecification; }
+        if (config.provisionedThroughput !== undefined) { this._provisionedThroughput.internalValue = config.provisionedThroughput; }
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy.internalValue = config.resourcePolicy; }
+        if (config.sseSpecification !== undefined) { this._sseSpecification.internalValue = config.sseSpecification; }
+        if (config.streamSpecification !== undefined) { this._streamSpecification.internalValue = config.streamSpecification; }
+        if (config.tableClass !== undefined) { this._tableClass = config.tableClass; }
+        if (config.tableName !== undefined) { this._tableName = config.tableName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeToLiveSpecification !== undefined) { this._timeToLiveSpecification.internalValue = config.timeToLiveSpecification; }
+        if (config.vectorIndexes !== undefined) { this._vectorIndexes.internalValue = config.vectorIndexes; }
+        if (config.warmThroughput !== undefined) { this._warmThroughput.internalValue = config.warmThroughput; }
     }
 
     /** @internal */

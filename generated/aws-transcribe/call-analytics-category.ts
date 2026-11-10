@@ -103,10 +103,10 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCallAnalyticsCategoryProps) {
-        this._categoryName = config.categoryName;
-        this._inputType = config.inputType;
-        this._rules.internalValue = config.rules;
-        this._tags.internalValue = config.tags;
+        if (config.categoryName !== undefined) { this._categoryName = config.categoryName; }
+        if (config.inputType !== undefined) { this._inputType = config.inputType; }
+        if (config.rules !== undefined) { this._rules.internalValue = config.rules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

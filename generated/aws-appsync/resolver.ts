@@ -181,23 +181,23 @@ export class CcResolver extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResolverProps) {
-        this._apiId = config.apiId;
-        this._cachingConfig.internalValue = config.cachingConfig;
-        this._code = config.code;
-        this._codeS3Location = config.codeS3Location;
-        this._dataSourceName = config.dataSourceName;
-        this._fieldName = config.fieldName;
-        this._kind = config.kind;
-        this._maxBatchSize = config.maxBatchSize;
-        this._metricsConfig = config.metricsConfig;
-        this._pipelineConfig.internalValue = config.pipelineConfig;
-        this._requestMappingTemplate = config.requestMappingTemplate;
-        this._requestMappingTemplateS3Location = config.requestMappingTemplateS3Location;
-        this._responseMappingTemplate = config.responseMappingTemplate;
-        this._responseMappingTemplateS3Location = config.responseMappingTemplateS3Location;
-        this._runtime.internalValue = config.runtime;
-        this._syncConfig.internalValue = config.syncConfig;
-        this._typeName = config.typeName;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.cachingConfig !== undefined) { this._cachingConfig.internalValue = config.cachingConfig; }
+        if (config.code !== undefined) { this._code = config.code; }
+        if (config.codeS3Location !== undefined) { this._codeS3Location = config.codeS3Location; }
+        if (config.dataSourceName !== undefined) { this._dataSourceName = config.dataSourceName; }
+        if (config.fieldName !== undefined) { this._fieldName = config.fieldName; }
+        if (config.kind !== undefined) { this._kind = config.kind; }
+        if (config.maxBatchSize !== undefined) { this._maxBatchSize = config.maxBatchSize; }
+        if (config.metricsConfig !== undefined) { this._metricsConfig = config.metricsConfig; }
+        if (config.pipelineConfig !== undefined) { this._pipelineConfig.internalValue = config.pipelineConfig; }
+        if (config.requestMappingTemplate !== undefined) { this._requestMappingTemplate = config.requestMappingTemplate; }
+        if (config.requestMappingTemplateS3Location !== undefined) { this._requestMappingTemplateS3Location = config.requestMappingTemplateS3Location; }
+        if (config.responseMappingTemplate !== undefined) { this._responseMappingTemplate = config.responseMappingTemplate; }
+        if (config.responseMappingTemplateS3Location !== undefined) { this._responseMappingTemplateS3Location = config.responseMappingTemplateS3Location; }
+        if (config.runtime !== undefined) { this._runtime.internalValue = config.runtime; }
+        if (config.syncConfig !== undefined) { this._syncConfig.internalValue = config.syncConfig; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
     }
 
     /** @internal */

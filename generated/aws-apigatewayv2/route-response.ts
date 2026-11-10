@@ -108,12 +108,12 @@ export class CcRouteResponse extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRouteResponseProps) {
-        this._apiId = config.apiId;
-        this._modelSelectionExpression = config.modelSelectionExpression;
-        this._responseModels = config.responseModels;
-        this._responseParameters.internalValue = config.responseParameters;
-        this._routeId = config.routeId;
-        this._routeResponseKey = config.routeResponseKey;
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.modelSelectionExpression !== undefined) { this._modelSelectionExpression = config.modelSelectionExpression; }
+        if (config.responseModels !== undefined) { this._responseModels = config.responseModels; }
+        if (config.responseParameters !== undefined) { this._responseParameters.internalValue = config.responseParameters; }
+        if (config.routeId !== undefined) { this._routeId = config.routeId; }
+        if (config.routeResponseKey !== undefined) { this._routeResponseKey = config.routeResponseKey; }
     }
 
     /** @internal */

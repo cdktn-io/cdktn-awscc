@@ -98,10 +98,10 @@ export class CcWorker extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkerProps) {
-        this._farmId = config.farmId;
-        this._fleetId = config.fleetId;
-        this._hostProperties.internalValue = config.hostProperties;
-        this._tags.internalValue = config.tags;
+        if (config.farmId !== undefined) { this._farmId = config.farmId; }
+        if (config.fleetId !== undefined) { this._fleetId = config.fleetId; }
+        if (config.hostProperties !== undefined) { this._hostProperties.internalValue = config.hostProperties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

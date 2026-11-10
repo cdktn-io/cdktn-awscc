@@ -90,9 +90,9 @@ export class CcArchiveRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcArchiveRuleProps) {
-        this._analyzerName = config.analyzerName;
-        this._filter.internalValue = config.filter;
-        this._ruleName = config.ruleName;
+        if (config.analyzerName !== undefined) { this._analyzerName = config.analyzerName; }
+        if (config.filter !== undefined) { this._filter.internalValue = config.filter; }
+        if (config.ruleName !== undefined) { this._ruleName = config.ruleName; }
     }
 
     /** @internal */

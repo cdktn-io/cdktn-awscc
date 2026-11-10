@@ -83,9 +83,9 @@ export class CcDocumentationVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDocumentationVersionProps) {
-        this._description = config.description;
-        this._documentationVersion = config.documentationVersion;
-        this._restApiId = config.restApiId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.documentationVersion !== undefined) { this._documentationVersion = config.documentationVersion; }
+        if (config.restApiId !== undefined) { this._restApiId = config.restApiId; }
     }
 
     /** @internal */

@@ -140,15 +140,15 @@ export class CcRole extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRoleProps) {
-        this._assumeRolePolicyDocument = config.assumeRolePolicyDocument;
-        this._description = config.description;
-        this._managedPolicyArns = config.managedPolicyArns;
-        this._maxSessionDuration = config.maxSessionDuration;
-        this._path = config.path;
-        this._permissionsBoundary = config.permissionsBoundary;
-        this._policies.internalValue = config.policies;
-        this._roleName = config.roleName;
-        this._tags.internalValue = config.tags;
+        if (config.assumeRolePolicyDocument !== undefined) { this._assumeRolePolicyDocument = config.assumeRolePolicyDocument; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.managedPolicyArns !== undefined) { this._managedPolicyArns = config.managedPolicyArns; }
+        if (config.maxSessionDuration !== undefined) { this._maxSessionDuration = config.maxSessionDuration; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.permissionsBoundary !== undefined) { this._permissionsBoundary = config.permissionsBoundary; }
+        if (config.policies !== undefined) { this._policies.internalValue = config.policies; }
+        if (config.roleName !== undefined) { this._roleName = config.roleName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -90,9 +90,9 @@ export class CcProtocolsList extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProtocolsListProps) {
-        this._listName = config.listName;
-        this._protocolsList = config.protocolsList;
-        this._tags.internalValue = config.tags;
+        if (config.listName !== undefined) { this._listName = config.listName; }
+        if (config.protocolsList !== undefined) { this._protocolsList = config.protocolsList; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

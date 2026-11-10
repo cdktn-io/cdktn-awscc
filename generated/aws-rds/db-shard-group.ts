@@ -127,13 +127,13 @@ export class CcDBShardGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBShardGroupProps) {
-        this._computeRedundancy = config.computeRedundancy;
-        this._dbClusterIdentifier = config.dbClusterIdentifier;
-        this._dbShardGroupIdentifier = config.dbShardGroupIdentifier;
-        this._maxAcu = config.maxAcu;
-        this._minAcu = config.minAcu;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._tags.internalValue = config.tags;
+        if (config.computeRedundancy !== undefined) { this._computeRedundancy = config.computeRedundancy; }
+        if (config.dbClusterIdentifier !== undefined) { this._dbClusterIdentifier = config.dbClusterIdentifier; }
+        if (config.dbShardGroupIdentifier !== undefined) { this._dbShardGroupIdentifier = config.dbShardGroupIdentifier; }
+        if (config.maxAcu !== undefined) { this._maxAcu = config.maxAcu; }
+        if (config.minAcu !== undefined) { this._minAcu = config.minAcu; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

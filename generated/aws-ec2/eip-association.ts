@@ -100,11 +100,11 @@ export class CcEIPAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEIPAssociationProps = {}) {
-        this._allocationId = config.allocationId;
-        this._eip = config.eip;
-        this._instanceId = config.instanceId;
-        this._networkInterfaceId = config.networkInterfaceId;
-        this._privateIpAddress = config.privateIpAddress;
+        if (config.allocationId !== undefined) { this._allocationId = config.allocationId; }
+        if (config.eip !== undefined) { this._eip = config.eip; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.networkInterfaceId !== undefined) { this._networkInterfaceId = config.networkInterfaceId; }
+        if (config.privateIpAddress !== undefined) { this._privateIpAddress = config.privateIpAddress; }
     }
 
     /** @internal */

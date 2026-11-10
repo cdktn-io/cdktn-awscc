@@ -189,25 +189,25 @@ export class CcInfluxDBCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInfluxDBClusterProps = {}) {
-        this._allocatedStorage = config.allocatedStorage;
-        this._bucket = config.bucket;
-        this._dbInstanceType = config.dbInstanceType;
-        this._dbParameterGroupIdentifier = config.dbParameterGroupIdentifier;
-        this._dbStorageType = config.dbStorageType;
-        this._deploymentType = config.deploymentType;
-        this._failoverMode = config.failoverMode;
-        this._logDeliveryConfiguration.internalValue = config.logDeliveryConfiguration;
-        this._maintenanceSchedule.internalValue = config.maintenanceSchedule;
-        this._name = config.name;
-        this._networkType = config.networkType;
-        this._organization = config.organization;
-        this._password = config.password;
-        this._port = config.port;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._tags.internalValue = config.tags;
-        this._username = config.username;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
-        this._vpcSubnetIds = config.vpcSubnetIds;
+        if (config.allocatedStorage !== undefined) { this._allocatedStorage = config.allocatedStorage; }
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.dbInstanceType !== undefined) { this._dbInstanceType = config.dbInstanceType; }
+        if (config.dbParameterGroupIdentifier !== undefined) { this._dbParameterGroupIdentifier = config.dbParameterGroupIdentifier; }
+        if (config.dbStorageType !== undefined) { this._dbStorageType = config.dbStorageType; }
+        if (config.deploymentType !== undefined) { this._deploymentType = config.deploymentType; }
+        if (config.failoverMode !== undefined) { this._failoverMode = config.failoverMode; }
+        if (config.logDeliveryConfiguration !== undefined) { this._logDeliveryConfiguration.internalValue = config.logDeliveryConfiguration; }
+        if (config.maintenanceSchedule !== undefined) { this._maintenanceSchedule.internalValue = config.maintenanceSchedule; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.organization !== undefined) { this._organization = config.organization; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.username !== undefined) { this._username = config.username; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
+        if (config.vpcSubnetIds !== undefined) { this._vpcSubnetIds = config.vpcSubnetIds; }
     }
 
     /** @internal */

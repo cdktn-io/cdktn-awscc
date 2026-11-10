@@ -108,12 +108,12 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDeliveryChannelProps) {
-        this._configSnapshotDeliveryProperties.internalValue = config.configSnapshotDeliveryProperties;
-        this._name = config.name;
-        this._s3BucketName = config.s3BucketName;
-        this._s3KeyPrefix = config.s3KeyPrefix;
-        this._s3KmsKeyArn = config.s3KmsKeyArn;
-        this._snsTopicArn = config.snsTopicArn;
+        if (config.configSnapshotDeliveryProperties !== undefined) { this._configSnapshotDeliveryProperties.internalValue = config.configSnapshotDeliveryProperties; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.s3BucketName !== undefined) { this._s3BucketName = config.s3BucketName; }
+        if (config.s3KeyPrefix !== undefined) { this._s3KeyPrefix = config.s3KeyPrefix; }
+        if (config.s3KmsKeyArn !== undefined) { this._s3KmsKeyArn = config.s3KmsKeyArn; }
+        if (config.snsTopicArn !== undefined) { this._snsTopicArn = config.snsTopicArn; }
     }
 
     /** @internal */

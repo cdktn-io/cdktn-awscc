@@ -86,9 +86,9 @@ export class CcChannelGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelGroupProps) {
-        this._channelGroupName = config.channelGroupName;
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
+        if (config.channelGroupName !== undefined) { this._channelGroupName = config.channelGroupName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

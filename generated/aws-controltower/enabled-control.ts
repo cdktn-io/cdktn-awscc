@@ -83,8 +83,8 @@ export class CcEnabledControl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnabledControlProps) {
-        this._controlIdentifier = config.controlIdentifier;
-        this._targetIdentifier = config.targetIdentifier;
+        if (config.controlIdentifier !== undefined) { this._controlIdentifier = config.controlIdentifier; }
+        if (config.targetIdentifier !== undefined) { this._targetIdentifier = config.targetIdentifier; }
     }
 
     /** @internal */

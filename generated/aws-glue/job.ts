@@ -213,29 +213,29 @@ export class CcJob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobProps) {
-        this._allocatedCapacity = config.allocatedCapacity;
-        this._command.internalValue = config.command;
-        this._connections.internalValue = config.connections;
-        this._defaultArguments = config.defaultArguments;
-        this._description = config.description;
-        this._executionClass = config.executionClass;
-        this._executionProperty.internalValue = config.executionProperty;
-        this._glueVersion = config.glueVersion;
-        this._jobMode = config.jobMode;
-        this._jobRunQueuingEnabled = config.jobRunQueuingEnabled;
-        this._logUri = config.logUri;
-        this._maintenanceWindow = config.maintenanceWindow;
-        this._maxCapacity = config.maxCapacity;
-        this._maxRetries = config.maxRetries;
-        this._name = config.name;
-        this._nonOverridableArguments = config.nonOverridableArguments;
-        this._notificationProperty.internalValue = config.notificationProperty;
-        this._numberOfWorkers = config.numberOfWorkers;
-        this._role = config.role;
-        this._securityConfiguration = config.securityConfiguration;
-        this._tags = config.tags;
-        this._timeout = config.timeout;
-        this._workerType = config.workerType;
+        if (config.allocatedCapacity !== undefined) { this._allocatedCapacity = config.allocatedCapacity; }
+        if (config.command !== undefined) { this._command.internalValue = config.command; }
+        if (config.connections !== undefined) { this._connections.internalValue = config.connections; }
+        if (config.defaultArguments !== undefined) { this._defaultArguments = config.defaultArguments; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionClass !== undefined) { this._executionClass = config.executionClass; }
+        if (config.executionProperty !== undefined) { this._executionProperty.internalValue = config.executionProperty; }
+        if (config.glueVersion !== undefined) { this._glueVersion = config.glueVersion; }
+        if (config.jobMode !== undefined) { this._jobMode = config.jobMode; }
+        if (config.jobRunQueuingEnabled !== undefined) { this._jobRunQueuingEnabled = config.jobRunQueuingEnabled; }
+        if (config.logUri !== undefined) { this._logUri = config.logUri; }
+        if (config.maintenanceWindow !== undefined) { this._maintenanceWindow = config.maintenanceWindow; }
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.maxRetries !== undefined) { this._maxRetries = config.maxRetries; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.nonOverridableArguments !== undefined) { this._nonOverridableArguments = config.nonOverridableArguments; }
+        if (config.notificationProperty !== undefined) { this._notificationProperty.internalValue = config.notificationProperty; }
+        if (config.numberOfWorkers !== undefined) { this._numberOfWorkers = config.numberOfWorkers; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.securityConfiguration !== undefined) { this._securityConfiguration = config.securityConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
+        if (config.workerType !== undefined) { this._workerType = config.workerType; }
     }
 
     /** @internal */

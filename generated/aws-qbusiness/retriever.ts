@@ -98,12 +98,12 @@ export class CcRetriever extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRetrieverProps) {
-        this._applicationId = config.applicationId;
-        this._configuration.internalValue = config.configuration;
-        this._displayName = config.displayName;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

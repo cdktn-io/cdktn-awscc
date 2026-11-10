@@ -90,9 +90,9 @@ export class CcReadinessCheck extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReadinessCheckProps = {}) {
-        this._readinessCheckName = config.readinessCheckName;
-        this._resourceSetName = config.resourceSetName;
-        this._tags.internalValue = config.tags;
+        if (config.readinessCheckName !== undefined) { this._readinessCheckName = config.readinessCheckName; }
+        if (config.resourceSetName !== undefined) { this._resourceSetName = config.resourceSetName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

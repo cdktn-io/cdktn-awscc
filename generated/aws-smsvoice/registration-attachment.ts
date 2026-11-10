@@ -90,9 +90,9 @@ export class CcRegistrationAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRegistrationAttachmentProps = {}) {
-        this._attachmentBody = config.attachmentBody;
-        this._attachmentUrl = config.attachmentUrl;
-        this._tags.internalValue = config.tags;
+        if (config.attachmentBody !== undefined) { this._attachmentBody = config.attachmentBody; }
+        if (config.attachmentUrl !== undefined) { this._attachmentUrl = config.attachmentUrl; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

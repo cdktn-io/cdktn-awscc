@@ -78,7 +78,7 @@ export class CcKeyGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyGroupProps) {
-        this._keyGroupConfig.internalValue = config.keyGroupConfig;
+        if (config.keyGroupConfig !== undefined) { this._keyGroupConfig.internalValue = config.keyGroupConfig; }
     }
 
     /** @internal */

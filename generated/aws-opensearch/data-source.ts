@@ -97,10 +97,10 @@ export class CcDataSource extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataSourceProps) {
-        this._dataSourceType.internalValue = config.dataSourceType;
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._name = config.name;
+        if (config.dataSourceType !== undefined) { this._dataSourceType.internalValue = config.dataSourceType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

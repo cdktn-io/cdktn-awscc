@@ -96,10 +96,10 @@ export class CcUserGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserGroupProps) {
-        this._engine = config.engine;
-        this._tags.internalValue = config.tags;
-        this._userGroupId = config.userGroupId;
-        this._userIds = config.userIds;
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userGroupId !== undefined) { this._userGroupId = config.userGroupId; }
+        if (config.userIds !== undefined) { this._userIds = config.userIds; }
     }
 
     /** @internal */

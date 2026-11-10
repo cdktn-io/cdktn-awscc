@@ -108,12 +108,12 @@ export class CcIPAMPrefixListResolverTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPAMPrefixListResolverTargetProps) {
-        this._desiredVersion = config.desiredVersion;
-        this._ipamPrefixListResolverId = config.ipamPrefixListResolverId;
-        this._prefixListId = config.prefixListId;
-        this._prefixListRegion = config.prefixListRegion;
-        this._tags.internalValue = config.tags;
-        this._trackLatestVersion = config.trackLatestVersion;
+        if (config.desiredVersion !== undefined) { this._desiredVersion = config.desiredVersion; }
+        if (config.ipamPrefixListResolverId !== undefined) { this._ipamPrefixListResolverId = config.ipamPrefixListResolverId; }
+        if (config.prefixListId !== undefined) { this._prefixListId = config.prefixListId; }
+        if (config.prefixListRegion !== undefined) { this._prefixListRegion = config.prefixListRegion; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackLatestVersion !== undefined) { this._trackLatestVersion = config.trackLatestVersion; }
     }
 
     /** @internal */

@@ -124,18 +124,18 @@ export class CcMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMonitorProps) {
-        this._healthEventsConfig.internalValue = config.healthEventsConfig;
-        this._includeLinkedAccounts = config.includeLinkedAccounts;
-        this._internetMeasurementsLogDelivery.internalValue = config.internetMeasurementsLogDelivery;
-        this._linkedAccountId = config.linkedAccountId;
-        this._maxCityNetworksToMonitor = config.maxCityNetworksToMonitor;
-        this._monitorName = config.monitorName;
-        this._resources = config.resources;
-        this._resourcesToAdd = config.resourcesToAdd;
-        this._resourcesToRemove = config.resourcesToRemove;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
-        this._trafficPercentageToMonitor = config.trafficPercentageToMonitor;
+        if (config.healthEventsConfig !== undefined) { this._healthEventsConfig.internalValue = config.healthEventsConfig; }
+        if (config.includeLinkedAccounts !== undefined) { this._includeLinkedAccounts = config.includeLinkedAccounts; }
+        if (config.internetMeasurementsLogDelivery !== undefined) { this._internetMeasurementsLogDelivery.internalValue = config.internetMeasurementsLogDelivery; }
+        if (config.linkedAccountId !== undefined) { this._linkedAccountId = config.linkedAccountId; }
+        if (config.maxCityNetworksToMonitor !== undefined) { this._maxCityNetworksToMonitor = config.maxCityNetworksToMonitor; }
+        if (config.monitorName !== undefined) { this._monitorName = config.monitorName; }
+        if (config.resources !== undefined) { this._resources = config.resources; }
+        if (config.resourcesToAdd !== undefined) { this._resourcesToAdd = config.resourcesToAdd; }
+        if (config.resourcesToRemove !== undefined) { this._resourcesToRemove = config.resourcesToRemove; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficPercentageToMonitor !== undefined) { this._trafficPercentageToMonitor = config.trafficPercentageToMonitor; }
     }
 
     /** @internal */

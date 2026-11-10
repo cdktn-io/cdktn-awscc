@@ -98,10 +98,10 @@ export class CcCapacityReservation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityReservationProps) {
-        this._capacityAssignmentConfiguration.internalValue = config.capacityAssignmentConfiguration;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._targetDpus = config.targetDpus;
+        if (config.capacityAssignmentConfiguration !== undefined) { this._capacityAssignmentConfiguration.internalValue = config.capacityAssignmentConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDpus !== undefined) { this._targetDpus = config.targetDpus; }
     }
 
     /** @internal */

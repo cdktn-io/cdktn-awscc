@@ -101,11 +101,11 @@ export class CcTopic extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicProps) {
-        this._clusterArn = config.clusterArn;
-        this._configs = config.configs;
-        this._partitionCount = config.partitionCount;
-        this._replicationFactor = config.replicationFactor;
-        this._topicName = config.topicName;
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.configs !== undefined) { this._configs = config.configs; }
+        if (config.partitionCount !== undefined) { this._partitionCount = config.partitionCount; }
+        if (config.replicationFactor !== undefined) { this._replicationFactor = config.replicationFactor; }
+        if (config.topicName !== undefined) { this._topicName = config.topicName; }
     }
 
     /** @internal */

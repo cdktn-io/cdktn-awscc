@@ -109,12 +109,12 @@ export class CcHub extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHubProps) {
-        this._hubDescription = config.hubDescription;
-        this._hubDisplayName = config.hubDisplayName;
-        this._hubName = config.hubName;
-        this._hubSearchKeywords = config.hubSearchKeywords;
-        this._s3StorageConfig.internalValue = config.s3StorageConfig;
-        this._tags.internalValue = config.tags;
+        if (config.hubDescription !== undefined) { this._hubDescription = config.hubDescription; }
+        if (config.hubDisplayName !== undefined) { this._hubDisplayName = config.hubDisplayName; }
+        if (config.hubName !== undefined) { this._hubName = config.hubName; }
+        if (config.hubSearchKeywords !== undefined) { this._hubSearchKeywords = config.hubSearchKeywords; }
+        if (config.s3StorageConfig !== undefined) { this._s3StorageConfig.internalValue = config.s3StorageConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

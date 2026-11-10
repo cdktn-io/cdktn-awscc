@@ -111,13 +111,13 @@ export class CcDataset extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatasetProps) {
-        this._dataFrequency = config.dataFrequency;
-        this._datasetName = config.datasetName;
-        this._datasetType = config.datasetType;
-        this._domain = config.domain;
-        this._encryptionConfig.internalValue = config.encryptionConfig;
-        this._schema.internalValue = config.schema;
-        this._tags.internalValue = config.tags;
+        if (config.dataFrequency !== undefined) { this._dataFrequency = config.dataFrequency; }
+        if (config.datasetName !== undefined) { this._datasetName = config.datasetName; }
+        if (config.datasetType !== undefined) { this._datasetType = config.datasetType; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.encryptionConfig !== undefined) { this._encryptionConfig.internalValue = config.encryptionConfig; }
+        if (config.schema !== undefined) { this._schema.internalValue = config.schema; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

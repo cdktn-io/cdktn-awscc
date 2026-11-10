@@ -177,22 +177,22 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoadBalancerProps) {
-        this._accessLoggingPolicy.internalValue = config.accessLoggingPolicy;
-        this._appCookieStickinessPolicy.internalValue = config.appCookieStickinessPolicy;
-        this._availabilityZones = config.availabilityZones;
-        this._connectionDrainingPolicy.internalValue = config.connectionDrainingPolicy;
-        this._connectionSettings.internalValue = config.connectionSettings;
-        this._crossZone = config.crossZone;
-        this._healthCheck.internalValue = config.healthCheck;
-        this._instances = config.instances;
-        this._lbCookieStickinessPolicy.internalValue = config.lbCookieStickinessPolicy;
-        this._listeners.internalValue = config.listeners;
-        this._loadBalancerName = config.loadBalancerName;
-        this._policies.internalValue = config.policies;
-        this._scheme = config.scheme;
-        this._securityGroups = config.securityGroups;
-        this._subnets = config.subnets;
-        this._tags.internalValue = config.tags;
+        if (config.accessLoggingPolicy !== undefined) { this._accessLoggingPolicy.internalValue = config.accessLoggingPolicy; }
+        if (config.appCookieStickinessPolicy !== undefined) { this._appCookieStickinessPolicy.internalValue = config.appCookieStickinessPolicy; }
+        if (config.availabilityZones !== undefined) { this._availabilityZones = config.availabilityZones; }
+        if (config.connectionDrainingPolicy !== undefined) { this._connectionDrainingPolicy.internalValue = config.connectionDrainingPolicy; }
+        if (config.connectionSettings !== undefined) { this._connectionSettings.internalValue = config.connectionSettings; }
+        if (config.crossZone !== undefined) { this._crossZone = config.crossZone; }
+        if (config.healthCheck !== undefined) { this._healthCheck.internalValue = config.healthCheck; }
+        if (config.instances !== undefined) { this._instances = config.instances; }
+        if (config.lbCookieStickinessPolicy !== undefined) { this._lbCookieStickinessPolicy.internalValue = config.lbCookieStickinessPolicy; }
+        if (config.listeners !== undefined) { this._listeners.internalValue = config.listeners; }
+        if (config.loadBalancerName !== undefined) { this._loadBalancerName = config.loadBalancerName; }
+        if (config.policies !== undefined) { this._policies.internalValue = config.policies; }
+        if (config.scheme !== undefined) { this._scheme = config.scheme; }
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.subnets !== undefined) { this._subnets = config.subnets; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

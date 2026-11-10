@@ -83,8 +83,8 @@ export class CcLogStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLogStreamProps) {
-        this._logGroupName = config.logGroupName;
-        this._logStreamName = config.logStreamName;
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.logStreamName !== undefined) { this._logStreamName = config.logStreamName; }
     }
 
     /** @internal */

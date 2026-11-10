@@ -90,9 +90,9 @@ export class CcDatabaseSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatabaseSnapshotProps) {
-        this._relationalDatabaseName = config.relationalDatabaseName;
-        this._relationalDatabaseSnapshotName = config.relationalDatabaseSnapshotName;
-        this._tags.internalValue = config.tags;
+        if (config.relationalDatabaseName !== undefined) { this._relationalDatabaseName = config.relationalDatabaseName; }
+        if (config.relationalDatabaseSnapshotName !== undefined) { this._relationalDatabaseSnapshotName = config.relationalDatabaseSnapshotName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

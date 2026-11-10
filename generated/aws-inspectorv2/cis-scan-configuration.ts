@@ -101,11 +101,11 @@ export class CcCisScanConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCisScanConfigurationProps) {
-        this._scanName = config.scanName;
-        this._schedule.internalValue = config.schedule;
-        this._securityLevel = config.securityLevel;
-        this._tags = config.tags;
-        this._targets.internalValue = config.targets;
+        if (config.scanName !== undefined) { this._scanName = config.scanName; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.securityLevel !== undefined) { this._securityLevel = config.securityLevel; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
     }
 
     /** @internal */

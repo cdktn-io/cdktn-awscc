@@ -137,16 +137,16 @@ export class CcAppMonitor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppMonitorProps) {
-        this._appMonitorConfiguration.internalValue = config.appMonitorConfiguration;
-        this._customEvents.internalValue = config.customEvents;
-        this._cwLogEnabled = config.cwLogEnabled;
-        this._deobfuscationConfiguration.internalValue = config.deobfuscationConfiguration;
-        this._domain = config.domain;
-        this._domainList = config.domainList;
-        this._name = config.name;
-        this._platform = config.platform;
-        this._resourcePolicy.internalValue = config.resourcePolicy;
-        this._tags.internalValue = config.tags;
+        if (config.appMonitorConfiguration !== undefined) { this._appMonitorConfiguration.internalValue = config.appMonitorConfiguration; }
+        if (config.customEvents !== undefined) { this._customEvents.internalValue = config.customEvents; }
+        if (config.cwLogEnabled !== undefined) { this._cwLogEnabled = config.cwLogEnabled; }
+        if (config.deobfuscationConfiguration !== undefined) { this._deobfuscationConfiguration.internalValue = config.deobfuscationConfiguration; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.domainList !== undefined) { this._domainList = config.domainList; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.platform !== undefined) { this._platform = config.platform; }
+        if (config.resourcePolicy !== undefined) { this._resourcePolicy.internalValue = config.resourcePolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

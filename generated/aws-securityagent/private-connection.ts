@@ -95,10 +95,10 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrivateConnectionProps) {
-        this._certificate = config.certificate;
-        this._mode.internalValue = config.mode;
-        this._privateConnectionName = config.privateConnectionName;
-        this._tags.internalValue = config.tags;
+        if (config.certificate !== undefined) { this._certificate = config.certificate; }
+        if (config.mode !== undefined) { this._mode.internalValue = config.mode; }
+        if (config.privateConnectionName !== undefined) { this._privateConnectionName = config.privateConnectionName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -134,16 +134,16 @@ export class CcDocument extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDocumentProps) {
-        this._attachments.internalValue = config.attachments;
-        this._content = config.content;
-        this._documentFormat = config.documentFormat;
-        this._documentType = config.documentType;
-        this._name = config.name;
-        this._requires.internalValue = config.requires;
-        this._tags.internalValue = config.tags;
-        this._targetType = config.targetType;
-        this._updateMethod = config.updateMethod;
-        this._versionName = config.versionName;
+        if (config.attachments !== undefined) { this._attachments.internalValue = config.attachments; }
+        if (config.content !== undefined) { this._content = config.content; }
+        if (config.documentFormat !== undefined) { this._documentFormat = config.documentFormat; }
+        if (config.documentType !== undefined) { this._documentType = config.documentType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.requires !== undefined) { this._requires.internalValue = config.requires; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
+        if (config.updateMethod !== undefined) { this._updateMethod = config.updateMethod; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
     }
 
     /** @internal */

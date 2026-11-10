@@ -96,10 +96,10 @@ export class CcAccessPoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessPointProps) {
-        this._bucket = config.bucket;
-        this._name = config.name;
-        this._policy = config.policy;
-        this._vpcConfiguration.internalValue = config.vpcConfiguration;
+        if (config.bucket !== undefined) { this._bucket = config.bucket; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.policy !== undefined) { this._policy = config.policy; }
+        if (config.vpcConfiguration !== undefined) { this._vpcConfiguration.internalValue = config.vpcConfiguration; }
     }
 
     /** @internal */

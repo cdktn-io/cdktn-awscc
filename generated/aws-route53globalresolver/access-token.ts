@@ -92,11 +92,11 @@ export class CcAccessToken extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessTokenProps) {
-        this._clientToken = config.clientToken;
-        this._dnsViewId = config.dnsViewId;
-        this._expiresAt = config.expiresAt;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.clientToken !== undefined) { this._clientToken = config.clientToken; }
+        if (config.dnsViewId !== undefined) { this._dnsViewId = config.dnsViewId; }
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

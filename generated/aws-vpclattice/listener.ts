@@ -100,12 +100,12 @@ export class CcListener extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcListenerProps) {
-        this._defaultAction.internalValue = config.defaultAction;
-        this._name = config.name;
-        this._port = config.port;
-        this._protocol = config.protocol;
-        this._serviceIdentifier = config.serviceIdentifier;
-        this._tags.internalValue = config.tags;
+        if (config.defaultAction !== undefined) { this._defaultAction.internalValue = config.defaultAction; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.serviceIdentifier !== undefined) { this._serviceIdentifier = config.serviceIdentifier; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

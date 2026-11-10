@@ -96,11 +96,11 @@ export class CcPrivacyBudgetTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrivacyBudgetTemplateProps) {
-        this._autoRefresh = config.autoRefresh;
-        this._membershipIdentifier = config.membershipIdentifier;
-        this._parameters.internalValue = config.parameters;
-        this._privacyBudgetType = config.privacyBudgetType;
-        this._tags.internalValue = config.tags;
+        if (config.autoRefresh !== undefined) { this._autoRefresh = config.autoRefresh; }
+        if (config.membershipIdentifier !== undefined) { this._membershipIdentifier = config.membershipIdentifier; }
+        if (config.parameters !== undefined) { this._parameters.internalValue = config.parameters; }
+        if (config.privacyBudgetType !== undefined) { this._privacyBudgetType = config.privacyBudgetType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

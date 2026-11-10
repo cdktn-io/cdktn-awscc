@@ -170,22 +170,22 @@ export class CcEventDataStore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventDataStoreProps = {}) {
-        this._advancedEventSelectors.internalValue = config.advancedEventSelectors;
-        this._billingMode = config.billingMode;
-        this._contextKeySelectors.internalValue = config.contextKeySelectors;
-        this._federationEnabled = config.federationEnabled;
-        this._federationRoleArn = config.federationRoleArn;
-        this._ingestionEnabled = config.ingestionEnabled;
-        this._insightSelectors.internalValue = config.insightSelectors;
-        this._insightsDestination = config.insightsDestination;
-        this._kmsKeyId = config.kmsKeyId;
-        this._maxEventSize = config.maxEventSize;
-        this._multiRegionEnabled = config.multiRegionEnabled;
-        this._name = config.name;
-        this._organizationEnabled = config.organizationEnabled;
-        this._retentionPeriod = config.retentionPeriod;
-        this._tags.internalValue = config.tags;
-        this._terminationProtectionEnabled = config.terminationProtectionEnabled;
+        if (config.advancedEventSelectors !== undefined) { this._advancedEventSelectors.internalValue = config.advancedEventSelectors; }
+        if (config.billingMode !== undefined) { this._billingMode = config.billingMode; }
+        if (config.contextKeySelectors !== undefined) { this._contextKeySelectors.internalValue = config.contextKeySelectors; }
+        if (config.federationEnabled !== undefined) { this._federationEnabled = config.federationEnabled; }
+        if (config.federationRoleArn !== undefined) { this._federationRoleArn = config.federationRoleArn; }
+        if (config.ingestionEnabled !== undefined) { this._ingestionEnabled = config.ingestionEnabled; }
+        if (config.insightSelectors !== undefined) { this._insightSelectors.internalValue = config.insightSelectors; }
+        if (config.insightsDestination !== undefined) { this._insightsDestination = config.insightsDestination; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.maxEventSize !== undefined) { this._maxEventSize = config.maxEventSize; }
+        if (config.multiRegionEnabled !== undefined) { this._multiRegionEnabled = config.multiRegionEnabled; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.organizationEnabled !== undefined) { this._organizationEnabled = config.organizationEnabled; }
+        if (config.retentionPeriod !== undefined) { this._retentionPeriod = config.retentionPeriod; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.terminationProtectionEnabled !== undefined) { this._terminationProtectionEnabled = config.terminationProtectionEnabled; }
     }
 
     /** @internal */

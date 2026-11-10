@@ -95,10 +95,10 @@ export class CcBillEstimate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBillEstimateProps) {
-        this._billScenarioId = config.billScenarioId;
-        this._expiresAt = config.expiresAt;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.billScenarioId !== undefined) { this._billScenarioId = config.billScenarioId; }
+        if (config.expiresAt !== undefined) { this._expiresAt = config.expiresAt; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

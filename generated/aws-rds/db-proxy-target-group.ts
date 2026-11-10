@@ -103,12 +103,12 @@ export class CcDBProxyTargetGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBProxyTargetGroupProps) {
-        this._connectionPoolConfigurationInfo.internalValue = config.connectionPoolConfigurationInfo;
-        this._dbClusterIdentifiers = config.dbClusterIdentifiers;
-        this._dbInstanceIdentifiers = config.dbInstanceIdentifiers;
-        this._dbProxyName = config.dbProxyName;
-        this._tags.internalValue = config.tags;
-        this._targetGroupName = config.targetGroupName;
+        if (config.connectionPoolConfigurationInfo !== undefined) { this._connectionPoolConfigurationInfo.internalValue = config.connectionPoolConfigurationInfo; }
+        if (config.dbClusterIdentifiers !== undefined) { this._dbClusterIdentifiers = config.dbClusterIdentifiers; }
+        if (config.dbInstanceIdentifiers !== undefined) { this._dbInstanceIdentifiers = config.dbInstanceIdentifiers; }
+        if (config.dbProxyName !== undefined) { this._dbProxyName = config.dbProxyName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetGroupName !== undefined) { this._targetGroupName = config.targetGroupName; }
     }
 
     /** @internal */

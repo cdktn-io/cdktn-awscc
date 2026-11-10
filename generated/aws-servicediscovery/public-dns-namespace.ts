@@ -99,10 +99,10 @@ export class CcPublicDnsNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublicDnsNamespaceProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._properties.internalValue = config.properties;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.properties !== undefined) { this._properties.internalValue = config.properties; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

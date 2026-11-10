@@ -80,7 +80,7 @@ export class CcNotificationChannel extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNotificationChannelProps) {
-        this._config.internalValue = config.config;
+        if (config.config !== undefined) { this._config.internalValue = config.config; }
     }
 
     /** @internal */

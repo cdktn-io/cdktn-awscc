@@ -96,9 +96,9 @@ export class CcGroupPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupPolicyProps) {
-        this._groupName = config.groupName;
-        this._policyDocument = config.policyDocument;
-        this._policyName = config.policyName;
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.policyName !== undefined) { this._policyName = config.policyName; }
     }
 
     /** @internal */

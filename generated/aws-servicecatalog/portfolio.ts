@@ -92,11 +92,11 @@ export class CcPortfolio extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPortfolioProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._providerName = config.providerName;
-        this._tags.internalValue = config.tags;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.providerName !== undefined) { this._providerName = config.providerName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

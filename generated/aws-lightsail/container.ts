@@ -129,14 +129,14 @@ export class CcContainer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcContainerProps) {
-        this._containerServiceDeployment.internalValue = config.containerServiceDeployment;
-        this._isDisabled = config.isDisabled;
-        this._power = config.power;
-        this._privateRegistryAccess.internalValue = config.privateRegistryAccess;
-        this._publicDomainNames.internalValue = config.publicDomainNames;
-        this._scale = config.scale;
-        this._serviceName = config.serviceName;
-        this._tags.internalValue = config.tags;
+        if (config.containerServiceDeployment !== undefined) { this._containerServiceDeployment.internalValue = config.containerServiceDeployment; }
+        if (config.isDisabled !== undefined) { this._isDisabled = config.isDisabled; }
+        if (config.power !== undefined) { this._power = config.power; }
+        if (config.privateRegistryAccess !== undefined) { this._privateRegistryAccess.internalValue = config.privateRegistryAccess; }
+        if (config.publicDomainNames !== undefined) { this._publicDomainNames.internalValue = config.publicDomainNames; }
+        if (config.scale !== undefined) { this._scale = config.scale; }
+        if (config.serviceName !== undefined) { this._serviceName = config.serviceName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

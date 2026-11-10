@@ -119,14 +119,14 @@ export class CcScheduledAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledActionProps) {
-        this._autoScalingGroupName = config.autoScalingGroupName;
-        this._desiredCapacity = config.desiredCapacity;
-        this._endTime = config.endTime;
-        this._maxSize = config.maxSize;
-        this._minSize = config.minSize;
-        this._recurrence = config.recurrence;
-        this._startTime = config.startTime;
-        this._timeZone = config.timeZone;
+        if (config.autoScalingGroupName !== undefined) { this._autoScalingGroupName = config.autoScalingGroupName; }
+        if (config.desiredCapacity !== undefined) { this._desiredCapacity = config.desiredCapacity; }
+        if (config.endTime !== undefined) { this._endTime = config.endTime; }
+        if (config.maxSize !== undefined) { this._maxSize = config.maxSize; }
+        if (config.minSize !== undefined) { this._minSize = config.minSize; }
+        if (config.recurrence !== undefined) { this._recurrence = config.recurrence; }
+        if (config.startTime !== undefined) { this._startTime = config.startTime; }
+        if (config.timeZone !== undefined) { this._timeZone = config.timeZone; }
     }
 
     /** @internal */

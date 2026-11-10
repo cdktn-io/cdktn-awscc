@@ -90,9 +90,9 @@ export class CcIPAMResourceDiscoveryAssociation extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcIPAMResourceDiscoveryAssociationProps) {
-        this._ipamId = config.ipamId;
-        this._ipamResourceDiscoveryId = config.ipamResourceDiscoveryId;
-        this._tags.internalValue = config.tags;
+        if (config.ipamId !== undefined) { this._ipamId = config.ipamId; }
+        if (config.ipamResourceDiscoveryId !== undefined) { this._ipamResourceDiscoveryId = config.ipamResourceDiscoveryId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

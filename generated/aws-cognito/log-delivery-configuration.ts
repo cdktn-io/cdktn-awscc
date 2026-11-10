@@ -83,8 +83,8 @@ export class CcLogDeliveryConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLogDeliveryConfigurationProps) {
-        this._logConfigurations.internalValue = config.logConfigurations;
-        this._userPoolId = config.userPoolId;
+        if (config.logConfigurations !== undefined) { this._logConfigurations.internalValue = config.logConfigurations; }
+        if (config.userPoolId !== undefined) { this._userPoolId = config.userPoolId; }
     }
 
     /** @internal */

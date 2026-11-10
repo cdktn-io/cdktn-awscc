@@ -122,14 +122,14 @@ export class CcDataMigration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataMigrationProps) {
-        this._dataMigrationIdentifier = config.dataMigrationIdentifier;
-        this._dataMigrationName = config.dataMigrationName;
-        this._dataMigrationSettings.internalValue = config.dataMigrationSettings;
-        this._dataMigrationType = config.dataMigrationType;
-        this._migrationProjectIdentifier = config.migrationProjectIdentifier;
-        this._serviceAccessRoleArn = config.serviceAccessRoleArn;
-        this._sourceDataSettings.internalValue = config.sourceDataSettings;
-        this._tags.internalValue = config.tags;
+        if (config.dataMigrationIdentifier !== undefined) { this._dataMigrationIdentifier = config.dataMigrationIdentifier; }
+        if (config.dataMigrationName !== undefined) { this._dataMigrationName = config.dataMigrationName; }
+        if (config.dataMigrationSettings !== undefined) { this._dataMigrationSettings.internalValue = config.dataMigrationSettings; }
+        if (config.dataMigrationType !== undefined) { this._dataMigrationType = config.dataMigrationType; }
+        if (config.migrationProjectIdentifier !== undefined) { this._migrationProjectIdentifier = config.migrationProjectIdentifier; }
+        if (config.serviceAccessRoleArn !== undefined) { this._serviceAccessRoleArn = config.serviceAccessRoleArn; }
+        if (config.sourceDataSettings !== undefined) { this._sourceDataSettings.internalValue = config.sourceDataSettings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

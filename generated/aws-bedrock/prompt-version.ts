@@ -89,9 +89,9 @@ export class CcPromptVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPromptVersionProps) {
-        this._description = config.description;
-        this._promptArn = config.promptArn;
-        this._tags = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.promptArn !== undefined) { this._promptArn = config.promptArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

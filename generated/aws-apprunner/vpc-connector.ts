@@ -96,10 +96,10 @@ export class CcVpcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcConnectorProps) {
-        this._securityGroups = config.securityGroups;
-        this._subnets = config.subnets;
-        this._tags.internalValue = config.tags;
-        this._vpcConnectorName = config.vpcConnectorName;
+        if (config.securityGroups !== undefined) { this._securityGroups = config.securityGroups; }
+        if (config.subnets !== undefined) { this._subnets = config.subnets; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcConnectorName !== undefined) { this._vpcConnectorName = config.vpcConnectorName; }
     }
 
     /** @internal */

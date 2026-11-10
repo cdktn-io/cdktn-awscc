@@ -148,19 +148,19 @@ export class CcReplicationTask extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReplicationTaskProps) {
-        this._cdcStartPosition = config.cdcStartPosition;
-        this._cdcStartTime = config.cdcStartTime;
-        this._cdcStopPosition = config.cdcStopPosition;
-        this._migrationType = config.migrationType;
-        this._replicationInstanceArn = config.replicationInstanceArn;
-        this._replicationTaskIdentifier = config.replicationTaskIdentifier;
-        this._replicationTaskSettings = config.replicationTaskSettings;
-        this._resourceIdentifier = config.resourceIdentifier;
-        this._sourceEndpointArn = config.sourceEndpointArn;
-        this._tableMappings = config.tableMappings;
-        this._tags.internalValue = config.tags;
-        this._targetEndpointArn = config.targetEndpointArn;
-        this._taskData = config.taskData;
+        if (config.cdcStartPosition !== undefined) { this._cdcStartPosition = config.cdcStartPosition; }
+        if (config.cdcStartTime !== undefined) { this._cdcStartTime = config.cdcStartTime; }
+        if (config.cdcStopPosition !== undefined) { this._cdcStopPosition = config.cdcStopPosition; }
+        if (config.migrationType !== undefined) { this._migrationType = config.migrationType; }
+        if (config.replicationInstanceArn !== undefined) { this._replicationInstanceArn = config.replicationInstanceArn; }
+        if (config.replicationTaskIdentifier !== undefined) { this._replicationTaskIdentifier = config.replicationTaskIdentifier; }
+        if (config.replicationTaskSettings !== undefined) { this._replicationTaskSettings = config.replicationTaskSettings; }
+        if (config.resourceIdentifier !== undefined) { this._resourceIdentifier = config.resourceIdentifier; }
+        if (config.sourceEndpointArn !== undefined) { this._sourceEndpointArn = config.sourceEndpointArn; }
+        if (config.tableMappings !== undefined) { this._tableMappings = config.tableMappings; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetEndpointArn !== undefined) { this._targetEndpointArn = config.targetEndpointArn; }
+        if (config.taskData !== undefined) { this._taskData = config.taskData; }
     }
 
     /** @internal */

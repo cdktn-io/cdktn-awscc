@@ -102,11 +102,11 @@ export class CcDashboard extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDashboardProps) {
-        this._dashboardDefinition = config.dashboardDefinition;
-        this._dashboardDescription = config.dashboardDescription;
-        this._dashboardName = config.dashboardName;
-        this._projectId = config.projectId;
-        this._tags.internalValue = config.tags;
+        if (config.dashboardDefinition !== undefined) { this._dashboardDefinition = config.dashboardDefinition; }
+        if (config.dashboardDescription !== undefined) { this._dashboardDescription = config.dashboardDescription; }
+        if (config.dashboardName !== undefined) { this._dashboardName = config.dashboardName; }
+        if (config.projectId !== undefined) { this._projectId = config.projectId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

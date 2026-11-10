@@ -114,13 +114,13 @@ export class CcPhoneNumber extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPhoneNumberProps) {
-        this._countryCode = config.countryCode;
-        this._description = config.description;
-        this._prefix = config.prefix;
-        this._sourcePhoneNumberArn = config.sourcePhoneNumberArn;
-        this._tags.internalValue = config.tags;
-        this._targetArn = config.targetArn;
-        this._type = config.type;
+        if (config.countryCode !== undefined) { this._countryCode = config.countryCode; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.prefix !== undefined) { this._prefix = config.prefix; }
+        if (config.sourcePhoneNumberArn !== undefined) { this._sourcePhoneNumberArn = config.sourcePhoneNumberArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetArn !== undefined) { this._targetArn = config.targetArn; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

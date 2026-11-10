@@ -95,10 +95,10 @@ export class CcGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupProps) {
-        this._filterExpression = config.filterExpression;
-        this._groupName = config.groupName;
-        this._insightsConfiguration.internalValue = config.insightsConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.filterExpression !== undefined) { this._filterExpression = config.filterExpression; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.insightsConfiguration !== undefined) { this._insightsConfiguration.internalValue = config.insightsConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

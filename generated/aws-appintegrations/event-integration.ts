@@ -103,11 +103,11 @@ export class CcEventIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventIntegrationProps) {
-        this._description = config.description;
-        this._eventBridgeBus = config.eventBridgeBus;
-        this._eventFilter.internalValue = config.eventFilter;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventBridgeBus !== undefined) { this._eventBridgeBus = config.eventBridgeBus; }
+        if (config.eventFilter !== undefined) { this._eventFilter.internalValue = config.eventFilter; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

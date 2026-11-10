@@ -91,9 +91,9 @@ export class CcBotVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBotVersionProps) {
-        this._botId = config.botId;
-        this._botVersionLocaleSpecification.internalValue = config.botVersionLocaleSpecification;
-        this._description = config.description;
+        if (config.botId !== undefined) { this._botId = config.botId; }
+        if (config.botVersionLocaleSpecification !== undefined) { this._botVersionLocaleSpecification.internalValue = config.botVersionLocaleSpecification; }
+        if (config.description !== undefined) { this._description = config.description; }
     }
 
     /** @internal */

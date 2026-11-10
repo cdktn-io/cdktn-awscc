@@ -95,10 +95,10 @@ export class CcVPCEndpointConnectionNotification extends cdktn.TerraformResource
 
     /** @internal */
     public _hydrate(config: CcVPCEndpointConnectionNotificationProps) {
-        this._connectionEvents = config.connectionEvents;
-        this._connectionNotificationArn = config.connectionNotificationArn;
-        this._serviceId = config.serviceId;
-        this._vpcEndpointId = config.vpcEndpointId;
+        if (config.connectionEvents !== undefined) { this._connectionEvents = config.connectionEvents; }
+        if (config.connectionNotificationArn !== undefined) { this._connectionNotificationArn = config.connectionNotificationArn; }
+        if (config.serviceId !== undefined) { this._serviceId = config.serviceId; }
+        if (config.vpcEndpointId !== undefined) { this._vpcEndpointId = config.vpcEndpointId; }
     }
 
     /** @internal */

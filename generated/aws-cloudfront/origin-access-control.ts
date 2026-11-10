@@ -78,7 +78,7 @@ export class CcOriginAccessControl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOriginAccessControlProps) {
-        this._originAccessControlConfig.internalValue = config.originAccessControlConfig;
+        if (config.originAccessControlConfig !== undefined) { this._originAccessControlConfig.internalValue = config.originAccessControlConfig; }
     }
 
     /** @internal */

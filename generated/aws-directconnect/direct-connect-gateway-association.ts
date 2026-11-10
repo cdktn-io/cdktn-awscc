@@ -95,10 +95,10 @@ export class CcDirectConnectGatewayAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDirectConnectGatewayAssociationProps) {
-        this._acceptDirectConnectGatewayAssociationProposalRoleArn = config.acceptDirectConnectGatewayAssociationProposalRoleArn;
-        this._allowedPrefixesToDirectConnectGateway = config.allowedPrefixesToDirectConnectGateway;
-        this._associatedGatewayId = config.associatedGatewayId;
-        this._directConnectGatewayId = config.directConnectGatewayId;
+        if (config.acceptDirectConnectGatewayAssociationProposalRoleArn !== undefined) { this._acceptDirectConnectGatewayAssociationProposalRoleArn = config.acceptDirectConnectGatewayAssociationProposalRoleArn; }
+        if (config.allowedPrefixesToDirectConnectGateway !== undefined) { this._allowedPrefixesToDirectConnectGateway = config.allowedPrefixesToDirectConnectGateway; }
+        if (config.associatedGatewayId !== undefined) { this._associatedGatewayId = config.associatedGatewayId; }
+        if (config.directConnectGatewayId !== undefined) { this._directConnectGatewayId = config.directConnectGatewayId; }
     }
 
     /** @internal */

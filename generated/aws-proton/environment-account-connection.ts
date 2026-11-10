@@ -116,13 +116,13 @@ export class CcEnvironmentAccountConnection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentAccountConnectionProps = {}) {
-        this._codebuildRoleArn = config.codebuildRoleArn;
-        this._componentRoleArn = config.componentRoleArn;
-        this._environmentAccountId = config.environmentAccountId;
-        this._environmentName = config.environmentName;
-        this._managementAccountId = config.managementAccountId;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.codebuildRoleArn !== undefined) { this._codebuildRoleArn = config.codebuildRoleArn; }
+        if (config.componentRoleArn !== undefined) { this._componentRoleArn = config.componentRoleArn; }
+        if (config.environmentAccountId !== undefined) { this._environmentAccountId = config.environmentAccountId; }
+        if (config.environmentName !== undefined) { this._environmentName = config.environmentName; }
+        if (config.managementAccountId !== undefined) { this._managementAccountId = config.managementAccountId; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

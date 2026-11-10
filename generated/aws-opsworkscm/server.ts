@@ -157,27 +157,27 @@ export class CcServer extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServerProps) {
-        this._associatePublicIpAddress = config.associatePublicIpAddress;
-        this._backupId = config.backupId;
-        this._backupRetentionCount = config.backupRetentionCount;
-        this._customCertificate = config.customCertificate;
-        this._customDomain = config.customDomain;
-        this._customPrivateKey = config.customPrivateKey;
-        this._disableAutomatedBackup = config.disableAutomatedBackup;
-        this._engine = config.engine;
-        this._engineAttributes.internalValue = config.engineAttributes;
-        this._engineModel = config.engineModel;
-        this._engineVersion = config.engineVersion;
-        this._instanceProfileArn = config.instanceProfileArn;
-        this._instanceType = config.instanceType;
-        this._keyPair = config.keyPair;
-        this._preferredBackupWindow = config.preferredBackupWindow;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._securityGroupIds = config.securityGroupIds;
-        this._serverName = config.serverName;
-        this._serviceRoleArn = config.serviceRoleArn;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
+        if (config.associatePublicIpAddress !== undefined) { this._associatePublicIpAddress = config.associatePublicIpAddress; }
+        if (config.backupId !== undefined) { this._backupId = config.backupId; }
+        if (config.backupRetentionCount !== undefined) { this._backupRetentionCount = config.backupRetentionCount; }
+        if (config.customCertificate !== undefined) { this._customCertificate = config.customCertificate; }
+        if (config.customDomain !== undefined) { this._customDomain = config.customDomain; }
+        if (config.customPrivateKey !== undefined) { this._customPrivateKey = config.customPrivateKey; }
+        if (config.disableAutomatedBackup !== undefined) { this._disableAutomatedBackup = config.disableAutomatedBackup; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineAttributes !== undefined) { this._engineAttributes.internalValue = config.engineAttributes; }
+        if (config.engineModel !== undefined) { this._engineModel = config.engineModel; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.instanceProfileArn !== undefined) { this._instanceProfileArn = config.instanceProfileArn; }
+        if (config.instanceType !== undefined) { this._instanceType = config.instanceType; }
+        if (config.keyPair !== undefined) { this._keyPair = config.keyPair; }
+        if (config.preferredBackupWindow !== undefined) { this._preferredBackupWindow = config.preferredBackupWindow; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.serverName !== undefined) { this._serverName = config.serverName; }
+        if (config.serviceRoleArn !== undefined) { this._serviceRoleArn = config.serviceRoleArn; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

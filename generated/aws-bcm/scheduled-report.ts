@@ -124,14 +124,14 @@ export class CcScheduledReport extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduledReportProps) {
-        this._dashboardArn = config.dashboardArn;
-        this._description = config.description;
-        this._name = config.name;
-        this._scheduleConfig.internalValue = config.scheduleConfig;
-        this._scheduledReportExecutionRoleArn = config.scheduledReportExecutionRoleArn;
-        this._tags.internalValue = config.tags;
-        this._widgetDateRangeOverride.internalValue = config.widgetDateRangeOverride;
-        this._widgetIds = config.widgetIds;
+        if (config.dashboardArn !== undefined) { this._dashboardArn = config.dashboardArn; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.scheduleConfig !== undefined) { this._scheduleConfig.internalValue = config.scheduleConfig; }
+        if (config.scheduledReportExecutionRoleArn !== undefined) { this._scheduledReportExecutionRoleArn = config.scheduledReportExecutionRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.widgetDateRangeOverride !== undefined) { this._widgetDateRangeOverride.internalValue = config.widgetDateRangeOverride; }
+        if (config.widgetIds !== undefined) { this._widgetIds = config.widgetIds; }
     }
 
     /** @internal */

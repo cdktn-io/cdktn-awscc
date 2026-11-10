@@ -89,9 +89,9 @@ export class CcLinkAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLinkAssociationProps) {
-        this._deviceId = config.deviceId;
-        this._globalNetworkId = config.globalNetworkId;
-        this._linkId = config.linkId;
+        if (config.deviceId !== undefined) { this._deviceId = config.deviceId; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.linkId !== undefined) { this._linkId = config.linkId; }
     }
 
     /** @internal */

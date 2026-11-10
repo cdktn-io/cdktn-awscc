@@ -103,13 +103,13 @@ export class CcTransitGatewayVpcAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayVpcAttachmentProps) {
-        this._addSubnetIds = config.addSubnetIds;
-        this._options.internalValue = config.options;
-        this._removeSubnetIds = config.removeSubnetIds;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
-        this._vpcId = config.vpcId;
+        if (config.addSubnetIds !== undefined) { this._addSubnetIds = config.addSubnetIds; }
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.removeSubnetIds !== undefined) { this._removeSubnetIds = config.removeSubnetIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

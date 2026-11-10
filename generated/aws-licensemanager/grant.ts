@@ -108,13 +108,13 @@ export class CcGrant extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGrantProps = {}) {
-        this._allowedOperations = config.allowedOperations;
-        this._grantName = config.grantName;
-        this._homeRegion = config.homeRegion;
-        this._licenseArn = config.licenseArn;
-        this._principals = config.principals;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.allowedOperations !== undefined) { this._allowedOperations = config.allowedOperations; }
+        if (config.grantName !== undefined) { this._grantName = config.grantName; }
+        if (config.homeRegion !== undefined) { this._homeRegion = config.homeRegion; }
+        if (config.licenseArn !== undefined) { this._licenseArn = config.licenseArn; }
+        if (config.principals !== undefined) { this._principals = config.principals; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

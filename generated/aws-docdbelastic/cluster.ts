@@ -128,20 +128,20 @@ export class CcCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcClusterProps) {
-        this._adminUserName = config.adminUserName;
-        this._adminUserPassword = config.adminUserPassword;
-        this._authType = config.authType;
-        this._backupRetentionPeriod = config.backupRetentionPeriod;
-        this._clusterName = config.clusterName;
-        this._kmsKeyId = config.kmsKeyId;
-        this._preferredBackupWindow = config.preferredBackupWindow;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._shardCapacity = config.shardCapacity;
-        this._shardCount = config.shardCount;
-        this._shardInstanceCount = config.shardInstanceCount;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
+        if (config.adminUserName !== undefined) { this._adminUserName = config.adminUserName; }
+        if (config.adminUserPassword !== undefined) { this._adminUserPassword = config.adminUserPassword; }
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.backupRetentionPeriod !== undefined) { this._backupRetentionPeriod = config.backupRetentionPeriod; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.preferredBackupWindow !== undefined) { this._preferredBackupWindow = config.preferredBackupWindow; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.shardCapacity !== undefined) { this._shardCapacity = config.shardCapacity; }
+        if (config.shardCount !== undefined) { this._shardCount = config.shardCount; }
+        if (config.shardInstanceCount !== undefined) { this._shardInstanceCount = config.shardInstanceCount; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcSecurityGroupIds !== undefined) { this._vpcSecurityGroupIds = config.vpcSecurityGroupIds; }
     }
 
     /** @internal */

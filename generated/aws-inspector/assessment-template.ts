@@ -92,11 +92,11 @@ export class CcAssessmentTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssessmentTemplateProps) {
-        this._assessmentTargetArn = config.assessmentTargetArn;
-        this._assessmentTemplateName = config.assessmentTemplateName;
-        this._durationInSeconds = config.durationInSeconds;
-        this._rulesPackageArns = config.rulesPackageArns;
-        this._userAttributesForFindings.internalValue = config.userAttributesForFindings;
+        if (config.assessmentTargetArn !== undefined) { this._assessmentTargetArn = config.assessmentTargetArn; }
+        if (config.assessmentTemplateName !== undefined) { this._assessmentTemplateName = config.assessmentTemplateName; }
+        if (config.durationInSeconds !== undefined) { this._durationInSeconds = config.durationInSeconds; }
+        if (config.rulesPackageArns !== undefined) { this._rulesPackageArns = config.rulesPackageArns; }
+        if (config.userAttributesForFindings !== undefined) { this._userAttributesForFindings.internalValue = config.userAttributesForFindings; }
     }
 
     /** @internal */

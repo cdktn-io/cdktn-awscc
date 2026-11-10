@@ -113,13 +113,13 @@ export class CcComputeQuota extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcComputeQuotaProps) {
-        this._activationState = config.activationState;
-        this._clusterArn = config.clusterArn;
-        this._computeQuotaConfig.internalValue = config.computeQuotaConfig;
-        this._computeQuotaTarget.internalValue = config.computeQuotaTarget;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.activationState !== undefined) { this._activationState = config.activationState; }
+        if (config.clusterArn !== undefined) { this._clusterArn = config.clusterArn; }
+        if (config.computeQuotaConfig !== undefined) { this._computeQuotaConfig.internalValue = config.computeQuotaConfig; }
+        if (config.computeQuotaTarget !== undefined) { this._computeQuotaTarget.internalValue = config.computeQuotaTarget; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

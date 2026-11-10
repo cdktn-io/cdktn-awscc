@@ -157,18 +157,18 @@ export class CcSecurityGroupIngress extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityGroupIngressProps) {
-        this._cidrIp = config.cidrIp;
-        this._cidrIpv6 = config.cidrIpv6;
-        this._description = config.description;
-        this._fromPort = config.fromPort;
-        this._groupId = config.groupId;
-        this._groupName = config.groupName;
-        this._ipProtocol = config.ipProtocol;
-        this._sourcePrefixListId = config.sourcePrefixListId;
-        this._sourceSecurityGroupId = config.sourceSecurityGroupId;
-        this._sourceSecurityGroupName = config.sourceSecurityGroupName;
-        this._sourceSecurityGroupOwnerId = config.sourceSecurityGroupOwnerId;
-        this._toPort = config.toPort;
+        if (config.cidrIp !== undefined) { this._cidrIp = config.cidrIp; }
+        if (config.cidrIpv6 !== undefined) { this._cidrIpv6 = config.cidrIpv6; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fromPort !== undefined) { this._fromPort = config.fromPort; }
+        if (config.groupId !== undefined) { this._groupId = config.groupId; }
+        if (config.groupName !== undefined) { this._groupName = config.groupName; }
+        if (config.ipProtocol !== undefined) { this._ipProtocol = config.ipProtocol; }
+        if (config.sourcePrefixListId !== undefined) { this._sourcePrefixListId = config.sourcePrefixListId; }
+        if (config.sourceSecurityGroupId !== undefined) { this._sourceSecurityGroupId = config.sourceSecurityGroupId; }
+        if (config.sourceSecurityGroupName !== undefined) { this._sourceSecurityGroupName = config.sourceSecurityGroupName; }
+        if (config.sourceSecurityGroupOwnerId !== undefined) { this._sourceSecurityGroupOwnerId = config.sourceSecurityGroupOwnerId; }
+        if (config.toPort !== undefined) { this._toPort = config.toPort; }
     }
 
     /** @internal */

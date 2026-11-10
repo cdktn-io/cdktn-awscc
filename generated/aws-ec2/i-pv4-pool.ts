@@ -78,7 +78,7 @@ export class CcIPv4Pool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIPv4PoolProps = {}) {
-        this._tags.internalValue = config.tags;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

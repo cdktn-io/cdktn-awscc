@@ -96,10 +96,10 @@ export class CcWorkerConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkerConfigurationProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._propertiesFileContent = config.propertiesFileContent;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.propertiesFileContent !== undefined) { this._propertiesFileContent = config.propertiesFileContent; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

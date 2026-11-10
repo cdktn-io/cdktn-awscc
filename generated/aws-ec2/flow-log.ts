@@ -150,19 +150,19 @@ export class CcFlowLog extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFlowLogProps) {
-        this._deliverCrossAccountRole = config.deliverCrossAccountRole;
-        this._deliverLogsPermissionArn = config.deliverLogsPermissionArn;
-        this._destinationOptions.internalValue = config.destinationOptions;
-        this._logDestination = config.logDestination;
-        this._logDestinationType = config.logDestinationType;
-        this._logFormat = config.logFormat;
-        this._logGroupName = config.logGroupName;
-        this._maxAggregationInterval = config.maxAggregationInterval;
-        this._resourceId = config.resourceId;
-        this._resourceType = config.resourceType;
-        this._tagFieldSpecifications.internalValue = config.tagFieldSpecifications;
-        this._tags.internalValue = config.tags;
-        this._trafficType = config.trafficType;
+        if (config.deliverCrossAccountRole !== undefined) { this._deliverCrossAccountRole = config.deliverCrossAccountRole; }
+        if (config.deliverLogsPermissionArn !== undefined) { this._deliverLogsPermissionArn = config.deliverLogsPermissionArn; }
+        if (config.destinationOptions !== undefined) { this._destinationOptions.internalValue = config.destinationOptions; }
+        if (config.logDestination !== undefined) { this._logDestination = config.logDestination; }
+        if (config.logDestinationType !== undefined) { this._logDestinationType = config.logDestinationType; }
+        if (config.logFormat !== undefined) { this._logFormat = config.logFormat; }
+        if (config.logGroupName !== undefined) { this._logGroupName = config.logGroupName; }
+        if (config.maxAggregationInterval !== undefined) { this._maxAggregationInterval = config.maxAggregationInterval; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.tagFieldSpecifications !== undefined) { this._tagFieldSpecifications.internalValue = config.tagFieldSpecifications; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficType !== undefined) { this._trafficType = config.trafficType; }
     }
 
     /** @internal */

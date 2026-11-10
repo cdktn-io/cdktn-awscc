@@ -84,8 +84,8 @@ export class CcCidrCollection extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCidrCollectionProps) {
-        this._locations.internalValue = config.locations;
-        this._name = config.name;
+        if (config.locations !== undefined) { this._locations.internalValue = config.locations; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

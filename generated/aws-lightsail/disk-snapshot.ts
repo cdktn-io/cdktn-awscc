@@ -90,9 +90,9 @@ export class CcDiskSnapshot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDiskSnapshotProps) {
-        this._diskName = config.diskName;
-        this._diskSnapshotName = config.diskSnapshotName;
-        this._tags.internalValue = config.tags;
+        if (config.diskName !== undefined) { this._diskName = config.diskName; }
+        if (config.diskSnapshotName !== undefined) { this._diskSnapshotName = config.diskSnapshotName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

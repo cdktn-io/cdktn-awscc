@@ -130,15 +130,15 @@ export class CcFHIRDatastore extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFHIRDatastoreProps) {
-        this._analyticsConfiguration.internalValue = config.analyticsConfiguration;
-        this._datastoreName = config.datastoreName;
-        this._datastoreTypeVersion = config.datastoreTypeVersion;
-        this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration;
-        this._nlpConfiguration.internalValue = config.nlpConfiguration;
-        this._preloadDataConfig.internalValue = config.preloadDataConfig;
-        this._profileConfiguration.internalValue = config.profileConfiguration;
-        this._sseConfiguration.internalValue = config.sseConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.analyticsConfiguration !== undefined) { this._analyticsConfiguration.internalValue = config.analyticsConfiguration; }
+        if (config.datastoreName !== undefined) { this._datastoreName = config.datastoreName; }
+        if (config.datastoreTypeVersion !== undefined) { this._datastoreTypeVersion = config.datastoreTypeVersion; }
+        if (config.identityProviderConfiguration !== undefined) { this._identityProviderConfiguration.internalValue = config.identityProviderConfiguration; }
+        if (config.nlpConfiguration !== undefined) { this._nlpConfiguration.internalValue = config.nlpConfiguration; }
+        if (config.preloadDataConfig !== undefined) { this._preloadDataConfig.internalValue = config.preloadDataConfig; }
+        if (config.profileConfiguration !== undefined) { this._profileConfiguration.internalValue = config.profileConfiguration; }
+        if (config.sseConfiguration !== undefined) { this._sseConfiguration.internalValue = config.sseConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

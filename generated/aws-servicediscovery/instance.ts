@@ -89,9 +89,9 @@ export class CcInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProps) {
-        this._instanceAttributes = config.instanceAttributes;
-        this._instanceId = config.instanceId;
-        this._serviceId = config.serviceId;
+        if (config.instanceAttributes !== undefined) { this._instanceAttributes = config.instanceAttributes; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.serviceId !== undefined) { this._serviceId = config.serviceId; }
     }
 
     /** @internal */

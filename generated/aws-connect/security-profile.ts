@@ -148,18 +148,18 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityProfileProps) {
-        this._allowedAccessControlHierarchyGroupId = config.allowedAccessControlHierarchyGroupId;
-        this._allowedAccessControlTags.internalValue = config.allowedAccessControlTags;
-        this._allowedFlowModules.internalValue = config.allowedFlowModules;
-        this._applications.internalValue = config.applications;
-        this._description = config.description;
-        this._granularAccessControlConfiguration.internalValue = config.granularAccessControlConfiguration;
-        this._hierarchyRestrictedResources = config.hierarchyRestrictedResources;
-        this._instanceArn = config.instanceArn;
-        this._permissions = config.permissions;
-        this._securityProfileName = config.securityProfileName;
-        this._tagRestrictedResources = config.tagRestrictedResources;
-        this._tags.internalValue = config.tags;
+        if (config.allowedAccessControlHierarchyGroupId !== undefined) { this._allowedAccessControlHierarchyGroupId = config.allowedAccessControlHierarchyGroupId; }
+        if (config.allowedAccessControlTags !== undefined) { this._allowedAccessControlTags.internalValue = config.allowedAccessControlTags; }
+        if (config.allowedFlowModules !== undefined) { this._allowedFlowModules.internalValue = config.allowedFlowModules; }
+        if (config.applications !== undefined) { this._applications.internalValue = config.applications; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.granularAccessControlConfiguration !== undefined) { this._granularAccessControlConfiguration.internalValue = config.granularAccessControlConfiguration; }
+        if (config.hierarchyRestrictedResources !== undefined) { this._hierarchyRestrictedResources = config.hierarchyRestrictedResources; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.permissions !== undefined) { this._permissions = config.permissions; }
+        if (config.securityProfileName !== undefined) { this._securityProfileName = config.securityProfileName; }
+        if (config.tagRestrictedResources !== undefined) { this._tagRestrictedResources = config.tagRestrictedResources; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

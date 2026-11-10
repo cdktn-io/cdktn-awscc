@@ -177,22 +177,22 @@ export class CcUser extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUserProps) {
-        this._afterContactWorkConfigs.internalValue = config.afterContactWorkConfigs;
-        this._autoAcceptConfigs.internalValue = config.autoAcceptConfigs;
-        this._directoryUserId = config.directoryUserId;
-        this._hierarchyGroupArn = config.hierarchyGroupArn;
-        this._identityInfo.internalValue = config.identityInfo;
-        this._instanceArn = config.instanceArn;
-        this._password = config.password;
-        this._persistentConnectionConfigs.internalValue = config.persistentConnectionConfigs;
-        this._phoneConfig.internalValue = config.phoneConfig;
-        this._phoneNumberConfigs.internalValue = config.phoneNumberConfigs;
-        this._routingProfileArn = config.routingProfileArn;
-        this._securityProfileArns = config.securityProfileArns;
-        this._tags.internalValue = config.tags;
-        this._userProficiencies.internalValue = config.userProficiencies;
-        this._username = config.username;
-        this._voiceEnhancementConfigs.internalValue = config.voiceEnhancementConfigs;
+        if (config.afterContactWorkConfigs !== undefined) { this._afterContactWorkConfigs.internalValue = config.afterContactWorkConfigs; }
+        if (config.autoAcceptConfigs !== undefined) { this._autoAcceptConfigs.internalValue = config.autoAcceptConfigs; }
+        if (config.directoryUserId !== undefined) { this._directoryUserId = config.directoryUserId; }
+        if (config.hierarchyGroupArn !== undefined) { this._hierarchyGroupArn = config.hierarchyGroupArn; }
+        if (config.identityInfo !== undefined) { this._identityInfo.internalValue = config.identityInfo; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.password !== undefined) { this._password = config.password; }
+        if (config.persistentConnectionConfigs !== undefined) { this._persistentConnectionConfigs.internalValue = config.persistentConnectionConfigs; }
+        if (config.phoneConfig !== undefined) { this._phoneConfig.internalValue = config.phoneConfig; }
+        if (config.phoneNumberConfigs !== undefined) { this._phoneNumberConfigs.internalValue = config.phoneNumberConfigs; }
+        if (config.routingProfileArn !== undefined) { this._routingProfileArn = config.routingProfileArn; }
+        if (config.securityProfileArns !== undefined) { this._securityProfileArns = config.securityProfileArns; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userProficiencies !== undefined) { this._userProficiencies.internalValue = config.userProficiencies; }
+        if (config.username !== undefined) { this._username = config.username; }
+        if (config.voiceEnhancementConfigs !== undefined) { this._voiceEnhancementConfigs.internalValue = config.voiceEnhancementConfigs; }
     }
 
     /** @internal */

@@ -138,15 +138,15 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationSetProps = {}) {
-        this._archivingOptions.internalValue = config.archivingOptions;
-        this._deliveryOptions.internalValue = config.deliveryOptions;
-        this._name = config.name;
-        this._reputationOptions.internalValue = config.reputationOptions;
-        this._sendingOptions.internalValue = config.sendingOptions;
-        this._suppressionOptions.internalValue = config.suppressionOptions;
-        this._tags.internalValue = config.tags;
-        this._trackingOptions.internalValue = config.trackingOptions;
-        this._vdmOptions.internalValue = config.vdmOptions;
+        if (config.archivingOptions !== undefined) { this._archivingOptions.internalValue = config.archivingOptions; }
+        if (config.deliveryOptions !== undefined) { this._deliveryOptions.internalValue = config.deliveryOptions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.reputationOptions !== undefined) { this._reputationOptions.internalValue = config.reputationOptions; }
+        if (config.sendingOptions !== undefined) { this._sendingOptions.internalValue = config.sendingOptions; }
+        if (config.suppressionOptions !== undefined) { this._suppressionOptions.internalValue = config.suppressionOptions; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackingOptions !== undefined) { this._trackingOptions.internalValue = config.trackingOptions; }
+        if (config.vdmOptions !== undefined) { this._vdmOptions.internalValue = config.vdmOptions; }
     }
 
     /** @internal */

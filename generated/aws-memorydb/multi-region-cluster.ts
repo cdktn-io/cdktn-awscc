@@ -134,16 +134,16 @@ export class CcMultiRegionCluster extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMultiRegionClusterProps) {
-        this._description = config.description;
-        this._engine = config.engine;
-        this._engineVersion = config.engineVersion;
-        this._multiRegionClusterNameSuffix = config.multiRegionClusterNameSuffix;
-        this._multiRegionParameterGroupName = config.multiRegionParameterGroupName;
-        this._nodeType = config.nodeType;
-        this._numShards = config.numShards;
-        this._tags.internalValue = config.tags;
-        this._tlsEnabled = config.tlsEnabled;
-        this._updateStrategy = config.updateStrategy;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engine !== undefined) { this._engine = config.engine; }
+        if (config.engineVersion !== undefined) { this._engineVersion = config.engineVersion; }
+        if (config.multiRegionClusterNameSuffix !== undefined) { this._multiRegionClusterNameSuffix = config.multiRegionClusterNameSuffix; }
+        if (config.multiRegionParameterGroupName !== undefined) { this._multiRegionParameterGroupName = config.multiRegionParameterGroupName; }
+        if (config.nodeType !== undefined) { this._nodeType = config.nodeType; }
+        if (config.numShards !== undefined) { this._numShards = config.numShards; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsEnabled !== undefined) { this._tlsEnabled = config.tlsEnabled; }
+        if (config.updateStrategy !== undefined) { this._updateStrategy = config.updateStrategy; }
     }
 
     /** @internal */

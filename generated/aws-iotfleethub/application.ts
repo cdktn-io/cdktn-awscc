@@ -96,10 +96,10 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._applicationDescription = config.applicationDescription;
-        this._applicationName = config.applicationName;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.applicationDescription !== undefined) { this._applicationDescription = config.applicationDescription; }
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

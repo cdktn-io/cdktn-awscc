@@ -102,13 +102,13 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._definition.internalValue = config.definition;
-        this._description = config.description;
-        this._engineType = config.engineType;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._tags = config.tags;
+        if (config.definition !== undefined) { this._definition.internalValue = config.definition; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.engineType !== undefined) { this._engineType = config.engineType; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

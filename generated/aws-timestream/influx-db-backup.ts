@@ -96,10 +96,10 @@ export class CcInfluxDBBackup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInfluxDBBackupProps) {
-        this._dbResourceId = config.dbResourceId;
-        this._name = config.name;
-        this._retentionDays = config.retentionDays;
-        this._tags.internalValue = config.tags;
+        if (config.dbResourceId !== undefined) { this._dbResourceId = config.dbResourceId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.retentionDays !== undefined) { this._retentionDays = config.retentionDays; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

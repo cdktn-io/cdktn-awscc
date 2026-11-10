@@ -97,12 +97,12 @@ export class CcIpAccessSettings extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIpAccessSettingsProps) {
-        this._additionalEncryptionContext = config.additionalEncryptionContext;
-        this._customerManagedKey = config.customerManagedKey;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._ipRules.internalValue = config.ipRules;
-        this._tags.internalValue = config.tags;
+        if (config.additionalEncryptionContext !== undefined) { this._additionalEncryptionContext = config.additionalEncryptionContext; }
+        if (config.customerManagedKey !== undefined) { this._customerManagedKey = config.customerManagedKey; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.ipRules !== undefined) { this._ipRules.internalValue = config.ipRules; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

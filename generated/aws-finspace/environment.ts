@@ -122,14 +122,14 @@ export class CcEnvironment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEnvironmentProps) {
-        this._dataBundles = config.dataBundles;
-        this._description = config.description;
-        this._federationMode = config.federationMode;
-        this._federationParameters.internalValue = config.federationParameters;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._superuserParameters.internalValue = config.superuserParameters;
-        this._tags.internalValue = config.tags;
+        if (config.dataBundles !== undefined) { this._dataBundles = config.dataBundles; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.federationMode !== undefined) { this._federationMode = config.federationMode; }
+        if (config.federationParameters !== undefined) { this._federationParameters.internalValue = config.federationParameters; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.superuserParameters !== undefined) { this._superuserParameters.internalValue = config.superuserParameters; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

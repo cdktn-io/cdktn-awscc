@@ -89,9 +89,9 @@ export class CcTransitGatewayMulticastDomainAssociation extends cdktn.TerraformR
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayMulticastDomainAssociationProps) {
-        this._subnetId = config.subnetId;
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
-        this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId;
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
+        if (config.transitGatewayMulticastDomainId !== undefined) { this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId; }
     }
 
     /** @internal */

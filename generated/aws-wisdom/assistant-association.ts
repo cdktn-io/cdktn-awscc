@@ -90,10 +90,10 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssistantAssociationProps) {
-        this._assistantId = config.assistantId;
-        this._association.internalValue = config.association;
-        this._associationType = config.associationType;
-        this._tags.internalValue = config.tags;
+        if (config.assistantId !== undefined) { this._assistantId = config.assistantId; }
+        if (config.association !== undefined) { this._association.internalValue = config.association; }
+        if (config.associationType !== undefined) { this._associationType = config.associationType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

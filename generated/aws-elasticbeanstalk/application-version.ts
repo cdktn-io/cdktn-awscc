@@ -112,12 +112,12 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationVersionProps) {
-        this._applicationName = config.applicationName;
-        this._buildConfiguration.internalValue = config.buildConfiguration;
-        this._description = config.description;
-        this._imageConfiguration.internalValue = config.imageConfiguration;
-        this._process = config.process;
-        this._sourceBundle.internalValue = config.sourceBundle;
+        if (config.applicationName !== undefined) { this._applicationName = config.applicationName; }
+        if (config.buildConfiguration !== undefined) { this._buildConfiguration.internalValue = config.buildConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.imageConfiguration !== undefined) { this._imageConfiguration.internalValue = config.imageConfiguration; }
+        if (config.process !== undefined) { this._process = config.process; }
+        if (config.sourceBundle !== undefined) { this._sourceBundle.internalValue = config.sourceBundle; }
     }
 
     /** @internal */

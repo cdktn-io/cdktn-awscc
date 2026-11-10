@@ -106,14 +106,14 @@ export class CcAppBlock extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppBlockProps) {
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._name = config.name;
-        this._packagingType = config.packagingType;
-        this._postSetupScriptDetails.internalValue = config.postSetupScriptDetails;
-        this._setupScriptDetails.internalValue = config.setupScriptDetails;
-        this._sourceS3Location.internalValue = config.sourceS3Location;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.packagingType !== undefined) { this._packagingType = config.packagingType; }
+        if (config.postSetupScriptDetails !== undefined) { this._postSetupScriptDetails.internalValue = config.postSetupScriptDetails; }
+        if (config.setupScriptDetails !== undefined) { this._setupScriptDetails.internalValue = config.setupScriptDetails; }
+        if (config.sourceS3Location !== undefined) { this._sourceS3Location.internalValue = config.sourceS3Location; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

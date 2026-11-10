@@ -112,11 +112,11 @@ export class CcWorkflow extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkflowProps) {
-        this._description = config.description;
-        this._onExceptionSteps.internalValue = config.onExceptionSteps;
-        this._steps.internalValue = config.steps;
-        this._structuredLogDestinations = config.structuredLogDestinations;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.onExceptionSteps !== undefined) { this._onExceptionSteps.internalValue = config.onExceptionSteps; }
+        if (config.steps !== undefined) { this._steps.internalValue = config.steps; }
+        if (config.structuredLogDestinations !== undefined) { this._structuredLogDestinations = config.structuredLogDestinations; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

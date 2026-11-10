@@ -94,9 +94,9 @@ export class CcDatabase extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDatabaseProps) {
-        this._catalogId = config.catalogId;
-        this._databaseInput.internalValue = config.databaseInput;
-        this._databaseName = config.databaseName;
+        if (config.catalogId !== undefined) { this._catalogId = config.catalogId; }
+        if (config.databaseInput !== undefined) { this._databaseInput.internalValue = config.databaseInput; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
     }
 
     /** @internal */

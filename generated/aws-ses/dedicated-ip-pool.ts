@@ -90,9 +90,9 @@ export class CcDedicatedIpPool extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDedicatedIpPoolProps = {}) {
-        this._poolName = config.poolName;
-        this._scalingMode = config.scalingMode;
-        this._tags.internalValue = config.tags;
+        if (config.poolName !== undefined) { this._poolName = config.poolName; }
+        if (config.scalingMode !== undefined) { this._scalingMode = config.scalingMode; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

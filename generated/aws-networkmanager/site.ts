@@ -97,10 +97,10 @@ export class CcSite extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSiteProps) {
-        this._description = config.description;
-        this._globalNetworkId = config.globalNetworkId;
-        this._location.internalValue = config.location;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.globalNetworkId !== undefined) { this._globalNetworkId = config.globalNetworkId; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

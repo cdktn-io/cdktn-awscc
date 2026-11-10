@@ -88,10 +88,10 @@ export class CcConnector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectorProps) {
-        this._certificateAuthorityArn = config.certificateAuthorityArn;
-        this._directoryId = config.directoryId;
-        this._tags = config.tags;
-        this._vpcInformation.internalValue = config.vpcInformation;
+        if (config.certificateAuthorityArn !== undefined) { this._certificateAuthorityArn = config.certificateAuthorityArn; }
+        if (config.directoryId !== undefined) { this._directoryId = config.directoryId; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.vpcInformation !== undefined) { this._vpcInformation.internalValue = config.vpcInformation; }
     }
 
     /** @internal */

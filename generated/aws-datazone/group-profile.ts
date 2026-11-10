@@ -101,11 +101,11 @@ export class CcGroupProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupProfileProps) {
-        this._domainIdentifier = config.domainIdentifier;
-        this._groupIdentifier = config.groupIdentifier;
-        this._groupType = config.groupType;
-        this._rolePrincipalArn = config.rolePrincipalArn;
-        this._status = config.status;
+        if (config.domainIdentifier !== undefined) { this._domainIdentifier = config.domainIdentifier; }
+        if (config.groupIdentifier !== undefined) { this._groupIdentifier = config.groupIdentifier; }
+        if (config.groupType !== undefined) { this._groupType = config.groupType; }
+        if (config.rolePrincipalArn !== undefined) { this._rolePrincipalArn = config.rolePrincipalArn; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

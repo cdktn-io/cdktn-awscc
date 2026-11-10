@@ -122,14 +122,14 @@ export class CcDataIntegration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDataIntegrationProps) {
-        this._description = config.description;
-        this._fileConfiguration.internalValue = config.fileConfiguration;
-        this._kmsKey = config.kmsKey;
-        this._name = config.name;
-        this._objectConfiguration = config.objectConfiguration;
-        this._scheduleConfig.internalValue = config.scheduleConfig;
-        this._sourceUri = config.sourceUri;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.fileConfiguration !== undefined) { this._fileConfiguration.internalValue = config.fileConfiguration; }
+        if (config.kmsKey !== undefined) { this._kmsKey = config.kmsKey; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.objectConfiguration !== undefined) { this._objectConfiguration = config.objectConfiguration; }
+        if (config.scheduleConfig !== undefined) { this._scheduleConfig.internalValue = config.scheduleConfig; }
+        if (config.sourceUri !== undefined) { this._sourceUri = config.sourceUri; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

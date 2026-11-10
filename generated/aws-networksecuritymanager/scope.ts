@@ -96,10 +96,10 @@ export class CcScope extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScopeProps) {
-        this._scopeConfiguration = config.scopeConfiguration;
-        this._scopeDescription = config.scopeDescription;
-        this._scopeName = config.scopeName;
-        this._tags.internalValue = config.tags;
+        if (config.scopeConfiguration !== undefined) { this._scopeConfiguration = config.scopeConfiguration; }
+        if (config.scopeDescription !== undefined) { this._scopeDescription = config.scopeDescription; }
+        if (config.scopeName !== undefined) { this._scopeName = config.scopeName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

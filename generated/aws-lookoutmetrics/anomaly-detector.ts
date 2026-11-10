@@ -115,11 +115,11 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAnomalyDetectorProps) {
-        this._anomalyDetectorConfig.internalValue = config.anomalyDetectorConfig;
-        this._anomalyDetectorDescription = config.anomalyDetectorDescription;
-        this._anomalyDetectorName = config.anomalyDetectorName;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._metricSetList.internalValue = config.metricSetList;
+        if (config.anomalyDetectorConfig !== undefined) { this._anomalyDetectorConfig.internalValue = config.anomalyDetectorConfig; }
+        if (config.anomalyDetectorDescription !== undefined) { this._anomalyDetectorDescription = config.anomalyDetectorDescription; }
+        if (config.anomalyDetectorName !== undefined) { this._anomalyDetectorName = config.anomalyDetectorName; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.metricSetList !== undefined) { this._metricSetList.internalValue = config.metricSetList; }
     }
 
     /** @internal */

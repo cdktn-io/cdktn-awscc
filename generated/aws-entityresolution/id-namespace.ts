@@ -105,13 +105,13 @@ export class CcIdNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcIdNamespaceProps) {
-        this._description = config.description;
-        this._idMappingWorkflowProperties.internalValue = config.idMappingWorkflowProperties;
-        this._idNamespaceName = config.idNamespaceName;
-        this._inputSourceConfig.internalValue = config.inputSourceConfig;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.idMappingWorkflowProperties !== undefined) { this._idMappingWorkflowProperties.internalValue = config.idMappingWorkflowProperties; }
+        if (config.idNamespaceName !== undefined) { this._idNamespaceName = config.idNamespaceName; }
+        if (config.inputSourceConfig !== undefined) { this._inputSourceConfig.internalValue = config.inputSourceConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

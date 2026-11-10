@@ -107,12 +107,12 @@ export class CcGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayProps) {
-        this._configuration.internalValue = config.configuration;
-        this._deletionProtection = config.deletionProtection;
-        this._gatewayName = config.gatewayName;
-        this._infrastructureRoleArn = config.infrastructureRoleArn;
-        this._propagateTags = config.propagateTags;
-        this._tags.internalValue = config.tags;
+        if (config.configuration !== undefined) { this._configuration.internalValue = config.configuration; }
+        if (config.deletionProtection !== undefined) { this._deletionProtection = config.deletionProtection; }
+        if (config.gatewayName !== undefined) { this._gatewayName = config.gatewayName; }
+        if (config.infrastructureRoleArn !== undefined) { this._infrastructureRoleArn = config.infrastructureRoleArn; }
+        if (config.propagateTags !== undefined) { this._propagateTags = config.propagateTags; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

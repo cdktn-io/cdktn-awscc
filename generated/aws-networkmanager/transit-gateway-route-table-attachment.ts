@@ -102,11 +102,11 @@ export class CcTransitGatewayRouteTableAttachment extends cdktn.TerraformResourc
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayRouteTableAttachmentProps) {
-        this._networkFunctionGroupName = config.networkFunctionGroupName;
-        this._peeringId = config.peeringId;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayRouteTableArn = config.transitGatewayRouteTableArn;
+        if (config.networkFunctionGroupName !== undefined) { this._networkFunctionGroupName = config.networkFunctionGroupName; }
+        if (config.peeringId !== undefined) { this._peeringId = config.peeringId; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayRouteTableArn !== undefined) { this._transitGatewayRouteTableArn = config.transitGatewayRouteTableArn; }
     }
 
     /** @internal */

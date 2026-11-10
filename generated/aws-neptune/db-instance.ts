@@ -154,18 +154,18 @@ export class CcDBInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDBInstanceProps) {
-        this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade;
-        this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
-        this._availabilityZone = config.availabilityZone;
-        this._dbClusterIdentifier = config.dbClusterIdentifier;
-        this._dbInstanceClass = config.dbInstanceClass;
-        this._dbInstanceIdentifier = config.dbInstanceIdentifier;
-        this._dbParameterGroupName = config.dbParameterGroupName;
-        this._dbSnapshotIdentifier = config.dbSnapshotIdentifier;
-        this._dbSubnetGroupName = config.dbSubnetGroupName;
-        this._preferredMaintenanceWindow = config.preferredMaintenanceWindow;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._tags.internalValue = config.tags;
+        if (config.allowMajorVersionUpgrade !== undefined) { this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade; }
+        if (config.autoMinorVersionUpgrade !== undefined) { this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.dbClusterIdentifier !== undefined) { this._dbClusterIdentifier = config.dbClusterIdentifier; }
+        if (config.dbInstanceClass !== undefined) { this._dbInstanceClass = config.dbInstanceClass; }
+        if (config.dbInstanceIdentifier !== undefined) { this._dbInstanceIdentifier = config.dbInstanceIdentifier; }
+        if (config.dbParameterGroupName !== undefined) { this._dbParameterGroupName = config.dbParameterGroupName; }
+        if (config.dbSnapshotIdentifier !== undefined) { this._dbSnapshotIdentifier = config.dbSnapshotIdentifier; }
+        if (config.dbSubnetGroupName !== undefined) { this._dbSubnetGroupName = config.dbSubnetGroupName; }
+        if (config.preferredMaintenanceWindow !== undefined) { this._preferredMaintenanceWindow = config.preferredMaintenanceWindow; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

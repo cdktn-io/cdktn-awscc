@@ -152,19 +152,19 @@ export class CcJobTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobTemplateProps) {
-        this._abortConfig.internalValue = config.abortConfig;
-        this._description = config.description;
-        this._destinationPackageVersions = config.destinationPackageVersions;
-        this._document = config.document;
-        this._documentSource = config.documentSource;
-        this._jobArn = config.jobArn;
-        this._jobExecutionsRetryConfig.internalValue = config.jobExecutionsRetryConfig;
-        this._jobExecutionsRolloutConfig.internalValue = config.jobExecutionsRolloutConfig;
-        this._jobTemplateId = config.jobTemplateId;
-        this._maintenanceWindows.internalValue = config.maintenanceWindows;
-        this._presignedUrlConfig.internalValue = config.presignedUrlConfig;
-        this._tags.internalValue = config.tags;
-        this._timeoutConfig.internalValue = config.timeoutConfig;
+        if (config.abortConfig !== undefined) { this._abortConfig.internalValue = config.abortConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationPackageVersions !== undefined) { this._destinationPackageVersions = config.destinationPackageVersions; }
+        if (config.document !== undefined) { this._document = config.document; }
+        if (config.documentSource !== undefined) { this._documentSource = config.documentSource; }
+        if (config.jobArn !== undefined) { this._jobArn = config.jobArn; }
+        if (config.jobExecutionsRetryConfig !== undefined) { this._jobExecutionsRetryConfig.internalValue = config.jobExecutionsRetryConfig; }
+        if (config.jobExecutionsRolloutConfig !== undefined) { this._jobExecutionsRolloutConfig.internalValue = config.jobExecutionsRolloutConfig; }
+        if (config.jobTemplateId !== undefined) { this._jobTemplateId = config.jobTemplateId; }
+        if (config.maintenanceWindows !== undefined) { this._maintenanceWindows.internalValue = config.maintenanceWindows; }
+        if (config.presignedUrlConfig !== undefined) { this._presignedUrlConfig.internalValue = config.presignedUrlConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeoutConfig !== undefined) { this._timeoutConfig.internalValue = config.timeoutConfig; }
     }
 
     /** @internal */

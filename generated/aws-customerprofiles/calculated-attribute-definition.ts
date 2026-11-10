@@ -132,15 +132,15 @@ export class CcCalculatedAttributeDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCalculatedAttributeDefinitionProps) {
-        this._attributeDetails.internalValue = config.attributeDetails;
-        this._calculatedAttributeName = config.calculatedAttributeName;
-        this._conditions.internalValue = config.conditions;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._domainName = config.domainName;
-        this._statistic = config.statistic;
-        this._tags.internalValue = config.tags;
-        this._useHistoricalData = config.useHistoricalData;
+        if (config.attributeDetails !== undefined) { this._attributeDetails.internalValue = config.attributeDetails; }
+        if (config.calculatedAttributeName !== undefined) { this._calculatedAttributeName = config.calculatedAttributeName; }
+        if (config.conditions !== undefined) { this._conditions.internalValue = config.conditions; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.useHistoricalData !== undefined) { this._useHistoricalData = config.useHistoricalData; }
     }
 
     /** @internal */

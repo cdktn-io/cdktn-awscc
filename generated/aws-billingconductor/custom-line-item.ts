@@ -120,15 +120,15 @@ export class CcCustomLineItem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCustomLineItemProps) {
-        this._accountId = config.accountId;
-        this._billingGroupArn = config.billingGroupArn;
-        this._billingPeriodRange.internalValue = config.billingPeriodRange;
-        this._computationRule = config.computationRule;
-        this._customLineItemChargeDetails.internalValue = config.customLineItemChargeDetails;
-        this._description = config.description;
-        this._name = config.name;
-        this._presentationDetails.internalValue = config.presentationDetails;
-        this._tags.internalValue = config.tags;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.billingGroupArn !== undefined) { this._billingGroupArn = config.billingGroupArn; }
+        if (config.billingPeriodRange !== undefined) { this._billingPeriodRange.internalValue = config.billingPeriodRange; }
+        if (config.computationRule !== undefined) { this._computationRule = config.computationRule; }
+        if (config.customLineItemChargeDetails !== undefined) { this._customLineItemChargeDetails.internalValue = config.customLineItemChargeDetails; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.presentationDetails !== undefined) { this._presentationDetails.internalValue = config.presentationDetails; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

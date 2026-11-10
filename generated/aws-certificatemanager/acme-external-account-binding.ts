@@ -97,10 +97,10 @@ export class CcAcmeExternalAccountBinding extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAcmeExternalAccountBindingProps) {
-        this._acmeEndpointArn = config.acmeEndpointArn;
-        this._expiration.internalValue = config.expiration;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.acmeEndpointArn !== undefined) { this._acmeEndpointArn = config.acmeEndpointArn; }
+        if (config.expiration !== undefined) { this._expiration.internalValue = config.expiration; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

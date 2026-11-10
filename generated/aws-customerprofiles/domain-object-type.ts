@@ -109,12 +109,12 @@ export class CcDomainObjectType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDomainObjectTypeProps) {
-        this._description = config.description;
-        this._domainName = config.domainName;
-        this._encryptionKey = config.encryptionKey;
-        this._fields.internalValue = config.fields;
-        this._objectTypeName = config.objectTypeName;
-        this._tags.internalValue = config.tags;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.encryptionKey !== undefined) { this._encryptionKey = config.encryptionKey; }
+        if (config.fields !== undefined) { this._fields.internalValue = config.fields; }
+        if (config.objectTypeName !== undefined) { this._objectTypeName = config.objectTypeName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

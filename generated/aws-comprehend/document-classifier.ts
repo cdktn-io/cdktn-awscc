@@ -126,18 +126,18 @@ export class CcDocumentClassifier extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDocumentClassifierProps) {
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._documentClassifierName = config.documentClassifierName;
-        this._inputDataConfig.internalValue = config.inputDataConfig;
-        this._languageCode = config.languageCode;
-        this._mode = config.mode;
-        this._modelKmsKeyId = config.modelKmsKeyId;
-        this._modelPolicy = config.modelPolicy;
-        this._outputDataConfig.internalValue = config.outputDataConfig;
-        this._tags.internalValue = config.tags;
-        this._versionName = config.versionName;
-        this._volumeKmsKeyId = config.volumeKmsKeyId;
-        this._vpcConfig.internalValue = config.vpcConfig;
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.documentClassifierName !== undefined) { this._documentClassifierName = config.documentClassifierName; }
+        if (config.inputDataConfig !== undefined) { this._inputDataConfig.internalValue = config.inputDataConfig; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.mode !== undefined) { this._mode = config.mode; }
+        if (config.modelKmsKeyId !== undefined) { this._modelKmsKeyId = config.modelKmsKeyId; }
+        if (config.modelPolicy !== undefined) { this._modelPolicy = config.modelPolicy; }
+        if (config.outputDataConfig !== undefined) { this._outputDataConfig.internalValue = config.outputDataConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.versionName !== undefined) { this._versionName = config.versionName; }
+        if (config.volumeKmsKeyId !== undefined) { this._volumeKmsKeyId = config.volumeKmsKeyId; }
+        if (config.vpcConfig !== undefined) { this._vpcConfig.internalValue = config.vpcConfig; }
     }
 
     /** @internal */

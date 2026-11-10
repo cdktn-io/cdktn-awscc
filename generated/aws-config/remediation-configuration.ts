@@ -113,16 +113,16 @@ export class CcRemediationConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRemediationConfigurationProps) {
-        this._automatic = config.automatic;
-        this._configRuleName = config.configRuleName;
-        this._executionControls.internalValue = config.executionControls;
-        this._maximumAutomaticAttempts = config.maximumAutomaticAttempts;
-        this._parameters = config.parameters;
-        this._resourceType = config.resourceType;
-        this._retryAttemptSeconds = config.retryAttemptSeconds;
-        this._targetId = config.targetId;
-        this._targetType = config.targetType;
-        this._targetVersion = config.targetVersion;
+        if (config.automatic !== undefined) { this._automatic = config.automatic; }
+        if (config.configRuleName !== undefined) { this._configRuleName = config.configRuleName; }
+        if (config.executionControls !== undefined) { this._executionControls.internalValue = config.executionControls; }
+        if (config.maximumAutomaticAttempts !== undefined) { this._maximumAutomaticAttempts = config.maximumAutomaticAttempts; }
+        if (config.parameters !== undefined) { this._parameters = config.parameters; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.retryAttemptSeconds !== undefined) { this._retryAttemptSeconds = config.retryAttemptSeconds; }
+        if (config.targetId !== undefined) { this._targetId = config.targetId; }
+        if (config.targetType !== undefined) { this._targetType = config.targetType; }
+        if (config.targetVersion !== undefined) { this._targetVersion = config.targetVersion; }
     }
 
     /** @internal */

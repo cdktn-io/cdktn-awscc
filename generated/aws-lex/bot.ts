@@ -200,17 +200,17 @@ export class CcBot extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcBotProps) {
-        this._autoBuildBotLocales = config.autoBuildBotLocales;
-        this._botFileS3Location.internalValue = config.botFileS3Location;
-        this._botLocales.internalValue = config.botLocales;
-        this._botTags.internalValue = config.botTags;
-        this._dataPrivacy.internalValue = config.dataPrivacy;
-        this._description = config.description;
-        this._idleSessionTtlInSeconds = config.idleSessionTtlInSeconds;
-        this._name = config.name;
-        this._roleArn = config.roleArn;
-        this._testBotAliasSettings.internalValue = config.testBotAliasSettings;
-        this._testBotAliasTags.internalValue = config.testBotAliasTags;
+        if (config.autoBuildBotLocales !== undefined) { this._autoBuildBotLocales = config.autoBuildBotLocales; }
+        if (config.botFileS3Location !== undefined) { this._botFileS3Location.internalValue = config.botFileS3Location; }
+        if (config.botLocales !== undefined) { this._botLocales.internalValue = config.botLocales; }
+        if (config.botTags !== undefined) { this._botTags.internalValue = config.botTags; }
+        if (config.dataPrivacy !== undefined) { this._dataPrivacy.internalValue = config.dataPrivacy; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.idleSessionTtlInSeconds !== undefined) { this._idleSessionTtlInSeconds = config.idleSessionTtlInSeconds; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.testBotAliasSettings !== undefined) { this._testBotAliasSettings.internalValue = config.testBotAliasSettings; }
+        if (config.testBotAliasTags !== undefined) { this._testBotAliasTags.internalValue = config.testBotAliasTags; }
     }
 
     /** @internal */

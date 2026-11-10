@@ -112,15 +112,15 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps) {
-        this._applicationIdentifier = config.applicationIdentifier;
-        this._description = config.description;
-        this._endpointType = config.endpointType;
-        this._environmentIdentifier = config.environmentIdentifier;
-        this._lambdaEndpoint.internalValue = config.lambdaEndpoint;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._urlEndpoint.internalValue = config.urlEndpoint;
-        this._vpcId = config.vpcId;
+        if (config.applicationIdentifier !== undefined) { this._applicationIdentifier = config.applicationIdentifier; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.endpointType !== undefined) { this._endpointType = config.endpointType; }
+        if (config.environmentIdentifier !== undefined) { this._environmentIdentifier = config.environmentIdentifier; }
+        if (config.lambdaEndpoint !== undefined) { this._lambdaEndpoint.internalValue = config.lambdaEndpoint; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.urlEndpoint !== undefined) { this._urlEndpoint.internalValue = config.urlEndpoint; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

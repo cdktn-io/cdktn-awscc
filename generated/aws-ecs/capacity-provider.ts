@@ -104,11 +104,11 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCapacityProviderProps = {}) {
-        this._autoScalingGroupProvider.internalValue = config.autoScalingGroupProvider;
-        this._clusterName = config.clusterName;
-        this._managedInstancesProvider.internalValue = config.managedInstancesProvider;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.autoScalingGroupProvider !== undefined) { this._autoScalingGroupProvider.internalValue = config.autoScalingGroupProvider; }
+        if (config.clusterName !== undefined) { this._clusterName = config.clusterName; }
+        if (config.managedInstancesProvider !== undefined) { this._managedInstancesProvider.internalValue = config.managedInstancesProvider; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

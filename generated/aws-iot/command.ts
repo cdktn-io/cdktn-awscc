@@ -164,20 +164,20 @@ export class CcCommand extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCommandProps) {
-        this._commandId = config.commandId;
-        this._createdAt = config.createdAt;
-        this._deprecated = config.deprecated;
-        this._description = config.description;
-        this._displayName = config.displayName;
-        this._lastUpdatedAt = config.lastUpdatedAt;
-        this._mandatoryParameters.internalValue = config.mandatoryParameters;
-        this._namespace = config.namespace;
-        this._payload.internalValue = config.payload;
-        this._payloadTemplate = config.payloadTemplate;
-        this._pendingDeletion = config.pendingDeletion;
-        this._preprocessor.internalValue = config.preprocessor;
-        this._roleArn = config.roleArn;
-        this._tags.internalValue = config.tags;
+        if (config.commandId !== undefined) { this._commandId = config.commandId; }
+        if (config.createdAt !== undefined) { this._createdAt = config.createdAt; }
+        if (config.deprecated !== undefined) { this._deprecated = config.deprecated; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.displayName !== undefined) { this._displayName = config.displayName; }
+        if (config.lastUpdatedAt !== undefined) { this._lastUpdatedAt = config.lastUpdatedAt; }
+        if (config.mandatoryParameters !== undefined) { this._mandatoryParameters.internalValue = config.mandatoryParameters; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.payload !== undefined) { this._payload.internalValue = config.payload; }
+        if (config.payloadTemplate !== undefined) { this._payloadTemplate = config.payloadTemplate; }
+        if (config.pendingDeletion !== undefined) { this._pendingDeletion = config.pendingDeletion; }
+        if (config.preprocessor !== undefined) { this._preprocessor.internalValue = config.preprocessor; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

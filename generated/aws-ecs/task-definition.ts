@@ -256,24 +256,24 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTaskDefinitionProps = {}) {
-        this._containerDefinitions.internalValue = config.containerDefinitions;
-        this._cpu = config.cpu;
-        this._enableFaultInjection = config.enableFaultInjection;
-        this._ephemeralStorage.internalValue = config.ephemeralStorage;
-        this._executionRoleArn = config.executionRoleArn;
-        this._family = config.family;
-        this._inferenceAccelerators.internalValue = config.inferenceAccelerators;
-        this._ipcMode = config.ipcMode;
-        this._memory = config.memory;
-        this._networkMode = config.networkMode;
-        this._pidMode = config.pidMode;
-        this._placementConstraints.internalValue = config.placementConstraints;
-        this._proxyConfiguration.internalValue = config.proxyConfiguration;
-        this._requiresCompatibilities = config.requiresCompatibilities;
-        this._runtimePlatform.internalValue = config.runtimePlatform;
-        this._tags.internalValue = config.tags;
-        this._taskRoleArn = config.taskRoleArn;
-        this._volumes.internalValue = config.volumes;
+        if (config.containerDefinitions !== undefined) { this._containerDefinitions.internalValue = config.containerDefinitions; }
+        if (config.cpu !== undefined) { this._cpu = config.cpu; }
+        if (config.enableFaultInjection !== undefined) { this._enableFaultInjection = config.enableFaultInjection; }
+        if (config.ephemeralStorage !== undefined) { this._ephemeralStorage.internalValue = config.ephemeralStorage; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.family !== undefined) { this._family = config.family; }
+        if (config.inferenceAccelerators !== undefined) { this._inferenceAccelerators.internalValue = config.inferenceAccelerators; }
+        if (config.ipcMode !== undefined) { this._ipcMode = config.ipcMode; }
+        if (config.memory !== undefined) { this._memory = config.memory; }
+        if (config.networkMode !== undefined) { this._networkMode = config.networkMode; }
+        if (config.pidMode !== undefined) { this._pidMode = config.pidMode; }
+        if (config.placementConstraints !== undefined) { this._placementConstraints.internalValue = config.placementConstraints; }
+        if (config.proxyConfiguration !== undefined) { this._proxyConfiguration.internalValue = config.proxyConfiguration; }
+        if (config.requiresCompatibilities !== undefined) { this._requiresCompatibilities = config.requiresCompatibilities; }
+        if (config.runtimePlatform !== undefined) { this._runtimePlatform.internalValue = config.runtimePlatform; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.taskRoleArn !== undefined) { this._taskRoleArn = config.taskRoleArn; }
+        if (config.volumes !== undefined) { this._volumes.internalValue = config.volumes; }
     }
 
     /** @internal */

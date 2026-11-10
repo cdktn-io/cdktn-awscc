@@ -150,17 +150,17 @@ export class CcOnlineEvaluationConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOnlineEvaluationConfigProps) {
-        this._clusteringConfig.internalValue = config.clusteringConfig;
-        this._dataSourceConfig.internalValue = config.dataSourceConfig;
-        this._description = config.description;
-        this._evaluationExecutionRoleArn = config.evaluationExecutionRoleArn;
-        this._evaluators.internalValue = config.evaluators;
-        this._executionStatus = config.executionStatus;
-        this._insights.internalValue = config.insights;
-        this._onlineEvaluationConfigName = config.onlineEvaluationConfigName;
-        this._outputConfig.internalValue = config.outputConfig;
-        this._rule.internalValue = config.rule;
-        this._tags.internalValue = config.tags;
+        if (config.clusteringConfig !== undefined) { this._clusteringConfig.internalValue = config.clusteringConfig; }
+        if (config.dataSourceConfig !== undefined) { this._dataSourceConfig.internalValue = config.dataSourceConfig; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.evaluationExecutionRoleArn !== undefined) { this._evaluationExecutionRoleArn = config.evaluationExecutionRoleArn; }
+        if (config.evaluators !== undefined) { this._evaluators.internalValue = config.evaluators; }
+        if (config.executionStatus !== undefined) { this._executionStatus = config.executionStatus; }
+        if (config.insights !== undefined) { this._insights.internalValue = config.insights; }
+        if (config.onlineEvaluationConfigName !== undefined) { this._onlineEvaluationConfigName = config.onlineEvaluationConfigName; }
+        if (config.outputConfig !== undefined) { this._outputConfig.internalValue = config.outputConfig; }
+        if (config.rule !== undefined) { this._rule.internalValue = config.rule; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

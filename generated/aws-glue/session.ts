@@ -164,21 +164,21 @@ export class CcSession extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSessionProps) {
-        this._command.internalValue = config.command;
-        this._connections.internalValue = config.connections;
-        this._defaultArguments = config.defaultArguments;
-        this._description = config.description;
-        this._glueVersion = config.glueVersion;
-        this._idleTimeout = config.idleTimeout;
-        this._maxCapacity = config.maxCapacity;
-        this._numberOfWorkers = config.numberOfWorkers;
-        this._requestOrigin = config.requestOrigin;
-        this._role = config.role;
-        this._securityConfiguration = config.securityConfiguration;
-        this._sessionId = config.sessionId;
-        this._tags.internalValue = config.tags;
-        this._timeout = config.timeout;
-        this._workerType = config.workerType;
+        if (config.command !== undefined) { this._command.internalValue = config.command; }
+        if (config.connections !== undefined) { this._connections.internalValue = config.connections; }
+        if (config.defaultArguments !== undefined) { this._defaultArguments = config.defaultArguments; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.glueVersion !== undefined) { this._glueVersion = config.glueVersion; }
+        if (config.idleTimeout !== undefined) { this._idleTimeout = config.idleTimeout; }
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.numberOfWorkers !== undefined) { this._numberOfWorkers = config.numberOfWorkers; }
+        if (config.requestOrigin !== undefined) { this._requestOrigin = config.requestOrigin; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.securityConfiguration !== undefined) { this._securityConfiguration = config.securityConfiguration; }
+        if (config.sessionId !== undefined) { this._sessionId = config.sessionId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.timeout !== undefined) { this._timeout = config.timeout; }
+        if (config.workerType !== undefined) { this._workerType = config.workerType; }
     }
 
     /** @internal */

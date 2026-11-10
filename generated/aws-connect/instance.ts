@@ -103,11 +103,11 @@ export class CcInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProps) {
-        this._attributes.internalValue = config.attributes;
-        this._directoryId = config.directoryId;
-        this._identityManagementType = config.identityManagementType;
-        this._instanceAlias = config.instanceAlias;
-        this._tags.internalValue = config.tags;
+        if (config.attributes !== undefined) { this._attributes.internalValue = config.attributes; }
+        if (config.directoryId !== undefined) { this._directoryId = config.directoryId; }
+        if (config.identityManagementType !== undefined) { this._identityManagementType = config.identityManagementType; }
+        if (config.instanceAlias !== undefined) { this._instanceAlias = config.instanceAlias; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

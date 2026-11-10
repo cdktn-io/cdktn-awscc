@@ -96,10 +96,10 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDocumentClassifierEndpointProps) {
-        this._desiredInferenceUnits = config.desiredInferenceUnits;
-        this._endpointName = config.endpointName;
-        this._modelArn = config.modelArn;
-        this._tags.internalValue = config.tags;
+        if (config.desiredInferenceUnits !== undefined) { this._desiredInferenceUnits = config.desiredInferenceUnits; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.modelArn !== undefined) { this._modelArn = config.modelArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -90,9 +90,9 @@ export class CcType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTypeProps) {
-        this._fields.internalValue = config.fields;
-        this._keyspaceName = config.keyspaceName;
-        this._typeName = config.typeName;
+        if (config.fields !== undefined) { this._fields.internalValue = config.fields; }
+        if (config.keyspaceName !== undefined) { this._keyspaceName = config.keyspaceName; }
+        if (config.typeName !== undefined) { this._typeName = config.typeName; }
     }
 
     /** @internal */

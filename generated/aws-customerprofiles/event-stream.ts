@@ -96,10 +96,10 @@ export class CcEventStream extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEventStreamProps) {
-        this._domainName = config.domainName;
-        this._eventStreamName = config.eventStreamName;
-        this._tags.internalValue = config.tags;
-        this._uri = config.uri;
+        if (config.domainName !== undefined) { this._domainName = config.domainName; }
+        if (config.eventStreamName !== undefined) { this._eventStreamName = config.eventStreamName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uri !== undefined) { this._uri = config.uri; }
     }
 
     /** @internal */

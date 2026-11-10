@@ -141,17 +141,17 @@ export class CcQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcQueueProps) {
-        this._additionalEmailAddresses.internalValue = config.additionalEmailAddresses;
-        this._description = config.description;
-        this._hoursOfOperationArn = config.hoursOfOperationArn;
-        this._instanceArn = config.instanceArn;
-        this._maxContacts = config.maxContacts;
-        this._name = config.name;
-        this._outboundCallerConfig.internalValue = config.outboundCallerConfig;
-        this._outboundEmailConfig.internalValue = config.outboundEmailConfig;
-        this._quickConnectArns = config.quickConnectArns;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.additionalEmailAddresses !== undefined) { this._additionalEmailAddresses.internalValue = config.additionalEmailAddresses; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.hoursOfOperationArn !== undefined) { this._hoursOfOperationArn = config.hoursOfOperationArn; }
+        if (config.instanceArn !== undefined) { this._instanceArn = config.instanceArn; }
+        if (config.maxContacts !== undefined) { this._maxContacts = config.maxContacts; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.outboundCallerConfig !== undefined) { this._outboundCallerConfig.internalValue = config.outboundCallerConfig; }
+        if (config.outboundEmailConfig !== undefined) { this._outboundEmailConfig.internalValue = config.outboundEmailConfig; }
+        if (config.quickConnectArns !== undefined) { this._quickConnectArns = config.quickConnectArns; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

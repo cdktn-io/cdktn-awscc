@@ -94,11 +94,11 @@ export class CcReportGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReportGroupProps) {
-        this._deleteReports = config.deleteReports;
-        this._exportConfig.internalValue = config.exportConfig;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
+        if (config.deleteReports !== undefined) { this._deleteReports = config.deleteReports; }
+        if (config.exportConfig !== undefined) { this._exportConfig.internalValue = config.exportConfig; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

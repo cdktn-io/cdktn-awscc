@@ -137,15 +137,15 @@ export class CcCertificateAuthority extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateAuthorityProps) {
-        this._csrExtensions.internalValue = config.csrExtensions;
-        this._keyAlgorithm = config.keyAlgorithm;
-        this._keyStorageSecurityStandard = config.keyStorageSecurityStandard;
-        this._revocationConfiguration.internalValue = config.revocationConfiguration;
-        this._signingAlgorithm = config.signingAlgorithm;
-        this._subject.internalValue = config.subject;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._usageMode = config.usageMode;
+        if (config.csrExtensions !== undefined) { this._csrExtensions.internalValue = config.csrExtensions; }
+        if (config.keyAlgorithm !== undefined) { this._keyAlgorithm = config.keyAlgorithm; }
+        if (config.keyStorageSecurityStandard !== undefined) { this._keyStorageSecurityStandard = config.keyStorageSecurityStandard; }
+        if (config.revocationConfiguration !== undefined) { this._revocationConfiguration.internalValue = config.revocationConfiguration; }
+        if (config.signingAlgorithm !== undefined) { this._signingAlgorithm = config.signingAlgorithm; }
+        if (config.subject !== undefined) { this._subject.internalValue = config.subject; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.usageMode !== undefined) { this._usageMode = config.usageMode; }
     }
 
     /** @internal */

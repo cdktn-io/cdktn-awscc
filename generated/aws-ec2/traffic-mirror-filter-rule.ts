@@ -139,17 +139,17 @@ export class CcTrafficMirrorFilterRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficMirrorFilterRuleProps) {
-        this._description = config.description;
-        this._destinationCidrBlock = config.destinationCidrBlock;
-        this._destinationPortRange.internalValue = config.destinationPortRange;
-        this._protocol = config.protocol;
-        this._ruleAction = config.ruleAction;
-        this._ruleNumber = config.ruleNumber;
-        this._sourceCidrBlock = config.sourceCidrBlock;
-        this._sourcePortRange.internalValue = config.sourcePortRange;
-        this._tags.internalValue = config.tags;
-        this._trafficDirection = config.trafficDirection;
-        this._trafficMirrorFilterId = config.trafficMirrorFilterId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.destinationCidrBlock !== undefined) { this._destinationCidrBlock = config.destinationCidrBlock; }
+        if (config.destinationPortRange !== undefined) { this._destinationPortRange.internalValue = config.destinationPortRange; }
+        if (config.protocol !== undefined) { this._protocol = config.protocol; }
+        if (config.ruleAction !== undefined) { this._ruleAction = config.ruleAction; }
+        if (config.ruleNumber !== undefined) { this._ruleNumber = config.ruleNumber; }
+        if (config.sourceCidrBlock !== undefined) { this._sourceCidrBlock = config.sourceCidrBlock; }
+        if (config.sourcePortRange !== undefined) { this._sourcePortRange.internalValue = config.sourcePortRange; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trafficDirection !== undefined) { this._trafficDirection = config.trafficDirection; }
+        if (config.trafficMirrorFilterId !== undefined) { this._trafficMirrorFilterId = config.trafficMirrorFilterId; }
     }
 
     /** @internal */

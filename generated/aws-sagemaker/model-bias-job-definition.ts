@@ -155,17 +155,17 @@ export class CcModelBiasJobDefinition extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcModelBiasJobDefinitionProps) {
-        this._endpointName = config.endpointName;
-        this._jobDefinitionName = config.jobDefinitionName;
-        this._jobResources.internalValue = config.jobResources;
-        this._modelBiasAppSpecification.internalValue = config.modelBiasAppSpecification;
-        this._modelBiasBaselineConfig.internalValue = config.modelBiasBaselineConfig;
-        this._modelBiasJobInput.internalValue = config.modelBiasJobInput;
-        this._modelBiasJobOutputConfig.internalValue = config.modelBiasJobOutputConfig;
-        this._networkConfig.internalValue = config.networkConfig;
-        this._roleArn = config.roleArn;
-        this._stoppingCondition.internalValue = config.stoppingCondition;
-        this._tags.internalValue = config.tags;
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.jobDefinitionName !== undefined) { this._jobDefinitionName = config.jobDefinitionName; }
+        if (config.jobResources !== undefined) { this._jobResources.internalValue = config.jobResources; }
+        if (config.modelBiasAppSpecification !== undefined) { this._modelBiasAppSpecification.internalValue = config.modelBiasAppSpecification; }
+        if (config.modelBiasBaselineConfig !== undefined) { this._modelBiasBaselineConfig.internalValue = config.modelBiasBaselineConfig; }
+        if (config.modelBiasJobInput !== undefined) { this._modelBiasJobInput.internalValue = config.modelBiasJobInput; }
+        if (config.modelBiasJobOutputConfig !== undefined) { this._modelBiasJobOutputConfig.internalValue = config.modelBiasJobOutputConfig; }
+        if (config.networkConfig !== undefined) { this._networkConfig.internalValue = config.networkConfig; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
+        if (config.stoppingCondition !== undefined) { this._stoppingCondition.internalValue = config.stoppingCondition; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

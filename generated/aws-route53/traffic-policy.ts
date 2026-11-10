@@ -89,9 +89,9 @@ export class CcTrafficPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTrafficPolicyProps) {
-        this._comment = config.comment;
-        this._document = config.document;
-        this._name = config.name;
+        if (config.comment !== undefined) { this._comment = config.comment; }
+        if (config.document !== undefined) { this._document = config.document; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

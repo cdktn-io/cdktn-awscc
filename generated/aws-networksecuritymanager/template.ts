@@ -103,11 +103,11 @@ export class CcTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTemplateProps) {
-        this._associatedRuleList.internalValue = config.associatedRuleList;
-        this._firewallType = config.firewallType;
-        this._tags.internalValue = config.tags;
-        this._templateDescription = config.templateDescription;
-        this._templateName = config.templateName;
+        if (config.associatedRuleList !== undefined) { this._associatedRuleList.internalValue = config.associatedRuleList; }
+        if (config.firewallType !== undefined) { this._firewallType = config.firewallType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateDescription !== undefined) { this._templateDescription = config.templateDescription; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
     }
 
     /** @internal */

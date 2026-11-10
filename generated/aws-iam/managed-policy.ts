@@ -133,13 +133,13 @@ export class CcManagedPolicy extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcManagedPolicyProps) {
-        this._description = config.description;
-        this._groups = config.groups;
-        this._managedPolicyName = config.managedPolicyName;
-        this._path = config.path;
-        this._policyDocument = config.policyDocument;
-        this._roles = config.roles;
-        this._users = config.users;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.groups !== undefined) { this._groups = config.groups; }
+        if (config.managedPolicyName !== undefined) { this._managedPolicyName = config.managedPolicyName; }
+        if (config.path !== undefined) { this._path = config.path; }
+        if (config.policyDocument !== undefined) { this._policyDocument = config.policyDocument; }
+        if (config.roles !== undefined) { this._roles = config.roles; }
+        if (config.users !== undefined) { this._users = config.users; }
     }
 
     /** @internal */

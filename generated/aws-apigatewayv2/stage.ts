@@ -139,17 +139,17 @@ export class CcStage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStageProps) {
-        this._accessLogSettings.internalValue = config.accessLogSettings;
-        this._apiId = config.apiId;
-        this._autoDeploy = config.autoDeploy;
-        this._clientCertificateId = config.clientCertificateId;
-        this._defaultRouteSettings.internalValue = config.defaultRouteSettings;
-        this._deploymentId = config.deploymentId;
-        this._description = config.description;
-        this._routeSettings = config.routeSettings;
-        this._stageName = config.stageName;
-        this._stageVariables = config.stageVariables;
-        this._tags = config.tags;
+        if (config.accessLogSettings !== undefined) { this._accessLogSettings.internalValue = config.accessLogSettings; }
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.autoDeploy !== undefined) { this._autoDeploy = config.autoDeploy; }
+        if (config.clientCertificateId !== undefined) { this._clientCertificateId = config.clientCertificateId; }
+        if (config.defaultRouteSettings !== undefined) { this._defaultRouteSettings.internalValue = config.defaultRouteSettings; }
+        if (config.deploymentId !== undefined) { this._deploymentId = config.deploymentId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.routeSettings !== undefined) { this._routeSettings = config.routeSettings; }
+        if (config.stageName !== undefined) { this._stageName = config.stageName; }
+        if (config.stageVariables !== undefined) { this._stageVariables = config.stageVariables; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

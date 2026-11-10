@@ -93,11 +93,11 @@ export class CcView extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcViewProps) {
-        this._filters.internalValue = config.filters;
-        this._includedProperties.internalValue = config.includedProperties;
-        this._scope = config.scope;
-        this._tags = config.tags;
-        this._viewName = config.viewName;
+        if (config.filters !== undefined) { this._filters.internalValue = config.filters; }
+        if (config.includedProperties !== undefined) { this._includedProperties.internalValue = config.includedProperties; }
+        if (config.scope !== undefined) { this._scope = config.scope; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.viewName !== undefined) { this._viewName = config.viewName; }
     }
 
     /** @internal */

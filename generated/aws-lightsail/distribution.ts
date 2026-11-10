@@ -139,16 +139,16 @@ export class CcDistribution extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDistributionProps) {
-        this._bundleId = config.bundleId;
-        this._cacheBehaviorSettings.internalValue = config.cacheBehaviorSettings;
-        this._cacheBehaviors.internalValue = config.cacheBehaviors;
-        this._certificateName = config.certificateName;
-        this._defaultCacheBehavior.internalValue = config.defaultCacheBehavior;
-        this._distributionName = config.distributionName;
-        this._ipAddressType = config.ipAddressType;
-        this._isEnabled = config.isEnabled;
-        this._origin.internalValue = config.origin;
-        this._tags.internalValue = config.tags;
+        if (config.bundleId !== undefined) { this._bundleId = config.bundleId; }
+        if (config.cacheBehaviorSettings !== undefined) { this._cacheBehaviorSettings.internalValue = config.cacheBehaviorSettings; }
+        if (config.cacheBehaviors !== undefined) { this._cacheBehaviors.internalValue = config.cacheBehaviors; }
+        if (config.certificateName !== undefined) { this._certificateName = config.certificateName; }
+        if (config.defaultCacheBehavior !== undefined) { this._defaultCacheBehavior.internalValue = config.defaultCacheBehavior; }
+        if (config.distributionName !== undefined) { this._distributionName = config.distributionName; }
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.isEnabled !== undefined) { this._isEnabled = config.isEnabled; }
+        if (config.origin !== undefined) { this._origin.internalValue = config.origin; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

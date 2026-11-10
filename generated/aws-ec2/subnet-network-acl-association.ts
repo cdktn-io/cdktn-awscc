@@ -83,8 +83,8 @@ export class CcSubnetNetworkAclAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetNetworkAclAssociationProps) {
-        this._networkAclId = config.networkAclId;
-        this._subnetId = config.subnetId;
+        if (config.networkAclId !== undefined) { this._networkAclId = config.networkAclId; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
     }
 
     /** @internal */

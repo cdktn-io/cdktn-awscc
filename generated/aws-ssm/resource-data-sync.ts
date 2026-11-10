@@ -110,15 +110,15 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceDataSyncProps) {
-        this._bucketName = config.bucketName;
-        this._bucketPrefix = config.bucketPrefix;
-        this._bucketRegion = config.bucketRegion;
-        this._kmsKeyArn = config.kmsKeyArn;
-        this._s3Destination.internalValue = config.s3Destination;
-        this._syncFormat = config.syncFormat;
-        this._syncName = config.syncName;
-        this._syncSource.internalValue = config.syncSource;
-        this._syncType = config.syncType;
+        if (config.bucketName !== undefined) { this._bucketName = config.bucketName; }
+        if (config.bucketPrefix !== undefined) { this._bucketPrefix = config.bucketPrefix; }
+        if (config.bucketRegion !== undefined) { this._bucketRegion = config.bucketRegion; }
+        if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
+        if (config.s3Destination !== undefined) { this._s3Destination.internalValue = config.s3Destination; }
+        if (config.syncFormat !== undefined) { this._syncFormat = config.syncFormat; }
+        if (config.syncName !== undefined) { this._syncName = config.syncName; }
+        if (config.syncSource !== undefined) { this._syncSource.internalValue = config.syncSource; }
+        if (config.syncType !== undefined) { this._syncType = config.syncType; }
     }
 
     /** @internal */

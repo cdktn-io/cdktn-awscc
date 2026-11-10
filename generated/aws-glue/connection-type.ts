@@ -139,13 +139,13 @@ export class CcConnectionType extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConnectionTypeProps) {
-        this._connectionProperties.internalValue = config.connectionProperties;
-        this._connectionType = config.connectionType;
-        this._connectorAuthenticationConfiguration.internalValue = config.connectorAuthenticationConfiguration;
-        this._description = config.description;
-        this._integrationType = config.integrationType;
-        this._restConfiguration.internalValue = config.restConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.connectionProperties !== undefined) { this._connectionProperties.internalValue = config.connectionProperties; }
+        if (config.connectionType !== undefined) { this._connectionType = config.connectionType; }
+        if (config.connectorAuthenticationConfiguration !== undefined) { this._connectorAuthenticationConfiguration.internalValue = config.connectorAuthenticationConfiguration; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.integrationType !== undefined) { this._integrationType = config.integrationType; }
+        if (config.restConfiguration !== undefined) { this._restConfiguration.internalValue = config.restConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

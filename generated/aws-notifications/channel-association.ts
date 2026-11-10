@@ -85,8 +85,8 @@ export class CcChannelAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcChannelAssociationProps) {
-        this._arn = config.arn;
-        this._notificationConfigurationArn = config.notificationConfigurationArn;
+        if (config.arn !== undefined) { this._arn = config.arn; }
+        if (config.notificationConfigurationArn !== undefined) { this._notificationConfigurationArn = config.notificationConfigurationArn; }
     }
 
     /** @internal */

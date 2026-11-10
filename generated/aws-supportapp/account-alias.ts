@@ -77,7 +77,7 @@ export class CcAccountAlias extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccountAliasProps) {
-        this._accountAlias = config.accountAlias;
+        if (config.accountAlias !== undefined) { this._accountAlias = config.accountAlias; }
     }
 
     /** @internal */

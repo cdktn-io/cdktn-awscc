@@ -78,7 +78,7 @@ export class CcInternetGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInternetGatewayProps = {}) {
-        this._tags.internalValue = config.tags;
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

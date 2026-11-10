@@ -107,12 +107,12 @@ export class CcSpace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSpaceProps) {
-        this._agentCoreEvaluationRoleArn = config.agentCoreEvaluationRoleArn;
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._domainId = config.domainId;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.agentCoreEvaluationRoleArn !== undefined) { this._agentCoreEvaluationRoleArn = config.agentCoreEvaluationRoleArn; }
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

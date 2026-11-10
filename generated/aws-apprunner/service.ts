@@ -140,15 +140,15 @@ export class CcService extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProps) {
-        this._autoScalingConfigurationArn = config.autoScalingConfigurationArn;
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._healthCheckConfiguration.internalValue = config.healthCheckConfiguration;
-        this._instanceConfiguration.internalValue = config.instanceConfiguration;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._observabilityConfiguration.internalValue = config.observabilityConfiguration;
-        this._serviceName = config.serviceName;
-        this._sourceConfiguration.internalValue = config.sourceConfiguration;
-        this._tags.internalValue = config.tags;
+        if (config.autoScalingConfigurationArn !== undefined) { this._autoScalingConfigurationArn = config.autoScalingConfigurationArn; }
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.healthCheckConfiguration !== undefined) { this._healthCheckConfiguration.internalValue = config.healthCheckConfiguration; }
+        if (config.instanceConfiguration !== undefined) { this._instanceConfiguration.internalValue = config.instanceConfiguration; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.observabilityConfiguration !== undefined) { this._observabilityConfiguration.internalValue = config.observabilityConfiguration; }
+        if (config.serviceName !== undefined) { this._serviceName = config.serviceName; }
+        if (config.sourceConfiguration !== undefined) { this._sourceConfiguration.internalValue = config.sourceConfiguration; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

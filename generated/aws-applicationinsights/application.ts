@@ -162,18 +162,18 @@ export class CcApplication extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApplicationProps) {
-        this._attachMissingPermission = config.attachMissingPermission;
-        this._autoConfigurationEnabled = config.autoConfigurationEnabled;
-        this._componentMonitoringSettings.internalValue = config.componentMonitoringSettings;
-        this._customComponents.internalValue = config.customComponents;
-        this._cweMonitorEnabled = config.cweMonitorEnabled;
-        this._groupingType = config.groupingType;
-        this._logPatternSets.internalValue = config.logPatternSets;
-        this._opsCenterEnabled = config.opsCenterEnabled;
-        this._opsItemSnsTopicArn = config.opsItemSnsTopicArn;
-        this._resourceGroupName = config.resourceGroupName;
-        this._snsNotificationArn = config.snsNotificationArn;
-        this._tags.internalValue = config.tags;
+        if (config.attachMissingPermission !== undefined) { this._attachMissingPermission = config.attachMissingPermission; }
+        if (config.autoConfigurationEnabled !== undefined) { this._autoConfigurationEnabled = config.autoConfigurationEnabled; }
+        if (config.componentMonitoringSettings !== undefined) { this._componentMonitoringSettings.internalValue = config.componentMonitoringSettings; }
+        if (config.customComponents !== undefined) { this._customComponents.internalValue = config.customComponents; }
+        if (config.cweMonitorEnabled !== undefined) { this._cweMonitorEnabled = config.cweMonitorEnabled; }
+        if (config.groupingType !== undefined) { this._groupingType = config.groupingType; }
+        if (config.logPatternSets !== undefined) { this._logPatternSets.internalValue = config.logPatternSets; }
+        if (config.opsCenterEnabled !== undefined) { this._opsCenterEnabled = config.opsCenterEnabled; }
+        if (config.opsItemSnsTopicArn !== undefined) { this._opsItemSnsTopicArn = config.opsItemSnsTopicArn; }
+        if (config.resourceGroupName !== undefined) { this._resourceGroupName = config.resourceGroupName; }
+        if (config.snsNotificationArn !== undefined) { this._snsNotificationArn = config.snsNotificationArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

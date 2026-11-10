@@ -83,8 +83,8 @@ export class CcGatewayRouteTableAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayRouteTableAssociationProps) {
-        this._gatewayId = config.gatewayId;
-        this._routeTableId = config.routeTableId;
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.routeTableId !== undefined) { this._routeTableId = config.routeTableId; }
     }
 
     /** @internal */

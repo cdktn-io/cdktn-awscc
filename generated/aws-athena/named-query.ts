@@ -101,11 +101,11 @@ export class CcNamedQuery extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNamedQueryProps) {
-        this._database = config.database;
-        this._description = config.description;
-        this._name = config.name;
-        this._queryString = config.queryString;
-        this._workGroup = config.workGroup;
+        if (config.database !== undefined) { this._database = config.database; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.queryString !== undefined) { this._queryString = config.queryString; }
+        if (config.workGroup !== undefined) { this._workGroup = config.workGroup; }
     }
 
     /** @internal */

@@ -99,13 +99,13 @@ export class CcStorageSystem extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcStorageSystemProps) {
-        this._agentArns = config.agentArns;
-        this._cloudwatchLogGroupArn = config.cloudwatchLogGroupArn;
-        this._name = config.name;
-        this._serverConfiguration.internalValue = config.serverConfiguration;
-        this._serverCredentials.internalValue = config.serverCredentials;
-        this._systemType = config.systemType;
-        this._tags.internalValue = config.tags;
+        if (config.agentArns !== undefined) { this._agentArns = config.agentArns; }
+        if (config.cloudwatchLogGroupArn !== undefined) { this._cloudwatchLogGroupArn = config.cloudwatchLogGroupArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.serverConfiguration !== undefined) { this._serverConfiguration.internalValue = config.serverConfiguration; }
+        if (config.serverCredentials !== undefined) { this._serverCredentials.internalValue = config.serverCredentials; }
+        if (config.systemType !== undefined) { this._systemType = config.systemType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

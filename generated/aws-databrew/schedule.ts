@@ -92,10 +92,10 @@ export class CcSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcScheduleProps) {
-        this._cronExpression = config.cronExpression;
-        this._jobNames = config.jobNames;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.cronExpression !== undefined) { this._cronExpression = config.cronExpression; }
+        if (config.jobNames !== undefined) { this._jobNames = config.jobNames; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

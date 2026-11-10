@@ -184,24 +184,24 @@ export class CcWorkgroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcWorkgroupProps) {
-        this._baseCapacity = config.baseCapacity;
-        this._configParameters.internalValue = config.configParameters;
-        this._enhancedVpcRouting = config.enhancedVpcRouting;
-        this._maxCapacity = config.maxCapacity;
-        this._namespaceName = config.namespaceName;
-        this._port = config.port;
-        this._pricePerformanceTarget.internalValue = config.pricePerformanceTarget;
-        this._publiclyAccessible = config.publiclyAccessible;
-        this._recoveryPointId = config.recoveryPointId;
-        this._securityGroupIds = config.securityGroupIds;
-        this._snapshotArn = config.snapshotArn;
-        this._snapshotName = config.snapshotName;
-        this._snapshotOwnerAccount = config.snapshotOwnerAccount;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._trackName = config.trackName;
-        this._workgroup.internalValue = config.workgroup;
-        this._workgroupName = config.workgroupName;
+        if (config.baseCapacity !== undefined) { this._baseCapacity = config.baseCapacity; }
+        if (config.configParameters !== undefined) { this._configParameters.internalValue = config.configParameters; }
+        if (config.enhancedVpcRouting !== undefined) { this._enhancedVpcRouting = config.enhancedVpcRouting; }
+        if (config.maxCapacity !== undefined) { this._maxCapacity = config.maxCapacity; }
+        if (config.namespaceName !== undefined) { this._namespaceName = config.namespaceName; }
+        if (config.port !== undefined) { this._port = config.port; }
+        if (config.pricePerformanceTarget !== undefined) { this._pricePerformanceTarget.internalValue = config.pricePerformanceTarget; }
+        if (config.publiclyAccessible !== undefined) { this._publiclyAccessible = config.publiclyAccessible; }
+        if (config.recoveryPointId !== undefined) { this._recoveryPointId = config.recoveryPointId; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.snapshotArn !== undefined) { this._snapshotArn = config.snapshotArn; }
+        if (config.snapshotName !== undefined) { this._snapshotName = config.snapshotName; }
+        if (config.snapshotOwnerAccount !== undefined) { this._snapshotOwnerAccount = config.snapshotOwnerAccount; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.trackName !== undefined) { this._trackName = config.trackName; }
+        if (config.workgroup !== undefined) { this._workgroup.internalValue = config.workgroup; }
+        if (config.workgroupName !== undefined) { this._workgroupName = config.workgroupName; }
     }
 
     /** @internal */

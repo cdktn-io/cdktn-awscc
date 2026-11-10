@@ -111,12 +111,12 @@ export class CcProtectionGroup extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProtectionGroupProps) {
-        this._aggregation = config.aggregation;
-        this._members = config.members;
-        this._pattern = config.pattern;
-        this._protectionGroupId = config.protectionGroupId;
-        this._resourceType = config.resourceType;
-        this._tags.internalValue = config.tags;
+        if (config.aggregation !== undefined) { this._aggregation = config.aggregation; }
+        if (config.members !== undefined) { this._members = config.members; }
+        if (config.pattern !== undefined) { this._pattern = config.pattern; }
+        if (config.protectionGroupId !== undefined) { this._protectionGroupId = config.protectionGroupId; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

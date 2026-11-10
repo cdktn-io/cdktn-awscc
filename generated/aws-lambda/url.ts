@@ -100,11 +100,11 @@ export class CcUrl extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcUrlProps) {
-        this._authType = config.authType;
-        this._cors.internalValue = config.cors;
-        this._invokeMode = config.invokeMode;
-        this._qualifier = config.qualifier;
-        this._targetFunctionArn = config.targetFunctionArn;
+        if (config.authType !== undefined) { this._authType = config.authType; }
+        if (config.cors !== undefined) { this._cors.internalValue = config.cors; }
+        if (config.invokeMode !== undefined) { this._invokeMode = config.invokeMode; }
+        if (config.qualifier !== undefined) { this._qualifier = config.qualifier; }
+        if (config.targetFunctionArn !== undefined) { this._targetFunctionArn = config.targetFunctionArn; }
     }
 
     /** @internal */

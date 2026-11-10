@@ -102,11 +102,11 @@ export class CcReviewTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcReviewTemplateProps) {
-        this._description = config.description;
-        this._lenses = config.lenses;
-        this._notes = config.notes;
-        this._tags.internalValue = config.tags;
-        this._templateName = config.templateName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.lenses !== undefined) { this._lenses = config.lenses; }
+        if (config.notes !== undefined) { this._notes = config.notes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
     }
 
     /** @internal */

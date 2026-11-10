@@ -105,14 +105,14 @@ export class CcProvisioningTemplate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProvisioningTemplateProps) {
-        this._description = config.description;
-        this._enabled = config.enabled;
-        this._preProvisioningHook.internalValue = config.preProvisioningHook;
-        this._provisioningRoleArn = config.provisioningRoleArn;
-        this._tags.internalValue = config.tags;
-        this._templateBody = config.templateBody;
-        this._templateName = config.templateName;
-        this._templateType = config.templateType;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.preProvisioningHook !== undefined) { this._preProvisioningHook.internalValue = config.preProvisioningHook; }
+        if (config.provisioningRoleArn !== undefined) { this._provisioningRoleArn = config.provisioningRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.templateBody !== undefined) { this._templateBody = config.templateBody; }
+        if (config.templateName !== undefined) { this._templateName = config.templateName; }
+        if (config.templateType !== undefined) { this._templateType = config.templateType; }
     }
 
     /** @internal */

@@ -91,11 +91,11 @@ export class CcCertificate extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCertificateProps) {
-        this._caCertificatePem = config.caCertificatePem;
-        this._certificateMode = config.certificateMode;
-        this._certificatePem = config.certificatePem;
-        this._certificateSigningRequest = config.certificateSigningRequest;
-        this._status = config.status;
+        if (config.caCertificatePem !== undefined) { this._caCertificatePem = config.caCertificatePem; }
+        if (config.certificateMode !== undefined) { this._certificateMode = config.certificateMode; }
+        if (config.certificatePem !== undefined) { this._certificatePem = config.certificatePem; }
+        if (config.certificateSigningRequest !== undefined) { this._certificateSigningRequest = config.certificateSigningRequest; }
+        if (config.status !== undefined) { this._status = config.status; }
     }
 
     /** @internal */

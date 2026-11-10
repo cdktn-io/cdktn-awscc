@@ -112,15 +112,15 @@ export class CcJobQueue extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcJobQueueProps) {
-        this._computeEnvironmentOrder.internalValue = config.computeEnvironmentOrder;
-        this._jobQueueName = config.jobQueueName;
-        this._jobQueueType = config.jobQueueType;
-        this._jobStateTimeLimitActions.internalValue = config.jobStateTimeLimitActions;
-        this._priority = config.priority;
-        this._schedulingPolicyArn = config.schedulingPolicyArn;
-        this._serviceEnvironmentOrder.internalValue = config.serviceEnvironmentOrder;
-        this._state = config.state;
-        this._tags = config.tags;
+        if (config.computeEnvironmentOrder !== undefined) { this._computeEnvironmentOrder.internalValue = config.computeEnvironmentOrder; }
+        if (config.jobQueueName !== undefined) { this._jobQueueName = config.jobQueueName; }
+        if (config.jobQueueType !== undefined) { this._jobQueueType = config.jobQueueType; }
+        if (config.jobStateTimeLimitActions !== undefined) { this._jobStateTimeLimitActions.internalValue = config.jobStateTimeLimitActions; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.schedulingPolicyArn !== undefined) { this._schedulingPolicyArn = config.schedulingPolicyArn; }
+        if (config.serviceEnvironmentOrder !== undefined) { this._serviceEnvironmentOrder.internalValue = config.serviceEnvironmentOrder; }
+        if (config.state !== undefined) { this._state = config.state; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

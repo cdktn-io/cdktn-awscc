@@ -128,15 +128,15 @@ export class CcMigrationProject extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMigrationProjectProps = {}) {
-        this._description = config.description;
-        this._instanceProfileIdentifier = config.instanceProfileIdentifier;
-        this._migrationProjectIdentifier = config.migrationProjectIdentifier;
-        this._migrationProjectName = config.migrationProjectName;
-        this._schemaConversionApplicationAttributes.internalValue = config.schemaConversionApplicationAttributes;
-        this._sourceDataProviderDescriptors.internalValue = config.sourceDataProviderDescriptors;
-        this._tags.internalValue = config.tags;
-        this._targetDataProviderDescriptors.internalValue = config.targetDataProviderDescriptors;
-        this._transformationRules = config.transformationRules;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.instanceProfileIdentifier !== undefined) { this._instanceProfileIdentifier = config.instanceProfileIdentifier; }
+        if (config.migrationProjectIdentifier !== undefined) { this._migrationProjectIdentifier = config.migrationProjectIdentifier; }
+        if (config.migrationProjectName !== undefined) { this._migrationProjectName = config.migrationProjectName; }
+        if (config.schemaConversionApplicationAttributes !== undefined) { this._schemaConversionApplicationAttributes.internalValue = config.schemaConversionApplicationAttributes; }
+        if (config.sourceDataProviderDescriptors !== undefined) { this._sourceDataProviderDescriptors.internalValue = config.sourceDataProviderDescriptors; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDataProviderDescriptors !== undefined) { this._targetDataProviderDescriptors.internalValue = config.targetDataProviderDescriptors; }
+        if (config.transformationRules !== undefined) { this._transformationRules = config.transformationRules; }
     }
 
     /** @internal */

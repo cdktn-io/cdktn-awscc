@@ -108,12 +108,12 @@ export class CcMaintenanceWindowTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMaintenanceWindowTargetProps) {
-        this._description = config.description;
-        this._name = config.name;
-        this._ownerInformation = config.ownerInformation;
-        this._resourceType = config.resourceType;
-        this._targets.internalValue = config.targets;
-        this._windowId = config.windowId;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.ownerInformation !== undefined) { this._ownerInformation = config.ownerInformation; }
+        if (config.resourceType !== undefined) { this._resourceType = config.resourceType; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
+        if (config.windowId !== undefined) { this._windowId = config.windowId; }
     }
 
     /** @internal */

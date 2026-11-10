@@ -89,9 +89,9 @@ export class CcActionTarget extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcActionTargetProps) {
-        this._actionTargetId = config.actionTargetId;
-        this._description = config.description;
-        this._name = config.name;
+        if (config.actionTargetId !== undefined) { this._actionTargetId = config.actionTargetId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

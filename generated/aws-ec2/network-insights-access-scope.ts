@@ -89,9 +89,9 @@ export class CcNetworkInsightsAccessScope extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcNetworkInsightsAccessScopeProps = {}) {
-        this._excludePaths.internalValue = config.excludePaths;
-        this._matchPaths.internalValue = config.matchPaths;
-        this._tags.internalValue = config.tags;
+        if (config.excludePaths !== undefined) { this._excludePaths.internalValue = config.excludePaths; }
+        if (config.matchPaths !== undefined) { this._matchPaths.internalValue = config.matchPaths; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

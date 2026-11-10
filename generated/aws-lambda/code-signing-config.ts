@@ -98,10 +98,10 @@ export class CcCodeSigningConfig extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCodeSigningConfigProps) {
-        this._allowedPublishers.internalValue = config.allowedPublishers;
-        this._codeSigningPolicies.internalValue = config.codeSigningPolicies;
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
+        if (config.allowedPublishers !== undefined) { this._allowedPublishers.internalValue = config.allowedPublishers; }
+        if (config.codeSigningPolicies !== undefined) { this._codeSigningPolicies.internalValue = config.codeSigningPolicies; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

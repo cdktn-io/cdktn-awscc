@@ -101,11 +101,11 @@ export class CcAssignment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAssignmentProps) {
-        this._assignmentName = config.assignmentName;
-        this._assignmentStatus = config.assignmentStatus;
-        this._identities = config.identities;
-        this._namespace = config.namespace;
-        this._policyArn = config.policyArn;
+        if (config.assignmentName !== undefined) { this._assignmentName = config.assignmentName; }
+        if (config.assignmentStatus !== undefined) { this._assignmentStatus = config.assignmentStatus; }
+        if (config.identities !== undefined) { this._identities = config.identities; }
+        if (config.namespace !== undefined) { this._namespace = config.namespace; }
+        if (config.policyArn !== undefined) { this._policyArn = config.policyArn; }
     }
 
     /** @internal */

@@ -143,17 +143,17 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLocationAzureBlobProps = {}) {
-        this._agentArns = config.agentArns;
-        this._azureAccessTier = config.azureAccessTier;
-        this._azureBlobAuthenticationType = config.azureBlobAuthenticationType;
-        this._azureBlobContainerUrl = config.azureBlobContainerUrl;
-        this._azureBlobSasConfiguration.internalValue = config.azureBlobSasConfiguration;
-        this._azureBlobType = config.azureBlobType;
-        this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
-        this._customSecretConfig.internalValue = config.customSecretConfig;
-        this._federatedIdentity.internalValue = config.federatedIdentity;
-        this._subdirectory = config.subdirectory;
-        this._tags.internalValue = config.tags;
+        if (config.agentArns !== undefined) { this._agentArns = config.agentArns; }
+        if (config.azureAccessTier !== undefined) { this._azureAccessTier = config.azureAccessTier; }
+        if (config.azureBlobAuthenticationType !== undefined) { this._azureBlobAuthenticationType = config.azureBlobAuthenticationType; }
+        if (config.azureBlobContainerUrl !== undefined) { this._azureBlobContainerUrl = config.azureBlobContainerUrl; }
+        if (config.azureBlobSasConfiguration !== undefined) { this._azureBlobSasConfiguration.internalValue = config.azureBlobSasConfiguration; }
+        if (config.azureBlobType !== undefined) { this._azureBlobType = config.azureBlobType; }
+        if (config.cmkSecretConfig !== undefined) { this._cmkSecretConfig.internalValue = config.cmkSecretConfig; }
+        if (config.customSecretConfig !== undefined) { this._customSecretConfig.internalValue = config.customSecretConfig; }
+        if (config.federatedIdentity !== undefined) { this._federatedIdentity.internalValue = config.federatedIdentity; }
+        if (config.subdirectory !== undefined) { this._subdirectory = config.subdirectory; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

@@ -83,8 +83,8 @@ export class CcResolverQueryLoggingConfigAssociation extends cdktn.TerraformReso
 
     /** @internal */
     public _hydrate(config: CcResolverQueryLoggingConfigAssociationProps = {}) {
-        this._resolverQueryLogConfigId = config.resolverQueryLogConfigId;
-        this._resourceId = config.resourceId;
+        if (config.resolverQueryLogConfigId !== undefined) { this._resolverQueryLogConfigId = config.resolverQueryLogConfigId; }
+        if (config.resourceId !== undefined) { this._resourceId = config.resourceId; }
     }
 
     /** @internal */

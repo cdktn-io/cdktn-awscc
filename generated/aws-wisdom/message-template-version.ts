@@ -83,8 +83,8 @@ export class CcMessageTemplateVersion extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcMessageTemplateVersionProps) {
-        this._messageTemplateArn = config.messageTemplateArn;
-        this._messageTemplateContentSha256 = config.messageTemplateContentSha256;
+        if (config.messageTemplateArn !== undefined) { this._messageTemplateArn = config.messageTemplateArn; }
+        if (config.messageTemplateContentSha256 !== undefined) { this._messageTemplateContentSha256 = config.messageTemplateContentSha256; }
     }
 
     /** @internal */

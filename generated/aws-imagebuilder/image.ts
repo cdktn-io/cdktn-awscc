@@ -157,19 +157,19 @@ export class CcImage extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcImageProps = {}) {
-        this._containerRecipeArn = config.containerRecipeArn;
-        this._deletionSettings.internalValue = config.deletionSettings;
-        this._distributionConfigurationArn = config.distributionConfigurationArn;
-        this._enhancedImageMetadataEnabled = config.enhancedImageMetadataEnabled;
-        this._executionRole = config.executionRole;
-        this._imagePipelineExecutionSettings.internalValue = config.imagePipelineExecutionSettings;
-        this._imageRecipeArn = config.imageRecipeArn;
-        this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration;
-        this._imageTestsConfiguration.internalValue = config.imageTestsConfiguration;
-        this._infrastructureConfigurationArn = config.infrastructureConfigurationArn;
-        this._loggingConfiguration.internalValue = config.loggingConfiguration;
-        this._tags = config.tags;
-        this._workflows.internalValue = config.workflows;
+        if (config.containerRecipeArn !== undefined) { this._containerRecipeArn = config.containerRecipeArn; }
+        if (config.deletionSettings !== undefined) { this._deletionSettings.internalValue = config.deletionSettings; }
+        if (config.distributionConfigurationArn !== undefined) { this._distributionConfigurationArn = config.distributionConfigurationArn; }
+        if (config.enhancedImageMetadataEnabled !== undefined) { this._enhancedImageMetadataEnabled = config.enhancedImageMetadataEnabled; }
+        if (config.executionRole !== undefined) { this._executionRole = config.executionRole; }
+        if (config.imagePipelineExecutionSettings !== undefined) { this._imagePipelineExecutionSettings.internalValue = config.imagePipelineExecutionSettings; }
+        if (config.imageRecipeArn !== undefined) { this._imageRecipeArn = config.imageRecipeArn; }
+        if (config.imageScanningConfiguration !== undefined) { this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration; }
+        if (config.imageTestsConfiguration !== undefined) { this._imageTestsConfiguration.internalValue = config.imageTestsConfiguration; }
+        if (config.infrastructureConfigurationArn !== undefined) { this._infrastructureConfigurationArn = config.infrastructureConfigurationArn; }
+        if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.workflows !== undefined) { this._workflows.internalValue = config.workflows; }
     }
 
     /** @internal */

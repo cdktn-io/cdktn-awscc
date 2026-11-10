@@ -90,9 +90,9 @@ export class CcSubscriptionProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubscriptionProviderProps) {
-        this._secretArn = config.secretArn;
-        this._subscriptionProviderSource = config.subscriptionProviderSource;
-        this._tags.internalValue = config.tags;
+        if (config.secretArn !== undefined) { this._secretArn = config.secretArn; }
+        if (config.subscriptionProviderSource !== undefined) { this._subscriptionProviderSource = config.subscriptionProviderSource; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

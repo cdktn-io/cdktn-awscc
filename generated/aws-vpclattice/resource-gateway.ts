@@ -110,14 +110,14 @@ export class CcResourceGateway extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcResourceGatewayProps) {
-        this._ipAddressType = config.ipAddressType;
-        this._ipv4AddressesPerEni = config.ipv4AddressesPerEni;
-        this._name = config.name;
-        this._resourceConfigDnsResolution = config.resourceConfigDnsResolution;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._tags.internalValue = config.tags;
-        this._vpcIdentifier = config.vpcIdentifier;
+        if (config.ipAddressType !== undefined) { this._ipAddressType = config.ipAddressType; }
+        if (config.ipv4AddressesPerEni !== undefined) { this._ipv4AddressesPerEni = config.ipv4AddressesPerEni; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.resourceConfigDnsResolution !== undefined) { this._resourceConfigDnsResolution = config.resourceConfigDnsResolution; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcIdentifier !== undefined) { this._vpcIdentifier = config.vpcIdentifier; }
     }
 
     /** @internal */

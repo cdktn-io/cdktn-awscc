@@ -126,12 +126,12 @@ export class CcPrompt extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPromptProps) {
-        this._customerEncryptionKeyArn = config.customerEncryptionKeyArn;
-        this._defaultVariant = config.defaultVariant;
-        this._description = config.description;
-        this._name = config.name;
-        this._tags = config.tags;
-        this._variants.internalValue = config.variants;
+        if (config.customerEncryptionKeyArn !== undefined) { this._customerEncryptionKeyArn = config.customerEncryptionKeyArn; }
+        if (config.defaultVariant !== undefined) { this._defaultVariant = config.defaultVariant; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.variants !== undefined) { this._variants.internalValue = config.variants; }
     }
 
     /** @internal */

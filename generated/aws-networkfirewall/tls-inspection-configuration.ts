@@ -95,10 +95,10 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTLSInspectionConfigurationProps) {
-        this._description = config.description;
-        this._tags.internalValue = config.tags;
-        this._tlsInspectionConfiguration.internalValue = config.tlsInspectionConfiguration;
-        this._tlsInspectionConfigurationName = config.tlsInspectionConfigurationName;
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tlsInspectionConfiguration !== undefined) { this._tlsInspectionConfiguration.internalValue = config.tlsInspectionConfiguration; }
+        if (config.tlsInspectionConfigurationName !== undefined) { this._tlsInspectionConfigurationName = config.tlsInspectionConfigurationName; }
     }
 
     /** @internal */

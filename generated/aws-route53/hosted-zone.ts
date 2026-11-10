@@ -127,13 +127,13 @@ export class CcHostedZone extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHostedZoneProps = {}) {
-        this._delegationSetId = config.delegationSetId;
-        this._hostedZoneConfig.internalValue = config.hostedZoneConfig;
-        this._hostedZoneFeatures.internalValue = config.hostedZoneFeatures;
-        this._hostedZoneTags.internalValue = config.hostedZoneTags;
-        this._name = config.name;
-        this._queryLoggingConfig.internalValue = config.queryLoggingConfig;
-        this._vpCs.internalValue = config.vpCs;
+        if (config.delegationSetId !== undefined) { this._delegationSetId = config.delegationSetId; }
+        if (config.hostedZoneConfig !== undefined) { this._hostedZoneConfig.internalValue = config.hostedZoneConfig; }
+        if (config.hostedZoneFeatures !== undefined) { this._hostedZoneFeatures.internalValue = config.hostedZoneFeatures; }
+        if (config.hostedZoneTags !== undefined) { this._hostedZoneTags.internalValue = config.hostedZoneTags; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.queryLoggingConfig !== undefined) { this._queryLoggingConfig.internalValue = config.queryLoggingConfig; }
+        if (config.vpCs !== undefined) { this._vpCs.internalValue = config.vpCs; }
     }
 
     /** @internal */

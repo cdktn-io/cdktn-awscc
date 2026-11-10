@@ -95,10 +95,10 @@ export class CcVpcEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcEndpointProps) {
-        this._name = config.name;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._vpcId = config.vpcId;
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

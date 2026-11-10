@@ -122,14 +122,14 @@ export class CcPrefetchSchedule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrefetchScheduleProps) {
-        this._consumption.internalValue = config.consumption;
-        this._name = config.name;
-        this._playbackConfigurationName = config.playbackConfigurationName;
-        this._recurringPrefetchConfiguration.internalValue = config.recurringPrefetchConfiguration;
-        this._retrieval.internalValue = config.retrieval;
-        this._scheduleType = config.scheduleType;
-        this._streamId = config.streamId;
-        this._tags.internalValue = config.tags;
+        if (config.consumption !== undefined) { this._consumption.internalValue = config.consumption; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.playbackConfigurationName !== undefined) { this._playbackConfigurationName = config.playbackConfigurationName; }
+        if (config.recurringPrefetchConfiguration !== undefined) { this._recurringPrefetchConfiguration.internalValue = config.recurringPrefetchConfiguration; }
+        if (config.retrieval !== undefined) { this._retrieval.internalValue = config.retrieval; }
+        if (config.scheduleType !== undefined) { this._scheduleType = config.scheduleType; }
+        if (config.streamId !== undefined) { this._streamId = config.streamId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

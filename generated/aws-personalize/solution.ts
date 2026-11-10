@@ -128,14 +128,14 @@ export class CcSolution extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSolutionProps) {
-        this._datasetGroupArn = config.datasetGroupArn;
-        this._eventType = config.eventType;
-        this._name = config.name;
-        this._performAutoMl = config.performAutoMl;
-        this._performHpo = config.performHpo;
-        this._recipeArn = config.recipeArn;
-        this._solutionConfig.internalValue = config.solutionConfig;
-        this._tags.internalValue = config.tags;
+        if (config.datasetGroupArn !== undefined) { this._datasetGroupArn = config.datasetGroupArn; }
+        if (config.eventType !== undefined) { this._eventType = config.eventType; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.performAutoMl !== undefined) { this._performAutoMl = config.performAutoMl; }
+        if (config.performHpo !== undefined) { this._performHpo = config.performHpo; }
+        if (config.recipeArn !== undefined) { this._recipeArn = config.recipeArn; }
+        if (config.solutionConfig !== undefined) { this._solutionConfig.internalValue = config.solutionConfig; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

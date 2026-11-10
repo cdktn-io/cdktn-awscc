@@ -101,11 +101,11 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
 
     /** @internal */
     public _hydrate(config: CcDomainAccessGrantForOrganizationProps) {
-        this._domainId = config.domainId;
-        this._name = config.name;
-        this._permission = config.permission;
-        this._principal.internalValue = config.principal;
-        this._tags.internalValue = config.tags;
+        if (config.domainId !== undefined) { this._domainId = config.domainId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permission !== undefined) { this._permission = config.permission; }
+        if (config.principal !== undefined) { this._principal.internalValue = config.principal; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

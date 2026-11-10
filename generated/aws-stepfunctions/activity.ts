@@ -85,9 +85,9 @@ export class CcActivity extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcActivityProps) {
-        this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

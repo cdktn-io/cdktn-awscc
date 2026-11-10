@@ -100,13 +100,13 @@ export class CcOutpost extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcOutpostProps) {
-        this._availabilityZone = config.availabilityZone;
-        this._availabilityZoneId = config.availabilityZoneId;
-        this._description = config.description;
-        this._name = config.name;
-        this._siteId = config.siteId;
-        this._supportedHardwareType = config.supportedHardwareType;
-        this._tags.internalValue = config.tags;
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.availabilityZoneId !== undefined) { this._availabilityZoneId = config.availabilityZoneId; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.siteId !== undefined) { this._siteId = config.siteId; }
+        if (config.supportedHardwareType !== undefined) { this._supportedHardwareType = config.supportedHardwareType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

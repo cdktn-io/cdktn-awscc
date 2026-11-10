@@ -113,13 +113,13 @@ export class CcApiCache extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiCacheProps) {
-        this._apiCachingBehavior = config.apiCachingBehavior;
-        this._apiId = config.apiId;
-        this._atRestEncryptionEnabled = config.atRestEncryptionEnabled;
-        this._healthMetricsConfig = config.healthMetricsConfig;
-        this._transitEncryptionEnabled = config.transitEncryptionEnabled;
-        this._ttl = config.ttl;
-        this._type = config.type;
+        if (config.apiCachingBehavior !== undefined) { this._apiCachingBehavior = config.apiCachingBehavior; }
+        if (config.apiId !== undefined) { this._apiId = config.apiId; }
+        if (config.atRestEncryptionEnabled !== undefined) { this._atRestEncryptionEnabled = config.atRestEncryptionEnabled; }
+        if (config.healthMetricsConfig !== undefined) { this._healthMetricsConfig = config.healthMetricsConfig; }
+        if (config.transitEncryptionEnabled !== undefined) { this._transitEncryptionEnabled = config.transitEncryptionEnabled; }
+        if (config.ttl !== undefined) { this._ttl = config.ttl; }
+        if (config.type !== undefined) { this._type = config.type; }
     }
 
     /** @internal */

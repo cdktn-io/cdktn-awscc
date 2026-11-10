@@ -109,12 +109,12 @@ export class CcVpcAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVpcAttachmentProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._options.internalValue = config.options;
-        this._routingPolicyLabel = config.routingPolicyLabel;
-        this._subnetArns = config.subnetArns;
-        this._tags.internalValue = config.tags;
-        this._vpcArn = config.vpcArn;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.options !== undefined) { this._options.internalValue = config.options; }
+        if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
+        if (config.subnetArns !== undefined) { this._subnetArns = config.subnetArns; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vpcArn !== undefined) { this._vpcArn = config.vpcArn; }
     }
 
     /** @internal */

@@ -103,11 +103,11 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcApiKeyCredentialProviderProps) {
-        this._apiKey = config.apiKey;
-        this._apiKeySecretConfig.internalValue = config.apiKeySecretConfig;
-        this._apiKeySecretSource = config.apiKeySecretSource;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.apiKey !== undefined) { this._apiKey = config.apiKey; }
+        if (config.apiKeySecretConfig !== undefined) { this._apiKeySecretConfig.internalValue = config.apiKeySecretConfig; }
+        if (config.apiKeySecretSource !== undefined) { this._apiKeySecretSource = config.apiKeySecretSource; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

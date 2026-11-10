@@ -95,10 +95,10 @@ export class CcPrivateGraphEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPrivateGraphEndpointProps) {
-        this._graphIdentifier = config.graphIdentifier;
-        this._securityGroupIds = config.securityGroupIds;
-        this._subnetIds = config.subnetIds;
-        this._vpcId = config.vpcId;
+        if (config.graphIdentifier !== undefined) { this._graphIdentifier = config.graphIdentifier; }
+        if (config.securityGroupIds !== undefined) { this._securityGroupIds = config.securityGroupIds; }
+        if (config.subnetIds !== undefined) { this._subnetIds = config.subnetIds; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

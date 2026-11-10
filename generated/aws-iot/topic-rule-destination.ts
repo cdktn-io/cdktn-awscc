@@ -98,10 +98,10 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTopicRuleDestinationProps = {}) {
-        this._httpUrlProperties.internalValue = config.httpUrlProperties;
-        this._influxDbProperties.internalValue = config.influxDbProperties;
-        this._status = config.status;
-        this._vpcProperties.internalValue = config.vpcProperties;
+        if (config.httpUrlProperties !== undefined) { this._httpUrlProperties.internalValue = config.httpUrlProperties; }
+        if (config.influxDbProperties !== undefined) { this._influxDbProperties.internalValue = config.influxDbProperties; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.vpcProperties !== undefined) { this._vpcProperties.internalValue = config.vpcProperties; }
     }
 
     /** @internal */

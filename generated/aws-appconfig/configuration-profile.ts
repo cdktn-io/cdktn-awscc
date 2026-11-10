@@ -133,16 +133,16 @@ export class CcConfigurationProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcConfigurationProfileProps) {
-        this._applicationId = config.applicationId;
-        this._deletionProtectionCheck = config.deletionProtectionCheck;
-        this._description = config.description;
-        this._kmsKeyIdentifier = config.kmsKeyIdentifier;
-        this._locationUri = config.locationUri;
-        this._name = config.name;
-        this._retrievalRoleArn = config.retrievalRoleArn;
-        this._tags.internalValue = config.tags;
-        this._type = config.type;
-        this._validators.internalValue = config.validators;
+        if (config.applicationId !== undefined) { this._applicationId = config.applicationId; }
+        if (config.deletionProtectionCheck !== undefined) { this._deletionProtectionCheck = config.deletionProtectionCheck; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.kmsKeyIdentifier !== undefined) { this._kmsKeyIdentifier = config.kmsKeyIdentifier; }
+        if (config.locationUri !== undefined) { this._locationUri = config.locationUri; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.retrievalRoleArn !== undefined) { this._retrievalRoleArn = config.retrievalRoleArn; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.type !== undefined) { this._type = config.type; }
+        if (config.validators !== undefined) { this._validators.internalValue = config.validators; }
     }
 
     /** @internal */

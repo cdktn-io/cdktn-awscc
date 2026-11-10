@@ -97,11 +97,11 @@ export class CcLinkRoutingRule extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLinkRoutingRuleProps) {
-        this._conditions.internalValue = config.conditions;
-        this._gatewayId = config.gatewayId;
-        this._linkId = config.linkId;
-        this._priority = config.priority;
-        this._tags.internalValue = config.tags;
+        if (config.conditions !== undefined) { this._conditions.internalValue = config.conditions; }
+        if (config.gatewayId !== undefined) { this._gatewayId = config.gatewayId; }
+        if (config.linkId !== undefined) { this._linkId = config.linkId; }
+        if (config.priority !== undefined) { this._priority = config.priority; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

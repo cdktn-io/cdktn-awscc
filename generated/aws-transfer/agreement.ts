@@ -139,17 +139,17 @@ export class CcAgreement extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgreementProps) {
-        this._accessRole = config.accessRole;
-        this._baseDirectory = config.baseDirectory;
-        this._customDirectories.internalValue = config.customDirectories;
-        this._description = config.description;
-        this._enforceMessageSigning = config.enforceMessageSigning;
-        this._localProfileId = config.localProfileId;
-        this._partnerProfileId = config.partnerProfileId;
-        this._preserveFilename = config.preserveFilename;
-        this._serverId = config.serverId;
-        this._status = config.status;
-        this._tags.internalValue = config.tags;
+        if (config.accessRole !== undefined) { this._accessRole = config.accessRole; }
+        if (config.baseDirectory !== undefined) { this._baseDirectory = config.baseDirectory; }
+        if (config.customDirectories !== undefined) { this._customDirectories.internalValue = config.customDirectories; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enforceMessageSigning !== undefined) { this._enforceMessageSigning = config.enforceMessageSigning; }
+        if (config.localProfileId !== undefined) { this._localProfileId = config.localProfileId; }
+        if (config.partnerProfileId !== undefined) { this._partnerProfileId = config.partnerProfileId; }
+        if (config.preserveFilename !== undefined) { this._preserveFilename = config.preserveFilename; }
+        if (config.serverId !== undefined) { this._serverId = config.serverId; }
+        if (config.status !== undefined) { this._status = config.status; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

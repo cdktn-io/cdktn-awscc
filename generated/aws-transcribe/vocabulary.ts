@@ -108,12 +108,12 @@ export class CcVocabulary extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcVocabularyProps) {
-        this._dataAccessRoleArn = config.dataAccessRoleArn;
-        this._languageCode = config.languageCode;
-        this._phrases = config.phrases;
-        this._tags.internalValue = config.tags;
-        this._vocabularyFileUri = config.vocabularyFileUri;
-        this._vocabularyName = config.vocabularyName;
+        if (config.dataAccessRoleArn !== undefined) { this._dataAccessRoleArn = config.dataAccessRoleArn; }
+        if (config.languageCode !== undefined) { this._languageCode = config.languageCode; }
+        if (config.phrases !== undefined) { this._phrases = config.phrases; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.vocabularyFileUri !== undefined) { this._vocabularyFileUri = config.vocabularyFileUri; }
+        if (config.vocabularyName !== undefined) { this._vocabularyName = config.vocabularyName; }
     }
 
     /** @internal */

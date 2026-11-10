@@ -89,9 +89,9 @@ export class CcThingPrincipalAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcThingPrincipalAttachmentProps) {
-        this._principal = config.principal;
-        this._thingName = config.thingName;
-        this._thingPrincipalType = config.thingPrincipalType;
+        if (config.principal !== undefined) { this._principal = config.principal; }
+        if (config.thingName !== undefined) { this._thingName = config.thingName; }
+        if (config.thingPrincipalType !== undefined) { this._thingPrincipalType = config.thingPrincipalType; }
     }
 
     /** @internal */

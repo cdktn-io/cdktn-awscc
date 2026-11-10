@@ -125,14 +125,14 @@ export class CcEIP extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEIPProps = {}) {
-        this._address = config.address;
-        this._domain = config.domain;
-        this._instanceId = config.instanceId;
-        this._ipamPoolId = config.ipamPoolId;
-        this._networkBorderGroup = config.networkBorderGroup;
-        this._publicIpv4Pool = config.publicIpv4Pool;
-        this._tags.internalValue = config.tags;
-        this._transferAddress = config.transferAddress;
+        if (config.address !== undefined) { this._address = config.address; }
+        if (config.domain !== undefined) { this._domain = config.domain; }
+        if (config.instanceId !== undefined) { this._instanceId = config.instanceId; }
+        if (config.ipamPoolId !== undefined) { this._ipamPoolId = config.ipamPoolId; }
+        if (config.networkBorderGroup !== undefined) { this._networkBorderGroup = config.networkBorderGroup; }
+        if (config.publicIpv4Pool !== undefined) { this._publicIpv4Pool = config.publicIpv4Pool; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transferAddress !== undefined) { this._transferAddress = config.transferAddress; }
     }
 
     /** @internal */

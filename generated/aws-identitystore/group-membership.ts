@@ -90,9 +90,9 @@ export class CcGroupMembership extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGroupMembershipProps) {
-        this._groupId = config.groupId;
-        this._identityStoreId = config.identityStoreId;
-        this._memberId.internalValue = config.memberId;
+        if (config.groupId !== undefined) { this._groupId = config.groupId; }
+        if (config.identityStoreId !== undefined) { this._identityStoreId = config.identityStoreId; }
+        if (config.memberId !== undefined) { this._memberId.internalValue = config.memberId; }
     }
 
     /** @internal */

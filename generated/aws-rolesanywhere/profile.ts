@@ -114,16 +114,16 @@ export class CcProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcProfileProps) {
-        this._acceptRoleSessionName = config.acceptRoleSessionName;
-        this._attributeMappings.internalValue = config.attributeMappings;
-        this._durationSeconds = config.durationSeconds;
-        this._enabled = config.enabled;
-        this._managedPolicyArns = config.managedPolicyArns;
-        this._name = config.name;
-        this._requireInstanceProperties = config.requireInstanceProperties;
-        this._roleArns = config.roleArns;
-        this._sessionPolicy = config.sessionPolicy;
-        this._tags.internalValue = config.tags;
+        if (config.acceptRoleSessionName !== undefined) { this._acceptRoleSessionName = config.acceptRoleSessionName; }
+        if (config.attributeMappings !== undefined) { this._attributeMappings.internalValue = config.attributeMappings; }
+        if (config.durationSeconds !== undefined) { this._durationSeconds = config.durationSeconds; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.managedPolicyArns !== undefined) { this._managedPolicyArns = config.managedPolicyArns; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.requireInstanceProperties !== undefined) { this._requireInstanceProperties = config.requireInstanceProperties; }
+        if (config.roleArns !== undefined) { this._roleArns = config.roleArns; }
+        if (config.sessionPolicy !== undefined) { this._sessionPolicy = config.sessionPolicy; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

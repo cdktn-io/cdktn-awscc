@@ -83,8 +83,8 @@ export class CcSecurityGroupVpcAssociation extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSecurityGroupVpcAssociationProps) {
-        this._groupId = config.groupId;
-        this._vpcId = config.vpcId;
+        if (config.groupId !== undefined) { this._groupId = config.groupId; }
+        if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
 
     /** @internal */

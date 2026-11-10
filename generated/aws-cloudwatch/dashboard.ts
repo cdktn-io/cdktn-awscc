@@ -90,9 +90,9 @@ export class CcDashboard extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcDashboardProps) {
-        this._dashboardBody = config.dashboardBody;
-        this._dashboardName = config.dashboardName;
-        this._tags.internalValue = config.tags;
+        if (config.dashboardBody !== undefined) { this._dashboardBody = config.dashboardBody; }
+        if (config.dashboardName !== undefined) { this._dashboardName = config.dashboardName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

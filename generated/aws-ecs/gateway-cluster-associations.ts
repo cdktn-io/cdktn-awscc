@@ -83,8 +83,8 @@ export class CcGatewayClusterAssociations extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcGatewayClusterAssociationsProps) {
-        this._cluster = config.cluster;
-        this._gateway = config.gateway;
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.gateway !== undefined) { this._gateway = config.gateway; }
     }
 
     /** @internal */

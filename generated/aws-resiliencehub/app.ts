@@ -127,15 +127,15 @@ export class CcApp extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAppProps) {
-        this._appAssessmentSchedule = config.appAssessmentSchedule;
-        this._appTemplateBody = config.appTemplateBody;
-        this._description = config.description;
-        this._eventSubscriptions.internalValue = config.eventSubscriptions;
-        this._name = config.name;
-        this._permissionModel.internalValue = config.permissionModel;
-        this._resiliencyPolicyArn = config.resiliencyPolicyArn;
-        this._resourceMappings.internalValue = config.resourceMappings;
-        this._tags = config.tags;
+        if (config.appAssessmentSchedule !== undefined) { this._appAssessmentSchedule = config.appAssessmentSchedule; }
+        if (config.appTemplateBody !== undefined) { this._appTemplateBody = config.appTemplateBody; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.eventSubscriptions !== undefined) { this._eventSubscriptions.internalValue = config.eventSubscriptions; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.permissionModel !== undefined) { this._permissionModel.internalValue = config.permissionModel; }
+        if (config.resiliencyPolicyArn !== undefined) { this._resiliencyPolicyArn = config.resiliencyPolicyArn; }
+        if (config.resourceMappings !== undefined) { this._resourceMappings.internalValue = config.resourceMappings; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

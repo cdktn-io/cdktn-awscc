@@ -111,12 +111,12 @@ export class CcCodeInterpreterCustom extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCodeInterpreterCustomProps) {
-        this._certificates.internalValue = config.certificates;
-        this._description = config.description;
-        this._executionRoleArn = config.executionRoleArn;
-        this._name = config.name;
-        this._networkConfiguration.internalValue = config.networkConfiguration;
-        this._tags = config.tags;
+        if (config.certificates !== undefined) { this._certificates.internalValue = config.certificates; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.executionRoleArn !== undefined) { this._executionRoleArn = config.executionRoleArn; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
     }
 
     /** @internal */

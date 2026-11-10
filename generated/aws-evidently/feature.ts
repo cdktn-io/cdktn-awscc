@@ -108,14 +108,14 @@ export class CcFeature extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcFeatureProps) {
-        this._defaultVariation = config.defaultVariation;
-        this._description = config.description;
-        this._entityOverrides.internalValue = config.entityOverrides;
-        this._evaluationStrategy = config.evaluationStrategy;
-        this._name = config.name;
-        this._project = config.project;
-        this._tags.internalValue = config.tags;
-        this._variations.internalValue = config.variations;
+        if (config.defaultVariation !== undefined) { this._defaultVariation = config.defaultVariation; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.entityOverrides !== undefined) { this._entityOverrides.internalValue = config.entityOverrides; }
+        if (config.evaluationStrategy !== undefined) { this._evaluationStrategy = config.evaluationStrategy; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.project !== undefined) { this._project = config.project; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.variations !== undefined) { this._variations.internalValue = config.variations; }
     }
 
     /** @internal */

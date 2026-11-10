@@ -102,11 +102,11 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayPeeringAttachmentProps) {
-        this._peerAccountId = config.peerAccountId;
-        this._peerRegion = config.peerRegion;
-        this._peerTransitGatewayId = config.peerTransitGatewayId;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayId = config.transitGatewayId;
+        if (config.peerAccountId !== undefined) { this._peerAccountId = config.peerAccountId; }
+        if (config.peerRegion !== undefined) { this._peerRegion = config.peerRegion; }
+        if (config.peerTransitGatewayId !== undefined) { this._peerTransitGatewayId = config.peerTransitGatewayId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
     }
 
     /** @internal */

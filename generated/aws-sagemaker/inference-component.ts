@@ -143,15 +143,15 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInferenceComponentProps) {
-        this._deploymentConfig.internalValue = config.deploymentConfig;
-        this._endpointArn = config.endpointArn;
-        this._endpointName = config.endpointName;
-        this._inferenceComponentName = config.inferenceComponentName;
-        this._runtimeConfig.internalValue = config.runtimeConfig;
-        this._specification.internalValue = config.specification;
-        this._specifications.internalValue = config.specifications;
-        this._tags.internalValue = config.tags;
-        this._variantName = config.variantName;
+        if (config.deploymentConfig !== undefined) { this._deploymentConfig.internalValue = config.deploymentConfig; }
+        if (config.endpointArn !== undefined) { this._endpointArn = config.endpointArn; }
+        if (config.endpointName !== undefined) { this._endpointName = config.endpointName; }
+        if (config.inferenceComponentName !== undefined) { this._inferenceComponentName = config.inferenceComponentName; }
+        if (config.runtimeConfig !== undefined) { this._runtimeConfig.internalValue = config.runtimeConfig; }
+        if (config.specification !== undefined) { this._specification.internalValue = config.specification; }
+        if (config.specifications !== undefined) { this._specifications.internalValue = config.specifications; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.variantName !== undefined) { this._variantName = config.variantName; }
     }
 
     /** @internal */

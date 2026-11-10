@@ -95,10 +95,10 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcSubnetCidrBlockProps) {
-        this._ipv6CidrBlock = config.ipv6CidrBlock;
-        this._ipv6IpamPoolId = config.ipv6IpamPoolId;
-        this._ipv6NetmaskLength = config.ipv6NetmaskLength;
-        this._subnetId = config.subnetId;
+        if (config.ipv6CidrBlock !== undefined) { this._ipv6CidrBlock = config.ipv6CidrBlock; }
+        if (config.ipv6IpamPoolId !== undefined) { this._ipv6IpamPoolId = config.ipv6IpamPoolId; }
+        if (config.ipv6NetmaskLength !== undefined) { this._ipv6NetmaskLength = config.ipv6NetmaskLength; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
     }
 
     /** @internal */

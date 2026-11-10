@@ -167,20 +167,20 @@ export class CcCrawler extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcCrawlerProps) {
-        this._classifiers = config.classifiers;
-        this._configuration = config.configuration;
-        this._crawlerSecurityConfiguration = config.crawlerSecurityConfiguration;
-        this._databaseName = config.databaseName;
-        this._description = config.description;
-        this._lakeFormationConfiguration.internalValue = config.lakeFormationConfiguration;
-        this._name = config.name;
-        this._recrawlPolicy.internalValue = config.recrawlPolicy;
-        this._role = config.role;
-        this._schedule.internalValue = config.schedule;
-        this._schemaChangePolicy.internalValue = config.schemaChangePolicy;
-        this._tablePrefix = config.tablePrefix;
-        this._tags = config.tags;
-        this._targets.internalValue = config.targets;
+        if (config.classifiers !== undefined) { this._classifiers = config.classifiers; }
+        if (config.configuration !== undefined) { this._configuration = config.configuration; }
+        if (config.crawlerSecurityConfiguration !== undefined) { this._crawlerSecurityConfiguration = config.crawlerSecurityConfiguration; }
+        if (config.databaseName !== undefined) { this._databaseName = config.databaseName; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.lakeFormationConfiguration !== undefined) { this._lakeFormationConfiguration.internalValue = config.lakeFormationConfiguration; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.recrawlPolicy !== undefined) { this._recrawlPolicy.internalValue = config.recrawlPolicy; }
+        if (config.role !== undefined) { this._role = config.role; }
+        if (config.schedule !== undefined) { this._schedule.internalValue = config.schedule; }
+        if (config.schemaChangePolicy !== undefined) { this._schemaChangePolicy.internalValue = config.schemaChangePolicy; }
+        if (config.tablePrefix !== undefined) { this._tablePrefix = config.tablePrefix; }
+        if (config.tags !== undefined) { this._tags = config.tags; }
+        if (config.targets !== undefined) { this._targets.internalValue = config.targets; }
     }
 
     /** @internal */

@@ -86,9 +86,9 @@ export class CcAccessor extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAccessorProps) {
-        this._accessorType = config.accessorType;
-        this._networkType = config.networkType;
-        this._tags.internalValue = config.tags;
+        if (config.accessorType !== undefined) { this._accessorType = config.accessorType; }
+        if (config.networkType !== undefined) { this._networkType = config.networkType; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

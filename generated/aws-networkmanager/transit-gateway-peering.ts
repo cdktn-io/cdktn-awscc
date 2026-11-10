@@ -90,9 +90,9 @@ export class CcTransitGatewayPeering extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayPeeringProps) {
-        this._coreNetworkId = config.coreNetworkId;
-        this._tags.internalValue = config.tags;
-        this._transitGatewayArn = config.transitGatewayArn;
+        if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.transitGatewayArn !== undefined) { this._transitGatewayArn = config.transitGatewayArn; }
     }
 
     /** @internal */

@@ -96,10 +96,10 @@ export class CcRuleGroupsNamespace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRuleGroupsNamespaceProps) {
-        this._data = config.data;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._workspace = config.workspace;
+        if (config.data !== undefined) { this._data = config.data; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.workspace !== undefined) { this._workspace = config.workspace; }
     }
 
     /** @internal */

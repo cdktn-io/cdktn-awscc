@@ -229,18 +229,18 @@ export class CcKey extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcKeyProps = {}) {
-        this._bypassPolicyLockoutSafetyCheck = config.bypassPolicyLockoutSafetyCheck;
-        this._description = config.description;
-        this._enableKeyRotation = config.enableKeyRotation;
-        this._enabled = config.enabled;
-        this._keyPolicy = config.keyPolicy;
-        this._keySpec = config.keySpec;
-        this._keyUsage = config.keyUsage;
-        this._multiRegion = config.multiRegion;
-        this._origin = config.origin;
-        this._pendingWindowInDays = config.pendingWindowInDays;
-        this._rotationPeriodInDays = config.rotationPeriodInDays;
-        this._tags.internalValue = config.tags;
+        if (config.bypassPolicyLockoutSafetyCheck !== undefined) { this._bypassPolicyLockoutSafetyCheck = config.bypassPolicyLockoutSafetyCheck; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.enableKeyRotation !== undefined) { this._enableKeyRotation = config.enableKeyRotation; }
+        if (config.enabled !== undefined) { this._enabled = config.enabled; }
+        if (config.keyPolicy !== undefined) { this._keyPolicy = config.keyPolicy; }
+        if (config.keySpec !== undefined) { this._keySpec = config.keySpec; }
+        if (config.keyUsage !== undefined) { this._keyUsage = config.keyUsage; }
+        if (config.multiRegion !== undefined) { this._multiRegion = config.multiRegion; }
+        if (config.origin !== undefined) { this._origin = config.origin; }
+        if (config.pendingWindowInDays !== undefined) { this._pendingWindowInDays = config.pendingWindowInDays; }
+        if (config.rotationPeriodInDays !== undefined) { this._rotationPeriodInDays = config.rotationPeriodInDays; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

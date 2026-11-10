@@ -90,9 +90,9 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcClusterCapacityProviderAssociationsProps) {
-        this._capacityProviders = config.capacityProviders;
-        this._cluster = config.cluster;
-        this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy;
+        if (config.capacityProviders !== undefined) { this._capacityProviders = config.capacityProviders; }
+        if (config.cluster !== undefined) { this._cluster = config.cluster; }
+        if (config.defaultCapacityProviderStrategy !== undefined) { this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy; }
     }
 
     /** @internal */

@@ -124,14 +124,14 @@ export class CcAgentSpace extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcAgentSpaceProps) {
-        this._awsResources.internalValue = config.awsResources;
-        this._codeReviewSettings.internalValue = config.codeReviewSettings;
-        this._description = config.description;
-        this._integratedResources.internalValue = config.integratedResources;
-        this._kmsKeyId = config.kmsKeyId;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
-        this._targetDomainIds = config.targetDomainIds;
+        if (config.awsResources !== undefined) { this._awsResources.internalValue = config.awsResources; }
+        if (config.codeReviewSettings !== undefined) { this._codeReviewSettings.internalValue = config.codeReviewSettings; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.integratedResources !== undefined) { this._integratedResources.internalValue = config.integratedResources; }
+        if (config.kmsKeyId !== undefined) { this._kmsKeyId = config.kmsKeyId; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.targetDomainIds !== undefined) { this._targetDomainIds = config.targetDomainIds; }
     }
 
     /** @internal */

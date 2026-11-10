@@ -138,17 +138,17 @@ export class CcRcsAgent extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcRcsAgentProps = {}) {
-        this._deletionProtectionEnabled = config.deletionProtectionEnabled;
-        this._optOutListName = config.optOutListName;
-        this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled;
-        this._tags.internalValue = config.tags;
-        this._twoWayChannelArn = config.twoWayChannelArn;
-        this._twoWayChannelRole = config.twoWayChannelRole;
-        this._twoWayEnabled = config.twoWayEnabled;
-        this._twoWayMediaS3BucketName = config.twoWayMediaS3BucketName;
-        this._twoWayMediaS3KeyPrefix = config.twoWayMediaS3KeyPrefix;
-        this._twoWayMediaS3Role = config.twoWayMediaS3Role;
-        this._twoWayRcsEventsEnabled = config.twoWayRcsEventsEnabled;
+        if (config.deletionProtectionEnabled !== undefined) { this._deletionProtectionEnabled = config.deletionProtectionEnabled; }
+        if (config.optOutListName !== undefined) { this._optOutListName = config.optOutListName; }
+        if (config.selfManagedOptOutsEnabled !== undefined) { this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.twoWayChannelArn !== undefined) { this._twoWayChannelArn = config.twoWayChannelArn; }
+        if (config.twoWayChannelRole !== undefined) { this._twoWayChannelRole = config.twoWayChannelRole; }
+        if (config.twoWayEnabled !== undefined) { this._twoWayEnabled = config.twoWayEnabled; }
+        if (config.twoWayMediaS3BucketName !== undefined) { this._twoWayMediaS3BucketName = config.twoWayMediaS3BucketName; }
+        if (config.twoWayMediaS3KeyPrefix !== undefined) { this._twoWayMediaS3KeyPrefix = config.twoWayMediaS3KeyPrefix; }
+        if (config.twoWayMediaS3Role !== undefined) { this._twoWayMediaS3Role = config.twoWayMediaS3Role; }
+        if (config.twoWayRcsEventsEnabled !== undefined) { this._twoWayRcsEventsEnabled = config.twoWayRcsEventsEnabled; }
     }
 
     /** @internal */

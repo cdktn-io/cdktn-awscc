@@ -153,18 +153,18 @@ export class CcInstance extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcInstanceProps) {
-        this._addOns.internalValue = config.addOns;
-        this._availabilityZone = config.availabilityZone;
-        this._blueprintId = config.blueprintId;
-        this._bundleId = config.bundleId;
-        this._hardware.internalValue = config.hardware;
-        this._instanceName = config.instanceName;
-        this._keyPairName = config.keyPairName;
-        this._location.internalValue = config.location;
-        this._networking.internalValue = config.networking;
-        this._state.internalValue = config.state;
-        this._tags.internalValue = config.tags;
-        this._userData = config.userData;
+        if (config.addOns !== undefined) { this._addOns.internalValue = config.addOns; }
+        if (config.availabilityZone !== undefined) { this._availabilityZone = config.availabilityZone; }
+        if (config.blueprintId !== undefined) { this._blueprintId = config.blueprintId; }
+        if (config.bundleId !== undefined) { this._bundleId = config.bundleId; }
+        if (config.hardware !== undefined) { this._hardware.internalValue = config.hardware; }
+        if (config.instanceName !== undefined) { this._instanceName = config.instanceName; }
+        if (config.keyPairName !== undefined) { this._keyPairName = config.keyPairName; }
+        if (config.location !== undefined) { this._location.internalValue = config.location; }
+        if (config.networking !== undefined) { this._networking.internalValue = config.networking; }
+        if (config.state !== undefined) { this._state.internalValue = config.state; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.userData !== undefined) { this._userData = config.userData; }
     }
 
     /** @internal */

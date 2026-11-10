@@ -92,11 +92,11 @@ export class CcServiceAction extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceActionProps) {
-        this._acceptLanguage = config.acceptLanguage;
-        this._definition.internalValue = config.definition;
-        this._definitionType = config.definitionType;
-        this._description = config.description;
-        this._name = config.name;
+        if (config.acceptLanguage !== undefined) { this._acceptLanguage = config.acceptLanguage; }
+        if (config.definition !== undefined) { this._definition.internalValue = config.definition; }
+        if (config.definitionType !== undefined) { this._definitionType = config.definitionType; }
+        if (config.description !== undefined) { this._description = config.description; }
+        if (config.name !== undefined) { this._name = config.name; }
     }
 
     /** @internal */

@@ -108,12 +108,12 @@ export class CcEndpoint extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcEndpointProps) {
-        this._accessType = config.accessType;
-        this._customerOwnedIpv4Pool = config.customerOwnedIpv4Pool;
-        this._failedReason.internalValue = config.failedReason;
-        this._outpostId = config.outpostId;
-        this._securityGroupId = config.securityGroupId;
-        this._subnetId = config.subnetId;
+        if (config.accessType !== undefined) { this._accessType = config.accessType; }
+        if (config.customerOwnedIpv4Pool !== undefined) { this._customerOwnedIpv4Pool = config.customerOwnedIpv4Pool; }
+        if (config.failedReason !== undefined) { this._failedReason.internalValue = config.failedReason; }
+        if (config.outpostId !== undefined) { this._outpostId = config.outpostId; }
+        if (config.securityGroupId !== undefined) { this._securityGroupId = config.securityGroupId; }
+        if (config.subnetId !== undefined) { this._subnetId = config.subnetId; }
     }
 
     /** @internal */

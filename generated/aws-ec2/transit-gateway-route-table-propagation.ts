@@ -83,8 +83,8 @@ export class CcTransitGatewayRouteTablePropagation extends cdktn.TerraformResour
 
     /** @internal */
     public _hydrate(config: CcTransitGatewayRouteTablePropagationProps) {
-        this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
-        this._transitGatewayRouteTableId = config.transitGatewayRouteTableId;
+        if (config.transitGatewayAttachmentId !== undefined) { this._transitGatewayAttachmentId = config.transitGatewayAttachmentId; }
+        if (config.transitGatewayRouteTableId !== undefined) { this._transitGatewayRouteTableId = config.transitGatewayRouteTableId; }
     }
 
     /** @internal */

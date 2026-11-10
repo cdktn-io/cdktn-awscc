@@ -96,10 +96,10 @@ export class CcLogging extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcLoggingProps) {
-        this._accountId = config.accountId;
-        this._defaultLogLevel = config.defaultLogLevel;
-        this._eventConfigurations.internalValue = config.eventConfigurations;
-        this._roleArn = config.roleArn;
+        if (config.accountId !== undefined) { this._accountId = config.accountId; }
+        if (config.defaultLogLevel !== undefined) { this._defaultLogLevel = config.defaultLogLevel; }
+        if (config.eventConfigurations !== undefined) { this._eventConfigurations.internalValue = config.eventConfigurations; }
+        if (config.roleArn !== undefined) { this._roleArn = config.roleArn; }
     }
 
     /** @internal */

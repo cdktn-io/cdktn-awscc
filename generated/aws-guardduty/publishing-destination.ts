@@ -93,10 +93,10 @@ export class CcPublishingDestination extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcPublishingDestinationProps) {
-        this._destinationProperties.internalValue = config.destinationProperties;
-        this._destinationType = config.destinationType;
-        this._detectorId = config.detectorId;
-        this._tags.internalValue = config.tags;
+        if (config.destinationProperties !== undefined) { this._destinationProperties.internalValue = config.destinationProperties; }
+        if (config.destinationType !== undefined) { this._destinationType = config.destinationType; }
+        if (config.detectorId !== undefined) { this._detectorId = config.detectorId; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */

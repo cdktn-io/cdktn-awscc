@@ -106,11 +106,11 @@ export class CcTenant extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcTenantProps) {
-        this._reputationEntity.internalValue = config.reputationEntity;
-        this._resourceAssociations.internalValue = config.resourceAssociations;
-        this._suppressionAttributes.internalValue = config.suppressionAttributes;
-        this._tags.internalValue = config.tags;
-        this._tenantName = config.tenantName;
+        if (config.reputationEntity !== undefined) { this._reputationEntity.internalValue = config.reputationEntity; }
+        if (config.resourceAssociations !== undefined) { this._resourceAssociations.internalValue = config.resourceAssociations; }
+        if (config.suppressionAttributes !== undefined) { this._suppressionAttributes.internalValue = config.suppressionAttributes; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.tenantName !== undefined) { this._tenantName = config.tenantName; }
     }
 
     /** @internal */

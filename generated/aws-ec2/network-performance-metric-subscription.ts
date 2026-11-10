@@ -95,10 +95,10 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
 
     /** @internal */
     public _hydrate(config: CcNetworkPerformanceMetricSubscriptionProps) {
-        this._destination = config.destination;
-        this._metric = config.metric;
-        this._source = config.source;
-        this._statistic = config.statistic;
+        if (config.destination !== undefined) { this._destination = config.destination; }
+        if (config.metric !== undefined) { this._metric = config.metric; }
+        if (config.source !== undefined) { this._source = config.source; }
+        if (config.statistic !== undefined) { this._statistic = config.statistic; }
     }
 
     /** @internal */

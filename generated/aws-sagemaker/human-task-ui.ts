@@ -91,9 +91,9 @@ export class CcHumanTaskUi extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcHumanTaskUiProps) {
-        this._humanTaskUiName = config.humanTaskUiName;
-        this._tags.internalValue = config.tags;
-        this._uiTemplate.internalValue = config.uiTemplate;
+        if (config.humanTaskUiName !== undefined) { this._humanTaskUiName = config.humanTaskUiName; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.uiTemplate !== undefined) { this._uiTemplate.internalValue = config.uiTemplate; }
     }
 
     /** @internal */

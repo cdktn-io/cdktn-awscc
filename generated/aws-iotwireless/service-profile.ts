@@ -91,9 +91,9 @@ export class CcServiceProfile extends cdktn.TerraformResource {
 
     /** @internal */
     public _hydrate(config: CcServiceProfileProps = {}) {
-        this._loRaWan.internalValue = config.loRaWan;
-        this._name = config.name;
-        this._tags.internalValue = config.tags;
+        if (config.loRaWan !== undefined) { this._loRaWan.internalValue = config.loRaWan; }
+        if (config.name !== undefined) { this._name = config.name; }
+        if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
     }
 
     /** @internal */
