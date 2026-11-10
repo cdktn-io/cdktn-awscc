@@ -28,7 +28,9 @@ import type { Struct } from "./models/struct";
  * tree — where the same CFN PascalCase name needs two different terraform spellings. Merging
  * therefore loses no information, and is what a consumer that recursively walks an unknown object
  * literal (`TerraformIntrinsicResolver`) actually wants: one lookup table per resource, not one
- * per nesting level the caller would otherwise have to track alongside its walk.
+ * per nesting level the caller would otherwise have to track alongside its walk. That premise is
+ * enforced: a CFN name with two tf spellings in one resource (or a nested `Id` where the top-level
+ * `Id` is deliberately unmapped) throws.
  *
  * Returns an empty object when `cfnType` is `""` (the awscc resource has no matching CFN
  * resource — `grouped-generate.ts`'s fallback-plan case) or when nothing matched; callers skip
@@ -48,6 +50,7 @@ export function buildResourceCfnPropertyMap(
     { path: [], attributes: rootAttributes },
     ...structs.map((s) => ({ path: s.path, attributes: s.attributes })),
   ];
+  let topLevelIdUnmapped = false;
 
   for (const level of levels) {
     const properties = resolvePropertiesAtPath(db, cfnType, level.path);
@@ -66,14 +69,18 @@ export function buildResourceCfnPropertyMap(
         if (propName === undefined && key === renamedIdKey(cfnType)) propName = CFN_ID_NAME;
       }
       if (propName === undefined) continue; // no CFN counterpart at this level: skip (per plan)
-      // First-writer-wins: a safety net, not a load-bearing tie-break — the pre-study found this
-      // branch is never actually taken (no CFN name needs two different terraform spellings
-      // within one resource's tree). If a future schema version disagrees, this keeps the map
-      // deterministic (levels are walked root-first, then struct order) rather than throwing.
-      if (!(propName in result)) {
-        result[propName] = terraformName;
+      if (level.path.length > 0 && propName === CFN_ID_NAME && topLevelIdUnmapped) {
+        throw new Error(`${cfnType}: nested CFN Id maps to ${terraformName}, but the top-level CFN Id has no tf key; the flat property map cannot express both`);
       }
+      // The flat merge is only sound while one CFN name has one tf spelling per resource; a schema
+      // bump that breaks that must fail here, not silently keep whichever level came first.
+      const existing = result[propName];
+      if (existing !== undefined && existing !== terraformName) {
+        throw new Error(`${cfnType}: CFN property ${propName} maps to both ${existing} and ${terraformName} (at ${level.path.join(".")}); the flat property map cannot express both`);
+      }
+      result[propName] = terraformName;
     }
+    if (level.path.length === 0) topLevelIdUnmapped = cfnKeys.includes(CFN_ID_NAME) && !(CFN_ID_NAME in result);
   }
 
   return result;

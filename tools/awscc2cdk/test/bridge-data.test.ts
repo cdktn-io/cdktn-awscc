@@ -295,6 +295,17 @@ describe("maps carried over unchanged", () => {
     expect(iam["AWS::IAM::ManagedPolicy"].attributes).toMatchObject({ PolicyArn: "policy_arn", AttachmentCount: "attachment_count" });
   });
 
+  it("fails generation when one CFN name would need two tf keys in the flat property map", () => {
+    // Glue::Session `Connections` exists top-level and inside the ConnectionsList struct. A schema
+    // spelling the nested one differently must not leave whichever level was walked first in the map.
+    const schema = mutated("awscc_glue_session", (attrs) => {
+      const nested = attrs.connections.nested_type.attributes;
+      nested.connection_s = nested.connections;
+      delete nested.connections;
+    });
+    expect(() => build(schema)).toThrow("AWS::Glue::Session: CFN property Connections maps to both connections and connection_s");
+  });
+
   it("coverage totals equal what the module files actually contain (ratchet numbers cannot drift)", () => {
     const data = build();
     const resources = Object.values(data.modules).flatMap((m) => Object.values(m.resources));
