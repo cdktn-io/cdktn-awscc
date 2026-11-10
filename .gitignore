@@ -9,3 +9,5 @@ dist/
 # schemas/PROVIDER_VERSION (the pin `generated/` was built from) is deliberately NOT ignored here.
 schemas/schema.json
 schemas/.terraform*
+# sidecar output of `pnpm bridge-data <dir>` when pointed at the repo root (never committed)
+/bridge-data/

@@ -1,0 +1,261 @@
+{
+ "format_version": "1.0",
+ "provider_schemas": {
+  "registry.terraform.io/hashicorp/awscc": {
+   "resource_schemas": {
+    "awscc_ec2_vpc_cidr_block": {
+     "block": {
+      "attributes": {
+       "cidr_block": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "vpc_id": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_group_policy": {
+     "block": {
+      "attributes": {
+       "group_name": {
+        "required": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_instance_profile": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "instance_profile_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "roles": {
+        "required": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_managed_policy": {
+     "block": {
+      "attributes": {
+       "attachment_count": {
+        "computed": true,
+        "type": "number"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "managed_policy_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_oidc_provider": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "client_id_list": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "url": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_role": {
+     "block": {
+      "attributes": {
+       "arn": {
+        "computed": true,
+        "type": "string"
+       },
+       "assume_role_policy_document": {
+        "required": true,
+        "type": "string"
+       },
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "managed_policy_arns": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "policies": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "policy_document": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "policy_name": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       },
+       "role_id": {
+        "computed": true,
+        "type": "string"
+       },
+       "role_name": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "tags": {
+        "computed": true,
+        "nested_type": {
+         "attributes": {
+          "key": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          },
+          "value": {
+           "computed": true,
+           "optional": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "list"
+        },
+        "optional": true
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_role_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       },
+       "role_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    },
+    "awscc_iam_user_policy": {
+     "block": {
+      "attributes": {
+       "id": {
+        "computed": true,
+        "type": "string"
+       },
+       "policy_document": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "policy_name": {
+        "required": true,
+        "type": "string"
+       },
+       "user_name": {
+        "required": true,
+        "type": "string"
+       }
+      }
+     },
+     "version": 1
+    }
+   }
+  }
+ },
+ "provider_versions": {
+  "registry.terraform.io/hashicorp/awscc": "1.99.0"
+ }
+}

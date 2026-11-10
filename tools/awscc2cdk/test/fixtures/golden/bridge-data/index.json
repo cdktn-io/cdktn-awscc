@@ -1,0 +1,120 @@
+{
+  "awsccProviderVersion": "1.99.0",
+  "coverage": {
+    "attributes": {
+      "mapped": 7,
+      "total": 15
+    },
+    "coercions": {
+      "byKind": {
+        "json-string": 6,
+        "list": 3,
+        "map": 0,
+        "set": 2
+      },
+      "resourcesWithCoercions": 7,
+      "total": 11
+    },
+    "properties": {
+      "entries": 24,
+      "topLevelMapped": 22,
+      "topLevelTotal": 42
+    },
+    "ref": {
+      "composite": 4,
+      "overridden": 0,
+      "resolved": 8,
+      "unresolved": 0,
+      "unresolvedByReason": {}
+    },
+    "resources": {
+      "awscc": 8,
+      "matched": 8,
+      "overrides": 1,
+      "unmatchedAwscc": 0
+    }
+  },
+  "formatVersion": 1,
+  "modules": {
+    "aws-ec2": "aws-ec2.json",
+    "aws-iam": "aws-iam.json"
+  },
+  "types": {
+    "AWS::EC2::VPCCidrBlock": {
+      "binding": "aws_ec2.CcVPCCidrBlock",
+      "className": "CcVPCCidrBlock",
+      "module": "aws-ec2",
+      "state": "generated",
+      "tfType": "awscc_ec2_vpc_cidr_block"
+    },
+    "AWS::IAM::GroupPolicy": {
+      "binding": "aws_iam.CcGroupPolicy",
+      "className": "CcGroupPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_group_policy"
+    },
+    "AWS::IAM::InstanceProfile": {
+      "binding": "aws_iam.CcInstanceProfile",
+      "className": "CcInstanceProfile",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_instance_profile"
+    },
+    "AWS::IAM::ManagedPolicy": {
+      "binding": "aws_iam.CcManagedPolicy",
+      "className": "CcManagedPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_managed_policy"
+    },
+    "AWS::IAM::OIDCProvider": {
+      "binding": "aws_iam.CcOIDCProvider",
+      "className": "CcOIDCProvider",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_oidc_provider"
+    },
+    "AWS::IAM::Policy": {
+      "kind": "decompose",
+      "module": "aws-iam",
+      "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
+      "state": "override",
+      "targets": [
+        {
+          "property": "Roles",
+          "tfType": "awscc_iam_role_policy"
+        },
+        {
+          "property": "Users",
+          "tfType": "awscc_iam_user_policy"
+        },
+        {
+          "property": "Groups",
+          "tfType": "awscc_iam_group_policy"
+        }
+      ]
+    },
+    "AWS::IAM::Role": {
+      "binding": "aws_iam.CcRole",
+      "className": "CcRole",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_role"
+    },
+    "AWS::IAM::RolePolicy": {
+      "binding": "aws_iam.CcRolePolicy",
+      "className": "CcRolePolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_role_policy"
+    },
+    "AWS::IAM::UserPolicy": {
+      "binding": "aws_iam.CcUserPolicy",
+      "className": "CcUserPolicy",
+      "module": "aws-iam",
+      "state": "generated",
+      "tfType": "awscc_iam_user_policy"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "awsccProviderVersion": "1.99.0",
+  "formatVersion": 1,
+  "module": "aws-ec2",
+  "overrides": {},
+  "resources": {
+    "AWS::EC2::VPCCidrBlock": {
+      "attributes": {
+        "Id": "id"
+      },
+      "binding": "aws_ec2.CcVPCCidrBlock",
+      "className": "CcVPCCidrBlock",
+      "coercions": [],
+      "module": "aws-ec2",
+      "properties": {
+        "CidrBlock": "cidr_block",
+        "VpcId": "vpc_id"
+      },
+      "ref": {
+        "attributes": [
+          "id",
+          "vpc_id"
+        ],
+        "composite": true,
+        "source": "primaryIdentifier",
+        "status": "resolved"
+      },
+      "tfType": "awscc_ec2_vpc_cidr_block"
+    }
+  }
+}

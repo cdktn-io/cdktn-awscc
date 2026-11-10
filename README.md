@@ -113,6 +113,29 @@ Bumping the pinned version is `upgrade.yml`'s job (weekly + on demand): it resol
 `hashicorp/awscc` version, regenerates against it, and opens a PR if anything changed, without
 touching `main` directly.
 
+## Sidecar bridge data
+
+`pnpm bridge-data <outDir>` writes everything a non-CloudFormation synthesis backend needs to render a
+resolved CFN L1 resource as an awscc resource, as JSON: `<module>.json` per module plus `index.json`.
+It never touches `generated/`; the output directory is not committed (`bridge-data/` is gitignored, and
+`tools/awscc2cdk/test/fixtures/golden/bridge-data/` is the committed format contract). Output is
+deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersion`.
+
+- `index.json`: `types` maps each CFN type to `{state: "generated", tfType, module, className, binding}` or
+  `{state: "override", module, kind, ...}`; a CFN type **absent from `types` is unsupported**. Also `coverage`
+  counts (Ref resolved/composite/unresolved, coercions by kind, property/attribute map coverage), printed by the CLI.
+- `<module>.json`: per CFN type `properties` (CFN name to tf key), `attributes` (`Fn::GetAtt` name to tf
+  attribute or dotted path), `ref`, and `coercions`; plus `overrides` for override types in that module.
+- `ref` is `{status: "resolved", attributes: [...], composite, source}` from the registry `primaryIdentifier`
+  (`composite` means CFN joins the ordered parts with `|`), or `{status: "unresolved", reason}` when the spec has
+  no identifier or the awscc schema has no matching attribute. Unresolved is never guessed (not replaced by `id`).
+- `coercions` entries `{path, kind}`: `json-string` (tf string, CFN structured: serialize), `list`/`set`/`map`
+  (the awscc collection kind at that path); `cfn` is added when the CFN side is not `array`/`map` respectively.
+  Paths use CFN names: `.` object, `[]` list/set elements, `{}` map values (`Policies[].PolicyDocument`).
+- Curated truth lives apart from generated truth in `tools/awscc2cdk/src/bridge/overrides.json`: `types`
+  (`decompose` | `aws-provider` | `cfncompat`; seeded with `AWS::IAM::Policy`) and `refs`. An override that
+  shadows a generated type fails the run: delete it.
+
 ## Build gates
 
 ```
