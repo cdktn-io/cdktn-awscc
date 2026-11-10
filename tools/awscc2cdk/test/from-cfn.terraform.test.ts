@@ -75,6 +75,8 @@ interface Tokens {
 
 /** a string a Lazy produces when rendered (the expectation is built from VALUES, where it is the plain string) */
 const lazy = (t: Tokens, s: string): string => (t === VALUES ? s : Lazy.stringValue({ produce: () => s }));
+/** any value (string, object, array) a `Lazy.anyValue` produces; the IResolvable itself, not a string marker */
+const lazyAny = (t: Tokens, v: any): any => (t === VALUES ? v : Lazy.anyValue({ produce: () => v }));
 
 /** how a literal `l` and the tokens are combined into one string */
 const ARRANGEMENTS: Record<string, (l: string, t: Tokens) => string> = {
@@ -88,6 +90,8 @@ const ARRANGEMENTS: Record<string, (l: string, t: Tokens) => string> = {
   lazyAlone: (l, t) => lazy(t, l),
   lazyAround: (l, t) => lazy(t, `${l}${t.tok}${l}`),
   lazyInside: (l, t) => `${l}${lazy(t, `${l}${t.tok}`)}`,
+  // the IResolvable itself where a string goes (as a tag value, list element, document value), its marker where it is concatenated
+  lazyAnyAround: (l, t) => lazyAny(t, `${l}${t.tok}${l}`),
 };
 
 /** strings that are exactly one token, whose Terraform value is not a string: CloudFormation still has a string */
@@ -95,6 +99,7 @@ const WHOLE_TOKENS: Record<string, (t: Tokens) => string> = {
   numberToken: (t) => `${t.num}`,
   boolToken: (t) => t.bool,
   lazyNumberToken: (t) => lazy(t, `${t.num}`),
+  lazyAnyNumberToken: (t) => lazyAny(t, `${t.num}`),
 };
 
 interface Position {
@@ -138,6 +143,21 @@ const POSITIONS: Record<string, Position> = {
     K: CcRole, type: "awscc_iam_role", attr: "policies", json: true,
     props: (s, t) => ({ Policies: [{ PolicyName: "p", PolicyDocument: { Statement: [{ Condition: { [s]: { [s]: [s, t.num] } } }] } }] }),
     want: (p) => p.Policies.map((x: any) => ({ policy_document: x.PolicyDocument, policy_name: x.PolicyName })),
+  },
+  // a Lazy.anyValue standing for a whole JSON attribute: producing the JSON text, or the document itself
+  jsonStringProduced: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document",
+    props: (s, t) => ({ AssumeRolePolicyDocument: lazyAny(t, `{"k":"${s}"}`) }), want: (p) => p.AssumeRolePolicyDocument,
+  },
+  jsonProduced: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document", json: true,
+    props: (s, t) => ({ AssumeRolePolicyDocument: lazyAny(t, { [s]: [s, { k: s }], Ref: t.tok }) }), want: (p) => p.AssumeRolePolicyDocument,
+  },
+  // a Lazy.anyValue producing an object and an array inside a token-bearing document
+  documentProduced: {
+    K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document", json: true,
+    props: (s, t) => ({ AssumeRolePolicyDocument: { Ref: t.tok, O: lazyAny(t, { [s]: [s, { k: s }], n: 1, b: true, z: null }), A: lazyAny(t, [s, [s], { [s]: s }]) } }),
+    want: (p) => p.AssumeRolePolicyDocument,
   },
 };
 
@@ -220,19 +240,18 @@ function run(build: (add: (name: string, pos: Position, s: (t: Tokens) => string
   const synth = JSON.parse(Testing.synth(stack));
   const rendered = (c: Case) => synth.resource[c.type][c.id][c.attr];
   const got = evaluate(Object.fromEntries(cases.map((c) => [c.name, { value: rendered(c) }])), synth.variable);
-  // a JSON document (alone, or as `policy_document` of nested policies) compares as parsed JSON
-  const parse = (v: any): any => {
-    if (typeof v === "string") {
-      try {
-        return JSON.parse(v);
-      } catch {
-        return `<not JSON: ${v}>`;
-      }
+  // a JSON document (alone, or as `policy_document` of nested policies) must be a JSON STRING, and
+  // compares as parsed JSON with the CloudFormation value (`undefined` dropped as JSON.stringify does)
+  const parseJson = (v: any): any => {
+    if (typeof v !== "string") return `<not a JSON string: ${JSON.stringify(v)}>`;
+    try {
+      return JSON.parse(v);
+    } catch {
+      return `<not JSON: ${v}>`;
     }
-    if (Array.isArray(v)) return v.map(parse);
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "policy_document" ? parse(x) : x]));
-    return v;
   };
+  const parse = (v: any): any => (Array.isArray(v) ? v.map((x) => ({ ...x, policy_document: parseJson(x?.policy_document) })) : parseJson(v));
+  const asJson = (v: any): any => JSON.parse(JSON.stringify(v));
   const canonical = (v: any): string =>
     v && typeof v === "object" && !Array.isArray(v)
       ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(",")}}`
@@ -246,7 +265,7 @@ function run(build: (add: (name: string, pos: Position, s: (t: Tokens) => string
   const wrong = cases
     .filter((c) => {
       const g = got[c.name];
-      return canonical(c.json ? parse(g) : asString(g)) !== canonical(c.json ? parse(c.want) : c.want);
+      return canonical(c.json ? parse(g) : asString(g)) !== canonical(c.json ? asJson(c.want) : c.want);
     })
     .map((c) => ({ case: c.name, rendered: rendered(c), got: got[c.name], want: c.want }));
   expect(wrong).toEqual([]);
@@ -276,7 +295,7 @@ describe("literal text reaches Terraform byte for byte next to tokens, in every 
       add("documentKeyOnly", { ...POSITIONS.documentKey, props: (s) => ({ AssumeRolePolicyDocument: { [s]: { k: "v" } } }) }, (t) => `${t.tok}:sub`);
       // undefined inside a token-bearing document is what JSON.stringify makes of it: null in an
       // array (never a shorter array), absent in an object (also in a zipmap() object)
-      const doc = (d: (t: Tokens) => any): Position => ({ ...POSITIONS.documentValue, props: (_s, t) => ({ AssumeRolePolicyDocument: d(t) }), want: (p) => JSON.stringify(p.AssumeRolePolicyDocument) });
+      const doc = (d: (t: Tokens) => any): Position => ({ ...POSITIONS.documentValue, props: (_s, t) => ({ AssumeRolePolicyDocument: d(t) }) });
       add("documentUndefinedElement", doc((t) => ({ L: [1, undefined, t.tok, undefined] })), () => "");
       add("documentUndefinedValue", doc((t) => ({ 'q"': undefined, 'k"': t.tok, u: undefined })), () => "");
       // number and bool tokens as whole strings stay JSON strings, also in a zipmap() object and a list

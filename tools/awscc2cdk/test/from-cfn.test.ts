@@ -628,6 +628,54 @@ describe("rendered text: literals next to tokens", () => {
     );
   });
 
+  it("a Lazy.anyValue producing an object or array inside a document is rendered once: literals quoted, mixed strings joined", () => {
+    const { tok, num, role } = setup();
+    const any = (v: any) => Lazy.anyValue({ produce: () => v });
+    expect(role({ AssumeRolePolicyDocument: { A: tok, O: any({ k: "${x}", l: [`$${tok}`, 'q"', 1, null], 'k"': any([`${num}`]) }) } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"A" = tostring(var.tok), "O" = zipmap(["k", "l", "k\\""], ["$${x}", [join("", ["$", var.tok]), "q\\"", 1, null], [tostring(var.num)]])})}',
+    );
+    // a produced string that is exactly a number token stays a JSON string, as given directly
+    expect(role({ AssumeRolePolicyDocument: { A: tok, V: any(`${num}`) } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"A" = tostring(var.tok), "V" = tostring(var.num)})}',
+    );
+  });
+
+  it("a Lazy.anyValue standing for a whole JSON attribute: produced text by the string rules, a produced document encoded", () => {
+    const { tok, role } = setup();
+    const any = (v: any) => Lazy.anyValue({ produce: () => v });
+    expect(role({ AssumeRolePolicyDocument: any(`$${tok}`) }, "assume_role_policy_document")()).toBe('${join("", ["$", var.tok])}');
+    expect(role({ AssumeRolePolicyDocument: any('{"k":"${x}"}') }, "assume_role_policy_document")()).toBe('{"k":"$${x}"}');
+    expect(role({ AssumeRolePolicyDocument: any({ k: "${x}" }) }, "assume_role_policy_document")()).toBe('{"k":"$${x}"}');
+    expect(role({ AssumeRolePolicyDocument: any({ k: "${x}", r: tok }) }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"k" = "$${x}", "r" = tostring(var.tok)})}',
+    );
+  });
+
+  it("a control character in a quoted document literal is written as an HCL escape", () => {
+    const { tok, role } = setup();
+    expect(role({ AssumeRolePolicyDocument: { K: "a\u0001\tb", R: tok } }, "assume_role_policy_document")()).toBe(
+      '${jsonencode({"K" = "a\\u0001\\tb", "R" = tostring(var.tok)})}',
+    );
+  });
+
+  it('a "__proto__" key (as JSON.parse makes it) is refused where cdktn would drop it, and kept in a static document', () => {
+    const stack = newStack();
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    const proto = (rest: string) => JSON.parse(`{"__proto__": {"a": "b"}, "R": "${rest}"}`);
+    expect(failure(() => CcRole()._fromCfn(stack, "D", { AssumeRolePolicyDocument: proto(tok) }))).toMatchObject({ path: "AssumeRolePolicyDocument" });
+    expect(failure(() => CcRole()._fromCfn(stack, "N", { AssumeRolePolicyDocument: { R: tok, N: [proto("x")] } })).message).toContain('"__proto__"');
+    expect(failure(() => CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: proto("x") }))).toMatchObject({ path: "Tags.__proto__" });
+    expect(render(CcRole(), { AssumeRolePolicyDocument: proto("x") }, "awscc_iam_role").assume_role_policy_document).toBe('{"__proto__":{"a":"b"},"R":"x"}');
+  });
+
+  it("finding number tokens in a long run of number-like characters takes linear time", () => {
+    const { num, role } = setup();
+    const run = "1e-1.5e+9".repeat(4_000); // 36 KB: a few ms; the former every-substring search took tens of seconds
+    const started = Date.now();
+    expect(role({ Description: `${run}${num}` }, "description")()).toBe(`\${join("", ["${run}", var.num])}`);
+    expect(Date.now() - started).toBeLessThan(2_000);
+  });
+
   it("an unpaired UTF-16 surrogate (no UTF-8 form) is refused in every position; a static document writes it as a JSON escape", () => {
     const lone = "x\udc00y";
     const stack = newStack();
