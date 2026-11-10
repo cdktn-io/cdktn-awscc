@@ -14,6 +14,7 @@
 import type { SpecDatabase } from "@aws-cdk/service-spec-types";
 import { normalizeKey } from "../cfn-map";
 import { resolvePropertiesAtPath } from "./cfn-recovery";
+import { CFN_ID_NAME, renamedIdKey } from "./cfn-id-rename";
 import type { AttributeModel } from "./models/attribute-model";
 import type { Struct } from "./models/struct";
 
@@ -57,7 +58,13 @@ export function buildResourceCfnPropertyMap(
       const terraformName = att.terraformName;
       if (!terraformName) continue;
       const key = normalizeKey(terraformName);
-      const propName = cfnKeys.find((k) => normalizeKey(k) === key);
+      let propName = cfnKeys.find((k) => normalizeKey(k) === key);
+      if (level.path.length === 0 && cfnKeys.includes(CFN_ID_NAME)) {
+        // Top level only: awscc's `id` is the Cloud Control identifier, not CFN `Id`, which awscc
+        // renames to `<resource>_id` (see cfn-id-rename.ts).
+        if (propName === CFN_ID_NAME) propName = undefined;
+        if (propName === undefined && key === renamedIdKey(cfnType)) propName = CFN_ID_NAME;
+      }
       if (propName === undefined) continue; // no CFN counterpart at this level: skip (per plan)
       // First-writer-wins: a safety net, not a load-bearing tie-break — the pre-study found this
       // branch is never actually taken (no CFN name needs two different terraform spellings
