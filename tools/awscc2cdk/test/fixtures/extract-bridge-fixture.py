@@ -32,6 +32,8 @@ RESOURCES = {
     "awscc_glue_connection": ["catalog_id", "connection_input", "id"],
     # awscc renames the reserved CFN property Provider to provider_name; Ref needs a curated override
     "awscc_codepipeline_custom_action_type": ["category", "custom_action_type_id", "id", "provider_name", "version"],
+    # cfnRefIdentifier [EventBusName, Name] is composite with an optional part: Ref is conditional
+    "awscc_events_rule": ["arn", "event_bus_name", "id", "name"],
     "awscc_iam_group_policy": None,
     "awscc_iam_instance_profile": ["arn", "id", "instance_profile_name", "roles"],
     "awscc_iam_managed_policy": [

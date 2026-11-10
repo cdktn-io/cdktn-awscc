@@ -21,9 +21,12 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   `primaryIdentifier` is exactly `[Id]` with no `<resource>_id`: there `id` is the same value, so Ref and `GetAtt Id`
   use it (`Glue::Connection`). Irregular tf names (`CodePipeline::CustomActionType` `Provider` -> `provider_name`) are
   resolved by a curated entry in `overrides.json` `refs`.
-  Known limit: a `composite` Ref is not conditional. `Events::Rule` is `[event_bus_name, name]` per the spec's
-  `cfnRefIdentifier`, but the CFN docs only say Ref returns the "event rule ID" (their example is a bare name), so the
-  bus part may be absent for rules on the default bus; a consumer should verify before always joining.
+  `{status: "conditional", reason: "optional-part-in-cfn-ref", attributes, optionalParts}` when the spec's
+  `cfnRefIdentifier` is composite and names an optional CFN property: CloudFormation may omit that part
+  (`Events::Rule`: `[event_bus_name, name]` per the spec, but the docs' "event rule ID" example is a bare name, as on
+  the default bus). `attributes` is the full form, not a safe default; the consumer decides per resource. Composite
+  `primaryIdentifier` Refs stay `resolved` (registry types join the parts unconditionally, and every Ref part is a
+  required or computed tf attribute, so it is always in state).
 - The same `Id` rule applies to the `Cc*` `CFN_PROPERTY_NAME_MAP` / `CFN_ATTRIBUTE_NAME_MAP` statics emitted under
   `emitCfnPropertyMap` (top-level `Id` maps to `<resource>_id`, or `id` only for a single-`Id` identifier, or is
   omitted); flags-off output and `generated/` do not carry these statics.

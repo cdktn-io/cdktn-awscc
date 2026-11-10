@@ -2,8 +2,8 @@
   "awsccProviderVersion": "1.99.0",
   "coverage": {
     "attributes": {
-      "mapped": 13,
-      "total": 24
+      "mapped": 14,
+      "total": 25
     },
     "coercions": {
       "byKind": {
@@ -16,22 +16,23 @@
       "total": 26
     },
     "properties": {
-      "entries": 82,
+      "entries": 84,
       "nestedMapped": 39,
       "nestedTotal": 40,
-      "topLevelMapped": 44,
-      "topLevelTotal": 78
+      "topLevelMapped": 46,
+      "topLevelTotal": 87
     },
     "ref": {
       "composite": 5,
+      "conditional": 1,
       "overridden": 1,
       "resolved": 13,
       "unresolved": 0,
       "unresolvedByReason": {}
     },
     "resources": {
-      "awscc": 13,
-      "matched": 13,
+      "awscc": 14,
+      "matched": 14,
       "overrides": 1,
       "unmatchedAwscc": 0
     }
@@ -41,6 +42,7 @@
     "aws-apigateway": "aws-apigateway.json",
     "aws-codepipeline": "aws-codepipeline.json",
     "aws-ec2": "aws-ec2.json",
+    "aws-events": "aws-events.json",
     "aws-glue": "aws-glue.json",
     "aws-iam": "aws-iam.json"
   },
@@ -72,6 +74,13 @@
       "module": "aws-ec2",
       "state": "generated",
       "tfType": "awscc_ec2_vpc_cidr_block"
+    },
+    "AWS::Events::Rule": {
+      "binding": "aws_events.CcRule",
+      "className": "CcRule",
+      "module": "aws-events",
+      "state": "generated",
+      "tfType": "awscc_events_rule"
     },
     "AWS::Glue::Connection": {
       "binding": "aws_glue.CcConnection",

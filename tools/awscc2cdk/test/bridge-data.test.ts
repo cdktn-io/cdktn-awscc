@@ -2,7 +2,7 @@
  * Sidecar bridge data (`src/bridge/*`, docs/bridge-data.md): the JSON a non-CloudFormation synthesis
  * backend consumes to render a CFN L1 resource as an awscc resource. Contract tests on a small
  * trimmed fixture (`fixtures/bridge-mini.schema.json`, produced by `fixtures/extract-bridge-fixture.py`
- * from ten real awscc resources, descriptions stripped) against the real service-spec database. The full-schema half lives in
+ * from real awscc resources, descriptions stripped) against the real service-spec database. The full-schema half lives in
  * `bridge-data.full.test.ts` (RUN_FULL=1).
  *
  * Regenerate the golden after an intended format change: `UPDATE_GOLDEN=1 pnpm jest bridge-data.test`.
@@ -153,6 +153,20 @@ describe("Ref table", () => {
     // Regression: reading only primaryIdentifier made a renderer emit `rest_api_id|resource_id`
     // wherever CDK writes Ref(Resource), which is not what CloudFormation returns.
     expect(build().modules[mod].resources[cfnType].ref).toEqual({ status: "resolved", attributes, composite: false, source: "cfnRefIdentifier" });
+  });
+
+  it("AWS::Events::Rule: a composite cfnRefIdentifier with an optional part is conditional, never resolved", () => {
+    // The spec says [EventBusName, Name]; the CFN docs say Ref is the "event rule ID" with a bare-name
+    // example, so the bus part is absent at least on the default bus. Regression: recording it as a
+    // resolved composite, which a renderer would always join with `|`.
+    expect(build().modules["aws-events"].resources["AWS::Events::Rule"].ref).toEqual({
+      status: "conditional",
+      reason: "optional-part-in-cfn-ref",
+      attributes: ["event_bus_name", "name"],
+      composite: true,
+      source: "cfnRefIdentifier",
+      optionalParts: ["EventBusName", "Name"],
+    });
   });
 
   it("CFN `Id` in an identifier resolves to <resource>_id and never to awscc's computed `id`", () => {
@@ -313,7 +327,8 @@ describe("maps carried over unchanged", () => {
     expect(coverage.coercions.total).toBe(resources.reduce((n, r) => n + r.coercions.length, 0));
     expect(coverage.properties.entries).toBe(resources.reduce((n, r) => n + Object.keys(r.properties).length, 0));
     expect(coverage.attributes.mapped).toBe(resources.reduce((n, r) => n + Object.keys(r.attributes).length, 0));
-    expect(coverage.ref.resolved + coverage.ref.unresolved).toBe(resources.length);
+    expect(coverage.ref.resolved + coverage.ref.conditional + coverage.ref.unresolved).toBe(resources.length);
+    expect(coverage.ref.conditional).toBe(resources.filter((r) => r.ref.status === "conditional").length);
     expect(coverage.ref.composite).toBe(resources.filter((r) => r.ref.status === "resolved" && r.ref.composite).length);
   });
 });

@@ -24,6 +24,20 @@ export type RefEntry =
       readonly source: "cfnRefIdentifier" | "primaryIdentifier" | "override";
     }
   | {
+      /**
+       * The spec's (pre-registry) `cfnRefIdentifier` is composite and names an optional CFN property, so
+       * CloudFormation's Ref may omit that part (`Events::Rule` on the default bus returns the bare name).
+       * A consumer must decide per resource; `attributes` is the full form, never a safe default.
+       */
+      readonly status: "conditional";
+      readonly reason: "optional-part-in-cfn-ref";
+      readonly attributes: readonly string[];
+      readonly composite: true;
+      readonly source: "cfnRefIdentifier";
+      /** the optional CFN identifier parts */
+      readonly optionalParts: readonly string[];
+    }
+  | {
       readonly status: "unresolved";
       readonly reason: RefUnresolvedReason;
       /** the CFN identifier parts, when the spec has any */
@@ -79,5 +93,12 @@ export function buildResourceRef(
     else attributes.push(tf);
   }
   if (missing.length > 0) return { status: "unresolved", reason: "attribute-not-found", identifier, missing };
+  if (source === "cfnRefIdentifier" && identifier.length > 1) {
+    const props = (db as any).lookup("resource", "cloudFormationType", "equals", cfnType)[0].properties ?? {};
+    const optionalParts = identifier.filter((p) => p in props && !props[p].required);
+    if (optionalParts.length > 0) {
+      return { status: "conditional", reason: "optional-part-in-cfn-ref", attributes, composite: true, source, optionalParts };
+    }
+  }
   return { status: "resolved", attributes, composite: identifier.length > 1, source };
 }

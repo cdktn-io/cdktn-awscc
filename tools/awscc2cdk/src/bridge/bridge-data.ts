@@ -67,6 +67,7 @@ export interface BridgeCoverage {
   readonly ref: {
     readonly resolved: number;
     readonly composite: number;
+    readonly conditional: number;
     readonly unresolved: number;
     readonly unresolvedByReason: Readonly<Record<string, number>>;
     readonly overridden: number;
@@ -124,7 +125,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
   const moduleOf = (m: string) => (modules[m] ??= { resources: {}, overrides: {} });
 
   const cov = {
-    refResolved: 0, refComposite: 0, refUnresolved: 0, refOverridden: 0,
+    refResolved: 0, refComposite: 0, refConditional: 0, refUnresolved: 0, refOverridden: 0,
     unresolvedByReason: {} as Record<string, number>,
     coercionByKind: { "json-string": 0, list: 0, set: 0, map: 0 } as Record<CoercionKind, number>,
     resourcesWithCoercions: 0,
@@ -154,6 +155,8 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     if (ref.status === "resolved") {
       cov.refResolved++;
       if (ref.composite) cov.refComposite++;
+    } else if (ref.status === "conditional") {
+      cov.refConditional++;
     } else {
       cov.refUnresolved++;
       cov.unresolvedByReason[ref.reason] = (cov.unresolvedByReason[ref.reason] ?? 0) + 1;
@@ -202,6 +205,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
     ref: {
       resolved: cov.refResolved,
       composite: cov.refComposite,
+      conditional: cov.refConditional,
       unresolved: cov.refUnresolved,
       unresolvedByReason: cov.unresolvedByReason,
       overridden: cov.refOverridden,
@@ -302,7 +306,7 @@ export function formatCoverage(c: BridgeCoverage): string {
   const pct = (a: number, b: number) => (b === 0 ? "n/a" : `${((100 * a) / b).toFixed(2)}%`);
   return [
     `resources: ${c.resources.matched} matched / ${c.resources.awscc} awscc (${c.resources.unmatchedAwscc} without a CFN type), ${c.resources.overrides} curated overrides`,
-    `ref: ${c.ref.resolved} resolved (${c.ref.composite} composite), ${c.ref.unresolved} unresolved ${JSON.stringify(c.ref.unresolvedByReason)}, ${c.ref.overridden} overridden`,
+    `ref: ${c.ref.resolved} resolved (${c.ref.composite} composite), ${c.ref.conditional} conditional, ${c.ref.unresolved} unresolved ${JSON.stringify(c.ref.unresolvedByReason)}, ${c.ref.overridden} overridden`,
     `coercions: ${c.coercions.total} ${JSON.stringify(c.coercions.byKind)} across ${c.coercions.resourcesWithCoercions} resources`,
     `properties: ${c.properties.entries} entries; top-level ${c.properties.topLevelMapped}/${c.properties.topLevelTotal} (${pct(c.properties.topLevelMapped, c.properties.topLevelTotal)}), nested ${c.properties.nestedMapped}/${c.properties.nestedTotal} (${pct(c.properties.nestedMapped, c.properties.nestedTotal)})`,
     `attributes: ${c.attributes.mapped}/${c.attributes.total} (${pct(c.attributes.mapped, c.attributes.total)})`,
