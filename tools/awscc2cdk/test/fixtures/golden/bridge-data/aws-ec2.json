@@ -23,10 +23,12 @@
         "Domain": "domain",
         "InstanceId": "instance_id",
         "IpamPoolId": "ipam_pool_id",
+        "Key": "key",
         "NetworkBorderGroup": "network_border_group",
         "PublicIpv4Pool": "public_ipv_4_pool",
         "Tags": "tags",
-        "TransferAddress": "transfer_address"
+        "TransferAddress": "transfer_address",
+        "Value": "value"
       },
       "ref": {
         "attributes": [

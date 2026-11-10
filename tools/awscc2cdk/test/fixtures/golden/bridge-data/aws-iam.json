@@ -212,12 +212,14 @@
       "module": "aws-iam",
       "properties": {
         "AssumeRolePolicyDocument": "assume_role_policy_document",
+        "Key": "key",
         "ManagedPolicyArns": "managed_policy_arns",
         "Policies": "policies",
         "PolicyDocument": "policy_document",
         "PolicyName": "policy_name",
         "RoleName": "role_name",
-        "Tags": "tags"
+        "Tags": "tags",
+        "Value": "value"
       },
       "ref": {
         "attributes": [

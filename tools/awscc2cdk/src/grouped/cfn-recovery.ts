@@ -18,17 +18,24 @@ interface PropertyTypeRef {
 }
 interface TypeDefinitionLike {
   readonly name: string;
-  readonly properties: Record<string, { readonly type: PropertyTypeRef }>;
+  readonly properties: Record<string, { readonly type: PropertyTypeRef; readonly required?: boolean }>;
 }
 
 /** A pseudo `TypeDefinition` for the legacy `{type: 'tag'}` primitive (`BuiltinTagType`,
  * `@aws-cdk/service-spec-types`'s `common.ts`) — service-spec's "old resource spec" tag type,
- * distinct from a `ref` to an ordinary `TypeDefinition`. It carries no properties of its own in
- * the spec (CFN tags are always the fixed `{Key, Value}` shape aws-cdk-lib hand-writes as `Tag`),
- * so it can only ever be a *terminal* path segment here — but it is an extremely common one: every
- * taggable resource has one, so treating `{type:'tag'}` as "unresolvable" (the `default` branch)
- * alone accounted for a large share of missed recoveries across the full schema. */
-const TAG_TYPE_DEFINITION: TypeDefinitionLike = { name: "Tag", properties: {} };
+ * distinct from a `ref` to an ordinary `TypeDefinition`. The spec carries no properties for it
+ * (CFN tags are always the fixed `{Key, Value}` shape aws-cdk-lib hand-writes as `Tag`), so they
+ * are spelled here the way a real tag definition (ASG `TagProperty`) has them; without them the
+ * property map and coverage skip `key`/`value` under every builtin `Tags`. Every taggable resource
+ * has one, so treating `{type:'tag'}` as "unresolvable" (the `default` branch) alone accounted for
+ * a large share of missed recoveries across the full schema. */
+const TAG_TYPE_DEFINITION: TypeDefinitionLike = {
+  name: "Tag",
+  properties: {
+    Key: { type: { type: "string" }, required: true },
+    Value: { type: { type: "string" }, required: true },
+  },
+};
 
 function unwrapDefinitionRef(db: SpecDatabase, type: PropertyTypeRef): TypeDefinitionLike | undefined {
   switch (type.type) {

@@ -119,8 +119,10 @@
       "properties": {
         "Connections": "connections",
         "Id": "session_id",
+        "Key": "key",
         "Role": "role",
-        "Tags": "tags"
+        "Tags": "tags",
+        "Value": "value"
       },
       "ref": {
         "attributes": [

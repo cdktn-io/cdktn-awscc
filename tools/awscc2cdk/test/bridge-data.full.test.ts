@@ -53,6 +53,25 @@ full("bridge data over the full awscc schema", () => {
     expect(data.index.types[cfnType]).toMatchObject({ state: "generated", tfType });
   });
 
+  // The spec's builtin `{type:'tag'}` has no properties of its own; CFN's Tag is always {Key, Value}.
+  // None of these three has a top-level Key/Value, so the entries can only come from the Tags[] level.
+  it.each([
+    ["aws-iam", "AWS::IAM::Role", "list"],
+    ["aws-sqs", "AWS::SQS::Queue", "list"],
+    ["aws-kms", "AWS::KMS::Key", "set"],
+  ])("%s builtin Tags[] maps Key -> key and Value -> value", (module, cfnType, kind) => {
+    const r = resource(module, cfnType);
+    expect(r.properties).toMatchObject({ Tags: "tags", Key: "key", Value: "value" });
+    expect(r.coercions).toContainEqual({ path: "Tags", kind });
+  });
+
+  it("map-shaped tags gain no Key; SSM::Parameter's Value stays its own top-level value", () => {
+    const r = resource("aws-ssm", "AWS::SSM::Parameter");
+    expect(r.properties).not.toHaveProperty("Key");
+    expect(r.properties).toMatchObject({ Tags: "tags", Value: "value" });
+    expect(r.coercions).toContainEqual({ path: "Tags", kind: "map" });
+  });
+
   // Independent pins: cfnRefIdentifier of the spec, cross-checked against CloudFormation's documented `Ref` return values.
   it.each([
     ["aws-ecs", "AWS::ECS::Service", ["service_arn"], false], // Ref = service ARN
