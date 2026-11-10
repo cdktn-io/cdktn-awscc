@@ -560,7 +560,12 @@ describe("rendered text: literals next to tokens", () => {
 
   it("a whole literal stays a template with ${ and %{ escaped", () => {
     const { role } = setup();
-    expect(role({ Description: "${aws:username} %{x} a$ \r" }, "description")()).toBe("$${aws:username} %%{x} a$ \r");
+    expect(role({ Description: "${aws:username} %{x} a$ \r\n" }, "description")()).toBe("$${aws:username} %%{x} a$ \r\n");
+  });
+
+  it("a whole literal with a bare CR is one quoted expression (Terraform drops the $${ escape after a bare CR)", () => {
+    const { role } = setup();
+    expect(role({ Description: 'a\r$${ "q" %{x}' }, "description")()).toBe('${"a\\r$$${ \\"q\\" %%{x}"}');
   });
 
   it("one token stays as it is", () => {
@@ -664,7 +669,10 @@ describe("rendered text: literals next to tokens", () => {
     const proto = (rest: string) => JSON.parse(`{"__proto__": {"a": "b"}, "R": "${rest}"}`);
     expect(failure(() => CcRole()._fromCfn(stack, "D", { AssumeRolePolicyDocument: proto(tok) }))).toMatchObject({ path: "AssumeRolePolicyDocument" });
     expect(failure(() => CcRole()._fromCfn(stack, "N", { AssumeRolePolicyDocument: { R: tok, N: [proto("x")] } })).message).toContain('"__proto__"');
-    expect(failure(() => CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: proto("x") }))).toMatchObject({ path: "Tags.__proto__" });
+    const tags = JSON.parse('{"__proto__": "v", "k": "x"}'); // a string value: only the key rule can refuse it
+    const inMap = failure(() => CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: tags }));
+    expect(inMap).toMatchObject({ path: "Tags.__proto__" });
+    expect(inMap.message).toContain('"__proto__"');
     expect(render(CcRole(), { AssumeRolePolicyDocument: proto("x") }, "awscc_iam_role").assume_role_policy_document).toBe('{"__proto__":{"a":"b"},"R":"x"}');
   });
 

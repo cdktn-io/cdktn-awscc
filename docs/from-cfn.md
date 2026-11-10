@@ -96,7 +96,7 @@ raw between quotes, so `fromCfn` decides the rendering itself (`text()` in the r
 
 | String | Rendering |
 |---|---|
-| whole literal, plain position (string, list element, tag, map key or value, JSON given as a string, static document) | the template with `${` -> `$${` and `%{` -> `%%{` |
+| whole literal, plain position (string, list element, tag, map key or value, JSON given as a string, static document) | the template with `${` -> `$${` and `%{` -> `%%{`; with a bare CR (not followed by LF) one quoted expression `${"..."}`, because Terraform stops honouring those escapes after it |
 | exactly one token | unchanged |
 | anything else: literal text with tokens, or several tokens | `${join("", ["lit", var.x, "lit"])}`: each literal part an HCL-quoted string, each token an expression |
 | whole literal inside a token-bearing document | as is when cdktn's quoting keeps it, else an HCL-quoted string (`"`, `\`, control characters, `${`, `%{` escaped) |
@@ -142,9 +142,11 @@ parses the document) see the same value; a consumer comparing bytes does not. A 
 
 `options.escapeInterpolation: false` changes only `${`/`%{`: literal text is then a Terraform template, so a
 caller's own `$${` comes out as `${` and a `${x}` is interpolated; quoting, `join` and `zipmap` stay. A custom
-`encodeJson` receives the raw value and owns all of its escaping.
+`encodeJson` receives the raw value and owns all of its escaping. Two gaps in this mode: after a bare CR
+Terraform does not evaluate the caller's `${x}` (silent), and a caller's interpolation holding quotes inside a mixed
+string or a document is a plan error, because the quotes are escaped with the literal around them.
 
-`from-cfn.terraform.test.ts` evaluates the matrix (32 literals x 10 arrangements around tokens, four of them through
+`from-cfn.terraform.test.ts` evaluates the matrix (35 literals x 10 arrangements around tokens, four of them through
 a `Lazy`, x 11 positions, three of them a `Lazy.anyValue` producing a whole JSON attribute or an object and an array
 inside a document, plus number and bool tokens, `undefined` in documents, the opt-out and the `jsonencode` limit)
 with the real binary in one run per test (about 35 seconds, most of it cdktn capturing a stack trace per token;

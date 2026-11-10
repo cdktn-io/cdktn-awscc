@@ -180,16 +180,23 @@ class RawLiteral implements cdktn.IResolvable {
   public readonly creationStack: string[] = [];
   constructor(private readonly text: string, private readonly escape: boolean) {}
   public resolve(context: cdktn.IResolveContext): any {
-    const template = (s: string) => (this.escape ? escapeTemplate(s) : s);
-    if (!context.suppressBraces) return template(this.text); // not reached by fromCfn: a template position
-    const esc: Record<string, string> = { '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t' };
-    const q = this.text.replace(/[\\"\u0000-\u001f]/g, (c) => esc[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
-    return `"${template(q)}"`;
+    if (!context.suppressBraces) return this.escape ? escapeTemplate(this.text) : this.text; // not reached by fromCfn: a template position
+    return hclQuoted(this.text, this.escape);
   }
   public toString(): string {
     return this.text;
   }
 }
+
+/** literal text between HCL quotes, escaped as described at `RawLiteral` */
+function hclQuoted(s: string, escape: boolean): string {
+  const esc: Record<string, string> = { '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r', '\t': '\\t' };
+  const q = s.replace(/[\\"\u0000-\u001f]/g, (c) => esc[c] ?? `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  return `"${escape ? escapeTemplate(q) : q}"`;
+}
+
+/** a CR not followed by LF: after one, Terraform no longer honours `$${`/`%%{` in a template */
+const BARE_CR = /\r(?!\n)/;
 
 /** how literal text is rendered at one property path */
 interface Render {
@@ -205,7 +212,7 @@ const LONE_SURROGATE = /[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[
 /**
  * A string as cdktn must receive it so Terraform gets its literal text unchanged and its tokens live.
  * - A whole literal: in a template position (`inExpression` false; every string of cdk.tf.json,
- *   map keys included, is a template) `${`/`%{` are escaped; inside an expression it is HCL-quoted
+ *   map keys included, is a template) `${`/`%{` are escaped (with a bare CR: one quoted expression); inside an expression it is HCL-quoted
  *   unless cdktn's own quoting already keeps it (`quote` forces the quoting: a token's resolved
  *   text is inserted into an expression raw).
  * - Exactly one token: unchanged.
@@ -221,7 +228,10 @@ function text(s: string, r: Render, inExpression: boolean, quote = false): strin
   if (bad >= 0) r.fail(`the string holds an unpaired UTF-16 surrogate at index ${bad}, which has no UTF-8 form: Terraform would receive U+FFFD instead`);
   const parts = fragments(s);
   if (parts.every((p) => p.literal)) {
-    if (!inExpression) return r.escape ? escapeTemplate(s) : s;
+    if (!inExpression) {
+      if (!r.escape) return s;
+      return BARE_CR.test(s) ? `\${${hclQuoted(s, true)}}` : escapeTemplate(s); // bare CR: one quoted expression
+    }
     return isPlainText(s) && !quote ? s : cdktn.Token.asString(new RawLiteral(s, r.escape));
   }
   const live = parts.map((p) => (p.literal ? cdktn.Token.asString(new RawLiteral(p.text, r.escape)) : produced(p.text, r)));
