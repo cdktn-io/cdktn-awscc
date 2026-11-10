@@ -27,8 +27,14 @@
         "PolicyDocument",
         "PolicyName"
       ],
-      "noRef": {
-        "reason": "one CFN resource fans out to one child per principal; no single child id is the Policy id, so neither Ref nor GetAtt Id has a faithful target (docs/iam-policy-decomposition.md)"
+      "ref": {
+        "property": "PolicyName"
+      },
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the policy's own stable id; each child has its own, none is the parent's (docs/iam-policy-decomposition.md)"
       }
     }
   },

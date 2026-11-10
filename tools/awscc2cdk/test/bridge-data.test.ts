@@ -22,7 +22,7 @@ const build = (schema = fixture(), options?: BuildBridgeDataOptions) => buildBri
 const NO_REFS = { refs: {} };
 const ROLE_TARGET = { property: "Roles", tfType: "awscc_iam_role_policy", principalKey: "role_name", childCfnType: "AWS::IAM::RolePolicy" };
 const policyOverride = (target: Record<string, string> = ROLE_TARGET, copiedProperties: string[] = ["PolicyDocument"]): Overrides["types"] => ({
-  "AWS::IAM::Policy": { kind: "decompose", targets: [target as any], copiedProperties },
+  "AWS::IAM::Policy": { kind: "decompose", targets: [target as any], copiedProperties, noRef: { reason: "test" } },
 });
 
 /** fixture with one attribute dropped from / retyped in one resource */
@@ -91,10 +91,11 @@ describe("CfnTypeIndex", () => {
     expect(iam.resources["AWS::IAM::Policy"]).toBeUndefined();
   });
 
-  it("AWS::IAM::Policy override carries what a fan-out renderer needs: principal key per target, child type, copied property keys/coercions, no Ref", () => {
+  it("AWS::IAM::Policy override carries what a fan-out renderer needs: principal key per target, child type, copied property keys/coercions, Ref via any child", () => {
     // The spike's fanOut data (FINDINGS.md section 5): Roles[i] -> role_name on the RolePolicy child,
-    // PolicyName/PolicyDocument copied with the child's tf keys and coercion, an explicit "no faithful
-    // Ref" marker. Without these the consumer would guess the child key and the document coercion.
+    // PolicyName/PolicyDocument copied with the child's tf keys and coercion. CloudFormation documents
+    // Ref on AWS::IAM::Policy as the policy name, which every child carries as policy_name; GetAtt Id
+    // is the parent's own id, which no child has.
     const policy = build().modules["aws-iam"].overrides["AWS::IAM::Policy"];
     expect(policy.targets?.map((t) => [t.property, t.principalKey, t.childCfnType])).toEqual([
       ["Roles", "role_name", "AWS::IAM::RolePolicy"],
@@ -103,7 +104,9 @@ describe("CfnTypeIndex", () => {
     ]);
     expect(policy.copiedPropertyKeys).toEqual({ PolicyDocument: "policy_document", PolicyName: "policy_name" });
     expect(policy.copiedCoercions).toEqual([{ path: "PolicyDocument", kind: "json-string" }]);
-    expect(policy.noRef?.reason).toBeTruthy();
+    expect(policy.ref).toEqual({ property: "PolicyName", attributes: ["policy_name"], resolveAgainst: "any-child" });
+    expect(policy.noRef).toBeUndefined();
+    expect(policy.noGetAtt?.names).toEqual(["Id"]);
   });
 
   it("decompose children disagreeing on a copied property is rejected, not papered over", () => {
@@ -123,6 +126,8 @@ describe("CfnTypeIndex", () => {
     ["decompose childCfnType is not a generated entry of that tfType", policyOverride({ ...ROLE_TARGET, childCfnType: "AWS::IAM::UserPolicy" }), /childCfnType AWS::IAM::UserPolicy is not a generated awscc_iam_role_policy/],
     ["decompose principalKey is not an attribute of the child", policyOverride({ ...ROLE_TARGET, principalKey: "no_such_key" }), /principalKey no_such_key is not a top-level attribute/],
     ["decompose copied property the child does not map", policyOverride(ROLE_TARGET, ["NoSuchProp"]), /copied property NoSuchProp has no mapping/],
+    ["decompose with neither ref nor noRef", { "AWS::IAM::Policy": { kind: "decompose", targets: [ROLE_TARGET], copiedProperties: ["PolicyDocument"] } }, /exactly one of ref and noRef/],
+    ["decompose ref naming a property that is not copied", { "AWS::IAM::Policy": { kind: "decompose", targets: [ROLE_TARGET], copiedProperties: ["PolicyDocument"], ref: { property: "PolicyName" } } }, /ref property PolicyName is not a copied property/],
     ["single-target kind without tfType", { "AWS::SQS::QueuePolicy": { kind: "aws-provider" } }, /needs a tfType/],
     ["unknown kind", { "AWS::SQS::QueuePolicy": { kind: "bogus" as any, tfType: "x" } }, /unknown kind/],
   ])("rejects an invalid override: %s", (_name, types, message) => {

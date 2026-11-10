@@ -43,9 +43,11 @@ Consequences the expansion must handle (this is why it is renderer *logic*, not 
 1. **Terraform addressing.** One logical id becomes N resource addresses; the renderer must derive
    deterministic child ids (e.g. `<logicalId>-role-<n>`) so plans stay stable across synths.
 2. **References.** `Ref` on an `AWS::IAM::Policy` returns the policy name — resolvable against any
-   one child (they share `policy_name`). It has no `Fn::GetAtt` attributes of consequence
-   (`Id` on the registry types is per-child), so reference fan-in is benign — but the resolver must
-   still map the *original* logical id to *some* child deterministically.
+   one child (they share `policy_name`); the bridge data records this as the override's
+   `ref: {property: "PolicyName", attributes: ["policy_name"], resolveAgainst: "any-child"}`. Its
+   only `Fn::GetAtt` attribute, `Id`, is the parent's own id, which no child carries
+   (`noGetAtt: ["Id"]`). The resolver must still map the *original* logical id to *some* child
+   deterministically.
 3. **Dependencies (the PR #6 tie-in).** Anything that depended on the original element must depend
    on **all N** children, and anything the original depended on must be carried onto each child —
    the dependency-fidelity-through-expansion problem tracked in `bridge-gap-categories.md` §2.

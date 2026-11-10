@@ -29,8 +29,20 @@ export interface DecomposeTarget {
   readonly childCfnType: string;
 }
 
-/** `decompose` only: the parent has no faithful `Ref`/`Fn::GetAtt` target — a consumer must not emit one. */
+/** `decompose` only: the parent has no faithful target for this reference — a consumer must not emit one. */
 export interface NoFaithfulRef {
+  readonly reason: string;
+}
+
+/** `decompose` only: `Ref` on the parent returns this copied property, which every child carries. */
+export interface DecomposeRef {
+  /** CFN name; must be one of `copiedProperties` */
+  readonly property: string;
+}
+
+/** `decompose` only: `Fn::GetAtt` names of the parent with no faithful child target. */
+export interface NoFaithfulGetAtt {
+  readonly names: readonly string[];
   readonly reason: string;
 }
 
@@ -47,8 +59,10 @@ export interface OverrideEntry {
    * child's property map and adds the children's (agreeing) coercions as `copiedCoercions`.
    */
   readonly copiedProperties?: readonly string[];
-  /** present when the resource has no usable `Ref` (one parent, many children); absent otherwise */
+  /** `decompose`: exactly one of `ref` (resolvable against any child) and `noRef` */
+  readonly ref?: DecomposeRef;
   readonly noRef?: NoFaithfulRef;
+  readonly noGetAtt?: NoFaithfulGetAtt;
   readonly note?: string;
 }
 
@@ -121,8 +135,16 @@ export function buildCfnTypeIndex(
           throw new Error(`override for ${cfnType}: decompose target ${t.tfType} is not an awscc resource in the pinned schema`);
         }
       }
+      if (!entry.ref === !entry.noRef) {
+        throw new Error(`override for ${cfnType}: kind decompose needs exactly one of ref and noRef`);
+      }
+      if (entry.ref && !(entry.copiedProperties ?? []).includes(entry.ref.property)) {
+        throw new Error(`override for ${cfnType}: ref property ${entry.ref.property} is not a copied property`);
+      }
     } else if (!entry.tfType) {
       throw new Error(`override for ${cfnType}: kind ${entry.kind} needs a tfType`);
+    } else if (entry.ref || entry.noRef || entry.noGetAtt) {
+      throw new Error(`override for ${cfnType}: ref/noRef/noGetAtt are decompose-only (a ${entry.kind} target has its own)`);
     }
     out[cfnType] = entry;
   }

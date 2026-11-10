@@ -19,10 +19,20 @@
         "PolicyName": "policy_name"
       },
       "kind": "decompose",
-      "noRef": {
-        "reason": "one CFN resource fans out to one child per principal; no single child id is the Policy id, so neither Ref nor GetAtt Id has a faithful target (docs/iam-policy-decomposition.md)"
+      "noGetAtt": {
+        "names": [
+          "Id"
+        ],
+        "reason": "GetAtt Id is the policy's own stable id; each child has its own, none is the parent's (docs/iam-policy-decomposition.md)"
       },
       "note": "no awscc_iam_policy exists; one inline document fans out to one child per principal (docs/iam-policy-decomposition.md)",
+      "ref": {
+        "attributes": [
+          "policy_name"
+        ],
+        "property": "PolicyName",
+        "resolveAgainst": "any-child"
+      },
       "targets": [
         {
           "childCfnType": "AWS::IAM::RolePolicy",

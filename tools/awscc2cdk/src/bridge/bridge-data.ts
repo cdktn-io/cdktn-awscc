@@ -47,11 +47,13 @@ export interface BridgeResource extends GeneratedTypeEntry {
  * An override as emitted: the curated record plus, for `decompose`, what the generator derives from
  * the children's generated entries (so the curated file never restates generated truth).
  */
-export interface BridgeOverride extends OverrideEntry {
+export interface BridgeOverride extends Omit<OverrideEntry, "ref"> {
   /** copied CFN property -> tf key on the child (identical across all targets, checked) */
   readonly copiedPropertyKeys?: Readonly<Record<string, string>>;
   /** the children's coercions at the copied properties (identical across all targets, checked) */
   readonly copiedCoercions?: readonly Coercion[];
+  /** `Ref` target: the child tf attribute of `ref.property`, the same value on every child */
+  readonly ref?: OverrideEntry["ref"] & { readonly attributes: readonly string[]; readonly resolveAgainst: "any-child" };
 }
 
 export interface BridgeModuleFile {
@@ -189,7 +191,7 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
   for (const [cfnType, o] of Object.entries(index.overrides)) {
     const module = moduleForCfnType(cfnType)?.module;
     if (!module) throw new Error(`override ${cfnType}: not a well-formed CFN type`);
-    const resolved = o.kind === "decompose" ? withDecomposeData(cfnType, o, resourcesByCfnType, resourceSchemas) : o;
+    const resolved = o.kind === "decompose" ? withDecomposeData(cfnType, o, resourcesByCfnType, resourceSchemas) : (o as BridgeOverride);
     moduleOf(module).overrides[cfnType] = resolved;
     types[cfnType] = { state: "override", module, ...resolved };
   }
@@ -242,7 +244,8 @@ export function buildBridgeData(schemaJson: ProviderSchema, db: SpecDatabase, op
  * Links a `decompose` override to the children's generated data: each target's `childCfnType` must
  * be a generated resource of the declared `tfType`, `principalKey` a top-level attribute of it, and
  * every copied property present in its property map. What the children say about the copied
- * properties (tf key, coercion) must agree across targets; it is then recorded on the override.
+ * properties (tf key, coercion) must agree across targets; it is then recorded on the override,
+ * and a curated `ref.property` gains the child attribute it resolves to.
  */
 function withDecomposeData(
   cfnType: string,
@@ -273,7 +276,9 @@ function withDecomposeData(
     keys = childKeys;
     coercions = childCoercions;
   }
-  return { ...entry, copiedPropertyKeys: keys, copiedCoercions: coercions };
+  const ref = entry.ref && keys ? { ...entry.ref, attributes: [keys[entry.ref.property]], resolveAgainst: "any-child" as const } : undefined;
+  const { ref: _curated, ...rest } = entry;
+  return { ...rest, copiedPropertyKeys: keys, copiedCoercions: coercions, ...(ref ? { ref } : {}) };
 }
 
 /** JSON with recursively sorted object keys, 2-space indent, trailing newline: byte-stable. */

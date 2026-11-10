@@ -41,7 +41,10 @@ deterministic (sorted keys) and carries `formatVersion` and `awsccProviderVersio
   A `decompose` override lists `targets` (`property` holding the principals, child `tfType`, `principalKey` = the child
   attribute each principal goes into, `childCfnType` = the generated entry whose `properties`/`coercions` describe the
   child) and `copiedProperties`; the generator checks these against the children and adds `copiedPropertyKeys` and
-  `copiedCoercions`. `noRef` marks a type with no faithful `Ref`/`GetAtt Id` target.
+  `copiedCoercions`. Exactly one of `ref` and `noRef`: `ref: {property, attributes, resolveAgainst: "any-child"}` says
+  `Ref` returns that copied property, so the renderer resolves it against any one child (`IAM::Policy`: `PolicyName`
+  -> `policy_name`); `noRef` says no child carries the value. `noGetAtt` lists `Fn::GetAtt` names with no faithful
+  child target.
 - `coverage.properties` reports top-level and nested (per struct level) mapped/total CFN properties. The CLI fails if
   `schemas/schema.json` is not the version in `schemas/PROVIDER_VERSION` (`pnpm schema:fetch`).
 - The test fixture `tools/awscc2cdk/test/fixtures/bridge-mini.schema.json` is produced by
