@@ -234,7 +234,8 @@ describe("selection options", () => {
         fqpn: AWSCC_FQPN,
         resources: ["awscc_ec2_vpc"],
       });
-      expect(files.sort()).toEqual(["aws-ec2/.jsiirc.json", "aws-ec2/index.ts", "aws-ec2/vpc.ts", "index.ts"]);
+      // `_from-cfn.ts` is the shared fromCfn runtime every emitted class imports.
+      expect(files.sort()).toEqual(["_from-cfn.ts", "aws-ec2/.jsiirc.json", "aws-ec2/index.ts", "aws-ec2/vpc.ts", "index.ts"]);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

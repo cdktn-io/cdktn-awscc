@@ -19,6 +19,28 @@ import type { AttributeModel } from "./models/attribute-model";
 import type { Struct } from "./models/struct";
 
 /**
+ * The CFN property name a terraform attribute at one level corresponds to (by `normalizeKey`), or
+ * `undefined` when the level has no counterpart. Shared by the flat property map and the per-level
+ * shape table (`cfn-shape.ts`) so both resolve the top-level `Id` rename identically.
+ */
+export function cfnNameForAttribute(
+  cfnType: string,
+  cfnKeys: readonly string[],
+  terraformName: string,
+  topLevel: boolean,
+): string | undefined {
+  const key = normalizeKey(terraformName);
+  let propName = cfnKeys.find((k) => normalizeKey(k) === key);
+  if (topLevel && cfnKeys.includes(CFN_ID_NAME)) {
+    // Top level only: awscc's `id` is the Cloud Control identifier, not CFN `Id`, which awscc
+    // renames to `<resource>_id` (see cfn-id-rename.ts).
+    if (propName === CFN_ID_NAME) propName = undefined;
+    if (propName === undefined && key === renamedIdKey(cfnType)) propName = CFN_ID_NAME;
+  }
+  return propName;
+}
+
+/**
  * One flat, resource-wide map, merged across the resource's own top-level properties and every
  * nested struct's properties, keyed by the literal CFN PascalCase property name.
  *
@@ -60,14 +82,7 @@ export function buildResourceCfnPropertyMap(
     for (const att of level.attributes) {
       const terraformName = att.terraformName;
       if (!terraformName) continue;
-      const key = normalizeKey(terraformName);
-      let propName = cfnKeys.find((k) => normalizeKey(k) === key);
-      if (level.path.length === 0 && cfnKeys.includes(CFN_ID_NAME)) {
-        // Top level only: awscc's `id` is the Cloud Control identifier, not CFN `Id`, which awscc
-        // renames to `<resource>_id` (see cfn-id-rename.ts).
-        if (propName === CFN_ID_NAME) propName = undefined;
-        if (propName === undefined && key === renamedIdKey(cfnType)) propName = CFN_ID_NAME;
-      }
+      const propName = cfnNameForAttribute(cfnType, cfnKeys, terraformName, level.path.length === 0);
       if (propName === undefined) continue; // no CFN counterpart at this level: skip (per plan)
       if (level.path.length > 0 && propName === CFN_ID_NAME && topLevelIdUnmapped) {
         throw new Error(`${cfnType}: nested CFN Id maps to ${terraformName}, but the top-level CFN Id has no tf key; the flat property map cannot express both`);

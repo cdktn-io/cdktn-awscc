@@ -9,6 +9,7 @@ import { FQPN, parseFQPN, ProviderName } from "@cdktn/provider-schema";
 import { Schema } from "@cdktn/commons";
 import { AttributeModel } from "./attribute-model";
 import { Struct, ConfigStruct } from "./struct";
+import type { CfnShapeData } from "../cfn-shape";
 
 interface ResourceModelOptions {
   terraformType: string;
@@ -27,6 +28,8 @@ interface ResourceModelOptions {
    * terraform attribute (or attribute-path) map, or `undefined` when the flag is off or nothing
    * matched — see `src/grouped/cfn-attribute-map.ts`. */
   cfnAttributeMap?: Record<string, string>;
+  /** the resource's per-level CFN shape table (`src/grouped/cfn-shape.ts`); always emitted. */
+  cfnShape?: CfnShapeData;
 }
 
 export class ResourceModel {
@@ -41,6 +44,7 @@ export class ResourceModel {
   public readonly structs: Struct[];
   public readonly cfnPropertyMap?: Record<string, string>;
   public readonly cfnAttributeMap?: Record<string, string>;
+  public readonly cfnShape?: CfnShapeData;
 
   constructor(options: ResourceModelOptions) {
     this.className = options.className;
@@ -54,6 +58,7 @@ export class ResourceModel {
     this.structs = options.structs;
     this.cfnPropertyMap = options.cfnPropertyMap;
     this.cfnAttributeMap = options.cfnAttributeMap;
+    this.cfnShape = options.cfnShape;
   }
 
   /** The resource's own Props struct — always index 0 conceptually, kept separate from the

@@ -24,6 +24,7 @@ import { parseResourceAttributes } from "./grouped/resource-parser";
 import { resolveDefinitionName } from "./grouped/cfn-recovery";
 import { buildResourceCfnPropertyMap } from "./grouped/cfn-property-map";
 import { buildResourceCfnAttributeMap } from "./grouped/cfn-attribute-map";
+import { buildResourceCfnShape } from "./grouped/cfn-shape";
 import { jsiircFor } from "./grouped/jsiirc";
 import { effectiveScopeMap } from "./scope-map";
 import { ResourceModel } from "./grouped/models";
@@ -253,6 +254,7 @@ function emitResourceFile(
     providerVersion,
     cfnPropertyMap,
     cfnAttributeMap,
+    cfnShape: buildResourceCfnShape(db, planned.cfnType, parsed.attributes),
   });
 
   const code = new CodeMaker();
@@ -300,6 +302,7 @@ function emitResourceFile(
     ``,
     `import { Construct } from 'constructs';`,
     `import * as cdktn from 'cdktn';`,
+    `import * as cfnRuntime from '../_from-cfn';`,
     ``,
   ].join("\n");
 
@@ -412,6 +415,12 @@ export async function generateGroupedWithStats(
   }
 
   if (moduleDirs.length > 0) {
+    // The shared `fromCfn` interpreter every class's `_fromCfn` calls. Source of truth is
+    // `src/runtime/from-cfn.ts`; the copy is byte-identical so the MANIFEST pins it. It is not
+    // exported from any barrel, hence not part of the jsii API.
+    fs.copyFileSync(path.join(__dirname, "runtime", "from-cfn.ts"), path.join(outDir, "_from-cfn.ts"));
+    files.push("_from-cfn.ts");
+
     fs.writeFileSync(
       path.join(outDir, "index.ts"),
       `${GENERATED_LICENSE_HEADER.join("\n")}\n${rootLines.join("\n")}\n`,
