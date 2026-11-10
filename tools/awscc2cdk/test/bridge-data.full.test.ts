@@ -115,32 +115,43 @@ full("bridge data over the full awscc schema", () => {
     expect(resource("aws-mediapackage", "AWS::MediaPackage::Asset").properties.Id).toBe("asset_id");
   });
 
-  it("the set of unresolved Refs may only shrink across a bump", () => {
-    const KNOWN_UNRESOLVED = [
-      "AWS::IoTFleetHub::Application",
-      "AWS::LookoutMetrics::Alert",
-      "AWS::LookoutMetrics::AnomalyDetector",
-      "AWS::NimbleStudio::LaunchProfile",
-      "AWS::NimbleStudio::StreamingImage",
-      "AWS::NimbleStudio::StudioComponent",
-      "AWS::OpsWorksCM::Server",
-      "AWS::QuickSight::RefreshSchedule",
-      "AWS::S3::StorageLens",
-      "AWS::SageMaker::ExperimentTrialComponent",
-    ];
-    const unresolved = Object.values(data.modules).flatMap((m) => Object.entries(m.resources).filter(([, r]) => r.ref.status === "unresolved"));
-    // A new entry here means a bump lost a Ref (or a mapping regressed): investigate before extending the list.
-    expect(unresolved.map(([t]) => t).filter((t) => !KNOWN_UNRESOLVED.includes(t))).toEqual([]);
+  it("every Ref that is not resolved is a reviewed, current entry (new ones and stale ones both fail)", () => {
+    // Two-directional on purpose: a new entry means a bump lost a Ref (investigate); a listed type that
+    // now resolves must be deleted here, so the list never claims a gap that no longer exists.
+    const KNOWN_NOT_RESOLVED: Record<string, string> = {
+      "AWS::Events::Rule": "conditional",
+      "AWS::IoTFleetHub::Application": "no-primary-identifier",
+      "AWS::LookoutMetrics::Alert": "no-primary-identifier",
+      "AWS::LookoutMetrics::AnomalyDetector": "no-primary-identifier",
+      "AWS::NimbleStudio::LaunchProfile": "no-primary-identifier",
+      "AWS::NimbleStudio::StreamingImage": "no-primary-identifier",
+      "AWS::NimbleStudio::StudioComponent": "no-primary-identifier",
+      "AWS::OpsWorksCM::Server": "no-primary-identifier",
+      "AWS::QuickSight::RefreshSchedule": "attribute-not-found",
+      "AWS::S3::StorageLens": "attribute-not-found",
+    };
+    const actual: Record<string, string> = {};
+    for (const m of Object.values(data.modules)) {
+      for (const [t, r] of Object.entries(m.resources)) {
+        if (r.ref.status === "unresolved") actual[t] = r.ref.reason;
+        else if (r.ref.status === "conditional") actual[t] = "conditional";
+      }
+    }
+    const newGaps = Object.keys(actual).filter((t) => actual[t] !== KNOWN_NOT_RESOLVED[t]);
+    const stale = Object.keys(KNOWN_NOT_RESOLVED).filter((t) => !(t in actual));
+    expect({ newGaps, stale }).toEqual({ newGaps: [], stale: [] });
   });
 
-  it("every resolved Ref names a real top-level awscc attribute", () => {
+  it("every resolved or conditional Ref names a top-level awscc attribute that is always in state", () => {
+    // Required or computed: an optional-only attribute is null when unset, so the Ref would render empty.
     const schemas = schema.provider_schemas[AWSCC_FQPN].resource_schemas;
     const bad: string[] = [];
     for (const m of Object.values(data.modules)) {
       for (const [cfnType, r] of Object.entries(m.resources)) {
-        if (r.ref.status !== "resolved") continue;
+        if (r.ref.status === "unresolved") continue;
         for (const a of r.ref.attributes) {
-          if (!(a.split(".")[0] in schemas[r.tfType].block.attributes)) bad.push(`${cfnType}:${a}`);
+          const attr = schemas[r.tfType].block.attributes[a.split(".")[0]];
+          if (!attr || !(attr.required || attr.computed)) bad.push(`${cfnType}:${a}`);
         }
       }
     }
