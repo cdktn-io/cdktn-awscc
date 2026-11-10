@@ -138,11 +138,18 @@ class RawLiteral implements cdktn.IResolvable {
   }
 }
 
-/** every literal part of the strings inside a token-bearing document becomes a RawLiteral; tokens stay */
+/**
+ * Strings inside a token-bearing document, rendered as HCL expressions. A whole literal becomes one
+ * RawLiteral. A string mixing tokens and literals becomes `join("", [...])` over its parts: cdktn
+ * would otherwise print it as one quoted template with the literal parts raw (unescaped `"`, `\`, `%{`).
+ */
 function protectDocument(v: any): any {
   if (typeof v === 'string') {
-    const raw = (s: string): string => (/[\\"\u0000-\u001f]|\$\{|%\{/.test(s) ? cdktn.Token.asString(new RawLiteral(s)) : s);
-    return v.split(TF_MARKER).map((p, i) => (i % 2 || p === '' ? p : raw(p))).join('');
+    const parts = v.split(TF_MARKER);
+    if (parts.length === 1) return /[\\"\u0000-\u001f]|\$\{|%\{/.test(v) ? cdktn.Token.asString(new RawLiteral(v)) : v;
+    // split() with a capturing group: odd indexes are the token markers
+    const pieces = parts.flatMap((p, i) => (i % 2 ? [p] : p === '' ? [] : [cdktn.Token.asString(new RawLiteral(p))]));
+    return pieces.length === 1 ? pieces[0] : cdktn.Fn.join('', pieces);
   }
   if (Array.isArray(v)) return v.map(protectDocument);
   if (isPlainObject(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, protectDocument(x)]));
@@ -240,10 +247,7 @@ class Interp {
             // it as `[{}]`, so a list of structs/lists/maps gets the list's own IResolvable back
             return '@[(<'.includes(t.e.k) ? cdktn.Tokenization.reverseList(v) ?? v : v;
           }
-          return v.map((el, i) => {
-            if (el === undefined || el === null) return this.fail(`${path}[${i}]`, `${describe(el)} is not a valid list element`);
-            return this.value(t.e, el, `${path}[${i}]`);
-          });
+          return v.map((el, i) => this.value(t.e, el, `${path}[${i}]`)); // a null element fails in value() with its index
         }
         if (typeof v === 'string' && cdktn.Token.isUnresolved(v)) return this.asResolvable(v, path);
         return this.fail(path, `expected an array, got ${describe(v)}`);
@@ -253,7 +257,8 @@ class Interp {
         return Object.fromEntries(
           Object.entries(v)
             .filter(([, x]) => x !== undefined && x !== null)
-            .map(([k, x]) => [k, this.value(t.e, x, `${path}.${k}`)]),
+            // keys are data, never renamed; Terraform reads JSON object keys as templates, so `${`/`%{` in them is escaped too
+            .map(([k, x]) => [this.lit(k), this.value(t.e, x, `${path}.${k}`)]),
         );
       case '!':
         return this.fail(path, `CloudFormation models this as ${t.cfn}, which awscc types differently; there is no typed equivalent`);

@@ -5,7 +5,9 @@
  * expected bodies are written from the CloudFormation side (what the L1 means), not copied from
  * the output.
  */
+import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
+import * as os from "node:os";
 import * as path from "node:path";
 import { generatedDir } from "./helpers/paths";
 
@@ -151,7 +153,7 @@ describe("loss-free typed materialization", () => {
     expect(body.tags).toEqual([{ key: "a", value: "b" }]);
   });
 
-  it("SQS Queue: numbers, bools, JSON-string RedrivePolicy (static literal and with a token)", () => {
+  it("SQS Queue: numbers, bools, a static JSON-string RedrivePolicy", () => {
     const body = render(
       CcQueue(),
       { QueueName: "q.fifo", FifoQueue: true, VisibilityTimeout: 30, RedrivePolicy: { maxReceiveCount: 5, deadLetterTargetArn: "arn:aws:sqs:eu-west-1:1:dlq" } },
@@ -163,11 +165,6 @@ describe("loss-free typed materialization", () => {
       visibility_timeout: 30,
       redrive_policy: '{"maxReceiveCount":5,"deadLetterTargetArn":"arn:aws:sqs:eu-west-1:1:dlq"}',
     });
-
-    const stack = newStack();
-    const dlq = new TerraformVariable(stack, "dlq", { type: "string" });
-    CcQueue()._fromCfn(stack, "Q", { RedrivePolicy: { deadLetterTargetArn: dlq.stringValue, maxReceiveCount: 3 } });
-    expect(bodyOf(stack, "awscc_sqs_queue", "Q").redrive_policy).toBe('${jsonencode({"deadLetterTargetArn" = var.dlq, "maxReceiveCount" = 3})}');
   });
 
   it("EC2 Subnet and Route: explicit (non-derivable) names, scalar coercion, references", () => {
@@ -208,7 +205,7 @@ describe("loss-free typed materialization", () => {
         MemorySize: 256,
         Architectures: ["arm64"],
         Code: { ZipFile: "exports.handler = async () => 1" },
-        Environment: { Variables: { LEVEL: "debug", Verbose: "1" } },
+        Environment: { Variables: { LEVEL: "debug", Verbose: "1", my_var: "x" } },
         VpcConfig: { SubnetIds: ["subnet-1"], SecurityGroupIds: ["sg-1"], Ipv6AllowedForDualStack: true },
         Tags: [{ Key: "a", Value: "b" }],
       },
@@ -222,7 +219,7 @@ describe("loss-free typed materialization", () => {
       memory_size: 256,
       architectures: ["arm64"],
       code: { zip_file: "exports.handler = async () => 1" },
-      environment: { variables: { LEVEL: "debug", Verbose: "1" } },
+      environment: { variables: { LEVEL: "debug", Verbose: "1", my_var: "x" } },
       vpc_config: { subnet_ids: ["subnet-1"], security_group_ids: ["sg-1"], ipv_6_allowed_for_dual_stack: true },
       tags: [{ key: "a", value: "b" }],
     });
@@ -405,20 +402,10 @@ describe("tokens pass through untouched in every position", () => {
     expect(body.tags).toBe("${var.l}");
   });
 
-  it("literal ${ and %{ are escaped for Terraform in strings and static JSON documents, unless opted out", () => {
-    const doc = { Statement: "echo ${HOME} %{if}" };
-    const props = { Description: "probe ${literal}", AssumeRolePolicyDocument: doc, RoleName: "r" };
-    const body = render(CcRole(), props, "awscc_iam_role");
-    expect(body.description).toBe("probe $${literal}");
-    expect(body.assume_role_policy_document).toBe('{"Statement":"echo $${HOME} %%{if}"}');
-    const stack = newStack();
-    CcRole()._fromCfn(stack, "R", props, { escapeInterpolation: false });
-    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("probe ${literal}");
-  });
-
   it("null list elements are an error naming the index; non-decimal number strings are refused", () => {
     const e = failure(() => CcFunction()._fromCfn(newStack(), "F", { VpcConfig: { SubnetIds: ["a", null] } }));
     expect(e).toMatchObject({ path: "VpcConfig.SubnetIds[1]" });
+    expect(failure(() => CcFunction()._fromCfn(newStack(), "F", { Tags: [null] }))).toMatchObject({ path: "Tags[0]" });
     for (const bad of ["0x10", "1e3", " 5 "]) {
       expect(failure(() => CcQueue()._fromCfn(newStack(), "Q", { VisibilityTimeout: bad }))).toMatchObject({ path: "VisibilityTimeout" });
     }
@@ -444,14 +431,6 @@ describe("tokens pass through untouched in every position", () => {
     expect(e.message).toContain("concatenates tokens");
   });
 
-  it("a token inside a JSON-string property turns it into jsonencode(); a literal one stays literal", () => {
-    const stack = newStack();
-    const arn = new TerraformVariable(stack, "arn", { type: "string" });
-    CcRole()._fromCfn(stack, "R", { AssumeRolePolicyDocument: { Statement: [{ Resource: arn.stringValue }] } });
-    expect(bodyOf(stack, "awscc_iam_role", "R").assume_role_policy_document).toBe('${jsonencode({"Statement" = [{"Resource" = var.arn}]})}');
-    expect(render(CcRole(), { AssumeRolePolicyDocument: '{"already":"text"}' }, "awscc_iam_role").assume_role_policy_document).toBe('{"already":"text"}');
-  });
-
   it("the JSON encoder is the caller's to replace (to escape literals its own way)", () => {
     const stack = newStack();
     CcRole()._fromCfn(stack, "R", { AssumeRolePolicyDocument: { a: 1 } }, { encodeJson: (v: any) => `custom:${JSON.stringify(v)}` });
@@ -459,7 +438,7 @@ describe("tokens pass through untouched in every position", () => {
   });
 });
 
-describe("shapes awscc and CloudFormation disagree on are errors", () => {
+describe("interpreter rules over a hand-written table", () => {
   // hand-written table: no generated class is needed to pin the interpreter's rules
   const { cfnToConfig, CfnShapeError } = require(path.join(generatedDir, "_from-cfn"));
   const shape = {
@@ -528,6 +507,15 @@ describe("props-less handles", () => {
     const q = new (CcQueue())(newStack(), "Q", {});
     expect(() => q._hydrateFromCfn({ Nope: 1 })).toThrow("AWS::SQS::Queue (CcQueue): property Nope: unknown property");
   });
+
+  it("merges: keeps what the user set through setters, and what an earlier hydrate set", () => {
+    const stack = newStack();
+    const q = new (CcQueue())(stack, "Q", {});
+    q.queueName = "set-by-user";
+    q._hydrateFromCfn({ VisibilityTimeout: 5 });
+    q._hydrateFromCfn({ DelaySeconds: 3 });
+    expect(bodyOf(stack, "awscc_sqs_queue", "Q")).toEqual({ queue_name: "set-by-user", visibility_timeout: 5, delay_seconds: 3 });
+  });
 });
 
 describe("the generated tree stays free of aws-cdk-lib", () => {
@@ -545,28 +533,6 @@ describe("the generated tree stays free of aws-cdk-lib", () => {
   });
 });
 
-describe("literals next to tokens are escaped for Terraform", () => {
-  it("a token-bearing IAM document keeps a quote, a backslash and a backslash-n in its literals (HCL-quoted inside jsonencode)", () => {
-    const stack = newStack();
-    const arn = new TerraformVariable(stack, "arn", { type: "string" });
-    CcRole()._fromCfn(stack, "R", {
-      AssumeRolePolicyDocument: {
-        Statement: [{ Resource: [arn.stringValue], Condition: { x: 'a"b', y: "C:\\dir", z: "a\\nb*", w: "line\nbreak", h: "${aws:username}" } }],
-      },
-    });
-    expect(bodyOf(stack, "awscc_iam_role", "R").assume_role_policy_document).toBe(
-      '${jsonencode({"Statement" = [{"Resource" = [var.arn], "Condition" = {"x" = "a\\"b", "y" = "C:\\\\dir", "z" = "a\\\\nb*", "w" = "line\\nbreak", "h" = "$${aws:username}"}}]})}',
-    );
-  });
-
-  it("a string mixing a token with a literal ${ escapes only the literal part", () => {
-    const stack = newStack();
-    const arn = new TerraformVariable(stack, "arn", { type: "string" });
-    CcRole()._fromCfn(stack, "R", { Description: `arn:\${${"aws:username"}}:${arn.stringValue}` });
-    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("arn:$${aws:username}:${var.arn}");
-  });
-});
-
 describe("numbers", () => {
   it("NaN and Infinity are refused instead of rendering as null", () => {
     for (const bad of [NaN, Infinity]) {
@@ -575,13 +541,71 @@ describe("numbers", () => {
   });
 });
 
-describe("hydrating a handle that already holds values", () => {
-  it("keeps what the user set through setters, and what an earlier hydrate set", () => {
+/**
+ * Escaping is only right if Terraform evaluates the rendered value back to what CloudFormation
+ * would store, so these cases are checked by the real binary (`terraform` is on PATH in CI for the
+ * schema fetch): every rendered attribute becomes an output, `var.tok` is set to "TOK", and the
+ * expected value is the CloudFormation input with the token replaced by "TOK" (JSON.stringify for
+ * documents: the exact bytes CloudFormation stores).
+ */
+describe("literals next to tokens survive Terraform evaluation", () => {
+  const LITERALS: Record<string, string> = {
+    backslashN: "a\\nb",
+    directive: "%{if true}x%{endif}",
+    quote: 'say "hi"',
+    iamVariable: "${aws:username}",
+    windowsPath: "C:\\dir",
+    controls: "tab\there\nline",
+  };
+
+  function evaluate(outputs: Record<string, any>): Record<string, any> {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "from-cfn-tf-"));
+    fs.writeFileSync(path.join(dir, "main.tf.json"), JSON.stringify({ variable: { tok: { type: "string" } }, output: outputs }));
+    const tf = (...args: string[]) => execFileSync("terraform", args, { cwd: dir, encoding: "utf8", env: { ...process.env, TF_IN_AUTOMATION: "1" } });
+    try {
+      tf("init", "-input=false", "-no-color");
+      tf("apply", "-auto-approve", "-input=false", "-no-color", "-var", "tok=TOK");
+      const out = JSON.parse(tf("output", "-json"));
+      return Object.fromEntries(Object.entries<any>(out).map(([k, v]) => [k, v.value]));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it("plain strings, static and token-bearing JSON documents, and map keys", () => {
     const stack = newStack();
-    const q = new (CcQueue())(stack, "Q", {});
-    q.queueName = "set-by-user";
-    q._hydrateFromCfn({ VisibilityTimeout: 5 });
-    q._hydrateFromCfn({ DelaySeconds: 3 });
-    expect(bodyOf(stack, "awscc_sqs_queue", "Q")).toEqual({ queue_name: "set-by-user", visibility_timeout: 5, delay_seconds: 3 });
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    const cases: Array<[id: string, type: string, attr: string, expected: any]> = [];
+    const role = (id: string, props: (t: string) => any, attr: string, value: (p: any) => any) => {
+      CcRole()._fromCfn(stack, id, props(tok));
+      cases.push([id, "awscc_iam_role", attr, value(props("TOK"))]);
+    };
+    const doc = (p: any) => JSON.stringify(p.AssumeRolePolicyDocument);
+    for (const [name, lit] of Object.entries(LITERALS)) {
+      // a literal in a token-bearing document, alone and mixed with the token in one string
+      role(`whole_${name}`, (t) => ({ AssumeRolePolicyDocument: { Statement: [{ Resource: [t], Sid: lit }] } }), "assume_role_policy_document", doc);
+      role(`mixed_${name}`, (t) => ({ AssumeRolePolicyDocument: { Statement: [{ Resource: `arn:${t}:${lit}` }] } }), "assume_role_policy_document", doc);
+      // the same literal in a plain string mixed with the token, and in a static document
+      role(`plain_${name}`, (t) => ({ Description: `${lit}|${t}|${lit}` }), "description", (p) => p.Description);
+      role(`static_${name}`, () => ({ AssumeRolePolicyDocument: { Statement: lit } }), "assume_role_policy_document", doc);
+    }
+    // a document given as a string is CloudFormation's bytes already
+    role("string_doc", () => ({ AssumeRolePolicyDocument: '{"already":"${text}"}' }), "assume_role_policy_document", (p) => p.AssumeRolePolicyDocument);
+    // a number next to a token keeps its JSON type
+    role("number_doc", (t) => ({ AssumeRolePolicyDocument: { Arn: t, Count: 3 } }), "assume_role_policy_document", doc);
+    // map keys are data, and Terraform reads JSON object keys as templates too
+    const tags = (t: string) => ({ "k${x}": "1", "%{y}": t, plain: "${z}" });
+    CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: tags(tok) });
+    cases.push(["P", "awscc_ssm_parameter", "tags", tags("TOK")]);
+
+    const resources = JSON.parse(Testing.synth(stack)).resource;
+    const outputs = Object.fromEntries(cases.map(([id, type, attr]) => [id, { value: resources[type][id][attr] }]));
+    expect(evaluate(outputs)).toEqual(Object.fromEntries(cases.map(([id, , , want]) => [id, want])));
+  });
+
+  it("escapeInterpolation: false leaves a literal ${ to Terraform (opt-out for callers that pre-escape)", () => {
+    const stack = newStack();
+    CcRole()._fromCfn(stack, "R", { Description: "probe ${literal}" }, { escapeInterpolation: false });
+    expect(bodyOf(stack, "awscc_iam_role", "R").description).toBe("probe ${literal}");
   });
 });
