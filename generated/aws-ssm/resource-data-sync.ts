@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceDataSyncProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ssm_resource_data_sync#bucket_name CcResourceDataSync#bucket_name}
@@ -68,6 +69,16 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_resource_data_sync", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::ResourceDataSync",l:[
+        {BucketName:1,BucketPrefix:1,BucketRegion:1,KMSKeyArn:1,S3Destination:"@1",SyncFormat:1,SyncName:1,SyncSource:"@2",SyncType:1},
+        {BucketName:1,BucketPrefix:1,BucketRegion:1,KMSKeyArn:1,SyncFormat:1},
+        {AwsOrganizationsSource:"@3",IncludeFutureRegions:"b",SourceRegions:"[s]",SourceType:1},
+        {OrganizationSourceType:1,OrganizationalUnits:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceDataSync { return cfnRuntime.fromCfn(CcResourceDataSync, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceDataSyncProps) {
         this._bucketName = config.bucketName;
         this._bucketPrefix = config.bucketPrefix;
         this._bucketRegion = config.bucketRegion;
@@ -104,6 +120,9 @@ export class CcResourceDataSync extends cdktn.TerraformResource {
         this._syncSource.internalValue = config.syncSource;
         this._syncType = config.syncType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

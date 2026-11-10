@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSpotFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_spot_fleet#spot_fleet_request_config_data CcSpotFleet#spot_fleet_request_config_data}
@@ -42,6 +43,40 @@ export class CcSpotFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_spot_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SpotFleet",l:[
+        {SpotFleetRequestConfigData:"@1",Tags:"[@18]"},
+        {AllocationStrategy:1,Context:1,ExcessCapacityTerminationPolicy:1,IamFleetRole:1,InstanceInterruptionBehavior:1,InstancePoolsToUseCount:"n",LaunchSpecifications:"[@2]",LaunchTemplateConfigs:"[@19]",LoadBalancersConfig:"@22",OnDemandAllocationStrategy:1,OnDemandMaxTotalPrice:1,OnDemandTargetCapacity:"n",ReplaceUnhealthyInstances:"b",SpotMaintenanceStrategies:"@26",SpotMaxTotalPrice:1,SpotPrice:1,TagSpecifications:"[@17]",TargetCapacity:"n",TargetCapacityUnitType:1,TerminateInstancesWithExpiration:"b",Type:1,ValidFrom:1,ValidUntil:1},
+        {BlockDeviceMappings:"[@3]",EbsOptimized:"b",IamInstanceProfile:"@5",ImageId:1,InstanceRequirements:"@6",InstanceType:1,KernelId:1,KeyName:1,Monitoring:"@11",NetworkInterfaces:"[@12]",Placement:"@15",RamdiskId:1,SecurityGroups:"[@16]",SpotPrice:1,SubnetId:1,TagSpecifications:"[@17]",UserData:1,WeightedCapacity:"n"},
+        {DeviceName:1,Ebs:"@4",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",SnapshotId:1,VolumeSize:"n",VolumeType:1},
+        {Arn:1},
+        {AcceleratorCount:"@7",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@7",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@7",BaselinePerformanceFactors:"@8",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@7",MemoryMiB:"@7",NetworkBandwidthGbps:"@7",NetworkInterfaceCount:"@7",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireEncryptionInTransit:"b",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@7",VCpuCount:"@7"},
+        {Max:"n",Min:"n"},
+        {Cpu:"@9"},
+        {References:"[@10]"},
+        {InstanceFamily:1},
+        {Enabled:"b"},
+        {AssociatePublicIpAddress:"b",DeleteOnTermination:"b",Description:1,DeviceIndex:"n",Groups:"[s]",Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@13]","ipv_6_addresses"],NetworkInterfaceId:1,PrivateIpAddresses:"[@14]",SecondaryPrivateIpAddressCount:"n",SubnetId:1},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {Primary:"b",PrivateIpAddress:1},
+        {AvailabilityZone:1,AvailabilityZoneId:1,GroupName:1,Tenancy:1},
+        {GroupId:1},
+        {ResourceType:1,Tags:"[@18]"},
+        {Key:1,Value:1},
+        {LaunchTemplateSpecification:"@20",Overrides:"[@21]"},
+        {LaunchTemplateId:1,LaunchTemplateName:1,Version:1},
+        {AvailabilityZone:1,AvailabilityZoneId:1,InstanceRequirements:"@6",InstanceType:1,Priority:"n",SpotPrice:1,SubnetId:1,WeightedCapacity:"n"},
+        {ClassicLoadBalancersConfig:"@23",TargetGroupsConfig:"@25"},
+        {ClassicLoadBalancers:"[@24]"},
+        {Name:1},
+        {TargetGroups:"[@5]"},
+        {CapacityRebalance:"@27"},
+        {ReplacementStrategy:1,TerminationDelay:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSpotFleet { return cfnRuntime.fromCfn(CcSpotFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -68,9 +103,17 @@ export class CcSpotFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSpotFleetProps) {
         this._spotFleetRequestConfigData.internalValue = config.spotFleetRequestConfigData;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

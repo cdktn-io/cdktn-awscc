@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies whether the Studio authenticates users using single sign-on (SSO) or IAM. Amazon EMR Studio currently only supports SSO authentication.
@@ -134,6 +135,14 @@ export class CcStudio extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_emr_studio", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EMR::Studio",l:[
+        {AuthMode:1,DefaultS3Location:1,Description:1,EncryptionKeyArn:1,EngineSecurityGroupId:1,IdcInstanceArn:1,IdcUserAssignment:1,IdpAuthUrl:1,IdpRelayStateParameterName:1,Name:1,ServiceRole:1,SubnetIds:"[s]",Tags:"(@1)",TrustedIdentityPropagationEnabled:"b",UserRole:1,VpcId:1,WorkspaceSecurityGroupId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudio { return cfnRuntime.fromCfn(CcStudio, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -160,6 +169,11 @@ export class CcStudio extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStudioProps) {
         this._authMode = config.authMode;
         this._defaultS3Location = config.defaultS3Location;
         this._description = config.description;
@@ -178,6 +192,9 @@ export class CcStudio extends cdktn.TerraformResource {
         this._vpcId = config.vpcId;
         this._workspaceSecurityGroupId = config.workspaceSecurityGroupId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

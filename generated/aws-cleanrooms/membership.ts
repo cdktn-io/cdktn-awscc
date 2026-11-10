@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMembershipProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_membership#collaboration_identifier CcMembership#collaboration_identifier}
@@ -66,6 +67,23 @@ export class CcMembership extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_membership", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::Membership",l:[
+        {CollaborationIdentifier:1,DefaultJobResultConfiguration:"@1",DefaultResultConfiguration:"@4",IsMetricsEnabled:"b",JobLogStatus:1,PaymentConfiguration:"@7",QueryLogStatus:1,Tags:"(@10)"},
+        {OutputConfiguration:"@2",RoleArn:1},
+        {S3:"@3"},
+        {Bucket:1,KeyPrefix:1},
+        {OutputConfiguration:"@5",RoleArn:1},
+        {S3:"@6"},
+        {Bucket:1,KeyPrefix:1,ResultFormat:1,SingleFileOutput:"b"},
+        {JobCompute:"@8",MachineLearning:"@9",QueryCompute:"@8"},
+        {IsResponsible:"b"},
+        {ModelInference:"@8",ModelTraining:"@8",SyntheticDataGeneration:"@8"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMembership { return cfnRuntime.fromCfn(CcMembership, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +110,11 @@ export class CcMembership extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMembershipProps) {
         this._collaborationIdentifier = config.collaborationIdentifier;
         this._defaultJobResultConfiguration.internalValue = config.defaultJobResultConfiguration;
         this._defaultResultConfiguration.internalValue = config.defaultResultConfiguration;
@@ -101,6 +124,9 @@ export class CcMembership extends cdktn.TerraformResource {
         this._queryLogStatus = config.queryLogStatus;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

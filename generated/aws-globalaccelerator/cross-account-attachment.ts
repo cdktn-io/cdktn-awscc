@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCrossAccountAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The Friendly identifier of the attachment.
@@ -54,6 +55,15 @@ export class CcCrossAccountAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_globalaccelerator_cross_account_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GlobalAccelerator::CrossAccountAttachment",l:[
+        {Name:1,Principals:"[s]",Resources:"[@1]",Tags:"[@2]"},
+        {Cidr:1,EndpointId:1,Region:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCrossAccountAttachment { return cfnRuntime.fromCfn(CcCrossAccountAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +90,19 @@ export class CcCrossAccountAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCrossAccountAttachmentProps) {
         this._name = config.name;
         this._principals = config.principals;
         this._resources.internalValue = config.resources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

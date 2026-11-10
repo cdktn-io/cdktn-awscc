@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The information for the launch template.
@@ -57,6 +58,47 @@ export class CcLaunchTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_launch_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LaunchTemplate",l:[
+        {LaunchTemplateData:"@1",LaunchTemplateName:1,TagSpecifications:"[@33]",VersionDescription:1},
+        {BlockDeviceMappings:"[@2]",CapacityReservationSpecification:"@4",CpuOptions:"@6",CreditSpecification:"@7",DisableApiStop:"b",DisableApiTermination:"b",EbsOptimized:"b",ElasticGpuSpecifications:"[@8]",ElasticInferenceAccelerators:"[@9]",EnclaveOptions:"@10",HibernationOptions:"@11",IamInstanceProfile:"@12",ImageId:1,InstanceInitiatedShutdownBehavior:1,InstanceMarketOptions:"@13",InstanceRequirements:"@15",InstanceType:1,KernelId:1,KeyName:1,LicenseSpecifications:"[@20]",MaintenanceOptions:"@21",MetadataOptions:"@22",Monitoring:"@10",NetworkInterfaces:"[@23]",NetworkPerformanceOptions:0,Placement:"@31",PrivateDnsNameOptions:"@32",RamDiskId:1,SecurityGroupIds:"[s]",SecurityGroups:"[s]",TagSpecifications:"[@33]",UserData:1},
+        {DeviceName:1,Ebs:"@3",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",EbsCardIndex:0,Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,Throughput:"n",VolumeInitializationRate:0,VolumeSize:"n",VolumeType:1},
+        {CapacityReservationPreference:1,CapacityReservationTarget:"@5"},
+        {CapacityReservationId:1,CapacityReservationResourceGroupArn:1},
+        {AmdSevSnp:1,CoreCount:"n",NestedVirtualization:0,ThreadsPerCore:"n"},
+        {CpuCredits:1},
+        {Type:1},
+        {Count:"n",Type:1},
+        {Enabled:"b"},
+        {Configured:"b"},
+        {Arn:1,Name:1},
+        {MarketType:1,SpotOptions:"@14"},
+        {BlockDurationMinutes:"n",InstanceInterruptionBehavior:1,MaxPrice:1,SpotInstanceType:1,ValidUntil:1},
+        {AcceleratorCount:"@16",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@16",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@16",BaselinePerformanceFactors:"@17",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@16",MemoryMiB:"@16",NetworkBandwidthGbps:"@16",NetworkInterfaceCount:"@16",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@16",VCpuCount:"@16"},
+        {Max:"n",Min:"n"},
+        {Cpu:"@18"},
+        {References:"[@19]"},
+        {InstanceFamily:1},
+        {LicenseConfigurationArn:1},
+        {AutoRecovery:1},
+        {HttpEndpoint:1,HttpProtocolIpv6:["s","http_protocol_ipv_6"],HttpPutResponseHopLimit:"n",HttpTokens:1,InstanceMetadataTags:1},
+        {AssociateCarrierIpAddress:"b",AssociatePublicIpAddress:"b",ConnectionTrackingSpecification:"@24",DeleteOnTermination:"b",Description:1,DeviceIndex:"n",EnaQueueCount:0,EnaSrdSpecification:"@25",Groups:"[s]",InterfaceType:1,Ipv4PrefixCount:["n","ipv_4_prefix_count"],Ipv4Prefixes:["[@27]","ipv_4_prefixes"],Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@28]","ipv_6_addresses"],Ipv6PrefixCount:["n","ipv_6_prefix_count"],Ipv6Prefixes:["[@29]","ipv_6_prefixes"],NetworkCardIndex:"n",NetworkInterfaceId:1,PrimaryIpv6:["b","primary_ipv_6"],PrivateIpAddress:1,PrivateIpAddresses:"[@30]",SecondaryPrivateIpAddressCount:"n",SubnetId:1},
+        {TcpEstablishedTimeout:"n",UdpStreamTimeout:"n",UdpTimeout:"n"},
+        {EnaSrdEnabled:"b",EnaSrdUdpSpecification:"@26"},
+        {EnaSrdUdpEnabled:"b"},
+        {Ipv4Prefix:["s","ipv_4_prefix"]},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {Ipv6Prefix:["s","ipv_6_prefix"]},
+        {Primary:"b",PrivateIpAddress:1},
+        {Affinity:1,AvailabilityZone:1,GroupId:1,GroupName:1,HostId:1,HostResourceGroupArn:1,PartitionNumber:"n",SpreadDomain:1,Tenancy:1},
+        {EnableResourceNameDnsAAAARecord:"b",EnableResourceNameDnsARecord:"b",HostnameType:1},
+        {ResourceType:1,Tags:"[@34]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchTemplate { return cfnRuntime.fromCfn(CcLaunchTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -83,11 +125,19 @@ export class CcLaunchTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchTemplateProps) {
         this._launchTemplateData.internalValue = config.launchTemplateData;
         this._launchTemplateName = config.launchTemplateName;
         this._tagSpecifications.internalValue = config.tagSpecifications;
         this._versionDescription = config.versionDescription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

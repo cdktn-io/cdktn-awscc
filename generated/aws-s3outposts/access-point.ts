@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessPointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the bucket you want to associate this AccessPoint with.
@@ -56,6 +57,14 @@ export class CcAccessPoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3outposts_access_point", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Outposts::AccessPoint",l:[
+        {Bucket:1,Name:1,Policy:"j",VpcConfiguration:"@1"},
+        {VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessPoint { return cfnRuntime.fromCfn(CcAccessPoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcAccessPoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessPointProps) {
         this._bucket = config.bucket;
         this._name = config.name;
         this._policy = config.policy;
         this._vpcConfiguration.internalValue = config.vpcConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

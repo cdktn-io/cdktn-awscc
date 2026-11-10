@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transfer_server#certificate CcServer#certificate}
@@ -106,6 +107,21 @@ export class CcServer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Server",l:[
+        {Certificate:1,CreateWithHostKey:"b",Domain:1,EndpointDetails:"@1",EndpointType:1,IdentityProviderDetails:"@2",IdentityProviderType:1,IpAddressType:1,LoggingRole:1,PostAuthenticationLoginBanner:1,PreAuthenticationLoginBanner:1,ProtocolDetails:"@3",Protocols:"[s]",S3StorageOptions:"@5",SecurityPolicyName:1,StructuredLogDestinations:"[s]",Tags:"[@6]",WorkflowDetails:"@7"},
+        {AddressAllocationIds:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcEndpointId:1,VpcId:1},
+        {DirectoryId:1,Function:1,InvocationRole:1,SftpAuthenticationMethods:1,Url:1},
+        {As2Transports:["[s]","as_2_transports"],PassiveIp:1,ProxyConfig:"@4",SetStatOption:1,TlsSessionResumptionMode:1},
+        {SftpMode:1},
+        {DirectoryListingOptimization:1},
+        {Key:1,Value:1},
+        {OnPartialUpload:"[@8]",OnUpload:"[@8]"},
+        {ExecutionRole:1,WorkflowId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServer { return cfnRuntime.fromCfn(CcServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -132,6 +148,11 @@ export class CcServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServerProps = {}) {
         this._certificate = config.certificate;
         this._createWithHostKey = config.createWithHostKey;
         this._domain = config.domain;
@@ -151,6 +172,9 @@ export class CcServer extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workflowDetails.internalValue = config.workflowDetails;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

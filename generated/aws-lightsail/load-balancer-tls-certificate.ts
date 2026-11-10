@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoadBalancerTlsCertificateProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of strings listing alternative domains and subdomains for your SSL/TLS certificate.
@@ -68,6 +69,13 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_load_balancer_tls_certificate", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::LoadBalancerTlsCertificate",l:[
+        {CertificateAlternativeNames:"(s)",CertificateDomainName:1,CertificateName:1,HttpsRedirectionEnabled:"b",IsAttached:"b",LoadBalancerName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoadBalancerTlsCertificate { return cfnRuntime.fromCfn(CcLoadBalancerTlsCertificate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoadBalancerTlsCertificateProps) {
         this._certificateAlternativeNames = config.certificateAlternativeNames;
         this._certificateDomainName = config.certificateDomainName;
         this._certificateName = config.certificateName;
@@ -101,6 +114,9 @@ export class CcLoadBalancerTlsCertificate extends cdktn.TerraformResource {
         this._isAttached = config.isAttached;
         this._loadBalancerName = config.loadBalancerName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the associated Domain.
@@ -68,6 +69,35 @@ export class CcUserProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_user_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::UserProfile",l:[
+        {DomainId:1,SingleSignOnUserIdentifier:1,SingleSignOnUserValue:1,Tags:"[@1]",UserProfileName:1,UserSettings:"@2"},
+        {Key:1,Value:1},
+        {AutoMountHomeEFS:1,CodeEditorAppSettings:"@3",CustomFileSystemConfigs:"[@8]",CustomPosixUserConfig:"@11",DefaultLandingUri:1,ExecutionRole:1,JupyterLabAppSettings:"@12",JupyterServerAppSettings:"@15",KernelGatewayAppSettings:"@16",RStudioServerProAppSettings:"@17",SecurityGroups:"[s]",SharingSettings:"@18",SpaceStorageSettings:"@19",StudioWebPortal:1,StudioWebPortalSettings:"@21"},
+        {AppLifecycleManagement:"@4",BuiltInLifecycleConfigArn:1,CustomImages:"[@6]",DefaultResourceSpec:"@7",LifecycleConfigArns:"[s]"},
+        {IdleSettings:"@5"},
+        {IdleTimeoutInMinutes:"n",LifecycleManagement:1,MaxIdleTimeoutInMinutes:"n",MinIdleTimeoutInMinutes:"n"},
+        {AppImageConfigName:1,ImageName:1,ImageVersionNumber:"n"},
+        {InstanceType:1,LifecycleConfigArn:1,SageMakerImageArn:1,SageMakerImageVersionArn:1,TrainingPlanArn:1},
+        {EFSFileSystemConfig:"@9",FSxLustreFileSystemConfig:["@9","fsx_lustre_file_system_config"],S3FileSystemConfig:"@10"},
+        {FileSystemId:1,FileSystemPath:1},
+        {MountPath:1,S3Uri:1},
+        {Gid:"n",Uid:"n"},
+        {AppLifecycleManagement:"@4",BuiltInLifecycleConfigArn:1,CodeRepositories:"[@13]",CustomImages:"[@6]",DefaultResourceSpec:"@7",EmrSettings:"@14",LifecycleConfigArns:"[s]"},
+        {RepositoryUrl:1},
+        {AssumableRoleArns:"[s]",ExecutionRoleArns:"[s]"},
+        {DefaultResourceSpec:"@7",LifecycleConfigArns:"[s]"},
+        {CustomImages:"[@6]",DefaultResourceSpec:"@7",LifecycleConfigArns:"[s]"},
+        {AccessStatus:1,UserGroup:1},
+        {NotebookOutputOption:1,S3KmsKeyId:1,S3OutputPath:1},
+        {DefaultEbsStorageSettings:"@20"},
+        {DefaultEbsVolumeSizeInGb:"n",MaximumEbsVolumeSizeInGb:"n"},
+        {HiddenAppTypes:"(s)",HiddenInstanceTypes:"(s)",HiddenMlTools:"(s)",HiddenSageMakerImageVersionAliases:"(@22)"},
+        {SageMakerImageName:1,VersionAliases:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserProfile { return cfnRuntime.fromCfn(CcUserProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +124,11 @@ export class CcUserProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserProfileProps) {
         this._domainId = config.domainId;
         this._singleSignOnUserIdentifier = config.singleSignOnUserIdentifier;
         this._singleSignOnUserValue = config.singleSignOnUserValue;
@@ -101,6 +136,9 @@ export class CcUserProfile extends cdktn.TerraformResource {
         this._userProfileName = config.userProfileName;
         this._userSettings.internalValue = config.userSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * List of templates and rules associated with this policy.
@@ -74,6 +75,17 @@ export class CcPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networksecuritymanager_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkSecurityManager::Policy",l:[
+        {AssociatedTemplateAndRuleList:"[@1]",FirewallType:1,PolicyConfiguration:"@2",PolicyDescription:1,PolicyName:1,Priority:"n",Tags:"(@4)"},
+        {RuleArn:1,TemplateArn:1},
+        {RemediationEnabled:"b",ResourcesCleanUp:"b",WafConfig:"@3"},
+        {ConflictResolution:1,ExistingCustomerWebACLResolution:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicy { return cfnRuntime.fromCfn(CcPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +112,11 @@ export class CcPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyProps) {
         this._associatedTemplateAndRuleList.internalValue = config.associatedTemplateAndRuleList;
         this._firewallType = config.firewallType;
         this._policyConfiguration.internalValue = config.policyConfiguration;
@@ -108,6 +125,9 @@ export class CcPolicy extends cdktn.TerraformResource {
         this._priority = config.priority;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

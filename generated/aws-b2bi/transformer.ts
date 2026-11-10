@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransformerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/b2bi_transformer#edi_type CcTransformer#edi_type}
@@ -80,6 +81,30 @@ export class CcTransformer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_b2bi_transformer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::B2BI::Transformer",l:[
+        {EdiType:"@1",FileFormat:1,InputConversion:"@3",Mapping:"@13",MappingTemplate:1,Name:1,OutputConversion:"@14",SampleDocument:1,SampleDocuments:"@15",Status:1,Tags:"[@17]"},
+        {X12Details:"@2"},
+        {TransactionSet:1,Version:1},
+        {AdvancedOptions:"@4",FormatOptions:"@12",FromFormat:1},
+        {X12:"@5"},
+        {SplitOptions:"@6",ValidationOptions:"@7"},
+        {SplitBy:1},
+        {ValidationRules:"[@8]"},
+        {CodeListValidationRule:"@9",ElementLengthValidationRule:"@10",ElementRequirementValidationRule:"@11"},
+        {CodesToAdd:"[s]",CodesToRemove:"[s]",ElementId:1},
+        {ElementId:1,MaxLength:"n",MinLength:"n"},
+        {ElementPosition:1,Requirement:1},
+        {X12:"@2"},
+        {Template:1,TemplateLanguage:1},
+        {AdvancedOptions:"@4",FormatOptions:"@12",ToFormat:1},
+        {BucketName:1,Keys:"[@16]"},
+        {Input:1,Output:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransformer { return cfnRuntime.fromCfn(CcTransformer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +131,11 @@ export class CcTransformer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransformerProps) {
         this._ediType.internalValue = config.ediType;
         this._fileFormat = config.fileFormat;
         this._inputConversion.internalValue = config.inputConversion;
@@ -118,6 +148,9 @@ export class CcTransformer extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

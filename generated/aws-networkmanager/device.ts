@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeviceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Web Services location of the device, if applicable.
@@ -92,6 +93,16 @@ export class CcDevice extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_device", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::Device",l:[
+        {AWSLocation:"@1",Description:1,GlobalNetworkId:1,Location:"@2",Model:1,SerialNumber:1,SiteId:1,Tags:"(@3)",Type:1,Vendor:1},
+        {SubnetArn:1,Zone:1},
+        {Address:1,Latitude:1,Longitude:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDevice { return cfnRuntime.fromCfn(CcDevice, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcDevice extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeviceProps) {
         this._awsLocation.internalValue = config.awsLocation;
         this._description = config.description;
         this._globalNetworkId = config.globalNetworkId;
@@ -129,6 +145,9 @@ export class CcDevice extends cdktn.TerraformResource {
         this._type = config.type;
         this._vendor = config.vendor;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNotebookInstanceLifecycleConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the lifecycle configuration.
@@ -56,6 +57,15 @@ export class CcNotebookInstanceLifecycleConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_notebook_instance_lifecycle_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::NotebookInstanceLifecycleConfig",l:[
+        {NotebookInstanceLifecycleConfigName:1,OnCreate:"[@1]",OnStart:"[@1]",Tags:"[@2]"},
+        {Content:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNotebookInstanceLifecycleConfig { return cfnRuntime.fromCfn(CcNotebookInstanceLifecycleConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcNotebookInstanceLifecycleConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNotebookInstanceLifecycleConfigProps = {}) {
         this._notebookInstanceLifecycleConfigName = config.notebookInstanceLifecycleConfigName;
         this._onCreate.internalValue = config.onCreate;
         this._onStart.internalValue = config.onStart;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

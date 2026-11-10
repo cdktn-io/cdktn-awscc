@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcArchiveProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/events_archive#archive_name CcArchive#archive_name}
@@ -56,6 +57,13 @@ export class CcArchive extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_archive", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::Archive",l:[
+        {ArchiveName:1,Description:1,EventPattern:"j",KmsKeyIdentifier:1,RetentionDays:"n",SourceArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcArchive { return cfnRuntime.fromCfn(CcArchive, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +90,11 @@ export class CcArchive extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcArchiveProps) {
         this._archiveName = config.archiveName;
         this._description = config.description;
         this._eventPattern = config.eventPattern;
@@ -89,6 +102,9 @@ export class CcArchive extends cdktn.TerraformResource {
         this._retentionDays = config.retentionDays;
         this._sourceArn = config.sourceArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

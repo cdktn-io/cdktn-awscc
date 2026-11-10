@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The filter expression defining criteria by which to group traces.
@@ -54,6 +55,15 @@ export class CcGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_xray_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::XRay::Group",l:[
+        {FilterExpression:1,GroupName:1,InsightsConfiguration:"@1",Tags:"[@2]"},
+        {InsightsEnabled:"b",NotificationsEnabled:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGroup { return cfnRuntime.fromCfn(CcGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +90,19 @@ export class CcGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGroupProps) {
         this._filterExpression = config.filterExpression;
         this._groupName = config.groupName;
         this._insightsConfiguration.internalValue = config.insightsConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

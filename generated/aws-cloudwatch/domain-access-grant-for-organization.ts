@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainAccessGrantForOrganizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the organization domain the grant belongs to.
@@ -62,6 +63,13 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_domain_access_grant_for_organization", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomainAccessGrantForOrganization { return cfnRuntime.fromCfn(CcDomainAccessGrantForOrganization, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainAccessGrantForOrganizationProps) {
         this._domainId = config.domainId;
         this._name = config.name;
         this._permission = config.permission;
         this._principal.internalValue = config.principal;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

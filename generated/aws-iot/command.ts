@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCommandProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier for the command.
@@ -116,6 +117,22 @@ export class CcCommand extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_command", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::Command",l:[
+        {CommandId:1,CreatedAt:1,Deprecated:"b",Description:1,DisplayName:1,LastUpdatedAt:1,MandatoryParameters:"[@1]",Namespace:1,Payload:"@6",PayloadTemplate:1,PendingDeletion:"b",Preprocessor:"@7",RoleArn:1,Tags:"[@9]"},
+        {DefaultValue:"@2",Description:1,Name:1,Type:1,Value:"@2",ValueConditions:"[@3]"},
+        {B:"b",BIN:1,D:"n",I:"n",L:1,S:1,UL:1},
+        {ComparisonOperator:1,Operand:"@4"},
+        {Number:1,NumberRange:"@5",Numbers:"[s]",String:1,Strings:"[s]"},
+        {Max:1,Min:1},
+        {Content:1,ContentType:1},
+        {AwsJsonSubstitution:"@8"},
+        {OutputFormat:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCommand { return cfnRuntime.fromCfn(CcCommand, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +159,11 @@ export class CcCommand extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCommandProps) {
         this._commandId = config.commandId;
         this._createdAt = config.createdAt;
         this._deprecated = config.deprecated;
@@ -157,6 +179,9 @@ export class CcCommand extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

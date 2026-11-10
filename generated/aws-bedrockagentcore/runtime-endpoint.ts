@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuntimeEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the parent Agent Runtime (required for creation)
@@ -62,6 +63,13 @@ export class CcRuntimeEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_runtime_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::RuntimeEndpoint",l:[
+        {AgentRuntimeId:1,AgentRuntimeVersion:1,Description:1,Name:1,Tags:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntimeEndpoint { return cfnRuntime.fromCfn(CcRuntimeEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcRuntimeEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuntimeEndpointProps) {
         this._agentRuntimeId = config.agentRuntimeId;
         this._agentRuntimeVersion = config.agentRuntimeVersion;
         this._description = config.description;
         this._name = config.name;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

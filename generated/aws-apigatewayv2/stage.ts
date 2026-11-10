@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStageProps extends cdktn.TerraformMetaArguments {
     /**
     * Settings for logging access in this stage.
@@ -98,6 +99,15 @@ export class CcStage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_stage", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::Stage",l:[
+        {AccessLogSettings:"@1",AccessPolicyId:0,ApiId:1,AutoDeploy:"b",ClientCertificateId:1,DefaultRouteSettings:"@2",DeploymentId:1,Description:1,RouteSettings:"j",StageName:1,StageVariables:"j",Tags:"j"},
+        {DestinationArn:1,Format:1},
+        {DataTraceEnabled:"b",DetailedMetricsEnabled:"b",LoggingLevel:1,ThrottlingBurstLimit:"n",ThrottlingRateLimit:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStage { return cfnRuntime.fromCfn(CcStage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +134,11 @@ export class CcStage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStageProps) {
         this._accessLogSettings.internalValue = config.accessLogSettings;
         this._apiId = config.apiId;
         this._autoDeploy = config.autoDeploy;
@@ -136,6 +151,9 @@ export class CcStage extends cdktn.TerraformResource {
         this._stageVariables = config.stageVariables;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

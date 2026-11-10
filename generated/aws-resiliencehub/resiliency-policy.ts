@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResiliencyPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Data Location Constraint of the Policy.
@@ -64,6 +65,13 @@ export class CcResiliencyPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resiliencehub_resiliency_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResilienceHub::ResiliencyPolicy",l:[
+        {DataLocationConstraint:1,Policy:"!map<object>",PolicyDescription:1,PolicyName:1,Tags:"<s>",Tier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResiliencyPolicy { return cfnRuntime.fromCfn(CcResiliencyPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +98,11 @@ export class CcResiliencyPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResiliencyPolicyProps) {
         this._dataLocationConstraint = config.dataLocationConstraint;
         this._policy.internalValue = config.policy;
         this._policyDescription = config.policyDescription;
@@ -97,6 +110,9 @@ export class CcResiliencyPolicy extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._tier = config.tier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * The name for the alarm. Specify the name of an existing alarm to update, and overwrite the previous configuration of the alarm.
@@ -98,6 +99,13 @@ export class CcAlarm extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_alarm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Alarm",l:[
+        {AlarmName:1,ComparisonOperator:1,ContactProtocols:"(s)",DatapointsToAlarm:"n",EvaluationPeriods:"n",MetricName:1,MonitoredResourceName:1,NotificationEnabled:"b",NotificationTriggers:"(s)",Threshold:"n",TreatMissingData:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlarm { return cfnRuntime.fromCfn(CcAlarm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +132,11 @@ export class CcAlarm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlarmProps) {
         this._alarmName = config.alarmName;
         this._comparisonOperator = config.comparisonOperator;
         this._contactProtocols = config.contactProtocols;
@@ -136,6 +149,9 @@ export class CcAlarm extends cdktn.TerraformResource {
         this._threshold = config.threshold;
         this._treatMissingData = config.treatMissingData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

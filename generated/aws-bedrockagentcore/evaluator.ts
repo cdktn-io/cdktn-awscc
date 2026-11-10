@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEvaluatorProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the evaluator.
@@ -68,6 +69,29 @@ export class CcEvaluator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_evaluator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Evaluator",l:[
+        {Description:1,EvaluatorConfig:"@1",EvaluatorName:1,KmsKeyArn:1,Level:1,Tags:"[@16]"},
+        {CodeBased:"@2",Derived:"@4",LlmAsAJudge:"@10"},
+        {LambdaConfig:"@3"},
+        {LambdaArn:1,LambdaTimeoutInSeconds:"n"},
+        {BaseEvaluatorId:1,ModelConfig:"@5"},
+        {BedrockEvaluatorModelConfig:"@6",ResponsesEvaluatorModelConfig:"@8"},
+        {AdditionalModelRequestFields:"j",InferenceConfig:"@7",ModelId:1},
+        {MaxTokens:"n",StopSequences:"[s]",Temperature:"n",TopP:"n"},
+        {MaxOutputTokens:"n",ModelId:1,Reasoning:"@9",Temperature:"n",TopP:"n"},
+        {Effort:1},
+        {Instructions:1,ModelConfig:"@5",RatingScale:"@11"},
+        {Categorical:"[@12]",MultiDimensional:"[@13]",Numerical:"[@15]"},
+        {Definition:1,Label:1},
+        {DimensionInstruction:1,DimensionName:1,DimensionRatingScale:"@14"},
+        {Categorical:"[@12]",Numerical:"[@15]"},
+        {Definition:1,Label:1,Value:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEvaluator { return cfnRuntime.fromCfn(CcEvaluator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +118,11 @@ export class CcEvaluator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEvaluatorProps) {
         this._description = config.description;
         this._evaluatorConfig.internalValue = config.evaluatorConfig;
         this._evaluatorName = config.evaluatorName;
@@ -101,6 +130,9 @@ export class CcEvaluator extends cdktn.TerraformResource {
         this._level = config.level;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

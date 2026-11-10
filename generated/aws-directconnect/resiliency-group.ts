@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResiliencyGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARNs of the connections that are members of the resiliency group. When specified, this is the complete, authoritative membership list: on update, connections not present are disassociated, and an explicit empty list removes all members. Omit the property to leave the existing membership unmanaged (unchanged on update). On create, an omitted or empty list means no connections are associated.
@@ -56,6 +57,13 @@ export class CcResiliencyGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_resiliency_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResiliencyGroup { return cfnRuntime.fromCfn(CcResiliencyGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcResiliencyGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResiliencyGroupProps) {
         this._connectionArns = config.connectionArns;
         this._intendedResiliencyModel = config.intendedResiliencyModel;
         this._resiliencyGroupName = config.resiliencyGroupName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVpcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of IDs of security groups that App Runner should use for access to AWS resources under the specified subnets. If not specified, App Runner uses the default security group of the Amazon VPC. The default security group allows all outbound traffic.
@@ -56,6 +57,14 @@ export class CcVpcConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apprunner_vpc_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppRunner::VpcConnector",l:[
+        {SecurityGroups:"(s)",Subnets:"(s)",Tags:"[@1]",VpcConnectorName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVpcConnector { return cfnRuntime.fromCfn(CcVpcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcVpcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVpcConnectorProps) {
         this._securityGroups = config.securityGroups;
         this._subnets = config.subnets;
         this._tags.internalValue = config.tags;
         this._vpcConnectorName = config.vpcConnectorName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

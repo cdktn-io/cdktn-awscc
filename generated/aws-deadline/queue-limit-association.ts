@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueLimitAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_queue_limit_association#farm_id CcQueueLimitAssociation#farm_id}
@@ -44,6 +45,13 @@ export class CcQueueLimitAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_queue_limit_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::QueueLimitAssociation",l:[
+        {FarmId:1,LimitId:1,QueueId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueueLimitAssociation { return cfnRuntime.fromCfn(CcQueueLimitAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +78,18 @@ export class CcQueueLimitAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueueLimitAssociationProps) {
         this._farmId = config.farmId;
         this._limitId = config.limitId;
         this._queueId = config.queueId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

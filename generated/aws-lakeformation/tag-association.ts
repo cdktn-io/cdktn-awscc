@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTagAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * List of Lake Formation Tags to associate with the Lake Formation Resource
@@ -44,6 +45,18 @@ export class CcTagAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lakeformation_tag_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LakeFormation::TagAssociation",l:[
+        {LFTags:"[@1]",Resource:"@2"},
+        {CatalogId:1,TagKey:1,TagValues:"[s]"},
+        {Catalog:"j",Database:"@3",Table:"@4",TableWithColumns:"@5"},
+        {CatalogId:1,Name:1},
+        {CatalogId:1,DatabaseName:1,Name:1,TableWildcard:"j"},
+        {CatalogId:1,ColumnNames:"[s]",DatabaseName:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTagAssociation { return cfnRuntime.fromCfn(CcTagAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +83,17 @@ export class CcTagAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTagAssociationProps) {
         this._lfTags.internalValue = config.lfTags;
         this._resource.internalValue = config.resource;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

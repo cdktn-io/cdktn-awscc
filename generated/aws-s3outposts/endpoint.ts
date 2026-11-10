@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of access for the on-premise network connectivity for the Outpost endpoint. To access endpoint from an on-premises network, you must specify the access type and provide the customer owned Ipv4 pool.
@@ -68,6 +69,14 @@ export class CcEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3outposts_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Outposts::Endpoint",l:[
+        {AccessType:1,CustomerOwnedIpv4Pool:["s","customer_owned_ipv_4_pool"],FailedReason:"@1",OutpostId:1,SecurityGroupId:1,SubnetId:1},
+        {ErrorCode:1,Message:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpoint { return cfnRuntime.fromCfn(CcEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointProps) {
         this._accessType = config.accessType;
         this._customerOwnedIpv4Pool = config.customerOwnedIpv4Pool;
         this._failedReason.internalValue = config.failedReason;
@@ -101,6 +115,9 @@ export class CcEndpoint extends cdktn.TerraformResource {
         this._securityGroupId = config.securityGroupId;
         this._subnetId = config.subnetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkerConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * A summary description of the worker configuration.
@@ -56,6 +57,14 @@ export class CcWorkerConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kafkaconnect_worker_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KafkaConnect::WorkerConfiguration",l:[
+        {Description:1,Name:1,PropertiesFileContent:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkerConfiguration { return cfnRuntime.fromCfn(CcWorkerConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcWorkerConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkerConfigurationProps) {
         this._description = config.description;
         this._name = config.name;
         this._propertiesFileContent = config.propertiesFileContent;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

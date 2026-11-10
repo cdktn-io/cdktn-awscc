@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * <p>The list of audiences defined in channel.</p>
@@ -80,6 +81,20 @@ export class CcChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediatailor_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::Channel",l:[
+        {Audiences:"[s]",ChannelName:1,FillerSlate:"@1",LogConfiguration:"@2",Outputs:"[@3]",PlaybackMode:1,Tags:"(@6)",Tier:1,TimeShiftConfiguration:"@7"},
+        {SourceLocationName:1,VodSourceName:1},
+        {LogTypes:"[s]"},
+        {DashPlaylistSettings:"@4",HlsPlaylistSettings:"@5",ManifestName:1,SourceGroup:1},
+        {ManifestWindowSeconds:"n",MinBufferTimeSeconds:"n",MinUpdatePeriodSeconds:"n",SuggestedPresentationDelaySeconds:"n"},
+        {AdMarkupType:"[s]",ManifestWindowSeconds:"n"},
+        {Key:1,Value:1},
+        {MaxTimeDelaySeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannel { return cfnRuntime.fromCfn(CcChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +121,11 @@ export class CcChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelProps) {
         this._audiences = config.audiences;
         this._channelName = config.channelName;
         this._fillerSlate.internalValue = config.fillerSlate;
@@ -116,6 +136,9 @@ export class CcChannel extends cdktn.TerraformResource {
         this._tier = config.tier;
         this._timeShiftConfiguration.internalValue = config.timeShiftConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

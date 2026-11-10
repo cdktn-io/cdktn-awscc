@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The application configuration. Cannot be used when IsService is true.
@@ -98,6 +99,19 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appintegrations_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppIntegrations::Application",l:[
+        {ApplicationConfig:"@1",ApplicationSourceConfig:"@3",ApplicationType:1,Description:1,IframeConfig:"@5",InitializationTimeout:"n",IsService:"b",Name:1,Namespace:1,Permissions:"[s]",Tags:"[@6]"},
+        {ContactHandling:"@2"},
+        {Scope:1},
+        {ExternalUrlConfig:"@4"},
+        {AccessUrl:1,ApprovedOrigins:"[s]"},
+        {Allow:"[s]",Sandbox:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +138,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._applicationConfig.internalValue = config.applicationConfig;
         this._applicationSourceConfig.internalValue = config.applicationSourceConfig;
         this._applicationType = config.applicationType;
@@ -136,6 +155,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._permissions = config.permissions;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

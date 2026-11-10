@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTapeProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the Tape Gateway that hosts the virtual tape.
@@ -80,6 +81,14 @@ export class CcTape extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_tape", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StorageGateway::Tape",l:[
+        {GatewayARN:1,KMSEncrypted:"b",KMSKey:1,PoolId:1,Tags:"(@1)",TapeBarcode:1,TapeSizeInBytes:"n",Worm:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTape { return cfnRuntime.fromCfn(CcTape, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcTape extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTapeProps) {
         this._gatewayArn = config.gatewayArn;
         this._kmsEncrypted = config.kmsEncrypted;
         this._kmsKey = config.kmsKey;
@@ -115,6 +129,9 @@ export class CcTape extends cdktn.TerraformResource {
         this._tapeSizeInBytes = config.tapeSizeInBytes;
         this._worm = config.worm;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

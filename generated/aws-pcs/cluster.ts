@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The name that identifies the cluster.
@@ -68,6 +69,21 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcs_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCS::Cluster",l:[
+        {Name:1,Networking:"@1",Scheduler:"@2",Size:1,SlurmConfiguration:"@3",Tags:"<s>"},
+        {NetworkType:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {Type:1,Version:1},
+        {Accounting:"@4",AuthKey:"@5",CgroupCustomSettings:"[@6]",JwtAuth:"@7",ScaleDownIdleTimeInSeconds:"n",SlurmCustomSettings:"[@6]",SlurmRest:"@8",SlurmdbdCustomSettings:"[@6]"},
+        {DefaultPurgeTimeInDays:"n",Mode:1},
+        {SecretArn:1,SecretVersion:1},
+        {ParameterName:1,ParameterValue:1},
+        {JwtKey:"@5"},
+        {Mode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +110,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._name = config.name;
         this._networking.internalValue = config.networking;
         this._scheduler.internalValue = config.scheduler;
@@ -101,6 +122,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._slurmConfiguration.internalValue = config.slurmConfiguration;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

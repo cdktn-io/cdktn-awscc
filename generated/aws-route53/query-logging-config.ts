@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueryLoggingConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the CloudWatch Logs log group in us-east-1 that Amazon Route 53 publishes query logs to.
@@ -44,6 +45,13 @@ export class CcQueryLoggingConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53_query_logging_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::QueryLoggingConfig",l:[
+        {CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],HostedZoneId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueryLoggingConfig { return cfnRuntime.fromCfn(CcQueryLoggingConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcQueryLoggingConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueryLoggingConfigProps) {
         this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn;
         this._hostedZoneId = config.hostedZoneId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

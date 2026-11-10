@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTapePoolProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the custom tape pool.
@@ -62,6 +63,14 @@ export class CcTapePool extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_tape_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StorageGateway::TapePool",l:[
+        {PoolName:1,RetentionLockTimeInDays:"n",RetentionLockType:1,StorageClass:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTapePool { return cfnRuntime.fromCfn(CcTapePool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcTapePool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTapePoolProps) {
         this._poolName = config.poolName;
         this._retentionLockTimeInDays = config.retentionLockTimeInDays;
         this._retentionLockType = config.retentionLockType;
         this._storageClass = config.storageClass;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

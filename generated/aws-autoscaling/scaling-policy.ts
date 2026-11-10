@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScalingPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies how the scaling adjustment is interpreted. The valid values are ChangeInCapacity, ExactCapacity, and PercentChangeInCapacity.
@@ -98,6 +99,26 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_scaling_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::ScalingPolicy",l:[
+        {AdjustmentType:1,AutoScalingGroupName:1,Cooldown:1,EstimatedInstanceWarmup:"n",MetricAggregationType:1,MinAdjustmentMagnitude:"n",PolicyType:1,PredictiveScalingConfiguration:"@1",ScalingAdjustment:"n",StepAdjustments:"(@9)",TargetTrackingConfiguration:"@10"},
+        {MaxCapacityBreachBehavior:1,MaxCapacityBuffer:"n",MetricSpecifications:"(@2)",Mode:1,SchedulingBufferTime:"n"},
+        {CustomizedCapacityMetricSpecification:"@3",CustomizedLoadMetricSpecification:"@3",CustomizedScalingMetricSpecification:"@3",PredefinedLoadMetricSpecification:"@8",PredefinedMetricPairSpecification:"@8",PredefinedScalingMetricSpecification:"@8",TargetValue:"n"},
+        {MetricDataQueries:"(@4)"},
+        {Expression:1,Id:1,Label:1,MetricStat:"@5",ReturnData:"b"},
+        {Metric:"@6",Stat:1,Unit:1},
+        {Dimensions:"(@7)",MetricName:1,Namespace:1},
+        {Name:1,Value:1},
+        {PredefinedMetricType:1,ResourceLabel:1},
+        {MetricIntervalLowerBound:"n",MetricIntervalUpperBound:"n",ScalingAdjustment:"n"},
+        {CustomizedMetricSpecification:"@11",DisableScaleIn:"b",PredefinedMetricSpecification:"@8",TargetValue:"n"},
+        {Dimensions:"(@7)",MetricName:1,Metrics:"(@12)",Namespace:1,Period:"n",Statistic:1,Unit:1},
+        {Expression:1,Id:1,Label:1,MetricStat:"@13",Period:"n",ReturnData:"b"},
+        {Metric:"@6",Period:"n",Stat:1,Unit:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScalingPolicy { return cfnRuntime.fromCfn(CcScalingPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +145,11 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScalingPolicyProps) {
         this._adjustmentType = config.adjustmentType;
         this._autoScalingGroupName = config.autoScalingGroupName;
         this._cooldown = config.cooldown;
@@ -136,6 +162,9 @@ export class CcScalingPolicy extends cdktn.TerraformResource {
         this._stepAdjustments.internalValue = config.stepAdjustments;
         this._targetTrackingConfiguration.internalValue = config.targetTrackingConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

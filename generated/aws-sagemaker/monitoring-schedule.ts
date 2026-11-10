@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMonitoringScheduleProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the endpoint used to run the monitoring job.
@@ -74,6 +75,35 @@ export class CcMonitoringSchedule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_monitoring_schedule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::MonitoringSchedule",l:[
+        {EndpointName:1,FailureReason:1,LastMonitoringExecutionSummary:"@1",MonitoringScheduleConfig:"@2",MonitoringScheduleName:1,MonitoringScheduleStatus:1,Tags:"[@22]"},
+        {CreationTime:1,EndpointName:1,FailureReason:1,LastModifiedTime:1,MonitoringExecutionStatus:1,MonitoringScheduleName:1,ProcessingJobArn:1,ScheduledTime:1},
+        {MonitoringJobDefinition:"@3",MonitoringJobDefinitionName:1,MonitoringType:1,ScheduleConfig:"@21"},
+        {BaselineConfig:"@4",Environment:"<s>",MonitoringAppSpecification:"@6",MonitoringInputs:"[@7]",MonitoringOutputConfig:"@13",MonitoringResources:"@16",NetworkConfig:"@18",RoleArn:1,StoppingCondition:"@20"},
+        {ConstraintsResource:"@5",StatisticsResource:"@5"},
+        {S3Uri:1},
+        {ContainerArguments:"[s]",ContainerEntrypoint:"[s]",ImageUri:1,PostAnalyticsProcessorSourceUri:1,RecordPreprocessorSourceUri:1},
+        {BatchTransformInput:"@8",EndpointInput:"@12"},
+        {DataCapturedDestinationS3Uri:1,DatasetFormat:"@9",ExcludeFeaturesAttribute:1,LocalPath:1,S3DataDistributionType:1,S3InputMode:1},
+        {Csv:"@10",Json:"@11",Parquet:"b"},
+        {Header:"b"},
+        {Line:"b"},
+        {EndpointName:1,ExcludeFeaturesAttribute:1,LocalPath:1,S3DataDistributionType:1,S3InputMode:1},
+        {KmsKeyId:1,MonitoringOutputs:"[@14]"},
+        {S3Output:"@15"},
+        {LocalPath:1,S3UploadMode:1,S3Uri:1},
+        {ClusterConfig:"@17"},
+        {InstanceCount:"n",InstanceType:1,VolumeKmsKeyId:1,VolumeSizeInGB:"n"},
+        {EnableInterContainerTrafficEncryption:"b",EnableNetworkIsolation:"b",VpcConfig:"@19"},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"},
+        {MaxRuntimeInSeconds:"n"},
+        {DataAnalysisEndTime:1,DataAnalysisStartTime:1,ScheduleExpression:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMonitoringSchedule { return cfnRuntime.fromCfn(CcMonitoringSchedule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +130,11 @@ export class CcMonitoringSchedule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMonitoringScheduleProps) {
         this._endpointName = config.endpointName;
         this._failureReason = config.failureReason;
         this._lastMonitoringExecutionSummary.internalValue = config.lastMonitoringExecutionSummary;
@@ -108,6 +143,9 @@ export class CcMonitoringSchedule extends cdktn.TerraformResource {
         this._monitoringScheduleStatus = config.monitoringScheduleStatus;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

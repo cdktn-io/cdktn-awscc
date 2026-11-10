@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the author publishing the app.
@@ -98,6 +99,13 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_serverlessrepo_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServerlessRepo::Application",l:[
+        {Author:1,Description:1,HomePageUrl:1,Labels:"[s]",LicenseBody:1,Name:1,ReadmeBody:1,SemanticVersion:1,SourceCodeUrl:1,SpdxLicenseId:1,TemplateBody:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +132,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._author = config.author;
         this._description = config.description;
         this._homePageUrl = config.homePageUrl;
@@ -136,6 +149,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._spdxLicenseId = config.spdxLicenseId;
         this._templateBody = config.templateBody;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

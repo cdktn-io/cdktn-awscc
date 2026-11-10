@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceProps extends cdktn.TerraformMetaArguments {
     /**
     * These enums represent valid account access types. Specifically these enums determine whether the workspace can access AWS resources in the AWS account only, or whether it can also access resources in other accounts in the same organization. If the value CURRENT_ACCOUNT is used, a workspace role ARN must be provided. If the value is ORGANIZATION, a list of organizational units must be provided.
@@ -140,6 +141,20 @@ export class CcWorkspace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_grafana_workspace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Grafana::Workspace",l:[
+        {AccountAccessType:1,AuthenticationProviders:"(s)",ClientToken:1,DataSources:"[s]",Description:1,GrafanaVersion:1,Name:1,NetworkAccessControl:"@1",NotificationDestinations:"[s]",OrganizationRoleName:1,OrganizationalUnits:"[s]",PermissionType:1,PluginAdminEnabled:"b",RoleArn:1,SamlConfiguration:"@2",StackSetName:1,Tags:"[@6]",VpcConfiguration:"@7"},
+        {PrefixListIds:"(s)",VpceIds:"(s)"},
+        {AllowedOrganizations:"[s]",AssertionAttributes:"@3",IdpMetadata:"@4",LoginValidityDuration:"n",RoleValues:"@5"},
+        {Email:1,Groups:1,Login:1,Name:1,Org:1,Role:1},
+        {Url:1,Xml:1},
+        {Admin:"[s]",Editor:"[s]"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"(s)",SubnetIds:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspace { return cfnRuntime.fromCfn(CcWorkspace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -166,6 +181,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceProps) {
         this._accountAccessType = config.accountAccessType;
         this._authenticationProviders = config.authenticationProviders;
         this._clientToken = config.clientToken;
@@ -185,6 +205,9 @@ export class CcWorkspace extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfiguration.internalValue = config.vpcConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

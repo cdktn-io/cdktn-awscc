@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/inspector_resource_group#resource_group_tags CcResourceGroup#resource_group_tags}
@@ -36,6 +37,14 @@ export class CcResourceGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_inspector_resource_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Inspector::ResourceGroup",l:[
+        {ResourceGroupTags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceGroup { return cfnRuntime.fromCfn(CcResourceGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -62,8 +71,16 @@ export class CcResourceGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceGroupProps) {
         this._resourceGroupTags.internalValue = config.resourceGroupTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

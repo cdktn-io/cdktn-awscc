@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResponseHeadersPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * A response headers policy configuration.
@@ -38,6 +39,28 @@ export class CcResponseHeadersPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_response_headers_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::ResponseHeadersPolicy",l:[
+        {ResponseHeadersPolicyConfig:"@1"},
+        {Comment:1,CorsConfig:"@2",CustomHeadersConfig:"@4",Name:1,RemoveHeadersConfig:"@6",SecurityHeadersConfig:"@8",ServerTimingHeadersConfig:"@15"},
+        {AccessControlAllowCredentials:"b",AccessControlAllowHeaders:"@3",AccessControlAllowMethods:"@3",AccessControlAllowOrigins:"@3",AccessControlExposeHeaders:"@3",AccessControlMaxAgeSec:"n",OriginOverride:"b"},
+        {Items:"[s]"},
+        {Items:"[@5]"},
+        {Header:1,Override:"b",Value:1},
+        {Items:"(@7)"},
+        {Header:1},
+        {ContentSecurityPolicy:"@9",ContentTypeOptions:"@10",FrameOptions:"@11",ReferrerPolicy:"@12",StrictTransportSecurity:"@13",XSSProtection:"@14"},
+        {ContentSecurityPolicy:1,Override:"b"},
+        {Override:"b"},
+        {FrameOption:1,Override:"b"},
+        {Override:"b",ReferrerPolicy:1},
+        {AccessControlMaxAgeSec:"n",IncludeSubdomains:"b",Override:"b",Preload:"b"},
+        {ModeBlock:"b",Override:"b",Protection:"b",ReportUri:1},
+        {Enabled:"b",SamplingRate:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResponseHeadersPolicy { return cfnRuntime.fromCfn(CcResponseHeadersPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +87,16 @@ export class CcResponseHeadersPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResponseHeadersPolicyProps) {
         this._responseHeadersPolicyConfig.internalValue = config.responseHeadersPolicyConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

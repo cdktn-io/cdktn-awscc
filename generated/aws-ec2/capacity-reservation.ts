@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityReservationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_capacity_reservation#availability_zone CcCapacityReservation#availability_zone}
@@ -92,6 +93,15 @@ export class CcCapacityReservation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_capacity_reservation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::CapacityReservation",l:[
+        {AvailabilityZone:1,AvailabilityZoneId:1,EbsOptimized:"b",EndDate:1,EndDateType:1,EphemeralStorage:"b",InstanceCount:"n",InstanceMatchCriteria:1,InstancePlatform:1,InstanceType:1,OutPostArn:1,PlacementGroupArn:1,TagSpecifications:"[@1]",Tenancy:1,UnusedReservationBillingOwnerId:1},
+        {ResourceType:1,Tags:"[@2]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityReservation { return cfnRuntime.fromCfn(CcCapacityReservation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +128,11 @@ export class CcCapacityReservation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityReservationProps) {
         this._availabilityZone = config.availabilityZone;
         this._availabilityZoneId = config.availabilityZoneId;
         this._ebsOptimized = config.ebsOptimized;
@@ -134,6 +149,9 @@ export class CcCapacityReservation extends cdktn.TerraformResource {
         this._tenancy = config.tenancy;
         this._unusedReservationBillingOwnerId = config.unusedReservationBillingOwnerId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

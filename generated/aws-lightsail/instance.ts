@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of objects representing the add-ons to enable for the new instance.
@@ -104,6 +105,23 @@ export class CcInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Instance",l:[
+        {AddOns:"[@1]",AvailabilityZone:1,BlueprintId:1,BundleId:1,Hardware:"@3",InstanceName:1,KeyPairName:1,Location:"@5",Networking:"@6",State:"@9",Tags:"(@10)",UserData:1},
+        {AddOnType:1,AutoSnapshotAddOnRequest:"@2",Status:1},
+        {SnapshotTimeOfDay:1},
+        {CpuCount:0,Disks:"(@4)",RamSizeInGb:0},
+        {AttachedTo:1,AttachmentState:1,DiskName:1,IOPS:"n",IsSystemDisk:"b",Path:1,SizeInGb:1},
+        {AvailabilityZone:0,RegionName:0},
+        {MonthlyTransfer:"@7",Ports:"(@8)"},
+        {GbPerMonthAllocated:0},
+        {AccessDirection:1,AccessFrom:1,AccessType:1,CidrListAliases:"[s]",Cidrs:"[s]",CommonName:1,FromPort:"n",Ipv6Cidrs:["[s]","ipv_6_cidrs"],Protocol:1,ToPort:"n"},
+        {Code:0,Name:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstance { return cfnRuntime.fromCfn(CcInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +148,11 @@ export class CcInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceProps) {
         this._addOns.internalValue = config.addOns;
         this._availabilityZone = config.availabilityZone;
         this._blueprintId = config.blueprintId;
@@ -143,6 +166,9 @@ export class CcInstance extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._userData = config.userData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

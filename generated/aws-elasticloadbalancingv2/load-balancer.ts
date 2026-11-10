@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoadBalancerProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to enable stabilization when creating or updating an LCU reservation. This ensures that the final stack status reflects the status of the LCU reservation. The default is ``false``.
@@ -133,6 +134,16 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_load_balancer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::LoadBalancer",l:[
+        {EnableCapacityReservationProvisionStabilize:"b",EnablePrefixForIpv6SourceNat:["s","enable_prefix_for_ipv_6_source_nat"],EnforceSecurityGroupInboundRulesOnPrivateLinkTraffic:1,IpAddressType:1,Ipv4IpamPoolId:["s","ipv_4_ipam_pool_id"],LoadBalancerAttributes:"(@1)",MinimumLoadBalancerCapacity:"@2",Name:1,Scheme:1,SecurityGroups:"(s)",SubnetMappings:"(@3)",Subnets:"(s)",Tags:"[@1]",Type:1},
+        {Key:1,Value:1},
+        {CapacityUnits:"n"},
+        {AllocationId:1,IPv6Address:["s","i_pv_6_address"],PrivateIPv4Address:["s","private_i_pv_4_address"],SourceNatIpv6Prefix:["s","source_nat_ipv_6_prefix"],SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoadBalancer { return cfnRuntime.fromCfn(CcLoadBalancer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -159,6 +170,11 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoadBalancerProps = {}) {
         this._enableCapacityReservationProvisionStabilize = config.enableCapacityReservationProvisionStabilize;
         this._enablePrefixForIpv6SourceNat = config.enablePrefixForIpv6SourceNat;
         this._enforceSecurityGroupInboundRulesOnPrivateLinkTraffic = config.enforceSecurityGroupInboundRulesOnPrivateLinkTraffic;
@@ -174,6 +190,9 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

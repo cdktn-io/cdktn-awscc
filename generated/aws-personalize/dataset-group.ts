@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatasetGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The domain of a Domain dataset group.
@@ -62,6 +63,14 @@ export class CcDatasetGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_personalize_dataset_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Personalize::DatasetGroup",l:[
+        {Domain:1,KmsKeyArn:1,Name:1,RoleArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatasetGroup { return cfnRuntime.fromCfn(CcDatasetGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcDatasetGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatasetGroupProps) {
         this._domain = config.domain;
         this._kmsKeyArn = config.kmsKeyArn;
         this._name = config.name;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

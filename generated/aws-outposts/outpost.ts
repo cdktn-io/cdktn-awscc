@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOutpostProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/outposts_outpost#availability_zone CcOutpost#availability_zone}
@@ -60,6 +61,14 @@ export class CcOutpost extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_outposts_outpost", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Outposts::Outpost",l:[
+        {AvailabilityZone:1,AvailabilityZoneId:1,Description:1,Name:1,SiteId:1,SupportedHardwareType:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOutpost { return cfnRuntime.fromCfn(CcOutpost, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +95,11 @@ export class CcOutpost extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOutpostProps) {
         this._availabilityZone = config.availabilityZone;
         this._availabilityZoneId = config.availabilityZoneId;
         this._description = config.description;
@@ -94,6 +108,9 @@ export class CcOutpost extends cdktn.TerraformResource {
         this._supportedHardwareType = config.supportedHardwareType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

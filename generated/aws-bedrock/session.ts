@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSessionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the KMS key to use to encrypt the session data.
@@ -50,6 +51,14 @@ export class CcSession extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_session", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::Session",l:[
+        {EncryptionKeyArn:1,SessionMetadata:"<s>",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSession { return cfnRuntime.fromCfn(CcSession, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcSession extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSessionProps = {}) {
         this._encryptionKeyArn = config.encryptionKeyArn;
         this._sessionMetadata = config.sessionMetadata;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

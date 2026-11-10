@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfilePermissionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/signer_profile_permission#action CcProfilePermission#action}
@@ -52,6 +53,13 @@ export class CcProfilePermission extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_signer_profile_permission", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Signer::ProfilePermission",l:[
+        {Action:1,Principal:1,ProfileName:1,ProfileVersion:1,StatementId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfilePermission { return cfnRuntime.fromCfn(CcProfilePermission, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +86,20 @@ export class CcProfilePermission extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProfilePermissionProps) {
         this._action = config.action;
         this._principal = config.principal;
         this._profileName = config.profileName;
         this._profileVersion = config.profileVersion;
         this._statementId = config.statementId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

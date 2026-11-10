@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchTemplateConstraintProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
@@ -62,6 +63,13 @@ export class CcLaunchTemplateConstraint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_launch_template_constraint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::LaunchTemplateConstraint",l:[
+        {AcceptLanguage:1,Description:1,PortfolioId:1,ProductId:1,Rules:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchTemplateConstraint { return cfnRuntime.fromCfn(CcLaunchTemplateConstraint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcLaunchTemplateConstraint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchTemplateConstraintProps) {
         this._acceptLanguage = config.acceptLanguage;
         this._description = config.description;
         this._portfolioId = config.portfolioId;
         this._productId = config.productId;
         this._rules = config.rules;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

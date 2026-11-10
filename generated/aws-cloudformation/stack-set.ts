@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStackSetProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Number (ARN) of the IAM role to use to create this stack set. Specify an IAM role only if you are using customized administrator roles to control which users or groups can manage specific stack sets within the same administrator account.
@@ -122,6 +123,20 @@ export class CcStackSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_stack_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::StackSet",l:[
+        {AdministrationRoleARN:1,AutoDeployment:"@1",CallAs:1,Capabilities:"(s)",Description:1,ExecutionRoleName:1,ManagedExecution:"@2",OperationPreferences:"@3",Parameters:"(@4)",PermissionModel:1,StackInstancesGroup:"(@5)",StackSetName:1,Tags:"(@7)",TemplateBody:1,TemplateURL:1},
+        {DependsOn:"(s)",Enabled:"b",RetainStacksOnAccountRemoval:"b"},
+        {Active:"b"},
+        {ConcurrencyMode:1,FailureToleranceCount:"n",FailureTolerancePercentage:"n",MaxConcurrentCount:"n",MaxConcurrentPercentage:"n",RegionConcurrencyType:1,RegionOrder:"[s]"},
+        {ParameterKey:1,ParameterValue:1},
+        {DeploymentTargets:"@6",ParameterOverrides:"(@4)",Regions:"(s)"},
+        {AccountFilterType:1,Accounts:"(s)",AccountsUrl:1,OrganizationalUnitIds:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStackSet { return cfnRuntime.fromCfn(CcStackSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +163,11 @@ export class CcStackSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStackSetProps) {
         this._administrationRoleArn = config.administrationRoleArn;
         this._autoDeployment.internalValue = config.autoDeployment;
         this._callAs = config.callAs;
@@ -164,6 +184,9 @@ export class CcStackSet extends cdktn.TerraformResource {
         this._templateBody = config.templateBody;
         this._templateUrl = config.templateUrl;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

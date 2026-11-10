@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_group#description CcUserPoolGroup#description}
@@ -52,6 +53,13 @@ export class CcUserPoolGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolGroup",l:[
+        {Description:1,GroupName:1,Precedence:"n",RoleArn:1,UserPoolId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolGroup { return cfnRuntime.fromCfn(CcUserPoolGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +86,20 @@ export class CcUserPoolGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolGroupProps) {
         this._description = config.description;
         this._groupName = config.groupName;
         this._precedence = config.precedence;
         this._roleArn = config.roleArn;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_rule#action CcRule#action}
@@ -60,6 +61,24 @@ export class CcRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::Rule",l:[
+        {Action:"@1",ListenerIdentifier:1,Match:"@5",Name:1,Priority:"n",ServiceIdentifier:1,Tags:"(@11)"},
+        {FixedResponse:"@2",Forward:"@3"},
+        {StatusCode:"n"},
+        {TargetGroups:"[@4]"},
+        {TargetGroupIdentifier:1,Weight:"n"},
+        {HttpMatch:"@6"},
+        {HeaderMatches:"[@7]",Method:1,PathMatch:"@9"},
+        {CaseSensitive:"b",Match:"@8",Name:1},
+        {Contains:1,Exact:1,Prefix:1},
+        {CaseSensitive:"b",Match:"@10"},
+        {Exact:1,Prefix:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRule { return cfnRuntime.fromCfn(CcRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +105,11 @@ export class CcRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuleProps) {
         this._action.internalValue = config.action;
         this._listenerIdentifier = config.listenerIdentifier;
         this._match.internalValue = config.match;
@@ -94,6 +118,9 @@ export class CcRule extends cdktn.TerraformResource {
         this._serviceIdentifier = config.serviceIdentifier;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

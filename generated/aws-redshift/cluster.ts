@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Major version upgrades can be applied during the maintenance window to the Amazon Redshift engine that is running on the cluster. Default value is True
@@ -353,6 +354,16 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::Cluster",l:[
+        {AllowVersionUpgrade:"b",AquaConfigurationStatus:1,AutomatedSnapshotRetentionPeriod:"n",AvailabilityZone:1,AvailabilityZoneRelocation:"b",AvailabilityZoneRelocationStatus:1,Classic:"b",ClusterIdentifier:1,ClusterParameterGroupName:1,ClusterSecurityGroups:"[s]",ClusterSubnetGroupName:1,ClusterType:1,ClusterVersion:1,DBName:1,DeferMaintenance:"b",DeferMaintenanceDuration:"n",DeferMaintenanceEndTime:1,DeferMaintenanceStartTime:1,DestinationRegion:1,ElasticIp:1,Encrypted:"b",Endpoint:"@1",EnhancedVpcRouting:"b",HsmClientCertificateIdentifier:1,HsmConfigurationIdentifier:1,IamRoles:"[s]",KmsKeyId:1,LoggingProperties:"@2",MaintenanceTrackName:1,ManageMasterPassword:"b",ManualSnapshotRetentionPeriod:"n",MasterPasswordSecretKmsKeyId:1,MasterUserPassword:1,MasterUsername:1,MultiAZ:"b",NamespaceResourcePolicy:"j",NodeType:1,NumberOfNodes:"n",OwnerAccount:1,Port:"n",PreferredMaintenanceWindow:1,PubliclyAccessible:"b",ResourceAction:1,RevisionTarget:1,RotateEncryptionKey:"b",SnapshotClusterIdentifier:1,SnapshotCopyGrantName:1,SnapshotCopyManual:"b",SnapshotCopyRetentionPeriod:"n",SnapshotIdentifier:1,Tags:"[@3]",VpcSecurityGroupIds:"[s]"},
+        {Address:0,Port:0},
+        {BucketName:1,LogDestinationType:1,LogExports:"[s]",S3KeyPrefix:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -379,6 +390,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._allowVersionUpgrade = config.allowVersionUpgrade;
         this._aquaConfigurationStatus = config.aquaConfigurationStatus;
         this._automatedSnapshotRetentionPeriod = config.automatedSnapshotRetentionPeriod;
@@ -432,6 +448,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

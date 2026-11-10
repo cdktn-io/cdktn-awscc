@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatasetIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the IAM role that the service assumes to forward telemetry to the customer's CloudWatch dataset. The role must live in the caller's account.
@@ -44,6 +45,14 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_dataset_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::DatasetIntegration",l:[
+        {RoleArn:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatasetIntegration { return cfnRuntime.fromCfn(CcDatasetIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +79,17 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatasetIntegrationProps) {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

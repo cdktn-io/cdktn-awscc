@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the channel. The name's uniqueness is scoped per AWS account and region.
@@ -80,6 +81,26 @@ export class CcChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesis_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kinesis::Channel",l:[
+        {ChannelName:1,EncryptionConfiguration:"@1",LoggingConfiguration:"@2",S3DestinationConfiguration:"@4",S3TablesDestinationConfiguration:"@7",ServiceExecutionRoleARN:1,StreamConfigurationList:"[@11]",Tags:"[@13]"},
+        {EncryptionType:1,KeyId:1},
+        {CloudWatchLogs:["@3","cloudwatch_logs"]},
+        {Enabled:"b",LogGroupName:1,LogStreamName:1},
+        {DataFreshnessInSeconds:"n",DeadLetterQueueS3Configuration:"@5",StorageConfiguration:"@6"},
+        {BucketARN:1,ErrorOutputPrefix:1,ExpectedBucketOwner:1},
+        {BucketARN:1,CompressionType:1,ExpectedBucketOwner:1,OutputKeyTemplate:1,StorageClass:1},
+        {DataFreshnessInSeconds:"n",DeadLetterQueueS3Configuration:"@5",S3TablesConfigurationList:"[@8]"},
+        {CompressionType:1,Namespace:1,PartitionSpec:"@9",TableBucketARN:1,TableName:1},
+        {PartitionFields:"[@10]"},
+        {SourceName:1,Transform:1},
+        {RecordConfiguration:"@12",StreamARN:1},
+        {GSRSchemaARN:1,RecordFormatType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannel { return cfnRuntime.fromCfn(CcChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +127,11 @@ export class CcChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelProps) {
         this._channelName = config.channelName;
         this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
         this._loggingConfiguration.internalValue = config.loggingConfiguration;
@@ -115,6 +141,9 @@ export class CcChannel extends cdktn.TerraformResource {
         this._streamConfigurationList.internalValue = config.streamConfigurationList;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

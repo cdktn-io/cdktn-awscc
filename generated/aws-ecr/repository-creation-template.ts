@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRepositoryCreationTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of enumerable Strings representing the repository creation scenarios that this template will apply towards. The supported scenarios are PULL_THROUGH_CACHE, REPLICATION, and CREATE_ON_PUSH
@@ -92,6 +93,16 @@ export class CcRepositoryCreationTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_repository_creation_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::RepositoryCreationTemplate",l:[
+        {AppliedFor:"(s)",CustomRoleArn:1,Description:1,EncryptionConfiguration:"@1",ImageTagMutability:1,ImageTagMutabilityExclusionFilters:"[@2]",LifecyclePolicy:1,Prefix:1,RepositoryPolicy:1,ResourceTags:"(@3)"},
+        {EncryptionType:1,KmsKey:1},
+        {ImageTagMutabilityExclusionFilterType:1,ImageTagMutabilityExclusionFilterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRepositoryCreationTemplate { return cfnRuntime.fromCfn(CcRepositoryCreationTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcRepositoryCreationTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRepositoryCreationTemplateProps) {
         this._appliedFor = config.appliedFor;
         this._customRoleArn = config.customRoleArn;
         this._description = config.description;
@@ -129,6 +145,9 @@ export class CcRepositoryCreationTemplate extends cdktn.TerraformResource {
         this._repositoryPolicy = config.repositoryPolicy;
         this._resourceTags.internalValue = config.resourceTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

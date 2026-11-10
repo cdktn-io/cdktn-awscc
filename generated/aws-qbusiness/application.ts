@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/qbusiness_application#attachments_configuration CcApplication#attachments_configuration}
@@ -88,6 +89,20 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::Application",l:[
+        {AttachmentsConfiguration:"@1",AutoSubscriptionConfiguration:"@2",ClientIdsForOIDC:"[s]",Description:1,DisplayName:1,EncryptionConfiguration:"@3",IamIdentityProviderArn:1,IdentityCenterInstanceArn:1,IdentityType:1,PersonalizationConfiguration:"@4",QAppsConfiguration:"@5",QuickSightConfiguration:"@6",RoleArn:1,Tags:"[@7]"},
+        {AttachmentsControlMode:1},
+        {AutoSubscribe:1,DefaultSubscriptionType:1},
+        {KmsKeyId:1},
+        {PersonalizationControlMode:1},
+        {QAppsControlMode:1},
+        {ClientNamespace:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +129,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._attachmentsConfiguration.internalValue = config.attachmentsConfiguration;
         this._autoSubscriptionConfiguration.internalValue = config.autoSubscriptionConfiguration;
         this._clientIdsForOidc = config.clientIdsForOidc;
@@ -129,6 +149,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

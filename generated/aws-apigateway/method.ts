@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMethodProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_method#api_key_required CcMethod#api_key_required}
@@ -89,6 +90,16 @@ export class CcMethod extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_method", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::Method",l:[
+        {ApiKeyRequired:"b",AuthorizationScopes:"[s]",AuthorizationType:1,AuthorizerId:1,HttpMethod:1,Integration:"@1",MethodResponses:"[@3]",OperationName:1,RequestModels:"<s>",RequestParameters:"<b>",RequestValidatorId:1,ResourceId:1,RestApiId:1},
+        {CacheKeyParameters:"[s]",CacheNamespace:1,ConnectionId:1,ConnectionType:1,ContentHandling:1,Credentials:1,IntegrationHttpMethod:1,IntegrationResponses:"[@2]",IntegrationTarget:1,PassthroughBehavior:1,RequestParameters:"<s>",RequestTemplates:"<s>",ResponseTransferMode:1,TimeoutInMillis:"n",Type:1,Uri:1},
+        {ContentHandling:1,ResponseParameters:"<s>",ResponseTemplates:"<s>",SelectionPattern:1,StatusCode:1},
+        {ResponseModels:"<s>",ResponseParameters:"<b>",StatusCode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMethod { return cfnRuntime.fromCfn(CcMethod, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -115,6 +126,11 @@ export class CcMethod extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMethodProps) {
         this._apiKeyRequired = config.apiKeyRequired;
         this._authorizationScopes = config.authorizationScopes;
         this._authorizationType = config.authorizationType;
@@ -129,6 +145,9 @@ export class CcMethod extends cdktn.TerraformResource {
         this._resourceId = config.resourceId;
         this._restApiId = config.restApiId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

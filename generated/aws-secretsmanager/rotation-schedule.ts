@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRotationScheduleProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of metadata needed to successfully rotate a managed external secret.
@@ -74,6 +75,16 @@ export class CcRotationSchedule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_secretsmanager_rotation_schedule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecretsManager::RotationSchedule",l:[
+        {ExternalSecretRotationMetadata:"[@1]",ExternalSecretRotationRoleArn:1,HostedRotationLambda:"@2",RotateImmediatelyOnUpdate:"b",RotationLambdaARN:1,RotationRules:"@3",SecretId:1},
+        {Key:1,Value:1},
+        {ExcludeCharacters:1,KmsKeyArn:1,MasterSecretArn:1,MasterSecretKmsKeyArn:1,RotationLambdaName:1,RotationType:1,Runtime:1,SuperuserSecretArn:1,SuperuserSecretKmsKeyArn:1,VpcSecurityGroupIds:1,VpcSubnetIds:1},
+        {AutomaticallyAfterDays:"n",Duration:1,ScheduleExpression:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRotationSchedule { return cfnRuntime.fromCfn(CcRotationSchedule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcRotationSchedule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRotationScheduleProps) {
         this._externalSecretRotationMetadata.internalValue = config.externalSecretRotationMetadata;
         this._externalSecretRotationRoleArn = config.externalSecretRotationRoleArn;
         this._hostedRotationLambda.internalValue = config.hostedRotationLambda;
@@ -108,6 +124,9 @@ export class CcRotationSchedule extends cdktn.TerraformResource {
         this._rotationRules.internalValue = config.rotationRules;
         this._secretId = config.secretId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBudgetProps extends cdktn.TerraformMetaArguments {
     /**
     * The budget actions to specify what happens when the budget runs out.
@@ -80,6 +81,18 @@ export class CcBudget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_budget", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Budget",l:[
+        {Actions:"[@1]",ApproximateDollarLimit:"n",Description:1,DisplayName:1,FarmId:1,Schedule:"@2",Tags:"[@4]",UsageTrackingResource:"@5"},
+        {Description:1,ThresholdPercentage:"n",Type:1},
+        {Fixed:"@3"},
+        {EndTime:1,StartTime:1},
+        {Key:1,Value:1},
+        {QueueId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBudget { return cfnRuntime.fromCfn(CcBudget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +119,11 @@ export class CcBudget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBudgetProps) {
         this._actions.internalValue = config.actions;
         this._approximateDollarLimit = config.approximateDollarLimit;
         this._description = config.description;
@@ -115,6 +133,9 @@ export class CcBudget extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._usageTrackingResource.internalValue = config.usageTrackingResource;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

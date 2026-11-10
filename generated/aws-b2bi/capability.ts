@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapabilityProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/b2bi_capability#configuration CcCapability#configuration}
@@ -52,6 +53,19 @@ export class CcCapability extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_b2bi_capability", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::B2BI::Capability",l:[
+        {Configuration:"@1",InstructionsDocuments:"[@3]",Name:1,Tags:"[@6]",Type:1},
+        {Edi:"@2"},
+        {CapabilityDirection:1,InputLocation:"@3",OutputLocation:"@3",TransformerId:1,Type:"@4"},
+        {BucketName:1,Key:1},
+        {X12Details:"@5"},
+        {TransactionSet:1,Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapability { return cfnRuntime.fromCfn(CcCapability, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +92,20 @@ export class CcCapability extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapabilityProps) {
         this._configuration.internalValue = config.configuration;
         this._instructionsDocuments.internalValue = config.instructionsDocuments;
         this._name = config.name;
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

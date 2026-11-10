@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLayoutProps extends cdktn.TerraformMetaArguments {
     /**
     * Defines the layout structure and field organization for the case interface. Specifies which fields appear in the top panel and More Info tab, and their display order.
@@ -56,6 +57,20 @@ export class CcLayout extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cases_layout", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cases::Layout",l:[
+        {Content:"@1",DomainId:1,Name:1,Tags:"[@7]"},
+        {Basic:"@2"},
+        {MoreInfo:"@3",TopPanel:"@3"},
+        {Sections:"[@4]"},
+        {FieldGroup:"@5"},
+        {Fields:"[@6]",Name:1},
+        {Id:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLayout { return cfnRuntime.fromCfn(CcLayout, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +97,19 @@ export class CcLayout extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLayoutProps) {
         this._content.internalValue = config.content;
         this._domainId = config.domainId;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

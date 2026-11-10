@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUrlProps extends cdktn.TerraformMetaArguments {
     /**
     * Can be either AWS_IAM if the requests are authorized via IAM, or NONE if no authorization is configured on the Function URL.
@@ -60,6 +61,14 @@ export class CcUrl extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_url", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Url",l:[
+        {AuthType:1,Cors:"@1",InvokeMode:1,Qualifier:1,TargetFunctionArn:1},
+        {AllowCredentials:"b",AllowHeaders:"[s]",AllowMethods:"[s]",AllowOrigins:"[s]",ExposeHeaders:"[s]",MaxAge:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUrl { return cfnRuntime.fromCfn(CcUrl, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +95,20 @@ export class CcUrl extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUrlProps) {
         this._authType = config.authType;
         this._cors.internalValue = config.cors;
         this._invokeMode = config.invokeMode;
         this._qualifier = config.qualifier;
         this._targetFunctionArn = config.targetFunctionArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

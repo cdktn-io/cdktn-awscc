@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appstream_fleet#attributes_to_delete CcFleet#attributes_to_delete}
@@ -132,6 +133,19 @@ export class CcFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::Fleet",l:[
+        {AttributesToDelete:"(s)",ComputeCapacity:"@1",Description:1,DisableIMDSV1:"b",DisconnectTimeoutInSeconds:"n",DisplayName:1,DomainJoinInfo:"@2",EnableDefaultInternetAccess:"b",FleetType:1,IamRoleArn:1,IdleDisconnectTimeoutInSeconds:"n",ImageArn:1,ImageName:1,InstanceType:1,MaxConcurrentSessions:"n",MaxSessionsPerInstance:"n",MaxUserDurationInSeconds:"n",Name:1,Platform:1,RootVolumeConfig:"@3",SessionScriptS3Location:"@4",StreamView:1,Tags:"[@5]",UsbDeviceFilterStrings:"[s]",VpcConfig:"@6"},
+        {DesiredInstances:"n",DesiredSessions:"n"},
+        {DirectoryName:1,OrganizationalUnitDistinguishedName:1},
+        {VolumeSizeInGb:"n"},
+        {S3Bucket:1,S3Key:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleet { return cfnRuntime.fromCfn(CcFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -158,6 +172,11 @@ export class CcFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFleetProps) {
         this._attributesToDelete = config.attributesToDelete;
         this._computeCapacity.internalValue = config.computeCapacity;
         this._description = config.description;
@@ -184,6 +203,9 @@ export class CcFleet extends cdktn.TerraformResource {
         this._usbDeviceFilterStrings = config.usbDeviceFilterStrings;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

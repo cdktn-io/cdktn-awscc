@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMemoryProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the Memory resource
@@ -90,6 +91,45 @@ export class CcMemory extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_memory", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Memory",l:[
+        {Description:1,EncryptionKeyArn:1,EventExpiryDuration:"n",IndexedKeys:"[@1]",MemoryExecutionRoleArn:1,MemoryStrategies:"[@2]",Name:1,NamespaceKeys:"[@27]",StreamDeliveryResources:"@29",Tags:"<s>"},
+        {Key:1,Type:1},
+        {CustomMemoryStrategy:"@3",EpisodicMemoryStrategy:"@24",SemanticMemoryStrategy:"@26",SummaryMemoryStrategy:"@26",UserPreferenceMemoryStrategy:"@26"},
+        {Configuration:"@4",CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {EpisodicOverride:"@5",SelfManagedConfiguration:"@16",SemanticOverride:"@22",SummaryOverride:"@23",UserPreferenceOverride:"@22"},
+        {Consolidation:"@6",Extraction:"@6",Reflection:"@7"},
+        {AppendToPrompt:1,ModelId:1},
+        {AppendToPrompt:1,MemoryRecordSchema:"@8",ModelId:1,NamespaceTemplates:"[s]",Namespaces:"[s]"},
+        {MetadataSchema:"[@9]"},
+        {ExtractionConfig:"@10",ExtractionType:1,Key:1,Type:1},
+        {LlmExtractionConfig:"@11"},
+        {Definition:1,LlmExtractionInstruction:1,Validation:"@12"},
+        {NumberValidation:"@13",StringListValidation:"@14",StringValidation:"@15"},
+        {MaxValue:"n",MinValue:"n"},
+        {AllowedValues:"[s]",MaxItems:"n"},
+        {AllowedValues:"[s]"},
+        {HistoricalContextWindowSize:"n",InvocationConfiguration:"@17",TriggerConditions:"[@18]"},
+        {PayloadDeliveryBucketName:1,TopicArn:1},
+        {MessageBasedTrigger:"@19",TimeBasedTrigger:"@20",TokenBasedTrigger:"@21"},
+        {MessageCount:"n"},
+        {IdleSessionTimeout:"n"},
+        {TokenCount:"n"},
+        {Consolidation:"@6",Extraction:"@6"},
+        {Consolidation:"@6"},
+        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",ReflectionConfiguration:"@25",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {MemoryRecordSchema:"@8",NamespaceTemplates:"[s]",Namespaces:"[s]"},
+        {CreatedAt:1,Description:1,MemoryRecordSchema:"@8",Name:1,NamespaceTemplates:"[s]",Namespaces:"[s]",Status:1,StrategyId:1,Type:1,UpdatedAt:1},
+        {Key:1,Validation:"@28"},
+        {AllowedValues:"[s]",RegexPattern:1},
+        {Resources:"[@30]"},
+        {Kinesis:"@31"},
+        {ContentConfigurations:"[@32]",DataStreamArn:1},
+        {Level:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMemory { return cfnRuntime.fromCfn(CcMemory, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +156,11 @@ export class CcMemory extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMemoryProps) {
         this._description = config.description;
         this._encryptionKeyArn = config.encryptionKeyArn;
         this._eventExpiryDuration = config.eventExpiryDuration;
@@ -127,6 +172,9 @@ export class CcMemory extends cdktn.TerraformResource {
         this._streamDeliveryResources.internalValue = config.streamDeliveryResources;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

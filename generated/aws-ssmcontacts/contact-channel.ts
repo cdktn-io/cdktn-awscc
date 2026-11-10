@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The details that SSM Incident Manager uses when trying to engage the contact channel.
@@ -62,6 +63,13 @@ export class CcContactChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmcontacts_contact_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMContacts::ContactChannel",l:[
+        {ChannelAddress:1,ChannelName:1,ChannelType:1,ContactId:1,DeferActivation:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContactChannel { return cfnRuntime.fromCfn(CcContactChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcContactChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContactChannelProps = {}) {
         this._channelAddress = config.channelAddress;
         this._channelName = config.channelName;
         this._channelType = config.channelType;
         this._contactId = config.contactId;
         this._deferActivation = config.deferActivation;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

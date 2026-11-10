@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/databrew_job#data_catalog_outputs CcJob#data_catalog_outputs}
@@ -142,6 +143,32 @@ export class CcJob extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_databrew_job", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataBrew::Job",l:[
+        {DataCatalogOutputs:"[@1]",DatabaseOutputs:"[@5]",DatasetName:1,EncryptionKeyArn:1,EncryptionMode:1,JobSample:"@6",LogSubscription:1,MaxCapacity:"n",MaxRetries:"n",Name:1,OutputLocation:"@3",Outputs:"[@7]",ProfileConfiguration:"@10",ProjectName:1,Recipe:"@17",RoleArn:1,Tags:"[@18]",Timeout:"n",Type:1,ValidationConfigurations:"[@19]"},
+        {CatalogId:1,DatabaseName:1,DatabaseOptions:"@2",Overwrite:"b",S3Options:"@4",TableName:1},
+        {TableName:1,TempDirectory:"@3"},
+        {Bucket:1,BucketOwner:1,Key:1},
+        {Location:"@3"},
+        {DatabaseOptions:"@2",DatabaseOutputMode:1,GlueConnectionName:1},
+        {Mode:1,Size:"n"},
+        {CompressionFormat:1,Format:1,FormatOptions:"@8",Location:"@3",MaxOutputFiles:"n",Overwrite:"b",PartitionColumns:"[s]"},
+        {Csv:"@9"},
+        {Delimiter:1},
+        {ColumnStatisticsConfigurations:"[@11]",DatasetStatisticsConfiguration:"@13",EntityDetectorConfiguration:"@15",ProfileColumns:"[@12]"},
+        {Selectors:"[@12]",Statistics:"@13"},
+        {Name:1,Regex:1},
+        {IncludedStatistics:"[s]",Overrides:"[@14]"},
+        {Parameters:"<s>",Statistic:1},
+        {AllowedStatistics:"@16",EntityTypes:"[s]"},
+        {Statistics:"[s]"},
+        {Name:1,Version:1},
+        {Key:1,Value:1},
+        {RulesetArn:1,ValidationMode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJob { return cfnRuntime.fromCfn(CcJob, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -168,6 +195,11 @@ export class CcJob extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobProps) {
         this._dataCatalogOutputs.internalValue = config.dataCatalogOutputs;
         this._databaseOutputs.internalValue = config.databaseOutputs;
         this._datasetName = config.datasetName;
@@ -189,6 +221,9 @@ export class CcJob extends cdktn.TerraformResource {
         this._type = config.type;
         this._validationConfigurations.internalValue = config.validationConfigurations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

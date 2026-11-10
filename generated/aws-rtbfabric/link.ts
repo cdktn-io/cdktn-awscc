@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLinkProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rtbfabric_link#gateway_id CcLink#gateway_id}
@@ -62,6 +63,28 @@ export class CcLink extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rtbfabric_link", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RTBFabric::Link",l:[
+        {GatewayId:1,HttpResponderAllowed:"b",LinkAttributes:"@1",LinkLogSettings:"@3",ModuleConfigurationList:"[@6]",PeerGatewayId:1,Tags:"(@15)"},
+        {CustomerProvidedId:1,ResponderErrorMasking:"[@2]"},
+        {Action:1,HttpCode:1,LoggingTypes:"(s)",ResponseLoggingPercentage:"n"},
+        {ApplicationLogs:"@4"},
+        {LinkApplicationLogSampling:"@5"},
+        {ErrorLog:"n",FilterLog:"n"},
+        {DependsOn:"[s]",ModuleParameters:"@7",Name:1,Version:1},
+        {NoBid:"@8",OpenRtbAttribute:"@9"},
+        {PassThroughPercentage:"n",Reason:1,ReasonCode:"n"},
+        {Action:"@10",FilterConfiguration:"[@13]",FilterType:1,HoldbackPercentage:"n"},
+        {HeaderTag:"@11",NoBid:"@12"},
+        {Name:1,Value:1},
+        {NoBidReasonCode:"n"},
+        {Criteria:"[@14]"},
+        {Path:1,Values:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLink { return cfnRuntime.fromCfn(CcLink, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +111,11 @@ export class CcLink extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLinkProps) {
         this._gatewayId = config.gatewayId;
         this._httpResponderAllowed = config.httpResponderAllowed;
         this._linkAttributes.internalValue = config.linkAttributes;
@@ -96,6 +124,9 @@ export class CcLink extends cdktn.TerraformResource {
         this._peerGatewayId = config.peerGatewayId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

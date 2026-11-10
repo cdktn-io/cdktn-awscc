@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduleProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the schedule.
@@ -96,6 +97,28 @@ export class CcSchedule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_scheduler_schedule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Scheduler::Schedule",l:[
+        {Description:1,EndDate:1,FlexibleTimeWindow:"@1",GroupName:1,KmsKeyArn:1,Name:1,ScheduleExpression:1,ScheduleExpressionTimezone:1,StartDate:1,State:1,Target:"@2"},
+        {MaximumWindowInMinutes:"n",Mode:1},
+        {Arn:1,DeadLetterConfig:"@3",EcsParameters:"@4",EventBridgeParameters:"@10",Input:1,KinesisParameters:"@11",RetryPolicy:"@12",RoleArn:1,SageMakerPipelineParameters:"@13",SqsParameters:"@15"},
+        {Arn:1},
+        {CapacityProviderStrategy:"[@5]",EnableECSManagedTags:"b",EnableExecuteCommand:"b",Group:1,LaunchType:1,NetworkConfiguration:"@6",PlacementConstraints:"[@8]",PlacementStrategy:"[@9]",PlatformVersion:1,PropagateTags:1,ReferenceId:1,Tags:"[<s>]",TaskCount:"n",TaskDefinitionArn:1},
+        {Base:"n",CapacityProvider:1,Weight:"n"},
+        {AwsvpcConfiguration:"@7"},
+        {AssignPublicIp:1,SecurityGroups:"[s]",Subnets:"[s]"},
+        {Expression:1,Type:1},
+        {Field:1,Type:1},
+        {DetailType:1,Source:1},
+        {PartitionKey:1},
+        {MaximumEventAgeInSeconds:"n",MaximumRetryAttempts:"n"},
+        {PipelineParameterList:"[@14]"},
+        {Name:1,Value:1},
+        {MessageGroupId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSchedule { return cfnRuntime.fromCfn(CcSchedule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -122,6 +145,11 @@ export class CcSchedule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduleProps) {
         this._description = config.description;
         this._endDate = config.endDate;
         this._flexibleTimeWindow.internalValue = config.flexibleTimeWindow;
@@ -134,6 +162,9 @@ export class CcSchedule extends cdktn.TerraformResource {
         this._state = config.state;
         this._target.internalValue = config.target;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

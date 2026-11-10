@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolResourceServerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_resource_server#identifier CcUserPoolResourceServer#identifier}
@@ -48,6 +49,14 @@ export class CcUserPoolResourceServer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_resource_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolResourceServer",l:[
+        {Identifier:1,Name:1,Scopes:"[@1]",UserPoolId:1},
+        {ScopeDescription:1,ScopeName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolResourceServer { return cfnRuntime.fromCfn(CcUserPoolResourceServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcUserPoolResourceServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolResourceServerProps) {
         this._identifier = config.identifier;
         this._name = config.name;
         this._scopes.internalValue = config.scopes;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

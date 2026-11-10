@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_channel_policy#channel_group_name CcChannelPolicy#channel_group_name}
@@ -44,6 +45,13 @@ export class CcChannelPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediapackagev2_channel_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaPackageV2::ChannelPolicy",l:[
+        {ChannelGroupName:1,ChannelName:1,Policy:"j"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannelPolicy { return cfnRuntime.fromCfn(CcChannelPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +78,18 @@ export class CcChannelPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelPolicyProps) {
         this._channelGroupName = config.channelGroupName;
         this._channelName = config.channelName;
         this._policy = config.policy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

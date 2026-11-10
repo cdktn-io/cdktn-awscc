@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogicallyAirGappedBackupVaultProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backup_logically_air_gapped_backup_vault#access_policy CcLogicallyAirGappedBackupVault#access_policy}
@@ -64,6 +65,14 @@ export class CcLogicallyAirGappedBackupVault extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_logically_air_gapped_backup_vault", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::LogicallyAirGappedBackupVault",l:[
+        {AccessPolicy:"j",BackupVaultName:1,BackupVaultTags:"<s>",EncryptionKeyArn:1,MaxRetentionDays:"n",MinRetentionDays:"n",MpaApprovalTeamArn:1,Notifications:"@1"},
+        {BackupVaultEvents:"[s]",SNSTopicArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogicallyAirGappedBackupVault { return cfnRuntime.fromCfn(CcLogicallyAirGappedBackupVault, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +99,11 @@ export class CcLogicallyAirGappedBackupVault extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLogicallyAirGappedBackupVaultProps) {
         this._accessPolicy = config.accessPolicy;
         this._backupVaultName = config.backupVaultName;
         this._backupVaultTags = config.backupVaultTags;
@@ -99,6 +113,9 @@ export class CcLogicallyAirGappedBackupVault extends cdktn.TerraformResource {
         this._mpaApprovalTeamArn = config.mpaApprovalTeamArn;
         this._notifications.internalValue = config.notifications;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

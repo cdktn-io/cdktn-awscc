@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the cluster of the queue.
@@ -62,6 +63,16 @@ export class CcQueue extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcs_queue", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCS::Queue",l:[
+        {ClusterId:1,ComputeNodeGroupConfigurations:"[@1]",Name:1,SlurmConfiguration:"@2",Tags:"<s>"},
+        {ComputeNodeGroupId:1},
+        {SlurmCustomSettings:"[@3]"},
+        {ParameterName:1,ParameterValue:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueue { return cfnRuntime.fromCfn(CcQueue, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcQueue extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueueProps) {
         this._clusterId = config.clusterId;
         this._computeNodeGroupConfigurations.internalValue = config.computeNodeGroupConfigurations;
         this._name = config.name;
         this._slurmConfiguration.internalValue = config.slurmConfiguration;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

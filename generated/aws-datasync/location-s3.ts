@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationS3Props extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the Amazon S3 bucket.
@@ -62,6 +63,15 @@ export class CcLocationS3 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_s3", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationS3",l:[
+        {S3BucketArn:1,S3Config:"@1",S3StorageClass:1,Subdirectory:1,Tags:"(@2)"},
+        {BucketAccessRoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationS3 { return cfnRuntime.fromCfn(CcLocationS3, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcLocationS3 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationS3Props) {
         this._s3BucketArn = config.s3BucketArn;
         this._s3Config.internalValue = config.s3Config;
         this._s3StorageClass = config.s3StorageClass;
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

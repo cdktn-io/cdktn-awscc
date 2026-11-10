@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Any tags assigned to the route table.
@@ -44,6 +45,14 @@ export class CcRouteTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_route_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::RouteTable",l:[
+        {Tags:"[@1]",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouteTable { return cfnRuntime.fromCfn(CcRouteTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +79,17 @@ export class CcRouteTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRouteTableProps) {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationFSxWindowsProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies configuration information for a DataSync-managed secret, such as an authentication token or set of credentials that DataSync uses to access a specific transfer location, and a customer-managed AWS KMS key.
@@ -86,6 +87,16 @@ export class CcLocationFSxWindows extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_fsx_windows", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationFSxWindows",l:[
+        {CmkSecretConfig:"@1",CustomSecretConfig:"@2",Domain:1,FsxFilesystemArn:1,Password:1,SecurityGroupArns:"[s]",Subdirectory:1,Tags:"(@3)",User:1},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationFSxWindows { return cfnRuntime.fromCfn(CcLocationFSxWindows, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcLocationFSxWindows extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationFSxWindowsProps) {
         this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
         this._customSecretConfig.internalValue = config.customSecretConfig;
         this._domain = config.domain;
@@ -122,6 +138,9 @@ export class CcLocationFSxWindows extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._user = config.user;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

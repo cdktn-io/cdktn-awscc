@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResponderGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rtbfabric_responder_gateway#acm_certificate_arn CcResponderGateway#acm_certificate_arn}
@@ -90,6 +91,20 @@ export class CcResponderGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rtbfabric_responder_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RTBFabric::ResponderGateway",l:[
+        {AcmCertificateArn:1,Description:1,DomainName:1,GatewayType:1,ListenerConfig:"@1",ManagedEndpointConfiguration:"@2",Port:"n",Protocol:1,SecurityGroupIds:"(s)",SubnetIds:"(s)",Tags:"(@6)",TrustStoreConfiguration:"@7",VpcId:1},
+        {Protocols:"[s]"},
+        {AutoScalingGroupsConfiguration:"@3",EksEndpointsConfiguration:"@5"},
+        {AutoScalingGroupNameList:"(s)",HealthCheckConfig:"@4",RoleArn:1},
+        {HealthyThresholdCount:"n",IntervalSeconds:"n",Path:1,Port:"n",Protocol:1,StatusCodeMatcher:1,TimeoutMs:"n",UnhealthyThresholdCount:"n"},
+        {ClusterApiServerCaCertificateChain:1,ClusterApiServerEndpointUri:1,ClusterName:1,EndpointsResourceName:1,EndpointsResourceNamespace:1,RoleArn:1},
+        {Key:1,Value:1},
+        {CertificateAuthorityCertificates:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResponderGateway { return cfnRuntime.fromCfn(CcResponderGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +131,11 @@ export class CcResponderGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResponderGatewayProps) {
         this._acmCertificateArn = config.acmCertificateArn;
         this._description = config.description;
         this._domainName = config.domainName;
@@ -130,6 +150,9 @@ export class CcResponderGateway extends cdktn.TerraformResource {
         this._trustStoreConfiguration.internalValue = config.trustStoreConfiguration;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

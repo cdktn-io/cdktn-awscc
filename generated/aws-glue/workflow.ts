@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * A collection of properties to be used as part of each execution of the workflow
@@ -62,6 +63,13 @@ export class CcWorkflow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Workflow",l:[
+        {DefaultRunProperties:"j",Description:1,MaxConcurrentRuns:"n",Name:1,Tags:"j"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflow { return cfnRuntime.fromCfn(CcWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowProps = {}) {
         this._defaultRunProperties = config.defaultRunProperties;
         this._description = config.description;
         this._maxConcurrentRuns = config.maxConcurrentRuns;
         this._name = config.name;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

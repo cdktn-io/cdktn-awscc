@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReportDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of manifests that you want Amazon Web Services to create for this report.
@@ -108,6 +109,14 @@ export class CcReportDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cur_report_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CUR::ReportDefinition",l:[
+        {AdditionalArtifacts:"[s]",AdditionalSchemaElements:"[s]",BillingViewArn:1,Compression:1,Format:1,RefreshClosedReports:"b",ReportName:1,ReportVersioning:1,S3Bucket:1,S3Prefix:1,S3Region:1,Tags:"[@1]",TimeUnit:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReportDefinition { return cfnRuntime.fromCfn(CcReportDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +143,11 @@ export class CcReportDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReportDefinitionProps) {
         this._additionalArtifacts = config.additionalArtifacts;
         this._additionalSchemaElements = config.additionalSchemaElements;
         this._billingViewArn = config.billingViewArn;
@@ -148,6 +162,9 @@ export class CcReportDefinition extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeUnit = config.timeUnit;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

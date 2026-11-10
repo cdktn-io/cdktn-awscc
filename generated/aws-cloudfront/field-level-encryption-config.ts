@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFieldLevelEncryptionConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique value that identifies the create request. Any string unique within the account works; CloudFront refuses to change it once set, so supplying a different value replaces the configuration. It is also the only value CloudFront returns that identifies a configuration as this stack's, so cleaning up after a failed create depends on the template keeping it.
@@ -56,6 +57,17 @@ export class CcFieldLevelEncryptionConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_field_level_encryption_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::FieldLevelEncryptionConfig",l:[
+        {CallerReference:1,Comment:1,ContentTypeProfileConfig:"@1",QueryArgProfileConfig:"@3"},
+        {ContentTypeProfiles:"[@2]",ForwardWhenContentTypeIsUnknown:"b"},
+        {ContentType:1,Format:1,ProfileId:1},
+        {ForwardWhenQueryArgProfileIsUnknown:"b",QueryArgProfiles:"[@4]"},
+        {ProfileId:1,QueryArg:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFieldLevelEncryptionConfig { return cfnRuntime.fromCfn(CcFieldLevelEncryptionConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +94,19 @@ export class CcFieldLevelEncryptionConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFieldLevelEncryptionConfigProps) {
         this._callerReference = config.callerReference;
         this._comment = config.comment;
         this._contentTypeProfileConfig.internalValue = config.contentTypeProfileConfig;
         this._queryArgProfileConfig.internalValue = config.queryArgProfileConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

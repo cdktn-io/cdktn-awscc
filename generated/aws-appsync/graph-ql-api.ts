@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGraphQLApiProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of additional authentication providers for the GraphqlApi API.
@@ -146,6 +147,21 @@ export class CcGraphQLApi extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_graph_ql_api", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::GraphQLApi",l:[
+        {AdditionalAuthenticationProviders:"[@1]",ApiType:1,AuthenticationType:1,EnhancedMetricsConfig:"@5",EnvironmentVariables:"<s>",IntrospectionConfig:1,LambdaAuthorizerConfig:"@2",LogConfig:"@6",MergedApiExecutionRoleArn:1,Name:1,OpenIDConnectConfig:"@3",OwnerContact:1,QueryDepthLimit:"n",ResolverCountLimit:"n",Tags:"[@7]",UserPoolConfig:"@8",Visibility:1,XrayEnabled:"b"},
+        {AuthenticationType:1,LambdaAuthorizerConfig:"@2",OpenIDConnectConfig:"@3",UserPoolConfig:"@4"},
+        {AuthorizerResultTtlInSeconds:"n",AuthorizerUri:1,IdentityValidationExpression:1},
+        {AuthTTL:"n",ClientId:1,IatTTL:"n",Issuer:1},
+        {AppIdClientRegex:1,AwsRegion:1,UserPoolId:1},
+        {DataSourceLevelMetricsBehavior:1,OperationLevelMetricsConfig:1,ResolverLevelMetricsBehavior:1},
+        {CloudWatchLogsRoleArn:["s","cloudwatch_logs_role_arn"],ExcludeVerboseContent:"b",FieldLogLevel:1},
+        {Key:1,Value:1},
+        {AppIdClientRegex:1,AwsRegion:1,DefaultAction:1,UserPoolId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGraphQLApi { return cfnRuntime.fromCfn(CcGraphQLApi, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +188,11 @@ export class CcGraphQLApi extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGraphQLApiProps) {
         this._additionalAuthenticationProviders.internalValue = config.additionalAuthenticationProviders;
         this._apiType = config.apiType;
         this._authenticationType = config.authenticationType;
@@ -191,6 +212,9 @@ export class CcGraphQLApi extends cdktn.TerraformResource {
         this._visibility = config.visibility;
         this._xrayEnabled = config.xrayEnabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

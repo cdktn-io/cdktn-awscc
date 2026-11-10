@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatabaseSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the database on which to base your new snapshot.
@@ -50,6 +51,14 @@ export class CcDatabaseSnapshot extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_database_snapshot", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::DatabaseSnapshot",l:[
+        {RelationalDatabaseName:1,RelationalDatabaseSnapshotName:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatabaseSnapshot { return cfnRuntime.fromCfn(CcDatabaseSnapshot, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcDatabaseSnapshot extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatabaseSnapshotProps) {
         this._relationalDatabaseName = config.relationalDatabaseName;
         this._relationalDatabaseSnapshotName = config.relationalDatabaseSnapshotName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

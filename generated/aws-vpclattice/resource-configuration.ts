@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_resource_configuration#allow_association_to_sharable_service_network CcResourceConfiguration#allow_association_to_sharable_service_network}
@@ -84,6 +85,17 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_resource_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::ResourceConfiguration",l:[
+        {AllowAssociationToSharableServiceNetwork:"b",CustomDomainName:1,DomainVerificationId:1,GroupDomain:1,Name:1,PortRanges:"[s]",ProtocolType:1,ResourceConfigurationAuthType:1,ResourceConfigurationDefinition:"@1",ResourceConfigurationGroupId:1,ResourceConfigurationType:1,ResourceGatewayId:1,Tags:"(@4)"},
+        {ArnResource:1,CidrResource:"@2",DnsResource:"@3",IpResource:1},
+        {CidrRanges:"[s]"},
+        {DomainName:1,IpAddressType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceConfiguration { return cfnRuntime.fromCfn(CcResourceConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +122,11 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceConfigurationProps) {
         this._allowAssociationToSharableServiceNetwork = config.allowAssociationToSharableServiceNetwork;
         this._customDomainName = config.customDomainName;
         this._domainVerificationId = config.domainVerificationId;
@@ -124,6 +141,9 @@ export class CcResourceConfiguration extends cdktn.TerraformResource {
         this._resourceGatewayId = config.resourceGatewayId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

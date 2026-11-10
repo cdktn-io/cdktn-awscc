@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMulticastGroupMemberProps extends cdktn.TerraformMetaArguments {
     /**
     * The IP address assigned to the transit gateway multicast group.
@@ -50,6 +51,13 @@ export class CcTransitGatewayMulticastGroupMember extends cdktn.TerraformResourc
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_multicast_group_member", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMulticastGroupMember",l:[
+        {GroupIpAddress:1,NetworkInterfaceId:1,TransitGatewayMulticastDomainId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMulticastGroupMember { return cfnRuntime.fromCfn(CcTransitGatewayMulticastGroupMember, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcTransitGatewayMulticastGroupMember extends cdktn.TerraformResourc
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMulticastGroupMemberProps) {
         this._groupIpAddress = config.groupIpAddress;
         this._networkInterfaceId = config.networkInterfaceId;
         this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

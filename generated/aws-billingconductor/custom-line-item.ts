@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomLineItemProps extends cdktn.TerraformMetaArguments {
     /**
     * The account which this custom line item will be charged to
@@ -74,6 +75,20 @@ export class CcCustomLineItem extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_billingconductor_custom_line_item", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BillingConductor::CustomLineItem",l:[
+        {AccountId:1,BillingGroupArn:1,BillingPeriodRange:"@1",ComputationRule:1,CustomLineItemChargeDetails:"@2",Description:1,Name:1,PresentationDetails:"@6",Tags:"(@7)"},
+        {ExclusiveEndBillingPeriod:1,InclusiveStartBillingPeriod:1},
+        {Flat:"@3",LineItemFilters:"(@4)",Percentage:"@5",Type:1},
+        {ChargeValue:"n"},
+        {Attribute:1,AttributeValues:"(s)",MatchOption:1,Values:"(s)"},
+        {ChildAssociatedResources:"(s)",PercentageValue:"n"},
+        {Service:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomLineItem { return cfnRuntime.fromCfn(CcCustomLineItem, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +115,11 @@ export class CcCustomLineItem extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomLineItemProps) {
         this._accountId = config.accountId;
         this._billingGroupArn = config.billingGroupArn;
         this._billingPeriodRange.internalValue = config.billingPeriodRange;
@@ -110,6 +130,9 @@ export class CcCustomLineItem extends cdktn.TerraformResource {
         this._presentationDetails.internalValue = config.presentationDetails;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

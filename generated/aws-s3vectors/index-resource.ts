@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIndexProps extends cdktn.TerraformMetaArguments {
     /**
     * The data type of the vectors to be inserted into the vector index.
@@ -86,6 +87,16 @@ export class CcIndex extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3vectors_index", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Vectors::Index",l:[
+        {DataType:1,Dimension:"n",DistanceMetric:1,EncryptionConfiguration:"@1",IndexName:1,MetadataConfiguration:"@2",Tags:"(@3)",VectorBucketArn:1,VectorBucketName:1},
+        {KmsKeyArn:1,SseType:1},
+        {NonFilterableMetadataKeys:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIndex { return cfnRuntime.fromCfn(CcIndex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcIndex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIndexProps) {
         this._dataType = config.dataType;
         this._dimension = config.dimension;
         this._distanceMetric = config.distanceMetric;
@@ -122,6 +138,9 @@ export class CcIndex extends cdktn.TerraformResource {
         this._vectorBucketArn = config.vectorBucketArn;
         this._vectorBucketName = config.vectorBucketName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSchedulingPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Fair Share Policy for the Job Queue.
@@ -56,6 +57,16 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_scheduling_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::SchedulingPolicy",l:[
+        {FairsharePolicy:"@1",Name:1,QuotaSharePolicy:"@3",Tags:"<s>"},
+        {ComputeReservation:"n",ShareDecaySeconds:"n",ShareDistribution:"[@2]"},
+        {ShareIdentifier:1,WeightFactor:"n"},
+        {IdleResourceAssignmentStrategy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSchedulingPolicy { return cfnRuntime.fromCfn(CcSchedulingPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcSchedulingPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSchedulingPolicyProps = {}) {
         this._fairsharePolicy.internalValue = config.fairsharePolicy;
         this._name = config.name;
         this._quotaSharePolicy.internalValue = config.quotaSharePolicy;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

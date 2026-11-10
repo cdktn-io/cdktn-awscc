@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRepositoryProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about code to be committed to a repository after it is created in an AWS CloudFormation stack. Information about code is only used in resource creation. Updates to a stack will not reflect changes made to code properties after initial resource creation.
@@ -68,6 +69,17 @@ export class CcRepository extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codecommit_repository", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeCommit::Repository",l:[
+        {Code:"@1",KmsKeyId:1,RepositoryDescription:1,RepositoryName:1,Tags:"[@3]",Triggers:"[@4]"},
+        {BranchName:1,S3:"@2"},
+        {Bucket:1,Key:1,ObjectVersion:1},
+        {Key:1,Value:1},
+        {Branches:"[s]",CustomData:1,DestinationArn:1,Events:"[s]",Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRepository { return cfnRuntime.fromCfn(CcRepository, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcRepository extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRepositoryProps) {
         this._code.internalValue = config.code;
         this._kmsKeyId = config.kmsKeyId;
         this._repositoryDescription = config.repositoryDescription;
@@ -101,6 +118,9 @@ export class CcRepository extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._triggers.internalValue = config.triggers;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

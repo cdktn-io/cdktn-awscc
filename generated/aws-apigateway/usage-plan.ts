@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUsagePlanProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_usage_plan#api_stages CcUsagePlan#api_stages}
@@ -61,6 +62,17 @@ export class CcUsagePlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_usage_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::UsagePlan",l:[
+        {ApiStages:"[@1]",Description:1,Quota:"@3",Tags:"[@4]",Throttle:"@2",UsagePlanName:1},
+        {ApiId:1,Stage:1,Throttle:"<@2>"},
+        {BurstLimit:"n",RateLimit:"n"},
+        {Limit:"n",Offset:"n",Period:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUsagePlan { return cfnRuntime.fromCfn(CcUsagePlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -87,6 +99,11 @@ export class CcUsagePlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUsagePlanProps = {}) {
         this._apiStages.internalValue = config.apiStages;
         this._description = config.description;
         this._quota.internalValue = config.quota;
@@ -94,6 +111,9 @@ export class CcUsagePlan extends cdktn.TerraformResource {
         this._throttle.internalValue = config.throttle;
         this._usagePlanName = config.usagePlanName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

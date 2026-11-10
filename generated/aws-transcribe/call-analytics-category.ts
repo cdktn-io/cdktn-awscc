@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCallAnalyticsCategoryProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique name, chosen by you, for your Call Analytics category.
@@ -56,6 +57,21 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transcribe_call_analytics_category", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transcribe::CallAnalyticsCategory",l:[
+        {CategoryName:1,InputType:1,Rules:"[@1]",Tags:"[@8]"},
+        {InterruptionFilter:"@2",NonTalkTimeFilter:"@5",SentimentFilter:"@6",TranscriptFilter:"@7"},
+        {AbsoluteTimeRange:"@3",Negate:"b",ParticipantRole:1,RelativeTimeRange:"@4",Threshold:"n"},
+        {EndTime:"n",First:"n",Last:"n",StartTime:"n"},
+        {EndPercentage:"n",First:"n",Last:"n",StartPercentage:"n"},
+        {AbsoluteTimeRange:"@3",Negate:"b",RelativeTimeRange:"@4",Threshold:"n"},
+        {AbsoluteTimeRange:"@3",Negate:"b",ParticipantRole:1,RelativeTimeRange:"@4",Sentiments:"[s]"},
+        {AbsoluteTimeRange:"@3",Negate:"b",ParticipantRole:1,RelativeTimeRange:"@4",Targets:"[s]",TranscriptFilterType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCallAnalyticsCategory { return cfnRuntime.fromCfn(CcCallAnalyticsCategory, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +98,19 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCallAnalyticsCategoryProps) {
         this._categoryName = config.categoryName;
         this._inputType = config.inputType;
         this._rules.internalValue = config.rules;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

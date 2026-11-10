@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration for Anywhere fleet.
@@ -214,6 +215,26 @@ export class CcFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::Fleet",l:[
+        {AnywhereConfiguration:"@1",ApplyCapacity:1,BuildId:1,CertificateConfiguration:"@2",ComputeType:1,Description:1,DesiredEC2Instances:"n",EC2InboundPermissions:"[@3]",EC2InstanceType:1,FleetType:1,InstanceRoleARN:1,InstanceRoleCredentialsProvider:1,Locations:"[@4]",LogPaths:"[s]",MaxSize:"n",MetricGroups:"[s]",MinSize:"n",Name:1,NewGameSessionProtectionPolicy:1,PeerVpcAwsAccountId:1,PeerVpcId:1,PlayerGatewayConfiguration:"@7",PlayerGatewayMode:1,ResourceCreationLimitPolicy:"@8",RuntimeConfiguration:"@9",ScalingPolicies:"[@11]",ScriptId:1,ServerLaunchParameters:1,ServerLaunchPath:1,Tags:"(@13)"},
+        {Cost:1},
+        {CertificateType:1},
+        {FromPort:"n",IpRange:1,Protocol:1,ToPort:"n"},
+        {Location:1,LocationCapacity:"@5",PlayerGatewayStatus:1},
+        {DesiredEC2Instances:"n",ManagedCapacityConfiguration:"@6",MaxSize:"n",MinSize:"n"},
+        {ScaleInAfterInactivityMinutes:"n",ZeroCapacityStrategy:1},
+        {GameServerIpProtocolSupported:1},
+        {NewGameSessionsPerCreator:"n",PolicyPeriodInMinutes:"n"},
+        {GameSessionActivationTimeoutSeconds:"n",MaxConcurrentGameSessionActivations:"n",ServerProcesses:"[@10]"},
+        {ConcurrentExecutions:"n",LaunchPath:1,Parameters:1},
+        {ComparisonOperator:1,EvaluationPeriods:"n",Location:1,MetricName:1,Name:1,PolicyType:1,ScalingAdjustment:"n",ScalingAdjustmentType:1,Status:1,TargetConfiguration:"@12",Threshold:"n",UpdateStatus:1},
+        {TargetValue:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleet { return cfnRuntime.fromCfn(CcFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -240,6 +261,11 @@ export class CcFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFleetProps) {
         this._anywhereConfiguration.internalValue = config.anywhereConfiguration;
         this._applyCapacity = config.applyCapacity;
         this._buildId = config.buildId;
@@ -271,6 +297,9 @@ export class CcFleet extends cdktn.TerraformResource {
         this._serverLaunchPath = config.serverLaunchPath;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

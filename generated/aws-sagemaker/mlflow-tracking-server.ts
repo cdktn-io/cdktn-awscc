@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMlflowTrackingServerProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon S3 URI for MLFlow Tracking Server artifacts.
@@ -80,6 +81,14 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_mlflow_tracking_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::MlflowTrackingServer",l:[
+        {ArtifactStoreUri:1,AutomaticModelRegistration:"b",MlflowVersion:1,RoleArn:1,Tags:"[@1]",TrackingServerName:1,TrackingServerSize:1,WeeklyMaintenanceWindowStart:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMlflowTrackingServer { return cfnRuntime.fromCfn(CcMlflowTrackingServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMlflowTrackingServerProps) {
         this._artifactStoreUri = config.artifactStoreUri;
         this._automaticModelRegistration = config.automaticModelRegistration;
         this._mlflowVersion = config.mlflowVersion;
@@ -115,6 +129,9 @@ export class CcMlflowTrackingServer extends cdktn.TerraformResource {
         this._trackingServerSize = config.trackingServerSize;
         this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

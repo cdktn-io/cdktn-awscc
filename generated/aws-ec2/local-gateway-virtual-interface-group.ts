@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayVirtualInterfaceGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The Autonomous System Number(ASN) for the local Border Gateway Protocol (BGP)
@@ -56,6 +57,14 @@ export class CcLocalGatewayVirtualInterfaceGroup extends cdktn.TerraformResource
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_virtual_interface_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayVirtualInterfaceGroup",l:[
+        {LocalBgpAsn:"n",LocalBgpAsnExtended:"n",LocalGatewayId:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayVirtualInterfaceGroup { return cfnRuntime.fromCfn(CcLocalGatewayVirtualInterfaceGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcLocalGatewayVirtualInterfaceGroup extends cdktn.TerraformResource
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayVirtualInterfaceGroupProps) {
         this._localBgpAsn = config.localBgpAsn;
         this._localBgpAsnExtended = config.localBgpAsnExtended;
         this._localGatewayId = config.localGatewayId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

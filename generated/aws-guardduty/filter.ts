@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/guardduty_filter#action CcFilter#action}
@@ -60,6 +61,16 @@ export class CcFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_guardduty_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GuardDuty::Filter",l:[
+        {Action:1,Description:1,DetectorId:1,FindingCriteria:"@1",Name:1,Rank:"n",Tags:"[@3]"},
+        {Criterion:"<@2>",ItemType:0},
+        {Eq:"[s]",Equals:["[s]","equals","equalTo"],GreaterThan:"n",GreaterThanOrEqual:"n",Gt:"n",Gte:"n",LessThan:"n",LessThanOrEqual:"n",Lt:"n",Lte:"n",Matches:"[s]",Neq:"[s]",NotEquals:"[s]",NotMatches:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFilter { return cfnRuntime.fromCfn(CcFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +97,11 @@ export class CcFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFilterProps) {
         this._action = config.action;
         this._description = config.description;
         this._detectorId = config.detectorId;
@@ -94,6 +110,9 @@ export class CcFilter extends cdktn.TerraformResource {
         this._rank = config.rank;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

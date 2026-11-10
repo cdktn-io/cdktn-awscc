@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcThemeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#aws_account_id CcTheme#aws_account_id}
@@ -67,6 +68,30 @@ export class CcTheme extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_theme", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Theme",l:[
+        {AwsAccountId:1,BaseThemeId:1,Configuration:"@1",Name:1,Permissions:"[@16]",Tags:"[@17]",ThemeId:1,VersionDescription:1},
+        {DataColorPalette:"@2",Sheet:"@3",Typography:"@9",UIColorPalette:"@15"},
+        {Colors:"[s]",EmptyFillColor:1,MinMaxGradient:"[s]"},
+        {Background:"@4",Tile:"@5",TileLayout:"@7"},
+        {Color:1,Gradient:1},
+        {BackgroundColor:1,Border:"@6",BorderRadius:1,Padding:1},
+        {Color:1,Show:"b",Width:1},
+        {Gutter:"@8",Margin:"@8"},
+        {Show:"b"},
+        {AxisLabelFontConfiguration:"@10",AxisTitleFontConfiguration:"@10",DataLabelFontConfiguration:"@10",FontFamilies:"[@13]",LegendTitleFontConfiguration:"@10",LegendValueFontConfiguration:"@10",VisualSubtitleFontConfiguration:"@14",VisualTitleFontConfiguration:"@14"},
+        {FontColor:1,FontDecoration:1,FontFamily:1,FontSize:"@11",FontStyle:1,FontWeight:"@12"},
+        {Absolute:1},
+        {Name:1},
+        {FontFamily:1},
+        {FontConfiguration:"@10",TextAlignment:1,TextTransform:1},
+        {Accent:1,AccentForeground:1,Danger:1,DangerForeground:1,Dimension:1,DimensionForeground:1,Measure:1,MeasureForeground:1,PrimaryBackground:1,PrimaryForeground:1,SecondaryBackground:1,SecondaryForeground:1,Success:1,SuccessForeground:1,Warning:1,WarningForeground:1},
+        {Actions:"[s]",Principal:1,Resource:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTheme { return cfnRuntime.fromCfn(CcTheme, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -93,6 +118,11 @@ export class CcTheme extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcThemeProps) {
         this._awsAccountId = config.awsAccountId;
         this._baseThemeId = config.baseThemeId;
         this._configuration.internalValue = config.configuration;
@@ -102,6 +132,9 @@ export class CcTheme extends cdktn.TerraformResource {
         this._themeId = config.themeId;
         this._versionDescription = config.versionDescription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

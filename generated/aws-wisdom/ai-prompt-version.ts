@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAIPromptVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_ai_prompt_version#ai_prompt_id CcAIPromptVersion#ai_prompt_id}
@@ -44,6 +45,13 @@ export class CcAIPromptVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_ai_prompt_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AIPromptVersion",l:[
+        {AIPromptId:1,AssistantId:1,ModifiedTimeSeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAIPromptVersion { return cfnRuntime.fromCfn(CcAIPromptVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +78,18 @@ export class CcAIPromptVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAIPromptVersionProps) {
         this._aiPromptId = config.aiPromptId;
         this._assistantId = config.assistantId;
         this._modifiedTimeSeconds = config.modifiedTimeSeconds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

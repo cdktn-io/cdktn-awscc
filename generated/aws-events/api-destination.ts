@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * The arn of the connection.
@@ -62,6 +63,13 @@ export class CcApiDestination extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_api_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::ApiDestination",l:[
+        {ConnectionArn:1,Description:1,HttpMethod:1,InvocationEndpoint:1,InvocationRateLimitPerSecond:"n",Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiDestination { return cfnRuntime.fromCfn(CcApiDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +96,11 @@ export class CcApiDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiDestinationProps) {
         this._connectionArn = config.connectionArn;
         this._description = config.description;
         this._httpMethod = config.httpMethod;
@@ -95,6 +108,9 @@ export class CcApiDestination extends cdktn.TerraformResource {
         this._invocationRateLimitPerSecond = config.invocationRateLimitPerSecond;
         this._name = config.name;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

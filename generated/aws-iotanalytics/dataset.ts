@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatasetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotanalytics_dataset#actions CcDataset#actions}
@@ -64,6 +65,35 @@ export class CcDataset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotanalytics_dataset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTAnalytics::Dataset",l:[
+        {Actions:"[@1]",ContentDeliveryRules:"[@10]",DatasetName:1,LateDataRules:"[@15]",RetentionPeriod:"@18",Tags:"[@19]",Triggers:"[@20]",VersioningConfiguration:"@22"},
+        {ActionName:1,ContainerAction:"@2",QueryAction:"@7"},
+        {ExecutionRoleArn:1,Image:1,ResourceConfiguration:"@3",Variables:"[@4]"},
+        {ComputeType:1,VolumeSizeInGB:"n"},
+        {DatasetContentVersionValue:"@5",DoubleValue:"n",OutputFileUriValue:"@6",StringValue:1,VariableName:1},
+        {DatasetName:1},
+        {FileName:1},
+        {Filters:"[@8]",SqlQuery:1},
+        {DeltaTime:"@9"},
+        {OffsetSeconds:"n",TimeExpression:1},
+        {Destination:"@11",EntryName:1},
+        {IotEventsDestinationConfiguration:"@12",S3DestinationConfiguration:"@13"},
+        {InputName:1,RoleArn:1},
+        {Bucket:1,GlueConfiguration:"@14",Key:1,RoleArn:1},
+        {DatabaseName:1,TableName:1},
+        {RuleConfiguration:"@16",RuleName:1},
+        {DeltaTimeSessionWindowConfiguration:"@17"},
+        {TimeoutInMinutes:"n"},
+        {NumberOfDays:"n",Unlimited:"b"},
+        {Key:1,Value:1},
+        {Schedule:"@21",TriggeringDataset:"@5"},
+        {ScheduleExpression:1},
+        {MaxVersions:"n",Unlimited:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataset { return cfnRuntime.fromCfn(CcDataset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +120,11 @@ export class CcDataset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatasetProps) {
         this._actions.internalValue = config.actions;
         this._contentDeliveryRules.internalValue = config.contentDeliveryRules;
         this._datasetName = config.datasetName;
@@ -99,6 +134,9 @@ export class CcDataset extends cdktn.TerraformResource {
         this._triggers.internalValue = config.triggers;
         this._versioningConfiguration.internalValue = config.versioningConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSignalMapProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/medialive_signal_map#cloudwatch_alarm_template_group_identifiers CcSignalMap#cloudwatch_alarm_template_group_identifiers}
@@ -70,6 +71,13 @@ export class CcSignalMap extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_signal_map", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::SignalMap",l:[
+        {CloudWatchAlarmTemplateGroupIdentifiers:["[s]","cloudwatch_alarm_template_group_identifiers"],Description:1,DiscoveryEntryPointArn:1,EventBridgeRuleTemplateGroupIdentifiers:"[s]",ForceRediscovery:"b",Name:1,Tags:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSignalMap { return cfnRuntime.fromCfn(CcSignalMap, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +104,11 @@ export class CcSignalMap extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSignalMapProps) {
         this._cloudwatchAlarmTemplateGroupIdentifiers = config.cloudwatchAlarmTemplateGroupIdentifiers;
         this._description = config.description;
         this._discoveryEntryPointArn = config.discoveryEntryPointArn;
@@ -104,6 +117,9 @@ export class CcSignalMap extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHookDefaultVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the type being registered.
@@ -52,6 +53,13 @@ export class CcHookDefaultVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_hook_default_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::HookDefaultVersion",l:[
+        {TypeName:1,TypeVersionArn:1,VersionId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHookDefaultVersion { return cfnRuntime.fromCfn(CcHookDefaultVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,10 +86,18 @@ export class CcHookDefaultVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHookDefaultVersionProps = {}) {
         this._typeName = config.typeName;
         this._typeVersionArn = config.typeVersionArn;
         this._versionId = config.versionId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Describes the DNS options for an endpoint.
@@ -122,6 +123,15 @@ export class CcVPCEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEndpoint",l:[
+        {DnsOptions:"@1",IpAddressType:1,PolicyDocument:"j",PrivateDnsEnabled:"b",ResourceConfigurationArn:1,RouteTableIds:"(s)",SecurityGroupIds:"(s)",ServiceName:1,ServiceNetworkArn:1,ServiceRegion:1,SubnetIds:"(s)",Tags:"[@2]",VpcEndpointType:1,VpcId:1},
+        {DnsRecordIpType:1,PrivateDnsOnlyForInboundResolverEndpoint:1,PrivateDnsPreference:1,PrivateDnsSpecifiedDomains:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEndpoint { return cfnRuntime.fromCfn(CcVPCEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +158,11 @@ export class CcVPCEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCEndpointProps) {
         this._dnsOptions.internalValue = config.dnsOptions;
         this._ipAddressType = config.ipAddressType;
         this._policyDocument = config.policyDocument;
@@ -163,6 +178,9 @@ export class CcVPCEndpoint extends cdktn.TerraformResource {
         this._vpcEndpointType = config.vpcEndpointType;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

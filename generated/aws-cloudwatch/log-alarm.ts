@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration that applies to the notifications this alarm sends when it performs its actions.
@@ -134,6 +135,19 @@ export class CcLogAlarm extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_log_alarm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::LogAlarm",l:[
+        {ActionConfiguration:"@1",ActionLogLineCount:"n",ActionLogLineRoleArn:1,ActionsEnabled:"b",AlarmActions:"[s]",AlarmDescription:1,AlarmName:1,ComparisonOperator:1,InsufficientDataActions:"[s]",OKActions:"[s]",QueryResultsToAlarm:"n",QueryResultsToEvaluate:"n",ScheduledQueryConfiguration:"@3",Tags:"(@5)",Threshold:"n",TreatMissingData:1,WarmUpConfiguration:"@6"},
+        {AlarmTagsPropagation:"@2"},
+        {Enabled:"b",ExcludedTagKeys:"(s)",IncludedTagKeys:"(s)"},
+        {AggregationExpression:1,LogGroupIdentifiers:"[s]",QueryString:1,ScheduleConfiguration:"@4",ScheduledQueryRoleARN:1,Tags:"(@5)"},
+        {EndTimeOffset:"n",ScheduleExpression:1,StartTimeOffset:"n"},
+        {Key:1,Value:1},
+        {OnlyStartEvaluatingAfterWarmUpPeriodEnds:"b",WarmUpPeriodDurationInMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogAlarm { return cfnRuntime.fromCfn(CcLogAlarm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -160,6 +174,11 @@ export class CcLogAlarm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLogAlarmProps) {
         this._actionConfiguration.internalValue = config.actionConfiguration;
         this._actionLogLineCount = config.actionLogLineCount;
         this._actionLogLineRoleArn = config.actionLogLineRoleArn;
@@ -178,6 +197,9 @@ export class CcLogAlarm extends cdktn.TerraformResource {
         this._treatMissingData = config.treatMissingData;
         this._warmUpConfiguration.internalValue = config.warmUpConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

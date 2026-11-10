@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCertificateProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies X.509 certificate information to be included in the issued certificate. An ``APIPassthrough`` or ``APICSRPassthrough`` template variant must be selected, or else this parameter is ignored.
@@ -79,6 +80,27 @@ export class CcCertificate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_acmpca_certificate", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ACMPCA::Certificate",l:[
+        {ApiPassthrough:"@1",CertificateAuthorityArn:1,CertificateSigningRequest:1,SigningAlgorithm:1,TemplateArn:1,Validity:"@14",ValidityNotBefore:"@14"},
+        {Extensions:"@2",Subject:"@10"},
+        {CertificatePolicies:"[@3]",CustomExtensions:"[@6]",ExtendedKeyUsage:"[@7]",KeyUsage:"@8",SubjectAlternativeNames:"[@9]"},
+        {CertPolicyId:1,PolicyQualifiers:"[@4]"},
+        {PolicyQualifierId:1,Qualifier:"@5"},
+        {CpsUri:1},
+        {Critical:"b",ObjectIdentifier:1,Value:1},
+        {ExtendedKeyUsageObjectIdentifier:1,ExtendedKeyUsageType:1},
+        {CRLSign:"b",DataEncipherment:"b",DecipherOnly:"b",DigitalSignature:"b",EncipherOnly:"b",KeyAgreement:"b",KeyCertSign:"b",KeyEncipherment:"b",NonRepudiation:"b"},
+        {DirectoryName:"@10",DnsName:1,EdiPartyName:"@12",IpAddress:1,OtherName:"@13",RegisteredId:1,Rfc822Name:["s","rfc_822_name"],UniformResourceIdentifier:1},
+        {CommonName:1,Country:1,CustomAttributes:"[@11]",DistinguishedNameQualifier:1,GenerationQualifier:1,GivenName:1,Initials:1,Locality:1,Organization:1,OrganizationalUnit:1,Pseudonym:1,SerialNumber:1,State:1,Surname:1,Title:1},
+        {ObjectIdentifier:1,Value:1},
+        {NameAssigner:1,PartyName:1},
+        {TypeId:1,Value:1},
+        {Type:1,Value:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCertificate { return cfnRuntime.fromCfn(CcCertificate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -105,6 +127,11 @@ export class CcCertificate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCertificateProps) {
         this._apiPassthrough.internalValue = config.apiPassthrough;
         this._certificateAuthorityArn = config.certificateAuthorityArn;
         this._certificateSigningRequest = config.certificateSigningRequest;
@@ -113,6 +140,9 @@ export class CcCertificate extends cdktn.TerraformResource {
         this._validity.internalValue = config.validity;
         this._validityNotBefore.internalValue = config.validityNotBefore;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

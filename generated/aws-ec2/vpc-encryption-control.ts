@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCEncryptionControlProps extends cdktn.TerraformMetaArguments {
     /**
     * Used to enable or disable EIGW exclusion
@@ -98,6 +99,14 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_encryption_control", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEncryptionControl",l:[
+        {EgressOnlyInternetGatewayExclusionInput:1,ElasticFileSystemExclusionInput:1,InternetGatewayExclusionInput:1,LambdaExclusionInput:1,Mode:1,NatGatewayExclusionInput:1,Tags:"[@1]",VirtualPrivateGatewayExclusionInput:1,VpcId:1,VpcLatticeExclusionInput:1,VpcPeeringExclusionInput:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEncryptionControl { return cfnRuntime.fromCfn(CcVPCEncryptionControl, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +133,11 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCEncryptionControlProps = {}) {
         this._egressOnlyInternetGatewayExclusionInput = config.egressOnlyInternetGatewayExclusionInput;
         this._elasticFileSystemExclusionInput = config.elasticFileSystemExclusionInput;
         this._internetGatewayExclusionInput = config.internetGatewayExclusionInput;
@@ -136,6 +150,9 @@ export class CcVPCEncryptionControl extends cdktn.TerraformResource {
         this._vpcLatticeExclusionInput = config.vpcLatticeExclusionInput;
         this._vpcPeeringExclusionInput = config.vpcPeeringExclusionInput;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

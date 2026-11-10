@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrackerConsumerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/location_tracker_consumer#consumer_arn CcTrackerConsumer#consumer_arn}
@@ -40,6 +41,13 @@ export class CcTrackerConsumer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_location_tracker_consumer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Location::TrackerConsumer",l:[
+        {ConsumerArn:1,TrackerName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrackerConsumer { return cfnRuntime.fromCfn(CcTrackerConsumer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -66,9 +74,17 @@ export class CcTrackerConsumer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrackerConsumerProps) {
         this._consumerArn = config.consumerArn;
         this._trackerName = config.trackerName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

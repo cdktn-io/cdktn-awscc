@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcComputeNodeGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Amazon Machine Image (AMI) that AWS PCS uses to launch instances. If not provided, AWS PCS uses the AMI ID specified in the custom launch template.
@@ -110,6 +111,23 @@ export class CcComputeNodeGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcs_compute_node_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCS::ComputeNodeGroup",l:[
+        {AmiId:1,ClusterId:1,CustomLaunchTemplate:"@1",IamInstanceProfileArn:1,InstanceConfigs:"[@2]",Name:1,NodeLifecycleActions:"@3",PurchaseOption:1,ScalingConfiguration:"@7",SlurmConfiguration:"@8",SpotOptions:"@10",SubnetIds:"[s]",Tags:"<s>"},
+        {TemplateId:1,Version:1},
+        {InstanceType:1},
+        {ScriptCachingPolicy:1,Stages:"@4"},
+        {NodeBootstrapped:"[@5]",NodeReady:"[@5]"},
+        {Arguments:"[s]",ExecutionPolicy:1,Name:1,OnError:1,ScriptSource:"@6"},
+        {Checksum:1,S3VersionId:1,ScriptLocation:1},
+        {MaxInstanceCount:"n",MinInstanceCount:"n"},
+        {GresCustomSettings:"[<s>]",ScaleDownIdleTimeInSeconds:"n",SlurmCustomSettings:"[@9]"},
+        {ParameterName:1,ParameterValue:1},
+        {AllocationStrategy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComputeNodeGroup { return cfnRuntime.fromCfn(CcComputeNodeGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +154,11 @@ export class CcComputeNodeGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcComputeNodeGroupProps) {
         this._amiId = config.amiId;
         this._clusterId = config.clusterId;
         this._customLaunchTemplate.internalValue = config.customLaunchTemplate;
@@ -150,6 +173,9 @@ export class CcComputeNodeGroup extends cdktn.TerraformResource {
         this._subnetIds = config.subnetIds;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

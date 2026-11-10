@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBotProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies whether to build the bot locales after bot creation completes.
@@ -98,6 +99,76 @@ export class CcBot extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lex_bot", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lex::Bot",l:[
+        {AutoBuildBotLocales:"b",BotFileS3Location:"@1",BotLocales:"(@2)",BotMembers:0,BotTags:"(@49)",BotType:0,DataPrivacy:"@50",Description:1,ErrorLogSettings:0,IdleSessionTTLInSeconds:"n",Name:1,Replication:0,RoleArn:1,TestBotAliasSettings:"@51",TestBotAliasTags:"(@49)"},
+        {S3Bucket:1,S3ObjectKey:1,S3ObjectVersion:1},
+        {AudioFillerSettings:0,CustomVocabulary:"@3",Description:1,GenerativeAISettings:0,Intents:"(@5)",LocaleId:1,NluConfidenceThreshold:"n",SlotTypes:"(@40)",SpeechDetectionSensitivity:0,SpeechRecognitionSettings:0,UnifiedSpeechSettings:0,VoiceSettings:"@48"},
+        {CustomVocabularyItems:"(@4)"},
+        {DisplayAs:0,Phrase:1,Weight:"n"},
+        {BedrockAgentIntentConfiguration:0,Description:1,DialogCodeHook:"@6",DisplayName:0,FulfillmentCodeHook:"@7",InitialResponseSetting:0,InputContexts:"[@18]",IntentClosingSetting:"@19",IntentConfirmationSetting:"@20",KendraConfiguration:"@28",Name:1,OutputContexts:"[@29]",ParentIntentSignature:1,QInConnectIntentConfiguration:0,QnAIntentConfiguration:0,SampleUtterances:"[@30]",SlotPriorities:"[@31]",Slots:"(@32)"},
+        {Enabled:"b"},
+        {Enabled:"b",FulfillmentUpdatesSpecification:"@8",IsActive:0,PostFulfillmentStatusSpecification:"@16"},
+        {Active:"b",StartResponse:"@9",TimeoutInSeconds:"n",UpdateResponse:"@15"},
+        {AllowInterrupt:"b",DelayInSeconds:"n",MessageGroups:"[@10]"},
+        {Message:"@11",Variations:"[@11]"},
+        {CustomPayload:"@12",ImageResponseCard:"@13",PlainTextMessage:"@12",SSMLMessage:"@12"},
+        {Value:1},
+        {Buttons:"[@14]",ImageUrl:1,Subtitle:1,Title:1},
+        {Text:1,Value:1},
+        {AllowInterrupt:"b",FrequencyInSeconds:"n",MessageGroups:"[@10]"},
+        {FailureConditional:0,FailureNextStep:0,FailureResponse:"@17",SuccessConditional:0,SuccessNextStep:0,SuccessResponse:"@17",TimeoutConditional:0,TimeoutNextStep:0,TimeoutResponse:"@17"},
+        {AllowInterrupt:"b",MessageGroupsList:"[@10]"},
+        {Name:1},
+        {ClosingResponse:"@17",Conditional:0,IsActive:"b",NextStep:0},
+        {CodeHook:0,ConfirmationConditional:0,ConfirmationNextStep:0,ConfirmationResponse:0,DeclinationConditional:0,DeclinationNextStep:0,DeclinationResponse:"@17",ElicitationCodeHook:0,FailureConditional:0,FailureNextStep:0,FailureResponse:0,IsActive:"b",PromptSpecification:"@21"},
+        {AllowInterrupt:"b",MaxRetries:"n",MessageGroupsList:"[@10]",MessageSelectionStrategy:1,PromptAttemptsSpecification:"<@22>"},
+        {AllowInterrupt:"b",AllowedInputTypes:"@23",AudioAndDTMFInputSpecification:"@24",TextInputSpecification:"@27"},
+        {AllowAudioInput:"b",AllowDTMFInput:"b"},
+        {AudioSpecification:"@25",DTMFSpecification:"@26",StartTimeoutMs:"n"},
+        {EndTimeoutMs:"n",MaxLengthMs:"n"},
+        {DeletionCharacter:1,EndCharacter:1,EndTimeoutMs:"n",MaxLength:"n"},
+        {StartTimeoutMs:"n"},
+        {KendraIndex:1,QueryFilterString:1,QueryFilterStringEnabled:"b"},
+        {Name:1,TimeToLiveInSeconds:"n",TurnsToLive:"n"},
+        {Utterance:1},
+        {Priority:"n",SlotName:1},
+        {Description:1,MultipleValuesSetting:"@33",Name:1,ObfuscationSetting:"@34",SlotTypeName:1,SubSlotSetting:0,ValueElicitationSetting:"@35"},
+        {AllowMultipleValues:"b"},
+        {ObfuscationSettingType:1},
+        {DefaultValueSpecification:"@36",PromptSpecification:"@21",SampleUtterances:"[@30]",SlotCaptureSetting:0,SlotConstraint:1,WaitAndContinueSpecification:"@38"},
+        {DefaultValueList:"[@37]"},
+        {DefaultValue:1},
+        {ContinueResponse:"@17",IsActive:"b",StillWaitingResponse:"@39",WaitingResponse:"@17"},
+        {AllowInterrupt:"b",FrequencyInSeconds:"n",MessageGroupsList:"[@10]",TimeoutInSeconds:"n"},
+        {CompositeSlotTypeSetting:0,Description:1,ExternalSourceSetting:"@41",Name:1,ParentSlotTypeSignature:1,SlotTypeValues:"[@44]",ValueSelectionSetting:"@45"},
+        {GrammarSlotTypeSetting:"@42"},
+        {Source:"@43"},
+        {KmsKeyArn:1,S3BucketName:1,S3ObjectKey:1},
+        {SampleValue:"@12",Synonyms:"[@12]"},
+        {AdvancedRecognitionSetting:"@46",RegexFilter:"@47",ResolutionStrategy:1},
+        {AudioRecognitionStrategy:1},
+        {Pattern:1},
+        {Engine:1,VoiceId:1},
+        {Key:1,Value:1},
+        {ChildDirected:"b"},
+        {BotAliasLocaleSettings:"(@52)",ConversationLogSettings:"@56",Description:1,SentimentAnalysisSettings:"@63"},
+        {BotAliasLocaleSetting:"@53",LocaleId:1},
+        {CodeHookSpecification:"@54",Enabled:"b"},
+        {LambdaCodeHook:"@55"},
+        {CodeHookInterfaceVersion:1,LambdaArn:1},
+        {AudioLogSettings:"(@57)",TextLogSettings:"(@60)"},
+        {Destination:"@58",Enabled:"b"},
+        {S3Bucket:"@59"},
+        {KmsKeyArn:1,LogPrefix:1,S3BucketArn:1},
+        {Destination:"@61",Enabled:"b"},
+        {CloudWatch:["@62","cloudwatch"]},
+        {CloudWatchLogGroupArn:["s","cloudwatch_log_group_arn"],LogPrefix:1},
+        {DetectSentiment:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBot { return cfnRuntime.fromCfn(CcBot, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +195,11 @@ export class CcBot extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBotProps) {
         this._autoBuildBotLocales = config.autoBuildBotLocales;
         this._botFileS3Location.internalValue = config.botFileS3Location;
         this._botLocales.internalValue = config.botLocales;
@@ -136,6 +212,9 @@ export class CcBot extends cdktn.TerraformResource {
         this._testBotAliasSettings.internalValue = config.testBotAliasSettings;
         this._testBotAliasTags.internalValue = config.testBotAliasTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

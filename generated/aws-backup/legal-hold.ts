@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLegalHoldProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the legal hold.
@@ -56,6 +57,16 @@ export class CcLegalHold extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_legal_hold", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::LegalHold",l:[
+        {Description:1,RecoveryPointSelection:"@1",Tags:"[@3]",Title:1},
+        {DateRange:"@2",ResourceIdentifiers:"[s]",VaultNames:"[s]"},
+        {FromDate:1,ToDate:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLegalHold { return cfnRuntime.fromCfn(CcLegalHold, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcLegalHold extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLegalHoldProps) {
         this._description = config.description;
         this._recoveryPointSelection.internalValue = config.recoveryPointSelection;
         this._tags.internalValue = config.tags;
         this._title = config.title;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

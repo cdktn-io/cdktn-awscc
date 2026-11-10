@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/amplify_app#access_token CcApp#access_token}
@@ -104,6 +105,20 @@ export class CcApp extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::App",l:[
+        {AccessToken:1,AutoBranchCreationConfig:"@1",BasicAuthConfig:"@2",BuildSpec:1,CacheConfig:"@4",ComputeRoleArn:1,CustomHeaders:1,CustomRules:"[@5]",Description:1,EnableBranchAutoDeletion:"b",EnvironmentVariables:"[@3]",IAMServiceRole:1,JobConfig:"@6",Name:1,OauthToken:1,Platform:1,Repository:1,Tags:"[@7]"},
+        {AutoBranchCreationPatterns:"[s]",BasicAuthConfig:"@2",BuildSpec:1,EnableAutoBranchCreation:"b",EnableAutoBuild:"b",EnablePerformanceMode:"b",EnablePullRequestPreview:"b",EnvironmentVariables:"[@3]",Framework:1,PullRequestEnvironmentName:1,Stage:1},
+        {EnableBasicAuth:"b",Password:1,Username:1},
+        {Name:1,Value:1},
+        {Type:1},
+        {Condition:1,Source:1,Status:1,Target:1},
+        {BuildComputeType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApp { return cfnRuntime.fromCfn(CcApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +145,11 @@ export class CcApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppProps) {
         this._accessToken = config.accessToken;
         this._autoBranchCreationConfig.internalValue = config.autoBranchCreationConfig;
         this._basicAuthConfig.internalValue = config.basicAuthConfig;
@@ -149,6 +169,9 @@ export class CcApp extends cdktn.TerraformResource {
         this._repository = config.repository;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

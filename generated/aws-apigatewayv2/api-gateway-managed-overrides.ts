@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiGatewayManagedOverridesProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the API for which to override the configuration of API Gateway-managed resources.
@@ -56,6 +57,18 @@ export class CcApiGatewayManagedOverrides extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_api_gateway_managed_overrides", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::ApiGatewayManagedOverrides",l:[
+        {ApiId:1,Integration:"@1",Route:"@2",Stage:"@3"},
+        {Description:1,IntegrationMethod:1,PayloadFormatVersion:1,TimeoutInMillis:"n"},
+        {AuthorizationScopes:"[s]",AuthorizationType:1,AuthorizerId:1,OperationName:1,Target:1},
+        {AccessLogSettings:"@4",AutoDeploy:"b",DefaultRouteSettings:"@5",Description:1,RouteSettings:"<@5>",StageVariables:"<s>"},
+        {DestinationArn:1,Format:1},
+        {DataTraceEnabled:0,DetailedMetricsEnabled:"b",LoggingLevel:0,ThrottlingBurstLimit:"n",ThrottlingRateLimit:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiGatewayManagedOverrides { return cfnRuntime.fromCfn(CcApiGatewayManagedOverrides, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +95,19 @@ export class CcApiGatewayManagedOverrides extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiGatewayManagedOverridesProps) {
         this._apiId = config.apiId;
         this._integration.internalValue = config.integration;
         this._route.internalValue = config.route;
         this._stage.internalValue = config.stage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

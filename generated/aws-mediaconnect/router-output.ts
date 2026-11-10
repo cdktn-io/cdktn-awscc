@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouterOutputProps extends cdktn.TerraformMetaArguments {
     /**
     * The Availability Zone where you want to create the router output. This must be a valid Availability Zone for the region specified by regionName, or the current region if no regionName is provided.
@@ -88,6 +89,33 @@ export class CcRouterOutput extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_router_output", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::RouterOutput",l:[
+        {AvailabilityZone:1,Configuration:"@1",FabricConfiguration:"@17",MaintenanceConfiguration:"@18",MaximumBitrate:"n",Name:1,RegionName:1,RoutingScope:1,Tags:"[@20]",Tier:1},
+        {MediaConnectFlow:"@2",MediaLiveInput:"@6",Standard:"@7"},
+        {DestinationTransitEncryption:"@3",FlowArn:1,FlowSourceArn:1},
+        {EncryptionKeyConfiguration:"@4",EncryptionKeyType:1},
+        {Automatic:"j",SecretsManager:"@5"},
+        {RoleArn:1,SecretArn:1},
+        {DestinationTransitEncryption:"@3",MediaLiveInputArn:1,MediaLivePipelineId:1},
+        {NetworkInterfaceArn:1,Protocol:1,ProtocolConfiguration:"@8"},
+        {Rist:"@9",RtmpPush:"@10",Rtp:"@13",SrtCaller:"@14",SrtListener:"@16"},
+        {DestinationAddress:1,DestinationPort:"n"},
+        {ApplicationName:1,DestinationAddress:1,DestinationPort:"n",StreamName:1,TlsEncryption:"@11"},
+        {EncryptionConfiguration:"@12",EncryptionType:1},
+        {Public:"j"},
+        {DestinationAddress:1,DestinationPort:"n",ForwardErrorCorrection:1},
+        {DestinationAddress:1,DestinationPort:"n",EncryptionConfiguration:"@15",MinimumLatencyMilliseconds:"n",StreamId:1},
+        {EncryptionKey:"@5"},
+        {EncryptionConfiguration:"@15",MinimumLatencyMilliseconds:"n",Port:"n"},
+        {RecoveryLatencyMode:1},
+        {Default:"j",PreferredDayTime:"@19"},
+        {Day:1,Time:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouterOutput { return cfnRuntime.fromCfn(CcRouterOutput, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +142,11 @@ export class CcRouterOutput extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRouterOutputProps) {
         this._availabilityZone = config.availabilityZone;
         this._configuration.internalValue = config.configuration;
         this._fabricConfiguration.internalValue = config.fabricConfiguration;
@@ -125,6 +158,9 @@ export class CcRouterOutput extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._tier = config.tier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

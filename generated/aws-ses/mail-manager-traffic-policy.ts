@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMailManagerTrafficPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ses_mail_manager_traffic_policy#default_action CcMailManagerTrafficPolicy#default_action}
@@ -52,6 +53,25 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_mail_manager_traffic_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::MailManagerTrafficPolicy",l:[
+        {DefaultAction:1,MaxMessageSizeBytes:"n",PolicyStatements:"[@1]",Tags:"[@12]",TrafficPolicyName:1},
+        {Action:1,Conditions:"[@2]"},
+        {BooleanExpression:"@3",IpExpression:"@7",Ipv6Expression:["@7","ipv_6_expression"],StringExpression:"@9",TlsExpression:"@11"},
+        {Evaluate:"@4",Operator:1},
+        {Analysis:"@5",IsInAddressList:"@6"},
+        {Analyzer:1,ResultField:1},
+        {AddressLists:"[s]",Attribute:1},
+        {Evaluate:"@8",Operator:1,Values:"[s]"},
+        {Attribute:1},
+        {Evaluate:"@10",Operator:1,Values:"[s]"},
+        {Analysis:"@5",Attribute:1},
+        {Evaluate:"@8",Operator:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMailManagerTrafficPolicy { return cfnRuntime.fromCfn(CcMailManagerTrafficPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +98,20 @@ export class CcMailManagerTrafficPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMailManagerTrafficPolicyProps) {
         this._defaultAction = config.defaultAction;
         this._maxMessageSizeBytes = config.maxMessageSizeBytes;
         this._policyStatements.internalValue = config.policyStatements;
         this._tags.internalValue = config.tags;
         this._trafficPolicyName = config.trafficPolicyName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

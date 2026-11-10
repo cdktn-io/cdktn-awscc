@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliverySourceProps extends cdktn.TerraformMetaArguments {
     /**
     * A map of key-value pairs to configure the delivery source. Both keys and values must be between 1 and 255 characters in length.
@@ -62,6 +63,14 @@ export class CcDeliverySource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_delivery_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::DeliverySource",l:[
+        {DeliverySourceConfiguration:"<s>",LogType:1,Name:1,ResourceArn:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeliverySource { return cfnRuntime.fromCfn(CcDeliverySource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcDeliverySource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeliverySourceProps) {
         this._deliverySourceConfiguration = config.deliverySourceConfiguration;
         this._logType = config.logType;
         this._name = config.name;
         this._resourceArn = config.resourceArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

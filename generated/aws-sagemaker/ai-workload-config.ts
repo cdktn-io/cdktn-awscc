@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAIWorkloadConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the AI workload configuration. The name must be unique within your AWS account in the current AWS Region. Only lowercase letters and digits are accepted: DeleteAIWorkloadConfig lowercases the name before looking it up, so a name containing an uppercase letter produces a configuration that can be created and read but never deleted.
@@ -56,6 +57,20 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_ai_workload_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::AIWorkloadConfig",l:[
+        {AIWorkloadConfigName:1,AIWorkloadConfigs:"@1",DatasetConfig:"@3",Tags:"(@7)"},
+        {WorkloadSpec:"@2"},
+        {Inline:1},
+        {InputDataConfig:"[@4]"},
+        {ChannelName:1,DataSource:"@5"},
+        {S3DataSource:"@6"},
+        {S3Uri:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAIWorkloadConfig { return cfnRuntime.fromCfn(CcAIWorkloadConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +97,19 @@ export class CcAIWorkloadConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAIWorkloadConfigProps) {
         this._aiWorkloadConfigName = config.aiWorkloadConfigName;
         this._aiWorkloadConfigs.internalValue = config.aiWorkloadConfigs;
         this._datasetConfig.internalValue = config.datasetConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

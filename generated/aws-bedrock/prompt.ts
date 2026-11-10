@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPromptProps extends cdktn.TerraformMetaArguments {
     /**
     * A KMS key ARN
@@ -68,6 +69,32 @@ export class CcPrompt extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_prompt", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::Prompt",l:[
+        {CustomerEncryptionKeyArn:1,DefaultVariant:1,Description:1,Name:1,Tags:"<s>",Variants:"[@1]"},
+        {AdditionalModelRequestFields:"j",GenAiResource:"@2",InferenceConfiguration:"@4",Metadata:"[@6]",ModelId:1,Name:1,TemplateConfiguration:"@7",TemplateType:1},
+        {Agent:"@3"},
+        {AgentIdentifier:1},
+        {Text:"@5"},
+        {MaxTokens:"n",StopSequences:"[s]",Temperature:"n",TopP:"n"},
+        {Key:1,Value:1},
+        {Chat:"@8",Text:"@18"},
+        {InputVariables:"[@9]",Messages:"[@10]",System:["[@11]","system","systemAttribute"],ToolConfiguration:"@13"},
+        {Name:1},
+        {Content:"[@11]",Role:1},
+        {CachePoint:"@12",Text:1},
+        {Type:1},
+        {ToolChoice:"@14",Tools:"[@15]"},
+        {Any:"j",Auto:"j",Tool:"@9"},
+        {CachePoint:"@12",ToolSpec:"@16"},
+        {Description:1,InputSchema:"@17",Name:1},
+        {Json:"j"},
+        {CachePoint:"@12",InputVariables:"[@9]",Text:1,TextS3Location:"@19"},
+        {Bucket:1,Key:1,Version:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrompt { return cfnRuntime.fromCfn(CcPrompt, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +121,11 @@ export class CcPrompt extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPromptProps) {
         this._customerEncryptionKeyArn = config.customerEncryptionKeyArn;
         this._defaultVariant = config.defaultVariant;
         this._description = config.description;
@@ -101,6 +133,9 @@ export class CcPrompt extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._variants.internalValue = config.variants;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

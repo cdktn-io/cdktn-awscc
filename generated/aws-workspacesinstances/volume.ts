@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeProps extends cdktn.TerraformMetaArguments {
     /**
     * The Availability Zone in which to create the volume
@@ -86,6 +87,15 @@ export class CcVolume extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesinstances_volume", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkspacesInstances::Volume",l:[
+        {AvailabilityZone:1,Encrypted:"b",Iops:"n",KmsKeyId:1,SizeInGB:"n",SnapshotId:1,TagSpecifications:"[@1]",Throughput:"n",VolumeType:1},
+        {ResourceType:1,Tags:"[@2]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolume { return cfnRuntime.fromCfn(CcVolume, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +122,11 @@ export class CcVolume extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeProps) {
         this._availabilityZone = config.availabilityZone;
         this._encrypted = config.encrypted;
         this._iops = config.iops;
@@ -122,6 +137,9 @@ export class CcVolume extends cdktn.TerraformResource {
         this._throughput = config.throughput;
         this._volumeType = config.volumeType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

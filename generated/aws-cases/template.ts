@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * A description explaining the purpose and use case for this template. Should indicate what types of cases this template is designed for and any specific workflow it supports.
@@ -80,6 +81,17 @@ export class CcTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cases_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cases::Template",l:[
+        {Description:1,DomainId:1,LayoutConfiguration:"@1",Name:1,RequiredFields:"[@2]",Rules:"[@3]",Status:1,Tags:"[@4]"},
+        {DefaultLayout:1},
+        {FieldId:1},
+        {CaseRuleId:1,FieldId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplate { return cfnRuntime.fromCfn(CcTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +118,11 @@ export class CcTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateProps) {
         this._description = config.description;
         this._domainId = config.domainId;
         this._layoutConfiguration.internalValue = config.layoutConfiguration;
@@ -115,6 +132,9 @@ export class CcTemplate extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

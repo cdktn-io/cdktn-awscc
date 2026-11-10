@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationAggregatorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/config_configuration_aggregator#account_aggregation_sources CcConfigurationAggregator#account_aggregation_sources}
@@ -52,6 +53,16 @@ export class CcConfigurationAggregator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_configuration_aggregator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::ConfigurationAggregator",l:[
+        {AccountAggregationSources:"[@1]",ConfigurationAggregatorName:1,OrganizationAggregationSource:"@2",Tags:"[@3]"},
+        {AccountIds:"[s]",AllAwsRegions:"b",AwsRegions:"[s]"},
+        {AllAwsRegions:"b",AwsRegions:"[s]",RoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationAggregator { return cfnRuntime.fromCfn(CcConfigurationAggregator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,11 +89,19 @@ export class CcConfigurationAggregator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationAggregatorProps = {}) {
         this._accountAggregationSources.internalValue = config.accountAggregationSources;
         this._configurationAggregatorName = config.configurationAggregatorName;
         this._organizationAggregationSource.internalValue = config.organizationAggregationSource;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

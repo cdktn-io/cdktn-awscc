@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSqlHaStandbyDetectedInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the EC2 instance to enable for SQL Server high availability standby detection.
@@ -44,6 +45,13 @@ export class CcSqlHaStandbyDetectedInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_sql_ha_standby_detected_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SqlHaStandbyDetectedInstance",l:[
+        {InstanceId:1,SqlServerCredentials:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSqlHaStandbyDetectedInstance { return cfnRuntime.fromCfn(CcSqlHaStandbyDetectedInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcSqlHaStandbyDetectedInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSqlHaStandbyDetectedInstanceProps) {
         this._instanceId = config.instanceId;
         this._sqlServerCredentials = config.sqlServerCredentials;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

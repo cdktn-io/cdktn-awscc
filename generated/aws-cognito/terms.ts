@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTermsProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_terms#client_id CcTerms#client_id}
@@ -56,6 +57,13 @@ export class CcTerms extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_terms", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::Terms",l:[
+        {ClientId:1,Enforcement:1,Links:"<s>",TermsName:1,TermsSource:1,UserPoolId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTerms { return cfnRuntime.fromCfn(CcTerms, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +90,11 @@ export class CcTerms extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTermsProps) {
         this._clientId = config.clientId;
         this._enforcement = config.enforcement;
         this._links = config.links;
@@ -89,6 +102,9 @@ export class CcTerms extends cdktn.TerraformResource {
         this._termsSource = config.termsSource;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

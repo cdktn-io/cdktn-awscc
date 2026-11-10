@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomDataIdentifierProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of custom data identifier.
@@ -74,6 +75,14 @@ export class CcCustomDataIdentifier extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_macie_custom_data_identifier", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Macie::CustomDataIdentifier",l:[
+        {Description:1,IgnoreWords:"[s]",Keywords:"[s]",MaximumMatchDistance:"n",Name:1,Regex:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomDataIdentifier { return cfnRuntime.fromCfn(CcCustomDataIdentifier, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcCustomDataIdentifier extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomDataIdentifierProps) {
         this._description = config.description;
         this._ignoreWords = config.ignoreWords;
         this._keywords = config.keywords;
@@ -108,6 +122,9 @@ export class CcCustomDataIdentifier extends cdktn.TerraformResource {
         this._regex = config.regex;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcComputeQuotaProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether the compute allocation rule is active. Defaults service-side to 'Enabled' when omitted on Create.
@@ -74,6 +75,13 @@ export class CcComputeQuota extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_compute_quota", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComputeQuota { return cfnRuntime.fromCfn(CcComputeQuota, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +108,11 @@ export class CcComputeQuota extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcComputeQuotaProps) {
         this._activationState = config.activationState;
         this._clusterArn = config.clusterArn;
         this._computeQuotaConfig.internalValue = config.computeQuotaConfig;
@@ -108,6 +121,9 @@ export class CcComputeQuota extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

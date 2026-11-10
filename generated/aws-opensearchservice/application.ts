@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * List of application configurations.
@@ -74,6 +75,16 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opensearchservice_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearchService::Application",l:[
+        {AppConfigs:"[@1]",DataSources:"[@2]",Endpoint:1,IamIdentityCenterOptions:"@3",KmsKeyArn:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1},
+        {DataSourceArn:1,DataSourceDescription:1},
+        {Enabled:"b",IamIdentityCenterInstanceArn:1,IamRoleForIdentityCenterApplicationArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._appConfigs.internalValue = config.appConfigs;
         this._dataSources.internalValue = config.dataSources;
         this._endpoint = config.endpoint;
@@ -108,6 +124,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

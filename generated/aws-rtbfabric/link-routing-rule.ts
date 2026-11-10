@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLinkRoutingRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Conditions for a routing rule. All non-null fields must match (AND logic). At least one field must be set. HostHeader and HostHeaderWildcard are mutually exclusive. PathPrefix and PathExact are mutually exclusive.
@@ -56,6 +57,15 @@ export class CcLinkRoutingRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rtbfabric_link_routing_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RTBFabric::LinkRoutingRule",l:[
+        {Conditions:"@1",GatewayId:1,LinkId:1,Priority:"n",Tags:"(@2)"},
+        {HostHeader:1,HostHeaderWildcard:1,PathExact:1,PathPrefix:1,QueryStringEquals:"@2",QueryStringExists:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLinkRoutingRule { return cfnRuntime.fromCfn(CcLinkRoutingRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,12 +92,20 @@ export class CcLinkRoutingRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLinkRoutingRuleProps) {
         this._conditions.internalValue = config.conditions;
         this._gatewayId = config.gatewayId;
         this._linkId = config.linkId;
         this._priority = config.priority;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

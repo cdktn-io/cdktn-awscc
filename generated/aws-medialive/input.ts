@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInputProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of the destinations of the input (PUSH-type).
@@ -132,6 +133,32 @@ export class CcInput extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_input", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::Input",l:[
+        {Destinations:"[@1]",InputDevices:"[@4]",InputNetworkLocation:1,InputSecurityGroups:"[s]",MediaConnectFlows:"[@5]",MulticastSettings:"@6",Name:1,RoleArn:1,RouterSettings:"@8",SdiSources:"[s]",Smpte2110ReceiverGroupSettings:["@10","smpte_2110_receiver_group_settings"],Sources:"[@14]",SrtSettings:"@15",Tags:"<s>",Type:1,Vpc:"@19"},
+        {Ip:1,Network:1,NetworkRoutes:"[@2]",Port:1,StaticIpAddress:1,StreamName:1,Url:1,Vpc:"@3"},
+        {Cidr:1,Gateway:1},
+        {AvailabilityZone:1,NetworkInterfaceId:1},
+        {Id:1},
+        {FlowArn:1},
+        {Sources:"[@7]"},
+        {SourceIp:1,Url:1},
+        {Destinations:"[@9]",EncryptionType:1,SecretArn:1},
+        {AvailabilityZoneName:1,RouterOutputArn:1},
+        {Smpte2110ReceiverGroups:["[@11]","smpte_2110_receiver_groups"]},
+        {SdpSettings:"@12"},
+        {AncillarySdps:"[@13]",AudioSdps:"[@13]",VideoSdp:"@13"},
+        {MediaIndex:"n",SdpUrl:1},
+        {PasswordParam:1,Url:1,Username:1},
+        {SrtCallerSources:"[@16]",SrtListenerSettings:"@18"},
+        {Decryption:"@17",MinimumLatency:"n",SrtListenerAddress:1,SrtListenerPort:1,StreamId:1},
+        {Algorithm:1,PassphraseSecretArn:1},
+        {Decryption:"@17",MinimumLatency:"n",StreamId:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInput { return cfnRuntime.fromCfn(CcInput, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -158,6 +185,11 @@ export class CcInput extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInputProps = {}) {
         this._destinations.internalValue = config.destinations;
         this._inputDevices.internalValue = config.inputDevices;
         this._inputNetworkLocation = config.inputNetworkLocation;
@@ -175,6 +207,9 @@ export class CcInput extends cdktn.TerraformResource {
         this._type = config.type;
         this._vpc.internalValue = config.vpc;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactProps extends cdktn.TerraformMetaArguments {
     /**
     * Alias of the contact. String value with 20 to 256 characters. Only alphabetical, numeric characters, dash, or underscore allowed.
@@ -60,6 +61,18 @@ export class CcContact extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmcontacts_contact", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMContacts::Contact",l:[
+        {Alias:1,DisplayName:1,Plan:"[@1]",Tags:"[@5]",Type:1},
+        {DurationInMinutes:"n",RotationIds:"[s]",Targets:"[@2]"},
+        {ChannelTargetInfo:"@3",ContactTargetInfo:"@4"},
+        {ChannelId:1,RetryIntervalInMinutes:"n"},
+        {ContactId:1,IsEssential:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContact { return cfnRuntime.fromCfn(CcContact, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +99,20 @@ export class CcContact extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContactProps) {
         this._alias = config.alias;
         this._displayName = config.displayName;
         this._plan.internalValue = config.plan;
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

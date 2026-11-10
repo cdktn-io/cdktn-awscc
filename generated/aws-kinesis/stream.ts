@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * The final list of shard-level metrics
@@ -92,6 +93,16 @@ export class CcStream extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesis_stream", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kinesis::Stream",l:[
+        {DesiredShardLevelMetrics:"(s)",MaxRecordSizeInKiB:"n",Name:1,RecordDistributionStrategy:1,RetentionPeriodHours:"n",ShardCount:"n",StreamEncryption:"@1",StreamModeDetails:"@2",Tags:"[@3]",WarmThroughputMiBps:"n"},
+        {EncryptionType:1,KeyId:1},
+        {StreamMode:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStream { return cfnRuntime.fromCfn(CcStream, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcStream extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStreamProps = {}) {
         this._desiredShardLevelMetrics = config.desiredShardLevelMetrics;
         this._maxRecordSizeInKiB = config.maxRecordSizeInKiB;
         this._name = config.name;
@@ -129,6 +145,9 @@ export class CcStream extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._warmThroughputMiBps = config.warmThroughputMiBps;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

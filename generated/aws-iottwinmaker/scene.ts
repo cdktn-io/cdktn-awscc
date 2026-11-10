@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSceneProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of capabilities that the scene uses to render.
@@ -74,6 +75,13 @@ export class CcScene extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iottwinmaker_scene", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTTwinMaker::Scene",l:[
+        {Capabilities:"(s)",ContentLocation:1,Description:1,SceneId:1,SceneMetadata:"<s>",Tags:"<s>",WorkspaceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScene { return cfnRuntime.fromCfn(CcScene, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +108,11 @@ export class CcScene extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSceneProps) {
         this._capabilities = config.capabilities;
         this._contentLocation = config.contentLocation;
         this._description = config.description;
@@ -108,6 +121,9 @@ export class CcScene extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._workspaceId = config.workspaceId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

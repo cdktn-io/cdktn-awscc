@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBClusterEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of the custom endpoint.
@@ -68,6 +69,14 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_cluster_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBClusterEndpoint",l:[
+        {CustomEndpointType:1,DBClusterEndpointIdentifier:1,DBClusterIdentifier:1,ExcludedMembers:"(s)",StaticMembers:"(s)",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBClusterEndpoint { return cfnRuntime.fromCfn(CcDBClusterEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBClusterEndpointProps) {
         this._customEndpointType = config.customEndpointType;
         this._dbClusterEndpointIdentifier = config.dbClusterEndpointIdentifier;
         this._dbClusterIdentifier = config.dbClusterIdentifier;
@@ -101,6 +115,9 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
         this._staticMembers = config.staticMembers;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

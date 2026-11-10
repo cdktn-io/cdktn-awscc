@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAuthorizerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_authorizer#auth_type CcAuthorizer#auth_type}
@@ -72,6 +73,13 @@ export class CcAuthorizer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_authorizer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::Authorizer",l:[
+        {AuthType:1,AuthorizerCredentials:1,AuthorizerResultTtlInSeconds:"n",AuthorizerUri:1,IdentitySource:1,IdentityValidationExpression:1,Name:1,ProviderARNs:"(s)",RestApiId:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAuthorizer { return cfnRuntime.fromCfn(CcAuthorizer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +106,11 @@ export class CcAuthorizer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAuthorizerProps) {
         this._authType = config.authType;
         this._authorizerCredentials = config.authorizerCredentials;
         this._authorizerResultTtlInSeconds = config.authorizerResultTtlInSeconds;
@@ -109,6 +122,9 @@ export class CcAuthorizer extends cdktn.TerraformResource {
         this._restApiId = config.restApiId;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

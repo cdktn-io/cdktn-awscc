@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRegistryRecordProps extends cdktn.TerraformMetaArguments {
     /**
     * The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false).
@@ -86,6 +87,32 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_agentregistry_registry_record", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AgentRegistry::RegistryRecord",l:[
+        {CustomMetadata:"j",Description:1,Descriptors:"@1",DisplayName:1,Name:1,RecordType:1,RecordVersion:1,RegistryId:1,Tags:"[@19]"},
+        {A2aAgentCard:["@2","a2_a_agent_card"],AgentSkillsDefinition:"@9",Agui:"@14",Custom:"@15",Http:"@14",McpServer:"@16"},
+        {Data:1,DataSchemaVersion:1,Source:"@3"},
+        {FromUrl:"@4"},
+        {CredentialProviderConfigurations:"[@5]",Url:1},
+        {CredentialProvider:"@6",CredentialProviderType:1},
+        {IamCredentialProvider:"@7",OauthCredentialProvider:"@8"},
+        {Region:1,RoleArn:1,Service:1},
+        {CustomParameters:"<s>",GrantType:1,ProviderArn:1,Scopes:"[s]"},
+        {AdditionalData:"@10",Data:1,DataSchemaVersion:1},
+        {SkillMd:"@11"},
+        {Data:1,DataSchemaVersion:1,Source:"@12"},
+        {FromUrl:"@13"},
+        {Url:1},
+        {Source:"@12"},
+        {Data:1},
+        {AdditionalData:"@17",Data:1,DataSchemaVersion:1,Source:"@3"},
+        {Tools:"@18"},
+        {Data:1,DataSchemaVersion:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRegistryRecord { return cfnRuntime.fromCfn(CcRegistryRecord, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +139,11 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRegistryRecordProps) {
         this._customMetadata = config.customMetadata;
         this._description = config.description;
         this._descriptors.internalValue = config.descriptors;
@@ -122,6 +154,9 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
         this._registryId = config.registryId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

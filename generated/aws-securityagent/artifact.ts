@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcArtifactProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the agent space to add the artifact to.
@@ -56,6 +57,13 @@ export class CcArtifact extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityagent_artifact", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityAgent::Artifact",l:[
+        {AgentSpaceId:1,ArtifactContent:1,ArtifactType:1,FileName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcArtifact { return cfnRuntime.fromCfn(CcArtifact, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcArtifact extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcArtifactProps) {
         this._agentSpaceId = config.agentSpaceId;
         this._artifactContent = config.artifactContent;
         this._artifactType = config.artifactType;
         this._fileName = config.fileName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

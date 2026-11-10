@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataCatalogEncryptionSettingsProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Data Catalog in which the settings are created.
@@ -44,6 +45,16 @@ export class CcDataCatalogEncryptionSettings extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_data_catalog_encryption_settings", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::DataCatalogEncryptionSettings",l:[
+        {CatalogId:1,DataCatalogEncryptionSettings:"@1"},
+        {ConnectionPasswordEncryption:"@2",EncryptionAtRest:"@3"},
+        {KmsKeyId:1,ReturnConnectionPasswordEncrypted:"b"},
+        {CatalogEncryptionMode:1,CatalogEncryptionServiceRole:1,SseAwsKmsKeyId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataCatalogEncryptionSettings { return cfnRuntime.fromCfn(CcDataCatalogEncryptionSettings, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +81,17 @@ export class CcDataCatalogEncryptionSettings extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataCatalogEncryptionSettingsProps) {
         this._catalogId = config.catalogId;
         this._dataCatalogEncryptionSettings.internalValue = config.dataCatalogEncryptionSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

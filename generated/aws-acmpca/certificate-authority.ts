@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCertificateAuthorityProps extends cdktn.TerraformMetaArguments {
     /**
     * Structure that contains CSR pass through extension information used by the CreateCertificateAuthority action.
@@ -84,6 +85,27 @@ export class CcCertificateAuthority extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_acmpca_certificate_authority", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ACMPCA::CertificateAuthority",l:[
+        {CsrExtensions:"@1",KeyAlgorithm:1,KeyStorageSecurityStandard:1,RevocationConfiguration:"@10",SigningAlgorithm:1,Subject:"@5",Tags:"[@14]",Type:1,UsageMode:1},
+        {KeyUsage:"@2",SubjectInformationAccess:"[@3]"},
+        {CRLSign:"b",DataEncipherment:"b",DecipherOnly:"b",DigitalSignature:"b",EncipherOnly:"b",KeyAgreement:"b",KeyCertSign:"b",KeyEncipherment:"b",NonRepudiation:"b"},
+        {AccessLocation:"@4",AccessMethod:"@9"},
+        {DirectoryName:"@5",DnsName:1,EdiPartyName:"@7",IpAddress:1,OtherName:"@8",RegisteredId:1,Rfc822Name:["s","rfc_822_name"],UniformResourceIdentifier:1},
+        {CommonName:1,Country:1,CustomAttributes:"[@6]",DistinguishedNameQualifier:1,GenerationQualifier:1,GivenName:1,Initials:1,Locality:1,Organization:1,OrganizationalUnit:1,Pseudonym:1,SerialNumber:1,State:1,Surname:1,Title:1},
+        {ObjectIdentifier:1,Value:1},
+        {NameAssigner:1,PartyName:1},
+        {TypeId:1,Value:1},
+        {AccessMethodType:1,CustomObjectIdentifier:1},
+        {CrlConfiguration:"@11",OcspConfiguration:"@13"},
+        {CrlDistributionPointExtensionConfiguration:"@12",CrlType:1,CustomCname:1,CustomPath:1,Enabled:"b",ExpirationInDays:"n",S3BucketName:1,S3ObjectAcl:1},
+        {OmitExtension:"b"},
+        {Enabled:"b",OcspCustomCname:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCertificateAuthority { return cfnRuntime.fromCfn(CcCertificateAuthority, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +132,11 @@ export class CcCertificateAuthority extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCertificateAuthorityProps) {
         this._csrExtensions.internalValue = config.csrExtensions;
         this._keyAlgorithm = config.keyAlgorithm;
         this._keyStorageSecurityStandard = config.keyStorageSecurityStandard;
@@ -120,6 +147,9 @@ export class CcCertificateAuthority extends cdktn.TerraformResource {
         this._type = config.type;
         this._usageMode = config.usageMode;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

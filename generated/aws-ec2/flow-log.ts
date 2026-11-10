@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowLogProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the IAM role that allows Amazon EC2 to publish flow logs across accounts.
@@ -108,6 +109,16 @@ export class CcFlowLog extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_flow_log", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::FlowLog",l:[
+        {DeliverCrossAccountRole:1,DeliverLogsPermissionArn:1,DestinationOptions:"@1",LogDestination:1,LogDestinationType:1,LogFormat:1,LogGroupName:1,MaxAggregationInterval:"n",ResourceId:1,ResourceType:1,TagFieldSpecifications:"[@2]",Tags:"[@3]",TrafficType:1},
+        {FileFormat:1,HiveCompatiblePartitions:"b",PerHourPartition:"b"},
+        {ResourceType:1,TagKeys:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowLog { return cfnRuntime.fromCfn(CcFlowLog, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +145,11 @@ export class CcFlowLog extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowLogProps) {
         this._deliverCrossAccountRole = config.deliverCrossAccountRole;
         this._deliverLogsPermissionArn = config.deliverLogsPermissionArn;
         this._destinationOptions.internalValue = config.destinationOptions;
@@ -148,6 +164,9 @@ export class CcFlowLog extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._trafficType = config.trafficType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

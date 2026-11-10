@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrailProps extends cdktn.TerraformMetaArguments {
     /**
     * The advanced event selectors that were used to select events for the data store.
@@ -130,6 +131,20 @@ export class CcTrail extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudtrail_trail", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudTrail::Trail",l:[
+        {AdvancedEventSelectors:"(@1)",AggregationConfigurations:"(@3)",CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],CloudWatchLogsRoleArn:["s","cloudwatch_logs_role_arn"],EnableLogFileValidation:"b",EventSelectors:"(@4)",IncludeGlobalServiceEvents:"b",InsightSelectors:"(@6)",IsLogging:"b",IsMultiRegionTrail:"b",IsOrganizationTrail:"b",KMSKeyId:1,S3BucketName:1,S3KeyPrefix:1,SnsTopicName:1,Tags:"[@7]",TrailName:1},
+        {FieldSelectors:"(@2)",Name:1},
+        {EndsWith:"(s)",Equals:["(s)","equals","equalTo"],Field:1,NotEndsWith:"(s)",NotEquals:"(s)",NotStartsWith:"(s)",StartsWith:"(s)"},
+        {EventCategory:1,Templates:"(s)"},
+        {DataResources:"(@5)",ExcludeManagementEventSources:"(s)",IncludeManagementEvents:"b",ReadWriteType:1},
+        {Type:1,Values:"(s)"},
+        {EventCategories:"(s)",InsightType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrail { return cfnRuntime.fromCfn(CcTrail, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -156,6 +171,11 @@ export class CcTrail extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrailProps) {
         this._advancedEventSelectors.internalValue = config.advancedEventSelectors;
         this._aggregationConfigurations.internalValue = config.aggregationConfigurations;
         this._cloudwatchLogsLogGroupArn = config.cloudwatchLogsLogGroupArn;
@@ -174,6 +194,9 @@ export class CcTrail extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._trailName = config.trailName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

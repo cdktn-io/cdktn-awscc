@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyStatementProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/entityresolution_policy_statement#action CcPolicyStatement#action}
@@ -60,6 +61,13 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_entityresolution_policy_statement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EntityResolution::PolicyStatement",l:[
+        {Action:"[s]",Arn:1,Condition:1,Effect:1,Principal:"[s]",StatementId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicyStatement { return cfnRuntime.fromCfn(CcPolicyStatement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +94,11 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyStatementProps) {
         this._action = config.action;
         this._arn = config.arn;
         this._condition = config.condition;
@@ -93,6 +106,9 @@ export class CcPolicyStatement extends cdktn.TerraformResource {
         this._principal = config.principal;
         this._statementId = config.statementId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

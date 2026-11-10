@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClassifierProps extends cdktn.TerraformMetaArguments {
     /**
     * A classifier for comma-separated values (CSV).
@@ -56,6 +57,17 @@ export class CcClassifier extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_classifier", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Classifier",l:[
+        {CsvClassifier:"@1",GrokClassifier:"@2",JsonClassifier:"@3",XMLClassifier:"@4"},
+        {AllowSingleColumn:"b",ContainsCustomDatatype:"[s]",ContainsHeader:1,CustomDatatypeConfigured:"b",Delimiter:1,DisableValueTrimming:"b",Header:"[s]",Name:1,QuoteSymbol:1},
+        {Classification:1,CustomPatterns:1,GrokPattern:1,Name:1},
+        {JsonPath:1,Name:1},
+        {Classification:1,Name:1,RowTag:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClassifier { return cfnRuntime.fromCfn(CcClassifier, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +94,19 @@ export class CcClassifier extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClassifierProps = {}) {
         this._csvClassifier.internalValue = config.csvClassifier;
         this._grokClassifier.internalValue = config.grokClassifier;
         this._jsonClassifier.internalValue = config.jsonClassifier;
         this._xmlClassifier.internalValue = config.xmlClassifier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

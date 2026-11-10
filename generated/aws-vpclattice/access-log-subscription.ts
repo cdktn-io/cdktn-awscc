@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessLogSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_access_log_subscription#destination_arn CcAccessLogSubscription#destination_arn}
@@ -48,6 +49,14 @@ export class CcAccessLogSubscription extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_access_log_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::AccessLogSubscription",l:[
+        {DestinationArn:1,ResourceIdentifier:1,ServiceNetworkLogType:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessLogSubscription { return cfnRuntime.fromCfn(CcAccessLogSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcAccessLogSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessLogSubscriptionProps) {
         this._destinationArn = config.destinationArn;
         this._resourceIdentifier = config.resourceIdentifier;
         this._serviceNetworkLogType = config.serviceNetworkLogType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

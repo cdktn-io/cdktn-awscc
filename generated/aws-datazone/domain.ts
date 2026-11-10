@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Amazon DataZone domain.
@@ -80,6 +81,15 @@ export class CcDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Domain",l:[
+        {Description:1,DomainExecutionRole:1,DomainVersion:1,KmsKeyIdentifier:1,Name:1,ServiceRole:1,SingleSignOn:"@1",Tags:"(@2)"},
+        {IdcInstanceArn:1,Type:1,UserAssignment:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
         this._description = config.description;
         this._domainExecutionRole = config.domainExecutionRole;
         this._domainVersion = config.domainVersion;
@@ -115,6 +130,9 @@ export class CcDomain extends cdktn.TerraformResource {
         this._singleSignOn.internalValue = config.singleSignOn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

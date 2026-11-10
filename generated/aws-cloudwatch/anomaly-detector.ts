@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnomalyDetectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_anomaly_detector#configuration CcAnomalyDetector#configuration}
@@ -64,6 +65,22 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_anomaly_detector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::AnomalyDetector",l:[
+        {Configuration:"@1",Dimensions:"[@3]",MetricCharacteristics:"@4",MetricMathAnomalyDetector:"@5",MetricName:1,Namespace:1,SingleMetricAnomalyDetector:"@9",Stat:1},
+        {ExcludedTimeRanges:"[@2]",MetricTimeZone:1},
+        {EndTime:1,StartTime:1},
+        {Name:1,Value:1},
+        {PeriodicSpikes:"b"},
+        {MetricDataQueries:"[@6]"},
+        {AccountId:1,Expression:1,Id:1,Label:1,MetricStat:"@7",Period:"n",ReturnData:"b"},
+        {Metric:"@8",Period:"n",Stat:1,Unit:1},
+        {Dimensions:"[@3]",MetricName:1,Namespace:1},
+        {AccountId:1,Dimensions:"[@3]",MetricName:1,Namespace:1,Stat:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnomalyDetector { return cfnRuntime.fromCfn(CcAnomalyDetector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +107,11 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnomalyDetectorProps = {}) {
         this._configuration.internalValue = config.configuration;
         this._dimensions.internalValue = config.dimensions;
         this._metricCharacteristics.internalValue = config.metricCharacteristics;
@@ -99,6 +121,9 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
         this._singleMetricAnomalyDetector.internalValue = config.singleMetricAnomalyDetector;
         this._stat = config.stat;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

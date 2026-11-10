@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The resource ARNs associated with the workspace
@@ -92,6 +93,25 @@ export class CcWorkspace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_workspace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::Workspace",l:[
+        {Associations:"[s]",Description:1,InstanceArn:1,Media:"[@1]",Name:1,Pages:"[@2]",Tags:"(@3)",Theme:"@4",Title:1,Visibility:1},
+        {Source:1,Type:1},
+        {InputData:1,Page:1,ResourceArn:1,Slug:1},
+        {Key:1,Value:1},
+        {Dark:"@5",Light:"@5"},
+        {Palette:"@6",Typography:"@11"},
+        {Canvas:"@7",Header:"@8",Navigation:"@9",Primary:"@10"},
+        {ActiveBackground:1,ContainerBackground:1,PageBackground:1},
+        {Background:1,InvertActionsColors:"b",Text:1,TextHover:1},
+        {Background:1,InvertActionsColors:"b",Text:1,TextActive:1,TextBackgroundActive:1,TextBackgroundHover:1,TextHover:1},
+        {Active:1,ContrastText:1,Default:1},
+        {FontFamily:"@12"},
+        {Default:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspace { return cfnRuntime.fromCfn(CcWorkspace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +138,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceProps) {
         this._associations = config.associations;
         this._description = config.description;
         this._instanceArn = config.instanceArn;
@@ -129,6 +154,9 @@ export class CcWorkspace extends cdktn.TerraformResource {
         this._title = config.title;
         this._visibility = config.visibility;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

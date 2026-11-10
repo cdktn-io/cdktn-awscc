@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/pcaconnectorad_connector#certificate_authority_arn CcConnector#certificate_authority_arn}
@@ -48,6 +49,14 @@ export class CcConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcaconnectorad_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCAConnectorAD::Connector",l:[
+        {CertificateAuthorityArn:1,DirectoryId:1,Tags:"<s>",VpcInformation:"@1"},
+        {IpAddressType:1,SecurityGroupIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnector { return cfnRuntime.fromCfn(CcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProps) {
         this._certificateAuthorityArn = config.certificateAuthorityArn;
         this._directoryId = config.directoryId;
         this._tags = config.tags;
         this._vpcInformation.internalValue = config.vpcInformation;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

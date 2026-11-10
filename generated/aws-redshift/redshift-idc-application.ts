@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRedshiftIdcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of application being created.
@@ -92,6 +93,20 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_redshift_idc_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::RedshiftIdcApplication",l:[
+        {ApplicationType:1,AuthorizedTokenIssuerList:"[@1]",IamRoleArn:1,IdcDisplayName:1,IdcInstanceArn:1,IdentityNamespace:1,RedshiftIdcApplicationName:1,ServiceIntegrations:"[@2]",SsoTagKeys:"[s]",Tags:"(@7)"},
+        {AuthorizedAudiencesList:"[s]",TrustedTokenIssuerArn:1},
+        {LakeFormation:"[@3]",Redshift:"[@5]",S3AccessGrants:"[@6]"},
+        {LakeFormationQuery:"@4"},
+        {Authorization:1},
+        {Connect:"@4"},
+        {ReadWriteAccess:"@4"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRedshiftIdcApplication { return cfnRuntime.fromCfn(CcRedshiftIdcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +133,11 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRedshiftIdcApplicationProps) {
         this._applicationType = config.applicationType;
         this._authorizedTokenIssuerList.internalValue = config.authorizedTokenIssuerList;
         this._iamRoleArn = config.iamRoleArn;
@@ -129,6 +149,9 @@ export class CcRedshiftIdcApplication extends cdktn.TerraformResource {
         this._ssoTagKeys = config.ssoTagKeys;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

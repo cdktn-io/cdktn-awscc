@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentActionsProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Amazon DataZone environment action.
@@ -68,6 +69,14 @@ export class CcEnvironmentActions extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_environment_actions", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::EnvironmentActions",l:[
+        {Description:1,DomainIdentifier:1,EnvironmentIdentifier:1,Identifier:1,Name:1,Parameters:"@1"},
+        {Uri:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironmentActions { return cfnRuntime.fromCfn(CcEnvironmentActions, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcEnvironmentActions extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentActionsProps) {
         this._description = config.description;
         this._domainIdentifier = config.domainIdentifier;
         this._environmentIdentifier = config.environmentIdentifier;
@@ -101,6 +115,9 @@ export class CcEnvironmentActions extends cdktn.TerraformResource {
         this._name = config.name;
         this._parameters.internalValue = config.parameters;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

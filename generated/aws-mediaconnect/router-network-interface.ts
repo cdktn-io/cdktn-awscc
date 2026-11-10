@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouterNetworkInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration settings for a router network interface.
@@ -56,6 +57,18 @@ export class CcRouterNetworkInterface extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_router_network_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::RouterNetworkInterface",l:[
+        {Configuration:"@1",Name:1,RegionName:1,Tags:"[@5]"},
+        {Public:"@2",Vpc:"@4"},
+        {AllowRules:"[@3]"},
+        {Cidr:1},
+        {SecurityGroupIds:"[s]",SubnetId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouterNetworkInterface { return cfnRuntime.fromCfn(CcRouterNetworkInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +95,19 @@ export class CcRouterNetworkInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRouterNetworkInterfaceProps) {
         this._configuration.internalValue = config.configuration;
         this._name = config.name;
         this._regionName = config.regionName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

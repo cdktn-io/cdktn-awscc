@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrincipalAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the principal to associate with the resource share. The possible values are:
@@ -54,6 +55,13 @@ export class CcPrincipalAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ram_principal_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RAM::PrincipalAssociation",l:[
+        {Principal:1,ResourceShareArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrincipalAssociation { return cfnRuntime.fromCfn(CcPrincipalAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,9 +88,17 @@ export class CcPrincipalAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrincipalAssociationProps) {
         this._principal = config.principal;
         this._resourceShareArn = config.resourceShareArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

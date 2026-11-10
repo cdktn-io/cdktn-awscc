@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteServerPeerProps extends cdktn.TerraformMetaArguments {
     /**
     * BGP Options
@@ -56,6 +57,15 @@ export class CcRouteServerPeer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_route_server_peer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::RouteServerPeer",l:[
+        {BgpOptions:"@1",PeerAddress:1,RouteServerEndpointId:1,Tags:"[@2]"},
+        {PeerAsn:"n",PeerLivenessDetection:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRouteServerPeer { return cfnRuntime.fromCfn(CcRouteServerPeer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcRouteServerPeer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRouteServerPeerProps) {
         this._bgpOptions.internalValue = config.bgpOptions;
         this._peerAddress = config.peerAddress;
         this._routeServerEndpointId = config.routeServerEndpointId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

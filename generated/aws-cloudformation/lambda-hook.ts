@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLambdaHookProps extends cdktn.TerraformMetaArguments {
     /**
     * The typename alias for the hook.
@@ -92,6 +93,18 @@ export class CcLambdaHook extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_lambda_hook", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::LambdaHook",l:[
+        {Alias:1,AutoUpdate:"b",ExecutionRole:1,FailureMode:1,HookStatus:1,LambdaFunction:1,LoggingConfig:"@1",StackFilters:"@2",TargetFilters:"@4",TargetOperations:"[s]"},
+        {LogGroupName:1,LogRoleArn:1},
+        {FilteringCriteria:1,StackNames:"@3",StackRoles:"@3"},
+        {Exclude:"(s)",Include:"(s)"},
+        {Actions:"(s)",InvocationPoints:"(s)",TargetNames:"(s)",Targets:"[@5]"},
+        {Action:1,InvocationPoint:1,TargetName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLambdaHook { return cfnRuntime.fromCfn(CcLambdaHook, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +131,11 @@ export class CcLambdaHook extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLambdaHookProps) {
         this._alias = config.alias;
         this._autoUpdate = config.autoUpdate;
         this._executionRole = config.executionRole;
@@ -129,6 +147,9 @@ export class CcLambdaHook extends cdktn.TerraformResource {
         this._targetFilters.internalValue = config.targetFilters;
         this._targetOperations = config.targetOperations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationStatusCheckProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether this check is included in the rolled-up application status.
@@ -122,6 +123,16 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_application_status_check", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::ApplicationStatusCheck",l:[
+        {Aggregation:1,DeviceIndex:"n",FailureThreshold:"n",HealthCheckPaths:"[@1]",InitializationGracePeriodSeconds:"n",Interval:"n",IpScope:1,IpVersion:1,Path:1,Port:"n",Protocol:1,StatusCodeMatcher:1,SuccessThreshold:"n",Tags:"(@3)",Timeout:"n"},
+        {Destinations:"[@2]",Source:"@2"},
+        {SecurityGroupId:1,SubnetId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplicationStatusCheck { return cfnRuntime.fromCfn(CcApplicationStatusCheck, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +159,11 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationStatusCheckProps) {
         this._aggregation = config.aggregation;
         this._deviceIndex = config.deviceIndex;
         this._failureThreshold = config.failureThreshold;
@@ -164,6 +180,9 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeout = config.timeout;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

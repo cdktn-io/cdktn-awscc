@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPermissionProps extends cdktn.TerraformMetaArguments {
     /**
     * The action that the principal can use on the function. For example, ``lambda:InvokeFunction`` or ``lambda:GetFunction``.
@@ -93,6 +94,13 @@ export class CcPermission extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_permission", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Permission",l:[
+        {Action:1,EventSourceToken:1,FunctionName:1,FunctionUrlAuthType:1,InvokedViaFunctionUrl:"b",Principal:1,PrincipalOrgID:1,SourceAccount:1,SourceArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPermission { return cfnRuntime.fromCfn(CcPermission, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -119,6 +127,11 @@ export class CcPermission extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPermissionProps) {
         this._action = config.action;
         this._eventSourceToken = config.eventSourceToken;
         this._functionName = config.functionName;
@@ -129,6 +142,9 @@ export class CcPermission extends cdktn.TerraformResource {
         this._sourceAccount = config.sourceAccount;
         this._sourceArn = config.sourceArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

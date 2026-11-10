@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSegmentDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the segment definition.
@@ -80,6 +81,26 @@ export class CcSegmentDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_segment_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::SegmentDefinition",l:[
+        {Description:1,DisplayName:1,DomainName:1,SegmentDefinitionName:1,SegmentGroups:"@1",SegmentSort:"@11",SegmentSqlQuery:1,Tags:"(@13)"},
+        {Groups:"[@2]",Include:1},
+        {Dimensions:"[@3]",SourceSegments:"[@10]",SourceType:1,Type:1},
+        {CalculatedAttributes:"<@4>",ProfileAttributes:"@7"},
+        {ConditionOverrides:"@5",DimensionType:1,Values:"[s]"},
+        {Range:"@6"},
+        {End:"n",Start:"n",Unit:1},
+        {AccountNumber:"@8",AdditionalInformation:"@8",Address:"@9",Attributes:"<@8>",BillingAddress:"@9",BirthDate:"@8",BusinessEmailAddress:"@8",BusinessName:"@8",BusinessPhoneNumber:"@8",EmailAddress:"@8",FirstName:"@8",GenderString:"@8",HomePhoneNumber:"@8",LastName:"@8",MailingAddress:"@9",MiddleName:"@8",MobilePhoneNumber:"@8",PartyTypeString:"@8",PersonalEmailAddress:"@8",PhoneNumber:"@8",ProfileType:"@8",ShippingAddress:"@9"},
+        {DimensionType:1,Values:"[s]"},
+        {City:"@8",Country:"@8",County:"@8",PostalCode:"@8",Province:"@8",State:"@8"},
+        {SegmentDefinitionName:1},
+        {Attributes:"[@12]"},
+        {DataType:1,Name:1,Order:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSegmentDefinition { return cfnRuntime.fromCfn(CcSegmentDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +127,11 @@ export class CcSegmentDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSegmentDefinitionProps) {
         this._description = config.description;
         this._displayName = config.displayName;
         this._domainName = config.domainName;
@@ -115,6 +141,9 @@ export class CcSegmentDefinition extends cdktn.TerraformResource {
         this._segmentSqlQuery = config.segmentSqlQuery;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

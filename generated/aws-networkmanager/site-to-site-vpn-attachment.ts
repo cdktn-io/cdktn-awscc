@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSiteToSiteVpnAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of a core network where you're creating a site-to-site VPN attachment.
@@ -62,6 +63,14 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_site_to_site_vpn_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::SiteToSiteVpnAttachment",l:[
+        {CoreNetworkId:1,NetworkFunctionGroupName:1,ProposedSegmentChange:0,RoutingPolicyLabel:1,Tags:"(@1)",VpnConnectionArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSiteToSiteVpnAttachment { return cfnRuntime.fromCfn(CcSiteToSiteVpnAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSiteToSiteVpnAttachmentProps) {
         this._coreNetworkId = config.coreNetworkId;
         this._networkFunctionGroupName = config.networkFunctionGroupName;
         this._routingPolicyLabel = config.routingPolicyLabel;
         this._tags.internalValue = config.tags;
         this._vpnConnectionArn = config.vpnConnectionArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfilingGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The agent permissions attached to this profiling group.
@@ -62,6 +63,16 @@ export class CcProfilingGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codeguruprofiler_profiling_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeGuruProfiler::ProfilingGroup",l:[
+        {AgentPermissions:"@1",AnomalyDetectionNotificationConfiguration:"[@2]",ComputePlatform:1,ProfilingGroupName:1,Tags:"[@3]"},
+        {Principals:"[s]"},
+        {channelId:1,channelUri:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfilingGroup { return cfnRuntime.fromCfn(CcProfilingGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcProfilingGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProfilingGroupProps) {
         this._agentPermissions.internalValue = config.agentPermissions;
         this._anomalyDetectionNotificationConfiguration.internalValue = config.anomalyDetectionNotificationConfiguration;
         this._computePlatform = config.computePlatform;
         this._profilingGroupName = config.profilingGroupName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

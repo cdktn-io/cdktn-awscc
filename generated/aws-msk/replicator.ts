@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicatorProps extends cdktn.TerraformMetaArguments {
     /**
     * A summary description of the replicator.
@@ -74,6 +75,34 @@ export class CcReplicator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_replicator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Replicator",l:[
+        {Description:1,KafkaClusters:"(@1)",LogDelivery:"@12",ReplicationInfoList:"(@17)",ReplicatorName:1,ServiceExecutionRoleArn:1,Tags:"(@21)"},
+        {AmazonMskCluster:"@2",ApacheKafkaCluster:"@3",ClientAuthentication:"@4",EncryptionInTransit:"@10",VpcConfig:"@11"},
+        {MskClusterArn:1},
+        {ApacheKafkaClusterId:1,BootstrapBrokerString:1},
+        {MTLS:"@5",SaslOAuthBearer:"@6",SaslScram:"@9"},
+        {SecretArn:1},
+        {ClientCredentials:"@7",ClientCredentialsAssertion:"@8",IamJwtBearer:"@8",Scope:1,TokenEndpointAuthenticationMethod:1,TokenEndpointTlsCertificateArn:1,TokenEndpointUrl:1},
+        {TokenRequestSecretArn:1},
+        {Audience:1,SigningAlgorithm:1,TokenRequestSecretArn:1},
+        {Mechanism:1,SecretArn:1},
+        {EncryptionType:1,RootCaCertificate:1},
+        {SecurityGroupIds:"(s)",SubnetIds:"(s)"},
+        {ReplicatorLogDelivery:"@13"},
+        {CloudWatchLogs:["@14","cloudwatch_logs"],Firehose:"@15",S3:"@16"},
+        {Enabled:"b",LogGroup:1},
+        {DeliveryStream:1,Enabled:"b"},
+        {Bucket:1,Enabled:"b",Prefix:1},
+        {ConsumerGroupReplication:"@18",SourceKafkaClusterArn:1,SourceKafkaClusterId:1,TargetCompressionType:1,TargetKafkaClusterArn:1,TargetKafkaClusterId:1,TopicReplication:"@19"},
+        {ConsumerGroupOffsetSyncMode:1,ConsumerGroupsToExclude:"(s)",ConsumerGroupsToReplicate:"(s)",DetectAndCopyNewConsumerGroups:"b",SynchroniseConsumerGroupOffsets:"b"},
+        {CopyAccessControlListsForTopics:"b",CopyTopicConfigurations:"b",DetectAndCopyNewTopics:"b",StartingPosition:"@20",TopicNameConfiguration:"@20",TopicsToExclude:"(s)",TopicsToReplicate:"(s)"},
+        {Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicator { return cfnRuntime.fromCfn(CcReplicator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +129,11 @@ export class CcReplicator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicatorProps) {
         this._description = config.description;
         this._kafkaClusters.internalValue = config.kafkaClusters;
         this._logDelivery.internalValue = config.logDelivery;
@@ -108,6 +142,9 @@ export class CcReplicator extends cdktn.TerraformResource {
         this._serviceExecutionRoleArn = config.serviceExecutionRoleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssessmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The destination in which evidence reports are stored for the specified assessment.
@@ -92,6 +93,20 @@ export class CcAssessment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_auditmanager_assessment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AuditManager::Assessment",l:[
+        {AssessmentReportsDestination:"@1",AwsAccount:"@2",Delegations:"[@3]",Description:1,FrameworkId:1,Name:1,Roles:"[@4]",Scope:"@5",Status:1,Tags:"[@7]"},
+        {Destination:1,DestinationType:1},
+        {EmailAddress:1,Id:1,Name:1},
+        {AssessmentId:1,AssessmentName:1,Comment:1,ControlSetId:1,CreatedBy:1,CreationTime:"n",Id:1,LastUpdated:"n",RoleArn:1,RoleType:1,Status:1},
+        {RoleArn:1,RoleType:1},
+        {AwsAccounts:"[@2]",AwsServices:"[@6]"},
+        {ServiceName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssessment { return cfnRuntime.fromCfn(CcAssessment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +133,11 @@ export class CcAssessment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssessmentProps = {}) {
         this._assessmentReportsDestination.internalValue = config.assessmentReportsDestination;
         this._awsAccount.internalValue = config.awsAccount;
         this._delegations.internalValue = config.delegations;
@@ -129,6 +149,9 @@ export class CcAssessment extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

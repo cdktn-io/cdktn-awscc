@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPNConcentratorProps extends cdktn.TerraformMetaArguments {
     /**
     * Any tags assigned to the VPN concentrator.
@@ -50,6 +51,14 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpn_concentrator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPNConcentrator",l:[
+        {Tags:"[@1]",TransitGatewayId:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPNConcentrator { return cfnRuntime.fromCfn(CcVPNConcentrator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcVPNConcentrator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPNConcentratorProps) {
         this._tags.internalValue = config.tags;
         this._transitGatewayId = config.transitGatewayId;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataTransformationProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier (key ID or ARN) of a customer-managed KMS key used to encrypt the profile's template content at rest. If omitted, an AWS owned key is used.
@@ -68,6 +69,18 @@ export class CcDataTransformationProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_healthlake_data_transformation_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::HealthLake::DataTransformationProfile",l:[
+        {KmsKeyId:1,ProfileDescription:1,ProfileName:1,Source:"@1",SourceFormat:1,Tags:"(@5)"},
+        {ExistingVersionedProfileId:"@2",ProfileMapping:"@3",StarterProfile:"@4"},
+        {ProfileId:1,Version:"n"},
+        {ProfileMapping:"<s>"},
+        {StarterProfileName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataTransformationProfile { return cfnRuntime.fromCfn(CcDataTransformationProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcDataTransformationProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataTransformationProfileProps) {
         this._kmsKeyId = config.kmsKeyId;
         this._profileDescription = config.profileDescription;
         this._profileName = config.profileName;
@@ -101,6 +119,9 @@ export class CcDataTransformationProfile extends cdktn.TerraformResource {
         this._sourceFormat = config.sourceFormat;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

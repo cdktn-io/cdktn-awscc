@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainNameV2Props extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_domain_name_v2#certificate_arn CcDomainNameV2#certificate_arn}
@@ -66,6 +67,15 @@ export class CcDomainNameV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_domain_name_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::DomainNameV2",l:[
+        {CertificateArn:1,DomainName:1,EndpointAccessMode:1,EndpointConfiguration:"@1",Policy:"j",RoutingMode:1,SecurityPolicy:1,Tags:"[@2]"},
+        {IpAddressType:1,Types:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomainNameV2 { return cfnRuntime.fromCfn(CcDomainNameV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +102,11 @@ export class CcDomainNameV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainNameV2Props = {}) {
         this._certificateArn = config.certificateArn;
         this._domainName = config.domainName;
         this._endpointAccessMode = config.endpointAccessMode;
@@ -101,6 +116,9 @@ export class CcDomainNameV2 extends cdktn.TerraformResource {
         this._securityPolicy = config.securityPolicy;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

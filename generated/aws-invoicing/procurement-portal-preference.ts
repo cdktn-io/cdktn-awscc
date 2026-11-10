@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProcurementPortalPreferenceProps extends cdktn.TerraformMetaArguments {
     /**
     * The domain identifier for the buyer in the procurement portal.
@@ -116,6 +117,19 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_invoicing_procurement_portal_preference", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Invoicing::ProcurementPortalPreference",l:[
+        {BuyerDomain:1,BuyerIdentifier:1,Contacts:"[@1]",EinvoiceDeliveryEnabled:"b",EinvoiceDeliveryPreference:"@2",ProcurementPortalInstanceEndpoint:1,ProcurementPortalName:1,ProcurementPortalSharedSecret:1,PurchaseOrderRetrievalEnabled:"b",Selector:"@4",SupplierDomain:1,SupplierIdentifier:1,Tags:"[@5]",TestEnvPreference:"@6"},
+        {Email:1,Name:1},
+        {ConnectionTestingMethod:1,EinvoiceDeliveryActivationDate:1,EinvoiceDeliveryAttachmentTypes:"[s]",EinvoiceDeliveryDocumentTypes:"[s]",Protocol:1,PurchaseOrderDataSources:"[@3]"},
+        {EinvoiceDeliveryDocumentType:1,PurchaseOrderDataSourceType:1},
+        {InvoiceUnitArns:"[s]"},
+        {Key:1,Value:1},
+        {BuyerDomain:1,BuyerIdentifier:1,ProcurementPortalInstanceEndpoint:1,ProcurementPortalSharedSecret:1,SupplierDomain:1,SupplierIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProcurementPortalPreference { return cfnRuntime.fromCfn(CcProcurementPortalPreference, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +156,11 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProcurementPortalPreferenceProps) {
         this._buyerDomain = config.buyerDomain;
         this._buyerIdentifier = config.buyerIdentifier;
         this._contacts.internalValue = config.contacts;
@@ -157,6 +176,9 @@ export class CcProcurementPortalPreference extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._testEnvPreference.internalValue = config.testEnvPreference;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

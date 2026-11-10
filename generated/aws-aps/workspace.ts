@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The AMP Workspace alert manager definition data
@@ -74,6 +75,22 @@ export class CcWorkspace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_aps_workspace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::APS::Workspace",l:[
+        {AlertManagerDefinition:1,Alias:1,KmsKeyArn:1,LoggingConfiguration:"@1",QueryLoggingConfiguration:"@2",Tags:"(@5)",WorkspaceConfiguration:"@6"},
+        {LogGroupArn:1},
+        {Destinations:"[@3]"},
+        {CloudWatchLogs:["@1","cloudwatch_logs"],Filters:"@4"},
+        {QspThreshold:"n"},
+        {Key:1,Value:1},
+        {LimitsPerLabelSets:"(@7)",OutOfOrderTimeWindowInSeconds:"n",RetentionPeriodInDays:"n",RuleQueryOffsetInSeconds:"n"},
+        {LabelSet:"(@8)",Limits:"@9"},
+        {Name:1,Value:1},
+        {MaxSeries:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspace { return cfnRuntime.fromCfn(CcWorkspace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +117,11 @@ export class CcWorkspace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceProps = {}) {
         this._alertManagerDefinition = config.alertManagerDefinition;
         this._alias = config.alias;
         this._kmsKeyArn = config.kmsKeyArn;
@@ -108,6 +130,9 @@ export class CcWorkspace extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workspaceConfiguration.internalValue = config.workspaceConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

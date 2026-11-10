@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDistributionTenantProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the connection group for the distribution tenant. If you don't specify a connection group, CloudFront uses the default connection group.
@@ -86,6 +87,20 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_distribution_tenant", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::DistributionTenant",l:[
+        {ConnectionGroupId:1,Customizations:"@1",DistributionId:1,Domains:"[s]",Enabled:"b",ManagedCertificateRequest:"@5",Name:1,Parameters:"[@6]",Tags:"[@7]"},
+        {Certificate:"@2",GeoRestrictions:"@3",WebAcl:"@4"},
+        {Arn:1},
+        {Locations:"[s]",RestrictionType:1},
+        {Action:1,Arn:1},
+        {CertificateTransparencyLoggingPreference:1,PrimaryDomainName:1,ValidationTokenHost:1},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDistributionTenant { return cfnRuntime.fromCfn(CcDistributionTenant, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +127,11 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDistributionTenantProps) {
         this._connectionGroupId = config.connectionGroupId;
         this._customizations.internalValue = config.customizations;
         this._distributionId = config.distributionId;
@@ -122,6 +142,9 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
         this._parameters.internalValue = config.parameters;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

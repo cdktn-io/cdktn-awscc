@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorV2Props extends cdktn.TerraformMetaArguments {
     /**
     * A description of the connector
@@ -62,6 +63,13 @@ export class CcConnectorV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_connector_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::ConnectorV2",l:[
+        {Description:1,KmsKeyArn:1,Name:1,Provider:0,Tags:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnectorV2 { return cfnRuntime.fromCfn(CcConnectorV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcConnectorV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorV2Props) {
         this._description = config.description;
         this._kmsKeyArn = config.kmsKeyArn;
         this._name = config.name;
         this._providerName.internalValue = config.providerName;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

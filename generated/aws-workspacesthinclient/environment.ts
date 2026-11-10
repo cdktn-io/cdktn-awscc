@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the software set to apply.
@@ -92,6 +93,15 @@ export class CcEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesthinclient_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesThinClient::Environment",l:[
+        {DesiredSoftwareSetId:1,DesktopArn:1,DesktopEndpoint:1,DeviceCreationTags:"(@1)",KmsKeyArn:1,MaintenanceWindow:"@2",Name:1,SoftwareSetUpdateMode:1,SoftwareSetUpdateSchedule:1,Tags:"(@1)"},
+        {Key:1,Value:1},
+        {ApplyTimeOf:1,DaysOfTheWeek:"(s)",EndTimeHour:"n",EndTimeMinute:"n",StartTimeHour:"n",StartTimeMinute:"n",Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironment { return cfnRuntime.fromCfn(CcEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +128,11 @@ export class CcEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProps) {
         this._desiredSoftwareSetId = config.desiredSoftwareSetId;
         this._desktopArn = config.desktopArn;
         this._desktopEndpoint = config.desktopEndpoint;
@@ -129,6 +144,9 @@ export class CcEnvironment extends cdktn.TerraformResource {
         this._softwareSetUpdateSchedule = config.softwareSetUpdateSchedule;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

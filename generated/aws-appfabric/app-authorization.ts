@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppAuthorizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the application.
@@ -68,6 +69,18 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appfabric_app_authorization", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppFabric::AppAuthorization",l:[
+        {App:1,AppBundleIdentifier:1,AuthType:1,Credential:"@1",Tags:"(@4)",Tenant:"@5"},
+        {ApiKeyCredential:"@2",Oauth2Credential:["@3","oauth_2_credential"]},
+        {ApiKey:1},
+        {ClientId:1,ClientSecret:1},
+        {Key:1,Value:1},
+        {TenantDisplayName:1,TenantIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppAuthorization { return cfnRuntime.fromCfn(CcAppAuthorization, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppAuthorizationProps) {
         this._app = config.app;
         this._appBundleIdentifier = config.appBundleIdentifier;
         this._authType = config.authType;
@@ -101,6 +119,9 @@ export class CcAppAuthorization extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._tenant.internalValue = config.tenant;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

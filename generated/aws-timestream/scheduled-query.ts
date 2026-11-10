@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledQueryProps extends cdktn.TerraformMetaArguments {
     /**
     * Using a ClientToken makes the call to CreateScheduledQuery idempotent, in other words, making the same request repeatedly will produce the same result. Making multiple identical CreateScheduledQuery requests has the same effect as making a single request. If CreateScheduledQuery is called without a ClientToken, the Query SDK generates a ClientToken on your behalf. After 8 hours, any request with the same ClientToken is treated as a new request.
@@ -92,6 +93,25 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_timestream_scheduled_query", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Timestream::ScheduledQuery",l:[
+        {ClientToken:1,ErrorReportConfiguration:"@1",KmsKeyId:1,NotificationConfiguration:"@3",QueryString:1,ScheduleConfiguration:"@5",ScheduledQueryExecutionRoleArn:1,ScheduledQueryName:1,Tags:"[@6]",TargetConfiguration:"@7"},
+        {S3Configuration:"@2"},
+        {BucketName:1,EncryptionOption:1,ObjectKeyPrefix:1},
+        {SnsConfiguration:"@4"},
+        {TopicArn:1},
+        {ScheduleExpression:1},
+        {Key:1,Value:1},
+        {TimestreamConfiguration:"@8"},
+        {DatabaseName:1,DimensionMappings:"[@9]",MeasureNameColumn:1,MixedMeasureMappings:"[@10]",MultiMeasureMappings:"@12",TableName:1,TimeColumn:1},
+        {DimensionValueType:1,Name:1},
+        {MeasureName:1,MeasureValueType:1,MultiMeasureAttributeMappings:"[@11]",SourceColumn:1,TargetMeasureName:1},
+        {MeasureValueType:1,SourceColumn:1,TargetMultiMeasureAttributeName:1},
+        {MultiMeasureAttributeMappings:"[@11]",TargetMultiMeasureName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledQuery { return cfnRuntime.fromCfn(CcScheduledQuery, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +138,11 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledQueryProps) {
         this._clientToken = config.clientToken;
         this._errorReportConfiguration.internalValue = config.errorReportConfiguration;
         this._kmsKeyId = config.kmsKeyId;
@@ -129,6 +154,9 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetConfiguration.internalValue = config.targetConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

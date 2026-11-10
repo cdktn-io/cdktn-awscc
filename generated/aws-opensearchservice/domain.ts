@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * Warning codes to accept for this domain configuration update. Accepting a warning lets the update proceed past a validation that would otherwise block it. This property applies only to the current update and is not persisted on the domain. You can find warning codes in the ValidationFailures returned by DescribeDomainChangeProgress or DescribeDryRunProgress.
@@ -146,6 +147,40 @@ export class CcDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opensearchservice_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearchService::Domain",l:[
+        {AIMLOptions:"@1",AccessPolicies:"j",AdvancedOptions:"<s>",AdvancedSecurityOptions:"@3",AutomatedSnapshotPauseOptions:"@9",ClusterConfig:"@10",CognitoOptions:"@14",DeploymentStrategyOptions:"@15",DomainArn:0,DomainEndpointOptions:"@16",DomainName:1,EBSOptions:"@17",EncryptionAtRestOptions:"@18",EngineMode:1,EngineVersion:1,IPAddressType:1,IdentityCenterOptions:"@19",LogPublishingOptions:"<@20>",NodeToNodeEncryptionOptions:"@2",OffPeakWindowOptions:"@21",SkipShardMigrationWait:"b",SnapshotOptions:"@24",SoftwareUpdateOptions:"@25",Tags:"[@26]",UseCase:1,VPCOptions:"@27"},
+        {S3VectorsEngine:"@2",ServerlessVectorAcceleration:"@2"},
+        {Enabled:"b"},
+        {AnonymousAuthDisableDate:0,AnonymousAuthEnabled:"b",Enabled:"b",IAMFederationOptions:"@4",InternalUserDatabaseEnabled:"b",JWTOptions:"@5",MasterUserOptions:"@6",SAMLOptions:"@7"},
+        {Enabled:"b",RolesKey:1,SubjectKey:1},
+        {Enabled:"b",PublicKey:1,RolesKey:1,SubjectKey:1},
+        {MasterUserARN:1,MasterUserName:1,MasterUserPassword:1},
+        {Enabled:"b",Idp:"@8",MasterBackendRole:1,MasterUserName:1,RolesKey:1,SessionTimeoutMinutes:"n",SubjectKey:1},
+        {EntityId:1,MetadataContent:1},
+        {Enabled:"b",EndTime:1,StartTime:1},
+        {ColdStorageOptions:"@2",DedicatedMasterCount:"n",DedicatedMasterEnabled:"b",DedicatedMasterType:1,InstanceCount:"n",InstanceType:1,MultiAZWithStandbyEnabled:"b",NodeOptions:"[@11]",WarmCount:"n",WarmEnabled:"b",WarmType:1,ZoneAwarenessConfig:"@13",ZoneAwarenessEnabled:"b"},
+        {NodeConfig:"@12",NodeType:1},
+        {Count:"n",Enabled:"b",Type:1},
+        {AvailabilityZoneCount:"n"},
+        {Enabled:"b",IdentityPoolId:1,RoleArn:1,UserPoolId:1},
+        {DeploymentStrategy:1},
+        {CustomEndpoint:1,CustomEndpointCertificateArn:1,CustomEndpointEnabled:"b",EnforceHTTPS:"b",TLSSecurityPolicy:1},
+        {EBSEnabled:"b",Iops:"n",Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {Enabled:"b",KmsKeyId:1},
+        {EnabledAPIAccess:"b",IdentityCenterApplicationARN:0,IdentityCenterInstanceARN:1,IdentityStoreId:0,RolesKey:1,SubjectKey:1},
+        {CloudWatchLogsLogGroupArn:["s","cloudwatch_logs_log_group_arn"],Enabled:"b"},
+        {Enabled:"b",OffPeakWindow:"@22"},
+        {WindowStartTime:"@23"},
+        {Hours:"n",Minutes:"n"},
+        {AutomatedSnapshotStartHour:"n"},
+        {AutoSoftwareUpdateEnabled:"b",UseLatestServiceSoftwareForBlueGreen:"b"},
+        {Key:1,Value:1},
+        {EgressEnabled:"b",SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +207,11 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps = {}) {
         this._acceptedWarnings = config.acceptedWarnings;
         this._accessPolicies = config.accessPolicies;
         this._advancedOptions = config.advancedOptions;
@@ -199,6 +239,9 @@ export class CcDomain extends cdktn.TerraformResource {
         this._useCase = config.useCase;
         this._vpcOptions.internalValue = config.vpcOptions;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

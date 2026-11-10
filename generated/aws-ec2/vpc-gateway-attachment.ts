@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCGatewayAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the internet gateway. You must specify either InternetGatewayId or VpnGatewayId, but not both.
@@ -50,6 +51,13 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_gateway_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCGatewayAttachment",l:[
+        {InternetGatewayId:1,VpcId:1,VpnGatewayId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCGatewayAttachment { return cfnRuntime.fromCfn(CcVPCGatewayAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcVPCGatewayAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCGatewayAttachmentProps) {
         this._internetGatewayId = config.internetGatewayId;
         this._vpcId = config.vpcId;
         this._vpnGatewayId = config.vpnGatewayId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

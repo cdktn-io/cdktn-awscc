@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStorageLensProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the details of Amazon S3 Storage Lens configuration.
@@ -44,6 +45,31 @@ export class CcStorageLens extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_storage_lens", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::StorageLens",l:[
+        {StorageLensConfiguration:"@1",Tags:"(@18)"},
+        {AccountLevel:"@2",AwsOrg:"@10",DataExport:"@11",Exclude:"@16",ExpandedPrefixesDataExport:"@17",Id:1,Include:"@16",IsEnabled:"b",PrefixDelimiter:1,StorageLensArn:0},
+        {ActivityMetrics:"@3",AdvancedCostOptimizationMetrics:"@3",AdvancedDataProtectionMetrics:"@3",AdvancedPerformanceMetrics:"@3",BucketLevel:"@4",DetailedStatusCodesMetrics:"@3",StorageLensGroupLevel:"@8"},
+        {IsEnabled:"b"},
+        {ActivityMetrics:"@3",AdvancedCostOptimizationMetrics:"@3",AdvancedDataProtectionMetrics:"@3",AdvancedPerformanceMetrics:"@3",DetailedStatusCodesMetrics:"@3",PrefixLevel:"@5"},
+        {StorageMetrics:"@6"},
+        {IsEnabled:"b",SelectionCriteria:"@7"},
+        {Delimiter:1,MaxDepth:"n",MinStorageBytesPercentage:"n"},
+        {StorageLensGroupSelectionCriteria:"@9"},
+        {Exclude:"(s)",Include:"(s)"},
+        {Arn:1},
+        {CloudWatchMetrics:["@3","cloudwatch_metrics"],S3BucketDestination:"@12",StorageLensTableDestination:"@15"},
+        {AccountId:1,Arn:1,Encryption:"@13",Format:1,OutputSchemaVersion:1,Prefix:1},
+        {SSEKMS:"@14",SSES3:"j"},
+        {KeyId:1},
+        {Encryption:"@13",IsEnabled:"b"},
+        {Buckets:"(s)",Regions:"(s)"},
+        {S3BucketDestination:"@12",StorageLensTableDestination:"@15"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStorageLens { return cfnRuntime.fromCfn(CcStorageLens, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +96,17 @@ export class CcStorageLens extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStorageLensProps) {
         this._storageLensConfiguration.internalValue = config.storageLensConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

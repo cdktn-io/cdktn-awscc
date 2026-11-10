@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLicenseAssetRuleSetProps extends cdktn.TerraformMetaArguments {
     /**
     * License asset ruleset description.
@@ -56,6 +57,19 @@ export class CcLicenseAssetRuleSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanager_license_asset_rule_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManager::LicenseAssetRuleSet",l:[
+        {Description:1,Name:1,Rules:"[@1]",Tags:"(@6)"},
+        {RuleStatement:"@2"},
+        {InstanceRuleStatement:"@3",LicenseConfigurationRuleStatement:"@3",LicenseRuleStatement:"@3"},
+        {AndRuleStatement:"@4",MatchingRuleStatement:"@5",OrRuleStatement:"@4"},
+        {MatchingRuleStatements:"[@5]"},
+        {Constraint:1,KeyToMatch:1,ValueToMatch:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLicenseAssetRuleSet { return cfnRuntime.fromCfn(CcLicenseAssetRuleSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +96,19 @@ export class CcLicenseAssetRuleSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLicenseAssetRuleSetProps) {
         this._description = config.description;
         this._name = config.name;
         this._rules.internalValue = config.rules;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

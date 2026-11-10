@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatasetProps extends cdktn.TerraformMetaArguments {
     /**
     * Dataset format
@@ -72,6 +73,30 @@ export class CcDataset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_databrew_dataset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataBrew::Dataset",l:[
+        {Format:1,FormatOptions:"@1",Input:"@5",Name:1,PathOptions:"@10",Source:1,Tags:"[@17]"},
+        {Csv:"@2",Excel:"@3",Json:"@4"},
+        {Delimiter:1,HeaderRow:"b"},
+        {HeaderRow:"b",SheetIndexes:"[n]",SheetNames:"[s]"},
+        {MultiLine:"b"},
+        {DataCatalogInputDefinition:"@6",DatabaseInputDefinition:"@8",Metadata:"@9",S3InputDefinition:"@7"},
+        {CatalogId:1,DatabaseName:1,TableName:1,TempDirectory:"@7"},
+        {Bucket:1,BucketOwner:1,Key:1},
+        {DatabaseTableName:1,GlueConnectionName:1,QueryString:1,TempDirectory:"@7"},
+        {SourceArn:1},
+        {FilesLimit:"@11",LastModifiedDateCondition:"@12",Parameters:"[@14]"},
+        {MaxFiles:"n",Order:1,OrderedBy:1},
+        {Expression:1,ValuesMap:"[@13]"},
+        {Value:1,ValueReference:1},
+        {DatasetParameter:"@15",PathParameterName:1},
+        {CreateColumn:"b",DatetimeOptions:"@16",Filter:"@12",Name:1,Type:1},
+        {Format:1,LocaleCode:1,TimezoneOffset:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataset { return cfnRuntime.fromCfn(CcDataset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +123,11 @@ export class CcDataset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatasetProps) {
         this._format = config.format;
         this._formatOptions.internalValue = config.formatOptions;
         this._input.internalValue = config.input;
@@ -106,6 +136,9 @@ export class CcDataset extends cdktn.TerraformResource {
         this._source = config.source;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

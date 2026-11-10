@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The workgroup description.
@@ -74,6 +75,29 @@ export class CcWorkGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_athena_work_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Athena::WorkGroup",l:[
+        {Description:1,Name:1,RecursiveDeleteOption:"b",State:1,Tags:"[@1]",WorkGroupConfiguration:"@2",WorkGroupConfigurationUpdates:"@15"},
+        {Key:1,Value:1},
+        {AdditionalConfiguration:1,BytesScannedCutoffPerQuery:"n",CustomerContentEncryptionConfiguration:"@3",EnforceWorkGroupConfiguration:"b",EngineConfiguration:"@4",EngineVersion:"@6",ExecutionRole:1,ManagedQueryResultsConfiguration:"@7",MonitoringConfiguration:"@8",PublishCloudWatchMetricsEnabled:["b","publish_cloudwatch_metrics_enabled"],RequesterPaysEnabled:"b",ResultConfiguration:"@12"},
+        {KmsKey:1},
+        {AdditionalConfigs:"<s>",Classifications:"[@5]",CoordinatorDpuSize:"n",DefaultExecutorDpuSize:"n",MaxConcurrentDpus:"n",SparkProperties:"<s>"},
+        {Name:1,Properties:"<s>"},
+        {EffectiveEngineVersion:0,SelectedEngineVersion:1},
+        {Enabled:"b",EncryptionConfiguration:"@3"},
+        {CloudWatchLoggingConfiguration:["@9","cloudwatch_logging_configuration"],ManagedLoggingConfiguration:"@10",S3LoggingConfiguration:"@11"},
+        {Enabled:"b",LogGroup:1,LogStreamNamePrefix:1,LogTypes:"<[s]>"},
+        {Enabled:"b",KmsKey:1},
+        {Enabled:"b",KmsKey:1,LogLocation:1},
+        {AclConfiguration:"@13",EncryptionConfiguration:"@14",ExpectedBucketOwner:1,OutputLocation:1},
+        {S3AclOption:1},
+        {EncryptionOption:1,KmsKey:1},
+        {AdditionalConfiguration:1,BytesScannedCutoffPerQuery:"n",CustomerContentEncryptionConfiguration:"@3",EnforceWorkGroupConfiguration:"b",EngineConfiguration:"@4",EngineVersion:"@6",ExecutionRole:1,ManagedQueryResultsConfiguration:"@7",MonitoringConfiguration:"@8",PublishCloudWatchMetricsEnabled:["b","publish_cloudwatch_metrics_enabled"],RemoveBytesScannedCutoffPerQuery:"b",RemoveCustomerContentEncryptionConfiguration:"b",RequesterPaysEnabled:"b",ResultConfigurationUpdates:"@16"},
+        {AclConfiguration:"@13",EncryptionConfiguration:"@14",ExpectedBucketOwner:1,OutputLocation:1,RemoveAclConfiguration:"b",RemoveEncryptionConfiguration:"b",RemoveExpectedBucketOwner:"b",RemoveOutputLocation:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkGroup { return cfnRuntime.fromCfn(CcWorkGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +124,11 @@ export class CcWorkGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkGroupProps) {
         this._description = config.description;
         this._name = config.name;
         this._recursiveDeleteOption = config.recursiveDeleteOption;
@@ -108,6 +137,9 @@ export class CcWorkGroup extends cdktn.TerraformResource {
         this._workGroupConfiguration.internalValue = config.workGroupConfiguration;
         this._workGroupConfigurationUpdates.internalValue = config.workGroupConfigurationUpdates;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationObjectStorageProps extends cdktn.TerraformMetaArguments {
     /**
     * Optional. The access key is used if credentials are required to access the self-managed object storage server.
@@ -110,6 +111,19 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_object_storage", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationObjectStorage",l:[
+        {AccessKey:1,AgentArns:"[s]",BucketName:1,CmkSecretConfig:"@1",CustomSecretConfig:"@2",FederatedIdentity:"@3",SecretKey:1,ServerCertificate:1,ServerHostname:1,ServerPort:"n",ServerProtocol:1,Subdirectory:1,Tags:"(@6)"},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {AwsIamRole:1,ExternalIdentity:"@4"},
+        {GoogleOidc:"@5"},
+        {IdentityPoolName:1,IdentityProviderName:1,ProjectName:1,ProjectNumber:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationObjectStorage { return cfnRuntime.fromCfn(CcLocationObjectStorage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +150,11 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationObjectStorageProps = {}) {
         this._accessKey = config.accessKey;
         this._agentArns = config.agentArns;
         this._bucketName = config.bucketName;
@@ -150,6 +169,9 @@ export class CcLocationObjectStorage extends cdktn.TerraformResource {
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

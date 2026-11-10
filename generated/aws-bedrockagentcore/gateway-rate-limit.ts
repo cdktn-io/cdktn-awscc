@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayRateLimitProps extends cdktn.TerraformMetaArguments {
     /**
     * Optional human-readable description for this limit.
@@ -62,6 +63,15 @@ export class CcGatewayRateLimit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_gateway_rate_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::GatewayRateLimit",l:[
+        {Description:1,DimensionKeys:"[s]",Entries:"[@1]",GatewayIdentifier:1,RateLimitId:1},
+        {Connections:"[@2]",Dimensions:"<s>",Requests:"[@2]",Tokens:"[@2]"},
+        {Period:1,Rate:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGatewayRateLimit { return cfnRuntime.fromCfn(CcGatewayRateLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcGatewayRateLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayRateLimitProps) {
         this._description = config.description;
         this._dimensionKeys = config.dimensionKeys;
         this._entries.internalValue = config.entries;
         this._gatewayIdentifier = config.gatewayIdentifier;
         this._rateLimitId = config.rateLimitId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

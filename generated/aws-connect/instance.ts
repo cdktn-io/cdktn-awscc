@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The attributes for the instance.
@@ -62,6 +63,15 @@ export class CcInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::Instance",l:[
+        {Attributes:"@1",DirectoryId:1,IdentityManagementType:1,InstanceAlias:1,Tags:"(@2)"},
+        {AutoResolveBestVoices:"b",ContactLens:"b",ContactflowLogs:"b",EarlyMedia:"b",EnhancedChatMonitoring:"b",EnhancedContactMonitoring:"b",HighVolumeOutBound:"b",InboundCalls:"b",MessageStreaming:"b",MultiPartyChatConference:"b",MultiPartyConference:"b",OutboundCalls:"b",UseCustomTTSVoices:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstance { return cfnRuntime.fromCfn(CcInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceProps) {
         this._attributes.internalValue = config.attributes;
         this._directoryId = config.directoryId;
         this._identityManagementType = config.identityManagementType;
         this._instanceAlias = config.instanceAlias;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOtaUpdateProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of additional OTA update parameters, which are name-value pairs.
@@ -102,6 +103,13 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_ota_update", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOtaUpdate { return cfnRuntime.fromCfn(CcOtaUpdate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -128,6 +136,11 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOtaUpdateProps) {
         this._additionalParameters = config.additionalParameters;
         this._awsJobAbortConfig.internalValue = config.awsJobAbortConfig;
         this._awsJobExecutionsRolloutConfig.internalValue = config.awsJobExecutionsRolloutConfig;
@@ -142,6 +155,9 @@ export class CcOtaUpdate extends cdktn.TerraformResource {
         this._targetSelection = config.targetSelection;
         this._targets = config.targets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

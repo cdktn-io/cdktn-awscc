@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGlobalReplicationGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * AutomaticFailoverEnabled
@@ -98,6 +99,17 @@ export class CcGlobalReplicationGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_global_replication_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::GlobalReplicationGroup",l:[
+        {AutomaticFailoverEnabled:"b",CacheNodeType:1,CacheParameterGroupName:1,Engine:1,EngineVersion:1,GlobalNodeGroupCount:"n",GlobalReplicationGroupDescription:1,GlobalReplicationGroupIdSuffix:1,Members:"[@1]",RegionalConfigurations:"[@2]",Tags:"(@4)"},
+        {ReplicationGroupId:1,ReplicationGroupRegion:1,Role:1},
+        {ReplicationGroupId:1,ReplicationGroupRegion:1,ReshardingConfigurations:"[@3]"},
+        {NodeGroupId:1,PreferredAvailabilityZones:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGlobalReplicationGroup { return cfnRuntime.fromCfn(CcGlobalReplicationGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +136,11 @@ export class CcGlobalReplicationGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGlobalReplicationGroupProps) {
         this._automaticFailoverEnabled = config.automaticFailoverEnabled;
         this._cacheNodeType = config.cacheNodeType;
         this._cacheParameterGroupName = config.cacheParameterGroupName;
@@ -136,6 +153,9 @@ export class CcGlobalReplicationGroup extends cdktn.TerraformResource {
         this._regionalConfigurations.internalValue = config.regionalConfigurations;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDirectoryProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about the Active Directory config.
@@ -146,6 +147,27 @@ export class CcDirectory extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspaces_directory", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpaces::Directory",l:[
+        {ActiveDirectoryConfig:"@1",CertificateBasedAuthProperties:"@2",EnableSelfService:"b",EndpointEncryptionMode:1,IdcInstanceArn:1,IpGroupIds:"[s]",MicrosoftEntraConfig:"@3",SamlProperties:"@4",SelfservicePermissions:"@5",StreamingProperties:"@6",SubnetIds:"[s]",Tags:"(@10)",Tenancy:1,UserIdentityType:1,WorkspaceAccessProperties:"@11",WorkspaceCreationProperties:"@14",WorkspaceDirectoryDescription:1,WorkspaceDirectoryName:1,WorkspaceType:1},
+        {DomainName:1,ServiceAccountSecretArn:1},
+        {CertificateAuthorityArn:1,Status:1},
+        {ApplicationConfigSecretArn:1,TenantId:1},
+        {RelayStateParameterName:1,Status:1,UserAccessUrl:1},
+        {ChangeComputeType:1,IncreaseVolumeSize:1,RebuildWorkspace:1,RestartWorkspace:1,SwitchRunningMode:1},
+        {GlobalAccelerator:"@7",StorageConnectors:"[@8]",StreamingExperiencePreferredProtocol:1,UserSettings:"[@9]"},
+        {Mode:1,PreferredProtocol:1},
+        {ConnectorType:1,Status:1},
+        {Action:1,MaximumLength:"n",Permission:1},
+        {Key:1,Value:1},
+        {AccessEndpointConfig:"@12",DeviceTypeAndroid:1,DeviceTypeChromeOs:1,DeviceTypeIos:1,DeviceTypeLinux:1,DeviceTypeOsx:1,DeviceTypeWeb:1,DeviceTypeWindows:1,DeviceTypeWorkSpacesThinClient:1,DeviceTypeZeroClient:1},
+        {AccessEndpoints:"[@13]",InternetFallbackProtocols:"[s]"},
+        {AccessEndpointType:1,VpcEndpointId:1},
+        {CustomSecurityGroupId:1,DefaultOu:1,EnableInternetAccess:"b",EnableMaintenanceMode:"b",InstanceIamRoleArn:1,UserEnabledAsLocalAdministrator:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDirectory { return cfnRuntime.fromCfn(CcDirectory, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +194,11 @@ export class CcDirectory extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDirectoryProps = {}) {
         this._activeDirectoryConfig.internalValue = config.activeDirectoryConfig;
         this._certificateBasedAuthProperties.internalValue = config.certificateBasedAuthProperties;
         this._enableSelfService = config.enableSelfService;
@@ -192,6 +219,9 @@ export class CcDirectory extends cdktn.TerraformResource {
         this._workspaceDirectoryName = config.workspaceDirectoryName;
         this._workspaceType = config.workspaceType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

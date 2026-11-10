@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterSchedulerConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * ARN of the cluster.
@@ -62,6 +63,16 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_cluster_scheduler_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ClusterSchedulerConfig",l:[
+        {ClusterArn:1,Description:1,Name:1,SchedulerConfig:"@1",Tags:"[@3]"},
+        {FairShare:1,IdleResourceSharing:1,PriorityClasses:"[@2]"},
+        {Name:1,Weight:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClusterSchedulerConfig { return cfnRuntime.fromCfn(CcClusterSchedulerConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcClusterSchedulerConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterSchedulerConfigProps) {
         this._clusterArn = config.clusterArn;
         this._description = config.description;
         this._name = config.name;
         this._schedulerConfig.internalValue = config.schedulerConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

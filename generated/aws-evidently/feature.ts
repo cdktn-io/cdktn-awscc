@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFeatureProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/evidently_feature#default_variation CcFeature#default_variation}
@@ -66,6 +67,16 @@ export class CcFeature extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evidently_feature", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Evidently::Feature",l:[
+        {DefaultVariation:1,Description:1,EntityOverrides:"(@1)",EvaluationStrategy:1,Name:1,Project:1,Tags:"(@2)",Variations:"[@3]"},
+        {EntityId:1,Variation:1},
+        {Key:1,Value:1},
+        {BooleanValue:"b",DoubleValue:"n",LongValue:"n",StringValue:1,VariationName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFeature { return cfnRuntime.fromCfn(CcFeature, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +103,11 @@ export class CcFeature extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFeatureProps) {
         this._defaultVariation = config.defaultVariation;
         this._description = config.description;
         this._entityOverrides.internalValue = config.entityOverrides;
@@ -101,6 +117,9 @@ export class CcFeature extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._variations.internalValue = config.variations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

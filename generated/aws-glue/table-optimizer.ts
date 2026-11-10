@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableOptimizerProps extends cdktn.TerraformMetaArguments {
     /**
     * The catalog ID of the table
@@ -62,6 +63,21 @@ export class CcTableOptimizer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_table_optimizer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::TableOptimizer",l:[
+        {CatalogId:1,DatabaseName:1,TableName:1,TableOptimizerConfiguration:"@1",Type:1},
+        {CompactionConfiguration:"@2",Enabled:"b",OrphanFileDeletionConfiguration:"@4",RetentionConfiguration:"@6",RoleArn:1,VpcConfiguration:"@8"},
+        {IcebergConfiguration:"@3"},
+        {DeleteFileThreshold:"n",MinInputFiles:"n",Strategy:1},
+        {IcebergConfiguration:"@5"},
+        {Location:1,OrphanFileRetentionPeriodInDays:"n"},
+        {IcebergConfiguration:"@7"},
+        {CleanExpiredFiles:"b",NumberOfSnapshotsToRetain:"n",SnapshotRetentionPeriodInDays:"n"},
+        {GlueConnectionName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTableOptimizer { return cfnRuntime.fromCfn(CcTableOptimizer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +104,20 @@ export class CcTableOptimizer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableOptimizerProps) {
         this._catalogId = config.catalogId;
         this._databaseName = config.databaseName;
         this._tableName = config.tableName;
         this._tableOptimizerConfiguration.internalValue = config.tableOptimizerConfiguration;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

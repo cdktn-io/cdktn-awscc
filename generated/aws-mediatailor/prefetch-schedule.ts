@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrefetchScheduleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediatailor_prefetch_schedule#consumption CcPrefetchSchedule#consumption}
@@ -74,6 +75,22 @@ export class CcPrefetchSchedule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediatailor_prefetch_schedule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::PrefetchSchedule",l:[
+        {Consumption:"@1",Name:1,PlaybackConfigurationName:1,RecurringPrefetchConfiguration:"@3",Retrieval:"@8",ScheduleType:1,StreamId:1,Tags:"[@9]"},
+        {AvailMatchingCriteria:"[@2]",EndTime:1,StartTime:1},
+        {DynamicVariable:1,Operator:1},
+        {EndTime:1,RecurringConsumption:"@4",RecurringRetrieval:"@5",StartTime:1},
+        {AvailMatchingCriteria:"[@2]",RetrievedAdExpirationSeconds:"n"},
+        {DelayAfterAvailEndSeconds:"n",DynamicVariables:"<s>",TrafficShapingRetrievalWindow:"@6",TrafficShapingTpsConfiguration:"@7",TrafficShapingType:1},
+        {RetrievalWindowDurationSeconds:"n"},
+        {PeakConcurrentUsers:"n",PeakTps:"n"},
+        {DynamicVariables:"<s>",EndTime:1,StartTime:1,TrafficShapingRetrievalWindow:"@6",TrafficShapingTpsConfiguration:"@7",TrafficShapingType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrefetchSchedule { return cfnRuntime.fromCfn(CcPrefetchSchedule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +117,11 @@ export class CcPrefetchSchedule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrefetchScheduleProps) {
         this._consumption.internalValue = config.consumption;
         this._name = config.name;
         this._playbackConfigurationName = config.playbackConfigurationName;
@@ -109,6 +131,9 @@ export class CcPrefetchSchedule extends cdktn.TerraformResource {
         this._streamId = config.streamId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

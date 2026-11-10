@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProgramProps extends cdktn.TerraformMetaArguments {
     /**
     * The ad break configuration settings.
@@ -80,6 +81,24 @@ export class CcProgram extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediatailor_program", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::Program",l:[
+        {AdBreaks:"[@1]",AudienceMedia:"[@7]",ChannelName:1,LiveSourceName:1,ProgramName:1,ScheduleConfiguration:"@10",SourceLocationName:1,VodSourceName:1},
+        {AdBreakMetadata:"[@2]",MessageType:1,OffsetMillis:"n",Slate:"@3",SpliceInsertMessage:"@4",TimeSignalMessage:"@5"},
+        {Key:1,Value:1},
+        {SourceLocationName:1,VodSourceName:1},
+        {AvailNum:"n",AvailsExpected:"n",SpliceEventId:"n",UniqueProgramId:"n"},
+        {SegmentationDescriptors:"[@6]"},
+        {SegmentNum:"n",SegmentationEventId:"n",SegmentationTypeId:"n",SegmentationUpid:1,SegmentationUpidType:"n",SegmentsExpected:"n",SubSegmentNum:"n",SubSegmentsExpected:"n"},
+        {AlternateMedia:"[@8]",Audience:1},
+        {AdBreaks:"[@1]",ClipRange:"@9",DurationMillis:"n",LiveSourceName:1,ScheduledStartTimeMillis:"n",SourceLocationName:1,VodSourceName:1},
+        {EndOffsetMillis:"n",StartOffsetMillis:"n"},
+        {ClipRange:"@9",Transition:"@11"},
+        {DurationMillis:"n",RelativePosition:1,RelativeProgram:1,ScheduledStartTimeMillis:"n",Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProgram { return cfnRuntime.fromCfn(CcProgram, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +125,11 @@ export class CcProgram extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProgramProps) {
         this._adBreaks.internalValue = config.adBreaks;
         this._audienceMedia.internalValue = config.audienceMedia;
         this._channelName = config.channelName;
@@ -115,6 +139,9 @@ export class CcProgram extends cdktn.TerraformResource {
         this._sourceLocationName = config.sourceLocationName;
         this._vodSourceName = config.vodSourceName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

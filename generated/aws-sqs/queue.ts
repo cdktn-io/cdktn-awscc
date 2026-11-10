@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * For first-in-first-out (FIFO) queues, specifies whether to enable content-based deduplication. During the deduplication interval, SQS treats messages that are sent with identical content as duplicates and delivers only one copy of the message. For more information, see the ``ContentBasedDeduplication`` attribute for the ``CreateQueue`` action in the *API Reference*.
@@ -154,6 +155,14 @@ export class CcQueue extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sqs_queue", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SQS::Queue",l:[
+        {ContentBasedDeduplication:"b",DeduplicationScope:1,DelaySeconds:"n",FifoQueue:"b",FifoThroughputLimit:1,KmsDataKeyReusePeriodSeconds:"n",KmsMasterKeyId:1,MaximumMessageSize:"n",MessageRetentionPeriod:"n",QueueName:1,ReceiveMessageWaitTimeSeconds:"n",RedriveAllowPolicy:"j",RedrivePolicy:"j",SqsManagedSseEnabled:"b",Tags:"[@1]",VisibilityTimeout:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueue { return cfnRuntime.fromCfn(CcQueue, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -180,6 +189,11 @@ export class CcQueue extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueueProps = {}) {
         this._contentBasedDeduplication = config.contentBasedDeduplication;
         this._deduplicationScope = config.deduplicationScope;
         this._delaySeconds = config.delaySeconds;
@@ -197,6 +211,9 @@ export class CcQueue extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._visibilityTimeout = config.visibilityTimeout;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

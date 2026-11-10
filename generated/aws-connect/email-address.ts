@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEmailAddressProps extends cdktn.TerraformMetaArguments {
     /**
     * List of alias configurations for the email address
@@ -68,6 +69,15 @@ export class CcEmailAddress extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_email_address", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::EmailAddress",l:[
+        {AliasConfigurations:"[@1]",Description:1,DisplayName:1,EmailAddress:1,InstanceArn:1,Tags:"(@2)"},
+        {EmailAddressArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEmailAddress { return cfnRuntime.fromCfn(CcEmailAddress, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcEmailAddress extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEmailAddressProps) {
         this._aliasConfigurations.internalValue = config.aliasConfigurations;
         this._description = config.description;
         this._displayName = config.displayName;
@@ -101,6 +116,9 @@ export class CcEmailAddress extends cdktn.TerraformResource {
         this._instanceArn = config.instanceArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

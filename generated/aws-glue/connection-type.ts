@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration that defines the base URL and additional request parameters needed during connection creation.
@@ -74,6 +75,39 @@ export class CcConnectionType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_connection_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::ConnectionType",l:[
+        {ConnectionProperties:"@1",ConnectionType:1,ConnectorAuthenticationConfiguration:"@3",Description:1,IntegrationType:1,RestConfiguration:"@11",Tags:"[@26]"},
+        {AdditionalRequestParameters:"[@2]",Url:"@2"},
+        {AllowedValues:"[s]",DefaultValue:1,KeyOverride:1,Name:1,PropertyLocation:1,PropertyType:1,Required:"b"},
+        {AuthenticationTypes:"[s]",BasicAuthenticationProperties:"@4",CustomAuthenticationProperties:"@6",OAuth2Properties:["@7","o_auth_2_properties"]},
+        {Password:"@5",Username:"@5"},
+        {KeyOverride:1,Name:1,PropertyLocation:1,PropertyType:1,Required:"b"},
+        {AuthenticationParameters:"[@5]"},
+        {AuthorizationCodeProperties:"@8",ClientCredentialsProperties:"@9",JWTBearerProperties:"@10",OAuth2GrantType:["s","o_auth_2_grant_type"]},
+        {AuthorizationCode:"@2",AuthorizationCodeUrl:"@2",ClientId:"@5",ClientSecret:"@5",ContentType:1,Prompt:"@2",RedirectUri:"@2",RequestMethod:1,Scope:"@2",TokenUrl:"@2",TokenUrlParameters:"[@2]"},
+        {ClientId:"@5",ClientSecret:"@5",ContentType:1,RequestMethod:1,Scope:"@2",TokenUrl:"@2",TokenUrlParameters:"[@2]"},
+        {ContentType:1,JwtToken:"@5",RequestMethod:1,TokenUrl:"@2",TokenUrlParameters:"[@2]"},
+        {EntityConfigurations:"<@12>",GlobalSourceConfiguration:"@16",ValidationEndpointConfiguration:"@25"},
+        {Schema:"<@13>",SourceConfiguration:"@16"},
+        {FieldDataType:1,FilterOverrides:"@14",IsNullable:"b",IsOrderable:"b",IsPartitionable:"b",IsQueryable:"b",Name:1,ResponseDateFormat:1},
+        {BetweenConfiguration:"@15",DateTimeFormat:1,FieldName:1,OperatorMappings:"<s>"},
+        {HighBoundKey:1,LowBoundKey:1,Template:1},
+        {FilterConfiguration:"@17",PaginationConfiguration:"@19",RequestMethod:1,RequestParameters:"[@2]",RequestPath:1,ResponseConfiguration:"@24"},
+        {BetweenConfiguration:"@15",DateTimeFormat:1,FilterMode:1,FilterStringConfiguration:"@18",OperatorMappings:"<s>",StripQuotes:"b"},
+        {QueryParameterName:1,QuoteCharacter:1,QuoteStringValues:"b"},
+        {CursorConfiguration:"@20",OffsetConfiguration:"@23"},
+        {LimitParameter:"@21",NextPage:"@21"},
+        {DefaultValue:1,Key:1,PropertyLocation:1,Value:"@22"},
+        {ContentPath:1,HeaderKey:1},
+        {LimitParameter:"@21",OffsetParameter:"@21"},
+        {ErrorPath:1,ResultPath:1},
+        {RequestMethod:1,RequestPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnectionType { return cfnRuntime.fromCfn(CcConnectionType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +134,11 @@ export class CcConnectionType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionTypeProps) {
         this._connectionProperties.internalValue = config.connectionProperties;
         this._connectionType = config.connectionType;
         this._connectorAuthenticationConfiguration.internalValue = config.connectorAuthenticationConfiguration;
@@ -108,6 +147,9 @@ export class CcConnectionType extends cdktn.TerraformResource {
         this._restConfiguration.internalValue = config.restConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

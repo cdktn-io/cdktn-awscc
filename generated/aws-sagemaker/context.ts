@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContextProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the context. Must be unique to your account in an AWS Region.
@@ -68,6 +69,15 @@ export class CcContext extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_context", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Context",l:[
+        {ContextName:1,ContextType:1,Description:1,Properties:"<s>",Source:"@1",Tags:"[@2]"},
+        {SourceId:1,SourceType:1,SourceUri:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContext { return cfnRuntime.fromCfn(CcContext, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcContext extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContextProps) {
         this._contextName = config.contextName;
         this._contextType = config.contextType;
         this._description = config.description;
@@ -101,6 +116,9 @@ export class CcContext extends cdktn.TerraformResource {
         this._source.internalValue = config.source;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

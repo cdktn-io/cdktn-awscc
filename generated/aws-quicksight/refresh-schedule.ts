@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRefreshScheduleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_refresh_schedule#aws_account_id CcRefreshSchedule#aws_account_id}
@@ -44,6 +45,16 @@ export class CcRefreshSchedule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_refresh_schedule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::RefreshSchedule",l:[
+        {AwsAccountId:1,DataSetId:1,Schedule:"@1"},
+        {RefreshType:1,ScheduleFrequency:"@2",ScheduleId:1,StartAfterDateTime:1},
+        {Interval:1,RefreshOnDay:"@3",TimeOfTheDay:1,TimeZone:1},
+        {DayOfMonth:1,DayOfWeek:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRefreshSchedule { return cfnRuntime.fromCfn(CcRefreshSchedule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +81,18 @@ export class CcRefreshSchedule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRefreshScheduleProps = {}) {
         this._awsAccountId = config.awsAccountId;
         this._dataSetId = config.dataSetId;
         this._schedule.internalValue = config.schedule;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

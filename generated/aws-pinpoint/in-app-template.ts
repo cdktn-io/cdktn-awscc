@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInAppTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/pinpoint_in_app_template#content CcInAppTemplate#content}
@@ -56,6 +57,19 @@ export class CcInAppTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pinpoint_in_app_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Pinpoint::InAppTemplate",l:[
+        {Content:"[@1]",CustomConfig:"j",Layout:1,Tags:"j",TemplateDescription:1,TemplateName:1},
+        {BackgroundColor:1,BodyConfig:"@2",HeaderConfig:"@3",ImageUrl:1,PrimaryBtn:"@4",SecondaryBtn:"@4"},
+        {Alignment:1,Body:1,TextColor:1},
+        {Alignment:1,Header:1,TextColor:1},
+        {Android:"@5",DefaultConfig:"@6",IOS:"@5",Web:"@5"},
+        {ButtonAction:1,Link:1},
+        {BackgroundColor:1,BorderRadius:"n",ButtonAction:1,Link:1,Text:1,TextColor:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInAppTemplate { return cfnRuntime.fromCfn(CcInAppTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +96,11 @@ export class CcInAppTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInAppTemplateProps) {
         this._content.internalValue = config.content;
         this._customConfig = config.customConfig;
         this._layout = config.layout;
@@ -89,6 +108,9 @@ export class CcInAppTemplate extends cdktn.TerraformResource {
         this._templateDescription = config.templateDescription;
         this._templateName = config.templateName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

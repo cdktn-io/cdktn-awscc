@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGlobalTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dynamodb_global_table#attribute_definitions CcGlobalTable#attribute_definitions}
@@ -112,6 +113,42 @@ export class CcGlobalTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dynamodb_global_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DynamoDB::GlobalTable",l:[
+        {AttributeDefinitions:"(@1)",BillingMode:1,GlobalSecondaryIndexes:"(@2)",GlobalTableSourceArn:1,GlobalTableWitnesses:"(@12)",KeySchema:"[@3]",LocalSecondaryIndexes:"(@13)",MultiRegionConsistency:1,ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@6",Replicas:"(@14)",SSESpecification:"@24",StreamSpecification:"@25",TableName:1,TimeToLiveSpecification:"@26",VectorIndexes:"(@27)",WarmThroughput:"@7",WriteOnDemandThroughputSettings:"@8",WriteProvisionedThroughputSettings:"@9"},
+        {AttributeName:1,AttributeType:1},
+        {IndexName:1,KeySchema:"[@3]",Projection:"@4",ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@6",WarmThroughput:"@7",WriteOnDemandThroughputSettings:"@8",WriteProvisionedThroughputSettings:"@9"},
+        {AttributeName:1,KeyType:1},
+        {NonKeyAttributes:"(s)",ProjectionType:1},
+        {MaxReadRequestUnits:"n"},
+        {ReadCapacityUnits:"n"},
+        {ReadUnitsPerSecond:"n",WriteUnitsPerSecond:"n"},
+        {MaxWriteRequestUnits:"n"},
+        {WriteCapacityAutoScalingSettings:"@10"},
+        {MaxCapacity:"n",MinCapacity:"n",SeedCapacity:"n",TargetTrackingScalingPolicyConfiguration:"@11"},
+        {DisableScaleIn:"b",ScaleInCooldown:"n",ScaleOutCooldown:"n",TargetValue:"n"},
+        {Region:1},
+        {IndexName:1,KeySchema:"[@3]",Projection:"@4"},
+        {ContributorInsightsSpecification:"@15",DeletionProtectionEnabled:"b",GlobalSecondaryIndexes:"(@16)",GlobalTableSettingsReplicationMode:1,KinesisStreamSpecification:"@18",PointInTimeRecoverySpecification:"@19",ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@17",Region:1,ReplicaStreamSpecification:"@20",ResourcePolicy:"@21",SSESpecification:"@23",TableClass:1,Tags:"(@22)"},
+        {Enabled:"b",Mode:1},
+        {ContributorInsightsSpecification:"@15",IndexName:1,ReadOnDemandThroughputSettings:"@5",ReadProvisionedThroughputSettings:"@17"},
+        {ReadCapacityAutoScalingSettings:"@10",ReadCapacityUnits:"n"},
+        {ApproximateCreationDateTimePrecision:1,StreamArn:1},
+        {PointInTimeRecoveryEnabled:"b",RecoveryPeriodInDays:"n"},
+        {ResourcePolicy:"@21",Tags:"(@22)"},
+        {PolicyDocument:"j"},
+        {Key:1,Value:1},
+        {KMSMasterKeyId:1},
+        {SSEEnabled:"b",SSEType:1},
+        {StreamViewType:1},
+        {AttributeName:1,Enabled:"b"},
+        {Dimensions:"n",DistanceFunction:1,IndexName:1,Projection:"@4",SearchSchema:"(@28)",VectorAttribute:"@29"},
+        {AttributeName:1,SearchSchemaElementType:1},
+        {AttributeName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGlobalTable { return cfnRuntime.fromCfn(CcGlobalTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -138,6 +175,11 @@ export class CcGlobalTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGlobalTableProps) {
         this._attributeDefinitions.internalValue = config.attributeDefinitions;
         this._billingMode = config.billingMode;
         this._globalSecondaryIndexes.internalValue = config.globalSecondaryIndexes;
@@ -159,6 +201,9 @@ export class CcGlobalTable extends cdktn.TerraformResource {
         this._writeOnDemandThroughputSettings.internalValue = config.writeOnDemandThroughputSettings;
         this._writeProvisionedThroughputSettings.internalValue = config.writeProvisionedThroughputSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

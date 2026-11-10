@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLicenseProps extends cdktn.TerraformMetaArguments {
     /**
     * Beneficiary of the license.
@@ -92,6 +93,21 @@ export class CcLicense extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanager_license", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManager::License",l:[
+        {Beneficiary:1,ConsumptionConfiguration:"@1",Entitlements:"[@4]",HomeRegion:1,Issuer:"@5",LicenseMetadata:"[@6]",LicenseName:1,ProductName:1,ProductSKU:1,Status:1,Tags:"[@7]",Validity:"@8"},
+        {BorrowConfiguration:"@2",ProvisionalConfiguration:"@3",RenewType:1},
+        {AllowEarlyCheckIn:"b",MaxTimeToLiveInMinutes:"n"},
+        {MaxTimeToLiveInMinutes:"n"},
+        {AllowCheckIn:"b",MaxCount:"n",Name:1,Overage:"b",Unit:1,Value:1},
+        {Name:1,SignKey:1},
+        {Name:1,Value:1},
+        {Key:1,Value:1},
+        {Begin:1,End:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLicense { return cfnRuntime.fromCfn(CcLicense, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +134,11 @@ export class CcLicense extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLicenseProps) {
         this._beneficiary = config.beneficiary;
         this._consumptionConfiguration.internalValue = config.consumptionConfiguration;
         this._entitlements.internalValue = config.entitlements;
@@ -131,6 +152,9 @@ export class CcLicense extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._validity.internalValue = config.validity;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

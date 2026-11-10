@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/greengrassv2_deployment#components CcDeployment#components}
@@ -60,6 +61,27 @@ export class CcDeployment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_greengrassv2_deployment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GreengrassV2::Deployment",l:[
+        {Components:"<@1>",DeploymentName:1,DeploymentPolicies:"@5",IotJobConfiguration:"@8",ParentTargetArn:1,Tags:"<s>",TargetArn:1},
+        {ComponentVersion:1,ConfigurationUpdate:"@2",RunWith:"@3"},
+        {Merge:1,Reset:"[s]"},
+        {PosixUser:1,SystemResourceLimits:"@4",WindowsUser:1},
+        {Cpus:"n",Memory:"n"},
+        {ComponentUpdatePolicy:"@6",ConfigurationValidationPolicy:"@7",FailureHandlingPolicy:1},
+        {Action:1,TimeoutInSeconds:"n"},
+        {TimeoutInSeconds:"n"},
+        {AbortConfig:"@9",JobExecutionsRolloutConfig:"@11",TimeoutConfig:"@14"},
+        {CriteriaList:"[@10]"},
+        {Action:1,FailureType:1,MinNumberOfExecutedThings:"n",ThresholdPercentage:"n"},
+        {ExponentialRate:"@12",MaximumPerMinute:"n"},
+        {BaseRatePerMinute:"n",IncrementFactor:"n",RateIncreaseCriteria:"@13"},
+        {NumberOfNotifiedThings:"n",NumberOfSucceededThings:"n"},
+        {InProgressTimeoutInMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeployment { return cfnRuntime.fromCfn(CcDeployment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +108,11 @@ export class CcDeployment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentProps) {
         this._components.internalValue = config.components;
         this._deploymentName = config.deploymentName;
         this._deploymentPolicies.internalValue = config.deploymentPolicies;
@@ -94,6 +121,9 @@ export class CcDeployment extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._targetArn = config.targetArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

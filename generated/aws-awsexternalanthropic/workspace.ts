@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceProps extends cdktn.TerraformMetaArguments {
     /**
     * Data residency configuration for the workspace. WorkspaceGeo is immutable after creation.
@@ -50,6 +51,15 @@ export class CcWorkspace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_awsexternalanthropic_workspace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AWSExternalAnthropic::Workspace",l:[
+        {DataResidency:"@1",Name:1,Tags:"(@2)"},
+        {AllowedInferenceGeos:"(s)",DefaultInferenceGeo:1,WorkspaceGeo:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspace { return cfnRuntime.fromCfn(CcWorkspace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcWorkspace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceProps) {
         this._dataResidency.internalValue = config.dataResidency;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

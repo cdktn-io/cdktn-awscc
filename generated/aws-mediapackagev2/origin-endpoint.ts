@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOriginEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediapackagev2_origin_endpoint#channel_group_name CcOriginEndpoint#channel_group_name}
@@ -108,6 +109,41 @@ export class CcOriginEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediapackagev2_origin_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaPackageV2::OriginEndpoint",l:[
+        {ChannelGroupName:1,ChannelName:1,ContainerType:1,DashManifests:"[@1]",Description:1,ForceEndpointErrorConfiguration:"@14",HlsManifests:"[@15]",LowLatencyHlsManifests:"[@18]",MssManifests:"[@20]",OriginEndpointName:1,Segment:"@21",StartoverWindowSeconds:"n",StreamNameOutputMode:1,Tags:"[@28]",UriSeparator:1},
+        {AudioTimelinePattern:1,AvailabilityStartTimeConfiguration:"@2",BaseUrls:"[@3]",Compactness:1,DrmSignaling:1,DvbSettings:"@4",FilterConfiguration:"@7",ManifestName:1,ManifestWindowSeconds:"n",MinBufferTimeSeconds:"n",MinUpdatePeriodSeconds:"n",PeriodTriggers:"[s]",Profiles:"[s]",ProgramInformation:"@9",ScteDash:"@10",SegmentTemplateFormat:1,SubtitleConfiguration:"@11",SuggestedPresentationDelaySeconds:"n",UriPathType:1,UtcTiming:"@13"},
+        {FixedAvailabilityStartTime:1},
+        {DvbPriority:"n",DvbWeight:"n",ServiceLocation:1,Url:1},
+        {ErrorMetrics:"[@5]",FontDownload:"@6"},
+        {Probability:"n",ReportingUrl:1},
+        {FontFamily:1,MimeType:1,Url:1},
+        {ClipStartTime:1,DrmSettings:1,End:1,ManifestFilter:1,Multiview:"@8",Start:1,TimeDelaySeconds:"n"},
+        {Layout:1,Sources:"[s]"},
+        {Copyright:1,LanguageCode:1,MoreInformationUrl:1,Source:1,Title:1},
+        {AdMarkerDash:1,ScteInManifests:1},
+        {TtmlConfiguration:"@12"},
+        {TtmlProfile:1},
+        {TimingMode:1,TimingSource:1},
+        {EndpointErrorConditions:"[s]"},
+        {ChildManifestName:1,FilterConfiguration:"@7",ManifestName:1,ManifestWindowSeconds:"n",ProgramDateTimeIntervalSeconds:"n",ScteHls:"@16",StartTag:"@17",UriPathType:1,Url:1,UrlEncodeChildManifest:"b"},
+        {AdMarkerHls:1,ScteInManifests:1},
+        {Precise:"b",TimeOffset:"n"},
+        {ChildManifestName:1,FilterConfiguration:"@19",ManifestName:1,ManifestWindowSeconds:"n",ProgramDateTimeIntervalSeconds:"n",ScteHls:"@16",StartTag:"@17",UriPathType:1,Url:1,UrlEncodeChildManifest:"b"},
+        {ClipStartTime:1,DrmSettings:1,End:1,ManifestFilter:1,Start:1,TimeDelaySeconds:"n"},
+        {FilterConfiguration:"@19",ManifestLayout:1,ManifestName:1,ManifestWindowSeconds:"n"},
+        {Encryption:"@22",IncludeIframeOnlyStreams:"b",OutputTimestampMode:1,Scte:"@27",SegmentDurationSeconds:"n",SegmentName:1,TsIncludeDvbSubtitles:"b",TsUseAudioRenditionGroup:"b"},
+        {CmafExcludeSegmentDrmMetadata:"b",ConstantInitializationVector:1,EncryptionMethod:"@23",KeyRotationIntervalSeconds:"n",SpekeKeyProvider:"@24"},
+        {CmafEncryptionMethod:1,IsmEncryptionMethod:1,TsEncryptionMethod:1},
+        {CertificateArn:1,ContentKeyPeriodConfiguration:"@25",DrmSystems:"[s]",EncryptionContractConfiguration:"@26",ResourceId:1,RoleArn:1,SpekeVersion:1,Url:1},
+        {ContentKeyPeriodTiming:1},
+        {PresetSpeke20Audio:["s","preset_speke_20_audio"],PresetSpeke20Video:["s","preset_speke_20_video"]},
+        {CustomAdTypes:"[s]",ScteFilter:"[s]",ScteInSegments:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOriginEndpoint { return cfnRuntime.fromCfn(CcOriginEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +170,11 @@ export class CcOriginEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOriginEndpointProps) {
         this._channelGroupName = config.channelGroupName;
         this._channelName = config.channelName;
         this._containerType = config.containerType;
@@ -150,6 +191,9 @@ export class CcOriginEndpoint extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._uriSeparator = config.uriSeparator;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

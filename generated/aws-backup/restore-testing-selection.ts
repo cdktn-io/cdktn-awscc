@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRestoreTestingSelectionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backup_restore_testing_selection#iam_role_arn CcRestoreTestingSelection#iam_role_arn}
@@ -64,6 +65,15 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_restore_testing_selection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::RestoreTestingSelection",l:[
+        {IamRoleArn:1,ProtectedResourceArns:"[s]",ProtectedResourceConditions:"@1",ProtectedResourceType:1,RestoreMetadataOverrides:"<s>",RestoreTestingPlanName:1,RestoreTestingSelectionName:1,ValidationWindowHours:"n"},
+        {StringEquals:"[@2]",StringNotEquals:"[@2]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRestoreTestingSelection { return cfnRuntime.fromCfn(CcRestoreTestingSelection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +100,11 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRestoreTestingSelectionProps) {
         this._iamRoleArn = config.iamRoleArn;
         this._protectedResourceArns = config.protectedResourceArns;
         this._protectedResourceConditions.internalValue = config.protectedResourceConditions;
@@ -99,6 +114,9 @@ export class CcRestoreTestingSelection extends cdktn.TerraformResource {
         this._restoreTestingSelectionName = config.restoreTestingSelectionName;
         this._validationWindowHours = config.validationWindowHours;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

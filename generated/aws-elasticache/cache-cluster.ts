@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCacheClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * If you are running Redis engine version 6.0 or later, set this parameter to yes if you want to opt-in to the next minor version upgrade campaign.
@@ -182,6 +183,18 @@ export class CcCacheCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_cache_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::CacheCluster",l:[
+        {AZMode:1,AutoMinorVersionUpgrade:"b",CacheNodeType:1,CacheParameterGroupName:1,CacheSecurityGroupNames:"(s)",CacheSubnetGroupName:1,ClusterName:1,Engine:1,EngineVersion:1,IpDiscovery:1,LogDeliveryConfigurations:"[@1]",NetworkType:1,NotificationTopicArn:1,NumCacheNodes:"n",Port:"n",PreferredAvailabilityZone:1,PreferredAvailabilityZones:"[s]",PreferredMaintenanceWindow:1,SnapshotArns:"(s)",SnapshotName:1,SnapshotRetentionLimit:"n",SnapshotWindow:1,Tags:"[@5]",TransitEncryptionEnabled:"b",VpcSecurityGroupIds:"[s]"},
+        {DestinationDetails:"@2",DestinationType:1,LogFormat:1,LogType:1},
+        {CloudWatchLogsDetails:["@3","cloudwatch_logs_details"],KinesisFirehoseDetails:"@4"},
+        {LogGroup:1},
+        {DeliveryStream:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCacheCluster { return cfnRuntime.fromCfn(CcCacheCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -208,6 +221,11 @@ export class CcCacheCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCacheClusterProps) {
         this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
         this._azMode = config.azMode;
         this._cacheNodeType = config.cacheNodeType;
@@ -234,6 +252,9 @@ export class CcCacheCluster extends cdktn.TerraformResource {
         this._transitEncryptionEnabled = config.transitEncryptionEnabled;
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityPoolRoleAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_identity_pool_role_attachment#identity_pool_id CcIdentityPoolRoleAttachment#identity_pool_id}
@@ -44,6 +45,16 @@ export class CcIdentityPoolRoleAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_identity_pool_role_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::IdentityPoolRoleAttachment",l:[
+        {IdentityPoolId:1,RoleMappings:"<@1>",Roles:"<s>"},
+        {AmbiguousRoleResolution:1,IdentityProvider:1,RulesConfiguration:"@2",Type:1},
+        {Rules:"[@3]"},
+        {Claim:1,MatchType:1,RoleARN:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityPoolRoleAttachment { return cfnRuntime.fromCfn(CcIdentityPoolRoleAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +81,18 @@ export class CcIdentityPoolRoleAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityPoolRoleAttachmentProps) {
         this._identityPoolId = config.identityPoolId;
         this._roleMappings.internalValue = config.roleMappings;
         this._roles = config.roles;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

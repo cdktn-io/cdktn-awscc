@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLimitProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_limit#amount_requirement_name CcLimit#amount_requirement_name}
@@ -52,6 +53,13 @@ export class CcLimit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Limit",l:[
+        {AmountRequirementName:1,Description:1,DisplayName:1,FarmId:1,MaxCount:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLimit { return cfnRuntime.fromCfn(CcLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +86,20 @@ export class CcLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLimitProps) {
         this._amountRequirementName = config.amountRequirementName;
         this._description = config.description;
         this._displayName = config.displayName;
         this._farmId = config.farmId;
         this._maxCount = config.maxCount;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

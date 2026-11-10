@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIngestConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Ingest Protocol.
@@ -68,6 +69,14 @@ export class CcIngestConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ivs_ingest_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IVS::IngestConfiguration",l:[
+        {IngestProtocol:1,InsecureIngest:"b",Name:1,StageArn:1,Tags:"(@1)",UserId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIngestConfiguration { return cfnRuntime.fromCfn(CcIngestConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcIngestConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIngestConfigurationProps = {}) {
         this._ingestProtocol = config.ingestProtocol;
         this._insecureIngest = config.insecureIngest;
         this._name = config.name;
@@ -101,6 +115,9 @@ export class CcIngestConfiguration extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._userId = config.userId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

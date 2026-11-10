@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFormTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of this Amazon DataZone metadata form type.
@@ -68,6 +69,14 @@ export class CcFormType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_form_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::FormType",l:[
+        {Description:1,DomainIdentifier:1,Model:"@1",Name:1,OwningProjectIdentifier:1,Status:1},
+        {Smithy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFormType { return cfnRuntime.fromCfn(CcFormType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcFormType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFormTypeProps) {
         this._description = config.description;
         this._domainIdentifier = config.domainIdentifier;
         this._model.internalValue = config.model;
@@ -101,6 +115,9 @@ export class CcFormType extends cdktn.TerraformResource {
         this._owningProjectIdentifier = config.owningProjectIdentifier;
         this._status = config.status;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

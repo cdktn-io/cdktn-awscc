@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnomalyDetectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration options for the AnomalyDetector
@@ -62,6 +63,27 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lookoutmetrics_anomaly_detector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LookoutMetrics::AnomalyDetector",l:[
+        {AnomalyDetectorConfig:"@1",AnomalyDetectorDescription:1,AnomalyDetectorName:1,KmsKeyArn:1,MetricSetList:"[@2]"},
+        {AnomalyDetectorFrequency:1},
+        {DimensionList:"[s]",MetricList:"[@3]",MetricSetDescription:1,MetricSetFrequency:1,MetricSetName:1,MetricSource:"@4",Offset:"n",TimestampColumn:"@14",Timezone:1},
+        {AggregationFunction:1,MetricName:1,Namespace:1},
+        {AppFlowConfig:"@5",CloudwatchConfig:"@6",RDSSourceConfig:"@7",RedshiftSourceConfig:"@9",S3SourceConfig:"@10"},
+        {FlowName:1,RoleArn:1},
+        {RoleArn:1},
+        {DBInstanceIdentifier:1,DatabaseHost:1,DatabaseName:1,DatabasePort:"n",RoleArn:1,SecretManagerArn:1,TableName:1,VpcConfiguration:"@8"},
+        {SecurityGroupIdList:"[s]",SubnetIdList:"[s]"},
+        {ClusterIdentifier:1,DatabaseHost:1,DatabaseName:1,DatabasePort:"n",RoleArn:1,SecretManagerArn:1,TableName:1,VpcConfiguration:"@8"},
+        {FileFormatDescriptor:"@11",HistoricalDataPathList:"[s]",RoleArn:1,TemplatedPathList:"[s]"},
+        {CsvFormatDescriptor:"@12",JsonFormatDescriptor:"@13"},
+        {Charset:1,ContainsHeader:"b",Delimiter:1,FileCompression:1,HeaderList:"[s]",QuoteSymbol:1},
+        {Charset:1,FileCompression:1},
+        {ColumnFormat:1,ColumnName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnomalyDetector { return cfnRuntime.fromCfn(CcAnomalyDetector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +110,20 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnomalyDetectorProps) {
         this._anomalyDetectorConfig.internalValue = config.anomalyDetectorConfig;
         this._anomalyDetectorDescription = config.anomalyDetectorDescription;
         this._anomalyDetectorName = config.anomalyDetectorName;
         this._kmsKeyArn = config.kmsKeyArn;
         this._metricSetList.internalValue = config.metricSetList;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

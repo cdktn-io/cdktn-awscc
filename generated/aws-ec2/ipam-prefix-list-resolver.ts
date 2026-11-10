@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIPAMPrefixListResolverProps extends cdktn.TerraformMetaArguments {
     /**
     * The address family of the address space in this Prefix List Resolver. Either IPv4 or IPv6.
@@ -60,6 +61,16 @@ export class CcIPAMPrefixListResolver extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ipam_prefix_list_resolver", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::IPAMPrefixListResolver",l:[
+        {AddressFamily:1,Description:1,IpamId:1,Rules:"[@1]",Tags:"(@3)"},
+        {Conditions:"[@2]",IpamScopeId:1,ResourceType:1,RuleType:1,StaticCidr:1},
+        {Cidr:1,IpamPoolId:1,Operation:1,ResourceId:1,ResourceOwner:1,ResourceRegion:1,ResourceTag:"@3"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIPAMPrefixListResolver { return cfnRuntime.fromCfn(CcIPAMPrefixListResolver, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +97,20 @@ export class CcIPAMPrefixListResolver extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIPAMPrefixListResolverProps) {
         this._addressFamily = config.addressFamily;
         this._description = config.description;
         this._ipamId = config.ipamId;
         this._rules.internalValue = config.rules;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

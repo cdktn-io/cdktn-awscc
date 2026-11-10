@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * The email addresses that agents can use when replying to or initiating email contacts
@@ -98,6 +99,17 @@ export class CcQueue extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_queue", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::Queue",l:[
+        {AdditionalEmailAddresses:"[@1]",Description:1,HoursOfOperationArn:1,InstanceArn:1,MaxContacts:"n",Name:1,OutboundCallerConfig:"@2",OutboundEmailConfig:"@3",QuickConnectArns:"[s]",Status:1,Tags:"(@4)"},
+        {EmailAddressArn:1},
+        {OutboundCallerIdName:1,OutboundCallerIdNumberArn:1,OutboundFlowArn:1},
+        {OutboundEmailAddressId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueue { return cfnRuntime.fromCfn(CcQueue, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +136,11 @@ export class CcQueue extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueueProps) {
         this._additionalEmailAddresses.internalValue = config.additionalEmailAddresses;
         this._description = config.description;
         this._hoursOfOperationArn = config.hoursOfOperationArn;
@@ -136,6 +153,9 @@ export class CcQueue extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

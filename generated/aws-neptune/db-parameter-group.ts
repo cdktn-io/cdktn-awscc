@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBParameterGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Provides the customer-specified description for this DB parameter group.
@@ -66,6 +67,14 @@ export class CcDBParameterGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptune_db_parameter_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Neptune::DBParameterGroup",l:[
+        {Description:1,Family:1,Name:1,Parameters:"j",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBParameterGroup { return cfnRuntime.fromCfn(CcDBParameterGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,12 +101,20 @@ export class CcDBParameterGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBParameterGroupProps) {
         this._description = config.description;
         this._family = config.family;
         this._name = config.name;
         this._parameters = config.parameters;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

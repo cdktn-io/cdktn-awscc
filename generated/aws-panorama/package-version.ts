@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPackageVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to mark the new version as the latest version.
@@ -68,6 +69,13 @@ export class CcPackageVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_panorama_package_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Panorama::PackageVersion",l:[
+        {MarkLatest:"b",OwnerAccount:1,PackageId:1,PackageVersion:1,PatchVersion:1,UpdatedLatestPatchVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPackageVersion { return cfnRuntime.fromCfn(CcPackageVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcPackageVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPackageVersionProps) {
         this._markLatest = config.markLatest;
         this._ownerAccount = config.ownerAccount;
         this._packageId = config.packageId;
@@ -101,6 +114,9 @@ export class CcPackageVersion extends cdktn.TerraformResource {
         this._patchVersion = config.patchVersion;
         this._updatedLatestPatchVersion = config.updatedLatestPatchVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

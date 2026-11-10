@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowProps extends cdktn.TerraformMetaArguments {
     /**
     * The Availability Zone that you want to create the flow in. These options are limited to the Availability Zones within the current AWS.
@@ -104,6 +105,39 @@ export class CcFlow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::Flow",l:[
+        {AvailabilityZone:1,EncodingConfig:"@1",FlowSize:1,Maintenance:"@2",MediaStreams:"[@3]",Name:1,NdiConfig:"@7",Source:"@9",SourceFailoverConfig:"@20",SourceMonitoringConfig:"@22",Tags:"[@6]",VpcInterfaces:"[@26]"},
+        {EncodingProfile:1,VideoMaxBitrate:"n"},
+        {MaintenanceDay:1,MaintenanceStartHour:1},
+        {Attributes:"@4",ClockRate:"n",Description:1,Fmt:"n",MediaStreamId:"n",MediaStreamName:1,MediaStreamType:1,Tags:"[@6]",VideoFormat:1},
+        {Fmtp:"@5",Lang:1},
+        {ChannelOrder:1,Colorimetry:1,ExactFramerate:1,Par:1,Range:1,ScanMode:1,Tcs:1},
+        {Key:1,Value:1},
+        {MachineName:1,NdiDiscoveryServers:"[@8]",NdiState:1},
+        {DiscoveryServerAddress:1,DiscoveryServerPort:"n",VpcInterfaceAdapter:1},
+        {Decryption:"@10",Description:1,EntitlementArn:1,GatewayBridgeSource:"@11",IngestIp:0,IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MaxSyncBuffer:"n",MediaStreamSourceConfigurations:"[@13]",MinLatency:"n",Name:1,NdiSourceSettings:"@16",Protocol:1,RouterIntegrationState:1,RouterIntegrationTransitDecryption:"@17",SenderControlPort:"n",SenderIpAddress:1,SourceArn:0,SourceIngestPort:0,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@6]",VpcInterfaceName:1,WhitelistCidr:1},
+        {Algorithm:1,ConstantInitializationVector:1,DeviceId:1,KeyType:1,Region:1,ResourceId:1,RoleArn:1,SecretArn:1,Url:1},
+        {BridgeArn:1,VpcInterfaceAttachment:"@12"},
+        {VpcInterfaceName:1},
+        {EncodingName:1,InputConfigurations:"[@14]",MediaStreamName:1},
+        {InputPort:"n",Interface:"@15"},
+        {Name:1},
+        {AudioReferenceLevel:0,SourceName:1},
+        {EncryptionKeyConfiguration:"@18",EncryptionKeyType:1},
+        {Automatic:"j",SecretsManager:"@19"},
+        {RoleArn:1,SecretArn:1},
+        {FailoverMode:1,RecoveryWindow:"n",SourcePriority:"@21",State:1},
+        {PrimarySource:1},
+        {AudioMonitoringSettings:"[@23]",ContentQualityAnalysisState:1,ThumbnailState:1,VideoMonitoringSettings:"[@25]"},
+        {SilentAudio:"@24"},
+        {State:1,ThresholdSeconds:"n"},
+        {BlackFrames:"@24",FrozenFrames:"@24"},
+        {Name:1,NetworkInterfaceIds:"[s]",NetworkInterfaceType:1,RoleArn:1,SecurityGroupIds:"[s]",SubnetId:1,Tags:"[@6]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlow { return cfnRuntime.fromCfn(CcFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +164,11 @@ export class CcFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowProps) {
         this._availabilityZone = config.availabilityZone;
         this._encodingConfig.internalValue = config.encodingConfig;
         this._flowSize = config.flowSize;
@@ -143,6 +182,9 @@ export class CcFlow extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcInterfaces.internalValue = config.vpcInterfaces;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

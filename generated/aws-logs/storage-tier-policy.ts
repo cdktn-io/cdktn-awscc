@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStorageTierPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The storage tier to apply. Only INTELLIGENT_TIERING is accepted for creation.
@@ -38,6 +39,13 @@ export class CcStorageTierPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_storage_tier_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::StorageTierPolicy",l:[
+        {StorageTier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStorageTierPolicy { return cfnRuntime.fromCfn(CcStorageTierPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +72,16 @@ export class CcStorageTierPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStorageTierPolicyProps) {
         this._storageTier = config.storageTier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchConfigurationTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Copy private IP.
@@ -86,6 +87,15 @@ export class CcLaunchConfigurationTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_drs_launch_configuration_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DRS::LaunchConfigurationTemplate",l:[
+        {CopyPrivateIp:"b",CopyTags:"b",ExportBucketArn:1,LaunchDisposition:1,LaunchIntoSourceInstance:"b",Licensing:"@1",PostLaunchEnabled:"b",Tags:"[@2]",TargetInstanceTypeRightSizingMethod:1},
+        {OsByol:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchConfigurationTemplate { return cfnRuntime.fromCfn(CcLaunchConfigurationTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +122,11 @@ export class CcLaunchConfigurationTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchConfigurationTemplateProps = {}) {
         this._copyPrivateIp = config.copyPrivateIp;
         this._copyTags = config.copyTags;
         this._exportBucketArn = config.exportBucketArn;
@@ -122,6 +137,9 @@ export class CcLaunchConfigurationTemplate extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetInstanceTypeRightSizingMethod = config.targetInstanceTypeRightSizingMethod;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

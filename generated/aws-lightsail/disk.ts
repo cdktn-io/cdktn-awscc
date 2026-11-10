@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDiskProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of objects representing the add-ons to enable for the new instance.
@@ -68,6 +69,17 @@ export class CcDisk extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_disk", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Disk",l:[
+        {AddOns:"[@1]",AvailabilityZone:1,DiskName:1,Location:"@3",SizeInGb:"n",Tags:"(@4)"},
+        {AddOnType:1,AutoSnapshotAddOnRequest:"@2",Status:1},
+        {SnapshotTimeOfDay:1},
+        {AvailabilityZone:0,RegionName:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDisk { return cfnRuntime.fromCfn(CcDisk, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcDisk extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDiskProps) {
         this._addOns.internalValue = config.addOns;
         this._availabilityZone = config.availabilityZone;
         this._diskName = config.diskName;
@@ -101,6 +118,9 @@ export class CcDisk extends cdktn.TerraformResource {
         this._sizeInGb = config.sizeInGb;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

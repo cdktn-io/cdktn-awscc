@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the app.
@@ -74,6 +75,15 @@ export class CcApp extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::App",l:[
+        {AppName:1,AppType:1,DomainId:1,RecoveryMode:"b",ResourceSpec:"@1",Tags:"[@2]",UserProfileName:1},
+        {InstanceType:1,LifecycleConfigArn:1,SageMakerImageArn:1,SageMakerImageVersionArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApp { return cfnRuntime.fromCfn(CcApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppProps) {
         this._appName = config.appName;
         this._appType = config.appType;
         this._domainId = config.domainId;
@@ -108,6 +123,9 @@ export class CcApp extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._userProfileName = config.userProfileName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

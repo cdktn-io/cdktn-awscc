@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCampaignProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration details of a campaign.
@@ -62,6 +63,15 @@ export class CcCampaign extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_personalize_campaign", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Personalize::Campaign",l:[
+        {CampaignConfig:"@1",MinProvisionedTPS:"n",Name:1,SolutionVersionArn:1,Tags:"(@2)"},
+        {EnableMetadataWithRecommendations:"b",ItemExplorationConfig:"<s>",RankingInfluence:"<n>",SyncWithLatestSolutionVersion:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCampaign { return cfnRuntime.fromCfn(CcCampaign, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcCampaign extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCampaignProps) {
         this._campaignConfig.internalValue = config.campaignConfig;
         this._minProvisionedTps = config.minProvisionedTps;
         this._name = config.name;
         this._solutionVersionArn = config.solutionVersionArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

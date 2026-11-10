@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChangeSetProps extends cdktn.TerraformMetaArguments {
     /**
     * The capabilities that are allowed in the stack.
@@ -122,6 +123,14 @@ export class CcChangeSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_change_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::ChangeSet",l:[
+        {Capabilities:"[s]",ChangeSetName:1,ChangeSetType:1,DeploymentMode:1,Description:1,ImportExistingResources:"b",IncludeNestedStacks:"b",NotificationARNs:"[s]",OnStackFailure:1,RoleARN:1,StackName:1,Tags:"[@1]",TemplateBody:1,TemplateURL:1,UsePreviousTemplate:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChangeSet { return cfnRuntime.fromCfn(CcChangeSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +157,11 @@ export class CcChangeSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChangeSetProps) {
         this._capabilities = config.capabilities;
         this._changeSetName = config.changeSetName;
         this._changeSetType = config.changeSetType;
@@ -164,6 +178,9 @@ export class CcChangeSet extends cdktn.TerraformResource {
         this._templateUrl = config.templateUrl;
         this._usePreviousTemplate = config.usePreviousTemplate;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

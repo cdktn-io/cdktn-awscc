@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserDefinedFunctionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Java class that contains the function code.
@@ -74,6 +75,14 @@ export class CcUserDefinedFunction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_user_defined_function", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::UserDefinedFunction",l:[
+        {ClassName:1,DatabaseName:1,FunctionName:1,FunctionType:1,OwnerName:1,OwnerType:1,ResourceUris:"[@1]"},
+        {ResourceType:1,Uri:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserDefinedFunction { return cfnRuntime.fromCfn(CcUserDefinedFunction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcUserDefinedFunction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserDefinedFunctionProps) {
         this._className = config.className;
         this._databaseName = config.databaseName;
         this._functionName = config.functionName;
@@ -108,6 +122,9 @@ export class CcUserDefinedFunction extends cdktn.TerraformResource {
         this._ownerType = config.ownerType;
         this._resourceUris.internalValue = config.resourceUris;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

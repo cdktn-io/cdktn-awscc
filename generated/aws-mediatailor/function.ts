@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFunctionProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for an AWS_SERVICE_REQUEST function. Contains the target service, target Region, and request parameters that the function uses to call an AWS service API. For more information, see AWS_SERVICE_REQUEST (https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types-aws-service-request.html) in the MediaTailor User Guide.
@@ -92,6 +93,20 @@ export class CcFunction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediatailor_function", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::Function",l:[
+        {AwsServiceRequestConfiguration:"@1",ConcurrentExecutorConfiguration:"@2",CustomOutputConfiguration:"@4",Description:1,FunctionId:1,FunctionType:1,HttpRequestConfiguration:"@5",SequentialExecutorConfiguration:"@6",Tags:"(@7)",VastRequestConfiguration:"@5"},
+        {Body:1,Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,TargetRegion:1,TargetService:1,Url:1},
+        {FunctionList:"[@3]",MaxConcurrency:"n",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
+        {Alias:1,FunctionId:1,RunCondition:1},
+        {Output:"<s>",Runtime:1},
+        {Body:1,Headers:"<s>",MethodType:1,Output:"<s>",RequestTimeoutMilliseconds:"n",Runtime:1,Url:1},
+        {FunctionList:"[@3]",Output:"<s>",Runtime:1,TimeoutMilliseconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFunction { return cfnRuntime.fromCfn(CcFunction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +133,11 @@ export class CcFunction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFunctionProps) {
         this._awsServiceRequestConfiguration.internalValue = config.awsServiceRequestConfiguration;
         this._concurrentExecutorConfiguration.internalValue = config.concurrentExecutorConfiguration;
         this._customOutputConfiguration.internalValue = config.customOutputConfiguration;
@@ -129,6 +149,9 @@ export class CcFunction extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vastRequestConfiguration.internalValue = config.vastRequestConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

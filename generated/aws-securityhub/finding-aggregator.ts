@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFindingAggregatorProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to aggregate findings from all of the available Regions in the current partition. Also determines whether to automatically aggregate findings from new Regions as Security Hub supports them and you opt into them.
@@ -50,6 +51,13 @@ export class CcFindingAggregator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_finding_aggregator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::FindingAggregator",l:[
+        {RegionLinkingMode:1,Regions:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFindingAggregator { return cfnRuntime.fromCfn(CcFindingAggregator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,9 +84,17 @@ export class CcFindingAggregator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFindingAggregatorProps) {
         this._regionLinkingMode = config.regionLinkingMode;
         this._regions = config.regions;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

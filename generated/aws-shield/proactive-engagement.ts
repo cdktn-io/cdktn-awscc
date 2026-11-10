@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProactiveEngagementProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of email addresses and phone numbers that the Shield Response Team (SRT) can use to contact you for escalations to the SRT and to initiate proactive customer support.
@@ -46,6 +47,14 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_shield_proactive_engagement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Shield::ProactiveEngagement",l:[
+        {EmergencyContactList:"[@1]",ProactiveEngagementStatus:1},
+        {ContactNotes:1,EmailAddress:1,PhoneNumber:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProactiveEngagement { return cfnRuntime.fromCfn(CcProactiveEngagement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -72,9 +81,17 @@ export class CcProactiveEngagement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProactiveEngagementProps) {
         this._emergencyContactList.internalValue = config.emergencyContactList;
         this._proactiveEngagementStatus = config.proactiveEngagementStatus;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

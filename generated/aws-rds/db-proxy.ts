@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBProxyProps extends cdktn.TerraformMetaArguments {
     /**
     * The authorization mechanism that the proxy uses.
@@ -110,6 +111,15 @@ export class CcDBProxy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_proxy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBProxy",l:[
+        {Auth:"[@1]",DBProxyName:1,DebugLogging:"b",DefaultAuthScheme:1,EndpointNetworkType:1,EngineFamily:1,IdleClientTimeout:"n",RequireTLS:"b",RoleArn:1,Tags:"[@2]",TargetConnectionNetworkType:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
+        {AuthScheme:1,ClientPasswordAuthType:1,Description:1,IAMAuth:1,SecretArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBProxy { return cfnRuntime.fromCfn(CcDBProxy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +146,11 @@ export class CcDBProxy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBProxyProps) {
         this._auth.internalValue = config.auth;
         this._dbProxyName = config.dbProxyName;
         this._debugLogging = config.debugLogging;
@@ -150,6 +165,9 @@ export class CcDBProxy extends cdktn.TerraformResource {
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
         this._vpcSubnetIds = config.vpcSubnetIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

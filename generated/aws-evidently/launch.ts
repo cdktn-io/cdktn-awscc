@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/evidently_launch#description CcLaunch#description}
@@ -72,6 +73,20 @@ export class CcLaunch extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evidently_launch", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Evidently::Launch",l:[
+        {Description:1,ExecutionStatus:"@1",Groups:"[@2]",MetricMonitors:"[@3]",Name:1,Project:1,RandomizationSalt:1,ScheduledSplitsConfig:"[@4]",Tags:"(@7)"},
+        {DesiredState:1,Reason:1,Status:1},
+        {Description:1,Feature:1,GroupName:1,Variation:1},
+        {EntityIdKey:1,EventPattern:1,MetricName:1,UnitLabel:1,ValueKey:1},
+        {GroupWeights:"(@5)",SegmentOverrides:"(@6)",StartTime:1},
+        {GroupName:1,SplitWeight:"n"},
+        {EvaluationOrder:"n",Segment:1,Weights:"(@5)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunch { return cfnRuntime.fromCfn(CcLaunch, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +113,11 @@ export class CcLaunch extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchProps) {
         this._description = config.description;
         this._executionStatus.internalValue = config.executionStatus;
         this._groups.internalValue = config.groups;
@@ -108,6 +128,9 @@ export class CcLaunch extends cdktn.TerraformResource {
         this._scheduledSplitsConfig.internalValue = config.scheduledSplitsConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

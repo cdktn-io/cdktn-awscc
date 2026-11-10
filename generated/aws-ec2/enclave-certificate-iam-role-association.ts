@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnclaveCertificateIamRoleAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the ACM certificate with which to associate the IAM role.
@@ -44,6 +45,13 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_enclave_certificate_iam_role_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::EnclaveCertificateIamRoleAssociation",l:[
+        {CertificateArn:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnclaveCertificateIamRoleAssociation { return cfnRuntime.fromCfn(CcEnclaveCertificateIamRoleAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcEnclaveCertificateIamRoleAssociation extends cdktn.TerraformResou
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnclaveCertificateIamRoleAssociationProps) {
         this._certificateArn = config.certificateArn;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

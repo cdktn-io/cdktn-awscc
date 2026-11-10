@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVerifiedAccessInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * Introduce CidrEndpointsCustomSubDomain property to represent the domain (say, ava.my-company.com)
@@ -74,6 +75,19 @@ export class CcVerifiedAccessInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_verified_access_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VerifiedAccessInstance",l:[
+        {CidrEndpointsCustomSubDomain:1,Description:1,FipsEnabled:"b",LoggingConfigurations:"@1",Tags:"(@5)",VerifiedAccessTrustProviderIds:"(s)",VerifiedAccessTrustProviders:"(@6)"},
+        {CloudWatchLogs:["@2","cloudwatch_logs"],IncludeTrustContext:"b",KinesisDataFirehose:"@3",LogVersion:1,S3:"@4"},
+        {Enabled:"b",LogGroup:1},
+        {DeliveryStream:1,Enabled:"b"},
+        {BucketName:1,BucketOwner:1,Enabled:"b",Prefix:1},
+        {Key:1,Value:1},
+        {Description:1,DeviceTrustProviderType:1,TrustProviderType:1,UserTrustProviderType:1,VerifiedAccessTrustProviderId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVerifiedAccessInstance { return cfnRuntime.fromCfn(CcVerifiedAccessInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +114,11 @@ export class CcVerifiedAccessInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVerifiedAccessInstanceProps = {}) {
         this._cidrEndpointsCustomSubDomain = config.cidrEndpointsCustomSubDomain;
         this._description = config.description;
         this._fipsEnabled = config.fipsEnabled;
@@ -108,6 +127,9 @@ export class CcVerifiedAccessInstance extends cdktn.TerraformResource {
         this._verifiedAccessTrustProviderIds = config.verifiedAccessTrustProviderIds;
         this._verifiedAccessTrustProviders.internalValue = config.verifiedAccessTrustProviders;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

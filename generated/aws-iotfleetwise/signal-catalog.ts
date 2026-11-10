@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSignalCatalogProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotfleetwise_signal_catalog#description CcSignalCatalog#description}
@@ -52,6 +53,20 @@ export class CcSignalCatalog extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotfleetwise_signal_catalog", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTFleetWise::SignalCatalog",l:[
+        {Description:1,Name:1,NodeCounts:"@1",Nodes:"(@2)",Tags:"(@7)"},
+        {TotalActuators:0,TotalAttributes:0,TotalBranches:0,TotalNodes:0,TotalSensors:0},
+        {Actuator:"@3",Attribute:"@4",Branch:"@5",Sensor:"@6"},
+        {AllowedValues:"[s]",AssignedValue:1,DataType:1,Description:1,FullyQualifiedName:1,Max:"n",Min:"n",Unit:1},
+        {AllowedValues:"[s]",AssignedValue:1,DataType:1,DefaultValue:1,Description:1,FullyQualifiedName:1,Max:"n",Min:"n",Unit:1},
+        {Description:1,FullyQualifiedName:1},
+        {AllowedValues:"[s]",DataType:1,Description:1,FullyQualifiedName:1,Max:"n",Min:"n",Unit:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSignalCatalog { return cfnRuntime.fromCfn(CcSignalCatalog, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +93,20 @@ export class CcSignalCatalog extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSignalCatalogProps = {}) {
         this._description = config.description;
         this._name = config.name;
         this._nodeCounts.internalValue = config.nodeCounts;
         this._nodes.internalValue = config.nodes;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

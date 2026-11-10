@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClientVpnRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Client VPN endpoint to which to add the route.
@@ -56,6 +57,13 @@ export class CcClientVpnRoute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_client_vpn_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::ClientVpnRoute",l:[
+        {ClientVpnEndpointId:1,Description:1,DestinationCidrBlock:1,TargetVpcSubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClientVpnRoute { return cfnRuntime.fromCfn(CcClientVpnRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcClientVpnRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClientVpnRouteProps) {
         this._clientVpnEndpointId = config.clientVpnEndpointId;
         this._description = config.description;
         this._destinationCidrBlock = config.destinationCidrBlock;
         this._targetVpcSubnetId = config.targetVpcSubnetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

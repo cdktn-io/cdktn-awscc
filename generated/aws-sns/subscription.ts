@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The delivery policy JSON assigned to the subscription. Enables the subscriber to define the message delivery retry strategy in the case of an HTTP/S endpoint subscribed to the topic.
@@ -98,6 +99,13 @@ export class CcSubscription extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sns_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SNS::Subscription",l:[
+        {DeliveryPolicy:"j",Endpoint:1,FilterPolicy:"j",FilterPolicyScope:1,Protocol:1,RawMessageDelivery:"b",RedrivePolicy:"j",Region:1,ReplayPolicy:"j",SubscriptionRoleArn:1,TopicArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscription { return cfnRuntime.fromCfn(CcSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +132,11 @@ export class CcSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriptionProps) {
         this._deliveryPolicy = config.deliveryPolicy;
         this._endpoint = config.endpoint;
         this._filterPolicy = config.filterPolicy;
@@ -136,6 +149,9 @@ export class CcSubscription extends cdktn.TerraformResource {
         this._subscriptionRoleArn = config.subscriptionRoleArn;
         this._topicArn = config.topicArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

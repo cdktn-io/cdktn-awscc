@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTypeActivationProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to automatically update the extension in this account and region when a new minor version is published by the extension publisher. Major versions released by the publisher must be manually updated.
@@ -94,6 +95,14 @@ export class CcTypeActivation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_type_activation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::TypeActivation",l:[
+        {AutoUpdate:"b",ExecutionRoleArn:1,LoggingConfig:"@1",MajorVersion:1,PublicTypeArn:1,PublisherId:1,Type:1,TypeName:1,TypeNameAlias:1,VersionBump:1},
+        {LogGroupName:1,LogRoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTypeActivation { return cfnRuntime.fromCfn(CcTypeActivation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -120,6 +129,11 @@ export class CcTypeActivation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTypeActivationProps = {}) {
         this._autoUpdate = config.autoUpdate;
         this._executionRoleArn = config.executionRoleArn;
         this._loggingConfig.internalValue = config.loggingConfig;
@@ -131,6 +145,9 @@ export class CcTypeActivation extends cdktn.TerraformResource {
         this._typeNameAlias = config.typeNameAlias;
         this._versionBump = config.versionBump;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

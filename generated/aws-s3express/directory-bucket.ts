@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDirectoryBucketProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies default encryption for a bucket using server-side encryption with Amazon S3 managed keys (SSE-S3) or AWS KMS keys (SSE-KMS).
@@ -78,6 +79,23 @@ export class CcDirectoryBucket extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3express_directory_bucket", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Express::DirectoryBucket",l:[
+        {BucketEncryption:"@1",BucketName:1,DataRedundancy:1,InventoryConfigurations:"[@4]",LifecycleConfiguration:"@6",LocationName:1,MetricsConfigurations:"[@9]",Tags:"(@10)"},
+        {ServerSideEncryptionConfiguration:"[@2]"},
+        {BucketKeyEnabled:"b",ServerSideEncryptionByDefault:"@3"},
+        {KMSMasterKeyID:1,SSEAlgorithm:1},
+        {Destination:"@5",Enabled:"b",Id:1,IncludedObjectVersions:1,OptionalFields:"[s]",Prefix:1,ScheduleFrequency:1},
+        {BucketAccountId:1,BucketArn:1,Format:1,Prefix:1},
+        {Rules:"[@7]"},
+        {AbortIncompleteMultipartUpload:"@8",ExpirationInDays:"n",Id:1,ObjectSizeGreaterThan:1,ObjectSizeLessThan:1,Prefix:1,Status:1},
+        {DaysAfterInitiation:"n"},
+        {AccessPointArn:1,Id:1,Prefix:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDirectoryBucket { return cfnRuntime.fromCfn(CcDirectoryBucket, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +122,11 @@ export class CcDirectoryBucket extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDirectoryBucketProps) {
         this._bucketEncryption.internalValue = config.bucketEncryption;
         this._bucketName = config.bucketName;
         this._dataRedundancy = config.dataRedundancy;
@@ -113,6 +136,9 @@ export class CcDirectoryBucket extends cdktn.TerraformResource {
         this._metricsConfigurations.internalValue = config.metricsConfigurations;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

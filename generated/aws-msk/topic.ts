@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the MSK cluster
@@ -62,6 +63,13 @@ export class CcTopic extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_topic", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Topic",l:[
+        {ClusterArn:1,Configs:1,PartitionCount:"n",ReplicationFactor:"n",TopicName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopic { return cfnRuntime.fromCfn(CcTopic, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcTopic extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicProps) {
         this._clusterArn = config.clusterArn;
         this._configs = config.configs;
         this._partitionCount = config.partitionCount;
         this._replicationFactor = config.replicationFactor;
         this._topicName = config.topicName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventTriggerProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the event trigger.
@@ -80,6 +81,19 @@ export class CcEventTrigger extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_event_trigger", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::EventTrigger",l:[
+        {Description:1,DomainName:1,EventTriggerConditions:"[@1]",EventTriggerLimits:"@4",EventTriggerName:1,ObjectTypeName:1,SegmentFilter:1,Tags:"(@6)"},
+        {EventTriggerDimensions:"[@2]",LogicalOperator:1},
+        {ObjectAttributes:"[@3]"},
+        {ComparisonOperator:1,FieldName:1,Source:1,Values:"[s]"},
+        {EventExpiration:"n",Periods:"[@5]"},
+        {MaxInvocationsPerProfile:"n",Unit:1,Unlimited:"b",Value:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventTrigger { return cfnRuntime.fromCfn(CcEventTrigger, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +120,11 @@ export class CcEventTrigger extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventTriggerProps) {
         this._description = config.description;
         this._domainName = config.domainName;
         this._eventTriggerConditions.internalValue = config.eventTriggerConditions;
@@ -115,6 +134,9 @@ export class CcEventTrigger extends cdktn.TerraformResource {
         this._segmentFilter = config.segmentFilter;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

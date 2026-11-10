@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * The capacity configuration for the capacity provider. Defines the compute resources for this capacity provider.
@@ -62,6 +63,30 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_capacity_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::CapacityProvider",l:[
+        {ComputeConfiguration:"@1",Description:1,Name:1,PermissionsConfiguration:"@16",Tags:"(@17)"},
+        {Ec2Configuration:["@2","ec_2_configuration"]},
+        {LaunchTemplateSource:"@3",LifecycleConfiguration:"@11",RootVolume:"@12",Volumes:"[@13]",VpcConfiguration:"@15"},
+        {LaunchParameters:"@4"},
+        {CapacityReservationSpecification:"@5",EphemeralVolumes:"[@7]",InstanceProfileArn:1,InstanceRequirements:"@9",LicenseSpecifications:"[@10]",Monitoring:1,OperatingSystem:1,PropagatedTags:"<s>",SshKeyName:1},
+        {CapacityReservationPreference:1,CapacityReservationTarget:"@6"},
+        {CapacityReservationId:1,CapacityReservationResourceGroupArn:1},
+        {DeviceName:1,Ebs:"@8",VirtualName:1},
+        {EbsCardIndex:"n",Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,Throughput:"n",VolumeInitializationRate:"n",VolumeSize:"n",VolumeType:1},
+        {AllowedInstanceTypes:"[s]"},
+        {LicenseConfigurationArn:1},
+        {IdleInstanceTimeout:"n",MaxLifetime:"n"},
+        {Encrypted:"b",FreeSpaceGiB:"n",Iops:"n",KmsKeyId:1,Throughput:"n",VolumeType:1},
+        {EbsConfiguration:"@14"},
+        {Encrypted:"b",Iops:"n",KmsKeyId:1,Name:1,SizeGiB:"n",SnapshotId:1,Throughput:"n",VolumeType:1},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {CapacityProviderOperatorRoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityProvider { return cfnRuntime.fromCfn(CcCapacityProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +113,20 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityProviderProps) {
         this._computeConfiguration.internalValue = config.computeConfiguration;
         this._description = config.description;
         this._name = config.name;
         this._permissionsConfiguration.internalValue = config.permissionsConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

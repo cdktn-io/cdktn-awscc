@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobProps extends cdktn.TerraformMetaArguments {
     /**
     * The number of capacity units that are allocated to this job.
@@ -170,6 +171,17 @@ export class CcJob extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_job", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Job",l:[
+        {AllocatedCapacity:"n",Command:"@1",Connections:"@2",DefaultArguments:"j",Description:1,ExecutionClass:1,ExecutionProperty:"@3",GlueVersion:1,JobMode:1,JobRunQueuingEnabled:"b",LogUri:1,MaintenanceWindow:1,MaxCapacity:"n",MaxRetries:"n",Name:1,NonOverridableArguments:"j",NotificationProperty:"@4",NumberOfWorkers:"n",Role:1,SecurityConfiguration:1,Tags:"j",Timeout:"n",WorkerType:1},
+        {Name:1,PythonVersion:1,Runtime:1,ScriptLocation:1},
+        {Connections:"[s]"},
+        {MaxConcurrentRuns:"n"},
+        {NotifyDelayAfter:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJob { return cfnRuntime.fromCfn(CcJob, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -196,6 +208,11 @@ export class CcJob extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobProps) {
         this._allocatedCapacity = config.allocatedCapacity;
         this._command.internalValue = config.command;
         this._connections.internalValue = config.connections;
@@ -220,6 +237,9 @@ export class CcJob extends cdktn.TerraformResource {
         this._timeout = config.timeout;
         this._workerType = config.workerType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBackupPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backup_backup_plan#backup_plan CcBackupPlan#backup_plan}
@@ -40,6 +41,21 @@ export class CcBackupPlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_backup_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::BackupPlan",l:[
+        {BackupPlan:"@1",BackupPlanTags:"<s>"},
+        {AdvancedBackupSettings:"[@2]",BackupPlanName:1,BackupPlanRule:"[@3]",ScanSettings:"[@8]"},
+        {BackupOptions:"j",ResourceType:1},
+        {CompletionWindowMinutes:"n",CopyActions:"[@4]",EnableContinuousBackup:"b",IndexActions:"[@6]",Lifecycle:"@5",RecoveryPointTags:"<s>",RuleName:1,ScanActions:"[@7]",ScheduleExpression:1,ScheduleExpressionTimezone:1,StartWindowMinutes:"n",TargetBackupVault:1,TargetLogicallyAirGappedBackupVaultArn:1},
+        {DestinationBackupVaultArn:1,Lifecycle:"@5"},
+        {DeleteAfterDays:"n",MoveToColdStorageAfterDays:"n",OptInToArchiveForSupportedResources:"b"},
+        {ResourceTypes:"[s]"},
+        {MalwareScanner:1,ScanMode:1},
+        {MalwareScanner:1,ResourceTypes:"[s]",ScannerRoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBackupPlan { return cfnRuntime.fromCfn(CcBackupPlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -66,9 +82,17 @@ export class CcBackupPlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBackupPlanProps) {
         this._backupPlan.internalValue = config.backupPlan;
         this._backupPlanTags = config.backupPlanTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

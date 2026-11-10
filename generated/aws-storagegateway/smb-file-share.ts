@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSMBFileShareProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether clients see only the files and folders they may access.
@@ -188,6 +189,15 @@ export class CcSMBFileShare extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_smb_file_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StorageGateway::SMBFileShare",l:[
+        {AccessBasedEnumeration:"b",AdminUserList:"(s)",AuditDestinationARN:1,Authentication:1,BucketRegion:1,CacheAttributes:"@1",CaseSensitivity:1,DefaultStorageClass:1,EncryptionType:1,FileShareName:1,GatewayARN:1,GuessMIMETypeEnabled:"b",InvalidUserList:"(s)",KMSEncrypted:"b",KMSKey:1,LocationARN:1,NotificationPolicy:1,ObjectACL:1,OplocksEnabled:"b",ReadOnly:"b",RequesterPays:"b",Role:1,SMBACLEnabled:"b",Tags:"(@2)",VPCEndpointDNSName:1,ValidUserList:"(s)"},
+        {CacheStaleTimeoutInSeconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSMBFileShare { return cfnRuntime.fromCfn(CcSMBFileShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -214,6 +224,11 @@ export class CcSMBFileShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSMBFileShareProps) {
         this._accessBasedEnumeration = config.accessBasedEnumeration;
         this._adminUserList = config.adminUserList;
         this._auditDestinationArn = config.auditDestinationArn;
@@ -241,6 +256,9 @@ export class CcSMBFileShare extends cdktn.TerraformResource {
         this._validUserList = config.validUserList;
         this._vpcEndpointDnsName = config.vpcEndpointDnsName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

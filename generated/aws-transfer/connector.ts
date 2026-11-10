@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the access role for the connector.
@@ -92,6 +93,19 @@ export class CcConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Connector",l:[
+        {AccessRole:1,As2Config:["@1","as_2_config"],EgressConfig:"@3",EgressType:1,IpAddressType:1,LoggingRole:1,SecurityPolicyName:1,SftpConfig:"@5",Tags:"(@6)",Url:1},
+        {AsyncMdnConfig:"@2",BasicAuthSecretId:1,Compression:1,EncryptionAlgorithm:1,LocalProfileId:1,MdnResponse:1,MdnSigningAlgorithm:1,MessageSubject:1,PartnerProfileId:1,PreserveContentType:1,SigningAlgorithm:1},
+        {ServerIds:"(s)",Url:1},
+        {VpcLattice:"@4"},
+        {PortNumber:"n",ResourceConfigurationArn:1},
+        {MaxConcurrentConnections:"n",OrderedUserSecretVersionStages:"[s]",TrustedHostKeys:"[s]",UserSecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnector { return cfnRuntime.fromCfn(CcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +132,11 @@ export class CcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProps) {
         this._accessRole = config.accessRole;
         this._as2Config.internalValue = config.as2Config;
         this._egressConfig.internalValue = config.egressConfig;
@@ -129,6 +148,9 @@ export class CcConnector extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._url = config.url;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

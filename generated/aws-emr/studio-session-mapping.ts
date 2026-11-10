@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioSessionMappingProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the user or group. For more information, see UserName and DisplayName in the AWS SSO Identity Store API Reference. Either IdentityName or IdentityId must be specified.
@@ -56,6 +57,13 @@ export class CcStudioSessionMapping extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_emr_studio_session_mapping", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EMR::StudioSessionMapping",l:[
+        {IdentityName:1,IdentityType:1,SessionPolicyArn:1,StudioId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudioSessionMapping { return cfnRuntime.fromCfn(CcStudioSessionMapping, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcStudioSessionMapping extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStudioSessionMappingProps) {
         this._identityName = config.identityName;
         this._identityType = config.identityType;
         this._sessionPolicyArn = config.sessionPolicyArn;
         this._studioId = config.studioId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

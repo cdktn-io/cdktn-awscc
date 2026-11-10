@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSpaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the associated Domain.
@@ -68,6 +69,31 @@ export class CcSpace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_space", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Space",l:[
+        {DomainId:1,OwnershipSettings:"@1",SpaceDisplayName:1,SpaceName:1,SpaceSettings:"@2",SpaceSharingSettings:"@17",Tags:"[@18]"},
+        {OwnerUserProfileName:1},
+        {AppType:1,CodeEditorAppSettings:"@3",CustomFileSystems:"[@7]",JupyterLabAppSettings:"@10",JupyterServerAppSettings:"@12",KernelGatewayAppSettings:"@13",RemoteAccess:1,SpaceManagedResources:1,SpaceStorageSettings:"@15"},
+        {AppLifecycleManagement:"@4",DefaultResourceSpec:"@6"},
+        {IdleSettings:"@5"},
+        {IdleTimeoutInMinutes:"n"},
+        {InstanceType:1,LifecycleConfigArn:1,SageMakerImageArn:1,SageMakerImageVersionArn:1,TrainingPlanArn:0},
+        {EFSFileSystem:"@8",FSxLustreFileSystem:["@8","fsx_lustre_file_system"],S3FileSystem:"@9"},
+        {FileSystemId:1},
+        {S3Uri:1},
+        {AppLifecycleManagement:"@4",CodeRepositories:"[@11]",DefaultResourceSpec:"@6"},
+        {RepositoryUrl:1},
+        {DefaultResourceSpec:"@6",LifecycleConfigArns:"[s]"},
+        {CustomImages:"[@14]",DefaultResourceSpec:"@6",LifecycleConfigArns:"[s]"},
+        {AppImageConfigName:1,ImageName:1,ImageVersionNumber:"n"},
+        {EbsStorageSettings:"@16"},
+        {EbsVolumeSizeInGb:"n"},
+        {SharingType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSpace { return cfnRuntime.fromCfn(CcSpace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +120,11 @@ export class CcSpace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSpaceProps) {
         this._domainId = config.domainId;
         this._ownershipSettings.internalValue = config.ownershipSettings;
         this._spaceDisplayName = config.spaceDisplayName;
@@ -102,6 +133,9 @@ export class CcSpace extends cdktn.TerraformResource {
         this._spaceSharingSettings.internalValue = config.spaceSharingSettings;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

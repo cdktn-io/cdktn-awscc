@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServerlessCacheProps extends cdktn.TerraformMetaArguments {
     /**
     * The cache capacity limit of the Serverless Cache.
@@ -140,6 +141,18 @@ export class CcServerlessCache extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_serverless_cache", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::ServerlessCache",l:[
+        {CacheUsageLimits:"@1",ConnectionType:1,DailySnapshotTime:1,Description:1,Endpoint:"@4",Engine:1,FinalSnapshotName:1,KmsKeyId:1,MajorEngineVersion:1,NetworkType:1,ReaderEndpoint:"@4",SecurityGroupIds:"(s)",ServerlessCacheName:1,SnapshotArnsToRestore:"(s)",SnapshotRetentionLimit:"n",SubnetIds:"(s)",Tags:"(@5)",UserGroupId:1},
+        {DataStorage:"@2",ECPUPerSecond:"@3"},
+        {Maximum:"n",Minimum:"n",Unit:1},
+        {Maximum:"n",Minimum:"n"},
+        {Address:0,Port:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServerlessCache { return cfnRuntime.fromCfn(CcServerlessCache, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -166,6 +179,11 @@ export class CcServerlessCache extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServerlessCacheProps) {
         this._cacheUsageLimits.internalValue = config.cacheUsageLimits;
         this._connectionType = config.connectionType;
         this._dailySnapshotTime = config.dailySnapshotTime;
@@ -185,6 +203,9 @@ export class CcServerlessCache extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._userGroupId = config.userGroupId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

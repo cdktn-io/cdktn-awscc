@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMediaInsightsPipelineConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The elements in the configuration.
@@ -60,6 +61,25 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_media_insights_pipeline_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::MediaInsightsPipelineConfiguration",l:[
+        {Elements:"[@1]",MediaInsightsPipelineConfigurationName:1,RealTimeAlertConfiguration:"@7",ResourceAccessRoleArn:1,Tags:"[@12]"},
+        {AmazonTranscribeCallAnalyticsProcessorConfiguration:"@2",AmazonTranscribeProcessorConfiguration:"@4",KinesisDataStreamSinkConfiguration:"@5",S3RecordingSinkConfiguration:"@6",Type:1},
+        {CallAnalyticsStreamCategories:"[s]",ContentIdentificationType:1,ContentRedactionType:1,EnablePartialResultsStabilization:"b",FilterPartialResults:"b",LanguageCode:1,LanguageModelName:1,PartialResultsStability:1,PiiEntityTypes:1,PostCallAnalyticsSettings:"@3",VocabularyFilterMethod:1,VocabularyFilterName:1,VocabularyName:1},
+        {ContentRedactionOutput:1,DataAccessRoleArn:1,OutputEncryptionKMSKeyId:1,OutputLocation:1},
+        {ContentIdentificationType:1,ContentRedactionType:1,EnablePartialResultsStabilization:"b",FilterPartialResults:"b",IdentifyLanguage:"b",IdentifyMultipleLanguages:"b",LanguageCode:1,LanguageModelName:1,LanguageOptions:1,PartialResultsStability:1,PiiEntityTypes:1,PreferredLanguage:1,ShowSpeakerLabel:"b",VocabularyFilterMethod:1,VocabularyFilterName:1,VocabularyFilterNames:1,VocabularyName:1,VocabularyNames:1},
+        {InsightsTarget:1},
+        {Destination:1,RecordingFileFormat:1},
+        {Disabled:"b",Rules:"[@8]"},
+        {IssueDetectionConfiguration:"@9",KeywordMatchConfiguration:"@10",SentimentConfiguration:"@11",Type:1},
+        {RuleName:1},
+        {Keywords:"[s]",Negate:"b",RuleName:1},
+        {RuleName:1,SentimentType:1,TimePeriod:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMediaInsightsPipelineConfiguration { return cfnRuntime.fromCfn(CcMediaInsightsPipelineConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +106,20 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMediaInsightsPipelineConfigurationProps) {
         this._elements.internalValue = config.elements;
         this._mediaInsightsPipelineConfigurationName = config.mediaInsightsPipelineConfigurationName;
         this._realTimeAlertConfiguration.internalValue = config.realTimeAlertConfiguration;
         this._resourceAccessRoleArn = config.resourceAccessRoleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates that major version upgrades are allowed. Changing this parameter doesn't result in an outage and the change is asynchronously applied as soon as possible. This parameter must be set to true when specifying a value for the EngineVersion parameter that is a different major version than the DB instance's current version.
@@ -114,6 +115,14 @@ export class CcDBInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptune_db_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Neptune::DBInstance",l:[
+        {AllowMajorVersionUpgrade:"b",AutoMinorVersionUpgrade:"b",AvailabilityZone:1,DBClusterIdentifier:1,DBInstanceClass:1,DBInstanceIdentifier:1,DBParameterGroupName:1,DBSnapshotIdentifier:1,DBSubnetGroupName:1,PreferredMaintenanceWindow:1,PubliclyAccessible:"b",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBInstance { return cfnRuntime.fromCfn(CcDBInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -140,6 +149,11 @@ export class CcDBInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBInstanceProps) {
         this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade;
         this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
         this._availabilityZone = config.availabilityZone;
@@ -153,6 +167,9 @@ export class CcDBInstance extends cdktn.TerraformResource {
         this._publiclyAccessible = config.publiclyAccessible;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

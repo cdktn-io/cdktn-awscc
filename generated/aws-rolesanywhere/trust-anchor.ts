@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrustAnchorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rolesanywhere_trust_anchor#enabled CcTrustAnchor#enabled}
@@ -52,6 +53,17 @@ export class CcTrustAnchor extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rolesanywhere_trust_anchor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RolesAnywhere::TrustAnchor",l:[
+        {Enabled:"b",Name:1,NotificationSettings:"[@1]",Source:"@2",Tags:"[@4]"},
+        {Channel:1,Enabled:"b",Event:1,Threshold:"n"},
+        {SourceData:"@3",SourceType:1},
+        {AcmPcaArn:1,X509CertificateData:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrustAnchor { return cfnRuntime.fromCfn(CcTrustAnchor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +90,20 @@ export class CcTrustAnchor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrustAnchorProps) {
         this._enabled = config.enabled;
         this._name = config.name;
         this._notificationSettings.internalValue = config.notificationSettings;
         this._source.internalValue = config.source;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

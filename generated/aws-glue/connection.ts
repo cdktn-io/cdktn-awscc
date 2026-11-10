@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the data catalog to create the catalog object in. Currently, this should be the AWS account ID.
@@ -50,6 +51,21 @@ export class CcConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Connection",l:[
+        {CatalogId:1,ConnectionInput:"@1",Tags:"j"},
+        {AthenaProperties:"j",AuthenticationConfiguration:"@2",ConnectionProperties:"j",ConnectionType:1,Description:1,MatchCriteria:"[s]",Name:1,PhysicalConnectionRequirements:"@8",PythonProperties:"j",SparkProperties:"j",ValidateCredentials:"b",ValidateForComputeEnvironments:"[s]"},
+        {AuthenticationType:1,BasicAuthenticationCredentials:"@3",CustomAuthenticationCredentials:"j",KmsKeyArn:1,OAuth2Properties:["@4","o_auth_2_properties"],SecretArn:1},
+        {Password:1,Username:1},
+        {AuthorizationCodeProperties:"@5",OAuth2ClientApplication:["@6","o_auth_2_client_application"],OAuth2Credentials:["@7","o_auth_2_credentials"],OAuth2GrantType:["s","o_auth_2_grant_type"],TokenUrl:1,TokenUrlParametersMap:"j"},
+        {AuthorizationCode:1,RedirectUri:1},
+        {AWSManagedClientApplicationReference:1,UserManagedClientApplicationClientId:1},
+        {AccessToken:1,JwtToken:1,RefreshToken:1,UserManagedClientApplicationClientSecret:1},
+        {AvailabilityZone:1,SecurityGroupIdList:"[s]",SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnection { return cfnRuntime.fromCfn(CcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +92,18 @@ export class CcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionProps) {
         this._catalogId = config.catalogId;
         this._connectionInput.internalValue = config.connectionInput;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomActionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chatbot_custom_action#action_name CcCustomAction#action_name}
@@ -52,6 +53,17 @@ export class CcCustomAction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chatbot_custom_action", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chatbot::CustomAction",l:[
+        {ActionName:1,AliasName:1,Attachments:"[@1]",Definition:"@3",Tags:"[@4]"},
+        {ButtonText:1,Criteria:"[@2]",NotificationType:1,Variables:"<s>"},
+        {Operator:1,Value:1,VariableName:1},
+        {CommandText:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomAction { return cfnRuntime.fromCfn(CcCustomAction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +90,20 @@ export class CcCustomAction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomActionProps) {
         this._actionName = config.actionName;
         this._aliasName = config.aliasName;
         this._attachments.internalValue = config.attachments;
         this._definition.internalValue = config.definition;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

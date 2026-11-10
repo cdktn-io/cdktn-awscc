@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNotifyConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier.
@@ -80,6 +81,14 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_notify_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::NotifyConfiguration",l:[
+        {DefaultTemplateId:1,DeletionProtectionEnabled:"b",DisplayName:1,EnabledChannels:"[s]",EnabledCountries:"[s]",PoolId:1,Tags:"[@1]",UseCase:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNotifyConfiguration { return cfnRuntime.fromCfn(CcNotifyConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNotifyConfigurationProps) {
         this._defaultTemplateId = config.defaultTemplateId;
         this._deletionProtectionEnabled = config.deletionProtectionEnabled;
         this._displayName = config.displayName;
@@ -115,6 +129,9 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._useCase = config.useCase;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

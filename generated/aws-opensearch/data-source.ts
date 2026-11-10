@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of data source.
@@ -56,6 +57,15 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opensearch_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearch::DataSource",l:[
+        {DataSourceType:"@1",Description:1,DomainName:1,Name:1},
+        {S3GlueDataCatalog:"@2"},
+        {RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._dataSourceType.internalValue = config.dataSourceType;
         this._description = config.description;
         this._domainName = config.domainName;
         this._name = config.name;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

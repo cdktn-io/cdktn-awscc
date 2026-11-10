@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTunnelProps extends cdktn.TerraformMetaArguments {
     /**
     * A short text description of the tunnel.
@@ -56,6 +57,16 @@ export class CcTunnel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsecuretunneling_tunnel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSecureTunneling::Tunnel",l:[
+        {Description:1,DestinationConfig:"@1",Tags:"[@2]",TimeoutConfig:"@3"},
+        {Services:"[s]",ThingName:1},
+        {Key:1,Value:1},
+        {MaxLifetimeTimeoutMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTunnel { return cfnRuntime.fromCfn(CcTunnel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcTunnel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTunnelProps = {}) {
         this._description = config.description;
         this._destinationConfig.internalValue = config.destinationConfig;
         this._tags.internalValue = config.tags;
         this._timeoutConfig.internalValue = config.timeoutConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

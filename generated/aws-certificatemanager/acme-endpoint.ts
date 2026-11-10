@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAcmeEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The authorization behavior for the ACME endpoint.
@@ -62,6 +63,16 @@ export class CcAcmeEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_certificatemanager_acme_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CertificateManager::AcmeEndpoint",l:[
+        {AuthorizationBehavior:1,CertificateAuthority:"@1",CertificateTags:"[@3]",Contact:1,Tags:"[@3]"},
+        {PublicCertificateAuthority:"@2"},
+        {AllowedKeyAlgorithms:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAcmeEndpoint { return cfnRuntime.fromCfn(CcAcmeEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcAcmeEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAcmeEndpointProps) {
         this._authorizationBehavior = config.authorizationBehavior;
         this._certificateAuthority.internalValue = config.certificateAuthority;
         this._certificateTags.internalValue = config.certificateTags;
         this._contact = config.contact;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

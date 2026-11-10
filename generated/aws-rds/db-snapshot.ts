@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the DB instance that you want to create the snapshot of.
@@ -50,6 +51,14 @@ export class CcDBSnapshot extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_snapshot", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBSnapshot",l:[
+        {DBInstanceIdentifier:1,DBSnapshotIdentifier:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBSnapshot { return cfnRuntime.fromCfn(CcDBSnapshot, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcDBSnapshot extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBSnapshotProps) {
         this._dbInstanceIdentifier = config.dbInstanceIdentifier;
         this._dbSnapshotIdentifier = config.dbSnapshotIdentifier;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTLSInspectionConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_tls_inspection_configuration#description CcTLSInspectionConfiguration#description}
@@ -48,6 +49,21 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkfirewall_tls_inspection_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFirewall::TLSInspectionConfiguration",l:[
+        {Description:1,TLSInspectionConfiguration:"@1",TLSInspectionConfigurationName:1,Tags:"(@8)"},
+        {ServerCertificateConfigurations:"[@2]"},
+        {CertificateAuthorityArn:1,CheckCertificateRevocationStatus:"@3",Scopes:"[@4]",ServerCertificates:"(@7)"},
+        {RevokedStatusAction:1,UnknownStatusAction:1},
+        {DestinationPorts:"[@5]",Destinations:"[@6]",Protocols:"[n]",SourcePorts:"[@5]",Sources:"[@6]"},
+        {FromPort:"n",ToPort:"n"},
+        {AddressDefinition:1},
+        {ResourceArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTLSInspectionConfiguration { return cfnRuntime.fromCfn(CcTLSInspectionConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +90,19 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTLSInspectionConfigurationProps) {
         this._description = config.description;
         this._tags.internalValue = config.tags;
         this._tlsInspectionConfiguration.internalValue = config.tlsInspectionConfiguration;
         this._tlsInspectionConfigurationName = config.tlsInspectionConfigurationName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

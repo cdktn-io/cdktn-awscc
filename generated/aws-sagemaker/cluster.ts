@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration for cluster auto-scaling
@@ -104,6 +105,45 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Cluster",l:[
+        {AutoScaling:"@1",ClusterName:1,ClusterRole:1,InstanceGroups:"[@2]",NodeProvisioningMode:1,NodeRecovery:1,Orchestrator:"@22",RestrictedInstanceGroups:"[@26]",RestrictedInstanceGroupsConfig:"@29",Tags:"(@31)",TieredStorageConfig:"@32",VpcConfig:"@19"},
+        {AutoScalerType:1,Mode:1},
+        {AutoPatchConfig:"@3",CapacityRequirements:"@9",CurrentCount:"n",ExecutionRole:1,ImageId:1,ImageReleaseVersion:1,InstanceCount:"n",InstanceGroupName:1,InstanceRequirements:"@10",InstanceStorageConfigs:"[@11]",InstanceType:1,KubernetesConfig:"@15",LifeCycleConfig:"@17",MinInstanceCount:"n",NetworkInterface:"@18",OnStartDeepHealthChecks:"[s]",OverrideVpcConfig:"@19",ScheduledUpdateConfig:"@20",SlurmConfig:"@21",ThreadsPerCore:"n",TrainingPlanArn:1},
+        {DeploymentConfig:"@4",PatchSchedule:"@8",PatchingStrategy:1},
+        {AutoRollbackConfiguration:"[@5]",RollingUpdatePolicy:"@6",WaitIntervalInSeconds:"n"},
+        {AlarmName:1},
+        {MaximumBatchSize:"@7",RollbackMaximumBatchSize:"@7"},
+        {Type:1,Value:"n"},
+        {NextPatchDate:1},
+        {OnDemand:"j",Spot:"j"},
+        {InstanceTypes:"[s]"},
+        {EbsVolumeConfig:"@12",FsxLustreConfig:"@13",FsxOpenZfsConfig:"@14"},
+        {RootVolume:"b",VolumeKmsKeyId:1,VolumeSizeInGB:"n"},
+        {DnsName:1,MountName:1,MountPath:1},
+        {DnsName:1,MountPath:1},
+        {Labels:"<s>",Taints:"[@16]"},
+        {Effect:1,Key:1,Value:1},
+        {OnCreate:1,OnInitComplete:1,SourceS3Uri:1},
+        {InterfaceType:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"},
+        {DeploymentConfig:"@4",ScheduleExpression:1},
+        {NodeType:1,PartitionNames:"[s]"},
+        {Eks:"@23",Slurm:"@24"},
+        {ClusterArn:1},
+        {AccountingDatabase:"@25",SlurmConfigStrategy:1},
+        {Endpoint:1,Name:1,Port:"n",SecretArn:1},
+        {CurrentCount:"n",EnvironmentConfig:"@27",ExecutionRole:1,InstanceCount:"n",InstanceGroupName:1,InstanceStorageConfigs:"[@11]",InstanceType:1,OnStartDeepHealthChecks:"[s]",OverrideVpcConfig:"@19",ThreadsPerCore:"n",TrainingPlanArn:1},
+        {FSxLustreConfig:["@28","fsx_lustre_config"]},
+        {PerUnitStorageThroughput:"n",SizeInGiB:"n"},
+        {SharedEnvironmentConfig:"@30"},
+        {FSxLustreConfig:["@28","fsx_lustre_config"],FSxLustreDeletionPolicy:["s","fsx_lustre_deletion_policy"]},
+        {Key:1,Value:1},
+        {InstanceMemoryAllocationPercentage:"n",Mode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +170,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps = {}) {
         this._autoScaling.internalValue = config.autoScaling;
         this._clusterName = config.clusterName;
         this._clusterRole = config.clusterRole;
@@ -143,6 +188,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._tieredStorageConfig.internalValue = config.tieredStorageConfig;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

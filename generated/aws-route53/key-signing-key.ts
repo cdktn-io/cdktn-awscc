@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKeySigningKeyProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique string (ID) used to identify a hosted zone.
@@ -56,6 +57,13 @@ export class CcKeySigningKey extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53_key_signing_key", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::KeySigningKey",l:[
+        {HostedZoneId:1,KeyManagementServiceArn:1,Name:1,Status:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKeySigningKey { return cfnRuntime.fromCfn(CcKeySigningKey, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcKeySigningKey extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKeySigningKeyProps) {
         this._hostedZoneId = config.hostedZoneId;
         this._keyManagementServiceArn = config.keyManagementServiceArn;
         this._name = config.name;
         this._status = config.status;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

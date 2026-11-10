@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVpcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of private link authentication
@@ -62,6 +63,13 @@ export class CcVpcConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_vpc_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::VpcConnection",l:[
+        {Authentication:1,ClientSubnets:"[s]",SecurityGroups:"[s]",Tags:"<s>",TargetClusterArn:1,VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVpcConnection { return cfnRuntime.fromCfn(CcVpcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +96,11 @@ export class CcVpcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVpcConnectionProps) {
         this._authentication = config.authentication;
         this._clientSubnets = config.clientSubnets;
         this._securityGroups = config.securityGroups;
@@ -95,6 +108,9 @@ export class CcVpcConnection extends cdktn.TerraformResource {
         this._targetClusterArn = config.targetClusterArn;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

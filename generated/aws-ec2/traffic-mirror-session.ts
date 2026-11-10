@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrafficMirrorSessionProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Traffic Mirror session.
@@ -86,6 +87,14 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_traffic_mirror_session", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TrafficMirrorSession",l:[
+        {Description:1,NetworkInterfaceId:1,OwnerId:1,PacketLength:"n",SessionNumber:"n",Tags:"[@1]",TrafficMirrorFilterId:1,TrafficMirrorTargetId:1,VirtualNetworkId:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrafficMirrorSession { return cfnRuntime.fromCfn(CcTrafficMirrorSession, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +121,11 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrafficMirrorSessionProps) {
         this._description = config.description;
         this._networkInterfaceId = config.networkInterfaceId;
         this._ownerId = config.ownerId;
@@ -122,6 +136,9 @@ export class CcTrafficMirrorSession extends cdktn.TerraformResource {
         this._trafficMirrorTargetId = config.trafficMirrorTargetId;
         this._virtualNetworkId = config.virtualNetworkId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

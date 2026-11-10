@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoggingConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Destination configuration for IVS Chat logging.
@@ -50,6 +51,18 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ivschat_logging_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IVSChat::LoggingConfiguration",l:[
+        {DestinationConfiguration:"@1",Name:1,Tags:"(@5)"},
+        {CloudWatchLogs:["@2","cloudwatch_logs"],Firehose:"@3",S3:"@4"},
+        {LogGroupName:1},
+        {DeliveryStreamName:1},
+        {BucketName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoggingConfiguration { return cfnRuntime.fromCfn(CcLoggingConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +89,18 @@ export class CcLoggingConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoggingConfigurationProps) {
         this._destinationConfiguration.internalValue = config.destinationConfiguration;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRunCacheProps extends cdktn.TerraformMetaArguments {
     /**
     * The default cache behavior for runs using this cache.
@@ -68,6 +69,14 @@ export class CcRunCache extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_run_cache", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::RunCache",l:[
+        {CacheBehavior:1,CacheBucketOwnerId:1,CacheS3Location:1,Description:1,Name:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRunCache { return cfnRuntime.fromCfn(CcRunCache, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcRunCache extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRunCacheProps = {}) {
         this._cacheBehavior = config.cacheBehavior;
         this._cacheBucketOwnerId = config.cacheBucketOwnerId;
         this._cacheS3Location = config.cacheS3Location;
@@ -101,6 +115,9 @@ export class CcRunCache extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

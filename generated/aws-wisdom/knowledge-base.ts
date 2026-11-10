@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKnowledgeBaseProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_knowledge_base#description CcKnowledgeBase#description}
@@ -64,6 +65,32 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_knowledge_base", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::KnowledgeBase",l:[
+        {Description:1,KnowledgeBaseType:1,Name:1,RenderingConfiguration:"@1",ServerSideEncryptionConfiguration:"@2",SourceConfiguration:"@3",Tags:"(@10)",VectorIngestionConfiguration:"@11"},
+        {TemplateUri:1},
+        {KmsKeyId:1},
+        {AppIntegrations:"@4",ManagedSourceConfiguration:"@5"},
+        {AppIntegrationArn:1,ObjectFields:"[s]"},
+        {WebCrawlerConfiguration:"@6"},
+        {CrawlerLimits:"@7",ExclusionFilters:"[s]",InclusionFilters:"[s]",Scope:1,UrlConfiguration:"@8"},
+        {RateLimit:"n"},
+        {SeedUrls:"[@9]"},
+        {Url:1},
+        {Key:1,Value:1},
+        {ChunkingConfiguration:"@12",ParsingConfiguration:"@17"},
+        {ChunkingStrategy:1,FixedSizeChunkingConfiguration:"@13",HierarchicalChunkingConfiguration:"@14",SemanticChunkingConfiguration:"@16"},
+        {MaxTokens:"n",OverlapPercentage:"n"},
+        {LevelConfigurations:"[@15]",OverlapTokens:"n"},
+        {MaxTokens:"n"},
+        {BreakpointPercentileThreshold:"n",BufferSize:"n",MaxTokens:"n"},
+        {BedrockFoundationModelConfiguration:"@18",ParsingStrategy:1},
+        {ModelArn:1,ParsingPrompt:"@19"},
+        {ParsingPromptText:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKnowledgeBase { return cfnRuntime.fromCfn(CcKnowledgeBase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +117,11 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKnowledgeBaseProps) {
         this._description = config.description;
         this._knowledgeBaseType = config.knowledgeBaseType;
         this._name = config.name;
@@ -99,6 +131,9 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

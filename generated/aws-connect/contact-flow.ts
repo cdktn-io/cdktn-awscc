@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactFlowProps extends cdktn.TerraformMetaArguments {
     /**
     * The content of the contact flow in JSON format.
@@ -74,6 +75,14 @@ export class CcContactFlow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_contact_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::ContactFlow",l:[
+        {Content:1,Description:1,InstanceArn:1,Name:1,State:1,Tags:"(@1)",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContactFlow { return cfnRuntime.fromCfn(CcContactFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcContactFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContactFlowProps) {
         this._content = config.content;
         this._description = config.description;
         this._instanceArn = config.instanceArn;
@@ -108,6 +122,9 @@ export class CcContactFlow extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

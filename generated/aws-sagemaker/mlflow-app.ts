@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMlflowAppProps extends cdktn.TerraformMetaArguments {
     /**
     * The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
@@ -68,6 +69,14 @@ export class CcMlflowApp extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_mlflow_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::MlflowApp",l:[
+        {ArtifactStoreUri:1,ModelRegistrationMode:1,Name:1,RoleArn:1,Tags:"[@1]",WeeklyMaintenanceWindowStart:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMlflowApp { return cfnRuntime.fromCfn(CcMlflowApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcMlflowApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMlflowAppProps) {
         this._artifactStoreUri = config.artifactStoreUri;
         this._modelRegistrationMode = config.modelRegistrationMode;
         this._name = config.name;
@@ -101,6 +115,9 @@ export class CcMlflowApp extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

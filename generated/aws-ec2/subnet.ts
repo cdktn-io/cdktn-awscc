@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubnetProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether a network interface created in this subnet receives an IPv6 address. The default value is ``false``.
@@ -145,6 +146,15 @@ export class CcSubnet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_subnet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Subnet",l:[
+        {AssignIpv6AddressOnCreation:["b","assign_ipv_6_address_on_creation"],AvailabilityZone:1,AvailabilityZoneId:1,CidrBlock:1,EnableDns64:["b","enable_dns_64"],EnableLniAtDeviceIndex:"n",Ipv4IpamPoolId:["s","ipv_4_ipam_pool_id"],Ipv4NetmaskLength:["n","ipv_4_netmask_length"],Ipv6CidrBlock:["s","ipv_6_cidr_block"],Ipv6IpamPoolId:["s","ipv_6_ipam_pool_id"],Ipv6Native:["b","ipv_6_native"],Ipv6NetmaskLength:["n","ipv_6_netmask_length"],MapPublicIpOnLaunch:"b",OutpostArn:1,PrivateDnsNameOptionsOnLaunch:"@1",Tags:"[@2]",VpcId:1},
+        {EnableResourceNameDnsAAAARecord:"b",EnableResourceNameDnsARecord:"b",HostnameType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubnet { return cfnRuntime.fromCfn(CcSubnet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -171,6 +181,11 @@ export class CcSubnet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubnetProps) {
         this._assignIpv6AddressOnCreation = config.assignIpv6AddressOnCreation;
         this._availabilityZone = config.availabilityZone;
         this._availabilityZoneId = config.availabilityZoneId;
@@ -189,6 +204,9 @@ export class CcSubnet extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

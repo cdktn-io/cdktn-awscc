@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkPerformanceMetricSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The target Region or Availability Zone for the metric to subscribe to.
@@ -56,6 +57,13 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_performance_metric_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkPerformanceMetricSubscription",l:[
+        {Destination:1,Metric:1,Source:1,Statistic:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkPerformanceMetricSubscription { return cfnRuntime.fromCfn(CcNetworkPerformanceMetricSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcNetworkPerformanceMetricSubscription extends cdktn.TerraformResou
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkPerformanceMetricSubscriptionProps) {
         this._destination = config.destination;
         this._metric = config.metric;
         this._source = config.source;
         this._statistic = config.statistic;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

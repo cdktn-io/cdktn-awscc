@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicRuleDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * HTTP URL destination properties.
@@ -56,6 +57,16 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_topic_rule_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::TopicRuleDestination",l:[
+        {HttpUrlProperties:"@1",InfluxDBProperties:"@2",Status:1,VpcProperties:"@3"},
+        {ConfirmationUrl:1},
+        {Endpoint:1,InfluxDBVersion:1,SecretId:1,SecretKey:1,SecretType:1},
+        {RoleArn:1,SecurityGroups:"[s]",SubnetIds:"[s]",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopicRuleDestination { return cfnRuntime.fromCfn(CcTopicRuleDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcTopicRuleDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicRuleDestinationProps = {}) {
         this._httpUrlProperties.internalValue = config.httpUrlProperties;
         this._influxDbProperties.internalValue = config.influxDbProperties;
         this._status = config.status;
         this._vpcProperties.internalValue = config.vpcProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

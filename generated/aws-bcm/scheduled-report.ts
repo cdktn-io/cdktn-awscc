@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledReportProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the dashboard associated with the scheduled report. Managed dashboards cannot be used.
@@ -80,6 +81,18 @@ export class CcScheduledReport extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bcm_scheduled_report", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BCM::ScheduledReport",l:[
+        {DashboardArn:1,Description:1,Name:1,ScheduleConfig:"@1",ScheduledReportExecutionRoleArn:1,Tags:"[@3]",WidgetDateRangeOverride:"@4",WidgetIds:"[s]"},
+        {ScheduleExpression:1,ScheduleExpressionTimeZone:1,SchedulePeriod:"@2",State:1},
+        {EndTime:1,StartTime:1},
+        {Key:1,Value:1},
+        {EndTime:"@5",StartTime:"@5"},
+        {Type:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledReport { return cfnRuntime.fromCfn(CcScheduledReport, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +119,11 @@ export class CcScheduledReport extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledReportProps) {
         this._dashboardArn = config.dashboardArn;
         this._description = config.description;
         this._name = config.name;
@@ -115,6 +133,9 @@ export class CcScheduledReport extends cdktn.TerraformResource {
         this._widgetDateRangeOverride.internalValue = config.widgetDateRangeOverride;
         this._widgetIds = config.widgetIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for the gateway.
@@ -68,6 +69,13 @@ export class CcGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGateway { return cfnRuntime.fromCfn(CcGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayProps) {
         this._configuration.internalValue = config.configuration;
         this._deletionProtection = config.deletionProtection;
         this._gatewayName = config.gatewayName;
@@ -101,6 +114,9 @@ export class CcGateway extends cdktn.TerraformResource {
         this._propagateTags = config.propagateTags;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

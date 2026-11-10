@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPricingRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The seller of services provided by AWS, their affiliates, or third-party providers selling services via AWS Marketplaces. Supported billing entities are AWS, AWS Marketplace, and AISPL.
@@ -96,6 +97,17 @@ export class CcPricingRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_billingconductor_pricing_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BillingConductor::PricingRule",l:[
+        {BillingEntity:1,Description:1,ModifierPercentage:"n",Name:1,Operation:1,Scope:1,Service:1,Tags:"(@1)",Tiering:"@2",Type:1,UsageType:1},
+        {Key:1,Value:1},
+        {CustomTiers:"[@3]",FreeTier:"@4"},
+        {BeginRangeInclusive:"n",EndRangeExclusive:"n",RateValue:"n"},
+        {Activated:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPricingRule { return cfnRuntime.fromCfn(CcPricingRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -122,6 +134,11 @@ export class CcPricingRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPricingRuleProps) {
         this._billingEntity = config.billingEntity;
         this._description = config.description;
         this._modifierPercentage = config.modifierPercentage;
@@ -134,6 +151,9 @@ export class CcPricingRule extends cdktn.TerraformResource {
         this._type = config.type;
         this._usageType = config.usageType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

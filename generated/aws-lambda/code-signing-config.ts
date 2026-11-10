@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCodeSigningConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * When the CodeSigningConfig is later on attached to a function, the function code will be expected to be signed by profiles from this list
@@ -56,6 +57,16 @@ export class CcCodeSigningConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_code_signing_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::CodeSigningConfig",l:[
+        {AllowedPublishers:"@1",CodeSigningPolicies:"@2",Description:1,Tags:"(@3)"},
+        {SigningProfileVersionArns:"[s]"},
+        {UntrustedArtifactOnDeployment:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCodeSigningConfig { return cfnRuntime.fromCfn(CcCodeSigningConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcCodeSigningConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCodeSigningConfigProps) {
         this._allowedPublishers.internalValue = config.allowedPublishers;
         this._codeSigningPolicies.internalValue = config.codeSigningPolicies;
         this._description = config.description;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

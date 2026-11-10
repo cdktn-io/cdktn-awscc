@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServerlessClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_serverless_cluster#client_authentication CcServerlessCluster#client_authentication}
@@ -50,6 +51,17 @@ export class CcServerlessCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_serverless_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::ServerlessCluster",l:[
+        {ClientAuthentication:"@1",ClusterName:1,Tags:"<s>",VpcConfigs:"(@4)"},
+        {Sasl:"@2"},
+        {Iam:"@3"},
+        {Enabled:"b"},
+        {SecurityGroups:"(s)",SubnetIds:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServerlessCluster { return cfnRuntime.fromCfn(CcServerlessCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,11 +88,19 @@ export class CcServerlessCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServerlessClusterProps) {
         this._clientAuthentication.internalValue = config.clientAuthentication;
         this._clusterName = config.clusterName;
         this._tags = config.tags;
         this._vpcConfigs.internalValue = config.vpcConfigs;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

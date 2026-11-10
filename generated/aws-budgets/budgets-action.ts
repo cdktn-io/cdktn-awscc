@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBudgetsActionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/budgets_budgets_action#action_threshold CcBudgetsAction#action_threshold}
@@ -68,6 +69,20 @@ export class CcBudgetsAction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_budgets_budgets_action", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Budgets::BudgetsAction",l:[
+        {ActionThreshold:"@1",ActionType:1,ApprovalModel:1,BudgetName:1,Definition:"@2",ExecutionRoleArn:1,NotificationType:1,ResourceTags:"[@6]",Subscribers:"[@7]"},
+        {Type:1,Value:"n"},
+        {IamActionDefinition:"@3",ScpActionDefinition:"@4",SsmActionDefinition:"@5"},
+        {Groups:"[s]",PolicyArn:1,Roles:"[s]",Users:"[s]"},
+        {PolicyId:1,TargetIds:"[s]"},
+        {InstanceIds:"[s]",Region:1,Subtype:1},
+        {Key:1,Value:1},
+        {Address:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBudgetsAction { return cfnRuntime.fromCfn(CcBudgetsAction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +109,11 @@ export class CcBudgetsAction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBudgetsActionProps) {
         this._actionThreshold.internalValue = config.actionThreshold;
         this._actionType = config.actionType;
         this._approvalModel = config.approvalModel;
@@ -104,6 +124,9 @@ export class CcBudgetsAction extends cdktn.TerraformResource {
         this._resourceTags.internalValue = config.resourceTags;
         this._subscribers.internalValue = config.subscribers;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

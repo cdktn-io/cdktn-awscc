@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMemberInvitationProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true, invitation emails are not sent to the member accounts. Member accounts must still accept the invitation before they are added to the behavior graph. Updating this field has no effect.
@@ -62,6 +63,13 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_detective_member_invitation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Detective::MemberInvitation",l:[
+        {DisableEmailNotification:"b",GraphArn:1,MemberEmailAddress:1,MemberId:1,Message:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMemberInvitation { return cfnRuntime.fromCfn(CcMemberInvitation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcMemberInvitation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMemberInvitationProps) {
         this._disableEmailNotification = config.disableEmailNotification;
         this._graphArn = config.graphArn;
         this._memberEmailAddress = config.memberEmailAddress;
         this._memberId = config.memberId;
         this._message = config.message;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

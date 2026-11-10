@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMessageTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The channel subtype this message template applies to.
@@ -92,6 +93,28 @@ export class CcMessageTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_message_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::MessageTemplate",l:[
+        {ChannelSubtype:1,Content:"@1",DefaultAttributes:"@8",Description:1,GroupingConfiguration:"@13",KnowledgeBaseArn:1,Language:1,MessageTemplateAttachments:"[@14]",Name:1,Tags:"(@15)"},
+        {EmailMessageTemplateContent:"@2",SmsMessageTemplateContent:"@6"},
+        {Body:"@3",Headers:"[@5]",Subject:1},
+        {Html:"@4",PlainText:"@4"},
+        {Content:1},
+        {Name:1,Value:1},
+        {Body:"@7"},
+        {PlainText:"@4"},
+        {AgentAttributes:"@9",CustomAttributes:"<s>",CustomerProfileAttributes:"@10",SystemAttributes:"@11"},
+        {FirstName:1,LastName:1},
+        {AccountNumber:1,AdditionalInformation:1,Address1:["s","address_1"],Address2:["s","address_2"],Address3:["s","address_3"],Address4:["s","address_4"],BillingAddress1:["s","billing_address_1"],BillingAddress2:["s","billing_address_2"],BillingAddress3:["s","billing_address_3"],BillingAddress4:["s","billing_address_4"],BillingCity:1,BillingCountry:1,BillingCounty:1,BillingPostalCode:1,BillingProvince:1,BillingState:1,BirthDate:1,BusinessEmailAddress:1,BusinessName:1,BusinessPhoneNumber:1,City:1,Country:1,County:1,Custom:"<s>",EmailAddress:1,FirstName:1,Gender:1,HomePhoneNumber:1,LastName:1,MailingAddress1:["s","mailing_address_1"],MailingAddress2:["s","mailing_address_2"],MailingAddress3:["s","mailing_address_3"],MailingAddress4:["s","mailing_address_4"],MailingCity:1,MailingCountry:1,MailingCounty:1,MailingPostalCode:1,MailingProvince:1,MailingState:1,MiddleName:1,MobilePhoneNumber:1,PartyType:1,PhoneNumber:1,PostalCode:1,ProfileARN:1,ProfileId:1,Province:1,ShippingAddress1:["s","shipping_address_1"],ShippingAddress2:["s","shipping_address_2"],ShippingAddress3:["s","shipping_address_3"],ShippingAddress4:["s","shipping_address_4"],ShippingCity:1,ShippingCountry:1,ShippingCounty:1,ShippingPostalCode:1,ShippingProvince:1,ShippingState:1,State:1},
+        {CustomerEndpoint:"@12",Name:1,SystemEndpoint:"@12"},
+        {Address:1},
+        {Criteria:1,Values:"[s]"},
+        {AttachmentId:1,AttachmentName:1,S3PresignedUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMessageTemplate { return cfnRuntime.fromCfn(CcMessageTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +141,11 @@ export class CcMessageTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMessageTemplateProps) {
         this._channelSubtype = config.channelSubtype;
         this._content.internalValue = config.content;
         this._defaultAttributes.internalValue = config.defaultAttributes;
@@ -129,6 +157,9 @@ export class CcMessageTemplate extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

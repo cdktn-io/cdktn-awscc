@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRoutingProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether agents with this routing profile will have their routing order calculated based on longest idle time or time since their last inbound contact.
@@ -86,6 +87,19 @@ export class CcRoutingProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_routing_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::RoutingProfile",l:[
+        {AgentAvailabilityTimer:1,DefaultOutboundQueueArn:1,Description:1,InstanceArn:1,ManualAssignmentQueueConfigs:"[@1]",MediaConcurrencies:"[@3]",Name:1,QueueConfigs:"[@5]",Tags:"(@6)"},
+        {QueueReference:"@2"},
+        {Channel:1,QueueArn:1},
+        {Channel:1,Concurrency:"n",CrossChannelBehavior:"@4"},
+        {BehaviorType:1},
+        {Delay:"n",Priority:"n",QueueReference:"@2"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRoutingProfile { return cfnRuntime.fromCfn(CcRoutingProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +126,11 @@ export class CcRoutingProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRoutingProfileProps) {
         this._agentAvailabilityTimer = config.agentAvailabilityTimer;
         this._defaultOutboundQueueArn = config.defaultOutboundQueueArn;
         this._description = config.description;
@@ -122,6 +141,9 @@ export class CcRoutingProfile extends cdktn.TerraformResource {
         this._queueConfigs.internalValue = config.queueConfigs;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

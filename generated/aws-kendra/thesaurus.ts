@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcThesaurusProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the thesaurus.
@@ -68,6 +69,15 @@ export class CcThesaurus extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kendra_thesaurus", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kendra::Thesaurus",l:[
+        {Description:1,IndexId:1,Name:1,RoleArn:1,SourceS3Path:"@1",Tags:"[@2]"},
+        {Bucket:1,Key:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcThesaurus { return cfnRuntime.fromCfn(CcThesaurus, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcThesaurus extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcThesaurusProps) {
         this._description = config.description;
         this._indexId = config.indexId;
         this._name = config.name;
@@ -101,6 +116,9 @@ export class CcThesaurus extends cdktn.TerraformResource {
         this._sourceS3Path.internalValue = config.sourceS3Path;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

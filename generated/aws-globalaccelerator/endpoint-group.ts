@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of endpoint objects.
@@ -88,6 +89,15 @@ export class CcEndpointGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_globalaccelerator_endpoint_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GlobalAccelerator::EndpointGroup",l:[
+        {EndpointConfigurations:"[@1]",EndpointGroupRegion:1,HealthCheckIntervalSeconds:"n",HealthCheckPath:1,HealthCheckPort:"n",HealthCheckProtocol:1,ListenerArn:1,PortOverrides:"[@2]",ThresholdCount:"n",TrafficDialPercentage:"n"},
+        {AttachmentArn:1,ClientIPPreservationEnabled:"b",EndpointId:1,Weight:"n"},
+        {EndpointPort:"n",ListenerPort:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpointGroup { return cfnRuntime.fromCfn(CcEndpointGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +124,11 @@ export class CcEndpointGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointGroupProps) {
         this._endpointConfigurations.internalValue = config.endpointConfigurations;
         this._endpointGroupRegion = config.endpointGroupRegion;
         this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds;
@@ -125,6 +140,9 @@ export class CcEndpointGroup extends cdktn.TerraformResource {
         this._thresholdCount = config.thresholdCount;
         this._trafficDialPercentage = config.trafficDialPercentage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

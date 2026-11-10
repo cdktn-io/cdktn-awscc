@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * The S3 bucket where artifacts for the pipeline are stored.
@@ -104,6 +105,36 @@ export class CcPipeline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codepipeline_pipeline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodePipeline::Pipeline",l:[
+        {ArtifactStore:"@1",ArtifactStores:"[@3]",DisableInboundStageTransitions:"[@4]",ExecutionMode:1,Name:1,PipelineType:1,RestartExecutionOnUpdate:"b",RoleArn:1,Stages:"[@5]",Tags:"[@17]",Triggers:"[@18]",Variables:"[@23]"},
+        {EncryptionKey:"@2",Location:1,Type:1},
+        {Id:1,Type:1},
+        {ArtifactStore:"@1",Region:1},
+        {Reason:1,StageName:1},
+        {Actions:"[@6]",BeforeEntry:"@11",Blockers:"[@14]",Name:1,OnFailure:"@15",OnSuccess:"@11"},
+        {ActionTypeId:"@7",Commands:"[s]",Configuration:"j",EnvironmentVariables:"[@8]",InputArtifacts:"[@9]",Name:1,Namespace:1,OutputArtifacts:"[@10]",OutputVariables:"[s]",Region:1,RoleArn:1,RunOrder:"n",TimeoutInMinutes:"n"},
+        {Category:1,Owner:1,Provider:1,Version:1},
+        {Name:1,Type:1,Value:1},
+        {Name:1},
+        {Files:"[s]",Name:1},
+        {Conditions:"[@12]"},
+        {Result:1,Rules:"[@13]"},
+        {Commands:"[s]",Configuration:"j",InputArtifacts:"[@9]",Name:1,Region:1,RoleArn:1,RuleTypeId:"@7"},
+        {Name:1,Type:1},
+        {Conditions:"[@12]",Result:1,RetryConfiguration:"@16"},
+        {RetryMode:1},
+        {Key:1,Value:1},
+        {GitConfiguration:"@19",ProviderType:1},
+        {PullRequest:"[@20]",Push:"[@22]",SourceActionName:1},
+        {Branches:"@21",Events:"[s]",FilePaths:"@21"},
+        {Excludes:"[s]",Includes:"[s]"},
+        {Branches:"@21",FilePaths:"@21",Tags:"@21"},
+        {DefaultValue:1,Description:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipeline { return cfnRuntime.fromCfn(CcPipeline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +161,11 @@ export class CcPipeline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPipelineProps) {
         this._artifactStore.internalValue = config.artifactStore;
         this._artifactStores.internalValue = config.artifactStores;
         this._disableInboundStageTransitions.internalValue = config.disableInboundStageTransitions;
@@ -143,6 +179,9 @@ export class CcPipeline extends cdktn.TerraformResource {
         this._triggers.internalValue = config.triggers;
         this._variables.internalValue = config.variables;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

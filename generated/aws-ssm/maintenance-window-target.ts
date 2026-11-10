@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMaintenanceWindowTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the target.
@@ -68,6 +69,14 @@ export class CcMaintenanceWindowTarget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_maintenance_window_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::MaintenanceWindowTarget",l:[
+        {Description:1,Name:1,OwnerInformation:1,ResourceType:1,Targets:"[@1]",WindowId:1},
+        {Key:1,Values:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMaintenanceWindowTarget { return cfnRuntime.fromCfn(CcMaintenanceWindowTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcMaintenanceWindowTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMaintenanceWindowTargetProps) {
         this._description = config.description;
         this._name = config.name;
         this._ownerInformation = config.ownerInformation;
@@ -101,6 +115,9 @@ export class CcMaintenanceWindowTarget extends cdktn.TerraformResource {
         this._targets.internalValue = config.targets;
         this._windowId = config.windowId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

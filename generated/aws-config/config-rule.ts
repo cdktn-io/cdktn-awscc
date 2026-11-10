@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether an AWS resource or CC rule is compliant and provides the number of contributors that affect the compliance.
@@ -84,6 +85,19 @@ export class CcConfigRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_config_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::ConfigRule",l:[
+        {Compliance:"@1",ConfigRuleName:1,Description:1,EvaluationModes:"[@2]",InputParameters:"j",MaximumExecutionFrequency:1,Scope:"@3",Source:"@4"},
+        {Type:0},
+        {Mode:1},
+        {ComplianceResourceId:1,ComplianceResourceTypes:"[s]",TagKey:1,TagValue:1},
+        {CustomPolicyDetails:"@5",Owner:1,SourceDetails:"[@6]",SourceIdentifier:1},
+        {EnableDebugLogDelivery:"b",PolicyRuntime:1,PolicyText:1},
+        {EventSource:1,MaximumExecutionFrequency:1,MessageType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigRule { return cfnRuntime.fromCfn(CcConfigRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +124,11 @@ export class CcConfigRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigRuleProps) {
         this._compliance.internalValue = config.compliance;
         this._configRuleName = config.configRuleName;
         this._description = config.description;
@@ -119,6 +138,9 @@ export class CcConfigRule extends cdktn.TerraformResource {
         this._scope.internalValue = config.scope;
         this._source.internalValue = config.source;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

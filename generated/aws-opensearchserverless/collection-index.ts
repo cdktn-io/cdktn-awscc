@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCollectionIndexProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the collection
@@ -50,6 +51,13 @@ export class CcCollectionIndex extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opensearchserverless_collection_index", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpenSearchServerless::CollectionIndex",l:[
+        {Id:["s","collection_index_id"],IndexName:1,IndexSchema:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCollectionIndex { return cfnRuntime.fromCfn(CcCollectionIndex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcCollectionIndex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCollectionIndexProps) {
         this._collectionIndexId = config.collectionIndexId;
         this._indexName = config.indexName;
         this._indexSchema = config.indexSchema;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/verifiedpermissions_policy_store#deletion_protection CcPolicyStore#deletion_protection}
@@ -58,6 +59,18 @@ export class CcPolicyStore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_verifiedpermissions_policy_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VerifiedPermissions::PolicyStore",l:[
+        {DeletionProtection:"@1",Description:1,EncryptionSettings:"@2",Schema:"@4",Tags:"[@5]",ValidationSettings:"@1"},
+        {Mode:1},
+        {Default:"j",KmsEncryptionSettings:"@3"},
+        {EncryptionContext:"<s>",Key:1},
+        {CedarJson:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicyStore { return cfnRuntime.fromCfn(CcPolicyStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,6 +97,11 @@ export class CcPolicyStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyStoreProps) {
         this._deletionProtection.internalValue = config.deletionProtection;
         this._description = config.description;
         this._encryptionSettings.internalValue = config.encryptionSettings;
@@ -91,6 +109,9 @@ export class CcPolicyStore extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._validationSettings.internalValue = config.validationSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

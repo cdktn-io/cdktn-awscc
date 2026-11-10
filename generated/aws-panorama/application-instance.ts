@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of an application instance to replace with the new instance.
@@ -80,6 +81,15 @@ export class CcApplicationInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_panorama_application_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Panorama::ApplicationInstance",l:[
+        {ApplicationInstanceIdToReplace:1,DefaultRuntimeContextDevice:1,Description:1,ManifestOverridesPayload:"@1",ManifestPayload:"@1",Name:1,RuntimeRoleArn:1,Tags:"(@2)"},
+        {PayloadData:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplicationInstance { return cfnRuntime.fromCfn(CcApplicationInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcApplicationInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationInstanceProps) {
         this._applicationInstanceIdToReplace = config.applicationInstanceIdToReplace;
         this._defaultRuntimeContextDevice = config.defaultRuntimeContextDevice;
         this._description = config.description;
@@ -115,6 +130,9 @@ export class CcApplicationInstance extends cdktn.TerraformResource {
         this._runtimeRoleArn = config.runtimeRoleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

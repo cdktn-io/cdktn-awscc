@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTenantProps extends cdktn.TerraformMetaArguments {
     /**
     * The reputation configuration for the tenant. Sending status remains managed by SES.
@@ -62,6 +63,18 @@ export class CcTenant extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_tenant", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::Tenant",l:[
+        {ReputationEntity:"@1",ResourceAssociations:"[@3]",SuppressionAttributes:"@4",Tags:"[@5]",TenantName:1},
+        {Policy:"@2"},
+        {ReputationEntityPolicy:1},
+        {ResourceArn:1},
+        {SuppressedReasons:"(s)",SuppressionScope:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTenant { return cfnRuntime.fromCfn(CcTenant, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +101,20 @@ export class CcTenant extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTenantProps) {
         this._reputationEntity.internalValue = config.reputationEntity;
         this._resourceAssociations.internalValue = config.resourceAssociations;
         this._suppressionAttributes.internalValue = config.suppressionAttributes;
         this._tags.internalValue = config.tags;
         this._tenantName = config.tenantName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

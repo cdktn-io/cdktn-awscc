@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFrameworkProps extends cdktn.TerraformMetaArguments {
     /**
     * Contains detailed information about all of the controls of a framework. Each framework must contain at least one control.
@@ -56,6 +57,17 @@ export class CcFramework extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_framework", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::Framework",l:[
+        {FrameworkControls:"(@1)",FrameworkDescription:1,FrameworkName:1,FrameworkTags:"[@4]"},
+        {ControlInputParameters:"(@2)",ControlName:1,ControlScope:"@3"},
+        {ParameterName:1,ParameterValue:1},
+        {ComplianceResourceIds:"[s]",ComplianceResourceTypes:"[s]",Tags:"[@4]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFramework { return cfnRuntime.fromCfn(CcFramework, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +94,19 @@ export class CcFramework extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFrameworkProps) {
         this._frameworkControls.internalValue = config.frameworkControls;
         this._frameworkDescription = config.frameworkDescription;
         this._frameworkName = config.frameworkName;
         this._frameworkTags.internalValue = config.frameworkTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

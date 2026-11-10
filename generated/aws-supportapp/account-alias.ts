@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccountAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * An account alias associated with a customer's account.
@@ -38,6 +39,13 @@ export class CcAccountAlias extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_supportapp_account_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SupportApp::AccountAlias",l:[
+        {AccountAlias:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccountAlias { return cfnRuntime.fromCfn(CcAccountAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +72,16 @@ export class CcAccountAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccountAliasProps) {
         this._accountAlias = config.accountAlias;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

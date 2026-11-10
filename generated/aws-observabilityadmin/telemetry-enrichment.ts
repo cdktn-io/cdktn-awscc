@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTelemetryEnrichmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Scope of the Telemetry Enrichment
@@ -38,6 +39,13 @@ export class CcTelemetryEnrichment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_telemetry_enrichment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::TelemetryEnrichment",l:[
+        {Scope:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTelemetryEnrichment { return cfnRuntime.fromCfn(CcTelemetryEnrichment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +72,16 @@ export class CcTelemetryEnrichment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTelemetryEnrichmentProps) {
         this._scope = config.scope;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPipeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/pipes_pipe#description CcPipe#description}
@@ -84,6 +85,65 @@ export class CcPipe extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pipes_pipe", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Pipes::Pipe",l:[
+        {Description:1,DesiredState:1,Enrichment:1,EnrichmentParameters:"@1",KmsKeyIdentifier:1,LogConfiguration:"@3",Name:1,RoleArn:1,Source:1,SourceParameters:"@7",Tags:"<s>",Target:1,TargetParameters:"@22"},
+        {HttpParameters:"@2",InputTemplate:1},
+        {HeaderParameters:"<s>",PathParameterValues:"[s]",QueryStringParameters:"<s>"},
+        {CloudwatchLogsLogDestination:"@4",FirehoseLogDestination:"@5",IncludeExecutionData:"[s]",Level:1,S3LogDestination:"@6"},
+        {LogGroupArn:1},
+        {DeliveryStreamArn:1},
+        {BucketName:1,BucketOwner:1,OutputFormat:1,Prefix:1},
+        {ActiveMQBrokerParameters:"@8",DynamoDBStreamParameters:"@10",FilterCriteria:"@12",KinesisStreamParameters:"@14",ManagedStreamingKafkaParameters:"@15",RabbitMQBrokerParameters:"@17",SelfManagedKafkaParameters:"@18",SqsQueueParameters:"@21"},
+        {BatchSize:"n",Credentials:"@9",MaximumBatchingWindowInSeconds:"n",QueueName:1},
+        {BasicAuth:1},
+        {BatchSize:"n",DeadLetterConfig:"@11",MaximumBatchingWindowInSeconds:"n",MaximumRecordAgeInSeconds:"n",MaximumRetryAttempts:"n",OnPartialBatchItemFailure:1,ParallelizationFactor:"n",StartingPosition:1},
+        {Arn:1},
+        {Filters:"[@13]"},
+        {Pattern:1},
+        {BatchSize:"n",DeadLetterConfig:"@11",MaximumBatchingWindowInSeconds:"n",MaximumRecordAgeInSeconds:"n",MaximumRetryAttempts:"n",OnPartialBatchItemFailure:1,ParallelizationFactor:"n",StartingPosition:1,StartingPositionTimestamp:1},
+        {BatchSize:"n",ConsumerGroupID:1,Credentials:"@16",MaximumBatchingWindowInSeconds:"n",StartingPosition:1,TopicName:1},
+        {ClientCertificateTlsAuth:1,SaslScram512Auth:["s","sasl_scram_512_auth"]},
+        {BatchSize:"n",Credentials:"@9",MaximumBatchingWindowInSeconds:"n",QueueName:1,VirtualHost:1},
+        {AdditionalBootstrapServers:"[s]",BatchSize:"n",ConsumerGroupID:1,Credentials:"@19",MaximumBatchingWindowInSeconds:"n",ServerRootCaCertificate:1,StartingPosition:1,TopicName:1,Vpc:"@20"},
+        {BasicAuth:1,ClientCertificateTlsAuth:1,SaslScram256Auth:["s","sasl_scram_256_auth"],SaslScram512Auth:["s","sasl_scram_512_auth"]},
+        {SecurityGroup:"[s]",Subnets:"[s]"},
+        {BatchSize:"n",MaximumBatchingWindowInSeconds:"n"},
+        {BatchJobParameters:"@23",CloudWatchLogsParameters:["@30","cloudwatch_logs_parameters"],EcsTaskParameters:"@31",EventBridgeEventBusParameters:"@42",HttpParameters:"@2",InputTemplate:1,KinesisStreamParameters:"@43",LambdaFunctionParameters:"@44",RedshiftDataParameters:"@45",SageMakerPipelineParameters:"@46",SqsQueueParameters:"@47",StepFunctionStateMachineParameters:"@44",TimestreamParameters:"@48"},
+        {ArrayProperties:"@24",ContainerOverrides:"@25",DependsOn:"[@28]",JobDefinition:1,JobName:1,Parameters:"<s>",RetryStrategy:"@29"},
+        {Size:"n"},
+        {Command:"[s]",Environment:"[@26]",InstanceType:1,ResourceRequirements:"[@27]"},
+        {Name:1,Value:1},
+        {Type:1,Value:1},
+        {JobId:1,Type:1},
+        {Attempts:"n"},
+        {LogStreamName:1,Timestamp:1},
+        {CapacityProviderStrategy:"[@32]",EnableECSManagedTags:"b",EnableExecuteCommand:"b",Group:1,LaunchType:1,NetworkConfiguration:"@33",Overrides:"@35",PlacementConstraints:"[@39]",PlacementStrategy:"[@40]",PlatformVersion:1,PropagateTags:1,ReferenceId:1,Tags:"[@41]",TaskCount:"n",TaskDefinitionArn:1},
+        {Base:"n",CapacityProvider:1,Weight:"n"},
+        {AwsvpcConfiguration:"@34"},
+        {AssignPublicIp:1,SecurityGroups:"[s]",Subnets:"[s]"},
+        {ContainerOverrides:"[@36]",Cpu:1,EphemeralStorage:"@37",ExecutionRoleArn:1,InferenceAcceleratorOverrides:"[@38]",Memory:1,TaskRoleArn:1},
+        {Command:"[s]",Cpu:"n",Environment:"[@26]",EnvironmentFiles:"[@27]",Memory:"n",MemoryReservation:"n",Name:1,ResourceRequirements:"[@27]"},
+        {SizeInGiB:"n"},
+        {DeviceName:1,DeviceType:1},
+        {Expression:1,Type:1},
+        {Field:1,Type:1},
+        {Key:1,Value:1},
+        {DetailType:1,EndpointId:1,Resources:"[s]",Source:1,Time:1},
+        {PartitionKey:1},
+        {InvocationType:1},
+        {Database:1,DbUser:1,SecretManagerArn:1,Sqls:"[s]",StatementName:1,WithEvent:"b"},
+        {PipelineParameterList:"[@26]"},
+        {MessageDeduplicationId:1,MessageGroupId:1},
+        {DimensionMappings:"[@49]",EpochTimeUnit:1,MultiMeasureMappings:"[@50]",SingleMeasureMappings:"[@52]",TimeFieldType:1,TimeValue:1,TimestampFormat:1,VersionValue:1},
+        {DimensionName:1,DimensionValue:1,DimensionValueType:1},
+        {MultiMeasureAttributeMappings:"[@51]",MultiMeasureName:1},
+        {MeasureValue:1,MeasureValueType:1,MultiMeasureAttributeName:1},
+        {MeasureName:1,MeasureValue:1,MeasureValueType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipe { return cfnRuntime.fromCfn(CcPipe, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +170,11 @@ export class CcPipe extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPipeProps) {
         this._description = config.description;
         this._desiredState = config.desiredState;
         this._enrichment = config.enrichment;
@@ -124,6 +189,9 @@ export class CcPipe extends cdktn.TerraformResource {
         this._target = config.target;
         this._targetParameters.internalValue = config.targetParameters;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

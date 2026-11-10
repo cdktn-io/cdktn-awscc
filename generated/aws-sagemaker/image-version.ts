@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImageVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The alias of the image version.
@@ -98,6 +99,13 @@ export class CcImageVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_image_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ImageVersion",l:[
+        {Alias:1,Aliases:"[s]",BaseImage:1,Horovod:"b",ImageName:1,JobType:1,MLFramework:1,Processor:1,ProgrammingLang:1,ReleaseNotes:1,VendorGuidance:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImageVersion { return cfnRuntime.fromCfn(CcImageVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +132,11 @@ export class CcImageVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcImageVersionProps) {
         this._alias = config.alias;
         this._aliases = config.aliases;
         this._baseImage = config.baseImage;
@@ -136,6 +149,9 @@ export class CcImageVersion extends cdktn.TerraformResource {
         this._releaseNotes = config.releaseNotes;
         this._vendorGuidance = config.vendorGuidance;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

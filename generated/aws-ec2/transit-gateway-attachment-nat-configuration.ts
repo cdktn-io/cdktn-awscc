@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayAttachmentNatConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The complete set of NAT rules for the attachment. Updating this property replaces the entire rule set: rules omitted from the new value are removed.
@@ -56,6 +57,13 @@ export class CcTransitGatewayAttachmentNatConfiguration extends cdktn.TerraformR
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_attachment_nat_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayAttachmentNatConfiguration { return cfnRuntime.fromCfn(CcTransitGatewayAttachmentNatConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcTransitGatewayAttachmentNatConfiguration extends cdktn.TerraformR
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayAttachmentNatConfigurationProps) {
         this._natGatewayRules.internalValue = config.natGatewayRules;
         this._natGatewaySupport = config.natGatewaySupport;
         this._natSystemRouteSupport = config.natSystemRouteSupport;
         this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBrowserSettingsProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspacesweb_browser_settings#additional_encryption_context CcBrowserSettings#additional_encryption_context}
@@ -52,6 +53,15 @@ export class CcBrowserSettings extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_browser_settings", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::BrowserSettings",l:[
+        {AdditionalEncryptionContext:"<s>",BrowserPolicy:1,CustomerManagedKey:1,Tags:"[@1]",WebContentFilteringPolicy:"@2"},
+        {Key:1,Value:1},
+        {AllowedUrls:"[s]",BlockedCategories:"[s]",BlockedUrls:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBrowserSettings { return cfnRuntime.fromCfn(CcBrowserSettings, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +88,20 @@ export class CcBrowserSettings extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBrowserSettingsProps = {}) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._browserPolicy = config.browserPolicy;
         this._customerManagedKey = config.customerManagedKey;
         this._tags.internalValue = config.tags;
         this._webContentFilteringPolicy.internalValue = config.webContentFilteringPolicy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

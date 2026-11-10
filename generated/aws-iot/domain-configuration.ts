@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_domain_configuration#application_protocol CcDomainConfiguration#application_protocol}
@@ -84,6 +85,18 @@ export class CcDomainConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_domain_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::DomainConfiguration",l:[
+        {ApplicationProtocol:1,AuthenticationType:1,AuthorizerConfig:"@1",ClientCertificateConfig:"@2",DomainConfigurationName:1,DomainConfigurationStatus:1,DomainName:1,ServerCertificateArns:"[s]",ServerCertificateConfig:"@3",ServiceType:1,Tags:"(@4)",TlsConfig:"@5",ValidationCertificateArn:1},
+        {AllowAuthorizerOverride:"b",DefaultAuthorizerName:1},
+        {ClientCertificateCallbackArn:1},
+        {EnableOCSPCheck:"b",OcspAuthorizedResponderArn:1,OcspLambdaArn:1},
+        {Key:1,Value:1},
+        {SecurityPolicy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomainConfiguration { return cfnRuntime.fromCfn(CcDomainConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +123,11 @@ export class CcDomainConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainConfigurationProps = {}) {
         this._applicationProtocol = config.applicationProtocol;
         this._authenticationType = config.authenticationType;
         this._authorizerConfig.internalValue = config.authorizerConfig;
@@ -124,6 +142,9 @@ export class CcDomainConfiguration extends cdktn.TerraformResource {
         this._tlsConfig.internalValue = config.tlsConfig;
         this._validationCertificateArn = config.validationCertificateArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

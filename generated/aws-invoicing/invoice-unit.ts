@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInvoiceUnitProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/invoicing_invoice_unit#description CcInvoiceUnit#description}
@@ -56,6 +57,15 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_invoicing_invoice_unit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Invoicing::InvoiceUnit",l:[
+        {Description:1,InvoiceReceiver:1,Name:1,ResourceTags:"[@1]",Rule:"@2",TaxInheritanceDisabled:"b"},
+        {Key:1,Value:1},
+        {LinkedAccounts:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInvoiceUnit { return cfnRuntime.fromCfn(CcInvoiceUnit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +92,11 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInvoiceUnitProps) {
         this._description = config.description;
         this._invoiceReceiver = config.invoiceReceiver;
         this._name = config.name;
@@ -89,6 +104,9 @@ export class CcInvoiceUnit extends cdktn.TerraformResource {
         this._rule.internalValue = config.rule;
         this._taxInheritanceDisabled = config.taxInheritanceDisabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

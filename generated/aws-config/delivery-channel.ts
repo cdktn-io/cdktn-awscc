@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliveryChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The options for how often AWS Config delivers configuration snapshots to the Amazon S3 bucket.
@@ -68,6 +69,14 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_delivery_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::DeliveryChannel",l:[
+        {ConfigSnapshotDeliveryProperties:"@1",Name:1,S3BucketName:1,S3KeyPrefix:1,S3KmsKeyArn:1,SnsTopicARN:1},
+        {DeliveryFrequency:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeliveryChannel { return cfnRuntime.fromCfn(CcDeliveryChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeliveryChannelProps) {
         this._configSnapshotDeliveryProperties.internalValue = config.configSnapshotDeliveryProperties;
         this._name = config.name;
         this._s3BucketName = config.s3BucketName;
@@ -101,6 +115,9 @@ export class CcDeliveryChannel extends cdktn.TerraformResource {
         this._s3KmsKeyArn = config.s3KmsKeyArn;
         this._snsTopicArn = config.snsTopicArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

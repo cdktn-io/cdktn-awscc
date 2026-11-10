@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMessageTemplateVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The unqualified Amazon Resource Name (ARN) of the message template.
@@ -44,6 +45,13 @@ export class CcMessageTemplateVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_message_template_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::MessageTemplateVersion",l:[
+        {MessageTemplateArn:1,MessageTemplateContentSha256:["s","message_template_content_sha_256"]}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMessageTemplateVersion { return cfnRuntime.fromCfn(CcMessageTemplateVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcMessageTemplateVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMessageTemplateVersionProps) {
         this._messageTemplateArn = config.messageTemplateArn;
         this._messageTemplateContentSha256 = config.messageTemplateContentSha256;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

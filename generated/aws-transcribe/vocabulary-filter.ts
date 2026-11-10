@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVocabularyFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input files.
@@ -68,6 +69,14 @@ export class CcVocabularyFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transcribe_vocabulary_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transcribe::VocabularyFilter",l:[
+        {DataAccessRoleArn:1,LanguageCode:1,Tags:"[@1]",VocabularyFilterFileUri:1,VocabularyFilterName:1,Words:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVocabularyFilter { return cfnRuntime.fromCfn(CcVocabularyFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcVocabularyFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVocabularyFilterProps) {
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._languageCode = config.languageCode;
         this._tags.internalValue = config.tags;
@@ -101,6 +115,9 @@ export class CcVocabularyFilter extends cdktn.TerraformResource {
         this._vocabularyFilterName = config.vocabularyFilterName;
         this._words = config.words;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPermissionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/qbusiness_permission#actions CcPermission#actions}
@@ -52,6 +53,14 @@ export class CcPermission extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_permission", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::Permission",l:[
+        {Actions:"[s]",ApplicationId:1,Conditions:"[@1]",Principal:1,StatementId:1},
+        {ConditionKey:1,ConditionOperator:1,ConditionValues:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPermission { return cfnRuntime.fromCfn(CcPermission, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +87,20 @@ export class CcPermission extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPermissionProps) {
         this._actions = config.actions;
         this._applicationId = config.applicationId;
         this._conditions.internalValue = config.conditions;
         this._principal = config.principal;
         this._statementId = config.statementId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

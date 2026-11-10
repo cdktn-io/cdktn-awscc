@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAdConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * List of integration configurations with MediaTailor resources. The first item in the list is the default playback configuration used for the ad configuration.
@@ -56,6 +57,16 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ivs_ad_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IVS::AdConfiguration",l:[
+        {MediaTailorPlaybackConfigurations:"[@1]",Name:1,PostRollConfiguration:"@2",Tags:"(@3)"},
+        {PlaybackConfigurationArn:1},
+        {DurationSeconds:"n",Enabled:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAdConfiguration { return cfnRuntime.fromCfn(CcAdConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcAdConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAdConfigurationProps) {
         this._mediaTailorPlaybackConfigurations.internalValue = config.mediaTailorPlaybackConfigurations;
         this._name = config.name;
         this._postRollConfiguration.internalValue = config.postRollConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

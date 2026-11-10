@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkforceProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration of an Amazon Cognito workforce. A single Cognito workforce is created using and corresponds to a single Amazon Cognito user pool.
@@ -74,6 +75,18 @@ export class CcWorkforce extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_workforce", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Workforce",l:[
+        {CognitoConfig:"@1",IpAddressType:1,OidcConfig:"@2",SourceIpConfig:"@3",Tags:"[@4]",WorkforceName:1,WorkforceVpcConfig:"@5"},
+        {ClientId:1,UserPool:1},
+        {AuthenticationRequestExtraParams:"<s>",AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,JwksUri:1,LogoutEndpoint:1,Scope:1,TokenEndpoint:1,UserInfoEndpoint:1},
+        {Cidrs:"[s]"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkforce { return cfnRuntime.fromCfn(CcWorkforce, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +113,11 @@ export class CcWorkforce extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkforceProps) {
         this._cognitoConfig.internalValue = config.cognitoConfig;
         this._ipAddressType = config.ipAddressType;
         this._oidcConfig.internalValue = config.oidcConfig;
@@ -108,6 +126,9 @@ export class CcWorkforce extends cdktn.TerraformResource {
         this._workforceName = config.workforceName;
         this._workforceVpcConfig.internalValue = config.workforceVpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

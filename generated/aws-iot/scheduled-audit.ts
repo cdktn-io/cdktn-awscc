@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledAuditProps extends cdktn.TerraformMetaArguments {
     /**
     * The day of the month on which the scheduled audit takes place. Can be 1 through 31 or LAST. This field is required if the frequency parameter is set to MONTHLY.
@@ -68,6 +69,14 @@ export class CcScheduledAudit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_scheduled_audit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::ScheduledAudit",l:[
+        {DayOfMonth:1,DayOfWeek:1,Frequency:1,ScheduledAuditName:1,Tags:"(@1)",TargetCheckNames:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledAudit { return cfnRuntime.fromCfn(CcScheduledAudit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcScheduledAudit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledAuditProps) {
         this._dayOfMonth = config.dayOfMonth;
         this._dayOfWeek = config.dayOfWeek;
         this._frequency = config.frequency;
@@ -101,6 +115,9 @@ export class CcScheduledAudit extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetCheckNames = config.targetCheckNames;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetMetricProps extends cdktn.TerraformMetaArguments {
     /**
     * The aggregation field to perform aggregation and metric emission
@@ -92,6 +93,15 @@ export class CcFleetMetric extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_fleet_metric", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::FleetMetric",l:[
+        {AggregationField:1,AggregationType:"@1",Description:1,IndexName:1,MetricName:1,Period:"n",QueryString:1,QueryVersion:1,Tags:"(@2)",Unit:1},
+        {Name:1,Values:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleetMetric { return cfnRuntime.fromCfn(CcFleetMetric, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +128,11 @@ export class CcFleetMetric extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFleetMetricProps) {
         this._aggregationField = config.aggregationField;
         this._aggregationType.internalValue = config.aggregationType;
         this._description = config.description;
@@ -129,6 +144,9 @@ export class CcFleetMetric extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._unit = config.unit;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

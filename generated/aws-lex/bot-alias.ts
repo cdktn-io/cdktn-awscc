@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBotAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of bot alias locale settings to add to the bot alias.
@@ -80,6 +81,26 @@ export class CcBotAlias extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lex_bot_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lex::BotAlias",l:[
+        {BotAliasLocaleSettings:"(@1)",BotAliasName:1,BotAliasTags:"(@5)",BotId:1,BotVersion:1,ConversationLogSettings:"@6",Description:1,SentimentAnalysisSettings:"@13"},
+        {BotAliasLocaleSetting:"@2",LocaleId:1},
+        {CodeHookSpecification:"@3",Enabled:"b"},
+        {LambdaCodeHook:"@4"},
+        {CodeHookInterfaceVersion:1,LambdaArn:1},
+        {Key:1,Value:1},
+        {AudioLogSettings:"(@7)",TextLogSettings:"(@10)"},
+        {Destination:"@8",Enabled:"b"},
+        {S3Bucket:"@9"},
+        {KmsKeyArn:1,LogPrefix:1,S3BucketArn:1},
+        {Destination:"@11",Enabled:"b"},
+        {CloudWatch:["@12","cloudwatch"]},
+        {CloudWatchLogGroupArn:["s","cloudwatch_log_group_arn"],LogPrefix:1},
+        {DetectSentiment:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBotAlias { return cfnRuntime.fromCfn(CcBotAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +127,11 @@ export class CcBotAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBotAliasProps) {
         this._botAliasLocaleSettings.internalValue = config.botAliasLocaleSettings;
         this._botAliasName = config.botAliasName;
         this._botAliasTags.internalValue = config.botAliasTags;
@@ -115,6 +141,9 @@ export class CcBotAlias extends cdktn.TerraformResource {
         this._description = config.description;
         this._sentimentAnalysisSettings.internalValue = config.sentimentAnalysisSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

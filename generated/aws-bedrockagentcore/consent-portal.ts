@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConsentPortalProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_consent_portal#description CcConsentPortal#description}
@@ -58,6 +59,16 @@ export class CcConsentPortal extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_consent_portal", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::ConsentPortal",l:[
+        {Description:1,ExecutionRoleArn:1,IdpConfig:"@1",Name:1,Sources:"[@2]",Tags:"[@3]"},
+        {Audience:1,CredentialProviderArn:1,Scopes:"[s]"},
+        {Identifier:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConsentPortal { return cfnRuntime.fromCfn(CcConsentPortal, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,6 +95,11 @@ export class CcConsentPortal extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConsentPortalProps) {
         this._description = config.description;
         this._executionRoleArn = config.executionRoleArn;
         this._idpConfig.internalValue = config.idpConfig;
@@ -91,6 +107,9 @@ export class CcConsentPortal extends cdktn.TerraformResource {
         this._sources.internalValue = config.sources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

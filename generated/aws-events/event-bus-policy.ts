@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventBusPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The action that you are enabling the other account to perform.
@@ -68,6 +69,14 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_event_bus_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::EventBusPolicy",l:[
+        {Action:1,Condition:"@1",EventBusName:1,Principal:1,Statement:"j",StatementId:1},
+        {Key:1,Type:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventBusPolicy { return cfnRuntime.fromCfn(CcEventBusPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventBusPolicyProps) {
         this._action = config.action;
         this._condition.internalValue = config.condition;
         this._eventBusName = config.eventBusName;
@@ -101,6 +115,9 @@ export class CcEventBusPolicy extends cdktn.TerraformResource {
         this._statement = config.statement;
         this._statementId = config.statementId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

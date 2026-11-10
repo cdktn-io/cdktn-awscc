@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMultiplexprogramProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the multiplex that the program belongs to.
@@ -68,6 +69,19 @@ export class CcMultiplexprogram extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_multiplexprogram", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::Multiplexprogram",l:[
+        {MultiplexId:1,MultiplexProgramSettings:"@1",PacketIdentifiersMap:"@5",PipelineDetails:"[@6]",PreferredChannelPipeline:1,ProgramName:1},
+        {PreferredChannelPipeline:1,ProgramNumber:"n",ServiceDescriptor:"@2",VideoSettings:"@3"},
+        {ProviderName:1,ServiceName:1},
+        {ConstantBitrate:"n",StatmuxSettings:"@4"},
+        {MaximumBitrate:"n",MinimumBitrate:"n",Priority:"n"},
+        {AudioPids:"[n]",DvbSubPids:"[n]",DvbTeletextPid:"n",EtvPlatformPid:"n",EtvSignalPid:"n",KlvDataPids:"[n]",PcrPid:"n",PmtPid:"n",PrivateMetadataPid:"n",Scte27Pids:["[n]","scte_27_pids"],Scte35Pid:["n","scte_35_pid"],TimedMetadataPid:"n",VideoPid:"n"},
+        {ActiveChannelPipeline:1,PipelineId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMultiplexprogram { return cfnRuntime.fromCfn(CcMultiplexprogram, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +108,11 @@ export class CcMultiplexprogram extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMultiplexprogramProps = {}) {
         this._multiplexId = config.multiplexId;
         this._multiplexProgramSettings.internalValue = config.multiplexProgramSettings;
         this._packetIdentifiersMap.internalValue = config.packetIdentifiersMap;
@@ -101,6 +120,9 @@ export class CcMultiplexprogram extends cdktn.TerraformResource {
         this._preferredChannelPipeline = config.preferredChannelPipeline;
         this._programName = config.programName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

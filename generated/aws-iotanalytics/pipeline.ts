@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotanalytics_pipeline#pipeline_activities CcPipeline#pipeline_activities}
@@ -44,6 +45,23 @@ export class CcPipeline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotanalytics_pipeline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTAnalytics::Pipeline",l:[
+        {PipelineActivities:"[@1]",PipelineName:1,Tags:"[@10]"},
+        {AddAttributes:"@2",Channel:"@3",Datastore:"@4",DeviceRegistryEnrich:"@5",DeviceShadowEnrich:"@5",Filter:"@6",Lambda:"@7",Math:"@8",RemoveAttributes:"@9",SelectAttributes:"@9"},
+        {Attributes:"<s>",Name:1,Next:1},
+        {ChannelName:1,Name:1,Next:1},
+        {DatastoreName:1,Name:1},
+        {Attribute:1,Name:1,Next:1,RoleArn:1,ThingName:1},
+        {Filter:1,Name:1,Next:1},
+        {BatchSize:"n",LambdaName:1,Name:1,Next:1},
+        {Attribute:1,Math:1,Name:1,Next:1},
+        {Attributes:"[s]",Name:1,Next:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipeline { return cfnRuntime.fromCfn(CcPipeline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +88,18 @@ export class CcPipeline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPipelineProps) {
         this._pipelineActivities.internalValue = config.pipelineActivities;
         this._pipelineName = config.pipelineName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

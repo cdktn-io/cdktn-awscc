@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInsightProps extends cdktn.TerraformMetaArguments {
     /**
     * One or more attributes used to filter the findings included in the insight
@@ -50,6 +51,22 @@ export class CcInsight extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_insight", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::Insight",l:[
+        {Filters:"@1",GroupByAttribute:1,Name:1},
+        {AwsAccountId:"[@2]",AwsAccountName:"[@2]",CompanyName:"[@2]",ComplianceAssociatedStandardsId:"[@2]",ComplianceSecurityControlId:"[@2]",ComplianceSecurityControlParametersName:"[@2]",ComplianceSecurityControlParametersValue:"[@2]",ComplianceStatus:"[@2]",Confidence:"[@3]",CreatedAt:"[@4]",Criticality:"[@3]",Description:"[@2]",FindingProviderFieldsConfidence:"[@3]",FindingProviderFieldsCriticality:"[@3]",FindingProviderFieldsRelatedFindingsId:"[@2]",FindingProviderFieldsRelatedFindingsProductArn:"[@2]",FindingProviderFieldsSeverityLabel:"[@2]",FindingProviderFieldsSeverityOriginal:"[@2]",FindingProviderFieldsTypes:"[@2]",FirstObservedAt:"[@4]",GeneratorId:"[@2]",Id:"[@2]",Keyword:"[@6]",LastObservedAt:"[@4]",MalwareName:"[@2]",MalwarePath:"[@2]",MalwareState:"[@2]",MalwareType:"[@2]",NetworkDestinationDomain:"[@2]",NetworkDestinationIpV4:"[@7]",NetworkDestinationIpV6:"[@7]",NetworkDestinationPort:"[@3]",NetworkDirection:"[@2]",NetworkProtocol:"[@2]",NetworkSourceDomain:"[@2]",NetworkSourceIpV4:"[@7]",NetworkSourceIpV6:"[@7]",NetworkSourceMac:"[@2]",NetworkSourcePort:"[@3]",NoteText:"[@2]",NoteUpdatedAt:"[@4]",NoteUpdatedBy:"[@2]",ProcessLaunchedAt:"[@4]",ProcessName:"[@2]",ProcessParentPid:"[@3]",ProcessPath:"[@2]",ProcessPid:"[@3]",ProcessTerminatedAt:"[@4]",ProductArn:"[@2]",ProductFields:"[@8]",ProductName:"[@2]",RecommendationText:"[@2]",RecordState:"[@2]",Region:"[@2]",RelatedFindingsId:"[@2]",RelatedFindingsProductArn:"[@2]",ResourceApplicationArn:"[@2]",ResourceApplicationName:"[@2]",ResourceAwsEc2InstanceIamInstanceProfileArn:["[@2]","resource_aws_ec_2_instance_iam_instance_profile_arn"],ResourceAwsEc2InstanceImageId:["[@2]","resource_aws_ec_2_instance_image_id"],ResourceAwsEc2InstanceIpV4Addresses:["[@7]","resource_aws_ec_2_instance_ip_v4_addresses"],ResourceAwsEc2InstanceIpV6Addresses:["[@7]","resource_aws_ec_2_instance_ip_v6_addresses"],ResourceAwsEc2InstanceKeyName:["[@2]","resource_aws_ec_2_instance_key_name"],ResourceAwsEc2InstanceLaunchedAt:["[@4]","resource_aws_ec_2_instance_launched_at"],ResourceAwsEc2InstanceSubnetId:["[@2]","resource_aws_ec_2_instance_subnet_id"],ResourceAwsEc2InstanceType:["[@2]","resource_aws_ec_2_instance_type"],ResourceAwsEc2InstanceVpcId:["[@2]","resource_aws_ec_2_instance_vpc_id"],ResourceAwsIamAccessKeyCreatedAt:"[@4]",ResourceAwsIamAccessKeyPrincipalName:"[@2]",ResourceAwsIamAccessKeyStatus:"[@2]",ResourceAwsIamAccessKeyUserName:"[@2]",ResourceAwsIamUserUserName:"[@2]",ResourceAwsS3BucketOwnerId:"[@2]",ResourceAwsS3BucketOwnerName:"[@2]",ResourceContainerImageId:"[@2]",ResourceContainerImageName:"[@2]",ResourceContainerLaunchedAt:"[@4]",ResourceContainerName:"[@2]",ResourceDetailsOther:"[@8]",ResourceId:"[@2]",ResourcePartition:"[@2]",ResourceRegion:"[@2]",ResourceTags:"[@8]",ResourceType:"[@2]",Sample:"[@9]",SeverityLabel:"[@2]",SeverityNormalized:"[@3]",SeverityProduct:"[@3]",SourceUrl:"[@2]",ThreatIntelIndicatorCategory:"[@2]",ThreatIntelIndicatorLastObservedAt:"[@4]",ThreatIntelIndicatorSource:"[@2]",ThreatIntelIndicatorSourceUrl:"[@2]",ThreatIntelIndicatorType:"[@2]",ThreatIntelIndicatorValue:"[@2]",Title:"[@2]",Type:"[@2]",UpdatedAt:"[@4]",UserDefinedFields:"[@8]",VerificationState:"[@2]",VulnerabilitiesExploitAvailable:"[@2]",VulnerabilitiesFixAvailable:"[@2]",WorkflowState:"[@2]",WorkflowStatus:"[@2]"},
+        {Comparison:1,Value:1},
+        {Eq:"n",Gte:"n",Lte:"n"},
+        {DateRange:"@5",End:1,Start:1},
+        {Unit:1,Value:"n"},
+        {Value:1},
+        {Cidr:1},
+        {Comparison:1,Key:1,Value:1},
+        {Value:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInsight { return cfnRuntime.fromCfn(CcInsight, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +93,18 @@ export class CcInsight extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInsightProps) {
         this._filters.internalValue = config.filters;
         this._groupByAttribute = config.groupByAttribute;
         this._name = config.name;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_data_set#aws_account_id CcDataSet#aws_account_id}
@@ -102,6 +103,42 @@ export class CcDataSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_data_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::DataSet",l:[
+        {AwsAccountId:1,ColumnGroups:"[@1]",ColumnLevelPermissionRules:"[@3]",DataPrepConfiguration:0,DataSetId:1,DataSetRefreshProperties:0,DataSetUsageConfiguration:"@4",DatasetParameters:0,FieldFolders:"<@5>",FolderArns:0,ImportMode:1,IngestionWaitPolicy:"@6",LogicalTableMap:"<@7>",Name:1,PerformanceConfiguration:0,Permissions:"[@21]",PhysicalTableMap:"<@22>",RowLevelPermissionDataSet:"@28",RowLevelPermissionTagConfiguration:0,SemanticModelConfiguration:0,Tags:"[@29]",UseAs:0},
+        {GeoSpatialColumnGroup:"@2"},
+        {Columns:"[s]",CountryCode:1,Name:1},
+        {ColumnNames:"[s]",Principals:"[s]"},
+        {DisableUseAsDirectQuerySource:"b",DisableUseAsImportedSource:"b"},
+        {Columns:"[s]",Description:1},
+        {IngestionWaitTimeInHours:"n",WaitForSpiceIngestion:"b"},
+        {Alias:1,DataTransforms:"[@8]",Source:"@18"},
+        {CastColumnTypeOperation:"@9",CreateColumnsOperation:"@10",FilterOperation:"@12",OverrideDatasetParameterOperation:0,ProjectOperation:"@13",RenameColumnOperation:"@14",TagColumnOperation:"@15",UntagColumnOperation:0},
+        {ColumnName:1,Format:1,NewColumnType:1,SubType:0},
+        {Alias:0,Columns:"[@11]",Source:0},
+        {ColumnId:1,ColumnName:1,Expression:1},
+        {ConditionExpression:1,DateFilterCondition:0,NumericFilterCondition:0,StringFilterCondition:0},
+        {Alias:0,ProjectedColumns:"[s]",Source:0},
+        {ColumnName:1,NewColumnName:1},
+        {ColumnName:1,Tags:"[@16]"},
+        {ColumnDescription:"@17",ColumnGeographicRole:1},
+        {Text:1},
+        {DataSetArn:1,JoinInstruction:"@19",PhysicalTableId:1},
+        {LeftJoinKeyProperties:"@20",LeftOperand:1,OnClause:1,RightJoinKeyProperties:"@20",RightOperand:1,Type:1},
+        {UniqueKey:"b"},
+        {Actions:"[s]",Principal:1},
+        {CustomSql:"@23",RelationalTable:"@25",S3Source:"@26",SaaSTable:0},
+        {Columns:"[@24]",DataSourceArn:1,Name:1,SqlQuery:1},
+        {Id:0,Name:1,SubType:0,Type:1},
+        {Catalog:1,DataSourceArn:1,InputColumns:"[@24]",Name:1,Schema:1},
+        {DataSourceArn:1,InputColumns:"[@24]",UploadSettings:"@27"},
+        {ContainsHeader:"b",Delimiter:1,Format:1,StartFromRow:"n",TextQualifier:1},
+        {Arn:1,FormatVersion:1,Namespace:1,PermissionPolicy:1,Status:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSet { return cfnRuntime.fromCfn(CcDataSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -128,6 +165,11 @@ export class CcDataSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSetProps = {}) {
         this._awsAccountId = config.awsAccountId;
         this._columnGroups.internalValue = config.columnGroups;
         this._columnLevelPermissionRules.internalValue = config.columnLevelPermissionRules;
@@ -143,6 +185,9 @@ export class CcDataSet extends cdktn.TerraformResource {
         this._rowLevelPermissionDataSet.internalValue = config.rowLevelPermissionDataSet;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

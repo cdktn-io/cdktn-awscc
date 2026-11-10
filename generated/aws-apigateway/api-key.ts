@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiKeyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_api_key#customer_id CcApiKey#customer_id}
@@ -67,6 +68,15 @@ export class CcApiKey extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_api_key", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::ApiKey",l:[
+        {CustomerId:1,Description:1,Enabled:"b",GenerateDistinctId:"b",Name:1,StageKeys:"[@1]",Tags:"[@2]",Value:1},
+        {RestApiId:1,StageName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiKey { return cfnRuntime.fromCfn(CcApiKey, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -93,6 +103,11 @@ export class CcApiKey extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiKeyProps = {}) {
         this._customerId = config.customerId;
         this._description = config.description;
         this._enabled = config.enabled;
@@ -102,6 +117,9 @@ export class CcApiKey extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._value = config.value;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapabilityProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique name for the capability. The name must be unique within your cluster and can contain alphanumeric characters, hyphens, and underscores.
@@ -74,6 +75,21 @@ export class CcCapability extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_capability", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::Capability",l:[
+        {CapabilityName:1,ClusterName:1,Configuration:"@1",DeletePropagationPolicy:1,RoleArn:1,Tags:"(@8)",Type:1},
+        {Ack:"@2",ArgoCd:"@3"},
+        {DisabledServices:"[s]",EnableCrossNamespace:"b"},
+        {AwsIdc:"@4",EndpointPrefix:1,Namespace:1,NetworkAccess:"@5",RbacRoleMappings:"[@6]",ServerUrl:0},
+        {IdcInstanceArn:1,IdcManagedApplicationArn:0,IdcRegion:1},
+        {VpceIds:"[s]"},
+        {Identities:"[@7]",Role:1},
+        {Id:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapability { return cfnRuntime.fromCfn(CcCapability, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +116,11 @@ export class CcCapability extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapabilityProps) {
         this._capabilityName = config.capabilityName;
         this._clusterName = config.clusterName;
         this._configuration.internalValue = config.configuration;
@@ -108,6 +129,9 @@ export class CcCapability extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

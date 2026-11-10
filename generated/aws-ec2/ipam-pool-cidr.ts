@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIPAMPoolCidrProps extends cdktn.TerraformMetaArguments {
     /**
     * Represents a single IPv4 or IPv6 CIDR
@@ -50,6 +51,13 @@ export class CcIPAMPoolCidr extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ipam_pool_cidr", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::IPAMPoolCidr",l:[
+        {Cidr:1,IpamPoolId:1,NetmaskLength:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIPAMPoolCidr { return cfnRuntime.fromCfn(CcIPAMPoolCidr, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcIPAMPoolCidr extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIPAMPoolCidrProps) {
         this._cidr = config.cidr;
         this._ipamPoolId = config.ipamPoolId;
         this._netmaskLength = config.netmaskLength;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

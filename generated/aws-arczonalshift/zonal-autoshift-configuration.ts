@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcZonalAutoshiftConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/arczonalshift_zonal_autoshift_configuration#practice_run_configuration CcZonalAutoshiftConfiguration#practice_run_configuration}
@@ -44,6 +45,15 @@ export class CcZonalAutoshiftConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_arczonalshift_zonal_autoshift_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ARCZonalShift::ZonalAutoshiftConfiguration",l:[
+        {PracticeRunConfiguration:"@1",ResourceIdentifier:1,ZonalAutoshiftStatus:1},
+        {BlockedDates:"[s]",BlockedWindows:"[s]",BlockingAlarms:"[@2]",OutcomeAlarms:"[@2]"},
+        {AlarmIdentifier:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcZonalAutoshiftConfiguration { return cfnRuntime.fromCfn(CcZonalAutoshiftConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +80,18 @@ export class CcZonalAutoshiftConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcZonalAutoshiftConfigurationProps = {}) {
         this._practiceRunConfiguration.internalValue = config.practiceRunConfiguration;
         this._resourceIdentifier = config.resourceIdentifier;
         this._zonalAutoshiftStatus = config.zonalAutoshiftStatus;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

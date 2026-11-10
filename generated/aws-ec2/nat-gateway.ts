@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNatGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * [Public NAT gateway only] The allocation ID of the Elastic IP address that's associated with the NAT gateway. This property is required for a public NAT gateway and cannot be specified with a private NAT gateway.
@@ -110,6 +111,15 @@ export class CcNatGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_nat_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NatGateway",l:[
+        {AllocationId:1,AvailabilityMode:1,AvailabilityZoneAddresses:"(@1)",ConnectivityType:1,MaxDrainDurationSeconds:"n",PrivateIpAddress:1,SecondaryAllocationIds:"[s]",SecondaryPrivateIpAddressCount:"n",SecondaryPrivateIpAddresses:"[s]",SubnetId:1,Tags:"[@2]",VpcId:1},
+        {AllocationIds:"(s)",AvailabilityZone:1,AvailabilityZoneId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNatGateway { return cfnRuntime.fromCfn(CcNatGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +146,11 @@ export class CcNatGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNatGatewayProps = {}) {
         this._allocationId = config.allocationId;
         this._availabilityMode = config.availabilityMode;
         this._availabilityZoneAddresses.internalValue = config.availabilityZoneAddresses;
@@ -149,6 +164,9 @@ export class CcNatGateway extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

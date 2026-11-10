@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFunctionConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS AppSync GraphQL API that you want to attach using this function.
@@ -116,6 +117,16 @@ export class CcFunctionConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_function_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::FunctionConfiguration",l:[
+        {ApiId:1,Code:1,CodeS3Location:1,DataSourceName:1,Description:1,FunctionVersion:1,MaxBatchSize:"n",Name:1,RequestMappingTemplate:1,RequestMappingTemplateS3Location:1,ResponseMappingTemplate:1,ResponseMappingTemplateS3Location:1,Runtime:"@1",SyncConfig:"@2"},
+        {Name:1,RuntimeVersion:1},
+        {ConflictDetection:1,ConflictHandler:1,LambdaConflictHandlerConfig:"@3"},
+        {LambdaConflictHandlerArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFunctionConfiguration { return cfnRuntime.fromCfn(CcFunctionConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +153,11 @@ export class CcFunctionConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFunctionConfigurationProps) {
         this._apiId = config.apiId;
         this._code = config.code;
         this._codeS3Location = config.codeS3Location;
@@ -157,6 +173,9 @@ export class CcFunctionConfiguration extends cdktn.TerraformResource {
         this._runtime.internalValue = config.runtime;
         this._syncConfig.internalValue = config.syncConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

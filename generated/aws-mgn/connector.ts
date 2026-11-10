@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the connector.
@@ -56,6 +57,15 @@ export class CcConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mgn_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MGN::Connector",l:[
+        {Name:1,SsmCommandConfig:"@1",SsmInstanceID:1,Tags:"(@2)"},
+        {CloudWatchLogGroupName:["s","cloudwatch_log_group_name"],CloudWatchOutputEnabled:["b","cloudwatch_output_enabled"],OutputS3BucketName:1,S3OutputEnabled:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnector { return cfnRuntime.fromCfn(CcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProps) {
         this._name = config.name;
         this._ssmCommandConfig.internalValue = config.ssmCommandConfig;
         this._ssmInstanceId = config.ssmInstanceId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

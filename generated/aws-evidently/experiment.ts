@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/evidently_experiment#description CcExperiment#description}
@@ -84,6 +85,19 @@ export class CcExperiment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evidently_experiment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Evidently::Experiment",l:[
+        {Description:1,MetricGoals:"[@1]",Name:1,OnlineAbConfig:"@2",Project:1,RandomizationSalt:1,RemoveSegment:"b",RunningStatus:"@4",SamplingRate:"n",Segment:1,Tags:"(@5)",Treatments:"[@6]"},
+        {DesiredChange:1,EntityIdKey:1,EventPattern:1,MetricName:1,UnitLabel:1,ValueKey:1},
+        {ControlTreatmentName:1,TreatmentWeights:"(@3)"},
+        {SplitWeight:"n",Treatment:1},
+        {AnalysisCompleteTime:1,DesiredState:1,Reason:1,Status:1},
+        {Key:1,Value:1},
+        {Description:1,Feature:1,TreatmentName:1,Variation:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperiment { return cfnRuntime.fromCfn(CcExperiment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +124,11 @@ export class CcExperiment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentProps) {
         this._description = config.description;
         this._metricGoals.internalValue = config.metricGoals;
         this._name = config.name;
@@ -123,6 +142,9 @@ export class CcExperiment extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._treatments.internalValue = config.treatments;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

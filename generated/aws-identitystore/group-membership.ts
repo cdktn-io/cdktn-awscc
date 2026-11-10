@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGroupMembershipProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier for a group in the identity store.
@@ -50,6 +51,14 @@ export class CcGroupMembership extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_identitystore_group_membership", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IdentityStore::GroupMembership",l:[
+        {GroupId:1,IdentityStoreId:1,MemberId:"@1"},
+        {UserId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGroupMembership { return cfnRuntime.fromCfn(CcGroupMembership, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcGroupMembership extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGroupMembershipProps) {
         this._groupId = config.groupId;
         this._identityStoreId = config.identityStoreId;
         this._memberId.internalValue = config.memberId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

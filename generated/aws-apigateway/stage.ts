@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStageProps extends cdktn.TerraformMetaArguments {
     /**
     * The ``AccessLogSetting`` property type specifies settings for logging access in this stage.
@@ -93,6 +94,17 @@ export class CcStage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_stage", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::Stage",l:[
+        {AccessLogSetting:"@1",CacheClusterEnabled:"b",CacheClusterSize:1,CanarySetting:"@2",ClientCertificateId:1,DeploymentId:1,Description:1,DocumentationVersion:1,MethodSettings:"(@3)",RestApiId:1,StageName:1,Tags:"[@4]",TracingEnabled:"b",Variables:"<s>"},
+        {DestinationArn:1,Format:1},
+        {DeploymentId:1,PercentTraffic:"n",StageVariableOverrides:"<s>",UseStageCache:"b"},
+        {CacheDataEncrypted:"b",CacheTtlInSeconds:"n",CachingEnabled:"b",DataTraceEnabled:"b",HttpMethod:1,LoggingLevel:1,MetricsEnabled:"b",ResourcePath:1,ThrottlingBurstLimit:"n",ThrottlingRateLimit:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStage { return cfnRuntime.fromCfn(CcStage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -119,6 +131,11 @@ export class CcStage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStageProps) {
         this._accessLogSetting.internalValue = config.accessLogSetting;
         this._cacheClusterEnabled = config.cacheClusterEnabled;
         this._cacheClusterSize = config.cacheClusterSize;
@@ -134,6 +151,9 @@ export class CcStage extends cdktn.TerraformResource {
         this._tracingEnabled = config.tracingEnabled;
         this._variables = config.variables;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

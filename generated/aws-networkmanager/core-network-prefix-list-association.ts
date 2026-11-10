@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCoreNetworkPrefixListAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the core network.
@@ -50,6 +51,13 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_core_network_prefix_list_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::CoreNetworkPrefixListAssociation",l:[
+        {CoreNetworkId:1,PrefixListAlias:1,PrefixListArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCoreNetworkPrefixListAssociation { return cfnRuntime.fromCfn(CcCoreNetworkPrefixListAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcCoreNetworkPrefixListAssociation extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCoreNetworkPrefixListAssociationProps) {
         this._coreNetworkId = config.coreNetworkId;
         this._prefixListAlias = config.prefixListAlias;
         this._prefixListArn = config.prefixListArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

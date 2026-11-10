@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriberProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration for batching events into a single delivery to the target.
@@ -128,6 +129,35 @@ export class CcSubscriber extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eventsv2_subscriber", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EventsV2::Subscriber",l:[
+        {BatchConfiguration:"@1",Description:1,EventBusArn:1,FilterConfiguration:"@2",InvokeConfiguration:"@4",LogConfiguration:"@16",Name:1,OnFailureConfiguration:"@17",PointInTimeConfiguration:"@18",ResumePosition:1,RetryPolicy:"@19",StartingPosition:1,State:1,Tags:"(@20)",Transformer:"@21",Type:1},
+        {MaxBatchSize:"n",MaxBatchWindowInSeconds:"n"},
+        {Filters:"[@3]",Language:1},
+        {Pattern:1,Scope:1},
+        {EventBusV2Parameters:"@5",HttpParameters:"@8",KinesisParameters:"@9",LambdaParameters:"@10",RoleArn:1,SnsParameters:"@11",SqsParameters:"@13",StepFunctionsParameters:"@14",TargetArn:1,UniversalTargetParameters:"@15"},
+        {DeduplicationConfiguration:"@6",Metadata:"<s>",SystemMetadata:"@7"},
+        {DeduplicationType:1},
+        {DeduplicationId:1,EventGroupId:1},
+        {HeaderParameters:"<s>",InvocationTimeoutSeconds:1,PathParameterValues:"[s]",QueryStringParameters:"<s>"},
+        {ExplicitHashKey:1,PartitionKey:1},
+        {DurableExecutionName:1,InvocationTimeoutSeconds:1,InvocationType:1,Qualifier:1,TenantId:1},
+        {MessageAttributes:"<@12>",MessageDeduplicationId:1,MessageGroupId:1,MessageStructure:1,Subject:1},
+        {BinaryValue:1,DataType:1,StringValue:1},
+        {DelaySeconds:1,MessageAttributes:"<@12>",MessageDeduplicationId:1,MessageGroupId:1,MessageSystemAttributes:"<@12>"},
+        {InvocationTimeoutSeconds:1,InvocationType:1,Name:1,TraceHeader:1},
+        {Input:1,InvocationTimeoutSeconds:1},
+        {IncludePayload:1,Level:1},
+        {Arn:1},
+        {EndPoint:"n",PointType:1,StartingPoint:"n"},
+        {MaxEventAgeInSeconds:"n",MaxRetryAttempts:"n",RetryStrategy:1},
+        {Key:1,Value:1},
+        {JsonataConfiguration:"@22",Type:1},
+        {Expression:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscriber { return cfnRuntime.fromCfn(CcSubscriber, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +184,11 @@ export class CcSubscriber extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriberProps) {
         this._batchConfiguration.internalValue = config.batchConfiguration;
         this._description = config.description;
         this._eventBusArn = config.eventBusArn;
@@ -171,6 +206,9 @@ export class CcSubscriber extends cdktn.TerraformResource {
         this._transformer.internalValue = config.transformer;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

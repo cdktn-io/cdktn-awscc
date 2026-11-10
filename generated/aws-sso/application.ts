@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the application provider under which the operation will run
@@ -72,6 +73,16 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sso_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSO::Application",l:[
+        {ApplicationProviderArn:1,Description:1,InstanceArn:1,Name:1,PortalOptions:"@1",Status:1,Tags:"[@3]"},
+        {SignInOptions:"@2",Visibility:1},
+        {ApplicationUrl:1,Origin:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +109,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._applicationProviderArn = config.applicationProviderArn;
         this._description = config.description;
         this._instanceArn = config.instanceArn;
@@ -106,6 +122,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

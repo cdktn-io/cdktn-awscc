@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRobotApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The revision ID of robot application.
@@ -68,6 +69,15 @@ export class CcRobotApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_robomaker_robot_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RoboMaker::RobotApplication",l:[
+        {CurrentRevisionId:1,Environment:1,Name:1,RobotSoftwareSuite:"@1",Sources:"[@2]",Tags:"<s>"},
+        {Name:1,Version:1},
+        {Architecture:1,S3Bucket:1,S3Key:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRobotApplication { return cfnRuntime.fromCfn(CcRobotApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcRobotApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRobotApplicationProps) {
         this._currentRevisionId = config.currentRevisionId;
         this._environment = config.environment;
         this._name = config.name;
@@ -101,6 +116,9 @@ export class CcRobotApplication extends cdktn.TerraformResource {
         this._sources.internalValue = config.sources;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

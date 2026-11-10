@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMatchmakingConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * A flag that indicates whether a match that was created with this configuration must be accepted by the matched players
@@ -134,6 +135,14 @@ export class CcMatchmakingConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_matchmaking_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::MatchmakingConfiguration",l:[
+        {AcceptanceRequired:"b",AcceptanceTimeoutSeconds:"n",AdditionalPlayerCount:"n",BackfillMode:1,CreationTime:1,CustomEventData:1,Description:1,FlexMatchMode:1,GameProperties:"(@1)",GameSessionData:1,GameSessionQueueArns:"[s]",Name:1,NotificationTarget:1,RequestTimeoutSeconds:"n",RuleSetArn:1,RuleSetName:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMatchmakingConfiguration { return cfnRuntime.fromCfn(CcMatchmakingConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -160,6 +169,11 @@ export class CcMatchmakingConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMatchmakingConfigurationProps) {
         this._acceptanceRequired = config.acceptanceRequired;
         this._acceptanceTimeoutSeconds = config.acceptanceTimeoutSeconds;
         this._additionalPlayerCount = config.additionalPlayerCount;
@@ -178,6 +192,9 @@ export class CcMatchmakingConfiguration extends cdktn.TerraformResource {
         this._ruleSetName = config.ruleSetName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

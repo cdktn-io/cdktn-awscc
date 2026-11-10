@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSupportPermitProps extends cdktn.TerraformMetaArguments {
     /**
     * An optional description of the support permit.
@@ -68,6 +69,19 @@ export class CcSupportPermit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_supportauthz_support_permit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SupportAuthZ::SupportPermit",l:[
+        {Description:1,Name:1,Permit:"@1",SigningKeyInfo:"@5",SupportCaseDisplayId:1,Tags:"(@6)"},
+        {Actions:"@2",Conditions:"[@3]",Resources:"@4"},
+        {Actions:"[s]",AllActions:"j"},
+        {AllowAfter:1,AllowBefore:1},
+        {AllResourcesInRegion:"j",Resources:"[s]"},
+        {KmsKey:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSupportPermit { return cfnRuntime.fromCfn(CcSupportPermit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +108,11 @@ export class CcSupportPermit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSupportPermitProps) {
         this._description = config.description;
         this._name = config.name;
         this._permit.internalValue = config.permit;
@@ -101,6 +120,9 @@ export class CcSupportPermit extends cdktn.TerraformResource {
         this._supportCaseDisplayId = config.supportCaseDisplayId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

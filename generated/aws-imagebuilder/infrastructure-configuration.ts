@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInfrastructureConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the infrastructure configuration.
@@ -128,6 +129,17 @@ export class CcInfrastructureConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_infrastructure_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::InfrastructureConfiguration",l:[
+        {Description:1,InstanceMetadataOptions:"@1",InstanceProfileName:1,InstanceTypes:"[s]",KeyPair:1,Logging:"@2",Name:1,Placement:"@4",ResourceTags:"<s>",SecurityGroupIds:"[s]",SnsTopicArn:1,SubnetId:1,Tags:"<s>",TerminateInstanceOnFailure:"b"},
+        {HttpPutResponseHopLimit:"n",HttpTokens:1},
+        {S3Logs:"@3"},
+        {S3BucketName:1,S3KeyPrefix:1},
+        {AvailabilityZone:1,HostId:1,HostResourceGroupArn:1,Tenancy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInfrastructureConfiguration { return cfnRuntime.fromCfn(CcInfrastructureConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +166,11 @@ export class CcInfrastructureConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInfrastructureConfigurationProps) {
         this._description = config.description;
         this._instanceMetadataOptions.internalValue = config.instanceMetadataOptions;
         this._instanceProfileName = config.instanceProfileName;
@@ -171,6 +188,9 @@ export class CcInfrastructureConfiguration extends cdktn.TerraformResource {
         this._terminateInstanceOnCompletion = config.terminateInstanceOnCompletion;
         this._terminateInstanceOnFailure = config.terminateInstanceOnFailure;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

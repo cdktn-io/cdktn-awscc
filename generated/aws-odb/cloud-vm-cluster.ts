@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudVmClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the Exadata infrastructure that this VM cluster belongs to.
@@ -164,6 +165,17 @@ export class CcCloudVmCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_odb_cloud_vm_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ODB::CloudVmCluster",l:[
+        {CloudExadataInfrastructureId:1,ClusterName:1,CpuCoreCount:"n",DataCollectionOptions:"@1",DataStorageSizeInTBs:"n",DbNodeStorageSizeInGBs:"n",DbNodes:"[@2]",DbServers:"[s]",DisplayName:1,GiVersion:1,Hostname:1,IamRoles:"(@4)",IsLocalBackupEnabled:"b",IsSparseDiskgroupEnabled:"b",LicenseModel:1,MemorySizeInGBs:"n",OdbNetworkId:1,ScanListenerPortTcp:"n",SshPublicKeys:"[s]",SystemVersion:1,Tags:"[@3]",TimeZone:1},
+        {IsDiagnosticsEventsEnabled:"b",IsHealthMonitoringEnabled:"b",IsIncidentLogsEnabled:"b"},
+        {BackupIpId:1,BackupVnic2Id:["s","backup_vnic_2_id"],CpuCoreCount:"n",DbNodeArn:1,DbNodeId:1,DbNodeStorageSizeInGBs:"n",DbServerId:1,DbSystemId:1,HostIpId:1,Hostname:1,MemorySizeInGBs:"n",Ocid:1,Status:1,Tags:"[@3]",Vnic2Id:["s","vnic_2_id"],VnicId:1},
+        {Key:1,Value:1},
+        {AwsIntegration:1,IamRoleArn:1,Status:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudVmCluster { return cfnRuntime.fromCfn(CcCloudVmCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -190,6 +202,11 @@ export class CcCloudVmCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudVmClusterProps = {}) {
         this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId;
         this._clusterName = config.clusterName;
         this._cpuCoreCount = config.cpuCoreCount;
@@ -213,6 +230,9 @@ export class CcCloudVmCluster extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeZone = config.timeZone;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

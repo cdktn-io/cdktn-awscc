@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/docdbelastic_cluster#admin_user_name CcCluster#admin_user_name}
@@ -88,6 +89,14 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_docdbelastic_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DocDBElastic::Cluster",l:[
+        {AdminUserName:1,AdminUserPassword:1,AuthType:1,BackupRetentionPeriod:"n",ClusterName:1,KmsKeyId:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,ShardCapacity:"n",ShardCount:"n",ShardInstanceCount:"n",SubnetIds:"[s]",Tags:"(@1)",VpcSecurityGroupIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +123,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._adminUserName = config.adminUserName;
         this._adminUserPassword = config.adminUserPassword;
         this._authType = config.authType;
@@ -129,6 +143,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

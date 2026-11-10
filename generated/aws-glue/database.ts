@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatabaseProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS account ID for the account in which to create the catalog object.
@@ -50,6 +51,18 @@ export class CcDatabase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_database", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Database",l:[
+        {CatalogId:1,DatabaseInput:"@1",DatabaseName:1},
+        {CreateTableDefaultPermissions:"[@2]",Description:1,FederatedDatabase:"@4",LocationUri:1,Name:1,Parameters:"j",TargetDatabase:"@5"},
+        {Permissions:"[s]",Principal:"@3"},
+        {DataLakePrincipalIdentifier:1},
+        {ConnectionName:1,Identifier:1},
+        {CatalogId:1,DatabaseName:1,Region:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatabase { return cfnRuntime.fromCfn(CcDatabase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +89,18 @@ export class CcDatabase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatabaseProps) {
         this._catalogId = config.catalogId;
         this._databaseInput.internalValue = config.databaseInput;
         this._databaseName = config.databaseName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

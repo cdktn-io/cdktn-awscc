@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlarmModelProps extends cdktn.TerraformMetaArguments {
     /**
     * Contains the configuration information of alarm state changes.
@@ -87,6 +88,34 @@ export class CcAlarmModel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotevents_alarm_model", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTEvents::AlarmModel",l:[
+        {AlarmCapabilities:"@1",AlarmEventActions:"@4",AlarmModelDescription:1,AlarmModelName:1,AlarmRule:"@19",Key:1,RoleArn:1,Severity:"n",Tags:"[@21]"},
+        {AcknowledgeFlow:"@2",InitializationConfiguration:"@3"},
+        {Enabled:"b"},
+        {DisabledOnInitialization:"b"},
+        {AlarmActions:"[@5]"},
+        {DynamoDB:"@6",DynamoDBv2:["@8","dynamo_d_bv_2"],Firehose:"@9",IotEvents:"@10",IotSiteWise:"@11",IotTopicPublish:"@15",Lambda:"@16",Sns:"@17",Sqs:"@18"},
+        {HashKeyField:1,HashKeyType:1,HashKeyValue:1,Operation:1,Payload:"@7",PayloadField:1,RangeKeyField:1,RangeKeyType:1,RangeKeyValue:1,TableName:1},
+        {ContentExpression:1,Type:1},
+        {Payload:"@7",TableName:1},
+        {DeliveryStreamName:1,Payload:"@7",Separator:1},
+        {InputName:1,Payload:"@7"},
+        {AssetId:1,EntryId:1,PropertyAlias:1,PropertyId:1,PropertyValue:"@12"},
+        {Quality:1,Timestamp:"@13",Value:"@14"},
+        {OffsetInNanos:1,TimeInSeconds:1},
+        {BooleanValue:1,DoubleValue:1,IntegerValue:1,StringValue:1},
+        {MqttTopic:1,Payload:"@7"},
+        {FunctionArn:1,Payload:"@7"},
+        {Payload:"@7",TargetArn:1},
+        {Payload:"@7",QueueUrl:1,UseBase64:["b","use_base_64"]},
+        {SimpleRule:"@20"},
+        {ComparisonOperator:1,InputProperty:1,Threshold:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlarmModel { return cfnRuntime.fromCfn(CcAlarmModel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -113,6 +142,11 @@ export class CcAlarmModel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlarmModelProps) {
         this._alarmCapabilities.internalValue = config.alarmCapabilities;
         this._alarmEventActions.internalValue = config.alarmEventActions;
         this._alarmModelDescription = config.alarmModelDescription;
@@ -123,6 +157,9 @@ export class CcAlarmModel extends cdktn.TerraformResource {
         this._severity = config.severity;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

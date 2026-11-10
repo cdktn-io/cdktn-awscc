@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGeneratedTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The name assigned to the generated template.
@@ -44,6 +45,14 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_generated_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::GeneratedTemplate",l:[
+        {GeneratedTemplateName:1,TemplateConfiguration:"@1"},
+        {DeletionPolicy:1,UpdateReplacePolicy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGeneratedTemplate { return cfnRuntime.fromCfn(CcGeneratedTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +79,17 @@ export class CcGeneratedTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGeneratedTemplateProps) {
         this._generatedTemplateName = config.generatedTemplateName;
         this._templateConfiguration.internalValue = config.templateConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

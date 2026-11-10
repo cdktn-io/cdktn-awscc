@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMulticastDomainAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The IDs of the subnets to associate with the transit gateway multicast domain.
@@ -50,6 +51,13 @@ export class CcTransitGatewayMulticastDomainAssociation extends cdktn.TerraformR
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_multicast_domain_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMulticastDomainAssociation",l:[
+        {SubnetId:1,TransitGatewayAttachmentId:1,TransitGatewayMulticastDomainId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMulticastDomainAssociation { return cfnRuntime.fromCfn(CcTransitGatewayMulticastDomainAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcTransitGatewayMulticastDomainAssociation extends cdktn.TerraformR
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMulticastDomainAssociationProps) {
         this._subnetId = config.subnetId;
         this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
         this._transitGatewayMulticastDomainId = config.transitGatewayMulticastDomainId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

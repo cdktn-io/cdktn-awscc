@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnforcedGuardrailConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Identifier for the guardrail, could be the ID or the ARN
@@ -56,6 +57,15 @@ export class CcEnforcedGuardrailConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_enforced_guardrail_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::EnforcedGuardrailConfiguration",l:[
+        {GuardrailIdentifier:1,GuardrailVersion:1,ModelEnforcement:"@1",SelectiveContentGuarding:"@2"},
+        {ExcludedModels:"[s]",IncludedModels:"[s]"},
+        {Messages:1,System:["s","system","systemAttribute"]}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnforcedGuardrailConfiguration { return cfnRuntime.fromCfn(CcEnforcedGuardrailConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcEnforcedGuardrailConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnforcedGuardrailConfigurationProps) {
         this._guardrailIdentifier = config.guardrailIdentifier;
         this._guardrailVersion = config.guardrailVersion;
         this._modelEnforcement.internalValue = config.modelEnforcement;
         this._selectiveContentGuarding.internalValue = config.selectiveContentGuarding;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

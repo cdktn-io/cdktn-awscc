@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPlaybackRestrictionPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of country codes that control geoblocking restriction. Allowed values are the officially assigned ISO 3166-1 alpha-2 codes. Default: All countries (an empty array).
@@ -62,6 +63,14 @@ export class CcPlaybackRestrictionPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ivs_playback_restriction_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IVS::PlaybackRestrictionPolicy",l:[
+        {AllowedCountries:"(s)",AllowedOrigins:"[s]",EnableStrictOriginEnforcement:"b",Name:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPlaybackRestrictionPolicy { return cfnRuntime.fromCfn(CcPlaybackRestrictionPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcPlaybackRestrictionPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPlaybackRestrictionPolicyProps = {}) {
         this._allowedCountries = config.allowedCountries;
         this._allowedOrigins = config.allowedOrigins;
         this._enableStrictOriginEnforcement = config.enableStrictOriginEnforcement;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcComponentVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/greengrassv2_component_version#inline_recipe CcComponentVersion#inline_recipe}
@@ -44,6 +45,22 @@ export class CcComponentVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_greengrassv2_component_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GreengrassV2::ComponentVersion",l:[
+        {InlineRecipe:1,LambdaFunction:"@1",Tags:"<s>"},
+        {ComponentDependencies:"<@2>",ComponentLambdaParameters:"@3",ComponentName:1,ComponentPlatforms:"[@9]",ComponentVersion:1,LambdaArn:1},
+        {DependencyType:1,VersionRequirement:1},
+        {EnvironmentVariables:"<s>",EventSources:"[@4]",ExecArgs:"[s]",InputPayloadEncodingType:1,LinuxProcessParams:"@5",MaxIdleTimeInSeconds:"n",MaxInstancesCount:"n",MaxQueueSize:"n",Pinned:"b",StatusTimeoutInSeconds:"n",TimeoutInSeconds:"n"},
+        {Topic:1,Type:1},
+        {ContainerParams:"@6",IsolationMode:1},
+        {Devices:"[@7]",MemorySizeInKB:"n",MountROSysfs:"b",Volumes:"[@8]"},
+        {AddGroupOwner:"b",Path:1,Permission:1},
+        {AddGroupOwner:"b",DestinationPath:1,Permission:1,SourcePath:1},
+        {Attributes:"<s>",Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComponentVersion { return cfnRuntime.fromCfn(CcComponentVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +87,18 @@ export class CcComponentVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcComponentVersionProps = {}) {
         this._inlineRecipe = config.inlineRecipe;
         this._lambdaFunction.internalValue = config.lambdaFunction;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether the data access of tables pointing to the location can be managed by both Lake Formation permissions as well as Amazon S3 bucket policies.
@@ -62,6 +63,13 @@ export class CcResource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lakeformation_resource", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LakeFormation::Resource",l:[
+        {HybridAccessEnabled:"b",ResourceArn:1,RoleArn:1,UseServiceLinkedRole:"b",WithFederation:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResource { return cfnRuntime.fromCfn(CcResource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcResource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceProps) {
         this._hybridAccessEnabled = config.hybridAccessEnabled;
         this._resourceArn = config.resourceArn;
         this._roleArn = config.roleArn;
         this._useServiceLinkedRole = config.useServiceLinkedRole;
         this._withFederation = config.withFederation;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

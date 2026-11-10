@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrimaryTaskSetProps extends cdktn.TerraformMetaArguments {
     /**
     * The short name or full Amazon Resource Name (ARN) of the cluster that hosts the service to create the task set in.
@@ -50,6 +51,13 @@ export class CcPrimaryTaskSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_primary_task_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::PrimaryTaskSet",l:[
+        {Cluster:1,Service:1,TaskSetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrimaryTaskSet { return cfnRuntime.fromCfn(CcPrimaryTaskSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcPrimaryTaskSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrimaryTaskSetProps) {
         this._cluster = config.cluster;
         this._service = config.service;
         this._taskSetId = config.taskSetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

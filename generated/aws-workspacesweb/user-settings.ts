@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserSettingsProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspacesweb_user_settings#additional_encryption_context CcUserSettings#additional_encryption_context}
@@ -92,6 +93,19 @@ export class CcUserSettings extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_user_settings", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::UserSettings",l:[
+        {AdditionalEncryptionContext:"<s>",BrandingConfiguration:"@1",CookieSynchronizationConfiguration:"@3",CopyAllowed:1,CustomerManagedKey:1,DeepLinkAllowed:1,DisconnectTimeoutInMinutes:"n",DownloadAllowed:1,IdleDisconnectTimeoutInMinutes:"n",PasteAllowed:1,PrintAllowed:1,Tags:"[@5]",ToolbarConfiguration:"@6",UploadAllowed:1,WebAuthnAllowed:1},
+        {ColorTheme:1,Favicon:1,FaviconMetadata:0,LocalizedStrings:"<@2>",Logo:1,LogoMetadata:0,TermsOfService:1,Wallpaper:1,WallpaperMetadata:0},
+        {BrowserTabTitle:1,ContactButtonText:1,ContactLink:1,LoadingText:1,LoginButtonText:1,LoginDescription:1,LoginTitle:1,WelcomeText:1},
+        {Allowlist:"[@4]",Blocklist:"[@4]"},
+        {Domain:1,Name:1,Path:1},
+        {Key:1,Value:1},
+        {HiddenToolbarItems:"[s]",MaxDisplayResolution:1,ToolbarType:1,VisualMode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserSettings { return cfnRuntime.fromCfn(CcUserSettings, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +132,11 @@ export class CcUserSettings extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserSettingsProps) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._brandingConfiguration.internalValue = config.brandingConfiguration;
         this._cookieSynchronizationConfiguration.internalValue = config.cookieSynchronizationConfiguration;
@@ -134,6 +153,9 @@ export class CcUserSettings extends cdktn.TerraformResource {
         this._uploadAllowed = config.uploadAllowed;
         this._webAuthnAllowed = config.webAuthnAllowed;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

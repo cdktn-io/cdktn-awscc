@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPresetProps extends cdktn.TerraformMetaArguments {
     /**
     * The new category for the preset, if you are changing it.
@@ -60,6 +61,13 @@ export class CcPreset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconvert_preset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConvert::Preset",l:[
+        {Category:1,Description:1,Name:1,SettingsJson:"j",Tags:"j"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPreset { return cfnRuntime.fromCfn(CcPreset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +94,20 @@ export class CcPreset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPresetProps) {
         this._category = config.category;
         this._description = config.description;
         this._name = config.name;
         this._settingsJson = config.settingsJson;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

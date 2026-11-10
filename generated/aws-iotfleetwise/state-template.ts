@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStateTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotfleetwise_state_template#data_extra_dimensions CcStateTemplate#data_extra_dimensions}
@@ -60,6 +61,14 @@ export class CcStateTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotfleetwise_state_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTFleetWise::StateTemplate",l:[
+        {DataExtraDimensions:"[s]",Description:1,MetadataExtraDimensions:"[s]",Name:1,SignalCatalogArn:1,StateTemplateProperties:"[s]",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStateTemplate { return cfnRuntime.fromCfn(CcStateTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +95,11 @@ export class CcStateTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStateTemplateProps) {
         this._dataExtraDimensions = config.dataExtraDimensions;
         this._description = config.description;
         this._metadataExtraDimensions = config.metadataExtraDimensions;
@@ -94,6 +108,9 @@ export class CcStateTemplate extends cdktn.TerraformResource {
         this._stateTemplateProperties = config.stateTemplateProperties;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

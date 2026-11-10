@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dax_cluster#availability_zones CcCluster#availability_zones}
@@ -92,6 +93,14 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dax_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DAX::Cluster",l:[
+        {AvailabilityZones:"[s]",ClusterEndpointEncryptionType:1,ClusterName:1,Description:1,IAMRoleARN:1,NetworkType:1,NodeType:1,NotificationTopicARN:1,ParameterGroupName:1,PreferredMaintenanceWindow:1,ReplicationFactor:"n",SSESpecification:"@1",SecurityGroupIds:"[s]",SubnetGroupName:1,Tags:"j"},
+        {SSEEnabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +127,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._availabilityZones = config.availabilityZones;
         this._clusterEndpointEncryptionType = config.clusterEndpointEncryptionType;
         this._clusterName = config.clusterName;
@@ -134,6 +148,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._subnetGroupName = config.subnetGroupName;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

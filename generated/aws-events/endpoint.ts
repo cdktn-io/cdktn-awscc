@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/events_endpoint#description CcEndpoint#description}
@@ -56,6 +57,19 @@ export class CcEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::Endpoint",l:[
+        {Description:1,EventBuses:"[@1]",Name:1,ReplicationConfig:"@2",RoleArn:1,RoutingConfig:"@3"},
+        {EventBusArn:1},
+        {State:1},
+        {FailoverConfig:"@4"},
+        {Primary:"@5",Secondary:"@6"},
+        {HealthCheck:1},
+        {Route:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpoint { return cfnRuntime.fromCfn(CcEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +96,11 @@ export class CcEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointProps) {
         this._description = config.description;
         this._eventBuses.internalValue = config.eventBuses;
         this._name = config.name;
@@ -89,6 +108,9 @@ export class CcEndpoint extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._routingConfig.internalValue = config.routingConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

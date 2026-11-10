@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkAnalyzerConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the new resource
@@ -68,6 +69,15 @@ export class CcNetworkAnalyzerConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_network_analyzer_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::NetworkAnalyzerConfiguration",l:[
+        {Description:1,Name:1,Tags:"(@1)",TraceContent:"@2",WirelessDevices:"[s]",WirelessGateways:"[s]"},
+        {Key:1,Value:1},
+        {LogLevel:1,WirelessDeviceFrameInfo:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkAnalyzerConfiguration { return cfnRuntime.fromCfn(CcNetworkAnalyzerConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcNetworkAnalyzerConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkAnalyzerConfigurationProps) {
         this._description = config.description;
         this._name = config.name;
         this._tags.internalValue = config.tags;
@@ -101,6 +116,9 @@ export class CcNetworkAnalyzerConfiguration extends cdktn.TerraformResource {
         this._wirelessDevices = config.wirelessDevices;
         this._wirelessGateways = config.wirelessGateways;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

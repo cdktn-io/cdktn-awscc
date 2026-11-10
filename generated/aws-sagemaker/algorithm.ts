@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlgorithmProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the algorithm.
@@ -64,6 +65,25 @@ export class CcAlgorithm extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_algorithm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Algorithm",l:[
+        {AlgorithmDescription:1,AlgorithmName:1,CertifyForMarketplace:"b",InferenceSpecification:"@1",Tags:"[@4]",TrainingSpecification:"@5"},
+        {Containers:"[@2]",SupportedContentTypes:"[s]",SupportedRealtimeInferenceInstanceTypes:"[s]",SupportedResponseMIMETypes:"[s]",SupportedTransformInstanceTypes:"[s]"},
+        {ContainerHostname:1,Environment:"<s>",Framework:1,FrameworkVersion:1,Image:1,ImageDigest:1,IsCheckpoint:"b",ModelInput:"@3",NearestModelName:1},
+        {DataInputConfig:1},
+        {Key:1,Value:1},
+        {MetricDefinitions:"[@6]",SupportedHyperParameters:"[@7]",SupportedTrainingInstanceTypes:"[s]",SupportedTuningJobObjectiveMetrics:"[@11]",SupportsDistributedTraining:"b",TrainingChannels:"[@12]",TrainingImage:1,TrainingImageDigest:1},
+        {Name:1,Regex:1},
+        {DefaultValue:1,Description:1,IsRequired:"b",IsTunable:"b",Name:1,Range:"@8",Type:1},
+        {CategoricalParameterRangeSpecification:"@9",ContinuousParameterRangeSpecification:"@10",IntegerParameterRangeSpecification:"@10"},
+        {Values:"[s]"},
+        {MaxValue:1,MinValue:1},
+        {MetricName:1,Type:1},
+        {Description:1,IsRequired:"b",Name:1,SupportedCompressionTypes:"[s]",SupportedContentTypes:"[s]",SupportedInputModes:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlgorithm { return cfnRuntime.fromCfn(CcAlgorithm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +110,11 @@ export class CcAlgorithm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlgorithmProps) {
         this._algorithmDescription = config.algorithmDescription;
         this._algorithmName = config.algorithmName;
         this._certifyForMarketplace = config.certifyForMarketplace;
@@ -97,6 +122,9 @@ export class CcAlgorithm extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._trainingSpecification.internalValue = config.trainingSpecification;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

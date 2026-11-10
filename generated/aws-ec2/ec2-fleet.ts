@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEC2FleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_ec2_fleet#context CcEC2Fleet#context}
@@ -84,6 +85,42 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ec2_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::EC2Fleet",l:[
+        {Context:1,ExcessCapacityTerminationPolicy:1,LaunchTemplateConfigs:"[@1]",OnDemandOptions:"@19",ReplaceUnhealthyInstances:"b",ReservedCapacityOptions:"@21",SpotOptions:"@24",TagSpecifications:"[@27]",TargetCapacitySpecification:"@29",TerminateInstancesWithExpiration:"b",Type:1,ValidFrom:1,ValidUntil:1},
+        {LaunchTemplateSpecification:"@2",Overrides:"[@3]"},
+        {LaunchTemplateId:1,LaunchTemplateName:1,LaunchTemplateSpecificationUserData:1,Version:1},
+        {AvailabilityZone:1,AvailabilityZoneId:1,BlockDeviceMappings:"[@4]",IamInstanceProfile:"@8",InstanceRequirements:"@9",InstanceType:1,KeyName:1,MaxPrice:1,MetadataOptions:"@14",NetworkInterfaces:"[@15]",Placement:"@18",Priority:"n",SubnetId:1,WeightedCapacity:"n"},
+        {DeviceName:1,Ebs:"@5",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,MultiAvailabilityZoneConfiguration:"@6",SnapshotId:1,VolumeSize:"n",VolumeType:1},
+        {ConfigurationType:1,StandbyAvailabilityZones:"[@7]"},
+        {AvailabilityZone:1,AvailabilityZoneId:1},
+        {Arn:1,Name:1},
+        {AcceleratorCount:"@10",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@10",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@10",BaselinePerformanceFactors:"@11",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@10",MemoryMiB:"@10",NetworkBandwidthGbps:"@10",NetworkInterfaceCount:"@10",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireEncryptionInTransit:"b",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@10",VCpuCount:"@10"},
+        {Max:"n",Min:"n"},
+        {Cpu:"@12"},
+        {References:"[@13]"},
+        {InstanceFamily:1},
+        {HttpEndpoint:1,HttpPutResponseHopLimit:"n",HttpTokens:1},
+        {AssociatePublicIpAddress:"b",DeleteOnTermination:"b",Description:1,DeviceIndex:"n",Groups:"[s]",InterfaceType:1,Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@16]","ipv_6_addresses"],NetworkCardIndex:"n",NetworkInterfaceId:1,PrivateIpAddress:1,PrivateIpAddresses:"[@17]",SecondaryPrivateIpAddressCount:"n",SubnetId:1},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {Primary:"b",PrivateIpAddress:1},
+        {Affinity:1,AvailabilityZone:1,GroupName:1,HostId:1,HostResourceGroupArn:1,PartitionNumber:"n",SpreadDomain:1,Tenancy:1},
+        {AllocationStrategy:1,CapacityReservationOptions:"@20",MaxTotalPrice:1,MinTargetCapacity:"n",SingleAvailabilityZone:"b",SingleInstanceType:"b"},
+        {UsageStrategy:1},
+        {AllocationStrategy:1,CapacityReservationTarget:"@22",ReservationTypes:"[s]",ReservedCapacityFallbackOptions:"@23"},
+        {CapacityReservationIds:"[s]",CapacityReservationResourceGroupArns:"[s]"},
+        {MarketTypes:"[s]"},
+        {AllocationStrategy:1,InstanceInterruptionBehavior:1,InstancePoolsToUseCount:"n",MaintenanceStrategies:"@25",MaxTotalPrice:1,MinTargetCapacity:"n",SingleAvailabilityZone:"b",SingleInstanceType:"b"},
+        {CapacityRebalance:"@26"},
+        {ReplacementStrategy:1,TerminationDelay:"n"},
+        {ResourceType:1,Tags:"[@28]"},
+        {Key:1,Value:1},
+        {DefaultTargetCapacityType:1,OnDemandTargetCapacity:"n",SpotTargetCapacity:"n",TargetCapacityUnitType:1,TotalTargetCapacity:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEC2Fleet { return cfnRuntime.fromCfn(CcEC2Fleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +147,11 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEC2FleetProps) {
         this._context = config.context;
         this._excessCapacityTerminationPolicy = config.excessCapacityTerminationPolicy;
         this._launchTemplateConfigs.internalValue = config.launchTemplateConfigs;
@@ -124,6 +166,9 @@ export class CcEC2Fleet extends cdktn.TerraformResource {
         this._validFrom = config.validFrom;
         this._validUntil = config.validUntil;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

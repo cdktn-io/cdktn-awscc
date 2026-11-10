@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSecurityProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of metrics whose data is retained (stored). By default, data is retained for any metric used in the profile's behaviors, but it is also retained for any metric specified here.
@@ -80,6 +81,23 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_security_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::SecurityProfile",l:[
+        {AdditionalMetricsToRetainV2:"(@1)",AlertTargets:"<@3>",Behaviors:"(@4)",MetricsExportConfig:"@9",SecurityProfileDescription:1,SecurityProfileName:1,Tags:"(@10)",TargetArns:"(s)"},
+        {ExportMetric:"b",Metric:1,MetricDimension:"@2"},
+        {DimensionName:1,Operator:1},
+        {AlertTargetArn:1,RoleArn:1},
+        {Criteria:"@5",ExportMetric:"b",Metric:1,MetricDimension:"@2",Name:1,SuppressAlerts:"b"},
+        {ComparisonOperator:1,ConsecutiveDatapointsToAlarm:"n",ConsecutiveDatapointsToClear:"n",DurationSeconds:"n",MlDetectionConfig:"@6",StatisticalThreshold:"@7",Value:"@8"},
+        {ConfidenceLevel:1},
+        {Statistic:1},
+        {Cidrs:"(s)",Count:1,Number:"n",Numbers:"(n)",Ports:"(n)",Strings:"(s)"},
+        {MqttTopic:1,RoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSecurityProfile { return cfnRuntime.fromCfn(CcSecurityProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +124,11 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSecurityProfileProps = {}) {
         this._additionalMetricsToRetainV2.internalValue = config.additionalMetricsToRetainV2;
         this._alertTargets.internalValue = config.alertTargets;
         this._behaviors.internalValue = config.behaviors;
@@ -115,6 +138,9 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetArns = config.targetArns;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

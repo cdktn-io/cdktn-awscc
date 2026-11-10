@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTestCaseProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apptest_test_case#description CcTestCase#description}
@@ -48,6 +49,34 @@ export class CcTestCase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apptest_test_case", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppTest::TestCase",l:[
+        {Description:1,Name:1,Steps:"[@1]",Tags:"<s>"},
+        {Action:"@2",Description:1,Name:1},
+        {CompareAction:"@3",MainframeAction:"@12",ResourceAction:"@18"},
+        {Input:"@4",Output:"@10"},
+        {File:"@5"},
+        {FileMetadata:"@6",SourceLocation:1,TargetLocation:1},
+        {DataSets:"[@7]",DatabaseCDC:"@8"},
+        {Ccsid:1,Format:1,Length:"n",Name:1,Type:1},
+        {SourceMetadata:"@9",TargetMetadata:"@9"},
+        {CaptureTool:1,Type:1},
+        {File:"@11"},
+        {FileLocation:1},
+        {ActionType:"@13",Properties:"@17",Resource:1},
+        {Batch:"@14",Tn3270:["@15","tn_3270"]},
+        {BatchJobName:1,BatchJobParameters:"<s>",ExportDataSetNames:"[s]"},
+        {ExportDataSetNames:"[s]",Script:"@16"},
+        {ScriptLocation:1,Type:1},
+        {DmsTaskArn:1},
+        {CloudFormationAction:["@19","cloudformation_action"],M2ManagedApplicationAction:"@20",M2NonManagedApplicationAction:"@19"},
+        {ActionType:1,Resource:1},
+        {ActionType:1,Properties:"@21",Resource:1},
+        {ForceStop:"b",ImportDataSetLocation:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTestCase { return cfnRuntime.fromCfn(CcTestCase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +103,19 @@ export class CcTestCase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTestCaseProps) {
         this._description = config.description;
         this._name = config.name;
         this._steps.internalValue = config.steps;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

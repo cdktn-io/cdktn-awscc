@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationSetProps extends cdktn.TerraformMetaArguments {
     /**
     * An object that defines a MailManager archive that is used to preserve emails that you send using the configuration set.
@@ -86,6 +87,26 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_configuration_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::ConfigurationSet",l:[
+        {ArchivingOptions:"@1",DeliveryOptions:"@2",Name:1,ReputationOptions:"@3",SendingOptions:"@4",SuppressionOptions:"@5",Tags:"[@9]",TrackingOptions:"@10",VdmOptions:"@11"},
+        {ArchiveArn:1},
+        {MaxDeliverySeconds:"n",SendingPoolName:1,TlsPolicy:1},
+        {ReputationMetricsEnabled:"b"},
+        {SendingEnabled:"b"},
+        {SuppressedReasons:"[s]",ValidationOptions:"@6"},
+        {ConditionThreshold:"@7"},
+        {ConditionThresholdEnabled:1,OverallConfidenceThreshold:"@8"},
+        {ConfidenceVerdictThreshold:1},
+        {Key:1,Value:1},
+        {CustomRedirectDomain:1,HttpsPolicy:1},
+        {DashboardOptions:"@12",GuardianOptions:"@13"},
+        {EngagementMetrics:1},
+        {OptimizedSharedDelivery:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationSet { return cfnRuntime.fromCfn(CcConfigurationSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +133,11 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationSetProps = {}) {
         this._archivingOptions.internalValue = config.archivingOptions;
         this._deliveryOptions.internalValue = config.deliveryOptions;
         this._name = config.name;
@@ -122,6 +148,9 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
         this._trackingOptions.internalValue = config.trackingOptions;
         this._vdmOptions.internalValue = config.vdmOptions;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

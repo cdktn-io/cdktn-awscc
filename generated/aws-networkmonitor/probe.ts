@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProbeProps extends cdktn.TerraformMetaArguments {
     /**
     * The literal IPv4 or IPv6 address the probe sends traffic to. The service rejects a domain name and a CIDR block.
@@ -74,6 +75,13 @@ export class CcProbe extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmonitor_probe", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProbe { return cfnRuntime.fromCfn(CcProbe, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +108,11 @@ export class CcProbe extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProbeProps) {
         this._destination = config.destination;
         this._destinationPort = config.destinationPort;
         this._monitorName = config.monitorName;
@@ -108,6 +121,9 @@ export class CcProbe extends cdktn.TerraformResource {
         this._sourceArn = config.sourceArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Settings governing the Compaction maintenance action. Contains details about the compaction settings for an Iceberg table.
@@ -92,6 +93,26 @@ export class CcTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3tables_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Tables::Table",l:[
+        {Compaction:"@1",IcebergMetadata:"@2",Namespace:1,OpenTableFormat:1,SnapshotManagement:"@11",StorageClassConfiguration:"@12",TableBucketARN:1,TableName:1,Tags:"(@13)",WithoutMetadata:1},
+        {Status:1,TargetFileSizeMB:"n"},
+        {IcebergPartitionSpec:"@3",IcebergSchema:"@5",IcebergSchemaV2:"@7",IcebergSortOrder:"@9",TableProperties:"<s>"},
+        {Fields:"[@4]",SpecId:"n"},
+        {FieldId:"n",Name:1,SourceId:"n",Transform:1},
+        {SchemaFieldList:"[@6]"},
+        {Id:"n",Name:1,Required:"b",Type:1},
+        {IdentifierFieldIds:"[n]",SchemaId:"n",SchemaV2FieldList:"[@8]",SchemaV2FieldType:1},
+        {Doc:1,Id:"n",Name:1,Required:"b",Type:"j"},
+        {Fields:"[@10]",OrderId:"n"},
+        {Direction:1,NullOrder:1,SourceId:"n",Transform:1},
+        {MaxSnapshotAgeHours:"n",MinSnapshotsToKeep:"n",Status:1},
+        {StorageClass:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTable { return cfnRuntime.fromCfn(CcTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +139,11 @@ export class CcTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableProps) {
         this._compaction.internalValue = config.compaction;
         this._icebergMetadata.internalValue = config.icebergMetadata;
         this._namespace = config.namespace;
@@ -129,6 +155,9 @@ export class CcTable extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._withoutMetadata = config.withoutMetadata;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

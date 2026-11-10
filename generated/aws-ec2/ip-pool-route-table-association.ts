@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIpPoolRouteTableAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the public IPv4 pool.
@@ -44,6 +45,13 @@ export class CcIpPoolRouteTableAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ip_pool_route_table_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::IpPoolRouteTableAssociation",l:[
+        {PublicIpv4Pool:["s","public_ipv_4_pool"],RouteTableId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIpPoolRouteTableAssociation { return cfnRuntime.fromCfn(CcIpPoolRouteTableAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcIpPoolRouteTableAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIpPoolRouteTableAssociationProps) {
         this._publicIpv4Pool = config.publicIpv4Pool;
         this._routeTableId = config.routeTableId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

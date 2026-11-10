@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ``DeploymentCanarySettings`` property type specifies settings for the canary deployment.
@@ -56,6 +57,18 @@ export class CcDeployment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_deployment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::Deployment",l:[
+        {DeploymentCanarySettings:"@1",Description:1,RestApiId:1,StageDescription:"@2",StageName:1},
+        {PercentTraffic:"n",StageVariableOverrides:"<s>",UseStageCache:"b"},
+        {AccessLogSetting:"@3",CacheClusterEnabled:"b",CacheClusterSize:1,CacheDataEncrypted:"b",CacheTtlInSeconds:"n",CachingEnabled:"b",CanarySetting:"@1",ClientCertificateId:1,DataTraceEnabled:"b",Description:1,DocumentationVersion:1,LoggingLevel:1,MethodSettings:"(@4)",MetricsEnabled:"b",Tags:"[@5]",ThrottlingBurstLimit:"n",ThrottlingRateLimit:"n",TracingEnabled:"b",Variables:"<s>"},
+        {DestinationArn:1,Format:1},
+        {CacheDataEncrypted:"b",CacheTtlInSeconds:"n",CachingEnabled:"b",DataTraceEnabled:"b",HttpMethod:1,LoggingLevel:1,MetricsEnabled:"b",ResourcePath:1,ThrottlingBurstLimit:"n",ThrottlingRateLimit:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeployment { return cfnRuntime.fromCfn(CcDeployment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,12 +95,20 @@ export class CcDeployment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentProps) {
         this._deploymentCanarySettings.internalValue = config.deploymentCanarySettings;
         this._description = config.description;
         this._restApiId = config.restApiId;
         this._stageDescription.internalValue = config.stageDescription;
         this._stageName = config.stageName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

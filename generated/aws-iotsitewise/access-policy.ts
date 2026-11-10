@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The identity for this access policy. Choose either a user or a group but not both.
@@ -50,6 +51,17 @@ export class CcAccessPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_access_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::AccessPolicy",l:[
+        {AccessPolicyIdentity:"@1",AccessPolicyPermission:1,AccessPolicyResource:"@4"},
+        {IamRole:"@2",IamUser:"@2",User:"@3"},
+        {arn:1},
+        {id:1},
+        {Portal:"@3",Project:"@3"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessPolicy { return cfnRuntime.fromCfn(CcAccessPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +88,18 @@ export class CcAccessPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessPolicyProps) {
         this._accessPolicyIdentity.internalValue = config.accessPolicyIdentity;
         this._accessPolicyPermission = config.accessPolicyPermission;
         this._accessPolicyResource.internalValue = config.accessPolicyResource;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

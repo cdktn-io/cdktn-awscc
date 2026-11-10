@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBasePathMappingV2Props extends cdktn.TerraformMetaArguments {
     /**
     * The base path name that callers of the API must provide in the URL after the domain name.
@@ -56,6 +57,13 @@ export class CcBasePathMappingV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_base_path_mapping_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::BasePathMappingV2",l:[
+        {BasePath:1,DomainNameArn:1,RestApiId:1,Stage:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBasePathMappingV2 { return cfnRuntime.fromCfn(CcBasePathMappingV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcBasePathMappingV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBasePathMappingV2Props) {
         this._basePath = config.basePath;
         this._domainNameArn = config.domainNameArn;
         this._restApiId = config.restApiId;
         this._stage = config.stage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

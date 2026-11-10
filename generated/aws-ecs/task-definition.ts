@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTaskDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of container definitions in JSON format that describe the different containers that make up your task. For more information about container definition parameters and defaults, see [Amazon ECS Task Definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html) in the *Amazon Elastic Container Service Developer Guide*.
@@ -183,6 +184,47 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_task_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::TaskDefinition",l:[
+        {ContainerDefinitions:"(@1)",Cpu:1,EnableFaultInjection:"b",EphemeralStorage:"@21",ExecutionRoleArn:1,Family:1,InferenceAccelerators:"(@22)",IpcMode:1,Memory:1,NetworkMode:1,PidMode:1,PlacementConstraints:"(@23)",ProxyConfiguration:"@24",RequiresCompatibilities:"(s)",RuntimePlatform:"@25",Tags:"[@26]",TaskRoleArn:1,Volumes:"(@27)"},
+        {Command:"[s]",Cpu:"n",CredentialSpecs:"[s]",DependsOn:"[@2]",DisableNetworking:"b",DnsSearchDomains:"[s]",DnsServers:"[s]",DockerLabels:"<s>",DockerSecurityOptions:"[s]",EntryPoint:"[s]",Environment:"(@3)",EnvironmentFiles:"[@4]",Essential:"b",ExtraHosts:"[@5]",FirelensConfiguration:"@6",HealthCheck:"@7",Hostname:1,Image:1,Interactive:"b",Links:"(s)",LinuxParameters:"@8",LogConfiguration:"@12",Memory:"n",MemoryReservation:"n",MountPoints:"[@14]",Name:1,PortMappings:"(@15)",Privileged:"b",PseudoTerminal:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@16",ResourceRequirements:"[@4]",RestartPolicy:"@17",Secrets:"[@13]",StartTimeout:"n",StopTimeout:"n",SystemControls:"[@18]",Ulimits:"[@19]",User:1,VersionConsistency:1,VolumesFrom:"(@20)",WorkingDirectory:1},
+        {Condition:1,ContainerName:1},
+        {Name:1,Value:1},
+        {Type:1,Value:1},
+        {Hostname:1,IpAddress:1},
+        {Options:"<s>",Type:1},
+        {Command:"[s]",Interval:"n",Retries:"n",StartPeriod:"n",Timeout:"n"},
+        {Capabilities:"@9",Devices:"[@10]",InitProcessEnabled:"b",MaxSwap:"n",SharedMemorySize:"n",Swappiness:"n",Tmpfs:"[@11]"},
+        {Add:"[s]",Drop:"[s]"},
+        {ContainerPath:1,HostPath:1,Permissions:"(s)"},
+        {ContainerPath:1,MountOptions:"[s]",Size:"n"},
+        {LogDriver:1,Options:"<s>",SecretOptions:"[@13]"},
+        {Name:1,ValueFrom:1},
+        {ContainerPath:1,ReadOnly:"b",SourceVolume:1},
+        {AppProtocol:1,ContainerPort:"n",ContainerPortRange:1,HostPort:"n",Name:1,Protocol:1},
+        {CredentialsParameter:1},
+        {Enabled:"b",IgnoredExitCodes:"[n]",RestartAttemptPeriod:"n"},
+        {Namespace:1,Value:1},
+        {HardLimit:"n",Name:1,SoftLimit:"n"},
+        {ReadOnly:"b",SourceContainer:1},
+        {SizeInGiB:"n"},
+        {DeviceName:1,DeviceType:1},
+        {Expression:1,Type:1},
+        {ContainerName:1,ProxyConfigurationProperties:"(@3)",Type:1},
+        {CpuArchitecture:1,OperatingSystemFamily:1},
+        {Key:1,Value:1},
+        {ConfiguredAtLaunch:"b",DockerVolumeConfiguration:"@28",EFSVolumeConfiguration:"@29",FSxWindowsFileServerVolumeConfiguration:["@31","fsx_windows_file_server_volume_configuration"],Host:"@33",Name:1,S3FilesVolumeConfiguration:"@34"},
+        {Autoprovision:"b",Driver:1,DriverOpts:"<s>",Labels:"<s>",Scope:1},
+        {AuthorizationConfig:"@30",FilesystemId:1,RootDirectory:1,TransitEncryption:1,TransitEncryptionPort:"n"},
+        {AccessPointId:1,IAM:1},
+        {AuthorizationConfig:"@32",FileSystemId:1,RootDirectory:1},
+        {CredentialsParameter:1,Domain:1},
+        {SourcePath:1},
+        {AccessPointArn:1,FileSystemArn:1,RootDirectory:1,TransitEncryptionPort:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTaskDefinition { return cfnRuntime.fromCfn(CcTaskDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -209,6 +251,11 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTaskDefinitionProps = {}) {
         this._containerDefinitions.internalValue = config.containerDefinitions;
         this._cpu = config.cpu;
         this._enableFaultInjection = config.enableFaultInjection;
@@ -228,6 +275,9 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         this._taskRoleArn = config.taskRoleArn;
         this._volumes.internalValue = config.volumes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

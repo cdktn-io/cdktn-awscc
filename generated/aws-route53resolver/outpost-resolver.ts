@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOutpostResolverProps extends cdktn.TerraformMetaArguments {
     /**
     * The number of OutpostResolvers.
@@ -62,6 +63,14 @@ export class CcOutpostResolver extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_outpost_resolver", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::OutpostResolver",l:[
+        {InstanceCount:"n",Name:1,OutpostArn:1,PreferredInstanceType:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOutpostResolver { return cfnRuntime.fromCfn(CcOutpostResolver, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcOutpostResolver extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOutpostResolverProps) {
         this._instanceCount = config.instanceCount;
         this._name = config.name;
         this._outpostArn = config.outpostArn;
         this._preferredInstanceType = config.preferredInstanceType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

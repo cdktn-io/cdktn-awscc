@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPartitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the catalog database in which to create the partition.
@@ -56,6 +57,21 @@ export class CcPartition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_partition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Partition",l:[
+        {CatalogId:1,DatabaseName:1,PartitionInput:"@1",TableName:1},
+        {Parameters:"j",StorageDescriptor:"@2",Values:"[s]"},
+        {BucketColumns:"[s]",Columns:"[@3]",Compressed:"b",InputFormat:1,Location:1,NumberOfBuckets:"n",OutputFormat:1,Parameters:"j",SchemaReference:"@4",SerdeInfo:"@6",SkewedInfo:"@7",SortColumns:"[@8]",StoredAsSubDirectories:"b"},
+        {Comment:1,Name:1,Type:1},
+        {SchemaId:"@5",SchemaVersionId:1,SchemaVersionNumber:"n"},
+        {RegistryName:1,SchemaArn:1,SchemaName:1},
+        {Name:1,Parameters:"j",SerializationLibrary:1},
+        {SkewedColumnNames:"[s]",SkewedColumnValueLocationMaps:"j",SkewedColumnValues:"[s]"},
+        {Column:1,SortOrder:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPartition { return cfnRuntime.fromCfn(CcPartition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +98,19 @@ export class CcPartition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPartitionProps) {
         this._catalogId = config.catalogId;
         this._databaseName = config.databaseName;
         this._partitionInput.internalValue = config.partitionInput;
         this._tableName = config.tableName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

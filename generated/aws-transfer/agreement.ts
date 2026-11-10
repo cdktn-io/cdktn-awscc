@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgreementProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the access role for the agreement.
@@ -98,6 +99,15 @@ export class CcAgreement extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_agreement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Agreement",l:[
+        {AccessRole:1,BaseDirectory:1,CustomDirectories:"@1",Description:1,EnforceMessageSigning:1,LocalProfileId:1,PartnerProfileId:1,PreserveFilename:1,ServerId:1,Status:1,Tags:"(@2)"},
+        {FailedFilesDirectory:1,MdnFilesDirectory:1,PayloadFilesDirectory:1,StatusFilesDirectory:1,TemporaryFilesDirectory:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgreement { return cfnRuntime.fromCfn(CcAgreement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +134,11 @@ export class CcAgreement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAgreementProps) {
         this._accessRole = config.accessRole;
         this._baseDirectory = config.baseDirectory;
         this._customDirectories.internalValue = config.customDirectories;
@@ -136,6 +151,9 @@ export class CcAgreement extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

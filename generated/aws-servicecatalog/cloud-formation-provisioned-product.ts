@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudFormationProvisionedProductProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/servicecatalog_cloudformation_provisioned_product#accept_language CcCloudFormationProvisionedProduct#accept_language}
@@ -80,6 +81,15 @@ export class CcCloudFormationProvisionedProduct extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_cloudformation_provisioned_product", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::CloudFormationProvisionedProduct",l:[
+        {AcceptLanguage:1,NotificationArns:"[s]",PathId:1,PathName:1,ProductId:1,ProductName:1,ProvisionedProductName:1,ProvisioningArtifactId:1,ProvisioningArtifactName:1,ProvisioningParameters:"[@1]",ProvisioningPreferences:"@2",Tags:"[@1]"},
+        {Key:1,Value:1},
+        {StackSetAccounts:"[s]",StackSetFailureToleranceCount:"n",StackSetFailureTolerancePercentage:"n",StackSetMaxConcurrencyCount:"n",StackSetMaxConcurrencyPercentage:"n",StackSetOperationType:1,StackSetRegions:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudFormationProvisionedProduct { return cfnRuntime.fromCfn(CcCloudFormationProvisionedProduct, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcCloudFormationProvisionedProduct extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudFormationProvisionedProductProps = {}) {
         this._acceptLanguage = config.acceptLanguage;
         this._notificationArns = config.notificationArns;
         this._pathId = config.pathId;
@@ -119,6 +134,9 @@ export class CcCloudFormationProvisionedProduct extends cdktn.TerraformResource 
         this._provisioningPreferences.internalValue = config.provisioningPreferences;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

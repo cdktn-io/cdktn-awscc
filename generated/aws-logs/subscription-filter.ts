@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriptionFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * This parameter is valid only for log groups that have an active log transformer. For more information about log transformers, see [PutTransformer](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html).
@@ -87,6 +88,13 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_subscription_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::SubscriptionFilter",l:[
+        {ApplyOnTransformedLogs:"b",DestinationArn:1,Distribution:1,EmitSystemFields:"[s]",FieldSelectionCriteria:1,FilterName:1,FilterPattern:1,LogGroupName:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscriptionFilter { return cfnRuntime.fromCfn(CcSubscriptionFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -113,6 +121,11 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriptionFilterProps) {
         this._applyOnTransformedLogs = config.applyOnTransformedLogs;
         this._destinationArn = config.destinationArn;
         this._distribution = config.distribution;
@@ -123,6 +136,9 @@ export class CcSubscriptionFilter extends cdktn.TerraformResource {
         this._logGroupName = config.logGroupName;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

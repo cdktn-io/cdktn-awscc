@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModelProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the containers in the inference pipeline.
@@ -80,6 +81,24 @@ export class CcModel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_model", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Model",l:[
+        {Containers:"[@1]",EnableNetworkIsolation:"b",ExecutionRoleArn:1,InferenceExecutionConfig:"@9",ModelName:1,PrimaryContainer:"@1",Tags:"[@10]",VpcConfig:"@11"},
+        {ContainerHostname:1,Environment:"j",Image:1,ImageConfig:"@2",InferenceSpecificationName:1,Mode:1,ModelDataSource:"@4",ModelDataUrl:1,ModelPackageName:1,MultiModelConfig:"@8"},
+        {RepositoryAccessMode:1,RepositoryAuthConfig:"@3"},
+        {RepositoryCredentialsProviderArn:1},
+        {S3DataSource:"@5"},
+        {CompressionType:1,HubAccessConfig:"@6",ModelAccessConfig:"@7",S3DataType:1,S3Uri:1},
+        {HubContentArn:1},
+        {AcceptEula:"b"},
+        {ModelCacheSetting:1},
+        {Mode:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModel { return cfnRuntime.fromCfn(CcModel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +125,11 @@ export class CcModel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcModelProps = {}) {
         this._containers.internalValue = config.containers;
         this._enableNetworkIsolation = config.enableNetworkIsolation;
         this._executionRoleArn = config.executionRoleArn;
@@ -115,6 +139,9 @@ export class CcModel extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

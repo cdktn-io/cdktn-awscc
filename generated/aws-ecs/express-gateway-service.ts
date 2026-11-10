@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExpressGatewayServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ecs_express_gateway_service#cluster CcExpressGatewayService#cluster}
@@ -84,6 +85,21 @@ export class CcExpressGatewayService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_express_gateway_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::ExpressGatewayService",l:[
+        {Cluster:1,Cpu:1,ExecutionRoleArn:1,HealthCheckPath:1,InfrastructureRoleArn:1,Memory:1,NetworkConfiguration:"@1",PrimaryContainer:"@2",ScalingTarget:"@7",ServiceName:1,Tags:"[@8]",TaskDefinitionArn:1,TaskRoleArn:1},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {AwsLogsConfiguration:"@3",Command:"[s]",ContainerPort:"n",Environment:"[@4]",Image:1,RepositoryCredentials:"@5",Secrets:"[@6]"},
+        {LogGroup:1,LogStreamPrefix:1},
+        {Name:1,Value:1},
+        {CredentialsParameter:1},
+        {Name:1,ValueFrom:1},
+        {AutoScalingMetric:1,AutoScalingTargetValue:"n",MaxTaskCount:"n",MinTaskCount:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExpressGatewayService { return cfnRuntime.fromCfn(CcExpressGatewayService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +126,11 @@ export class CcExpressGatewayService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExpressGatewayServiceProps) {
         this._cluster = config.cluster;
         this._cpu = config.cpu;
         this._executionRoleArn = config.executionRoleArn;
@@ -124,6 +145,9 @@ export class CcExpressGatewayService extends cdktn.TerraformResource {
         this._taskDefinitionArn = config.taskDefinitionArn;
         this._taskRoleArn = config.taskRoleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

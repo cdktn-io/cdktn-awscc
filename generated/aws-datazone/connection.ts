@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * AWS Location of project
@@ -90,6 +91,42 @@ export class CcConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Connection",l:[
+        {AwsLocation:"@1",Configurations:"[@2]",Description:1,DomainIdentifier:1,EnableTrustedIdentityPropagation:"b",EnvironmentIdentifier:1,Name:1,ProjectIdentifier:1,Props:"@3",Scope:1},
+        {AccessRole:1,AwsAccountId:1,AwsRegion:1,IamConnectionId:1},
+        {Classification:1,Properties:"<s>"},
+        {AmazonQProperties:"@4",AthenaProperties:"@5",GlueProperties:"@6",HyperPodProperties:"@15",IamProperties:"@16",LakehouseProperties:"@17",MlflowProperties:"@18",RedshiftProperties:"@19",S3Properties:"@25",SparkEmrProperties:"@26",SparkGlueProperties:"@27",WorkflowsMwaaProperties:"@29",WorkflowsServerlessProperties:"j"},
+        {AuthMode:1,IsEnabled:"b",ProfileArn:1},
+        {WorkgroupName:1},
+        {GlueConnectionInput:"@7"},
+        {AthenaProperties:"<s>",AuthenticationConfiguration:"@8",ConnectionProperties:"<s>",ConnectionType:1,Description:1,MatchCriteria:1,Name:1,PhysicalConnectionRequirements:"@14",PythonProperties:"<s>",SparkProperties:"<s>",ValidateCredentials:"b",ValidateForComputeEnvironments:"[s]"},
+        {AuthenticationType:1,BasicAuthenticationCredentials:"@9",CustomAuthenticationCredentials:"<s>",KmsKeyArn:1,OAuth2Properties:["@10","o_auth_2_properties"],SecretArn:1},
+        {Password:1,UserName:1},
+        {AuthorizationCodeProperties:"@11",OAuth2ClientApplication:["@12","o_auth_2_client_application"],OAuth2Credentials:["@13","o_auth_2_credentials"],OAuth2GrantType:["s","o_auth_2_grant_type"],TokenUrl:1,TokenUrlParametersMap:"<s>"},
+        {AuthorizationCode:1,RedirectUri:1},
+        {AWSManagedClientApplicationReference:1,UserManagedClientApplicationClientId:1},
+        {AccessToken:1,JwtToken:1,RefreshToken:1,UserManagedClientApplicationClientSecret:1},
+        {AvailabilityZone:1,SecurityGroupIdList:"[s]",SubnetId:1,SubnetIdList:"[s]"},
+        {ClusterName:1},
+        {GlueLineageSyncEnabled:"b",RoleArn:1},
+        {GlueLineageSyncEnabled:"b"},
+        {TrackingServerArn:1},
+        {Credentials:"@20",DatabaseName:1,Host:1,LineageSync:"@22",Port:"n",Storage:"@24"},
+        {SecretArn:1,UsernamePassword:"@21"},
+        {Password:1,Username:1},
+        {Enabled:"b",Schedule:"@23"},
+        {Schedule:1},
+        {ClusterName:1,WorkgroupName:1},
+        {RegisterS3AccessGrantLocation:"b",S3AccessGrantLocationId:1,S3Uri:1},
+        {ComputeArn:1,InstanceProfileArn:1,JavaVirtualEnv:1,LogUri:1,ManagedEndpointArn:1,PythonVirtualEnv:1,RuntimeRole:1,TrustedCertificatesS3Uri:1},
+        {AdditionalArgs:"@28",GlueConnectionName:1,GlueVersion:1,IdleTimeout:"n",JavaVirtualEnv:1,NumberOfWorkers:"n",PythonVirtualEnv:1,WorkerType:1},
+        {Connection:1},
+        {MwaaEnvironmentName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnection { return cfnRuntime.fromCfn(CcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +153,11 @@ export class CcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionProps) {
         this._awsLocation.internalValue = config.awsLocation;
         this._configurations.internalValue = config.configurations;
         this._description = config.description;
@@ -127,6 +169,9 @@ export class CcConnection extends cdktn.TerraformResource {
         this._props.internalValue = config.props;
         this._scope = config.scope;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

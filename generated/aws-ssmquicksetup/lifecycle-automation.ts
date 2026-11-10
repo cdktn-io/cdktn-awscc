@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLifecycleAutomationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Automation document to execute
@@ -54,6 +55,13 @@ export class CcLifecycleAutomation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmquicksetup_lifecycle_automation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMQuickSetup::LifecycleAutomation",l:[
+        {AutomationDocument:1,AutomationParameters:"<[s]>",ResourceKey:1,Tags:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLifecycleAutomation { return cfnRuntime.fromCfn(CcLifecycleAutomation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +88,19 @@ export class CcLifecycleAutomation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLifecycleAutomationProps) {
         this._automationDocument = config.automationDocument;
         this._automationParameters = config.automationParameters;
         this._resourceKey = config.resourceKey;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudFormationProductProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
@@ -110,6 +111,19 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_cloudformation_product", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::CloudFormationProduct",l:[
+        {AcceptLanguage:1,Description:1,Distributor:1,Name:1,Owner:1,ProductType:1,ProvisioningArtifactParameters:"[@1]",ReplaceProvisioningArtifacts:"b",SourceConnection:"@3",SupportDescription:1,SupportEmail:1,SupportUrl:1,Tags:"[@6]"},
+        {Description:1,DisableTemplateValidation:"b",Info:"@2",Name:1,Type:1},
+        {ImportFromPhysicalId:1,LoadTemplateFromURL:1},
+        {ConnectionParameters:"@4",Type:1},
+        {CodeStar:"@5"},
+        {ArtifactPath:1,Branch:1,ConnectionArn:1,Repository:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudFormationProduct { return cfnRuntime.fromCfn(CcCloudFormationProduct, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +150,11 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudFormationProductProps) {
         this._acceptLanguage = config.acceptLanguage;
         this._description = config.description;
         this._distributor = config.distributor;
@@ -150,6 +169,9 @@ export class CcCloudFormationProduct extends cdktn.TerraformResource {
         this._supportUrl = config.supportUrl;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

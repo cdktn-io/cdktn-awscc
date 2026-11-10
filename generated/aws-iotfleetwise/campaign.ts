@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCampaignProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotfleetwise_campaign#action CcCampaign#action}
@@ -108,6 +109,30 @@ export class CcCampaign extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotfleetwise_campaign", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTFleetWise::Campaign",l:[
+        {Action:1,CollectionScheme:"@1",Compression:1,DataDestinationConfigs:"[@4]",DataExtraDimensions:"[s]",DataPartitions:"[@8]",Description:1,DiagnosticsMode:1,ExpiryTime:1,Name:1,PostTriggerCollectionDuration:"n",Priority:"n",SignalCatalogArn:1,SignalsToCollect:"[@12]",SignalsToFetch:"[@13]",SpoolingMode:1,StartTime:1,Tags:"(@17)",TargetArn:1},
+        {ConditionBasedCollectionScheme:"@2",TimeBasedCollectionScheme:"@3"},
+        {ConditionLanguageVersion:"n",Expression:1,MinimumTriggerIntervalMs:"n",TriggerMode:1},
+        {PeriodMs:"n"},
+        {MqttTopicConfig:"@5",S3Config:"@6",TimestreamConfig:"@7"},
+        {ExecutionRoleArn:1,MqttTopicArn:1},
+        {BucketArn:1,DataFormat:1,Prefix:1,StorageCompressionFormat:1},
+        {ExecutionRoleArn:1,TimestreamTableArn:1},
+        {Id:1,StorageOptions:"@9",UploadOptions:"@11"},
+        {MaximumSize:"@10",MinimumTimeToLive:"@10",StorageLocation:1},
+        {Unit:1,Value:"n"},
+        {ConditionLanguageVersion:"n",Expression:1},
+        {DataPartitionId:1,MaxSampleCount:"n",MinimumSamplingIntervalMs:"n",Name:1},
+        {Actions:"[s]",ConditionLanguageVersion:"n",FullyQualifiedName:1,SignalFetchConfig:"@14"},
+        {ConditionBased:"@15",TimeBased:"@16"},
+        {ConditionExpression:1,TriggerMode:1},
+        {ExecutionFrequencyMs:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCampaign { return cfnRuntime.fromCfn(CcCampaign, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +159,11 @@ export class CcCampaign extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCampaignProps) {
         this._action = config.action;
         this._collectionScheme.internalValue = config.collectionScheme;
         this._compression = config.compression;
@@ -154,6 +184,9 @@ export class CcCampaign extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetArn = config.targetArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

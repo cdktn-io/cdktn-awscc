@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceNetworkVpcAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_service_network_vpc_association#dns_options CcServiceNetworkVpcAssociation#dns_options}
@@ -56,6 +57,15 @@ export class CcServiceNetworkVpcAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_service_network_vpc_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::ServiceNetworkVpcAssociation",l:[
+        {DnsOptions:"@1",PrivateDnsEnabled:"b",SecurityGroupIds:"(s)",ServiceNetworkIdentifier:1,Tags:"(@2)",VpcIdentifier:1},
+        {PrivateDnsPreference:1,PrivateDnsSpecifiedDomains:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceNetworkVpcAssociation { return cfnRuntime.fromCfn(CcServiceNetworkVpcAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +92,11 @@ export class CcServiceNetworkVpcAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceNetworkVpcAssociationProps = {}) {
         this._dnsOptions.internalValue = config.dnsOptions;
         this._privateDnsEnabled = config.privateDnsEnabled;
         this._securityGroupIds = config.securityGroupIds;
@@ -89,6 +104,9 @@ export class CcServiceNetworkVpcAssociation extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcIdentifier = config.vpcIdentifier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

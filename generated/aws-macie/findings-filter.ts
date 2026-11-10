@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFindingsFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * Findings filter action.
@@ -68,6 +69,16 @@ export class CcFindingsFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_macie_findings_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Macie::FindingsFilter",l:[
+        {Action:1,Description:1,FindingCriteria:"@1",Name:1,Position:"n",Tags:"[@3]"},
+        {Criterion:"<@2>"},
+        {eq:"[s]",gt:"n",gte:"n",lt:"n",lte:"n",neq:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFindingsFilter { return cfnRuntime.fromCfn(CcFindingsFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcFindingsFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFindingsFilterProps) {
         this._action = config.action;
         this._description = config.description;
         this._findingCriteria.internalValue = config.findingCriteria;
@@ -101,6 +117,9 @@ export class CcFindingsFilter extends cdktn.TerraformResource {
         this._position = config.position;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

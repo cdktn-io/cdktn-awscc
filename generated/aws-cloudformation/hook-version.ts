@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHookVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the IAM execution role to use to register the type. If your resource type calls AWS APIs in any of its handlers, you must create an IAM execution role that includes the necessary permissions to call those AWS APIs, and provision that execution role in your account. CloudFormation then assumes that execution role to provide your resource type with the appropriate credentials.
@@ -60,6 +61,14 @@ export class CcHookVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_hook_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::HookVersion",l:[
+        {ExecutionRoleArn:1,LoggingConfig:"@1",SchemaHandlerPackage:1,TypeName:1},
+        {LogGroupName:1,LogRoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHookVersion { return cfnRuntime.fromCfn(CcHookVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,11 +95,19 @@ export class CcHookVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHookVersionProps) {
         this._executionRoleArn = config.executionRoleArn;
         this._loggingConfig.internalValue = config.loggingConfig;
         this._schemaHandlerPackage = config.schemaHandlerPackage;
         this._typeName = config.typeName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

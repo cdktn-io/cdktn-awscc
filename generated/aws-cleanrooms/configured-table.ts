@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfiguredTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_configured_table#allowed_columns CcConfiguredTable#allowed_columns}
@@ -66,6 +67,33 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_configured_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::ConfiguredTable",l:[
+        {AllowedColumns:"[s]",AnalysisMethod:1,AnalysisRules:"[@1]",Description:1,Name:1,SelectedAnalysisMethods:"[s]",TableReference:"@14",Tags:"(@20)"},
+        {Policy:"@2",Type:1},
+        {V1:"@3"},
+        {Aggregation:"@4",Custom:"@7",List:"@13"},
+        {AdditionalAnalyses:1,AggregateColumns:"[@5]",AllowedJoinOperators:"[s]",DimensionColumns:"[s]",JoinColumns:"[s]",JoinRequired:1,OutputConstraints:"[@6]",ScalarFunctions:"[s]"},
+        {ColumnNames:"[s]",Function:1},
+        {ColumnName:1,Minimum:"n",Type:1},
+        {AdditionalAnalyses:1,AggregationThresholds:"[@8]",AllowedAnalyses:"[s]",AllowedAnalysisProviders:"[s]",ComparisonControls:"@10",DifferentialPrivacy:"@11",DisallowedOutputColumns:"[s]"},
+        {AllowedAggregateExpressionType:1,IdentityColumns:"[s]",MinimumIdentityCount:"n",OutputColumnThresholds:"[@9]",Type:1},
+        {MinimumIdentityCount:"n",OutputColumnName:1},
+        {AllowedColumnComparisonColumns:"[s]",AllowedLiteralComparisonColumns:"[s]"},
+        {Columns:"[@12]"},
+        {Name:1},
+        {AdditionalAnalyses:1,AllowedJoinOperators:"[s]",JoinColumns:"[s]",ListColumns:"[s]"},
+        {Athena:"@15",Glue:"@16",Snowflake:"@17"},
+        {CatalogName:1,DatabaseName:1,OutputLocation:1,Region:1,TableName:1,WorkGroup:1},
+        {DatabaseName:1,Region:1,TableName:1},
+        {AccountIdentifier:1,DatabaseName:1,SchemaName:1,SecretArn:1,TableName:1,TableSchema:"@18"},
+        {V1:"[@19]"},
+        {ColumnName:1,ColumnType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfiguredTable { return cfnRuntime.fromCfn(CcConfiguredTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +120,11 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfiguredTableProps) {
         this._allowedColumns = config.allowedColumns;
         this._analysisMethod = config.analysisMethod;
         this._analysisRules.internalValue = config.analysisRules;
@@ -101,6 +134,9 @@ export class CcConfiguredTable extends cdktn.TerraformResource {
         this._tableReference.internalValue = config.tableReference;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

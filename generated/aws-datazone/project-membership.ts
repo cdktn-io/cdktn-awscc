@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProjectMembershipProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datazone_project_membership#designation CcProjectMembership#designation}
@@ -48,6 +49,14 @@ export class CcProjectMembership extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_project_membership", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::ProjectMembership",l:[
+        {Designation:1,DomainIdentifier:1,Member:"@1",ProjectIdentifier:1},
+        {GroupIdentifier:1,UserIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProjectMembership { return cfnRuntime.fromCfn(CcProjectMembership, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcProjectMembership extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProjectMembershipProps) {
         this._designation = config.designation;
         this._domainIdentifier = config.domainIdentifier;
         this._member.internalValue = config.member;
         this._projectIdentifier = config.projectIdentifier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

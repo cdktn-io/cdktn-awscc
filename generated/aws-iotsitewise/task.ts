@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the task.
@@ -62,6 +63,20 @@ export class CcTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::Task",l:[
+        {Description:1,Tags:"[@1]",TaskConfiguration:"@2",TaskName:1,WorkspaceName:1},
+        {Key:1,Value:1},
+        {ContainerTaskConfiguration:"@3"},
+        {Command:"[s]",EcrUri:1,EnvironmentVariables:"<s>",EphemeralStorageConfiguration:"@4",Mounts:"[@5]",ProcessingType:1,ProcessingUnit:1,TaskExecutionRole:1,TimeoutSeconds:"n"},
+        {StorageClass:1,StorageSizeInGiB:"n"},
+        {Name:1,RelativePath:1,Source:"@6",StorageType:1},
+        {S3AccessPoint:"@7"},
+        {AccessPointArn:1,Prefix:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTask { return cfnRuntime.fromCfn(CcTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +103,20 @@ export class CcTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTaskProps) {
         this._description = config.description;
         this._tags.internalValue = config.tags;
         this._taskConfiguration.internalValue = config.taskConfiguration;
         this._taskName = config.taskName;
         this._workspaceName = config.workspaceName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Data Catalog in which to create the Table.
@@ -62,6 +63,33 @@ export class CcTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Table",l:[
+        {CatalogId:1,DatabaseName:1,Name:1,OpenTableFormatInput:"@1",TableInput:"@10"},
+        {IcebergInput:"@2"},
+        {IcebergTableInput:"@3",MetadataOperation:1,Version:1},
+        {Location:1,PartitionSpec:"@4",Properties:"<s>",Schema:"@6",WriteOrder:"@8"},
+        {Fields:"[@5]",SpecId:"n"},
+        {FieldId:"n",Name:1,SourceId:"n",Transform:1},
+        {Fields:"[@7]",IdentifierFieldIds:"[n]",SchemaId:"n",Type:1},
+        {Doc:1,Id:"n",Name:1,Required:"b",Type:1},
+        {Fields:"[@9]",OrderId:"n"},
+        {Direction:1,NullOrder:1,SourceId:"n",Transform:1},
+        {Description:1,Name:1,Owner:1,Parameters:"j",PartitionKeys:"[@11]",Retention:"n",StorageDescriptor:"@12",TableType:1,TargetTable:"@18",ViewDefinition:"@19",ViewExpandedText:1,ViewOriginalText:1},
+        {Comment:1,Name:1,Type:1},
+        {BucketColumns:"[s]",Columns:"[@11]",Compressed:"b",InputFormat:1,Location:1,NumberOfBuckets:"n",OutputFormat:1,Parameters:"j",SchemaReference:"@13",SerdeInfo:"@15",SkewedInfo:"@16",SortColumns:"[@17]",StoredAsSubDirectories:"b"},
+        {SchemaId:"@14",SchemaVersionId:1,SchemaVersionNumber:"n"},
+        {RegistryName:1,SchemaArn:1,SchemaName:1},
+        {Name:1,Parameters:"j",SerializationLibrary:1},
+        {SkewedColumnNames:"[s]",SkewedColumnValueLocationMaps:"j",SkewedColumnValues:"[s]"},
+        {Column:1,SortOrder:"n"},
+        {CatalogId:1,DatabaseName:1,Name:1,Region:1},
+        {Definer:1,IsProtected:"b",Representations:"[@20]",SubObjects:"[s]"},
+        {Dialect:1,DialectVersion:1,ValidationConnection:1,ViewExpandedText:1,ViewOriginalText:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTable { return cfnRuntime.fromCfn(CcTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +116,20 @@ export class CcTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableProps) {
         this._catalogId = config.catalogId;
         this._databaseName = config.databaseName;
         this._name = config.name;
         this._openTableFormatInput.internalValue = config.openTableFormatInput;
         this._tableInput.internalValue = config.tableInput;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

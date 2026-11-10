@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMaintenanceWindowProps extends cdktn.TerraformMetaArguments {
     /**
     * Enables a maintenance window task to run on managed instances, even if you have not registered those instances as targets. If enabled, then you must specify the unregistered instances (by instance ID) when you register a task with the maintenance window.
@@ -98,6 +99,14 @@ export class CcMaintenanceWindow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_maintenance_window", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::MaintenanceWindow",l:[
+        {AllowUnassociatedTargets:"b",Cutoff:"n",Description:1,Duration:"n",EndDate:1,Name:1,Schedule:1,ScheduleOffset:"n",ScheduleTimezone:1,StartDate:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMaintenanceWindow { return cfnRuntime.fromCfn(CcMaintenanceWindow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +133,11 @@ export class CcMaintenanceWindow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMaintenanceWindowProps) {
         this._allowUnassociatedTargets = config.allowUnassociatedTargets;
         this._cutoff = config.cutoff;
         this._description = config.description;
@@ -136,6 +150,9 @@ export class CcMaintenanceWindow extends cdktn.TerraformResource {
         this._startDate = config.startDate;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

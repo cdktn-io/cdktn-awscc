@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The network configuration for the connector. Specify a VpcEgressConfiguration to enable outbound traffic routing through your VPC.
@@ -56,6 +57,16 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_network_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::NetworkConnector",l:[
+        {Configuration:"@1",Name:1,OperatorRole:1,Tags:"(@3)"},
+        {VpcEgressConfiguration:"@2"},
+        {AssociatedComputeResourceTypes:"[s]",NetworkProtocol:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkConnector { return cfnRuntime.fromCfn(CcNetworkConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcNetworkConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkConnectorProps) {
         this._configuration.internalValue = config.configuration;
         this._name = config.name;
         this._operatorRole = config.operatorRole;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

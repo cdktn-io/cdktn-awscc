@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * For Auto Scaling groups that are running in a virtual private cloud (VPC), specifies whether to assign a public IP address to the group's instances.
@@ -146,6 +147,16 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_launch_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::LaunchConfiguration",l:[
+        {AssociatePublicIpAddress:"b",BlockDeviceMappings:"(@1)",ClassicLinkVPCId:1,ClassicLinkVPCSecurityGroups:"[s]",EbsOptimized:"b",IamInstanceProfile:1,ImageId:1,InstanceId:1,InstanceMonitoring:"b",InstanceType:1,KernelId:1,KeyName:1,LaunchConfigurationName:1,MetadataOptions:"@3",PlacementTenancy:1,RamDiskId:1,SecurityGroups:"[s]",SpotPrice:1,UserData:1},
+        {DeviceName:1,Ebs:"@2",NoDevice:"b",VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",SnapshotId:1,Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {HttpEndpoint:1,HttpPutResponseHopLimit:"n",HttpTokens:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchConfiguration { return cfnRuntime.fromCfn(CcLaunchConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +183,11 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchConfigurationProps) {
         this._associatePublicIpAddress = config.associatePublicIpAddress;
         this._blockDeviceMappings.internalValue = config.blockDeviceMappings;
         this._classicLinkVpcId = config.classicLinkVpcId;
@@ -192,6 +208,9 @@ export class CcLaunchConfiguration extends cdktn.TerraformResource {
         this._spotPrice = config.spotPrice;
         this._userData = config.userData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

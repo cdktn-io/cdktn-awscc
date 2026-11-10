@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrainingDatasetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanroomsml_training_dataset#description CcTrainingDataset#description}
@@ -54,6 +55,19 @@ export class CcTrainingDataset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanroomsml_training_dataset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRoomsML::TrainingDataset",l:[
+        {Description:1,Name:1,RoleArn:1,Tags:"(@1)",TrainingData:"[@2]"},
+        {Key:1,Value:1},
+        {InputConfig:"@3",Type:1},
+        {DataSource:"@4",Schema:"[@6]"},
+        {GlueDataSource:"@5"},
+        {CatalogId:1,DatabaseName:1,TableName:1},
+        {ColumnName:1,ColumnTypes:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrainingDataset { return cfnRuntime.fromCfn(CcTrainingDataset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +94,20 @@ export class CcTrainingDataset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrainingDatasetProps) {
         this._description = config.description;
         this._name = config.name;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
         this._trainingData.internalValue = config.trainingData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

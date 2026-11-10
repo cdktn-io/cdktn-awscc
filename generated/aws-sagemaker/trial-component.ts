@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrialComponentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the component as displayed. If DisplayName isn't specified, TrialComponentName is displayed.
@@ -80,6 +81,18 @@ export class CcTrialComponent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_trial_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::TrialComponent",l:[
+        {DisplayName:1,InputArtifacts:"<@1>",MetadataProperties:"@2",OutputArtifacts:"<@1>",Parameters:"<@3>",Status:"@4",Tags:"[@5]",TrialComponentName:1},
+        {MediaType:1,Value:1},
+        {CommitId:1,GeneratedBy:1,ProjectId:1,Repository:1},
+        {NumberValue:"n",StringValue:1},
+        {Message:1,PrimaryStatus:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrialComponent { return cfnRuntime.fromCfn(CcTrialComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +119,11 @@ export class CcTrialComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrialComponentProps) {
         this._displayName = config.displayName;
         this._inputArtifacts.internalValue = config.inputArtifacts;
         this._metadataProperties.internalValue = config.metadataProperties;
@@ -115,6 +133,9 @@ export class CcTrialComponent extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._trialComponentName = config.trialComponentName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

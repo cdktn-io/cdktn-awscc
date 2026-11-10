@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCalculatedAttributeDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Mathematical expression and a list of attribute items specified in that expression.
@@ -86,6 +87,20 @@ export class CcCalculatedAttributeDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_calculated_attribute_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::CalculatedAttributeDefinition",l:[
+        {AttributeDetails:"@1",CalculatedAttributeName:1,Conditions:"@3",Description:1,DisplayName:1,DomainName:1,Statistic:1,Tags:"(@7)",UseHistoricalData:"b"},
+        {Attributes:"(@2)",Expression:1},
+        {Name:1},
+        {ObjectCount:"n",Range:"@4",Threshold:"@6"},
+        {TimestampFormat:1,TimestampSource:1,Unit:1,Value:"n",ValueRange:"@5"},
+        {End:"n",Start:"n"},
+        {Operator:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCalculatedAttributeDefinition { return cfnRuntime.fromCfn(CcCalculatedAttributeDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +127,11 @@ export class CcCalculatedAttributeDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCalculatedAttributeDefinitionProps) {
         this._attributeDetails.internalValue = config.attributeDetails;
         this._calculatedAttributeName = config.calculatedAttributeName;
         this._conditions.internalValue = config.conditions;
@@ -122,6 +142,9 @@ export class CcCalculatedAttributeDefinition extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._useHistoricalData = config.useHistoricalData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

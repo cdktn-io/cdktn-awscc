@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCodeInterpreterCustomProps extends cdktn.TerraformMetaArguments {
     /**
     * List of root CA certificates in PEM format.
@@ -68,6 +69,17 @@ export class CcCodeInterpreterCustom extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_code_interpreter_custom", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::CodeInterpreterCustom",l:[
+        {Certificates:"[@1]",Description:1,ExecutionRoleArn:1,Name:1,NetworkConfiguration:"@3",Tags:"<s>"},
+        {CertificateLocation:"@2"},
+        {SecretArn:1},
+        {NetworkMode:1,VpcConfig:"@4"},
+        {SecurityGroups:"[s]",Subnets:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCodeInterpreterCustom { return cfnRuntime.fromCfn(CcCodeInterpreterCustom, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcCodeInterpreterCustom extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCodeInterpreterCustomProps) {
         this._certificates.internalValue = config.certificates;
         this._description = config.description;
         this._executionRoleArn = config.executionRoleArn;
@@ -101,6 +118,9 @@ export class CcCodeInterpreterCustom extends cdktn.TerraformResource {
         this._networkConfiguration.internalValue = config.networkConfiguration;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

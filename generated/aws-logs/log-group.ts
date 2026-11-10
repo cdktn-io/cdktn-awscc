@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Creates a data protection policy and assigns it to the log group. A data protection policy can help safeguard sensitive data that's ingested by the log group by auditing and masking the sensitive log data. When a user who does not have permission to view masked data views a log event that includes masked data, the sensitive data is replaced by asterisks.
@@ -78,6 +79,14 @@ export class CcLogGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_log_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::LogGroup",l:[
+        {BearerTokenAuthenticationEnabled:0,DataProtectionPolicy:"j",DeletionProtectionEnabled:0,FieldIndexPolicies:0,KmsKeyId:1,LogGroupClass:1,LogGroupName:1,ResourcePolicyDocument:0,RetentionInDays:"n",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogGroup { return cfnRuntime.fromCfn(CcLogGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +113,11 @@ export class CcLogGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLogGroupProps = {}) {
         this._dataProtectionPolicy = config.dataProtectionPolicy;
         this._kmsKeyId = config.kmsKeyId;
         this._logGroupClass = config.logGroupClass;
@@ -111,6 +125,9 @@ export class CcLogGroup extends cdktn.TerraformResource {
         this._retentionInDays = config.retentionInDays;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

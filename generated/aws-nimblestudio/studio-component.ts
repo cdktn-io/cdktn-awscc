@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioComponentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/nimblestudio_studio_component#configuration CcStudioComponent#configuration}
@@ -72,6 +73,21 @@ export class CcStudioComponent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_nimblestudio_studio_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NimbleStudio::StudioComponent",l:[
+        {Configuration:"@1",Description:1,Ec2SecurityGroupIds:["[s]","ec_2_security_group_ids"],InitializationScripts:"[@7]",Name:1,ScriptParameters:"[@8]",StudioId:1,Subtype:1,Tags:"<s>",Type:1},
+        {ActiveDirectoryConfiguration:"@2",ComputeFarmConfiguration:"@4",LicenseServiceConfiguration:"@5",SharedFileSystemConfiguration:"@6"},
+        {ComputerAttributes:"[@3]",DirectoryId:1,OrganizationalUnitDistinguishedName:1},
+        {Name:1,Value:1},
+        {ActiveDirectoryUser:1,Endpoint:1},
+        {Endpoint:1},
+        {Endpoint:1,FileSystemId:1,LinuxMountPoint:1,ShareName:1,WindowsMountDrive:1},
+        {LaunchProfileProtocolVersion:1,Platform:1,RunContext:1,Script:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudioComponent { return cfnRuntime.fromCfn(CcStudioComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +114,11 @@ export class CcStudioComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStudioComponentProps) {
         this._configuration.internalValue = config.configuration;
         this._description = config.description;
         this._ec2SecurityGroupIds = config.ec2SecurityGroupIds;
@@ -109,6 +130,9 @@ export class CcStudioComponent extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

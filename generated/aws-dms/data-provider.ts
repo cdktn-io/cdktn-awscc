@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * [DEPRECATED] This property is unused and will be ignored. Identity is managed via the resource ARN (primaryIdentifier) and Name (additionalIdentifier).
@@ -80,6 +81,23 @@ export class CcDataProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_data_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::DataProvider",l:[
+        {DataProviderIdentifier:1,DataProviderName:1,Description:1,Engine:1,ExactSettings:"b",Settings:"@1",Tags:"(@10)",Virtual:"b"},
+        {DocDbSettings:"@2",IbmDb2LuwSettings:["@3","ibm_db_2_luw_settings"],IbmDb2zOsSettings:["@2","ibm_db_2_z_os_settings"],MariaDbSettings:"@4",MicrosoftSqlServerSettings:"@5",MongoDbSettings:"@6",MySqlSettings:"@4",OracleSettings:"@7",PostgreSqlSettings:"@2",RedshiftSettings:"@8",SybaseAseSettings:"@9"},
+        {CertificateArn:1,DatabaseName:1,Port:"n",ServerName:1,SslMode:1},
+        {CertificateArn:1,DatabaseName:1,EncryptionAlgorithm:"n",Port:"n",SecurityMechanism:"n",ServerName:1,SslMode:1},
+        {CertificateArn:1,Port:"n",ServerName:1,SslMode:1},
+        {CertificateArn:1,DatabaseName:1,Port:"n",S3AccessRoleArn:1,S3Path:1,ServerName:1,SslMode:1},
+        {AuthMechanism:1,AuthSource:1,AuthType:1,CertificateArn:1,DatabaseName:1,Port:"n",ServerName:1,SslMode:1},
+        {AsmServer:1,CertificateArn:1,DatabaseName:1,Port:"n",SecretsManagerOracleAsmAccessRoleArn:1,SecretsManagerOracleAsmSecretId:1,SecretsManagerSecurityDbEncryptionAccessRoleArn:1,SecretsManagerSecurityDbEncryptionSecretId:1,ServerName:1,SslMode:1},
+        {DatabaseName:1,Port:"n",ServerName:1},
+        {CertificateArn:1,DatabaseName:1,EncryptPassword:"b",Port:"n",ServerName:1,SslMode:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataProvider { return cfnRuntime.fromCfn(CcDataProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +124,11 @@ export class CcDataProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataProviderProps) {
         this._dataProviderIdentifier = config.dataProviderIdentifier;
         this._dataProviderName = config.dataProviderName;
         this._description = config.description;
@@ -115,6 +138,9 @@ export class CcDataProvider extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._virtual = config.virtual;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

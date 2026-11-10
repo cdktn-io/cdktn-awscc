@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_topic_rule#rule_name CcTopicRule#rule_name}
@@ -44,6 +45,49 @@ export class CcTopicRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_topic_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::TopicRule",l:[
+        {RuleName:1,Tags:"[@1]",TopicRulePayload:"@2"},
+        {Key:1,Value:1},
+        {Actions:"[@3]",AwsIotSqlVersion:1,Description:1,ErrorAction:"@3",RuleDisabled:"b",Sql:1},
+        {CloudwatchAlarm:"@4",CloudwatchLogs:"@5",CloudwatchMetric:"@6",DynamoDB:"@7",DynamoDBv2:["@8","dynamo_d_bv_2"],Elasticsearch:"@10",Firehose:"@11",Http:"@12",InfluxDB:"@16",IotAnalytics:"@17",IotEvents:"@18",IotSiteWise:"@19",Kafka:"@24",Kinesis:"@25",Lambda:"@26",Location:"@27",OpenSearch:"@10",Republish:"@29",S3:"@31",Sns:"@32",Sqs:"@33",StepFunctions:"@34",Timestream:"@35"},
+        {AlarmName:1,RoleArn:1,StateReason:1,StateValue:1},
+        {BatchMode:"b",LogGroupName:1,RoleArn:1},
+        {MetricName:1,MetricNamespace:1,MetricTimestamp:1,MetricUnit:1,MetricValue:1,RoleArn:1},
+        {HashKeyField:1,HashKeyType:1,HashKeyValue:1,PayloadField:1,RangeKeyField:1,RangeKeyType:1,RangeKeyValue:1,RoleArn:1,TableName:1},
+        {PutItem:"@9",RoleArn:1},
+        {TableName:1},
+        {Endpoint:1,Id:1,Index:1,RoleArn:1,Type:1},
+        {BatchMode:"b",DeliveryStreamName:1,RoleArn:1,Separator:1},
+        {Auth:"@13",BatchConfig:"@15",ConfirmationUrl:1,EnableBatching:"b",Headers:"[@1]",Url:1},
+        {Sigv4:["@14","sigv_4"]},
+        {RoleArn:1,ServiceName:1,SigningRegion:1},
+        {BatchAcrossTopics:"b",MaxBatchOpenMs:"n",MaxBatchSize:"n",MaxBatchSizeBytes:"n"},
+        {BatchConfig:"@15",DatabaseName:1,DestinationArn:1,Organization:1,RoleArn:1,TableName:1,Tags:"<s>",TimestampUnit:1},
+        {BatchMode:"b",ChannelName:1,RoleArn:1},
+        {BatchMode:"b",InputName:1,MessageId:1,RoleArn:1},
+        {PutAssetPropertyValueEntries:"[@20]",RoleArn:1},
+        {AssetId:1,EntryId:1,PropertyAlias:1,PropertyId:1,PropertyValues:"[@21]"},
+        {Quality:1,Timestamp:"@22",Value:"@23"},
+        {OffsetInNanos:1,TimeInSeconds:1},
+        {BooleanValue:1,DoubleValue:1,IntegerValue:1,StringValue:1},
+        {ClientProperties:"<s>",DestinationArn:1,Headers:"[@1]",Key:1,Partition:1,Topic:1},
+        {PartitionKey:1,RoleArn:1,StreamName:1},
+        {FunctionArn:1},
+        {DeviceId:1,Latitude:1,Longitude:1,RoleArn:1,Timestamp:"@28",TrackerName:1},
+        {Unit:1,Value:1},
+        {Headers:"@30",Qos:"n",RoleArn:1,Topic:1},
+        {ContentType:1,CorrelationData:1,MessageExpiry:1,PayloadFormatIndicator:1,ResponseTopic:1,UserProperties:"[@1]"},
+        {BucketName:1,CannedAcl:1,Key:1,RoleArn:1},
+        {MessageFormat:1,RoleArn:1,TargetArn:1},
+        {QueueUrl:1,RoleArn:1,UseBase64:["b","use_base_64"]},
+        {ExecutionNamePrefix:1,RoleArn:1,StateMachineName:1},
+        {DatabaseName:1,Dimensions:"[@36]",RoleArn:1,TableName:1,Timestamp:"@28"},
+        {Name:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopicRule { return cfnRuntime.fromCfn(CcTopicRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +114,18 @@ export class CcTopicRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicRuleProps) {
         this._ruleName = config.ruleName;
         this._tags.internalValue = config.tags;
         this._topicRulePayload.internalValue = config.topicRulePayload;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

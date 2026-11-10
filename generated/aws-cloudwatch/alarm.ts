@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_alarm#action_configuration CcAlarm#action_configuration}
@@ -207,6 +208,25 @@ export class CcAlarm extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_alarm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::Alarm",l:[
+        {ActionConfiguration:"@1",ActionsEnabled:"b",AlarmActions:"[s]",AlarmDescription:1,AlarmName:1,ComparisonOperator:1,DatapointsToAlarm:"n",Dimensions:"[@3]",EvaluateLowSampleCountPercentile:1,EvaluationCriteria:"@4",EvaluationInterval:"n",EvaluationPeriods:"n",EvaluationWindow:"@6",ExtendedStatistic:1,InsufficientDataActions:"[s]",MetricName:1,Metrics:"[@8]",Namespace:1,OKActions:"[s]",Period:"n",Statistic:1,Tags:"[@11]",Threshold:"n",ThresholdMetricId:1,TreatMissingData:1,Unit:1,WarmUpConfiguration:"@12"},
+        {AlarmTagsPropagation:"@2"},
+        {Enabled:"b",ExcludedTagKeys:"(s)",IncludedTagKeys:"(s)"},
+        {Name:1,Value:1},
+        {PromQLCriteria:"@5"},
+        {PendingPeriod:"n",Query:1,RecoveryPeriod:"n"},
+        {SlidingWindow:"j",WallClockWindow:"@7"},
+        {Timezone:1},
+        {AccountId:1,Expression:1,Id:1,Label:1,MetricStat:"@9",Period:"n",ReturnData:"b"},
+        {Metric:"@10",Period:"n",Stat:1,Unit:1},
+        {Dimensions:"[@3]",MetricName:1,Namespace:1},
+        {Key:1,Value:1},
+        {OnlyStartEvaluatingAfterWarmUpPeriodEnds:"b",WarmUpPeriodDurationInMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlarm { return cfnRuntime.fromCfn(CcAlarm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -233,6 +253,11 @@ export class CcAlarm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlarmProps = {}) {
         this._actionConfiguration.internalValue = config.actionConfiguration;
         this._actionsEnabled = config.actionsEnabled;
         this._alarmActions = config.alarmActions;
@@ -261,6 +286,9 @@ export class CcAlarm extends cdktn.TerraformResource {
         this._unit = config.unit;
         this._warmUpConfiguration.internalValue = config.warmUpConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

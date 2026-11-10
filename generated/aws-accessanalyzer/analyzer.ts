@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnalyzerProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for the analyzer
@@ -60,6 +61,23 @@ export class CcAnalyzer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_accessanalyzer_analyzer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AccessAnalyzer::Analyzer",l:[
+        {AnalyzerConfiguration:"@1",AnalyzerName:1,ArchiveRules:"[@8]",Tags:"(@10)",Type:1},
+        {InternalAccessConfiguration:"@2",UnusedAccessConfiguration:"@5"},
+        {InternalAccessAnalysisRule:"@3"},
+        {Inclusions:"[@4]"},
+        {AccountIds:"[s]",ResourceArns:"[s]",ResourceTypes:"[s]"},
+        {AnalysisRule:"@6",UnusedAccessAge:"n"},
+        {Exclusions:"[@7]"},
+        {AccountIds:"[s]",ResourceTags:"[!array<object>]"},
+        {Filter:"[@9]",RuleName:1},
+        {Contains:"[s]",Eq:"[s]",Exists:"b",Neq:"[s]",Property:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnalyzer { return cfnRuntime.fromCfn(CcAnalyzer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +104,20 @@ export class CcAnalyzer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnalyzerProps) {
         this._analyzerConfiguration.internalValue = config.analyzerConfiguration;
         this._analyzerName = config.analyzerName;
         this._archiveRules.internalValue = config.archiveRules;
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

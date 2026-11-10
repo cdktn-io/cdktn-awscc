@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlywheelProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_flywheel#active_model_arn CcFlywheel#active_model_arn}
@@ -64,6 +65,20 @@ export class CcFlywheel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_comprehend_flywheel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Comprehend::Flywheel",l:[
+        {ActiveModelArn:1,DataAccessRoleArn:1,DataLakeS3Uri:1,DataSecurityConfig:"@1",FlywheelName:1,ModelType:1,Tags:"(@3)",TaskConfig:"@4"},
+        {DataLakeKmsKeyId:1,ModelKmsKeyId:1,VolumeKmsKeyId:1,VpcConfig:"@2"},
+        {SecurityGroupIds:"(s)",Subnets:"(s)"},
+        {Key:1,Value:1},
+        {DocumentClassificationConfig:"@5",EntityRecognitionConfig:"@6",LanguageCode:1},
+        {Labels:"(s)",Mode:1},
+        {EntityTypes:"(@7)"},
+        {Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlywheel { return cfnRuntime.fromCfn(CcFlywheel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +105,11 @@ export class CcFlywheel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlywheelProps) {
         this._activeModelArn = config.activeModelArn;
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._dataLakeS3Uri = config.dataLakeS3Uri;
@@ -99,6 +119,9 @@ export class CcFlywheel extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._taskConfig.internalValue = config.taskConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

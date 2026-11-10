@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKnowledgeBaseProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the Resource.
@@ -68,6 +69,51 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_knowledge_base", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::KnowledgeBase",l:[
+        {Description:1,KnowledgeBaseConfiguration:"@1",Name:1,RoleArn:1,StorageConfiguration:"@28",Tags:"<s>"},
+        {KendraKnowledgeBaseConfiguration:"@2",ManagedKnowledgeBaseConfiguration:"@3",SqlKnowledgeBaseConfiguration:"@12",Type:1,VectorKnowledgeBaseConfiguration:"@27"},
+        {KendraIndexArn:1},
+        {EmbeddingModelArn:1,EmbeddingModelConfiguration:"@4",EmbeddingModelType:1,ServerSideEncryptionConfiguration:"@8",SupplementalDataStorageConfiguration:"@9"},
+        {BedrockEmbeddingModelConfiguration:"@5"},
+        {Audio:"[@6]",Dimensions:"n",EmbeddingDataType:1,ModelConfiguration:"j",Video:"[@6]"},
+        {SegmentationConfiguration:"@7"},
+        {FixedLengthDuration:"n"},
+        {KmsKeyArn:1},
+        {SupplementalDataStorageLocations:"[@10]"},
+        {S3Location:"@11",SupplementalDataStorageLocationType:1},
+        {URI:1},
+        {RedshiftConfiguration:"@13",Type:1},
+        {QueryEngineConfiguration:"@14",QueryGenerationConfiguration:"@19",StorageConfigurations:"[@24]"},
+        {ProvisionedConfiguration:"@15",ServerlessConfiguration:"@17",Type:1},
+        {AuthConfiguration:"@16",ClusterIdentifier:1},
+        {DatabaseUser:1,Type:1,UsernamePasswordSecretArn:1},
+        {AuthConfiguration:"@18",WorkgroupArn:1},
+        {Type:1,UsernamePasswordSecretArn:1},
+        {ExecutionTimeoutSeconds:"n",GenerationContext:"@20"},
+        {CuratedQueries:"[@21]",Tables:"[@22]"},
+        {NaturalLanguage:1,Sql:1},
+        {Columns:"[@23]",Description:1,Inclusion:1,Name:1},
+        {Description:1,Inclusion:1,Name:1},
+        {AwsDataCatalogConfiguration:"@25",RedshiftConfiguration:"@26",Type:1},
+        {TableNames:"[s]"},
+        {DatabaseName:1},
+        {EmbeddingModelArn:1,EmbeddingModelConfiguration:"@4",SupplementalDataStorageConfiguration:"@9"},
+        {MongoDbAtlasConfiguration:"@29",NeptuneAnalyticsConfiguration:"@31",OpensearchManagedClusterConfiguration:"@33",OpensearchServerlessConfiguration:"@34",PineconeConfiguration:"@35",RdsConfiguration:"@36",S3VectorsConfiguration:"@38",Type:1},
+        {CollectionName:1,CredentialsSecretArn:1,DatabaseName:1,Endpoint:1,EndpointServiceName:1,FieldMapping:"@30",TextIndexName:1,VectorIndexName:1},
+        {MetadataField:1,TextField:1,VectorField:1},
+        {FieldMapping:"@32",GraphArn:1},
+        {MetadataField:1,TextField:1},
+        {DomainArn:1,DomainEndpoint:1,FieldMapping:"@30",VectorIndexName:1},
+        {CollectionArn:1,FieldMapping:"@30",VectorIndexName:1},
+        {ConnectionString:1,CredentialsSecretArn:1,FieldMapping:"@32",Namespace:1},
+        {CredentialsSecretArn:1,DatabaseName:1,FieldMapping:"@37",ResourceArn:1,TableName:1},
+        {CustomMetadataField:1,MetadataField:1,PrimaryKeyField:1,TextField:1,VectorField:1},
+        {IndexArn:1,IndexName:1,VectorBucketArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKnowledgeBase { return cfnRuntime.fromCfn(CcKnowledgeBase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +140,11 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKnowledgeBaseProps) {
         this._description = config.description;
         this._knowledgeBaseConfiguration.internalValue = config.knowledgeBaseConfiguration;
         this._name = config.name;
@@ -101,6 +152,9 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         this._storageConfiguration.internalValue = config.storageConfiguration;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

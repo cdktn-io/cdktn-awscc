@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * User provided identifier for integration, unique to the user account.
@@ -50,6 +51,15 @@ export class CcIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::Integration",l:[
+        {IntegrationName:1,IntegrationType:1,ResourceConfig:"@1"},
+        {OpenSearchResourceConfig:"@2"},
+        {ApplicationARN:1,DashboardViewerPrincipals:"[s]",DataSourceRoleArn:1,KmsKeyArn:1,RetentionDays:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntegration { return cfnRuntime.fromCfn(CcIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntegrationProps) {
         this._integrationName = config.integrationName;
         this._integrationType = config.integrationType;
         this._resourceConfig.internalValue = config.resourceConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

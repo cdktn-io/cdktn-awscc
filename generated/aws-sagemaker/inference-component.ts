@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInferenceComponentProps extends cdktn.TerraformMetaArguments {
     /**
     * The deployment config for the inference component
@@ -86,6 +87,31 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_inference_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::InferenceComponent",l:[
+        {DeploymentConfig:"@1",EndpointArn:1,EndpointName:1,InferenceComponentName:1,RuntimeConfig:"@6",Specification:"@7",Specifications:"[@16]",Tags:"[@18]",VariantName:1},
+        {AutoRollbackConfiguration:"@2",RollingUpdatePolicy:"@4"},
+        {Alarms:"[@3]"},
+        {AlarmName:1},
+        {MaximumBatchSize:"@5",MaximumExecutionTimeoutInSeconds:"n",RollbackMaximumBatchSize:"@5",WaitIntervalInSeconds:"n"},
+        {Type:1,Value:"n"},
+        {CopyCount:"n",CurrentCopyCount:0,DesiredCopyCount:0,PlacementStatus:0},
+        {BaseInferenceComponentName:1,ComputeResourceRequirements:"@8",Container:"@9",CurrentDataCacheConfig:0,DataCacheConfig:"@12",ModelName:1,SchedulingConfig:"@13",StartupParameters:"@15"},
+        {MaxMemoryRequiredInMb:"n",MinMemoryRequiredInMb:"n",NumberOfAcceleratorDevicesRequired:"n",NumberOfCpuCoresRequired:"n"},
+        {ArtifactUrl:1,ContainerMetricsConfig:"@10",DeployedImage:0,Environment:"<s>",Image:1},
+        {MetricsEndpoints:"[@11]"},
+        {MetricPublishFrequencyInSeconds:"n",MetricsEndpointPath:1},
+        {EnableCaching:"b"},
+        {AvailabilityZoneBalance:"@14",PlacementStrategy:1},
+        {EnforcementMode:1,MaxImbalance:"n"},
+        {ContainerStartupHealthCheckTimeoutInSeconds:"n",ModelDataDownloadTimeoutInSeconds:"n"},
+        {ComputeResourceRequirements:"@8",Container:"@17",CurrentDataCacheConfig:"@12",DataCacheConfig:"@12",InstanceType:1,ModelName:1,SchedulingConfig:"@13",StartupParameters:"@15"},
+        {ArtifactUrl:1,ContainerMetricsConfig:"@10",Environment:"<s>",Image:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInferenceComponent { return cfnRuntime.fromCfn(CcInferenceComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +138,11 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInferenceComponentProps) {
         this._deploymentConfig.internalValue = config.deploymentConfig;
         this._endpointArn = config.endpointArn;
         this._endpointName = config.endpointName;
@@ -122,6 +153,9 @@ export class CcInferenceComponent extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._variantName = config.variantName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

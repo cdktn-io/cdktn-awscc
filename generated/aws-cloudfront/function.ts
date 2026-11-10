@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFunctionProps extends cdktn.TerraformMetaArguments {
     /**
     * A flag that determines whether to automatically publish the function to the ``LIVE`` stage when it?s created. To automatically publish to the ``LIVE`` stage, set this property to ``true``.
@@ -68,6 +69,17 @@ export class CcFunction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_function", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::Function",l:[
+        {AutoPublish:"b",FunctionCode:1,FunctionConfig:"@1",FunctionMetadata:"@3",Name:1,Tags:"[@4]"},
+        {Comment:1,KeyValueStoreAssociations:"[@2]",Runtime:1},
+        {KeyValueStoreARN:1},
+        {FunctionARN:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFunction { return cfnRuntime.fromCfn(CcFunction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcFunction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFunctionProps) {
         this._autoPublish = config.autoPublish;
         this._functionCode = config.functionCode;
         this._functionConfig.internalValue = config.functionConfig;
@@ -101,6 +118,9 @@ export class CcFunction extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The application ID, name, or ARN.
@@ -104,6 +105,17 @@ export class CcExperimentDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_experiment_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::ExperimentDefinition",l:[
+        {ApplicationIdentifier:1,AudienceDescription:1,AudienceRule:1,ConfigurationProfileIdentifier:1,Control:"@1",EnvironmentIdentifier:1,FlagKey:1,Hypothesis:1,LaunchCriteria:1,Name:1,Tags:"(@3)",Treatments:"[@4]"},
+        {AttributeValues:"<@2>",Description:1,Enabled:"b",Key:0,Weight:"n"},
+        {BooleanValue:"b",NumberArray:"[n]",NumberValue:"n",StringArray:"[s]",StringValue:1},
+        {Key:1,Value:1},
+        {AttributeValues:"<@2>",Description:1,Enabled:"b",Key:1,Weight:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperimentDefinition { return cfnRuntime.fromCfn(CcExperimentDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +142,11 @@ export class CcExperimentDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentDefinitionProps) {
         this._applicationIdentifier = config.applicationIdentifier;
         this._audienceDescription = config.audienceDescription;
         this._audienceRule = config.audienceRule;
@@ -143,6 +160,9 @@ export class CcExperimentDefinition extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._treatments.internalValue = config.treatments;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

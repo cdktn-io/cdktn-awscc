@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/nimblestudio_studio#admin_role_arn CcStudio#admin_role_arn}
@@ -56,6 +57,14 @@ export class CcStudio extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_nimblestudio_studio", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NimbleStudio::Studio",l:[
+        {AdminRoleArn:1,DisplayName:1,StudioEncryptionConfiguration:"@1",StudioName:1,Tags:"<s>",UserRoleArn:1},
+        {KeyArn:1,KeyType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudio { return cfnRuntime.fromCfn(CcStudio, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +91,11 @@ export class CcStudio extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStudioProps) {
         this._adminRoleArn = config.adminRoleArn;
         this._displayName = config.displayName;
         this._studioEncryptionConfiguration.internalValue = config.studioEncryptionConfiguration;
@@ -89,6 +103,9 @@ export class CcStudio extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._userRoleArn = config.userRoleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

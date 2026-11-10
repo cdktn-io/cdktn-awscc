@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * List of rules associated with this template.
@@ -62,6 +63,15 @@ export class CcTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networksecuritymanager_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkSecurityManager::Template",l:[
+        {AssociatedRuleList:"[@1]",FirewallType:1,Tags:"(@2)",TemplateDescription:1,TemplateName:1},
+        {RuleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplate { return cfnRuntime.fromCfn(CcTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateProps) {
         this._associatedRuleList.internalValue = config.associatedRuleList;
         this._firewallType = config.firewallType;
         this._tags.internalValue = config.tags;
         this._templateDescription = config.templateDescription;
         this._templateName = config.templateName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

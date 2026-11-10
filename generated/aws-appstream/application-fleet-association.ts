@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationFleetAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appstream_application_fleet_association#application_arn CcApplicationFleetAssociation#application_arn}
@@ -40,6 +41,13 @@ export class CcApplicationFleetAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_application_fleet_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::ApplicationFleetAssociation",l:[
+        {ApplicationArn:1,FleetName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplicationFleetAssociation { return cfnRuntime.fromCfn(CcApplicationFleetAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -66,9 +74,17 @@ export class CcApplicationFleetAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationFleetAssociationProps) {
         this._applicationArn = config.applicationArn;
         this._fleetName = config.fleetName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

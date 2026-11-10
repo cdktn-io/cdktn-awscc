@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlarmMuteRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the AlarmMuteRule
@@ -74,6 +75,17 @@ export class CcAlarmMuteRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_alarm_mute_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::AlarmMuteRule",l:[
+        {Description:1,ExpireDate:1,MuteTargets:"@1",Name:1,Rule:"@2",StartDate:1,Tags:"(@4)"},
+        {AlarmNames:"(s)"},
+        {Schedule:"@3"},
+        {Duration:1,Expression:1,Timezone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlarmMuteRule { return cfnRuntime.fromCfn(CcAlarmMuteRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +112,11 @@ export class CcAlarmMuteRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlarmMuteRuleProps) {
         this._description = config.description;
         this._expireDate = config.expireDate;
         this._muteTargets.internalValue = config.muteTargets;
@@ -108,6 +125,9 @@ export class CcAlarmMuteRule extends cdktn.TerraformResource {
         this._startDate = config.startDate;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

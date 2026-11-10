@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudExadataInfrastructureProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Availability Zone (AZ) where the Exadata infrastructure is located.
@@ -98,6 +99,16 @@ export class CcCloudExadataInfrastructure extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_odb_cloud_exadata_infrastructure", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ODB::CloudExadataInfrastructure",l:[
+        {AvailabilityZone:1,AvailabilityZoneId:1,ComputeCount:"n",CustomerContactsToSendToOCI:"[@1]",DatabaseServerType:1,DisplayName:1,MaintenanceWindow:"@2",Shape:1,StorageCount:"n",StorageServerType:1,Tags:"[@3]"},
+        {Email:1},
+        {CustomActionTimeoutInMins:"n",DaysOfWeek:"[s]",HoursOfDay:"[n]",IsCustomActionTimeoutEnabled:"b",LeadTimeInWeeks:"n",Months:"[s]",PatchingMode:1,Preference:1,WeeksOfMonth:"[n]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudExadataInfrastructure { return cfnRuntime.fromCfn(CcCloudExadataInfrastructure, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +135,11 @@ export class CcCloudExadataInfrastructure extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudExadataInfrastructureProps = {}) {
         this._availabilityZone = config.availabilityZone;
         this._availabilityZoneId = config.availabilityZoneId;
         this._computeCount = config.computeCount;
@@ -136,6 +152,9 @@ export class CcCloudExadataInfrastructure extends cdktn.TerraformResource {
         this._storageServerType = config.storageServerType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

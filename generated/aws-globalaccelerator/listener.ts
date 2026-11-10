@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcListenerProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the accelerator.
@@ -54,6 +55,14 @@ export class CcListener extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_globalaccelerator_listener", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GlobalAccelerator::Listener",l:[
+        {AcceleratorArn:1,ClientAffinity:1,PortRanges:"[@1]",Protocol:1},
+        {FromPort:"n",ToPort:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcListener { return cfnRuntime.fromCfn(CcListener, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +89,19 @@ export class CcListener extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcListenerProps) {
         this._acceleratorArn = config.acceleratorArn;
         this._clientAffinity = config.clientAffinity;
         this._portRanges.internalValue = config.portRanges;
         this._protocol = config.protocol;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_transit_gateway#amazon_side_asn CcTransitGateway#amazon_side_asn}
@@ -88,6 +89,14 @@ export class CcTransitGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGateway",l:[
+        {AmazonSideAsn:"n",AssociationDefaultRouteTableId:1,AutoAcceptSharedAttachments:1,DefaultRouteTableAssociation:1,DefaultRouteTablePropagation:1,Description:1,DnsSupport:1,EncryptionSupport:1,MulticastSupport:1,PropagationDefaultRouteTableId:1,SecurityGroupReferencingSupport:1,Tags:"[@1]",TransitGatewayCidrBlocks:"[s]",VpnEcmpSupport:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGateway { return cfnRuntime.fromCfn(CcTransitGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +123,11 @@ export class CcTransitGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayProps = {}) {
         this._amazonSideAsn = config.amazonSideAsn;
         this._associationDefaultRouteTableId = config.associationDefaultRouteTableId;
         this._autoAcceptSharedAttachments = config.autoAcceptSharedAttachments;
@@ -129,6 +143,9 @@ export class CcTransitGateway extends cdktn.TerraformResource {
         this._transitGatewayCidrBlocks = config.transitGatewayCidrBlocks;
         this._vpnEcmpSupport = config.vpnEcmpSupport;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

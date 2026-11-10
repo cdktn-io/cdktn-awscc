@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_vpc_connection#availability_status CcVPCConnection#availability_status}
@@ -68,6 +69,14 @@ export class CcVPCConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_vpc_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::VPCConnection",l:[
+        {AvailabilityStatus:1,AwsAccountId:1,DnsResolvers:"[s]",Name:1,RoleArn:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"[@1]",VPCConnectionId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCConnection { return cfnRuntime.fromCfn(CcVPCConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcVPCConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCConnectionProps = {}) {
         this._availabilityStatus = config.availabilityStatus;
         this._awsAccountId = config.awsAccountId;
         this._dnsResolvers = config.dnsResolvers;
@@ -104,6 +118,9 @@ export class CcVPCConnection extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConnectionId = config.vpcConnectionId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

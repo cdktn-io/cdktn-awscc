@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentitySourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/verifiedpermissions_identity_source#configuration CcIdentitySource#configuration}
@@ -44,6 +45,21 @@ export class CcIdentitySource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_verifiedpermissions_identity_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VerifiedPermissions::IdentitySource",l:[
+        {Configuration:"@1",PolicyStoreId:1,PrincipalEntityType:1},
+        {CognitoUserPoolConfiguration:"@2",OpenIdConnectConfiguration:"@4"},
+        {ClientIds:"[s]",GroupConfiguration:"@3",UserPoolArn:1},
+        {GroupEntityType:1},
+        {EntityIdPrefix:1,GroupConfiguration:"@5",Issuer:1,TokenSelection:"@6"},
+        {GroupClaim:1,GroupEntityType:1},
+        {AccessTokenOnly:"@7",IdentityTokenOnly:"@8"},
+        {Audiences:"[s]",PrincipalIdClaim:1},
+        {ClientIds:"[s]",PrincipalIdClaim:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentitySource { return cfnRuntime.fromCfn(CcIdentitySource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +86,18 @@ export class CcIdentitySource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentitySourceProps) {
         this._configuration.internalValue = config.configuration;
         this._policyStoreId = config.policyStoreId;
         this._principalEntityType = config.principalEntityType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

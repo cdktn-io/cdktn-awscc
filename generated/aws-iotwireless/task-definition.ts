@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTaskDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to automatically create tasks using this task definition for all gateways with the specified current version. If false, the task must me created by calling CreateWirelessGatewayTask.
@@ -68,6 +69,18 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_task_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::TaskDefinition",l:[
+        {AutoCreateTasks:"b",LoRaWANUpdateGatewayTaskEntry:"@1",Name:1,Tags:"(@3)",TaskDefinitionType:1,Update:"@4"},
+        {CurrentVersion:"@2",UpdateVersion:"@2"},
+        {Model:1,PackageVersion:1,Station:1},
+        {Key:1,Value:1},
+        {LoRaWAN:"@5",UpdateDataRole:1,UpdateDataSource:1},
+        {CurrentVersion:"@2",SigKeyCrc:"n",UpdateSignature:1,UpdateVersion:"@2"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTaskDefinition { return cfnRuntime.fromCfn(CcTaskDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTaskDefinitionProps) {
         this._autoCreateTasks = config.autoCreateTasks;
         this._loRaWanUpdateGatewayTaskEntry.internalValue = config.loRaWanUpdateGatewayTaskEntry;
         this._name = config.name;
@@ -101,6 +119,9 @@ export class CcTaskDefinition extends cdktn.TerraformResource {
         this._taskDefinitionType = config.taskDefinitionType;
         this._update.internalValue = config.update;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

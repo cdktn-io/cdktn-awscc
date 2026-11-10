@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebhookProps extends cdktn.TerraformMetaArguments {
     /**
     * Supported options are GITHUB_HMAC, IP, and UNAUTHENTICATED.
@@ -86,6 +87,16 @@ export class CcWebhook extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codepipeline_webhook", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodePipeline::Webhook",l:[
+        {Authentication:1,AuthenticationConfiguration:"@1",Filters:"[@2]",Name:1,RegisterWithThirdParty:"b",Tags:"(@3)",TargetAction:1,TargetPipeline:1,TargetPipelineVersion:"n"},
+        {AllowedIPRange:1,SecretToken:1},
+        {JsonPath:1,MatchEquals:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebhook { return cfnRuntime.fromCfn(CcWebhook, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcWebhook extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWebhookProps) {
         this._authentication = config.authentication;
         this._authenticationConfiguration.internalValue = config.authenticationConfiguration;
         this._filters.internalValue = config.filters;
@@ -122,6 +138,9 @@ export class CcWebhook extends cdktn.TerraformResource {
         this._targetPipeline = config.targetPipeline;
         this._targetPipelineVersion = config.targetPipelineVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

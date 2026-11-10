@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssignmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the assignment, also called a rule. The name must be unique within the AWS account.
@@ -62,6 +63,13 @@ export class CcAssignment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_assignment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Assignment",l:[
+        {AssignmentName:1,AssignmentStatus:1,Identities:"<[s]>",Namespace:1,PolicyArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssignment { return cfnRuntime.fromCfn(CcAssignment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcAssignment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssignmentProps) {
         this._assignmentName = config.assignmentName;
         this._assignmentStatus = config.assignmentStatus;
         this._identities = config.identities;
         this._namespace = config.namespace;
         this._policyArn = config.policyArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

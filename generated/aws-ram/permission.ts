@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPermissionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the permission.
@@ -54,6 +55,14 @@ export class CcPermission extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ram_permission", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RAM::Permission",l:[
+        {Name:1,PolicyTemplate:"j",ResourceType:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPermission { return cfnRuntime.fromCfn(CcPermission, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +89,19 @@ export class CcPermission extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPermissionProps) {
         this._name = config.name;
         this._policyTemplate = config.policyTemplate;
         this._resourceType = config.resourceType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

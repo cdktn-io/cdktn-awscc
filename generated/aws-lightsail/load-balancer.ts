@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoadBalancerProps extends cdktn.TerraformMetaArguments {
     /**
     * The names of the instances attached to the load balancer.
@@ -86,6 +87,14 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_load_balancer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::LoadBalancer",l:[
+        {AttachedInstances:"(s)",HealthCheckPath:1,InstancePort:"n",IpAddressType:1,LoadBalancerName:1,SessionStickinessEnabled:"b",SessionStickinessLBCookieDurationSeconds:1,Tags:"(@1)",TlsPolicyName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoadBalancer { return cfnRuntime.fromCfn(CcLoadBalancer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +121,11 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoadBalancerProps) {
         this._attachedInstances = config.attachedInstances;
         this._healthCheckPath = config.healthCheckPath;
         this._instancePort = config.instancePort;
@@ -122,6 +136,9 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._tlsPolicyName = config.tlsPolicyName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

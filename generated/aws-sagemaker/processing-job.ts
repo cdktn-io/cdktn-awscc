@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProcessingJobProps extends cdktn.TerraformMetaArguments {
     /**
     * Configures the processing job to run a specified Docker container image.
@@ -98,6 +99,30 @@ export class CcProcessingJob extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_processing_job", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ProcessingJob",l:[
+        {AppSpecification:"@1",Environment:"<s>",ExperimentConfig:"@2",NetworkConfig:"@3",ProcessingInputs:"[@5]",ProcessingJobName:1,ProcessingOutputConfig:"@10",ProcessingResources:"@14",RoleArn:1,StoppingCondition:"@16",Tags:"[@17]"},
+        {ContainerArguments:"[s]",ContainerEntrypoint:"[s]",ImageUri:1},
+        {ExperimentName:1,RunName:1,TrialComponentDisplayName:1,TrialName:1},
+        {EnableInterContainerTrafficEncryption:"b",EnableNetworkIsolation:"b",VpcConfig:"@4"},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"},
+        {AppManaged:"b",DatasetDefinition:"@6",InputName:1,S3Input:"@9"},
+        {AthenaDatasetDefinition:"@7",DataDistributionType:1,InputMode:1,LocalPath:1,RedshiftDatasetDefinition:"@8"},
+        {Catalog:1,Database:1,KmsKeyId:1,OutputCompression:1,OutputFormat:1,OutputS3Uri:1,QueryString:1,WorkGroup:1},
+        {ClusterId:1,ClusterRoleArn:1,Database:1,DbUser:1,KmsKeyId:1,OutputCompression:1,OutputFormat:1,OutputS3Uri:1,QueryString:1},
+        {LocalPath:1,S3CompressionType:1,S3DataDistributionType:1,S3DataType:1,S3InputMode:1,S3Uri:1},
+        {KmsKeyId:1,Outputs:"[@11]"},
+        {AppManaged:"b",FeatureStoreOutput:"@12",OutputName:1,S3Output:"@13"},
+        {FeatureGroupName:1},
+        {LocalPath:1,S3UploadMode:1,S3Uri:1},
+        {ClusterConfig:"@15"},
+        {InstanceCount:"n",InstanceType:1,VolumeKmsKeyId:1,VolumeSizeInGB:"n"},
+        {MaxRuntimeInSeconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProcessingJob { return cfnRuntime.fromCfn(CcProcessingJob, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +149,11 @@ export class CcProcessingJob extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProcessingJobProps) {
         this._appSpecification.internalValue = config.appSpecification;
         this._environment = config.environment;
         this._experimentConfig.internalValue = config.experimentConfig;
@@ -136,6 +166,9 @@ export class CcProcessingJob extends cdktn.TerraformResource {
         this._stoppingCondition.internalValue = config.stoppingCondition;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

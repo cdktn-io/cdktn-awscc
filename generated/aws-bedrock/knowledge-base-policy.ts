@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKnowledgeBasePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the knowledge base
@@ -44,6 +45,13 @@ export class CcKnowledgeBasePolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_knowledge_base_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::KnowledgeBasePolicy",l:[
+        {KnowledgeBaseId:1,PolicyDocument:"j"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKnowledgeBasePolicy { return cfnRuntime.fromCfn(CcKnowledgeBasePolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcKnowledgeBasePolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKnowledgeBasePolicyProps) {
         this._knowledgeBaseId = config.knowledgeBaseId;
         this._policyDocument = config.policyDocument;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

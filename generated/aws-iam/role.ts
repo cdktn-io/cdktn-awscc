@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRoleProps extends cdktn.TerraformMetaArguments {
     /**
     * The trust policy that is associated with this role. Trust policies define which entities can assume the role. You can associate only one trust policy with a role. For an example of a policy that can be used to assume a role, see [Template Examples](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iam-role.html#aws-resource-iam-role--examples). For more information about the elements that you can use in an IAM policy, see [Policy Elements Reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html) in the *User Guide*.
@@ -99,6 +100,15 @@ export class CcRole extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_role", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::Role",l:[
+        {AssumeRolePolicyDocument:"j",Description:1,ManagedPolicyArns:"(s)",MaxSessionDuration:"n",Path:1,PermissionsBoundary:1,Policies:"[@1]",RoleName:1,Tags:"[@2]"},
+        {PolicyDocument:"j",PolicyName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRole { return cfnRuntime.fromCfn(CcRole, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -125,6 +135,11 @@ export class CcRole extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRoleProps) {
         this._assumeRolePolicyDocument = config.assumeRolePolicyDocument;
         this._description = config.description;
         this._managedPolicyArns = config.managedPolicyArns;
@@ -135,6 +150,9 @@ export class CcRole extends cdktn.TerraformResource {
         this._roleName = config.roleName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

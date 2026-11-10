@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTargetAccountConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS account ID of the target account.
@@ -56,6 +57,13 @@ export class CcTargetAccountConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fis_target_account_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FIS::TargetAccountConfiguration",l:[
+        {AccountId:1,Description:1,ExperimentTemplateId:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTargetAccountConfiguration { return cfnRuntime.fromCfn(CcTargetAccountConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcTargetAccountConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTargetAccountConfigurationProps) {
         this._accountId = config.accountId;
         this._description = config.description;
         this._experimentTemplateId = config.experimentTemplateId;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

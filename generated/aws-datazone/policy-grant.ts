@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyGrantProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datazone_policy_grant#detail CcPolicyGrant#detail}
@@ -56,6 +57,25 @@ export class CcPolicyGrant extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_policy_grant", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::PolicyGrant",l:[
+        {Detail:"@1",DomainIdentifier:1,EntityIdentifier:1,EntityType:1,PolicyType:1,Principal:"@5"},
+        {AddToProjectMemberPool:"@2",CreateAssetType:"@2",CreateDomainUnit:"@2",CreateEnvironment:"j",CreateEnvironmentFromBlueprint:"j",CreateEnvironmentProfile:"@3",CreateFormType:"@2",CreateGlossary:"@2",CreateProject:"@2",CreateProjectFromProjectProfile:"@4",DelegateCreateEnvironmentProfile:"j",OverrideDomainUnitOwners:"@2",OverrideProjectOwners:"@2"},
+        {IncludeChildDomainUnits:"b"},
+        {DomainUnitId:1},
+        {IncludeChildDomainUnits:"b",ProjectProfiles:"[s]"},
+        {DomainUnit:"@6",Group:"@8",Project:"@9",User:"@12"},
+        {DomainUnitDesignation:1,DomainUnitGrantFilter:"@7",DomainUnitIdentifier:1},
+        {AllDomainUnitsGrantFilter:"j"},
+        {GroupIdentifier:1},
+        {ProjectDesignation:1,ProjectGrantFilter:"@10",ProjectIdentifier:1},
+        {DomainUnitFilter:"@11"},
+        {DomainUnit:1,IncludeChildDomainUnits:"b"},
+        {AllUsersGrantFilter:"j",UserIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicyGrant { return cfnRuntime.fromCfn(CcPolicyGrant, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +102,11 @@ export class CcPolicyGrant extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyGrantProps) {
         this._detail.internalValue = config.detail;
         this._domainIdentifier = config.domainIdentifier;
         this._entityIdentifier = config.entityIdentifier;
@@ -89,6 +114,9 @@ export class CcPolicyGrant extends cdktn.TerraformResource {
         this._policyType = config.policyType;
         this._principal.internalValue = config.principal;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledQueryProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/logs_scheduled_query#description CcScheduledQuery#description}
@@ -88,6 +89,16 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_scheduled_query", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::ScheduledQuery",l:[
+        {Description:1,DestinationConfiguration:"@1",ExecutionRoleArn:1,LogGroupIdentifiers:"[s]",Name:1,QueryLanguage:1,QueryString:1,ScheduleEndTime:"n",ScheduleExpression:1,ScheduleStartTime:"n",StartTimeOffset:"n",State:1,Tags:"[@3]",Timezone:1},
+        {S3Configuration:"@2"},
+        {DestinationIdentifier:1,RoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledQuery { return cfnRuntime.fromCfn(CcScheduledQuery, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +125,11 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledQueryProps) {
         this._description = config.description;
         this._destinationConfiguration.internalValue = config.destinationConfiguration;
         this._executionRoleArn = config.executionRoleArn;
@@ -129,6 +145,9 @@ export class CcScheduledQuery extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timezone = config.timezone;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

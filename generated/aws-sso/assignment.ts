@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssignmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The sso instance that the permission set is owned.
@@ -68,6 +69,13 @@ export class CcAssignment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sso_assignment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSO::Assignment",l:[
+        {InstanceArn:1,PermissionSetArn:1,PrincipalId:1,PrincipalType:1,TargetId:1,TargetType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssignment { return cfnRuntime.fromCfn(CcAssignment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcAssignment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssignmentProps) {
         this._instanceArn = config.instanceArn;
         this._permissionSetArn = config.permissionSetArn;
         this._principalId = config.principalId;
@@ -101,6 +114,9 @@ export class CcAssignment extends cdktn.TerraformResource {
         this._targetId = config.targetId;
         this._targetType = config.targetType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

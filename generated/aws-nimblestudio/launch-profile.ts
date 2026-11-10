@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/nimblestudio_launch_profile#description CcLaunchProfile#description}
@@ -64,6 +65,18 @@ export class CcLaunchProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_nimblestudio_launch_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NimbleStudio::LaunchProfile",l:[
+        {Description:1,Ec2SubnetIds:["[s]","ec_2_subnet_ids"],LaunchProfileProtocolVersions:"[s]",Name:1,StreamConfiguration:"@1",StudioComponentIds:"[s]",StudioId:1,Tags:"<s>"},
+        {AutomaticTerminationMode:1,ClipboardMode:1,Ec2InstanceTypes:["[s]","ec_2_instance_types"],MaxSessionLengthInMinutes:"n",MaxStoppedSessionLengthInMinutes:"n",SessionBackup:"@2",SessionPersistenceMode:1,SessionStorage:"@3",StreamingImageIds:"[s]",VolumeConfiguration:"@5"},
+        {MaxBackupsToRetain:"n",Mode:1},
+        {Mode:"[s]",Root:"@4"},
+        {Linux:1,Windows:1},
+        {Iops:"n",Size:"n",Throughput:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchProfile { return cfnRuntime.fromCfn(CcLaunchProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +103,11 @@ export class CcLaunchProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchProfileProps) {
         this._description = config.description;
         this._ec2SubnetIds = config.ec2SubnetIds;
         this._launchProfileProtocolVersions = config.launchProfileProtocolVersions;
@@ -99,6 +117,9 @@ export class CcLaunchProfile extends cdktn.TerraformResource {
         this._studioId = config.studioId;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

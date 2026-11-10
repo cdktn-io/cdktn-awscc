@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAwsLogSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * AWS account where you want to collect logs from.
@@ -56,6 +57,13 @@ export class CcAwsLogSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securitylake_aws_log_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityLake::AwsLogSource",l:[
+        {Accounts:"(s)",DataLakeArn:1,SourceName:1,SourceVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAwsLogSource { return cfnRuntime.fromCfn(CcAwsLogSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcAwsLogSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAwsLogSourceProps) {
         this._accounts = config.accounts;
         this._dataLakeArn = config.dataLakeArn;
         this._sourceName = config.sourceName;
         this._sourceVersion = config.sourceVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

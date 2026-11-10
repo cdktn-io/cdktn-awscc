@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the event type.
@@ -62,6 +63,16 @@ export class CcEventType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_frauddetector_event_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FraudDetector::EventType",l:[
+        {Description:1,EntityTypes:"[@1]",EventVariables:"[@3]",Labels:"[@1]",Name:1,Tags:"[@2]"},
+        {Arn:1,CreatedTime:1,Description:1,Inline:"b",LastUpdatedTime:1,Name:1,Tags:"[@2]"},
+        {Key:1,Value:1},
+        {Arn:1,CreatedTime:1,DataSource:1,DataType:1,DefaultValue:1,Description:1,Inline:"b",LastUpdatedTime:1,Name:1,Tags:"[@2]",VariableType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventType { return cfnRuntime.fromCfn(CcEventType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +99,11 @@ export class CcEventType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventTypeProps) {
         this._description = config.description;
         this._entityTypes.internalValue = config.entityTypes;
         this._eventVariables.internalValue = config.eventVariables;
@@ -95,6 +111,9 @@ export class CcEventType extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

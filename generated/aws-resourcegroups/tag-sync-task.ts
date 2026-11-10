@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTagSyncTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon resource name (ARN) or name of the application group for which you want to create a tag-sync task
@@ -56,6 +57,13 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resourcegroups_tag_sync_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResourceGroups::TagSyncTask",l:[
+        {Group:1,RoleArn:1,TagKey:1,TagValue:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTagSyncTask { return cfnRuntime.fromCfn(CcTagSyncTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcTagSyncTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTagSyncTaskProps) {
         this._group = config.group;
         this._roleArn = config.roleArn;
         this._tagKey = config.tagKey;
         this._tagValue = config.tagValue;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

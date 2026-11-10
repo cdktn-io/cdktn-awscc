@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDistributionProps extends cdktn.TerraformMetaArguments {
     /**
     * The bundle ID to use for the distribution.
@@ -92,6 +93,21 @@ export class CcDistribution extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_distribution", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Distribution",l:[
+        {BundleId:1,CacheBehaviorSettings:"@1",CacheBehaviors:"(@5)",CertificateName:1,DefaultCacheBehavior:"@6",DistributionName:1,IpAddressType:1,IsEnabled:"b",Origin:"@7",Tags:"(@8)"},
+        {AllowedHTTPMethods:1,CachedHTTPMethods:1,DefaultTTL:"n",ForwardedCookies:"@2",ForwardedHeaders:"@3",ForwardedQueryStrings:"@4",MaximumTTL:"n",MinimumTTL:"n"},
+        {CookiesAllowList:"(s)",Option:1},
+        {HeadersAllowList:"(s)",Option:1},
+        {Option:"b",QueryStringsAllowList:"(s)"},
+        {Behavior:1,Path:1},
+        {Behavior:1},
+        {Name:1,ProtocolPolicy:1,RegionName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDistribution { return cfnRuntime.fromCfn(CcDistribution, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +134,11 @@ export class CcDistribution extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDistributionProps) {
         this._bundleId = config.bundleId;
         this._cacheBehaviorSettings.internalValue = config.cacheBehaviorSettings;
         this._cacheBehaviors.internalValue = config.cacheBehaviors;
@@ -129,6 +150,9 @@ export class CcDistribution extends cdktn.TerraformResource {
         this._origin.internalValue = config.origin;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

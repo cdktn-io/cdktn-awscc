@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDistributionConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the distribution configuration.
@@ -56,6 +57,23 @@ export class CcDistributionConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_distribution_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::DistributionConfiguration",l:[
+        {Description:1,Distributions:"[@1]",Name:1,Tags:"<s>"},
+        {AmiDistributionConfiguration:"@2",ContainerDistributionConfiguration:"@4",FastLaunchConfigurations:"[@6]",LaunchTemplateConfigurations:"[@9]",LicenseConfigurationArns:"[s]",Region:1,SsmParameterConfigurations:"[@10]"},
+        {AmiTags:"<s>",Description:1,KmsKeyId:1,LaunchPermissionConfiguration:"@3",Name:1,TargetAccountIds:"[s]"},
+        {OrganizationArns:"[s]",OrganizationalUnitArns:"[s]",UserGroups:"[s]",UserIds:"[s]"},
+        {ContainerTags:"[s]",Description:1,TargetRepository:"@5"},
+        {RepositoryName:1,Service:1},
+        {AccountId:1,Enabled:"b",LaunchTemplate:"@7",MaxParallelLaunches:"n",SnapshotConfiguration:"@8"},
+        {LaunchTemplateId:1,LaunchTemplateName:1,LaunchTemplateVersion:1},
+        {TargetResourceCount:"n"},
+        {AccountId:1,LaunchTemplateId:1,SetDefaultVersion:"b"},
+        {AmiAccountId:1,DataType:1,ParameterName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDistributionConfiguration { return cfnRuntime.fromCfn(CcDistributionConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +100,19 @@ export class CcDistributionConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDistributionConfigurationProps) {
         this._description = config.description;
         this._distributions.internalValue = config.distributions;
         this._name = config.name;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

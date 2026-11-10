@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProjectProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datazone_project_profile#allow_custom_project_resource_tags CcProjectProfile#allow_custom_project_resource_tags}
@@ -72,6 +73,19 @@ export class CcProjectProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_project_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::ProjectProfile",l:[
+        {AllowCustomProjectResourceTags:"b",Description:1,DomainIdentifier:1,DomainUnitIdentifier:1,EnvironmentConfigurations:"[@1]",Name:1,ProjectResourceTags:"[@6]",ProjectResourceTagsDescription:1,Status:1,UseDefaultConfigurations:"b"},
+        {AwsAccount:"@2",AwsRegion:"@3",ConfigurationParameters:"@4",DeploymentMode:1,DeploymentOrder:"n",Description:1,EnvironmentBlueprintId:1,EnvironmentConfigurationId:1,Name:1},
+        {AwsAccountId:1},
+        {RegionName:1},
+        {ParameterOverrides:"[@5]",ResolvedParameters:"[@5]",SsmPath:1},
+        {IsEditable:"b",Name:1,Value:1},
+        {IsValueEditable:"b",Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProjectProfile { return cfnRuntime.fromCfn(CcProjectProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +112,11 @@ export class CcProjectProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProjectProfileProps) {
         this._allowCustomProjectResourceTags = config.allowCustomProjectResourceTags;
         this._description = config.description;
         this._domainIdentifier = config.domainIdentifier;
@@ -109,6 +128,9 @@ export class CcProjectProfile extends cdktn.TerraformResource {
         this._status = config.status;
         this._useDefaultConfigurations = config.useDefaultConfigurations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

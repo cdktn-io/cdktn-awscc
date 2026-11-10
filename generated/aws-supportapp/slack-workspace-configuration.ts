@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSlackWorkspaceConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The team ID in Slack, which uniquely identifies a workspace.
@@ -44,6 +45,13 @@ export class CcSlackWorkspaceConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_supportapp_slack_workspace_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SupportApp::SlackWorkspaceConfiguration",l:[
+        {TeamId:1,VersionId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSlackWorkspaceConfiguration { return cfnRuntime.fromCfn(CcSlackWorkspaceConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcSlackWorkspaceConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSlackWorkspaceConfigurationProps) {
         this._teamId = config.teamId;
         this._versionId = config.versionId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

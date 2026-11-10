@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkloadProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of Amazon Web Services account IDs associated with the workload.
@@ -116,6 +117,15 @@ export class CcWorkload extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wellarchitected_workload", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WellArchitected::Workload",l:[
+        {AccountIds:"[s]",ArchitecturalDesign:1,AwsRegions:"[s]",Description:1,DiscoveryConfig:"@1",Environment:1,Industry:1,IndustryType:1,Lenses:"[s]",NonAwsRegions:"[s]",Notes:1,ReviewOwner:1,Tags:"[@2]",WorkloadName:1},
+        {TrustedAdvisorIntegrationStatus:1,WorkloadResourceDefinition:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkload { return cfnRuntime.fromCfn(CcWorkload, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +152,11 @@ export class CcWorkload extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkloadProps) {
         this._accountIds = config.accountIds;
         this._architecturalDesign = config.architecturalDesign;
         this._awsRegions = config.awsRegions;
@@ -157,6 +172,9 @@ export class CcWorkload extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workloadName = config.workloadName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCrawlerProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of UTF-8 strings that specify the names of custom classifiers that are associated with the crawler.
@@ -116,6 +117,25 @@ export class CcCrawler extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_crawler", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Crawler",l:[
+        {Classifiers:"[s]",Configuration:1,CrawlerSecurityConfiguration:1,DatabaseName:1,Description:1,LakeFormationConfiguration:"@1",Name:1,RecrawlPolicy:"@2",Role:1,Schedule:"@3",SchemaChangePolicy:"@4",TablePrefix:1,Tags:"j",Targets:"@5"},
+        {AccountId:1,UseLakeFormationCredentials:"b"},
+        {RecrawlBehavior:1},
+        {ScheduleExpression:1},
+        {DeleteBehavior:1,UpdateBehavior:1},
+        {CatalogTargets:"[@6]",DeltaTargets:"[@7]",DynamoDBTargets:"[@8]",HudiTargets:"[@9]",IcebergTargets:"[@9]",JdbcTargets:"[@10]",MongoDBTargets:"[@11]",S3Targets:"[@12]"},
+        {ConnectionName:1,DatabaseName:1,DlqEventQueueArn:1,EventQueueArn:1,Tables:"[s]"},
+        {ConnectionName:1,CreateNativeDeltaTable:"b",DeltaTables:"[s]",WriteManifest:"b"},
+        {Path:1,ScanAll:"b",ScanRate:"n"},
+        {ConnectionName:1,Exclusions:"[s]",MaximumTraversalDepth:"n",Paths:"[s]"},
+        {ConnectionName:1,EnableAdditionalMetadata:"[s]",Exclusions:"[s]",Path:1},
+        {ConnectionName:1,Path:1},
+        {ConnectionName:1,DlqEventQueueArn:1,EventQueueArn:1,Exclusions:"[s]",Path:1,SampleSize:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCrawler { return cfnRuntime.fromCfn(CcCrawler, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +162,11 @@ export class CcCrawler extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCrawlerProps) {
         this._classifiers = config.classifiers;
         this._configuration = config.configuration;
         this._crawlerSecurityConfiguration = config.crawlerSecurityConfiguration;
@@ -157,6 +182,9 @@ export class CcCrawler extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._targets.internalValue = config.targets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAIAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_ai_agent#assistant_id CcAIAgent#assistant_id}
@@ -56,6 +57,37 @@ export class CcAIAgent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_ai_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AIAgent",l:[
+        {AssistantId:1,Configuration:"@1",Description:1,Name:1,Tags:"<s>",Type:1},
+        {AnswerRecommendationAIAgentConfiguration:"@2",CaseSummarizationAIAgentConfiguration:"@9",EmailGenerativeAnswerAIAgentConfiguration:"@10",EmailOverviewAIAgentConfiguration:"@11",EmailResponseAIAgentConfiguration:"@12",ManualSearchAIAgentConfiguration:"@13",NoteTakingAIAgentConfiguration:"@14",OrchestrationAIAgentConfiguration:"@15",SelfServiceAIAgentConfiguration:"@24"},
+        {AnswerGenerationAIGuardrailId:1,AnswerGenerationAIPromptId:1,AssociationConfigurations:"[@3]",IntentLabelingGenerationAIPromptId:1,Locale:1,QueryReformulationAIPromptId:1},
+        {AssociationConfigurationData:"@4",AssociationId:1,AssociationType:1},
+        {KnowledgeBaseAssociationConfigurationData:"@5"},
+        {ContentTagFilter:"@6",MaxResults:"n",OverrideKnowledgeBaseSearchType:1},
+        {AndConditions:"[@7]",OrConditions:"[@8]",TagCondition:"@7"},
+        {Key:1,Value:1},
+        {AndConditions:"[@7]",TagCondition:"@7"},
+        {CaseSummarizationAIGuardrailId:1,CaseSummarizationAIPromptId:1,Locale:1},
+        {AssociationConfigurations:"[@3]",EmailGenerativeAnswerAIPromptId:1,EmailQueryReformulationAIPromptId:1,Locale:1},
+        {EmailOverviewAIPromptId:1,Locale:1},
+        {AssociationConfigurations:"[@3]",EmailQueryReformulationAIPromptId:1,EmailResponseAIPromptId:1,Locale:1},
+        {AnswerGenerationAIGuardrailId:1,AnswerGenerationAIPromptId:1,AssociationConfigurations:"[@3]",Locale:1},
+        {Locale:1,NoteTakingAIGuardrailId:1,NoteTakingAIPromptId:1},
+        {ConnectInstanceArn:1,Locale:1,OrchestrationAIGuardrailId:1,OrchestrationAIPromptId:1,ToolConfigurations:"[@16]"},
+        {Annotations:"j",Description:1,InputSchema:"j",Instruction:"@17",OutputFilters:"[@18]",OutputSchema:"j",OverrideInputValues:"[@20]",Title:1,ToolId:1,ToolName:1,ToolType:1,UserInteractionConfiguration:"@23"},
+        {Examples:"[s]",Instruction:1},
+        {JsonPath:1,OutputConfiguration:"@19"},
+        {OutputVariableNameOverride:1,SessionDataNamespace:1},
+        {JsonPath:1,Value:"@21"},
+        {Constant:"@22"},
+        {Type:1,Value:1},
+        {IsUserConfirmationRequired:"b"},
+        {AssociationConfigurations:"[@3]",SelfServiceAIGuardrailId:1,SelfServiceAnswerGenerationAIPromptId:1,SelfServicePreProcessingAIPromptId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAIAgent { return cfnRuntime.fromCfn(CcAIAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +114,11 @@ export class CcAIAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAIAgentProps) {
         this._assistantId = config.assistantId;
         this._configuration.internalValue = config.configuration;
         this._description = config.description;
@@ -89,6 +126,9 @@ export class CcAIAgent extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResolverRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The name server domain for queries to be delegated to if a query matches the delegation record.
@@ -74,6 +75,15 @@ export class CcResolverRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_resolver_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::ResolverRule",l:[
+        {DelegationRecord:1,DomainName:1,Name:1,ResolverEndpointId:1,RuleType:1,Tags:"[@1]",TargetIps:"[@2]"},
+        {Key:1,Value:1},
+        {Ip:1,Ipv6:["s","ipv_6"],Port:1,Protocol:1,ServerNameIndication:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResolverRule { return cfnRuntime.fromCfn(CcResolverRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcResolverRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResolverRuleProps) {
         this._delegationRecord = config.delegationRecord;
         this._domainName = config.domainName;
         this._name = config.name;
@@ -108,6 +123,9 @@ export class CcResolverRule extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetIps.internalValue = config.targetIps;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

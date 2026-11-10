@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityProviderConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the identity provider configuration.
@@ -62,6 +63,15 @@ export class CcIdentityProviderConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_identity_provider_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::IdentityProviderConfig",l:[
+        {ClusterName:1,IdentityProviderConfigName:1,Oidc:"@1",Tags:"(@2)",Type:1},
+        {ClientId:1,GroupsClaim:1,GroupsPrefix:1,IssuerUrl:1,RequiredClaims:"(@2)",UsernameClaim:1,UsernamePrefix:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityProviderConfig { return cfnRuntime.fromCfn(CcIdentityProviderConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcIdentityProviderConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityProviderConfigProps) {
         this._clusterName = config.clusterName;
         this._identityProviderConfigName = config.identityProviderConfigName;
         this._oidc.internalValue = config.oidc;
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

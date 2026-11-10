@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterCapacityProviderAssociationsProps extends cdktn.TerraformMetaArguments {
     /**
     * List of capacity providers to associate with the cluster
@@ -50,6 +51,14 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_cluster_capacity_provider_associations", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::ClusterCapacityProviderAssociations",l:[
+        {CapacityProviders:"[s]",Cluster:1,DefaultCapacityProviderStrategy:"[@1]"},
+        {Base:"n",CapacityProvider:1,Weight:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClusterCapacityProviderAssociations { return cfnRuntime.fromCfn(CcClusterCapacityProviderAssociations, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcClusterCapacityProviderAssociations extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterCapacityProviderAssociationsProps) {
         this._capacityProviders = config.capacityProviders;
         this._cluster = config.cluster;
         this._defaultCapacityProviderStrategy.internalValue = config.defaultCapacityProviderStrategy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

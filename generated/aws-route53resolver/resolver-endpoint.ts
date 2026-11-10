@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResolverEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether the Resolver endpoint allows inbound or outbound DNS queries:
@@ -113,6 +114,15 @@ export class CcResolverEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_resolver_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::ResolverEndpoint",l:[
+        {Direction:1,Dns64Enabled:["b","dns_64_enabled"],IpAddresses:"[@1]",Ipv6InternetAccessEnabled:["b","ipv_6_internet_access_enabled"],Name:1,OutpostArn:1,PreferredInstanceType:1,Protocols:"[s]",ResolverEndpointType:1,RniEnhancedMetricsEnabled:"b",SecurityGroupIds:"[s]",Tags:"[@2]",TargetNameServerMetricsEnabled:"b"},
+        {Ip:1,Ipv6:["s","ipv_6"],SubnetId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResolverEndpoint { return cfnRuntime.fromCfn(CcResolverEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -139,6 +149,11 @@ export class CcResolverEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResolverEndpointProps) {
         this._direction = config.direction;
         this._dns64Enabled = config.dns64Enabled;
         this._ipAddresses.internalValue = config.ipAddresses;
@@ -153,6 +168,9 @@ export class CcResolverEndpoint extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetNameServerMetricsEnabled = config.targetNameServerMetricsEnabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

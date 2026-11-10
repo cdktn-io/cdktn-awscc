@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * A flag that enables encryption at rest when set to true.AtRestEncryptionEnabled after the replication group is created. To enable encryption at rest on a replication group you must set AtRestEncryptionEnabled to true when you create the replication group.
@@ -274,6 +275,19 @@ export class CcReplicationGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_replication_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::ReplicationGroup",l:[
+        {AtRestEncryptionEnabled:"b",AuthToken:1,AutoMinorVersionUpgrade:"b",AutomaticFailoverEnabled:"b",CacheNodeType:1,CacheParameterGroupName:1,CacheSecurityGroupNames:"[s]",CacheSubnetGroupName:1,ClusterMode:1,DataTieringEnabled:"b",Durability:1,Engine:1,EngineVersion:1,GlobalReplicationGroupId:1,IpDiscovery:1,KmsKeyId:1,LogDeliveryConfigurations:"[@1]",MultiAZEnabled:"b",NetworkType:1,NodeGroupConfiguration:"[@5]",NotificationTopicArn:1,NumCacheClusters:"n",NumNodeGroups:"n",Port:"n",PreferredCacheClusterAZs:"[s]",PreferredMaintenanceWindow:1,PrimaryClusterId:1,ReplicasPerNodeGroup:"n",ReplicationGroupDescription:1,ReplicationGroupId:1,SecurityGroupIds:"[s]",SnapshotArns:"[s]",SnapshotName:1,SnapshotRetentionLimit:"n",SnapshotWindow:1,SnapshottingClusterId:1,Tags:"[@6]",TransitEncryptionEnabled:"b",TransitEncryptionMode:1,UserGroupIds:"[s]"},
+        {DestinationDetails:"@2",DestinationType:1,LogFormat:1,LogType:1},
+        {CloudWatchLogsDetails:["@3","cloudwatch_logs_details"],KinesisFirehoseDetails:"@4"},
+        {LogGroup:1},
+        {DeliveryStream:1},
+        {NodeGroupId:1,PrimaryAvailabilityZone:1,ReplicaAvailabilityZones:"[s]",ReplicaCount:"n",Slots:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationGroup { return cfnRuntime.fromCfn(CcReplicationGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -300,6 +314,11 @@ export class CcReplicationGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationGroupProps) {
         this._atRestEncryptionEnabled = config.atRestEncryptionEnabled;
         this._authToken = config.authToken;
         this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
@@ -341,6 +360,9 @@ export class CcReplicationGroup extends cdktn.TerraformResource {
         this._transitEncryptionMode = config.transitEncryptionMode;
         this._userGroupIds = config.userGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

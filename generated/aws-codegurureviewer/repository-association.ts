@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRepositoryAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the S3 bucket associated with an associated S3 repository. It must start with `codeguru-reviewer-`.
@@ -68,6 +69,14 @@ export class CcRepositoryAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codegurureviewer_repository_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeGuruReviewer::RepositoryAssociation",l:[
+        {BucketName:1,ConnectionArn:1,Name:1,Owner:1,Tags:"[@1]",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRepositoryAssociation { return cfnRuntime.fromCfn(CcRepositoryAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcRepositoryAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRepositoryAssociationProps) {
         this._bucketName = config.bucketName;
         this._connectionArn = config.connectionArn;
         this._name = config.name;
@@ -101,6 +115,9 @@ export class CcRepositoryAssociation extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

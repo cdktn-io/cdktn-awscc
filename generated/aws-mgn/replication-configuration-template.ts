@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationConfigurationTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to associate the default Application Migration Service Security Group with the Replication Configuration Template.
@@ -128,6 +129,13 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mgn_replication_configuration_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationConfigurationTemplate { return cfnRuntime.fromCfn(CcReplicationConfigurationTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +162,11 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationConfigurationTemplateProps) {
         this._associateDefaultSecurityGroup = config.associateDefaultSecurityGroup;
         this._bandwidthThrottling = config.bandwidthThrottling;
         this._createPublicIp = config.createPublicIp;
@@ -171,6 +184,9 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
         this._useDedicatedReplicationServer = config.useDedicatedReplicationServer;
         this._useFipsEndpoint = config.useFipsEndpoint;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

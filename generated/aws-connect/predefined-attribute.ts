@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPredefinedAttributeProps extends cdktn.TerraformMetaArguments {
     /**
     * Custom metadata associated to a Predefined attribute that controls how the attribute behaves when used by upstream services.
@@ -62,6 +63,15 @@ export class CcPredefinedAttribute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_predefined_attribute", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::PredefinedAttribute",l:[
+        {AttributeConfiguration:"@1",InstanceArn:1,Name:1,Purposes:"[s]",Values:"@2"},
+        {EnableValueValidationOnAssociation:"b",IsReadOnly:"b"},
+        {StringList:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPredefinedAttribute { return cfnRuntime.fromCfn(CcPredefinedAttribute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcPredefinedAttribute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPredefinedAttributeProps) {
         this._attributeConfiguration.internalValue = config.attributeConfiguration;
         this._instanceArn = config.instanceArn;
         this._name = config.name;
         this._purposes = config.purposes;
         this._values.internalValue = config.values;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

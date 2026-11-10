@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcS3AccessPointAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the S3 access point attachment; also used for the name of the S3 access point.
@@ -62,6 +63,22 @@ export class CcS3AccessPointAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fsx_s3_access_point_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FSx::S3AccessPointAttachment",l:[
+        {Name:1,OntapConfiguration:"@1",OpenZFSConfiguration:"@4",S3AccessPoint:"@8",Type:1},
+        {FileSystemIdentity:"@2",VolumeId:1},
+        {Type:1,UnixUser:"@3",WindowsUser:"@3"},
+        {Name:1},
+        {FileSystemIdentity:"@5",VolumeId:1},
+        {PosixUser:"@6",Type:1},
+        {Gid:"n",SecondaryGids:"[@7]",Uid:"n"},
+        {Gid:"n"},
+        {Alias:0,Policy:"j",ResourceARN:0,VpcConfiguration:"@9"},
+        {VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcS3AccessPointAttachment { return cfnRuntime.fromCfn(CcS3AccessPointAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +105,20 @@ export class CcS3AccessPointAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcS3AccessPointAttachmentProps) {
         this._name = config.name;
         this._ontapConfiguration.internalValue = config.ontapConfiguration;
         this._openZfsConfiguration.internalValue = config.openZfsConfiguration;
         this._s3AccessPoint.internalValue = config.s3AccessPoint;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

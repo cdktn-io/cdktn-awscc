@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * This property is reserved for internal use. If you use it, the stack fails with this error: Bad property set: [Testing this property] (Service: AmazonEC2; Status Code: 400; Error Code: InvalidParameterCombination; Request ID: 0XXXXXX-49c7-4b40-8bcc-76885dcXXXXX).
@@ -280,6 +281,34 @@ export class CcInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Instance",l:[
+        {AdditionalInfo:1,Affinity:1,AvailabilityZone:1,BlockDeviceMappings:"[@1]",CpuOptions:"@3",CreditSpecification:"@4",DisableApiTermination:"b",EbsOptimized:"b",ElasticGpuSpecifications:"[@5]",ElasticInferenceAccelerators:"[@6]",EnclaveOptions:"@7",HibernationOptions:"@8",HostId:1,HostResourceGroupArn:1,IamInstanceProfile:1,ImageId:1,InstanceInitiatedShutdownBehavior:1,InstanceType:1,Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@9]","ipv_6_addresses"],KernelId:1,KeyName:1,LaunchTemplate:"@10",LicenseSpecifications:"[@11]",MetadataOptions:"@12",Monitoring:"b",NetworkInterfaces:"[@13]",PlacementGroupName:1,PrivateDnsNameOptions:"@17",PrivateIpAddress:1,PropagateTagsToVolumeOnCreation:"b",RamdiskId:1,SecurityGroupIds:"[s]",SecurityGroups:"[s]",SourceDestCheck:"b",SsmAssociations:"[@18]",SubnetId:1,Tags:"[@20]",Tenancy:1,UserData:1,Volumes:"[@21]"},
+        {DeviceName:1,Ebs:"@2",NoDevice:"j",VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,VolumeSize:"n",VolumeType:1},
+        {CoreCount:"n",ThreadsPerCore:"n"},
+        {CPUCredits:1},
+        {Type:1},
+        {Count:"n",Type:1},
+        {Enabled:"b"},
+        {Configured:"b"},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {LaunchTemplateId:1,LaunchTemplateName:1,Version:1},
+        {LicenseConfigurationArn:1},
+        {HttpEndpoint:1,HttpProtocolIpv6:["s","http_protocol_ipv_6"],HttpPutResponseHopLimit:"n",HttpTokens:1,InstanceMetadataTags:1},
+        {AssociateCarrierIpAddress:"b",AssociatePublicIpAddress:"b",DeleteOnTermination:"b",Description:1,DeviceIndex:1,EnaSrdSpecification:"@14",GroupSet:"[s]",Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["[@9]","ipv_6_addresses"],NetworkInterfaceId:1,PrivateIpAddress:1,PrivateIpAddresses:"[@16]",SecondaryPrivateIpAddressCount:"n",SubnetId:1},
+        {EnaSrdEnabled:"b",EnaSrdUdpSpecification:"@15"},
+        {EnaSrdUdpEnabled:"b"},
+        {Primary:"b",PrivateIpAddress:1},
+        {EnableResourceNameDnsAAAARecord:"b",EnableResourceNameDnsARecord:"b",HostnameType:1},
+        {AssociationParameters:"[@19]",DocumentName:1},
+        {Key:1,Value:"[s]"},
+        {Key:1,Value:1},
+        {Device:1,VolumeId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstance { return cfnRuntime.fromCfn(CcInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -306,6 +335,11 @@ export class CcInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceProps = {}) {
         this._additionalInfo = config.additionalInfo;
         this._affinity = config.affinity;
         this._availabilityZone = config.availabilityZone;
@@ -348,6 +382,9 @@ export class CcInstance extends cdktn.TerraformResource {
         this._userData = config.userData;
         this._volumes.internalValue = config.volumes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

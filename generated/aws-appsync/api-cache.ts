@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiCacheProps extends cdktn.TerraformMetaArguments {
     /**
     * Caching behavior, such as FULL_REQUEST_CACHING, PER_RESOLVER_CACHING, or OPERATION_LEVEL_CACHING
@@ -74,6 +75,13 @@ export class CcApiCache extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_api_cache", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::ApiCache",l:[
+        {ApiCachingBehavior:1,ApiId:1,AtRestEncryptionEnabled:"b",HealthMetricsConfig:1,TransitEncryptionEnabled:"b",Ttl:"n",Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiCache { return cfnRuntime.fromCfn(CcApiCache, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +108,11 @@ export class CcApiCache extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiCacheProps) {
         this._apiCachingBehavior = config.apiCachingBehavior;
         this._apiId = config.apiId;
         this._atRestEncryptionEnabled = config.atRestEncryptionEnabled;
@@ -108,6 +121,9 @@ export class CcApiCache extends cdktn.TerraformResource {
         this._ttl = config.ttl;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

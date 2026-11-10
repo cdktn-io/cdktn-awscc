@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAutomatedReasoningPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_automated_reasoning_policy#description CcAutomatedReasoningPolicy#description}
@@ -60,6 +61,19 @@ export class CcAutomatedReasoningPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_automated_reasoning_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::AutomatedReasoningPolicy",l:[
+        {Description:1,ForceDelete:"b",KmsKeyId:1,Name:1,PolicyDefinition:"@1",Tags:"[@6]"},
+        {Rules:"[@2]",Types:"[@3]",Variables:"[@5]",Version:1},
+        {AlternateExpression:1,Expression:1,Id:1},
+        {Description:1,Name:1,Values:"[@4]"},
+        {Description:1,Value:1},
+        {Description:1,Name:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAutomatedReasoningPolicy { return cfnRuntime.fromCfn(CcAutomatedReasoningPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +100,11 @@ export class CcAutomatedReasoningPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAutomatedReasoningPolicyProps) {
         this._description = config.description;
         this._forceDelete = config.forceDelete;
         this._kmsKeyId = config.kmsKeyId;
@@ -93,6 +112,9 @@ export class CcAutomatedReasoningPolicy extends cdktn.TerraformResource {
         this._policyDefinition.internalValue = config.policyDefinition;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

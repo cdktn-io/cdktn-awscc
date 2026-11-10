@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeviceFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Description for the edge device fleet
@@ -62,6 +63,15 @@ export class CcDeviceFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_device_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::DeviceFleet",l:[
+        {Description:1,DeviceFleetName:1,OutputConfig:"@1",RoleArn:1,Tags:"[@2]"},
+        {KmsKeyId:1,S3OutputLocation:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeviceFleet { return cfnRuntime.fromCfn(CcDeviceFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcDeviceFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeviceFleetProps) {
         this._description = config.description;
         this._deviceFleetName = config.deviceFleetName;
         this._outputConfig.internalValue = config.outputConfig;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

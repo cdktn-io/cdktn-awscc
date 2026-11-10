@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReceiptFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * A structure that describes the IP address filter to create, which consists of a name, an IP address range, and whether to allow or block mail from it.
@@ -38,6 +39,15 @@ export class CcReceiptFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_receipt_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::ReceiptFilter",l:[
+        {Filter:"@1"},
+        {IpFilter:"@2",Name:1},
+        {Cidr:1,Policy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReceiptFilter { return cfnRuntime.fromCfn(CcReceiptFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +74,16 @@ export class CcReceiptFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReceiptFilterProps) {
         this._filter.internalValue = config.filter;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

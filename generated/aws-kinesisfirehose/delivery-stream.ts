@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliveryStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kinesisfirehose_delivery_stream#amazon_open_search_serverless_destination_configuration CcDeliveryStream#amazon_open_search_serverless_destination_configuration}
@@ -104,6 +105,65 @@ export class CcDeliveryStream extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesisfirehose_delivery_stream", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KinesisFirehose::DeliveryStream",l:[
+        {AmazonOpenSearchServerlessDestinationConfiguration:"@1",AmazonopensearchserviceDestinationConfiguration:"@12",DatabaseSourceConfiguration:"@14",DeliveryStreamEncryptionConfigurationInput:"@19",DeliveryStreamName:1,DeliveryStreamType:1,DirectPutSourceConfiguration:"@20",ElasticsearchDestinationConfiguration:"@12",ExtendedS3DestinationConfiguration:"@21",HttpEndpointDestinationConfiguration:"@33",IcebergDestinationConfiguration:"@37",KinesisStreamSourceConfiguration:"@43",MSKSourceConfiguration:"@44",RedshiftDestinationConfiguration:"@46",S3DestinationConfiguration:"@8",SnowflakeDestinationConfiguration:"@48",SplunkDestinationConfiguration:"@51",Tags:"[@52]"},
+        {BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],CollectionEndpoint:1,IndexName:1,ProcessingConfiguration:"@4",RetryOptions:"@7",RoleARN:1,S3BackupMode:1,S3Configuration:"@8",VpcConfiguration:"@11"},
+        {IntervalInSeconds:"n",SizeInMBs:"n"},
+        {Enabled:"b",LogGroupName:1,LogStreamName:1},
+        {Enabled:"b",Processors:"[@5]"},
+        {Parameters:"[@6]",Type:1},
+        {ParameterName:1,ParameterValue:1},
+        {DurationInSeconds:"n"},
+        {BucketARN:1,BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],CompressionFormat:1,EncryptionConfiguration:"@9",ErrorOutputPrefix:1,Prefix:1,RoleARN:1},
+        {KMSEncryptionConfig:"@10",NoEncryptionConfig:1},
+        {AWSKMSKeyARN:1},
+        {RoleARN:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],ClusterEndpoint:1,DocumentIdOptions:"@13",DomainARN:1,IndexName:1,IndexRotationPeriod:1,ProcessingConfiguration:"@4",RetryOptions:"@7",RoleARN:1,S3BackupMode:1,S3Configuration:"@8",TypeName:1,VpcConfiguration:"@11"},
+        {DefaultDocumentIdFormat:1},
+        {Columns:"@15",DatabaseSourceAuthenticationConfiguration:"@16",DatabaseSourceVPCConfiguration:"@18",Databases:"@15",Digest:1,Endpoint:1,Port:"n",PublicCertificate:1,SSLMode:1,SnapshotWatermarkTable:1,SurrogateKeys:"[s]",Tables:"@15",Type:1},
+        {Exclude:"[s]",Include:"[s]"},
+        {SecretsManagerConfiguration:"@17"},
+        {Enabled:"b",RoleARN:1,SecretARN:1},
+        {VpcEndpointServiceName:1},
+        {KeyARN:1,KeyType:1},
+        {ThroughputHintInMBs:"n"},
+        {BucketARN:1,BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],CompressionFormat:1,CustomTimeZone:1,DataFormatConversionConfiguration:"@22",DynamicPartitioningConfiguration:"@32",EncryptionConfiguration:"@9",ErrorOutputPrefix:1,FileExtension:1,Prefix:1,ProcessingConfiguration:"@4",RoleARN:1,S3BackupConfiguration:"@8",S3BackupMode:1},
+        {Enabled:"b",InputFormatConfiguration:"@23",OutputFormatConfiguration:"@27",SchemaConfiguration:"@31"},
+        {Deserializer:"@24"},
+        {HiveJsonSerDe:"@25",OpenXJsonSerDe:"@26"},
+        {TimestampFormats:"[s]"},
+        {CaseInsensitive:"b",ColumnToJsonKeyMappings:"<s>",ConvertDotsInJsonKeysToUnderscores:"b"},
+        {Serializer:"@28"},
+        {OrcSerDe:"@29",ParquetSerDe:"@30"},
+        {BlockSizeBytes:"n",BloomFilterColumns:"[s]",BloomFilterFalsePositiveProbability:"n",Compression:1,DictionaryKeyThreshold:"n",EnablePadding:"b",FormatVersion:1,PaddingTolerance:"n",RowIndexStride:"n",StripeSizeBytes:"n"},
+        {BlockSizeBytes:"n",Compression:1,EnableDictionaryCompression:"b",MaxPaddingBytes:"n",PageSizeBytes:"n",WriterVersion:1},
+        {CatalogId:1,DatabaseName:1,Region:1,RoleARN:1,TableName:1,VersionId:1},
+        {Enabled:"b",RetryOptions:"@7"},
+        {BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],EndpointConfiguration:"@34",ProcessingConfiguration:"@4",RequestConfiguration:"@35",RetryOptions:"@7",RoleARN:1,S3BackupMode:1,S3Configuration:"@8",SecretsManagerConfiguration:"@17"},
+        {AccessKey:1,Name:1,Url:1},
+        {CommonAttributes:"[@36]",ContentEncoding:1},
+        {AttributeName:1,AttributeValue:1},
+        {AppendOnly:"b",BufferingHints:"@2",CatalogConfiguration:"@38",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],DestinationTableConfigurationList:"[@39]",ProcessingConfiguration:"@4",RetryOptions:"@7",RoleARN:1,S3Configuration:"@8",SchemaEvolutionConfiguration:"@42",TableCreationConfiguration:"@42",s3BackupMode:["s","s_3_backup_mode"]},
+        {CatalogArn:1,WarehouseLocation:1},
+        {DestinationDatabaseName:1,DestinationTableName:1,PartitionSpec:"@40",S3ErrorOutputPrefix:1,UniqueKeys:"[s]"},
+        {Identity:"[@41]"},
+        {SourceName:1},
+        {Enabled:"b"},
+        {KinesisStreamARN:1,RoleARN:1},
+        {AuthenticationConfiguration:"@45",MSKClusterARN:1,ReadFromTimestamp:1,TopicName:1},
+        {Connectivity:1,RoleARN:1},
+        {CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],ClusterJDBCURL:1,CopyCommand:"@47",Password:1,ProcessingConfiguration:"@4",RetryOptions:"@7",RoleARN:1,S3BackupConfiguration:"@8",S3BackupMode:1,S3Configuration:"@8",SecretsManagerConfiguration:"@17",Username:1},
+        {CopyOptions:1,DataTableColumns:1,DataTableName:1},
+        {AccountUrl:1,BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],ContentColumnName:1,DataLoadingOption:1,Database:1,KeyPassphrase:1,MetaDataColumnName:1,PrivateKey:1,ProcessingConfiguration:"@4",RetryOptions:"@7",RoleARN:1,S3BackupMode:1,S3Configuration:"@8",Schema:1,SecretsManagerConfiguration:"@17",SnowflakeRoleConfiguration:"@49",SnowflakeVpcConfiguration:"@50",Table:1,User:1},
+        {Enabled:"b",SnowflakeRole:1},
+        {PrivateLinkVpceId:1},
+        {BufferingHints:"@2",CloudWatchLoggingOptions:["@3","cloudwatch_logging_options"],HECAcknowledgmentTimeoutInSeconds:"n",HECEndpoint:1,HECEndpointType:1,HECToken:1,ProcessingConfiguration:"@4",RetryOptions:"@7",S3BackupMode:1,S3Configuration:"@8",SecretsManagerConfiguration:"@17"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeliveryStream { return cfnRuntime.fromCfn(CcDeliveryStream, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +190,11 @@ export class CcDeliveryStream extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeliveryStreamProps = {}) {
         this._amazonOpenSearchServerlessDestinationConfiguration.internalValue = config.amazonOpenSearchServerlessDestinationConfiguration;
         this._amazonopensearchserviceDestinationConfiguration.internalValue = config.amazonopensearchserviceDestinationConfiguration;
         this._databaseSourceConfiguration.internalValue = config.databaseSourceConfiguration;
@@ -149,6 +214,9 @@ export class CcDeliveryStream extends cdktn.TerraformResource {
         this._splunkDestinationConfiguration.internalValue = config.splunkDestinationConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The tags (keys and values) associated with the email template.
@@ -44,6 +45,15 @@ export class CcTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::Template",l:[
+        {Tags:"[@1]",Template:"@2"},
+        {Key:1,Value:1},
+        {HtmlPart:1,SubjectPart:1,TemplateName:1,TextPart:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplate { return cfnRuntime.fromCfn(CcTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +80,17 @@ export class CcTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateProps = {}) {
         this._tags.internalValue = config.tags;
         this._template.internalValue = config.template;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

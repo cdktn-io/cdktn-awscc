@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRotationProps extends cdktn.TerraformMetaArguments {
     /**
     * Members of the rotation
@@ -66,6 +67,19 @@ export class CcRotation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmcontacts_rotation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMContacts::Rotation",l:[
+        {ContactIds:"[s]",Name:1,Recurrence:"@1",StartTime:1,Tags:"[@6]",TimeZoneId:1},
+        {DailySettings:"[s]",MonthlySettings:"[@2]",NumberOfOnCalls:"n",RecurrenceMultiplier:"n",ShiftCoverages:"[@3]",WeeklySettings:"[@5]"},
+        {DayOfMonth:"n",HandOffTime:1},
+        {CoverageTimes:"[@4]",DayOfWeek:1},
+        {EndTime:1,StartTime:1},
+        {DayOfWeek:1,HandOffTime:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRotation { return cfnRuntime.fromCfn(CcRotation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +106,11 @@ export class CcRotation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRotationProps) {
         this._contactIds = config.contactIds;
         this._name = config.name;
         this._recurrence.internalValue = config.recurrence;
@@ -99,6 +118,9 @@ export class CcRotation extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeZoneId = config.timeZoneId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

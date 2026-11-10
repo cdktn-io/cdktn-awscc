@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMultiRegionAccessPointProps extends cdktn.TerraformMetaArguments {
     /**
     * The name you want to assign to this Multi Region Access Point.
@@ -50,6 +51,15 @@ export class CcMultiRegionAccessPoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_multi_region_access_point", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::MultiRegionAccessPoint",l:[
+        {Name:1,PublicAccessBlockConfiguration:"@1",Regions:"[@2]"},
+        {BlockPublicAcls:"b",BlockPublicPolicy:"b",IgnorePublicAcls:"b",RestrictPublicBuckets:"b"},
+        {Bucket:1,BucketAccountId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMultiRegionAccessPoint { return cfnRuntime.fromCfn(CcMultiRegionAccessPoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcMultiRegionAccessPoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMultiRegionAccessPointProps) {
         this._name = config.name;
         this._publicAccessBlockConfiguration.internalValue = config.publicAccessBlockConfiguration;
         this._regions.internalValue = config.regions;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

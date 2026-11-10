@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDetectorModelProps extends cdktn.TerraformMetaArguments {
     /**
     * Information that defines how a detector operates.
@@ -76,6 +77,37 @@ export class CcDetectorModel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotevents_detector_model", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTEvents::DetectorModel",l:[
+        {DetectorModelDefinition:"@1",DetectorModelDescription:1,DetectorModelName:1,EvaluationMethod:1,Key:1,RoleArn:1,Tags:"[@24]"},
+        {InitialStateName:1,States:"[@2]"},
+        {OnEnter:"@3",OnExit:"@3",OnInput:"@22",StateName:1},
+        {Events:"[@4]"},
+        {Actions:"[@5]",Condition:1,EventName:1},
+        {ClearTimer:"@6",DynamoDB:"@7",DynamoDBv2:["@9","dynamo_d_bv_2"],Firehose:"@10",IotEvents:"@11",IotSiteWise:"@12",IotTopicPublish:"@16",Lambda:"@17",ResetTimer:"@6",SetTimer:"@18",SetVariable:"@19",Sns:"@20",Sqs:"@21"},
+        {TimerName:1},
+        {HashKeyField:1,HashKeyType:1,HashKeyValue:1,Operation:1,Payload:"@8",PayloadField:1,RangeKeyField:1,RangeKeyType:1,RangeKeyValue:1,TableName:1},
+        {ContentExpression:1,Type:1},
+        {Payload:"@8",TableName:1},
+        {DeliveryStreamName:1,Payload:"@8",Separator:1},
+        {InputName:1,Payload:"@8"},
+        {AssetId:1,EntryId:1,PropertyAlias:1,PropertyId:1,PropertyValue:"@13"},
+        {Quality:1,Timestamp:"@14",Value:"@15"},
+        {OffsetInNanos:1,TimeInSeconds:1},
+        {BooleanValue:1,DoubleValue:1,IntegerValue:1,StringValue:1},
+        {MqttTopic:1,Payload:"@8"},
+        {FunctionArn:1,Payload:"@8"},
+        {DurationExpression:1,Seconds:"n",TimerName:1},
+        {Value:1,VariableName:1},
+        {Payload:"@8",TargetArn:1},
+        {Payload:"@8",QueueUrl:1,UseBase64:["b","use_base_64"]},
+        {Events:"[@4]",TransitionEvents:"[@23]"},
+        {Actions:"[@5]",Condition:1,EventName:1,NextState:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDetectorModel { return cfnRuntime.fromCfn(CcDetectorModel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +134,11 @@ export class CcDetectorModel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDetectorModelProps) {
         this._detectorModelDefinition.internalValue = config.detectorModelDefinition;
         this._detectorModelDescription = config.detectorModelDescription;
         this._detectorModelName = config.detectorModelName;
@@ -110,6 +147,9 @@ export class CcDetectorModel extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

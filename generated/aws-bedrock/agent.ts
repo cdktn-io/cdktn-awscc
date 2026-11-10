@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * List of ActionGroups
@@ -152,6 +153,31 @@ export class CcAgent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::Agent",l:[
+        {ActionGroups:"[@1]",AgentCollaboration:1,AgentCollaborators:"[@8]",AgentName:1,AgentResourceRoleArn:1,AutoPrepare:"b",CustomOrchestration:"@10",CustomerEncryptionKeyArn:1,Description:1,FoundationModel:1,GuardrailConfiguration:"@12",IdleSessionTTLInSeconds:"n",Instruction:1,KnowledgeBases:"[@13]",MemoryConfiguration:"@14",OrchestrationType:1,PromptOverrideConfiguration:"@16",SkipResourceInUseCheckOnDelete:"b",Tags:"<s>",TestAliasTags:"<s>"},
+        {ActionGroupExecutor:"@2",ActionGroupName:1,ActionGroupState:1,ApiSchema:"@3",Description:1,FunctionSchema:"@5",ParentActionGroupSignature:1,SkipResourceInUseCheckOnDelete:"b"},
+        {CustomControl:1,Lambda:1},
+        {Payload:1,S3:"@4"},
+        {S3BucketName:1,S3ObjectKey:1},
+        {Functions:"[@6]"},
+        {Description:1,Name:1,Parameters:"<@7>",RequireConfirmation:1},
+        {Description:1,Required:"b",Type:1},
+        {AgentDescriptor:"@9",CollaborationInstruction:1,CollaboratorName:1,RelayConversationHistory:1},
+        {AliasArn:1},
+        {Executor:"@11"},
+        {Lambda:1},
+        {GuardrailIdentifier:1,GuardrailVersion:1},
+        {Description:1,KnowledgeBaseId:1,KnowledgeBaseState:1},
+        {EnabledMemoryTypes:"[s]",SessionSummaryConfiguration:"@15",StorageDays:"n"},
+        {MaxRecentSessions:"n"},
+        {OverrideLambda:1,PromptConfigurations:"[@17]"},
+        {AdditionalModelRequestFields:"j",BasePromptTemplate:1,FoundationModel:1,InferenceConfiguration:"@18",ParserMode:1,PromptCreationMode:1,PromptState:1,PromptType:1},
+        {MaximumLength:"n",StopSequences:"[s]",Temperature:"n",TopK:"n",TopP:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgent { return cfnRuntime.fromCfn(CcAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -178,6 +204,11 @@ export class CcAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAgentProps) {
         this._actionGroups.internalValue = config.actionGroups;
         this._agentCollaboration = config.agentCollaboration;
         this._agentCollaborators.internalValue = config.agentCollaborators;
@@ -199,6 +230,9 @@ export class CcAgent extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._testAliasTags = config.testAliasTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

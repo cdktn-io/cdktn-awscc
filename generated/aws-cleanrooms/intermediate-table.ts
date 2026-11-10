@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntermediateTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_intermediate_table#analysis_rules CcIntermediateTable#analysis_rules}
@@ -60,6 +61,25 @@ export class CcIntermediateTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_intermediate_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::IntermediateTable",l:[
+        {AnalysisRules:"[@1]",Description:1,KmsKeyArn:1,MembershipIdentifier:1,Name:1,PopulationAnalysisConfiguration:"@10",Tags:"(@12)"},
+        {Policy:"@2",Type:1},
+        {V1:"@3"},
+        {Custom:"@4"},
+        {AdditionalAnalyses:1,AggregationThresholds:"[@5]",AllowedAnalyses:"[s]",AllowedAnalysisProviders:"[s]",AllowedResultReceivers:"[s]",ComparisonControls:"@7",DifferentialPrivacy:"@8",DisallowedOutputColumns:"[s]"},
+        {AllowedAggregateExpressionType:1,IdentityColumns:"[s]",MinimumIdentityCount:"n",OutputColumnThresholds:"[@6]",Type:1},
+        {MinimumIdentityCount:"n",OutputColumnName:1},
+        {AllowedColumnComparisonColumns:"[s]",AllowedLiteralComparisonColumns:"[s]"},
+        {Columns:"[@9]"},
+        {Name:1},
+        {SqlParameters:"@11"},
+        {AnalysisTemplateArn:1,QueryString:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntermediateTable { return cfnRuntime.fromCfn(CcIntermediateTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +106,11 @@ export class CcIntermediateTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntermediateTableProps) {
         this._analysisRules.internalValue = config.analysisRules;
         this._description = config.description;
         this._kmsKeyArn = config.kmsKeyArn;
@@ -94,6 +119,9 @@ export class CcIntermediateTable extends cdktn.TerraformResource {
         this._populationAnalysisConfiguration.internalValue = config.populationAnalysisConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

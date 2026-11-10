@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNodeProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Cluster that the Node belongs to.
@@ -68,6 +69,16 @@ export class CcNode extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_node", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::Node",l:[
+        {ClusterId:1,Name:1,NodeInterfaceMappings:"[@1]",Role:1,SdiSourceMappings:"[@2]",Tags:"[@3]"},
+        {LogicalInterfaceName:1,NetworkInterfaceMode:1,PhysicalInterfaceName:1},
+        {CardNumber:"n",ChannelNumber:"n",SdiSource:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNode { return cfnRuntime.fromCfn(CcNode, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcNode extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNodeProps) {
         this._clusterId = config.clusterId;
         this._name = config.name;
         this._nodeInterfaceMappings.internalValue = config.nodeInterfaceMappings;
@@ -101,6 +117,9 @@ export class CcNode extends cdktn.TerraformResource {
         this._sdiSourceMappings.internalValue = config.sdiSourceMappings;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

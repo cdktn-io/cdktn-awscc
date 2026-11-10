@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * <p>A description of the service template.</p>
@@ -66,6 +67,14 @@ export class CcServiceTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_proton_service_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Proton::ServiceTemplate",l:[
+        {Description:1,DisplayName:1,EncryptionKey:1,Name:1,PipelineProvisioning:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceTemplate { return cfnRuntime.fromCfn(CcServiceTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +101,11 @@ export class CcServiceTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceTemplateProps = {}) {
         this._description = config.description;
         this._displayName = config.displayName;
         this._encryptionKey = config.encryptionKey;
@@ -99,6 +113,9 @@ export class CcServiceTemplate extends cdktn.TerraformResource {
         this._pipelineProvisioning = config.pipelineProvisioning;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

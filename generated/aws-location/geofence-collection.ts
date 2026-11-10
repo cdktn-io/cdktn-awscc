@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGeofenceCollectionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/location_geofence_collection#collection_name CcGeofenceCollection#collection_name}
@@ -60,6 +61,14 @@ export class CcGeofenceCollection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_location_geofence_collection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Location::GeofenceCollection",l:[
+        {CollectionName:1,Description:1,KmsKeyId:1,PricingPlan:1,PricingPlanDataSource:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGeofenceCollection { return cfnRuntime.fromCfn(CcGeofenceCollection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +95,11 @@ export class CcGeofenceCollection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGeofenceCollectionProps) {
         this._collectionName = config.collectionName;
         this._description = config.description;
         this._kmsKeyId = config.kmsKeyId;
@@ -93,6 +107,9 @@ export class CcGeofenceCollection extends cdktn.TerraformResource {
         this._pricingPlanDataSource = config.pricingPlanDataSource;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

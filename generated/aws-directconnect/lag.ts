@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLagProps extends cdktn.TerraformMetaArguments {
     /**
     * The bandwidth of the individual physical dedicated connections bundled by the LAG.
@@ -74,6 +75,14 @@ export class CcLag extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_lag", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectConnect::Lag",l:[
+        {ConnectionsBandwidth:1,LagName:1,Location:1,MinimumLinks:"n",ProviderName:1,RequestMACSec:"b",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLag { return cfnRuntime.fromCfn(CcLag, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcLag extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLagProps) {
         this._connectionsBandwidth = config.connectionsBandwidth;
         this._lagName = config.lagName;
         this._location = config.location;
@@ -108,6 +122,9 @@ export class CcLag extends cdktn.TerraformResource {
         this._requestMacSec = config.requestMacSec;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

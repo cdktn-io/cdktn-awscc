@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLicenseConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the license configuration.
@@ -92,6 +93,16 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanager_license_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManager::LicenseConfiguration",l:[
+        {Description:1,DisassociateWhenNotFound:"b",LicenseCount:"n",LicenseCountHardLimit:"b",LicenseCountingType:1,LicenseExpiry:"n",LicenseRules:"[s]",Name:1,ProductInformationList:"[@1]",Tags:"(@3)"},
+        {ProductInformationFilterList:"[@2]",ResourceType:1},
+        {ProductInformationFilterComparator:1,ProductInformationFilterName:1,ProductInformationFilterValue:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLicenseConfiguration { return cfnRuntime.fromCfn(CcLicenseConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLicenseConfigurationProps) {
         this._description = config.description;
         this._disassociateWhenNotFound = config.disassociateWhenNotFound;
         this._licenseCount = config.licenseCount;
@@ -129,6 +145,9 @@ export class CcLicenseConfiguration extends cdktn.TerraformResource {
         this._productInformationList.internalValue = config.productInformationList;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

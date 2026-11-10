@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies deployment configuration for updating the SageMaker endpoint. Includes rollback and update policies.
@@ -74,6 +75,22 @@ export class CcEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Endpoint",l:[
+        {DeploymentConfig:"@1",EndpointConfigName:1,EndpointName:1,ExcludeRetainedVariantProperties:"[@8]",RetainAllVariantProperties:"b",RetainDeploymentConfig:"b",Tags:"[@9]"},
+        {AutoRollbackConfiguration:"@2",BlueGreenUpdatePolicy:"@4",RollingUpdatePolicy:"@7"},
+        {Alarms:"[@3]"},
+        {AlarmName:1},
+        {MaximumExecutionTimeoutInSeconds:"n",TerminationWaitInSeconds:"n",TrafficRoutingConfiguration:"@5"},
+        {CanarySize:"@6",LinearStepSize:"@6",Type:1,WaitIntervalInSeconds:"n"},
+        {Type:1,Value:"n"},
+        {MaximumBatchSize:"@6",MaximumExecutionTimeoutInSeconds:"n",RollbackMaximumBatchSize:"@6",WaitIntervalInSeconds:"n"},
+        {VariantPropertyType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpoint { return cfnRuntime.fromCfn(CcEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +117,11 @@ export class CcEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointProps) {
         this._deploymentConfig.internalValue = config.deploymentConfig;
         this._endpointConfigName = config.endpointConfigName;
         this._endpointName = config.endpointName;
@@ -108,6 +130,9 @@ export class CcEndpoint extends cdktn.TerraformResource {
         this._retainDeploymentConfig = config.retainDeploymentConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

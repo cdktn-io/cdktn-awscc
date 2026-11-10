@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCCidrBlockProps extends cdktn.TerraformMetaArguments {
     /**
     * Requests an Amazon-provided IPv6 CIDR block with a /56 prefix length for the VPC. You cannot specify the range of IPv6 addresses, or the size of the CIDR block.
@@ -92,6 +93,13 @@ export class CcVPCCidrBlock extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_cidr_block", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCCidrBlock",l:[
+        {AmazonProvidedIpv6CidrBlock:["b","amazon_provided_ipv_6_cidr_block"],CidrBlock:1,Ipv4IpamPoolId:["s","ipv_4_ipam_pool_id"],Ipv4NetmaskLength:["n","ipv_4_netmask_length"],Ipv6CidrBlock:["s","ipv_6_cidr_block"],Ipv6CidrBlockNetworkBorderGroup:["s","ipv_6_cidr_block_network_border_group"],Ipv6IpamPoolId:["s","ipv_6_ipam_pool_id"],Ipv6NetmaskLength:["n","ipv_6_netmask_length"],Ipv6Pool:["s","ipv_6_pool"],VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCCidrBlock { return cfnRuntime.fromCfn(CcVPCCidrBlock, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +126,11 @@ export class CcVPCCidrBlock extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCCidrBlockProps) {
         this._amazonProvidedIpv6CidrBlock = config.amazonProvidedIpv6CidrBlock;
         this._cidrBlock = config.cidrBlock;
         this._ipv4IpamPoolId = config.ipv4IpamPoolId;
@@ -129,6 +142,9 @@ export class CcVPCCidrBlock extends cdktn.TerraformResource {
         this._ipv6Pool = config.ipv6Pool;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVerifiedAccessTrustProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the Amazon Web Services Verified Access trust provider.
@@ -92,6 +93,18 @@ export class CcVerifiedAccessTrustProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_verified_access_trust_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VerifiedAccessTrustProvider",l:[
+        {Description:1,DeviceOptions:"@1",DeviceTrustProviderType:1,NativeApplicationOidcOptions:"@2",OidcOptions:"@3",PolicyReferenceName:1,SseSpecification:"@4",Tags:"(@5)",TrustProviderType:1,UserTrustProviderType:1},
+        {PublicSigningKeyUrl:1,TenantId:1},
+        {AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,PublicSigningKeyEndpoint:1,Scope:1,TokenEndpoint:1,UserInfoEndpoint:1},
+        {AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,Scope:1,TokenEndpoint:1,UserInfoEndpoint:1},
+        {CustomerManagedKeyEnabled:"b",KmsKeyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVerifiedAccessTrustProvider { return cfnRuntime.fromCfn(CcVerifiedAccessTrustProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +131,11 @@ export class CcVerifiedAccessTrustProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVerifiedAccessTrustProviderProps) {
         this._description = config.description;
         this._deviceOptions.internalValue = config.deviceOptions;
         this._deviceTrustProviderType = config.deviceTrustProviderType;
@@ -129,6 +147,9 @@ export class CcVerifiedAccessTrustProvider extends cdktn.TerraformResource {
         this._trustProviderType = config.trustProviderType;
         this._userTrustProviderType = config.userTrustProviderType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

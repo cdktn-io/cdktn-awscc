@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIndexProps extends cdktn.TerraformMetaArguments {
     /**
     * Capacity units
@@ -88,6 +89,23 @@ export class CcIndex extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kendra_index", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kendra::Index",l:[
+        {CapacityUnits:"@1",Description:1,DocumentMetadataConfigurations:"[@2]",Edition:1,Name:1,RoleArn:1,ServerSideEncryptionConfiguration:"@6",Tags:"[@7]",UserContextPolicy:1,UserTokenConfigurations:"[@8]"},
+        {QueryCapacityUnits:"n",StorageCapacityUnits:"n"},
+        {Name:1,Relevance:"@3",Search:"@5",Type:1},
+        {Duration:1,Freshness:"b",Importance:"n",RankOrder:1,ValueImportanceItems:"[@4]"},
+        {Key:1,Value:"n"},
+        {Displayable:"b",Facetable:"b",Searchable:"b",Sortable:"b"},
+        {KmsKeyId:1},
+        {Key:1,Value:1},
+        {JsonTokenTypeConfiguration:"@9",JwtTokenTypeConfiguration:"@10"},
+        {GroupAttributeField:1,UserNameAttributeField:1},
+        {ClaimRegex:1,GroupAttributeField:1,Issuer:1,KeyLocation:1,SecretManagerArn:1,URL:1,UserNameAttributeField:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIndex { return cfnRuntime.fromCfn(CcIndex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +132,11 @@ export class CcIndex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIndexProps) {
         this._capacityUnits.internalValue = config.capacityUnits;
         this._description = config.description;
         this._documentMetadataConfigurations.internalValue = config.documentMetadataConfigurations;
@@ -125,6 +148,9 @@ export class CcIndex extends cdktn.TerraformResource {
         this._userContextPolicy = config.userContextPolicy;
         this._userTokenConfigurations.internalValue = config.userTokenConfigurations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

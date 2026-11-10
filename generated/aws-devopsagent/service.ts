@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the private connection to use for OAuth token exchange requests only. Cannot be specified when PrivateConnectionName is provided.
@@ -80,6 +81,37 @@ export class CcService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_devopsagent_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::Service",l:[
+        {ExchangeUrlPrivateConnectionName:1,KmsKeyArn:1,Name:1,PrivateConnectionName:1,ServiceDetails:"@1",ServiceType:1,Tags:"(@24)",TargetUrlPrivateConnectionName:1},
+        {AzureIdentity:"@2",Dynatrace:"@3",GitHub:"@6",GitLab:"@9",MCPServer:"@10",MCPServerGrafana:"@15",MCPServerNewRelic:"@17",MCPServerSigV4:"@20",MCPServerSplunk:"@15",PagerDuty:"@22",ServiceNow:"@23"},
+        {ClientId:1,TenantId:1,WebIdentityRoleArn:1,WebIdentityTokenAudiences:"[s]"},
+        {AccountUrn:1,AuthorizationConfig:"@4"},
+        {OAuthClientCredentials:"@5"},
+        {ClientId:1,ClientName:1,ClientSecret:1,ExchangeParameters:"j"},
+        {AppVerification:"@7",DirectAccess:"@8"},
+        {AppVariant:1,OrganizationName:1,TargetUrl:1,TokenValue:1},
+        {OrganizationName:1,TargetUrl:1,TokenValue:1},
+        {GroupId:1,TargetUrl:1,TokenType:1,TokenValue:1},
+        {AuthorizationConfig:"@11",Description:1,Endpoint:1,Name:1},
+        {ApiKey:"@12",BearerToken:"@13",OAuthClientCredentials:"@14"},
+        {ApiKeyHeader:1,ApiKeyName:1,ApiKeyValue:1},
+        {AuthorizationHeader:1,TokenName:1,TokenValue:1},
+        {ClientId:1,ClientName:1,ClientSecret:1,ExchangeParameters:"j",ExchangeUrl:1,Scopes:"[s]"},
+        {AuthorizationConfig:"@16",Description:1,Endpoint:1,Name:1},
+        {BearerToken:"@13"},
+        {AuthorizationConfig:"@18"},
+        {ApiKey:"@19"},
+        {AccountId:1,AlertPolicyIds:"[s]",ApiKey:1,ApplicationIds:"[s]",EntityGuids:"[s]",Region:1},
+        {AuthorizationConfig:"@21",Description:1,Endpoint:1,Name:1},
+        {CustomHeaders:"<s>",McpRoleArn:1,Region:1,RoleArn:1,Service:1},
+        {AuthorizationConfig:"@4",Scopes:"[s]"},
+        {AuthorizationConfig:"@4",InstanceUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +138,11 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps) {
         this._exchangeUrlPrivateConnectionName = config.exchangeUrlPrivateConnectionName;
         this._kmsKeyArn = config.kmsKeyArn;
         this._name = config.name;
@@ -115,6 +152,9 @@ export class CcService extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetUrlPrivateConnectionName = config.targetUrlPrivateConnectionName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

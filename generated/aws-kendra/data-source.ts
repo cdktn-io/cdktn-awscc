@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_data_source#custom_document_enrichment_configuration CcDataSource#custom_document_enrichment_configuration}
@@ -88,6 +89,58 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kendra_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Kendra::DataSource",l:[
+        {CustomDocumentEnrichmentConfiguration:"@1",DataSourceConfiguration:"@7",Description:1,IndexId:1,LanguageCode:1,Name:1,RoleArn:1,Schedule:1,Tags:"[@45]",Type:1},
+        {InlineConfigurations:"[@2]",PostExtractionHookConfiguration:"@6",PreExtractionHookConfiguration:"@6",RoleArn:1},
+        {Condition:"@3",DocumentContentDeletion:"b",Target:"@5"},
+        {ConditionDocumentAttributeKey:1,ConditionOnValue:"@4",Operator:1},
+        {DateValue:1,LongValue:"n",StringListValue:"[s]",StringValue:1},
+        {TargetDocumentAttributeKey:1,TargetDocumentAttributeValue:"@4",TargetDocumentAttributeValueDeletion:"b"},
+        {InvocationCondition:"@3",LambdaArn:1,S3Bucket:1},
+        {ConfluenceConfiguration:"@8",DatabaseConfiguration:"@15",GoogleDriveConfiguration:"@20",OneDriveConfiguration:"@21",S3Configuration:"@24",SalesforceConfiguration:"@27",ServiceNowConfiguration:"@33",SharePointConfiguration:"@36",TemplateConfiguration:"@37",WebCrawlerConfiguration:"@38",WorkDocsConfiguration:"@44"},
+        {AttachmentConfiguration:"@9",BlogConfiguration:"@11",ExclusionPatterns:"[s]",InclusionPatterns:"[s]",PageConfiguration:"@12",SecretArn:1,ServerUrl:1,SpaceConfiguration:"@13",Version:1,VpcConfiguration:"@14"},
+        {AttachmentFieldMappings:"[@10]",CrawlAttachments:"b"},
+        {DataSourceFieldName:1,DateFieldFormat:1,IndexFieldName:1},
+        {BlogFieldMappings:"[@10]"},
+        {PageFieldMappings:"[@10]"},
+        {CrawlArchivedSpaces:"b",CrawlPersonalSpaces:"b",ExcludeSpaces:"[s]",IncludeSpaces:"[s]",SpaceFieldMappings:"[@10]"},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {AclConfiguration:"@16",ColumnConfiguration:"@17",ConnectionConfiguration:"@18",DatabaseEngineType:1,SqlConfiguration:"@19",VpcConfiguration:"@14"},
+        {AllowedGroupsColumnName:1},
+        {ChangeDetectingColumns:"[s]",DocumentDataColumnName:1,DocumentIdColumnName:1,DocumentTitleColumnName:1,FieldMappings:"[@10]"},
+        {DatabaseHost:1,DatabaseName:1,DatabasePort:"n",SecretArn:1,TableName:1},
+        {QueryIdentifiersEnclosingOption:1},
+        {ExcludeMimeTypes:"[s]",ExcludeSharedDrives:"[s]",ExcludeUserAccounts:"[s]",ExclusionPatterns:"[s]",FieldMappings:"[@10]",InclusionPatterns:"[s]",SecretArn:1},
+        {DisableLocalGroups:"b",ExclusionPatterns:"[s]",FieldMappings:"[@10]",InclusionPatterns:"[s]",OneDriveUsers:"@22",SecretArn:1,TenantDomain:1},
+        {OneDriveUserList:"[s]",OneDriveUserS3Path:"@23"},
+        {Bucket:1,Key:1},
+        {AccessControlListConfiguration:"@25",BucketName:1,DocumentsMetadataConfiguration:"@26",ExclusionPatterns:"[s]",InclusionPatterns:"[s]",InclusionPrefixes:"[s]"},
+        {KeyPath:1},
+        {S3Prefix:1},
+        {ChatterFeedConfiguration:"@28",CrawlAttachments:"b",ExcludeAttachmentFilePatterns:"[s]",IncludeAttachmentFilePatterns:"[s]",KnowledgeArticleConfiguration:"@29",SecretArn:1,ServerUrl:1,StandardObjectAttachmentConfiguration:"@32",StandardObjectConfigurations:"[@30]"},
+        {DocumentDataFieldName:1,DocumentTitleFieldName:1,FieldMappings:"[@10]",IncludeFilterTypes:"[s]"},
+        {CustomKnowledgeArticleTypeConfigurations:"[@30]",IncludedStates:"[s]",StandardKnowledgeArticleTypeConfiguration:"@31"},
+        {DocumentDataFieldName:1,DocumentTitleFieldName:1,FieldMappings:"[@10]",Name:1},
+        {DocumentDataFieldName:1,DocumentTitleFieldName:1,FieldMappings:"[@10]"},
+        {DocumentTitleFieldName:1,FieldMappings:"[@10]"},
+        {AuthenticationType:1,HostUrl:1,KnowledgeArticleConfiguration:"@34",SecretArn:1,ServiceCatalogConfiguration:"@35",ServiceNowBuildVersion:1},
+        {CrawlAttachments:"b",DocumentDataFieldName:1,DocumentTitleFieldName:1,ExcludeAttachmentFilePatterns:"[s]",FieldMappings:"[@10]",FilterQuery:1,IncludeAttachmentFilePatterns:"[s]"},
+        {CrawlAttachments:"b",DocumentDataFieldName:1,DocumentTitleFieldName:1,ExcludeAttachmentFilePatterns:"[s]",FieldMappings:"[@10]",IncludeAttachmentFilePatterns:"[s]"},
+        {CrawlAttachments:"b",DisableLocalGroups:"b",DocumentTitleFieldName:1,ExclusionPatterns:"[s]",FieldMappings:"[@10]",InclusionPatterns:"[s]",SecretArn:1,SharePointVersion:1,SslCertificateS3Path:"@23",Urls:"[s]",UseChangeLog:"b",VpcConfiguration:"@14"},
+        {Template:"j"},
+        {AuthenticationConfiguration:"@39",CrawlDepth:"n",MaxContentSizePerPageInMegaBytes:"n",MaxLinksPerPage:"n",MaxUrlsPerMinuteCrawlRate:"n",ProxyConfiguration:"@40",UrlExclusionPatterns:"[s]",UrlInclusionPatterns:"[s]",Urls:"@41"},
+        {BasicAuthentication:"[@40]"},
+        {Credentials:1,Host:1,Port:"n"},
+        {SeedUrlConfiguration:"@42",SiteMapsConfiguration:"@43"},
+        {SeedUrls:"[s]",WebCrawlerMode:1},
+        {SiteMaps:"[s]"},
+        {CrawlComments:"b",ExclusionPatterns:"[s]",FieldMappings:"[@10]",InclusionPatterns:"[s]",OrganizationId:1,UseChangeLog:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +167,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._customDocumentEnrichmentConfiguration.internalValue = config.customDocumentEnrichmentConfiguration;
         this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
         this._description = config.description;
@@ -125,6 +183,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

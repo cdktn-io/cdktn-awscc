@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiKeyCredentialProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * The API key to use for authentication
@@ -62,6 +63,15 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_api_key_credential_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::ApiKeyCredentialProvider",l:[
+        {ApiKey:1,ApiKeySecretConfig:"@1",ApiKeySecretSource:1,Name:1,Tags:"[@2]"},
+        {JsonKey:1,SecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApiKeyCredentialProvider { return cfnRuntime.fromCfn(CcApiKeyCredentialProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcApiKeyCredentialProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiKeyCredentialProviderProps) {
         this._apiKey = config.apiKey;
         this._apiKeySecretConfig.internalValue = config.apiKeySecretConfig;
         this._apiKeySecretSource = config.apiKeySecretSource;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

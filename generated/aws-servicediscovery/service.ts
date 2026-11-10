@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the service.
@@ -86,6 +87,18 @@ export class CcService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicediscovery_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceDiscovery::Service",l:[
+        {Description:1,DnsConfig:"@1",HealthCheckConfig:"@3",HealthCheckCustomConfig:"@4",Name:1,NamespaceId:1,ServiceAttributes:"<s>",Tags:"[@5]",Type:1},
+        {DnsRecords:"[@2]",NamespaceId:1,RoutingPolicy:1},
+        {TTL:"n",Type:1},
+        {FailureThreshold:"n",ResourcePath:1,Type:1},
+        {FailureThreshold:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +125,11 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps = {}) {
         this._description = config.description;
         this._dnsConfig.internalValue = config.dnsConfig;
         this._healthCheckConfig.internalValue = config.healthCheckConfig;
@@ -122,6 +140,9 @@ export class CcService extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

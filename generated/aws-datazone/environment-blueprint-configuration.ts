@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentBlueprintConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/datazone_environment_blueprint_configuration#domain_identifier CcEnvironmentBlueprintConfiguration#domain_identifier}
@@ -70,6 +71,16 @@ export class CcEnvironmentBlueprintConfiguration extends cdktn.TerraformResource
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_environment_blueprint_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::EnvironmentBlueprintConfiguration",l:[
+        {DomainIdentifier:1,EnabledRegions:"[s]",EnvironmentBlueprintIdentifier:1,EnvironmentRolePermissionBoundary:1,GlobalParameters:"<s>",ManageAccessRoleArn:1,ProvisioningConfigurations:"[@1]",ProvisioningRoleArn:1,RegionalParameters:"(@3)"},
+        {LakeFormationConfiguration:"@2"},
+        {LocationRegistrationExcludeS3Locations:"[s]",LocationRegistrationRole:1},
+        {Parameters:"<s>",Region:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironmentBlueprintConfiguration { return cfnRuntime.fromCfn(CcEnvironmentBlueprintConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +107,11 @@ export class CcEnvironmentBlueprintConfiguration extends cdktn.TerraformResource
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentBlueprintConfigurationProps) {
         this._domainIdentifier = config.domainIdentifier;
         this._enabledRegions = config.enabledRegions;
         this._environmentBlueprintIdentifier = config.environmentBlueprintIdentifier;
@@ -106,6 +122,9 @@ export class CcEnvironmentBlueprintConfiguration extends cdktn.TerraformResource
         this._provisioningRoleArn = config.provisioningRoleArn;
         this._regionalParameters.internalValue = config.regionalParameters;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

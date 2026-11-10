@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHostProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the host.
@@ -62,6 +63,15 @@ export class CcHost extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codeconnections_host", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeConnections::Host",l:[
+        {Name:1,ProviderEndpoint:1,ProviderType:1,Tags:"(@1)",VpcConfiguration:"@2"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]",TlsCertificate:1,VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHost { return cfnRuntime.fromCfn(CcHost, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcHost extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHostProps) {
         this._name = config.name;
         this._providerEndpoint = config.providerEndpoint;
         this._providerType = config.providerType;
         this._tags.internalValue = config.tags;
         this._vpcConfiguration.internalValue = config.vpcConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

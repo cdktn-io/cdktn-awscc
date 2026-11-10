@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResponsePlanProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of actions.
@@ -80,6 +81,25 @@ export class CcResponsePlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmincidents_response_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMIncidents::ResponsePlan",l:[
+        {Actions:"[@1]",ChatChannel:"@6",DisplayName:1,Engagements:"(s)",IncidentTemplate:"@7",Integrations:"[@10]",Name:1,Tags:"(@8)"},
+        {SsmAutomation:"@2"},
+        {DocumentName:1,DocumentVersion:1,DynamicParameters:"(@3)",Parameters:"(@5)",RoleArn:1,TargetAccount:1},
+        {Key:1,Value:"@4"},
+        {Variable:1},
+        {Key:1,Values:"[s]"},
+        {ChatbotSns:"[s]"},
+        {DedupeString:1,Impact:"n",IncidentTags:"(@8)",NotificationTargets:"[@9]",Summary:1,Title:1},
+        {Key:1,Value:1},
+        {SnsTopicArn:1},
+        {PagerDutyConfiguration:"@11"},
+        {Name:1,PagerDutyIncidentConfiguration:"@12",SecretId:1},
+        {ServiceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResponsePlan { return cfnRuntime.fromCfn(CcResponsePlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +126,11 @@ export class CcResponsePlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResponsePlanProps) {
         this._actions.internalValue = config.actions;
         this._chatChannel.internalValue = config.chatChannel;
         this._displayName = config.displayName;
@@ -115,6 +140,9 @@ export class CcResponsePlan extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

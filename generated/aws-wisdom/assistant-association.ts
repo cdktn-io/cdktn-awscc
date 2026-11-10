@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssistantAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_assistant_association#assistant_id CcAssistantAssociation#assistant_id}
@@ -48,6 +49,16 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_assistant_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AssistantAssociation",l:[
+        {AssistantId:1,Association:"@1",AssociationType:1,Tags:"(@3)"},
+        {ExternalBedrockKnowledgeBaseConfig:"@2",KnowledgeBaseId:1},
+        {AccessRoleArn:1,BedrockKnowledgeBaseArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssistantAssociation { return cfnRuntime.fromCfn(CcAssistantAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +85,19 @@ export class CcAssistantAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssistantAssociationProps) {
         this._assistantId = config.assistantId;
         this._association.internalValue = config.association;
         this._associationType = config.associationType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHypervisorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backupgateway_hypervisor#host CcHypervisor#host}
@@ -60,6 +61,14 @@ export class CcHypervisor extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backupgateway_hypervisor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BackupGateway::Hypervisor",l:[
+        {Host:1,KmsKeyArn:1,LogGroupArn:1,Name:1,Password:1,Tags:"[@1]",Username:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHypervisor { return cfnRuntime.fromCfn(CcHypervisor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +95,11 @@ export class CcHypervisor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHypervisorProps = {}) {
         this._host = config.host;
         this._kmsKeyArn = config.kmsKeyArn;
         this._logGroupArn = config.logGroupArn;
@@ -94,6 +108,9 @@ export class CcHypervisor extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._username = config.username;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

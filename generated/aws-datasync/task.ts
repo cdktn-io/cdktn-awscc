@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the Amazon CloudWatch log group that is used to monitor and log events in the task.
@@ -100,6 +101,25 @@ export class CcTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::Task",l:[
+        {CloudWatchLogGroupArn:["s","cloudwatch_log_group_arn"],DestinationLocationArn:1,Excludes:"[@1]",Includes:"[@1]",ManifestConfig:"@2",Name:1,Options:"@5",Schedule:"@6",SourceLocationArn:1,Tags:"(@7)",TaskMode:1,TaskReportConfig:"@8"},
+        {FilterType:1,Value:1},
+        {Action:1,Format:1,Source:"@3"},
+        {S3:"@4"},
+        {BucketAccessRoleArn:1,ManifestObjectPath:1,ManifestObjectVersionId:1,S3BucketArn:1},
+        {Atime:1,BytesPerSecond:"n",Gid:1,LogLevel:1,Mtime:1,ObjectMetadata:1,ObjectTags:1,OverwriteMode:1,PosixPermissions:1,PreserveDeletedFiles:1,PreserveDevices:1,SecurityDescriptorCopyFlags:1,TaskQueueing:1,TransferMode:1,Uid:1,VerifyMode:1},
+        {ScheduleExpression:1,Status:1},
+        {Key:1,Value:1},
+        {Destination:"@9",ObjectVersionIds:1,OutputType:1,Overrides:"@11",ReportLevel:1},
+        {S3:"@10"},
+        {BucketAccessRoleArn:1,S3BucketArn:1,Subdirectory:1},
+        {Deleted:"@12",Skipped:"@12",Transferred:"@12",Verified:"@12"},
+        {ReportLevel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTask { return cfnRuntime.fromCfn(CcTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -126,6 +146,11 @@ export class CcTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTaskProps) {
         this._cloudwatchLogGroupArn = config.cloudwatchLogGroupArn;
         this._destinationLocationArn = config.destinationLocationArn;
         this._excludes.internalValue = config.excludes;
@@ -139,6 +164,9 @@ export class CcTask extends cdktn.TerraformResource {
         this._taskMode = config.taskMode;
         this._taskReportConfig.internalValue = config.taskReportConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

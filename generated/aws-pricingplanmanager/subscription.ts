@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the pricing plan family.
@@ -54,6 +55,13 @@ export class CcSubscription extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pricingplanmanager_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PricingPlanManager::Subscription",l:[
+        {PlanFamily:1,PlanTier:1,ResourceArns:"[s]",UsageLevel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscription { return cfnRuntime.fromCfn(CcSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +88,19 @@ export class CcSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriptionProps) {
         this._planFamily = config.planFamily;
         this._planTier = config.planTier;
         this._resourceArns = config.resourceArns;
         this._usageLevel = config.usageLevel;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

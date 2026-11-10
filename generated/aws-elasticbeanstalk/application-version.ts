@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Elastic Beanstalk application that is associated with this application version. 
@@ -68,6 +69,18 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticbeanstalk_application_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticBeanstalk::ApplicationVersion",l:[
+        {ApplicationName:1,BuildConfiguration:"@1",Description:1,ImageConfiguration:"@2",Process:"b",SourceBundle:"@5"},
+        {ArtifactName:1,CodeBuildServiceRole:1,ComputeType:1,Image:1,TimeoutInMinutes:"n"},
+        {Build:["@3","build","buildAttribute"],Source:"@4"},
+        {Architecture:1,Buildpack:1,CodeBuildServiceRole:1,ComputeType:1,DockerfileLocation:1,TimeoutInMinutes:"n",Type:1},
+        {Uri:1},
+        {S3Bucket:1,S3Key:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplicationVersion { return cfnRuntime.fromCfn(CcApplicationVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationVersionProps) {
         this._applicationName = config.applicationName;
         this._buildConfiguration.internalValue = config.buildConfiguration;
         this._description = config.description;
@@ -101,6 +119,9 @@ export class CcApplicationVersion extends cdktn.TerraformResource {
         this._process = config.process;
         this._sourceBundle.internalValue = config.sourceBundle;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

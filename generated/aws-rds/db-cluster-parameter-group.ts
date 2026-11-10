@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBClusterParameterGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the DB cluster parameter group.
@@ -84,6 +85,14 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_cluster_parameter_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBClusterParameterGroup",l:[
+        {DBClusterParameterGroupName:1,Description:1,Family:1,Parameters:"j",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBClusterParameterGroup { return cfnRuntime.fromCfn(CcDBClusterParameterGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,12 +119,20 @@ export class CcDBClusterParameterGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBClusterParameterGroupProps) {
         this._dbClusterParameterGroupName = config.dbClusterParameterGroupName;
         this._description = config.description;
         this._family = config.family;
         this._parameters = config.parameters;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

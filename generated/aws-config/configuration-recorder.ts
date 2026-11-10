@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationRecorderProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the configuration recorder. By default, AWS Config assigns the name "default" when creating the configuration recorder. To change the configuration recorder name, you must use the DeleteConfigurationRecorder action to delete your current configuration recorder, and then you must use the PutConfigurationRecorder command to create a configuration recorder that has the desired name.
@@ -62,6 +63,18 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_configuration_recorder", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::ConfigurationRecorder",l:[
+        {Name:1,RecordingGroup:"@1",RecordingMode:"@4",RoleARN:1,StartedOnCreate:"b"},
+        {AllSupported:"b",ExclusionByResourceTypes:"@2",IncludeGlobalResourceTypes:"b",RecordingStrategy:"@3",ResourceTypes:"[s]"},
+        {ResourceTypes:"[s]"},
+        {UseOnly:1},
+        {RecordingFrequency:1,RecordingModeOverrides:"[@5]"},
+        {Description:1,RecordingFrequency:1,ResourceTypes:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationRecorder { return cfnRuntime.fromCfn(CcConfigurationRecorder, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +101,20 @@ export class CcConfigurationRecorder extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationRecorderProps) {
         this._name = config.name;
         this._recordingGroup.internalValue = config.recordingGroup;
         this._recordingMode.internalValue = config.recordingMode;
         this._roleArn = config.roleArn;
         this._startedOnCreate = config.startedOnCreate;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

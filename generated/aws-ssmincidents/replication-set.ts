@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationSetProps extends cdktn.TerraformMetaArguments {
     /**
     * Configures the ReplicationSet deletion protection.
@@ -50,6 +51,16 @@ export class CcReplicationSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmincidents_replication_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMIncidents::ReplicationSet",l:[
+        {DeletionProtected:"b",Regions:"(@1)",Tags:"(@3)"},
+        {RegionConfiguration:"@2",RegionName:1},
+        {SseKmsKeyId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationSet { return cfnRuntime.fromCfn(CcReplicationSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +87,18 @@ export class CcReplicationSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationSetProps) {
         this._deletionProtected = config.deletionProtected;
         this._regions.internalValue = config.regions;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

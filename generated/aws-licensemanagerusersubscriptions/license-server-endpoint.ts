@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLicenseServerEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) that identifies the registered identity provider the license server endpoint is created for. For Active Directory, that can be a self-managed Active Directory or an AWS Managed Microsoft AD.
@@ -50,6 +51,19 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanagerusersubscriptions_license_server_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManagerUserSubscriptions::LicenseServerEndpoint",l:[
+        {IdentityProviderArn:1,LicenseServerSettings:"@1",Tags:"(@6)"},
+        {ServerSettings:"@2",ServerType:1},
+        {RdsSalSettings:"@3"},
+        {RdsSalCredentialsProvider:"@4"},
+        {SecretsManagerCredentialsProvider:"@5"},
+        {SecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLicenseServerEndpoint { return cfnRuntime.fromCfn(CcLicenseServerEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +90,18 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLicenseServerEndpointProps) {
         this._identityProviderArn = config.identityProviderArn;
         this._licenseServerSettings.internalValue = config.licenseServerSettings;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

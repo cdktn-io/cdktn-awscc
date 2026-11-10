@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResolverProps extends cdktn.TerraformMetaArguments {
     /**
     * The APSYlong GraphQL API to which you want to attach this resolver.
@@ -137,6 +138,18 @@ export class CcResolver extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_resolver", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::Resolver",l:[
+        {ApiId:1,CachingConfig:"@1",Code:1,CodeS3Location:1,DataSourceName:1,FieldName:1,Kind:1,MaxBatchSize:"n",MetricsConfig:1,PipelineConfig:"@2",RequestMappingTemplate:1,RequestMappingTemplateS3Location:1,ResponseMappingTemplate:1,ResponseMappingTemplateS3Location:1,Runtime:"@3",SyncConfig:"@4",TypeName:1},
+        {CachingKeys:"[s]",Ttl:"n"},
+        {Functions:"[s]"},
+        {Name:1,RuntimeVersion:1},
+        {ConflictDetection:1,ConflictHandler:1,LambdaConflictHandlerConfig:"@5"},
+        {LambdaConflictHandlerArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResolver { return cfnRuntime.fromCfn(CcResolver, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -163,6 +176,11 @@ export class CcResolver extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResolverProps) {
         this._apiId = config.apiId;
         this._cachingConfig.internalValue = config.cachingConfig;
         this._code = config.code;
@@ -181,6 +199,9 @@ export class CcResolver extends cdktn.TerraformResource {
         this._syncConfig.internalValue = config.syncConfig;
         this._typeName = config.typeName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

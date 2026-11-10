@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The replication configuration for a registry.
@@ -38,6 +39,17 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_replication_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::ReplicationConfiguration",l:[
+        {ReplicationConfiguration:"@1"},
+        {Rules:"[@2]"},
+        {Destinations:"[@3]",RepositoryFilters:"[@4]"},
+        {Region:1,RegistryId:1},
+        {Filter:1,FilterType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationConfiguration { return cfnRuntime.fromCfn(CcReplicationConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +76,16 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationConfigurationProps) {
         this._replicationConfiguration.internalValue = config.replicationConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

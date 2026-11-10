@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMediaPipelineKinesisVideoStreamPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Kinesis Video Stream Pool.
@@ -50,6 +51,15 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_media_pipeline_kinesis_video_stream_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::MediaPipelineKinesisVideoStreamPool",l:[
+        {PoolName:1,StreamConfiguration:"@1",Tags:"[@2]"},
+        {DataRetentionInHours:"n",Region:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMediaPipelineKinesisVideoStreamPool { return cfnRuntime.fromCfn(CcMediaPipelineKinesisVideoStreamPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcMediaPipelineKinesisVideoStreamPool extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMediaPipelineKinesisVideoStreamPoolProps) {
         this._poolName = config.poolName;
         this._streamConfiguration.internalValue = config.streamConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

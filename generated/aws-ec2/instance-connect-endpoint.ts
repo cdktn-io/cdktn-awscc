@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceConnectEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The client token of the instance connect endpoint.
@@ -62,6 +63,14 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_instance_connect_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::InstanceConnectEndpoint",l:[
+        {ClientToken:1,PreserveClientIp:"b",SecurityGroupIds:"(s)",SubnetId:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceConnectEndpoint { return cfnRuntime.fromCfn(CcInstanceConnectEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcInstanceConnectEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceConnectEndpointProps) {
         this._clientToken = config.clientToken;
         this._preserveClientIp = config.preserveClientIp;
         this._securityGroupIds = config.securityGroupIds;
         this._subnetId = config.subnetId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

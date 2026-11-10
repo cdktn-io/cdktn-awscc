@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProtectionGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Defines how AWS Shield combines resource data for the group in order to detect, mitigate, and report events.
@@ -71,6 +72,14 @@ export class CcProtectionGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_shield_protection_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Shield::ProtectionGroup",l:[
+        {Aggregation:1,Members:"[s]",Pattern:1,ProtectionGroupId:1,ResourceType:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProtectionGroup { return cfnRuntime.fromCfn(CcProtectionGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -97,6 +106,11 @@ export class CcProtectionGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProtectionGroupProps) {
         this._aggregation = config.aggregation;
         this._members = config.members;
         this._pattern = config.pattern;
@@ -104,6 +118,9 @@ export class CcProtectionGroup extends cdktn.TerraformResource {
         this._resourceType = config.resourceType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

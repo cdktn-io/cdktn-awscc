@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayResponseProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_gateway_response#response_parameters CcGatewayResponse#response_parameters}
@@ -52,6 +53,13 @@ export class CcGatewayResponse extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_gateway_response", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::GatewayResponse",l:[
+        {ResponseParameters:"<s>",ResponseTemplates:"<s>",ResponseType:1,RestApiId:1,StatusCode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGatewayResponse { return cfnRuntime.fromCfn(CcGatewayResponse, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +86,20 @@ export class CcGatewayResponse extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayResponseProps) {
         this._responseParameters = config.responseParameters;
         this._responseTemplates = config.responseTemplates;
         this._responseType = config.responseType;
         this._restApiId = config.restApiId;
         this._statusCode = config.statusCode;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

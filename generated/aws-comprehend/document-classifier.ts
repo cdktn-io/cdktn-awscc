@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDocumentClassifierProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier#data_access_role_arn CcDocumentClassifier#data_access_role_arn}
@@ -80,6 +81,20 @@ export class CcDocumentClassifier extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_comprehend_document_classifier", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Comprehend::DocumentClassifier",l:[
+        {DataAccessRoleArn:1,DocumentClassifierName:1,InputDataConfig:"@1",LanguageCode:1,Mode:1,ModelKmsKeyId:1,ModelPolicy:1,OutputDataConfig:"@5",Tags:"(@6)",VersionName:1,VolumeKmsKeyId:1,VpcConfig:"@7"},
+        {AugmentedManifests:"(@2)",DataFormat:1,DocumentReaderConfig:"@3",DocumentType:1,Documents:"@4",LabelDelimiter:1,S3Uri:1,TestS3Uri:1},
+        {AttributeNames:"(s)",S3Uri:1,Split:1},
+        {DocumentReadAction:1,DocumentReadMode:1,FeatureTypes:"(s)"},
+        {S3Uri:1,TestS3Uri:1},
+        {KmsKeyId:1,S3Uri:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"(s)",Subnets:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDocumentClassifier { return cfnRuntime.fromCfn(CcDocumentClassifier, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +121,11 @@ export class CcDocumentClassifier extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDocumentClassifierProps) {
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._documentClassifierName = config.documentClassifierName;
         this._inputDataConfig.internalValue = config.inputDataConfig;
@@ -119,6 +139,9 @@ export class CcDocumentClassifier extends cdktn.TerraformResource {
         this._volumeKmsKeyId = config.volumeKmsKeyId;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

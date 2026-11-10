@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivateVirtualInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the role to allocate the private virtual interface. Needs directconnect:AllocatePrivateVirtualInterface permissions and tag permissions if applicable.
@@ -98,6 +99,15 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_private_virtual_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectConnect::PrivateVirtualInterface",l:[
+        {AllocatePrivateVirtualInterfaceRoleArn:1,BgpPeers:"(@1)",ConnectionId:1,DirectConnectGatewayId:1,EnableSiteLink:"b",Mtu:"n",RateLimit:1,Tags:"(@2)",VirtualGatewayId:1,VirtualInterfaceName:1,Vlan:"n"},
+        {AddressFamily:1,AmazonAddress:1,Asn:1,AuthKey:1,BgpPeerId:1,CustomerAddress:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateVirtualInterface { return cfnRuntime.fromCfn(CcPrivateVirtualInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +134,11 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrivateVirtualInterfaceProps) {
         this._allocatePrivateVirtualInterfaceRoleArn = config.allocatePrivateVirtualInterfaceRoleArn;
         this._bgpPeers.internalValue = config.bgpPeers;
         this._connectionId = config.connectionId;
@@ -136,6 +151,9 @@ export class CcPrivateVirtualInterface extends cdktn.TerraformResource {
         this._virtualInterfaceName = config.virtualInterfaceName;
         this._vlan = config.vlan;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityReservationFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_capacity_reservation_fleet#allocation_strategy CcCapacityReservationFleet#allocation_strategy}
@@ -68,6 +69,16 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_capacity_reservation_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::CapacityReservationFleet",l:[
+        {AllocationStrategy:1,EndDate:1,InstanceMatchCriteria:1,InstanceTypeSpecifications:"(@1)",NoRemoveEndDate:"b",RemoveEndDate:"b",TagSpecifications:"[@2]",Tenancy:1,TotalTargetCapacity:"n"},
+        {AvailabilityZone:1,AvailabilityZoneId:1,EbsOptimized:"b",InstancePlatform:1,InstanceType:1,Priority:"n",Weight:"n"},
+        {ResourceType:1,Tags:"[@3]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityReservationFleet { return cfnRuntime.fromCfn(CcCapacityReservationFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityReservationFleetProps = {}) {
         this._allocationStrategy = config.allocationStrategy;
         this._endDate = config.endDate;
         this._instanceMatchCriteria = config.instanceMatchCriteria;
@@ -104,6 +120,9 @@ export class CcCapacityReservationFleet extends cdktn.TerraformResource {
         this._tenancy = config.tenancy;
         this._totalTargetCapacity = config.totalTargetCapacity;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

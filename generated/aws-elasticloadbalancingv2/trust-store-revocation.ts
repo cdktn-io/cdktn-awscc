@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrustStoreRevocationProps extends cdktn.TerraformMetaArguments {
     /**
     * The attributes required to create a trust store revocation.
@@ -44,6 +45,14 @@ export class CcTrustStoreRevocation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_trust_store_revocation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::TrustStoreRevocation",l:[
+        {RevocationContents:"(@1)",TrustStoreArn:1},
+        {RevocationType:1,S3Bucket:1,S3Key:1,S3ObjectVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrustStoreRevocation { return cfnRuntime.fromCfn(CcTrustStoreRevocation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +79,17 @@ export class CcTrustStoreRevocation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrustStoreRevocationProps = {}) {
         this._revocationContents.internalValue = config.revocationContents;
         this._trustStoreArn = config.trustStoreArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

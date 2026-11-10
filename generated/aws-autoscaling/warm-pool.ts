@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWarmPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/autoscaling_warm_pool#auto_scaling_group_name CcWarmPool#auto_scaling_group_name}
@@ -52,6 +53,14 @@ export class CcWarmPool extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_warm_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::WarmPool",l:[
+        {AutoScalingGroupName:1,InstanceReusePolicy:"@1",MaxGroupPreparedCapacity:"n",MinSize:"n",PoolState:1},
+        {ReuseOnScaleIn:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWarmPool { return cfnRuntime.fromCfn(CcWarmPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +87,20 @@ export class CcWarmPool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWarmPoolProps) {
         this._autoScalingGroupName = config.autoScalingGroupName;
         this._instanceReusePolicy.internalValue = config.instanceReusePolicy;
         this._maxGroupPreparedCapacity = config.maxGroupPreparedCapacity;
         this._minSize = config.minSize;
         this._poolState = config.poolState;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

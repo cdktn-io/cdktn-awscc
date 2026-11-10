@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBucketProps extends cdktn.TerraformMetaArguments {
     /**
     * A name for the bucket.
@@ -56,6 +57,19 @@ export class CcBucket extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3outposts_bucket", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3Outposts::Bucket",l:[
+        {BucketName:1,LifecycleConfiguration:"@1",OutpostId:1,Tags:"(@6)"},
+        {Rules:"(@2)"},
+        {AbortIncompleteMultipartUpload:"@3",ExpirationDate:1,ExpirationInDays:"n",Filter:"@4",Id:1,Status:1},
+        {DaysAfterInitiation:"n"},
+        {AndOperator:"@5",Prefix:1,Tag:"@6"},
+        {Prefix:1,Tags:"(@6)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBucket { return cfnRuntime.fromCfn(CcBucket, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +96,19 @@ export class CcBucket extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBucketProps) {
         this._bucketName = config.bucketName;
         this._lifecycleConfiguration.internalValue = config.lifecycleConfiguration;
         this._outpostId = config.outpostId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

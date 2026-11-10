@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSessionLoggerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspacesweb_session_logger#additional_encryption_context CcSessionLogger#additional_encryption_context}
@@ -56,6 +57,17 @@ export class CcSessionLogger extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_session_logger", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::SessionLogger",l:[
+        {AdditionalEncryptionContext:"<s>",CustomerManagedKey:1,DisplayName:1,EventFilter:"@1",LogConfiguration:"@2",Tags:"[@4]"},
+        {All:"j",Include:"[s]"},
+        {S3:"@3"},
+        {Bucket:1,BucketOwner:1,FolderStructure:1,KeyPrefix:1,LogFileFormat:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSessionLogger { return cfnRuntime.fromCfn(CcSessionLogger, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +94,11 @@ export class CcSessionLogger extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSessionLoggerProps) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._customerManagedKey = config.customerManagedKey;
         this._displayName = config.displayName;
@@ -89,6 +106,9 @@ export class CcSessionLogger extends cdktn.TerraformResource {
         this._logConfiguration.internalValue = config.logConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

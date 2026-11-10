@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivateDnsNamespaceProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the namespace.
@@ -62,6 +63,17 @@ export class CcPrivateDnsNamespace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicediscovery_private_dns_namespace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceDiscovery::PrivateDnsNamespace",l:[
+        {Description:1,Name:1,Properties:"@1",Tags:"[@4]",Vpc:1},
+        {DnsProperties:"@2"},
+        {SOA:"@3"},
+        {TTL:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateDnsNamespace { return cfnRuntime.fromCfn(CcPrivateDnsNamespace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +100,20 @@ export class CcPrivateDnsNamespace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrivateDnsNamespaceProps) {
         this._description = config.description;
         this._name = config.name;
         this._properties.internalValue = config.properties;
         this._tags.internalValue = config.tags;
         this._vpc = config.vpc;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

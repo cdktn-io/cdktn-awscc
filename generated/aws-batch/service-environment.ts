@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_service_environment#capacity_limits CcServiceEnvironment#capacity_limits}
@@ -54,6 +55,14 @@ export class CcServiceEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_service_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::ServiceEnvironment",l:[
+        {CapacityLimits:"[@1]",ServiceEnvironmentName:1,ServiceEnvironmentType:1,State:1,Tags:"<s>"},
+        {CapacityUnit:1,MaxCapacity:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceEnvironment { return cfnRuntime.fromCfn(CcServiceEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +89,20 @@ export class CcServiceEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceEnvironmentProps) {
         this._capacityLimits.internalValue = config.capacityLimits;
         this._serviceEnvironmentName = config.serviceEnvironmentName;
         this._serviceEnvironmentType = config.serviceEnvironmentType;
         this._state = config.state;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

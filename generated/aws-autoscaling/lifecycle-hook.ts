@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLifecycleHookProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Auto Scaling group for the lifecycle hook.
@@ -80,6 +81,13 @@ export class CcLifecycleHook extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_lifecycle_hook", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::LifecycleHook",l:[
+        {AutoScalingGroupName:1,DefaultResult:1,HeartbeatTimeout:"n",LifecycleHookName:1,LifecycleTransition:1,NotificationMetadata:1,NotificationTargetARN:1,RoleARN:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLifecycleHook { return cfnRuntime.fromCfn(CcLifecycleHook, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +114,11 @@ export class CcLifecycleHook extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLifecycleHookProps) {
         this._autoScalingGroupName = config.autoScalingGroupName;
         this._defaultResult = config.defaultResult;
         this._heartbeatTimeout = config.heartbeatTimeout;
@@ -115,6 +128,9 @@ export class CcLifecycleHook extends cdktn.TerraformResource {
         this._notificationTargetArn = config.notificationTargetArn;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

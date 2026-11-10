@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Unique AWS AppSync GraphQL API identifier where this data source will be created.
@@ -109,6 +110,23 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::DataSource",l:[
+        {ApiId:1,Description:1,DynamoDBConfig:"@1",ElasticsearchConfig:"@3",EventBridgeConfig:"@4",HttpConfig:"@5",LambdaConfig:"@8",MetricsConfig:1,Name:1,OpenSearchServiceConfig:"@3",RelationalDatabaseConfig:"@9",ServiceRoleArn:1,Type:1},
+        {AwsRegion:1,DeltaSyncConfig:"@2",TableName:1,UseCallerCredentials:"b",Versioned:"b"},
+        {BaseTableTTL:1,DeltaSyncTableName:1,DeltaSyncTableTTL:1},
+        {AwsRegion:1,Endpoint:1},
+        {EventBusArn:1},
+        {AuthorizationConfig:"@6",Endpoint:1},
+        {AuthorizationType:1,AwsIamConfig:"@7"},
+        {SigningRegion:1,SigningServiceName:1},
+        {LambdaFunctionArn:1},
+        {RdsHttpEndpointConfig:"@10",RelationalDatabaseSourceType:1},
+        {AwsRegion:1,AwsSecretStoreArn:1,DatabaseName:1,DbClusterIdentifier:1,Schema:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -135,6 +153,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._apiId = config.apiId;
         this._description = config.description;
         this._dynamoDbConfig.internalValue = config.dynamoDbConfig;
@@ -149,6 +172,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._serviceRoleArn = config.serviceRoleArn;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

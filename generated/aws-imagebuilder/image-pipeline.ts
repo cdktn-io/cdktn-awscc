@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImagePipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the container recipe that defines how images are configured and tested.
@@ -128,6 +129,21 @@ export class CcImagePipeline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_image_pipeline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::ImagePipeline",l:[
+        {ContainerRecipeArn:1,Description:1,DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImageRecipeArn:1,ImageScanningConfiguration:"@1",ImageTags:"<s>",ImageTestsConfiguration:"@3",InfrastructureConfigurationArn:1,LoggingConfiguration:"@4",Name:1,Schedule:"@5",Status:1,Tags:"<s>",Workflows:"[@7]"},
+        {EcrConfiguration:"@2",ImageScanningEnabled:"b"},
+        {ContainerTags:"[s]",RepositoryName:1},
+        {ImageTestsEnabled:"b",TimeoutMinutes:"n"},
+        {ImageLogGroupName:1,PipelineLogGroupName:1},
+        {AutoDisablePolicy:"@6",PipelineExecutionStartCondition:1,ScheduleExpression:1,Timezone:1},
+        {FailureCount:"n"},
+        {OnFailure:1,ParallelGroup:1,Parameters:"[@8]",WorkflowArn:1},
+        {Name:1,Value:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImagePipeline { return cfnRuntime.fromCfn(CcImagePipeline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +170,11 @@ export class CcImagePipeline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcImagePipelineProps = {}) {
         this._containerRecipeArn = config.containerRecipeArn;
         this._description = config.description;
         this._distributionConfigurationArn = config.distributionConfigurationArn;
@@ -171,6 +192,9 @@ export class CcImagePipeline extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._workflows.internalValue = config.workflows;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

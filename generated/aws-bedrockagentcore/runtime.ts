@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuntimeProps extends cdktn.TerraformMetaArguments {
     /**
     * The artifact of the agent
@@ -116,6 +117,38 @@ export class CcRuntime extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_runtime", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Runtime",l:[
+        {AgentRuntimeArtifact:"@1",AgentRuntimeName:1,AuthorizerConfiguration:"@6",CapacityProviderConfiguration:"@17",Description:1,EnvironmentVariables:"<s>",FilesystemConfigurations:"[@18]",LifecycleConfiguration:"@22",NetworkConfiguration:"@23",PlatformVersion:1,ProtocolConfiguration:1,RequestHeaderConfiguration:"@25",RoleArn:1,Tags:"<s>"},
+        {CodeConfiguration:"@2",ContainerConfiguration:"@5"},
+        {Code:"@3",EntryPoint:"[s]",Runtime:1},
+        {S3:"@4"},
+        {Bucket:1,Prefix:1,VersionId:1},
+        {ContainerUri:1},
+        {CustomJWTAuthorizer:"@7"},
+        {AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",AllowedWorkloadConfiguration:"@8",CustomClaims:"[@10]",DiscoveryUrl:1,PrivateEndpoint:"@13",PrivateEndpointOverrides:"[@16]"},
+        {HostingEnvironments:"(@9)",WorkloadIdentities:"(s)"},
+        {Arn:1},
+        {AuthorizingClaimMatchValue:"@11",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@12"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {ManagedVpcResource:"@14",SelfManagedLatticeResource:"@15"},
+        {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
+        {ResourceConfigurationIdentifier:1},
+        {Domain:1,PrivateEndpoint:"@13"},
+        {CapacityProviderArn:1},
+        {CapacityProviderVolume:"@19",EfsAccessPoint:"@20",S3FilesAccessPoint:"@20",SessionStorage:"@21"},
+        {MountPath:1,VolumeName:1},
+        {AccessPointArn:1,MountPath:1},
+        {MountPath:1},
+        {IdleRuntimeSessionTimeout:"n",MaxLifetime:"n"},
+        {NetworkMode:1,NetworkModeConfig:"@24"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {RequestHeaderAllowlist:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuntime { return cfnRuntime.fromCfn(CcRuntime, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +175,11 @@ export class CcRuntime extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuntimeProps) {
         this._agentRuntimeArtifact.internalValue = config.agentRuntimeArtifact;
         this._agentRuntimeName = config.agentRuntimeName;
         this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
@@ -157,6 +195,9 @@ export class CcRuntime extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebFunctionEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The authentication type for the endpoint.
@@ -86,6 +87,16 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_web_function_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::WebFunctionEndpoint",l:[
+        {AuthType:1,Description:1,EndpointName:1,EndpointType:1,FunctionName:1,Regions:"(s)",RevisionWeights:"[@1]",ScalingConfig:"@2",ThrottleConfig:"@3"},
+        {RevisionId:1,Weight:"n"},
+        {MaxEnvironments:"n"},
+        {RateLimit:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebFunctionEndpoint { return cfnRuntime.fromCfn(CcWebFunctionEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWebFunctionEndpointProps) {
         this._authType = config.authType;
         this._description = config.description;
         this._endpointName = config.endpointName;
@@ -122,6 +138,9 @@ export class CcWebFunctionEndpoint extends cdktn.TerraformResource {
         this._scalingConfig.internalValue = config.scalingConfig;
         this._throttleConfig.internalValue = config.throttleConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

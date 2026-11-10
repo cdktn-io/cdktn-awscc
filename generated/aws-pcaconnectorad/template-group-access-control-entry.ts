@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateGroupAccessControlEntryProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/pcaconnectorad_template_group_access_control_entry#access_rights CcTemplateGroupAccessControlEntry#access_rights}
@@ -48,6 +49,14 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcaconnectorad_template_group_access_control_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCAConnectorAD::TemplateGroupAccessControlEntry",l:[
+        {AccessRights:"@1",GroupDisplayName:1,GroupSecurityIdentifier:1,TemplateArn:1},
+        {AutoEnroll:1,Enroll:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplateGroupAccessControlEntry { return cfnRuntime.fromCfn(CcTemplateGroupAccessControlEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcTemplateGroupAccessControlEntry extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateGroupAccessControlEntryProps) {
         this._accessRights.internalValue = config.accessRights;
         this._groupDisplayName = config.groupDisplayName;
         this._groupSecurityIdentifier = config.groupSecurityIdentifier;
         this._templateArn = config.templateArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBotVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Unique ID of resource
@@ -50,6 +51,15 @@ export class CcBotVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lex_bot_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lex::BotVersion",l:[
+        {BotId:1,BotVersionLocaleSpecification:"[@1]",Description:1},
+        {BotVersionLocaleDetails:"@2",LocaleId:1},
+        {SourceBotVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBotVersion { return cfnRuntime.fromCfn(CcBotVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcBotVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBotVersionProps) {
         this._botId = config.botId;
         this._botVersionLocaleSpecification.internalValue = config.botVersionLocaleSpecification;
         this._description = config.description;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

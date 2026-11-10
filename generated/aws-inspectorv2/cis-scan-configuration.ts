@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCisScanConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Name of the scan
@@ -56,6 +57,19 @@ export class CcCisScanConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_inspectorv2_cis_scan_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::InspectorV2::CisScanConfiguration",l:[
+        {ScanName:1,Schedule:"@1",SecurityLevel:1,Tags:"<s>",Targets:"@6"},
+        {Daily:"@2",Monthly:"@4",OneTime:"j",Weekly:"@5"},
+        {StartTime:"@3"},
+        {TimeOfDay:1,TimeZone:1},
+        {Day:1,StartTime:"@3"},
+        {Days:"[s]",StartTime:"@3"},
+        {AccountIds:"[s]",TargetResourceTags:"<[s]>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCisScanConfiguration { return cfnRuntime.fromCfn(CcCisScanConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,12 +96,20 @@ export class CcCisScanConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCisScanConfigurationProps) {
         this._scanName = config.scanName;
         this._schedule.internalValue = config.schedule;
         this._securityLevel = config.securityLevel;
         this._tags = config.tags;
         this._targets.internalValue = config.targets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

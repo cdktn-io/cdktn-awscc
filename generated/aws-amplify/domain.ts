@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/amplify_domain#app_id CcDomain#app_id}
@@ -60,6 +61,15 @@ export class CcDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::Domain",l:[
+        {AppId:1,AutoSubDomainCreationPatterns:"[s]",AutoSubDomainIAMRole:1,CertificateSettings:"@1",DomainName:1,EnableAutoSubDomain:"b",SubDomainSettings:"[@2]"},
+        {CertificateType:1,CustomCertificateArn:1},
+        {BranchName:1,Prefix:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +96,11 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
         this._appId = config.appId;
         this._autoSubDomainCreationPatterns = config.autoSubDomainCreationPatterns;
         this._autoSubDomainIamRole = config.autoSubDomainIamRole;
@@ -94,6 +109,9 @@ export class CcDomain extends cdktn.TerraformResource {
         this._enableAutoSubDomain = config.enableAutoSubDomain;
         this._subDomainSettings.internalValue = config.subDomainSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

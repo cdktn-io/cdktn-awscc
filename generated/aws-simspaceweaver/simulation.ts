@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSimulationProps extends cdktn.TerraformMetaArguments {
     /**
     * The maximum running time of the simulation.
@@ -58,6 +59,14 @@ export class CcSimulation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_simspaceweaver_simulation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SimSpaceWeaver::Simulation",l:[
+        {MaximumDuration:1,Name:1,RoleArn:1,SchemaS3Location:"@1",SnapshotS3Location:"@1"},
+        {BucketName:1,ObjectKey:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSimulation { return cfnRuntime.fromCfn(CcSimulation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,12 +93,20 @@ export class CcSimulation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSimulationProps) {
         this._maximumDuration = config.maximumDuration;
         this._name = config.name;
         this._roleArn = config.roleArn;
         this._schemaS3Location.internalValue = config.schemaS3Location;
         this._snapshotS3Location.internalValue = config.snapshotS3Location;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

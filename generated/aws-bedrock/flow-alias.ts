@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrock_flow_alias#concurrency_configuration CcFlowAlias#concurrency_configuration}
@@ -66,6 +67,15 @@ export class CcFlowAlias extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_flow_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::FlowAlias",l:[
+        {ConcurrencyConfiguration:"@1",Description:1,FlowArn:1,Name:1,RoutingConfiguration:"[@2]",Tags:"<s>"},
+        {MaxConcurrency:"n",Type:1},
+        {FlowVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowAlias { return cfnRuntime.fromCfn(CcFlowAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +102,11 @@ export class CcFlowAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowAliasProps) {
         this._concurrencyConfiguration.internalValue = config.concurrencyConfiguration;
         this._description = config.description;
         this._flowArn = config.flowArn;
@@ -99,6 +114,9 @@ export class CcFlowAlias extends cdktn.TerraformResource {
         this._routingConfiguration.internalValue = config.routingConfiguration;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

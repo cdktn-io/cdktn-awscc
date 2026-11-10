@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAcceptedPortfolioShareProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
@@ -44,6 +45,13 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_accepted_portfolio_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::AcceptedPortfolioShare",l:[
+        {AcceptLanguage:1,PortfolioId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAcceptedPortfolioShare { return cfnRuntime.fromCfn(CcAcceptedPortfolioShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcAcceptedPortfolioShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAcceptedPortfolioShareProps) {
         this._acceptLanguage = config.acceptLanguage;
         this._portfolioId = config.portfolioId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

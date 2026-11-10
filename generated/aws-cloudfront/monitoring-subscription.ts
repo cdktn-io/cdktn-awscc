@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMonitoringSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the distribution that you are enabling metrics for.
@@ -44,6 +45,15 @@ export class CcMonitoringSubscription extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_monitoring_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::MonitoringSubscription",l:[
+        {DistributionId:1,MonitoringSubscription:"@1"},
+        {RealtimeMetricsSubscriptionConfig:"@2"},
+        {RealtimeMetricsSubscriptionStatus:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMonitoringSubscription { return cfnRuntime.fromCfn(CcMonitoringSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +80,17 @@ export class CcMonitoringSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMonitoringSubscriptionProps) {
         this._distributionId = config.distributionId;
         this._monitoringSubscription.internalValue = config.monitoringSubscription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

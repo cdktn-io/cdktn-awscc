@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGameServerGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration settings to define a scaling policy for the Auto Scaling group that is optimized for game hosting. Updating this game server group property will not take effect for the created EC2 Auto Scaling group, please update the EC2 Auto Scaling group directly after creating the resource.
@@ -104,6 +105,18 @@ export class CcGameServerGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_game_server_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::GameServerGroup",l:[
+        {AutoScalingPolicy:"@1",BalancingStrategy:1,DeleteOption:1,GameServerGroupName:1,GameServerProtectionPolicy:1,InstanceDefinitions:"[@3]",LaunchTemplate:"@4",MaxSize:"n",MinSize:"n",RoleArn:1,Tags:"[@5]",VpcSubnets:"[s]"},
+        {EstimatedInstanceWarmup:"n",TargetTrackingConfiguration:"@2"},
+        {TargetValue:"n"},
+        {InstanceType:1,WeightedCapacity:1},
+        {LaunchTemplateId:1,LaunchTemplateName:1,Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGameServerGroup { return cfnRuntime.fromCfn(CcGameServerGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +143,11 @@ export class CcGameServerGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGameServerGroupProps) {
         this._autoScalingPolicy.internalValue = config.autoScalingPolicy;
         this._balancingStrategy = config.balancingStrategy;
         this._deleteOption = config.deleteOption;
@@ -143,6 +161,9 @@ export class CcGameServerGroup extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcSubnets = config.vpcSubnets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

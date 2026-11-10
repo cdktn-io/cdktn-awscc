@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS account in which the Amazon DataZone environment is created.
@@ -80,6 +81,14 @@ export class CcEnvironmentProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_environment_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::EnvironmentProfile",l:[
+        {AwsAccountId:1,AwsAccountRegion:1,Description:1,DomainIdentifier:1,EnvironmentBlueprintIdentifier:1,Name:1,ProjectIdentifier:1,UserParameters:"[@1]"},
+        {Name:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironmentProfile { return cfnRuntime.fromCfn(CcEnvironmentProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcEnvironmentProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProfileProps) {
         this._awsAccountId = config.awsAccountId;
         this._awsAccountRegion = config.awsAccountRegion;
         this._description = config.description;
@@ -115,6 +129,9 @@ export class CcEnvironmentProfile extends cdktn.TerraformResource {
         this._projectIdentifier = config.projectIdentifier;
         this._userParameters.internalValue = config.userParameters;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

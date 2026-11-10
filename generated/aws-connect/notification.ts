@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNotificationProps extends cdktn.TerraformMetaArguments {
     /**
     * The content of the notification.
@@ -68,6 +69,15 @@ export class CcNotification extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_notification", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::Notification",l:[
+        {Content:"@1",ExpiresAt:1,InstanceArn:1,Priority:1,Recipients:"(s)",Tags:"(@2)"},
+        {DeDE:1,EnUS:1,EsES:1,FrFR:1,IdID:1,ItIT:1,JaJP:1,KoKR:1,PtBR:1,ZhCN:1,ZhTW:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNotification { return cfnRuntime.fromCfn(CcNotification, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcNotification extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNotificationProps) {
         this._content.internalValue = config.content;
         this._expiresAt = config.expiresAt;
         this._instanceArn = config.instanceArn;
@@ -101,6 +116,9 @@ export class CcNotification extends cdktn.TerraformResource {
         this._recipients = config.recipients;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFunctionProps extends cdktn.TerraformMetaArguments {
     /**
     * The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is ``x86_64``.
@@ -232,6 +233,30 @@ export class CcFunction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_function", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Function",l:[
+        {Architectures:"[s]",CapacityProviderConfig:"@1",Code:"@3",CodeSigningConfigArn:1,DeadLetterConfig:"@4",Description:1,DurableConfig:"@5",Environment:"@6",EphemeralStorage:"@7",FileSystemConfigs:"[@8]",FunctionName:1,FunctionScalingConfig:"@9",Handler:1,ImageConfig:"@10",KmsKeyArn:1,Layers:"[s]",LoggingConfig:"@11",MemorySize:"n",PackageType:1,PublishToLatestPublished:"b",RecursiveLoop:1,ReservedConcurrentExecutions:"n",Role:1,Runtime:1,RuntimeManagementConfig:"@12",SnapStart:"@13",Tags:"(@14)",TenancyConfig:"@15",Timeout:"n",TracingConfig:"@16",VpcConfig:"@17"},
+        {LambdaManagedInstancesCapacityProviderConfig:"@2"},
+        {CapacityProviderArn:1,ExecutionEnvironmentMemoryGiBPerVCpu:"n",PerExecutionEnvironmentMaxConcurrency:"n"},
+        {ImageUri:1,S3Bucket:1,S3Key:1,S3ObjectStorageMode:1,S3ObjectVersion:1,SourceKMSKeyArn:1,ZipFile:1},
+        {TargetArn:1},
+        {ExecutionTimeout:"n",KMSKeyArn:0,RetentionPeriodInDays:"n"},
+        {Variables:"<s>"},
+        {Size:"n"},
+        {Arn:1,LocalMountPath:1,S3FilesConfig:0},
+        {MaxExecutionEnvironments:"n",MinExecutionEnvironments:"n"},
+        {Command:"[s]",EntryPoint:"[s]",WorkingDirectory:1},
+        {ApplicationLogLevel:1,LogFormat:1,LogGroup:1,SystemLogLevel:1},
+        {RuntimeVersionArn:1,UpdateRuntimeOn:1},
+        {ApplyOn:1},
+        {Key:1,Value:1},
+        {TenantIsolationMode:1},
+        {Mode:1},
+        {Ipv6AllowedForDualStack:["b","ipv_6_allowed_for_dual_stack"],SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFunction { return cfnRuntime.fromCfn(CcFunction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -258,6 +283,11 @@ export class CcFunction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFunctionProps) {
         this._architectures = config.architectures;
         this._capacityProviderConfig.internalValue = config.capacityProviderConfig;
         this._code.internalValue = config.code;
@@ -290,6 +320,9 @@ export class CcFunction extends cdktn.TerraformResource {
         this._tracingConfig.internalValue = config.tracingConfig;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

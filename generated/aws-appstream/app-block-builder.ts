@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppBlockBuilderProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appstream_app_block_builder#access_endpoints CcAppBlockBuilder#access_endpoints}
@@ -80,6 +81,16 @@ export class CcAppBlockBuilder extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_app_block_builder", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::AppBlockBuilder",l:[
+        {AccessEndpoints:"(@1)",AppBlockArns:"(s)",Description:1,DisableIMDSV1:"b",DisplayName:1,EnableDefaultInternetAccess:"b",IamRoleArn:1,InstanceType:1,Name:1,Platform:1,Tags:"(@2)",VpcConfig:"@3"},
+        {EndpointType:1,VpceId:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppBlockBuilder { return cfnRuntime.fromCfn(CcAppBlockBuilder, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +117,11 @@ export class CcAppBlockBuilder extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppBlockBuilderProps) {
         this._accessEndpoints.internalValue = config.accessEndpoints;
         this._appBlockArns = config.appBlockArns;
         this._description = config.description;
@@ -119,6 +135,9 @@ export class CcAppBlockBuilder extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

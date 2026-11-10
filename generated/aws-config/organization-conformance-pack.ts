@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOrganizationConformancePackProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of ConformancePackInputParameter objects.
@@ -80,6 +81,15 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_organization_conformance_pack", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::OrganizationConformancePack",l:[
+        {ConformancePackInputParameters:"[@1]",DeliveryS3Bucket:1,DeliveryS3KeyPrefix:1,ExcludedAccounts:"[s]",OrganizationConformancePackName:1,Tags:"[@2]",TemplateBody:1,TemplateS3Uri:1},
+        {ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOrganizationConformancePack { return cfnRuntime.fromCfn(CcOrganizationConformancePack, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOrganizationConformancePackProps) {
         this._conformancePackInputParameters.internalValue = config.conformancePackInputParameters;
         this._deliveryS3Bucket = config.deliveryS3Bucket;
         this._deliveryS3KeyPrefix = config.deliveryS3KeyPrefix;
@@ -115,6 +130,9 @@ export class CcOrganizationConformancePack extends cdktn.TerraformResource {
         this._templateBody = config.templateBody;
         this._templateS3Uri = config.templateS3Uri;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

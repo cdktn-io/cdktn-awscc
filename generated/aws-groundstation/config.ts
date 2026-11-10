@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/groundstation_config#config_data CcConfig#config_data}
@@ -44,6 +45,29 @@ export class CcConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_groundstation_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GroundStation::Config",l:[
+        {ConfigData:"@1",Name:1,Tags:"[@16]"},
+        {AntennaDownlinkConfig:"@2",AntennaDownlinkDemodDecodeConfig:"@5",AntennaUplinkConfig:"@7",DataflowEndpointConfig:"@9",S3RecordingConfig:"@10",TelemetrySinkConfig:"@11",TrackingConfig:"@14",UplinkEchoConfig:"@15"},
+        {SpectrumConfig:"@3"},
+        {Bandwidth:"@4",CenterFrequency:"@4",Polarization:1},
+        {Units:1,Value:"n"},
+        {DecodeConfig:"@6",DemodulationConfig:"@6",SpectrumConfig:"@3"},
+        {UnvalidatedJSON:1},
+        {SpectrumConfig:"@8",TargetEirp:"@4",TransmitDisabled:"b"},
+        {CenterFrequency:"@4",Polarization:1},
+        {DataflowEndpointName:1,DataflowEndpointRegion:1},
+        {BucketArn:1,Prefix:1,RoleArn:1},
+        {TelemetrySinkData:"@12",TelemetrySinkType:1},
+        {KinesisDataStreamData:"@13"},
+        {KinesisDataStreamArn:1,KinesisRoleArn:1},
+        {Autotrack:1},
+        {AntennaUplinkConfigArn:1,Enabled:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfig { return cfnRuntime.fromCfn(CcConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +94,18 @@ export class CcConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigProps) {
         this._configData.internalValue = config.configData;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudAutonomousVmClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The data storage size allocated for Autonomous Databases in the Autonomous VM cluster, in TB.
@@ -134,6 +135,16 @@ export class CcCloudAutonomousVmCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_odb_cloud_autonomous_vm_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ODB::CloudAutonomousVmCluster",l:[
+        {AutonomousDataStorageSizeInTBs:"n",CloudExadataInfrastructureId:1,CpuCoreCountPerNode:"n",DbServers:"[s]",Description:1,DisplayName:1,IamRoles:"(@1)",IsMtlsEnabledVmCluster:"b",LicenseModel:1,MaintenanceWindow:"@2",MemoryPerOracleComputeUnitInGBs:"n",OdbNetworkId:1,ScanListenerPortNonTls:"n",ScanListenerPortTls:"n",Tags:"[@3]",TimeZone:1,TotalContainerDatabases:"n"},
+        {AwsIntegration:1,IamRoleArn:1,Status:1},
+        {DaysOfWeek:"[s]",HoursOfDay:"[n]",LeadTimeInWeeks:"n",Months:"[s]",Preference:1,WeeksOfMonth:"[n]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudAutonomousVmCluster { return cfnRuntime.fromCfn(CcCloudAutonomousVmCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -160,6 +171,11 @@ export class CcCloudAutonomousVmCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudAutonomousVmClusterProps = {}) {
         this._autonomousDataStorageSizeInTBs = config.autonomousDataStorageSizeInTBs;
         this._cloudExadataInfrastructureId = config.cloudExadataInfrastructureId;
         this._cpuCoreCountPerNode = config.cpuCoreCountPerNode;
@@ -178,6 +194,9 @@ export class CcCloudAutonomousVmCluster extends cdktn.TerraformResource {
         this._timeZone = config.timeZone;
         this._totalContainerDatabases = config.totalContainerDatabases;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

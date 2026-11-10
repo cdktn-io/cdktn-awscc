@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspacesPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspaces_workspaces_pool#application_settings CcWorkspacesPool#application_settings}
@@ -68,6 +69,17 @@ export class CcWorkspacesPool extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspaces_workspaces_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpaces::WorkspacesPool",l:[
+        {ApplicationSettings:"@1",BundleId:1,Capacity:"@2",Description:1,DirectoryId:1,PoolName:1,RunningMode:1,Tags:"[@3]",TimeoutSettings:"@4"},
+        {SettingsGroup:1,Status:1},
+        {DesiredUserSessions:"n"},
+        {Key:1,Value:1},
+        {DisconnectTimeoutInSeconds:"n",IdleDisconnectTimeoutInSeconds:"n",MaxUserDurationInSeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspacesPool { return cfnRuntime.fromCfn(CcWorkspacesPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcWorkspacesPool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspacesPoolProps) {
         this._applicationSettings.internalValue = config.applicationSettings;
         this._bundleId = config.bundleId;
         this._capacity.internalValue = config.capacity;
@@ -104,6 +121,9 @@ export class CcWorkspacesPool extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeoutSettings.internalValue = config.timeoutSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomActionTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * The category of the custom action, such as a build action or a test action.
@@ -80,6 +81,17 @@ export class CcCustomActionType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codepipeline_custom_action_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodePipeline::CustomActionType",l:[
+        {Category:1,ConfigurationProperties:"(@1)",InputArtifactDetails:"@2",OutputArtifactDetails:"@2",Provider:0,Settings:"@3",Tags:"[@4]",Version:1},
+        {Description:1,Key:"b",Name:1,Queryable:"b",Required:"b",Secret:"b",Type:1},
+        {MaximumCount:"n",MinimumCount:"n"},
+        {EntityUrlTemplate:1,ExecutionUrlTemplate:1,RevisionUrlTemplate:1,ThirdPartyConfigurationUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomActionType { return cfnRuntime.fromCfn(CcCustomActionType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +118,11 @@ export class CcCustomActionType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomActionTypeProps) {
         this._category = config.category;
         this._configurationProperties.internalValue = config.configurationProperties;
         this._inputArtifactDetails.internalValue = config.inputArtifactDetails;
@@ -115,6 +132,9 @@ export class CcCustomActionType extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._version = config.version;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMaintenanceWindowTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * The specification for whether tasks should continue to run after the cutoff time specified in the maintenance windows is reached.
@@ -116,6 +117,22 @@ export class CcMaintenanceWindowTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_maintenance_window_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::MaintenanceWindowTask",l:[
+        {CutoffBehavior:1,Description:1,LoggingInfo:"@1",MaxConcurrency:1,MaxErrors:1,Name:1,Priority:"n",ServiceRoleArn:1,Targets:"[@2]",TaskArn:1,TaskInvocationParameters:"@3",TaskParameters:"j",TaskType:1,WindowId:1},
+        {Region:1,S3Bucket:1,S3Prefix:1},
+        {Key:1,Values:"[s]"},
+        {MaintenanceWindowAutomationParameters:"@4",MaintenanceWindowLambdaParameters:"@5",MaintenanceWindowRunCommandParameters:"@6",MaintenanceWindowStepFunctionsParameters:"@9"},
+        {DocumentVersion:1,Parameters:"j"},
+        {ClientContext:1,Payload:1,Qualifier:1},
+        {CloudWatchOutputConfig:["@7","cloudwatch_output_config"],Comment:1,DocumentHash:1,DocumentHashType:1,DocumentVersion:1,NotificationConfig:"@8",OutputS3BucketName:1,OutputS3KeyPrefix:1,Parameters:"j",ServiceRoleArn:1,TimeoutSeconds:"n"},
+        {CloudWatchLogGroupName:["s","cloudwatch_log_group_name"],CloudWatchOutputEnabled:["b","cloudwatch_output_enabled"]},
+        {NotificationArn:1,NotificationEvents:"[s]",NotificationType:1},
+        {Input:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMaintenanceWindowTask { return cfnRuntime.fromCfn(CcMaintenanceWindowTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +159,11 @@ export class CcMaintenanceWindowTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMaintenanceWindowTaskProps) {
         this._cutoffBehavior = config.cutoffBehavior;
         this._description = config.description;
         this._loggingInfo.internalValue = config.loggingInfo;
@@ -157,6 +179,9 @@ export class CcMaintenanceWindowTask extends cdktn.TerraformResource {
         this._taskType = config.taskType;
         this._windowId = config.windowId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

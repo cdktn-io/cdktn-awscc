@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCProps extends cdktn.TerraformMetaArguments {
     /**
     * The IPv4 network range for the VPC, in CIDR notation. For example, ``10.0.0.0/16``. We modify the specified CIDR block to its canonical form; for example, if you specify ``100.68.0.18/18``, we modify it to ``100.68.0.0/18``.
@@ -88,6 +89,15 @@ export class CcVPC extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPC",l:[
+        {CidrBlock:1,EnableDnsHostnames:"b",EnableDnsSupport:"b",InstanceTenancy:1,Ipv4IpamPoolId:["s","ipv_4_ipam_pool_id"],Ipv4NetmaskLength:["n","ipv_4_netmask_length"],Tags:"[@1]",VpcEncryptionControl:"@2"},
+        {Key:1,Value:1},
+        {EgressOnlyInternetGatewayExclusion:1,ElasticFileSystemExclusion:1,InternetGatewayExclusion:1,LambdaExclusion:1,Mode:1,NatGatewayExclusion:1,ResourceExclusions:0,State:0,StateMessage:0,VirtualPrivateGatewayExclusion:1,VpcEncryptionControlId:0,VpcId:0,VpcLatticeExclusion:1,VpcPeeringExclusion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPC { return cfnRuntime.fromCfn(CcVPC, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +124,11 @@ export class CcVPC extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCProps = {}) {
         this._cidrBlock = config.cidrBlock;
         this._enableDnsHostnames = config.enableDnsHostnames;
         this._enableDnsSupport = config.enableDnsSupport;
@@ -123,6 +138,9 @@ export class CcVPC extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcEncryptionControl.internalValue = config.vpcEncryptionControl;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

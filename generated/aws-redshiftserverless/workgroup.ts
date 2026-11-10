@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkgroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The base compute capacity of the workgroup in Redshift Processing Units (RPUs).
@@ -138,6 +139,20 @@ export class CcWorkgroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshiftserverless_workgroup", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RedshiftServerless::Workgroup",l:[
+        {BaseCapacity:"n",ConfigParameters:"(@1)",EnhancedVpcRouting:"b",MaxCapacity:"n",NamespaceName:1,Port:"n",PricePerformanceTarget:"@2",PubliclyAccessible:"b",RecoveryPointId:1,SecurityGroupIds:"[s]",SnapshotArn:1,SnapshotName:1,SnapshotOwnerAccount:1,SubnetIds:"[s]",Tags:"[@3]",TrackName:1,Workgroup:"@4",WorkgroupName:1},
+        {ParameterKey:1,ParameterValue:1},
+        {Level:"n",Status:1},
+        {Key:1,Value:1},
+        {BaseCapacity:0,ConfigParameters:0,CreationDate:0,Endpoint:"@5",EnhancedVpcRouting:0,MaxCapacity:0,NamespaceName:0,PricePerformanceTarget:"@2",PubliclyAccessible:0,SecurityGroupIds:0,Status:0,SubnetIds:0,TrackName:0,WorkgroupArn:0,WorkgroupId:0,WorkgroupName:0},
+        {Address:0,Port:0,VpcEndpoints:"[@6]"},
+        {NetworkInterfaces:"[@7]",VpcEndpointId:1,VpcId:1},
+        {AvailabilityZone:1,NetworkInterfaceId:1,PrivateIpAddress:1,SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkgroup { return cfnRuntime.fromCfn(CcWorkgroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -164,6 +179,11 @@ export class CcWorkgroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkgroupProps) {
         this._baseCapacity = config.baseCapacity;
         this._configParameters.internalValue = config.configParameters;
         this._enhancedVpcRouting = config.enhancedVpcRouting;
@@ -183,6 +203,9 @@ export class CcWorkgroup extends cdktn.TerraformResource {
         this._workgroup.internalValue = config.workgroup;
         this._workgroupName = config.workgroupName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

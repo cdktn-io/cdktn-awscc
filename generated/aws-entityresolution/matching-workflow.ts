@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMatchingWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the MatchingWorkflow
@@ -68,6 +69,27 @@ export class CcMatchingWorkflow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_entityresolution_matching_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EntityResolution::MatchingWorkflow",l:[
+        {Description:1,IncrementalRunConfig:"@1",InputSourceConfig:"[@2]",OutputSourceConfig:"[@3]",ResolutionTechniques:"@6",RoleArn:1,Tags:"(@14)",WorkflowName:1},
+        {IncrementalRunType:1},
+        {ApplyNormalization:"b",InputSourceARN:1,SchemaArn:1},
+        {ApplyNormalization:"b",CustomerProfilesIntegrationConfig:"@4",KMSArn:1,Output:"[@5]",OutputS3Path:1},
+        {DomainArn:1,ObjectTypeArn:1},
+        {Hashed:"b",Name:1},
+        {EnableRealTimeMatching:"b",ProviderProperties:"@7",ResolutionType:1,RuleBasedProperties:"@9",RuleConditionProperties:"@11"},
+        {IntermediateSourceConfiguration:"@8",ProviderConfiguration:"<s>",ProviderServiceArn:1},
+        {IntermediateS3Path:1},
+        {AttributeMatchingModel:1,MatchPurpose:1,Rules:"[@10]"},
+        {MatchingKeys:"[s]",RuleName:1},
+        {MatchingConfig:"@12",Rules:"[@13]"},
+        {EnableTransitiveMatching:"b"},
+        {Condition:1,RuleName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMatchingWorkflow { return cfnRuntime.fromCfn(CcMatchingWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +116,11 @@ export class CcMatchingWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMatchingWorkflowProps) {
         this._description = config.description;
         this._incrementalRunConfig.internalValue = config.incrementalRunConfig;
         this._inputSourceConfig.internalValue = config.inputSourceConfig;
@@ -103,6 +130,9 @@ export class CcMatchingWorkflow extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workflowName = config.workflowName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationConfigurationTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether to associate the default Elastic Disaster Recovery Security group with the Replication Configuration Template.
@@ -128,6 +129,15 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_drs_replication_configuration_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DRS::ReplicationConfigurationTemplate",l:[
+        {AssociateDefaultSecurityGroup:"b",AutoReplicateNewDisks:"b",BandwidthThrottling:"n",CreatePublicIP:"b",DataPlaneRouting:1,DefaultLargeStagingDiskType:1,EbsEncryption:1,EbsEncryptionKeyArn:1,InternetProtocol:1,PitPolicy:"[@1]",ReplicationServerInstanceType:1,ReplicationServersSecurityGroupsIDs:"[s]",StagingAreaSubnetId:1,StagingAreaTags:"<s>",Tags:"(@2)",UseDedicatedReplicationServer:"b"},
+        {Enabled:"b",Interval:"n",RetentionDuration:"n",RuleID:"n",Units:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationConfigurationTemplate { return cfnRuntime.fromCfn(CcReplicationConfigurationTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +164,11 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationConfigurationTemplateProps) {
         this._associateDefaultSecurityGroup = config.associateDefaultSecurityGroup;
         this._autoReplicateNewDisks = config.autoReplicateNewDisks;
         this._bandwidthThrottling = config.bandwidthThrottling;
@@ -171,6 +186,9 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
         this._tags.internalValue = config.tags;
         this._useDedicatedReplicationServer = config.useDedicatedReplicationServer;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

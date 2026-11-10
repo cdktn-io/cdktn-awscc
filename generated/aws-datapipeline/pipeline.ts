@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to validate and start the pipeline or stop an active pipeline. By default, the value is set to true.
@@ -74,6 +75,19 @@ export class CcPipeline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datapipeline_pipeline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataPipeline::Pipeline",l:[
+        {Activate:"b",Description:1,Name:1,ParameterObjects:"[@1]",ParameterValues:"[@3]",PipelineObjects:"[@4]",PipelineTags:"[@6]"},
+        {Attributes:"[@2]",Id:1},
+        {Key:1,StringValue:1},
+        {Id:1,StringValue:1},
+        {Fields:"[@5]",Id:1,Name:1},
+        {Key:1,RefValue:1,StringValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipeline { return cfnRuntime.fromCfn(CcPipeline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +114,11 @@ export class CcPipeline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPipelineProps) {
         this._activate = config.activate;
         this._description = config.description;
         this._name = config.name;
@@ -108,6 +127,9 @@ export class CcPipeline extends cdktn.TerraformResource {
         this._pipelineObjects.internalValue = config.pipelineObjects;
         this._pipelineTags.internalValue = config.pipelineTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

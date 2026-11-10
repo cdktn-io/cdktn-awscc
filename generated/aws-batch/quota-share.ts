@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQuotaShareProps extends cdktn.TerraformMetaArguments {
     /**
     * A list that specifies the quantity and type of compute capacity allocated to the quota share.
@@ -74,6 +75,16 @@ export class CcQuotaShare extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_quota_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::QuotaShare",l:[
+        {CapacityLimits:"[@1]",JobQueue:1,PreemptionConfiguration:"@2",QuotaShareName:1,ResourceSharingConfiguration:"@3",State:1,Tags:"<s>"},
+        {CapacityUnit:1,MaxCapacity:"n"},
+        {InSharePreemption:1},
+        {BorrowLimit:"n",Strategy:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQuotaShare { return cfnRuntime.fromCfn(CcQuotaShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcQuotaShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQuotaShareProps) {
         this._capacityLimits.internalValue = config.capacityLimits;
         this._jobQueue = config.jobQueue;
         this._preemptionConfiguration.internalValue = config.preemptionConfiguration;
@@ -108,6 +124,9 @@ export class CcQuotaShare extends cdktn.TerraformResource {
         this._state = config.state;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBProxyTargetGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_proxy_target_group#connection_pool_configuration_info CcDBProxyTargetGroup#connection_pool_configuration_info}
@@ -62,6 +63,15 @@ export class CcDBProxyTargetGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_proxy_target_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBProxyTargetGroup",l:[
+        {ConnectionPoolConfigurationInfo:"@1",DBClusterIdentifiers:"[s]",DBInstanceIdentifiers:"[s]",DBProxyName:1,Tags:"(@2)",TargetGroupName:1},
+        {ConnectionBorrowTimeout:"n",InitQuery:1,MaxConnectionsPercent:"n",MaxIdleConnectionsPercent:"n",SessionPinningFilters:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBProxyTargetGroup { return cfnRuntime.fromCfn(CcDBProxyTargetGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +98,11 @@ export class CcDBProxyTargetGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBProxyTargetGroupProps) {
         this._connectionPoolConfigurationInfo.internalValue = config.connectionPoolConfigurationInfo;
         this._dbClusterIdentifiers = config.dbClusterIdentifiers;
         this._dbInstanceIdentifiers = config.dbInstanceIdentifiers;
@@ -95,6 +110,9 @@ export class CcDBProxyTargetGroup extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetGroupName = config.targetGroupName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

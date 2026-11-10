@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of attributes that describe the key schema for the table and indexes.
@@ -176,6 +177,36 @@ export class CcTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dynamodb_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DynamoDB::Table",l:[
+        {AttributeDefinitions:"[@1]",BillingMode:1,ContributorInsightsSpecification:"@2",DeletionProtectionEnabled:"b",GlobalSecondaryIndexes:"[@3]",ImportSourceSpecification:"@9",KeySchema:"j",KinesisStreamSpecification:"@13",LocalSecondaryIndexes:"[@14]",OnDemandThroughput:"@5",PointInTimeRecoverySpecification:"@15",ProvisionedThroughput:"@7",ResourcePolicy:"@16",SSESpecification:"@17",StreamSpecification:"@18",TableClass:1,TableName:1,Tags:"[@19]",TimeToLiveSpecification:"@20",VectorIndexes:"(@21)",WarmThroughput:"@8"},
+        {AttributeName:1,AttributeType:1},
+        {Enabled:"b",Mode:1},
+        {ContributorInsightsSpecification:"@2",IndexName:1,KeySchema:"[@4]",OnDemandThroughput:"@5",Projection:"@6",ProvisionedThroughput:"@7",WarmThroughput:"@8"},
+        {AttributeName:1,KeyType:1},
+        {MaxReadRequestUnits:"n",MaxWriteRequestUnits:"n"},
+        {NonKeyAttributes:"[s]",ProjectionType:1},
+        {ReadCapacityUnits:"n",WriteCapacityUnits:"n"},
+        {ReadUnitsPerSecond:"n",WriteUnitsPerSecond:"n"},
+        {InputCompressionType:1,InputFormat:1,InputFormatOptions:"@10",S3BucketSource:"@12"},
+        {Csv:"@11"},
+        {Delimiter:1,HeaderList:"[s]"},
+        {S3Bucket:1,S3BucketOwner:1,S3KeyPrefix:1},
+        {ApproximateCreationDateTimePrecision:1,StreamArn:1},
+        {IndexName:1,KeySchema:"[@4]",Projection:"@6"},
+        {PointInTimeRecoveryEnabled:"b",RecoveryPeriodInDays:"n"},
+        {PolicyDocument:"j"},
+        {KMSMasterKeyId:1,SSEEnabled:"b",SSEType:1},
+        {ResourcePolicy:"@16",StreamViewType:1,Tags:"(@19)"},
+        {Key:1,Value:1},
+        {AttributeName:1,Enabled:"b"},
+        {Dimensions:"n",DistanceFunction:1,IndexName:1,Projection:"@6",SearchSchema:"(@22)",VectorAttribute:"@23"},
+        {AttributeName:1,SearchSchemaElementType:1},
+        {AttributeName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTable { return cfnRuntime.fromCfn(CcTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -202,6 +233,11 @@ export class CcTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableProps) {
         this._attributeDefinitions.internalValue = config.attributeDefinitions;
         this._billingMode = config.billingMode;
         this._contributorInsightsSpecification.internalValue = config.contributorInsightsSpecification;
@@ -224,6 +260,9 @@ export class CcTable extends cdktn.TerraformResource {
         this._vectorIndexes.internalValue = config.vectorIndexes;
         this._warmThroughput.internalValue = config.warmThroughput;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

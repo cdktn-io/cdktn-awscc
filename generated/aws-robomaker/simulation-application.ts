@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSimulationApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The current revision id.
@@ -80,6 +81,15 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_robomaker_simulation_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RoboMaker::SimulationApplication",l:[
+        {CurrentRevisionId:1,Environment:1,Name:1,RenderingEngine:"@1",RobotSoftwareSuite:"@1",SimulationSoftwareSuite:"@1",Sources:"[@2]",Tags:"<s>"},
+        {Name:1,Version:1},
+        {Architecture:1,S3Bucket:1,S3Key:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSimulationApplication { return cfnRuntime.fromCfn(CcSimulationApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSimulationApplicationProps) {
         this._currentRevisionId = config.currentRevisionId;
         this._environment = config.environment;
         this._name = config.name;
@@ -115,6 +130,9 @@ export class CcSimulationApplication extends cdktn.TerraformResource {
         this._sources.internalValue = config.sources;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

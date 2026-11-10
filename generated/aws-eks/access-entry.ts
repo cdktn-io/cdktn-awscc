@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessEntryProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of access policies that are associated with the access entry.
@@ -74,6 +75,16 @@ export class CcAccessEntry extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_access_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::AccessEntry",l:[
+        {AccessPolicies:"(@1)",ClusterName:1,KubernetesGroups:"(s)",PrincipalArn:1,Tags:"(@3)",Type:1,Username:1},
+        {AccessScope:"@2",PolicyArn:1},
+        {Namespaces:"(s)",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessEntry { return cfnRuntime.fromCfn(CcAccessEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcAccessEntry extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessEntryProps) {
         this._accessPolicies.internalValue = config.accessPolicies;
         this._clusterName = config.clusterName;
         this._kubernetesGroups = config.kubernetesGroups;
@@ -108,6 +124,9 @@ export class CcAccessEntry extends cdktn.TerraformResource {
         this._type = config.type;
         this._username = config.username;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

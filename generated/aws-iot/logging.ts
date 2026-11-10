@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoggingProps extends cdktn.TerraformMetaArguments {
     /**
     * Your 12-digit account ID (used as the primary identifier for the CloudFormation resource).
@@ -56,6 +57,14 @@ export class CcLogging extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_logging", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::Logging",l:[
+        {AccountId:1,DefaultLogLevel:1,EventConfigurations:"[@1]",RoleArn:1},
+        {EventType:1,LogDestination:1,LogLevel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogging { return cfnRuntime.fromCfn(CcLogging, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcLogging extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoggingProps) {
         this._accountId = config.accountId;
         this._defaultLogLevel = config.defaultLogLevel;
         this._eventConfigurations.internalValue = config.eventConfigurations;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

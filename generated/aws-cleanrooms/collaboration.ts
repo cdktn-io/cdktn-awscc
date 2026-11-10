@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCollaborationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_collaboration#allowed_result_regions CcCollaboration#allowed_result_regions}
@@ -94,6 +95,20 @@ export class CcCollaboration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_collaboration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::Collaboration",l:[
+        {AllowedResultRegions:"(s)",AnalyticsEngine:1,AutoApprovedChangeTypes:"(s)",CreatorDisplayName:1,CreatorMLMemberAbilities:"@1",CreatorMemberAbilities:"(s)",CreatorPaymentConfiguration:"@2",DataEncryptionMetadata:"@5",Description:1,IsMetricsEnabled:"b",JobLogStatus:1,Members:"[@6]",Name:1,QueryLogStatus:1,Tags:"(@7)"},
+        {CustomMLMemberAbilities:"(s)"},
+        {JobCompute:"@3",MachineLearning:"@4",QueryCompute:"@3"},
+        {IsResponsible:"b"},
+        {ModelInference:"@3",ModelTraining:"@3",SyntheticDataGeneration:"@3"},
+        {AllowCleartext:"b",AllowDuplicates:"b",AllowJoinsOnColumnsWithDifferentNames:"b",PreserveNulls:"b"},
+        {AccountId:1,DisplayName:1,MLMemberAbilities:"@1",MemberAbilities:"(s)",PaymentConfiguration:"@2"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCollaboration { return cfnRuntime.fromCfn(CcCollaboration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -120,6 +135,11 @@ export class CcCollaboration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCollaborationProps) {
         this._allowedResultRegions = config.allowedResultRegions;
         this._analyticsEngine = config.analyticsEngine;
         this._autoApprovedChangeTypes = config.autoApprovedChangeTypes;
@@ -136,6 +156,9 @@ export class CcCollaboration extends cdktn.TerraformResource {
         this._queryLogStatus = config.queryLogStatus;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKeyspaceProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether client-side timestamps are enabled (true) or disabled (false) for all tables in the keyspace. To add a Region to a single-Region keyspace with at least one table, the value must be set to true. After you enabled client-side timestamps for a table, you can?t disable it again.
@@ -52,6 +53,15 @@ export class CcKeyspace extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cassandra_keyspace", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cassandra::Keyspace",l:[
+        {ClientSideTimestampsEnabled:"b",KeyspaceName:1,ReplicationSpecification:"@1",Tags:"[@2]"},
+        {RegionList:"(s)",ReplicationStrategy:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKeyspace { return cfnRuntime.fromCfn(CcKeyspace, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,11 +88,19 @@ export class CcKeyspace extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKeyspaceProps = {}) {
         this._clientSideTimestampsEnabled = config.clientSideTimestampsEnabled;
         this._keyspaceName = config.keyspaceName;
         this._replicationSpecification.internalValue = config.replicationSpecification;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

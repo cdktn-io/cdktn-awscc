@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolRiskConfigurationAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_risk_configuration_attachment#account_takeover_risk_configuration CcUserPoolRiskConfigurationAttachment#account_takeover_risk_configuration}
@@ -52,6 +53,21 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_risk_configuration_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolRiskConfigurationAttachment",l:[
+        {AccountTakeoverRiskConfiguration:"@1",ClientId:1,CompromisedCredentialsRiskConfiguration:"@6",RiskExceptionConfiguration:"@8",UserPoolId:1},
+        {Actions:"@2",NotifyConfiguration:"@4"},
+        {HighAction:"@3",LowAction:"@3",MediumAction:"@3"},
+        {EventAction:1,Notify:"b"},
+        {BlockEmail:"@5",From:1,MfaEmail:"@5",NoActionEmail:"@5",ReplyTo:1,SourceArn:1},
+        {HtmlBody:1,Subject:1,TextBody:1},
+        {Actions:"@7",EventFilter:"[s]"},
+        {EventAction:1},
+        {BlockedIPRangeList:"[s]",SkippedIPRangeList:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolRiskConfigurationAttachment { return cfnRuntime.fromCfn(CcUserPoolRiskConfigurationAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +94,20 @@ export class CcUserPoolRiskConfigurationAttachment extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolRiskConfigurationAttachmentProps) {
         this._accountTakeoverRiskConfiguration.internalValue = config.accountTakeoverRiskConfiguration;
         this._clientId = config.clientId;
         this._compromisedCredentialsRiskConfiguration.internalValue = config.compromisedCredentialsRiskConfiguration;
         this._riskExceptionConfiguration.internalValue = config.riskExceptionConfiguration;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

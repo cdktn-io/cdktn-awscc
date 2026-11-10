@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImageProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the container recipe that defines how images are configured and tested.
@@ -110,6 +111,21 @@ export class CcImage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_image", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::Image",l:[
+        {ContainerRecipeArn:1,DeletionSettings:"@1",DistributionConfigurationArn:1,EnhancedImageMetadataEnabled:"b",ExecutionRole:1,ImagePipelineExecutionSettings:"@2",ImageRecipeArn:1,ImageScanningConfiguration:"@3",ImageTestsConfiguration:"@5",InfrastructureConfigurationArn:1,LoggingConfiguration:"@6",Tags:"<s>",Workflows:"[@7]"},
+        {ExecutionRole:1},
+        {DeploymentId:1,OnUpdate:"b"},
+        {EcrConfiguration:"@4",ImageScanningEnabled:"b"},
+        {ContainerTags:"[s]",RepositoryName:1},
+        {ImageTestsEnabled:"b",TimeoutMinutes:"n"},
+        {LogGroupName:1},
+        {OnFailure:1,ParallelGroup:1,Parameters:"[@8]",WorkflowArn:1},
+        {Name:1,Value:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImage { return cfnRuntime.fromCfn(CcImage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +152,11 @@ export class CcImage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcImageProps = {}) {
         this._containerRecipeArn = config.containerRecipeArn;
         this._deletionSettings.internalValue = config.deletionSettings;
         this._distributionConfigurationArn = config.distributionConfigurationArn;
@@ -150,6 +171,9 @@ export class CcImage extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._workflows.internalValue = config.workflows;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

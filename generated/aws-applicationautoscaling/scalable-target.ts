@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScalableTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * The maximum value that you plan to scale out to. When a scaling policy is in effect, Application Auto Scaling can scale out (expand) as needed to the maximum capacity limit in response to changing demand.
@@ -133,6 +134,17 @@ export class CcScalableTarget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_applicationautoscaling_scalable_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApplicationAutoScaling::ScalableTarget",l:[
+        {MaxCapacity:"n",MinCapacity:"n",ResourceId:1,RoleARN:1,ScalableDimension:1,ScheduledActions:"(@1)",ServiceNamespace:1,SuspendedState:"@3",Tags:"(@4)"},
+        {EndTime:1,ScalableTargetAction:"@2",Schedule:1,ScheduledActionName:1,StartTime:1,Timezone:1},
+        {MaxCapacity:"n",MinCapacity:"n"},
+        {DynamicScalingInSuspended:"b",DynamicScalingOutSuspended:"b",ScheduledScalingSuspended:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScalableTarget { return cfnRuntime.fromCfn(CcScalableTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -159,6 +171,11 @@ export class CcScalableTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScalableTargetProps) {
         this._maxCapacity = config.maxCapacity;
         this._minCapacity = config.minCapacity;
         this._resourceId = config.resourceId;
@@ -169,6 +186,9 @@ export class CcScalableTarget extends cdktn.TerraformResource {
         this._suspendedState.internalValue = config.suspendedState;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

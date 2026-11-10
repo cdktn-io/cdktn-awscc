@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInfluxDBClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The allocated storage for the InfluxDB cluster.
@@ -146,6 +147,17 @@ export class CcInfluxDBCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_timestream_influx_db_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Timestream::InfluxDBCluster",l:[
+        {AllocatedStorage:"n",Bucket:1,DbInstanceType:1,DbParameterGroupIdentifier:1,DbStorageType:1,DeploymentType:1,FailoverMode:1,LogDeliveryConfiguration:"@1",MaintenanceSchedule:"@3",Name:1,NetworkType:1,Organization:1,Password:1,Port:"n",PubliclyAccessible:"b",Tags:"(@4)",Username:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
+        {S3Configuration:"@2"},
+        {BucketName:1,Enabled:"b"},
+        {PreferredMaintenanceWindow:1,Timezone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInfluxDBCluster { return cfnRuntime.fromCfn(CcInfluxDBCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +184,11 @@ export class CcInfluxDBCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInfluxDBClusterProps = {}) {
         this._allocatedStorage = config.allocatedStorage;
         this._bucket = config.bucket;
         this._dbInstanceType = config.dbInstanceType;
@@ -192,6 +209,9 @@ export class CcInfluxDBCluster extends cdktn.TerraformResource {
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
         this._vpcSubnetIds = config.vpcSubnetIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

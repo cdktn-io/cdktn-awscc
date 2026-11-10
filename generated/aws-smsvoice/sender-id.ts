@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSenderIdProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true the sender ID can't be deleted. By default this is set to false.
@@ -56,6 +57,14 @@ export class CcSenderId extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_sender_id", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::SenderId",l:[
+        {DeletionProtectionEnabled:"b",IsoCountryCode:1,SenderId:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSenderId { return cfnRuntime.fromCfn(CcSenderId, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcSenderId extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSenderIdProps) {
         this._deletionProtectionEnabled = config.deletionProtectionEnabled;
         this._isoCountryCode = config.isoCountryCode;
         this._senderId = config.senderId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

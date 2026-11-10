@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallRuleGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * FirewallRules
@@ -50,6 +51,18 @@ export class CcFirewallRuleGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_firewall_rule_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::FirewallRuleGroup",l:[
+        {FirewallRules:"(@1)",Name:1,Tags:"(@5)"},
+        {Action:1,BlockOverrideDnsType:1,BlockOverrideDomain:1,BlockOverrideTtl:"n",BlockResponse:1,ConfidenceThreshold:1,DnsThreatProtection:1,FirewallDomainListId:1,FirewallDomainRedirectionAction:1,FirewallRuleType:"@2",FirewallThreatProtectionId:1,Priority:"n",Qtype:1,Status:1},
+        {FirewallAdvancedContentCategory:"@3",FirewallAdvancedThreatCategory:"@3",PartnerThreatProtection:"@4"},
+        {Category:1},
+        {Partner:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallRuleGroup { return cfnRuntime.fromCfn(CcFirewallRuleGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +89,18 @@ export class CcFirewallRuleGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFirewallRuleGroupProps = {}) {
         this._firewallRules.internalValue = config.firewallRules;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServerProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/opsworkscm_server#associate_public_ip_address CcServer#associate_public_ip_address}
@@ -116,6 +117,15 @@ export class CcServer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_opsworkscm_server", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::OpsWorksCM::Server",l:[
+        {AssociatePublicIpAddress:"b",BackupId:1,BackupRetentionCount:"n",CustomCertificate:1,CustomDomain:1,CustomPrivateKey:1,DisableAutomatedBackup:"b",Engine:1,EngineAttributes:"[@1]",EngineModel:1,EngineVersion:1,InstanceProfileArn:1,InstanceType:1,KeyPair:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,SecurityGroupIds:"[s]",ServiceRoleArn:1,SubnetIds:"[s]",Tags:"[@2]"},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServer { return cfnRuntime.fromCfn(CcServer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +152,11 @@ export class CcServer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServerProps) {
         this._associatePublicIpAddress = config.associatePublicIpAddress;
         this._backupId = config.backupId;
         this._backupRetentionCount = config.backupRetentionCount;
@@ -164,6 +179,9 @@ export class CcServer extends cdktn.TerraformResource {
         this._subnetIds = config.subnetIds;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

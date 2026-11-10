@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcObservabilityConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * A name for the observability configuration. When you use it for the first time in an AWS Region, App Runner creates revision number 1 of this name. When you use the same name in subsequent calls, App Runner creates incremental revisions of the configuration.
@@ -50,6 +51,15 @@ export class CcObservabilityConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apprunner_observability_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppRunner::ObservabilityConfiguration",l:[
+        {ObservabilityConfigurationName:1,Tags:"[@1]",TraceConfiguration:"@2"},
+        {Key:1,Value:1},
+        {Vendor:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcObservabilityConfiguration { return cfnRuntime.fromCfn(CcObservabilityConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcObservabilityConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcObservabilityConfigurationProps = {}) {
         this._observabilityConfigurationName = config.observabilityConfigurationName;
         this._tags.internalValue = config.tags;
         this._traceConfiguration.internalValue = config.traceConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationAzureBlobProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the Amazon Resource Name (ARN) of the DataSync agent that can connect with your Azure Blob Storage container. If you are setting up an agentless cross-cloud transfer, you do not need to specify a value for this parameter.
@@ -98,6 +99,19 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_azure_blob", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationAzureBlob",l:[
+        {AgentArns:"[s]",AzureAccessTier:1,AzureBlobAuthenticationType:1,AzureBlobContainerUrl:1,AzureBlobSasConfiguration:"@1",AzureBlobType:1,CmkSecretConfig:"@2",CustomSecretConfig:"@3",FederatedIdentity:"@4",Subdirectory:1,Tags:"(@6)"},
+        {AzureBlobSasToken:1},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {AwsIamRole:1,AzureOidc:"@5"},
+        {ClientId:1,TenantId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationAzureBlob { return cfnRuntime.fromCfn(CcLocationAzureBlob, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +138,11 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationAzureBlobProps = {}) {
         this._agentArns = config.agentArns;
         this._azureAccessTier = config.azureAccessTier;
         this._azureBlobAuthenticationType = config.azureBlobAuthenticationType;
@@ -136,6 +155,9 @@ export class CcLocationAzureBlob extends cdktn.TerraformResource {
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

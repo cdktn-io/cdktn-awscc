@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWirelessDeviceProps extends cdktn.TerraformMetaArguments {
     /**
     * Wireless device description
@@ -86,6 +87,23 @@ export class CcWirelessDevice extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_wireless_device", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::WirelessDevice",l:[
+        {Description:1,DestinationName:1,LastUplinkReceivedAt:1,LoRaWAN:"@1",Name:1,Positioning:1,Tags:"(@10)",ThingArn:1,Type:1},
+        {AbpV10x:["@2","abp_v10_x"],AbpV11:"@4",DevEui:1,DeviceProfileId:1,FPorts:"@6",OtaaV10x:["@8","otaa_v10_x"],OtaaV11:"@9",ServiceProfileId:1},
+        {DevAddr:1,SessionKeys:"@3"},
+        {AppSKey:1,NwkSKey:1},
+        {DevAddr:1,SessionKeys:"@5"},
+        {AppSKey:1,FNwkSIntKey:1,NwkSEncKey:1,SNwkSIntKey:1},
+        {Applications:"(@7)"},
+        {DestinationName:1,FPort:"n",Type:1},
+        {AppEui:1,AppKey:1},
+        {AppKey:1,JoinEui:1,NwkKey:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWirelessDevice { return cfnRuntime.fromCfn(CcWirelessDevice, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +130,11 @@ export class CcWirelessDevice extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWirelessDeviceProps) {
         this._description = config.description;
         this._destinationName = config.destinationName;
         this._lastUplinkReceivedAt = config.lastUplinkReceivedAt;
@@ -122,6 +145,9 @@ export class CcWirelessDevice extends cdktn.TerraformResource {
         this._thingArn = config.thingArn;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

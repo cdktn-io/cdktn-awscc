@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModelQualityJobDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the endpoint used to run the monitoring job.
@@ -98,6 +99,31 @@ export class CcModelQualityJobDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_model_quality_job_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ModelQualityJobDefinition",l:[
+        {EndpointName:1,JobDefinitionName:1,JobResources:"@1",ModelQualityAppSpecification:"@3",ModelQualityBaselineConfig:"@4",ModelQualityJobInput:"@6",ModelQualityJobOutputConfig:"@12",NetworkConfig:"@15",RoleArn:1,StoppingCondition:"@17",Tags:"[@18]"},
+        {ClusterConfig:"@2"},
+        {InstanceCount:"n",InstanceType:1,VolumeKmsKeyId:1,VolumeSizeInGB:"n"},
+        {ContainerArguments:"[s]",ContainerEntrypoint:"[s]",Environment:"<s>",ImageUri:1,PostAnalyticsProcessorSourceUri:1,ProblemType:1,RecordPreprocessorSourceUri:1},
+        {BaseliningJobName:1,ConstraintsResource:"@5"},
+        {S3Uri:1},
+        {BatchTransformInput:"@7",EndpointInput:"@11",GroundTruthS3Input:"@5"},
+        {DataCapturedDestinationS3Uri:1,DatasetFormat:"@8",EndTimeOffset:1,InferenceAttribute:1,LocalPath:1,ProbabilityAttribute:1,ProbabilityThresholdAttribute:"n",S3DataDistributionType:1,S3InputMode:1,StartTimeOffset:1},
+        {Csv:"@9",Json:"@10",Parquet:"b"},
+        {Header:"b"},
+        {Line:"b"},
+        {EndTimeOffset:1,EndpointName:1,InferenceAttribute:1,LocalPath:1,ProbabilityAttribute:1,ProbabilityThresholdAttribute:"n",S3DataDistributionType:1,S3InputMode:1,StartTimeOffset:1},
+        {KmsKeyId:1,MonitoringOutputs:"[@13]"},
+        {S3Output:"@14"},
+        {LocalPath:1,S3UploadMode:1,S3Uri:1},
+        {EnableInterContainerTrafficEncryption:"b",EnableNetworkIsolation:"b",VpcConfig:"@16"},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"},
+        {MaxRuntimeInSeconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModelQualityJobDefinition { return cfnRuntime.fromCfn(CcModelQualityJobDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +150,11 @@ export class CcModelQualityJobDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcModelQualityJobDefinitionProps) {
         this._endpointName = config.endpointName;
         this._jobDefinitionName = config.jobDefinitionName;
         this._jobResources.internalValue = config.jobResources;
@@ -136,6 +167,9 @@ export class CcModelQualityJobDefinition extends cdktn.TerraformResource {
         this._stoppingCondition.internalValue = config.stoppingCondition;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

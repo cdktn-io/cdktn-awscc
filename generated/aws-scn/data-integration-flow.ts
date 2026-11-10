@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataIntegrationFlowProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Web Services Supply Chain instance identifier.
@@ -68,6 +69,25 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_scn_data_integration_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SCN::DataIntegrationFlow",l:[
+        {InstanceId:1,Name:1,Sources:"[@1]",Tags:"(@9)",Target:"@10",Transformation:"@11"},
+        {DatasetSource:"@2",S3Source:"@7",SourceName:1,SourceType:1},
+        {DatasetIdentifier:1,Options:"@3"},
+        {DedupeRecords:"b",DedupeStrategy:"@4",LoadType:1},
+        {FieldPriority:"@5",Type:1},
+        {Fields:"[@6]"},
+        {Name:1,SortOrder:1},
+        {BucketName:1,Options:"@8",Prefix:1},
+        {FileType:1},
+        {Key:1,Value:1},
+        {DatasetTarget:"@2",TargetType:1},
+        {SqlTransformation:"@12",TransformationType:1},
+        {Query:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataIntegrationFlow { return cfnRuntime.fromCfn(CcDataIntegrationFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +114,11 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataIntegrationFlowProps) {
         this._instanceId = config.instanceId;
         this._name = config.name;
         this._sources.internalValue = config.sources;
@@ -101,6 +126,9 @@ export class CcDataIntegrationFlow extends cdktn.TerraformResource {
         this._target.internalValue = config.target;
         this._transformation.internalValue = config.transformation;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

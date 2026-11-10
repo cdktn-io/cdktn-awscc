@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of encryption that is used on the content ingested from this source.
@@ -146,6 +147,17 @@ export class CcFlowSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_flow_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::FlowSource",l:[
+        {Decryption:"@1",Description:1,EntitlementArn:1,FlowArn:1,GatewayBridgeSource:"@2",IngestPort:"n",MaxBitrate:"n",MaxLatency:"n",MinLatency:"n",Name:1,Protocol:1,SenderControlPort:"n",SenderIpAddress:1,SourceListenerAddress:1,SourceListenerPort:"n",StreamId:1,Tags:"[@4]",VpcInterfaceName:1,WhitelistCidr:1},
+        {Algorithm:1,ConstantInitializationVector:1,DeviceId:1,KeyType:1,Region:1,ResourceId:1,RoleArn:1,SecretArn:1,Url:1},
+        {BridgeArn:1,VpcInterfaceAttachment:"@3"},
+        {VpcInterfaceName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowSource { return cfnRuntime.fromCfn(CcFlowSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -172,6 +184,11 @@ export class CcFlowSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowSourceProps) {
         this._decryption.internalValue = config.decryption;
         this._description = config.description;
         this._entitlementArn = config.entitlementArn;
@@ -192,6 +209,9 @@ export class CcFlowSource extends cdktn.TerraformResource {
         this._vpcInterfaceName = config.vpcInterfaceName;
         this._whitelistCidr = config.whitelistCidr;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

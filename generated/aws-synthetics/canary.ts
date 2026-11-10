@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCanaryProps extends cdktn.TerraformMetaArguments {
     /**
     * Provide artifact configuration
@@ -150,6 +151,25 @@ export class CcCanary extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_synthetics_canary", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Synthetics::Canary",l:[
+        {ArtifactConfig:"@1",ArtifactS3Location:1,BrowserConfigs:"[@3]",Code:"@4",DeleteLambdaResourcesOnCanaryDeletion:"b",DryRunAndUpdate:"b",ExecutionRoleArn:1,FailureRetentionPeriod:"n",KmsKeyArn:0,Name:1,ProvisionedResourceCleanup:1,Replicas:0,ResourcesToReplicateTags:"[s]",RunConfig:"@6",RuntimeVersion:1,Schedule:"@7",StartCanaryAfterCreation:"b",SuccessRetentionPeriod:"n",Tags:"[@9]",VPCConfig:"@10",VisualReference:"@11",VisualReferences:"[@11]"},
+        {S3Encryption:"@2"},
+        {EncryptionMode:1,KmsKeyArn:1},
+        {BrowserType:1},
+        {BlueprintTypes:"[s]",Dependencies:"[@5]",Handler:1,S3Bucket:1,S3Key:1,S3ObjectVersion:1,Script:1,SourceLocationArn:0},
+        {Reference:1,Type:1},
+        {ActiveTracing:"b",EnvironmentVariables:"<s>",EphemeralStorage:"n",MemoryInMB:"n",TimeoutInSeconds:"n"},
+        {DurationInSeconds:1,Expression:1,RetryConfig:"@8"},
+        {MaxRetries:"n"},
+        {Key:1,Value:1},
+        {Ipv6AllowedForDualStack:["b","ipv_6_allowed_for_dual_stack"],SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcId:1},
+        {BaseCanaryRunId:1,BaseScreenshots:"[@12]",BrowserType:1},
+        {IgnoreCoordinates:"[s]",ScreenshotName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCanary { return cfnRuntime.fromCfn(CcCanary, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -176,6 +196,11 @@ export class CcCanary extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCanaryProps) {
         this._artifactConfig.internalValue = config.artifactConfig;
         this._artifactS3Location = config.artifactS3Location;
         this._browserConfigs.internalValue = config.browserConfigs;
@@ -197,6 +222,9 @@ export class CcCanary extends cdktn.TerraformResource {
         this._visualReferences.internalValue = config.visualReferences;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRestApiProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_rest_api#api_key_source_type CcRestApi#api_key_source_type}
@@ -121,6 +122,16 @@ export class CcRestApi extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_rest_api", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::RestApi",l:[
+        {ApiKeySourceType:1,BinaryMediaTypes:"[s]",Body:"j",BodyS3Location:"@1",CloneFrom:1,Description:1,DisableExecuteApiEndpoint:"b",EndpointAccessMode:1,EndpointConfiguration:"@2",FailOnWarnings:"b",MinimumCompressionSize:"n",Mode:1,Name:1,Parameters:"j",Policy:"j",SecurityPolicy:1,Tags:"[@3]",Version:1},
+        {Bucket:1,ETag:1,Key:1,Version:1},
+        {IpAddressType:1,Types:"[s]",VpcEndpointIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRestApi { return cfnRuntime.fromCfn(CcRestApi, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -147,6 +158,11 @@ export class CcRestApi extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRestApiProps = {}) {
         this._apiKeySourceType = config.apiKeySourceType;
         this._binaryMediaTypes = config.binaryMediaTypes;
         this._body = config.body;
@@ -166,6 +182,9 @@ export class CcRestApi extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._version = config.version;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModelPackageProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of additional Inference Specification objects.
@@ -188,6 +189,44 @@ export class CcModelPackage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_model_package", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::ModelPackage",l:[
+        {AdditionalInferenceSpecifications:"[@1]",AdditionalInferenceSpecificationsToAdd:"[@1]",ApprovalDescription:1,CertifyForMarketplace:"b",ClientToken:1,CustomerMetadataProperties:"<s>",Domain:1,DriftCheckBaselines:"@7",InferenceSpecification:"@12",LastModifiedTime:0,MetadataProperties:"@13",ModelApprovalStatus:1,ModelCard:"@14",ModelMetrics:"@15",ModelPackageDescription:1,ModelPackageGroupName:1,ModelPackageName:1,ModelPackageStatusDetails:"@18",ModelPackageVersion:"n",SamplePayloadUrl:1,SecurityConfig:"@20",SkipModelValidation:1,SourceAlgorithmSpecification:"@21",SourceUri:1,Tags:"[@23]",Task:1,ValidationSpecification:"@24"},
+        {Containers:"[@2]",Description:1,Name:1,SupportedContentTypes:"[s]",SupportedRealtimeInferenceInstanceTypes:"[s]",SupportedResponseMIMETypes:"[s]",SupportedTransformInstanceTypes:"[s]"},
+        {ContainerHostname:1,Environment:"<s>",Framework:1,FrameworkVersion:1,Image:1,ImageDigest:1,ModelDataSource:"@3",ModelDataUrl:1,ModelInput:"@6",NearestModelName:1},
+        {S3DataSource:"@4"},
+        {CompressionType:1,ModelAccessConfig:"@5",S3DataType:1,S3Uri:1},
+        {AcceptEula:"b"},
+        {DataInputConfig:1},
+        {Bias:"@8",Explainability:"@10",ModelDataQuality:"@11",ModelQuality:"@11"},
+        {ConfigFile:"@9",PostTrainingConstraints:"@9",PreTrainingConstraints:"@9"},
+        {ContentDigest:1,ContentType:1,S3Uri:1},
+        {ConfigFile:"@9",Constraints:"@9"},
+        {Constraints:"@9",Statistics:"@9"},
+        {Containers:"[@2]",SupportedContentTypes:"[s]",SupportedRealtimeInferenceInstanceTypes:"[s]",SupportedResponseMIMETypes:"[s]",SupportedTransformInstanceTypes:"[s]"},
+        {CommitId:1,GeneratedBy:1,ProjectId:1,Repository:1},
+        {ModelCardContent:1,ModelCardStatus:1},
+        {Bias:"@16",Explainability:"@17",ModelDataQuality:"@11",ModelQuality:"@11"},
+        {PostTrainingReport:"@9",PreTrainingReport:"@9",Report:"@9"},
+        {Report:"@9"},
+        {ValidationStatuses:"[@19]"},
+        {FailureReason:1,Name:1,Status:1},
+        {KmsKeyId:1},
+        {SourceAlgorithms:"[@22]"},
+        {AlgorithmName:1,ModelDataUrl:1},
+        {Key:1,Value:1},
+        {ValidationProfiles:"[@25]",ValidationRole:1},
+        {ProfileName:1,TransformJobDefinition:"@26"},
+        {BatchStrategy:1,Environment:"<s>",MaxConcurrentTransforms:"n",MaxPayloadInMB:"n",TransformInput:"@27",TransformOutput:"@30",TransformResources:"@31"},
+        {CompressionType:1,ContentType:1,DataSource:"@28",SplitType:1},
+        {S3DataSource:"@29"},
+        {S3DataType:1,S3Uri:1},
+        {Accept:1,AssembleWith:1,KmsKeyId:1,S3OutputPath:1},
+        {InstanceCount:"n",InstanceType:1,VolumeKmsKeyId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModelPackage { return cfnRuntime.fromCfn(CcModelPackage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -214,6 +253,11 @@ export class CcModelPackage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcModelPackageProps = {}) {
         this._additionalInferenceSpecifications.internalValue = config.additionalInferenceSpecifications;
         this._additionalInferenceSpecificationsToAdd.internalValue = config.additionalInferenceSpecificationsToAdd;
         this._approvalDescription = config.approvalDescription;
@@ -241,6 +285,9 @@ export class CcModelPackage extends cdktn.TerraformResource {
         this._task = config.task;
         this._validationSpecification.internalValue = config.validationSpecification;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSoftwarePackageVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The artifact location of the package version
@@ -72,6 +73,16 @@ export class CcSoftwarePackageVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_software_package_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::SoftwarePackageVersion",l:[
+        {Artifact:"@1",Attributes:"<s>",Description:1,PackageName:1,Recipe:1,Sbom:"@1",Tags:"(@3)",VersionName:1},
+        {S3Location:"@2"},
+        {Bucket:1,Key:1,Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSoftwarePackageVersion { return cfnRuntime.fromCfn(CcSoftwarePackageVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +109,11 @@ export class CcSoftwarePackageVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSoftwarePackageVersionProps) {
         this._artifact.internalValue = config.artifact;
         this._attributes = config.attributes;
         this._description = config.description;
@@ -107,6 +123,9 @@ export class CcSoftwarePackageVersion extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._versionName = config.versionName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

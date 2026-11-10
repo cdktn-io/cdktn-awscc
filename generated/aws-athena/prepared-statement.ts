@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPreparedStatementProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the prepared statement.
@@ -56,6 +57,13 @@ export class CcPreparedStatement extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_athena_prepared_statement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Athena::PreparedStatement",l:[
+        {Description:1,QueryStatement:1,StatementName:1,WorkGroup:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPreparedStatement { return cfnRuntime.fromCfn(CcPreparedStatement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcPreparedStatement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPreparedStatementProps) {
         this._description = config.description;
         this._queryStatement = config.queryStatement;
         this._statementName = config.statementName;
         this._workGroup = config.workGroup;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

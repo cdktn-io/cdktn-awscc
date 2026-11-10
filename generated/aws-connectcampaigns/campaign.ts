@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCampaignProps extends cdktn.TerraformMetaArguments {
     /**
     * Amazon Connect Instance Arn
@@ -62,6 +63,19 @@ export class CcCampaign extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connectcampaigns_campaign", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ConnectCampaigns::Campaign",l:[
+        {ConnectInstanceArn:1,DialerConfig:"@1",Name:1,OutboundCallConfig:"@4",Tags:"(@6)"},
+        {AgentlessDialerConfig:"@2",PredictiveDialerConfig:"@3",ProgressiveDialerConfig:"@3"},
+        {DialingCapacity:"n"},
+        {BandwidthAllocation:"n",DialingCapacity:"n"},
+        {AnswerMachineDetectionConfig:"@5",ConnectContactFlowArn:1,ConnectQueueArn:1,ConnectSourcePhoneNumber:1},
+        {AwaitAnswerMachinePrompt:"b",EnableAnswerMachineDetection:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCampaign { return cfnRuntime.fromCfn(CcCampaign, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +102,20 @@ export class CcCampaign extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCampaignProps) {
         this._connectInstanceArn = config.connectInstanceArn;
         this._dialerConfig.internalValue = config.dialerConfig;
         this._name = config.name;
         this._outboundCallConfig.internalValue = config.outboundCallConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

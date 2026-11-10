@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_monitor#display_name CcMonitor#display_name}
@@ -60,6 +61,14 @@ export class CcMonitor extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_monitor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Monitor",l:[
+        {DisplayName:1,IdentityCenterInstanceArn:1,IdentityCenterRegion:1,RoleArn:1,Subdomain:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMonitor { return cfnRuntime.fromCfn(CcMonitor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +95,11 @@ export class CcMonitor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMonitorProps) {
         this._displayName = config.displayName;
         this._identityCenterInstanceArn = config.identityCenterInstanceArn;
         this._identityCenterRegion = config.identityCenterRegion;
@@ -93,6 +107,9 @@ export class CcMonitor extends cdktn.TerraformResource {
         this._subdomain = config.subdomain;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVdmAttributesProps extends cdktn.TerraformMetaArguments {
     /**
     * Preferences regarding the Dashboard feature.
@@ -44,6 +45,15 @@ export class CcVdmAttributes extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_vdm_attributes", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::VdmAttributes",l:[
+        {DashboardAttributes:"@1",GuardianAttributes:"@2"},
+        {EngagementMetrics:1},
+        {OptimizedSharedDelivery:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVdmAttributes { return cfnRuntime.fromCfn(CcVdmAttributes, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +80,17 @@ export class CcVdmAttributes extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVdmAttributesProps = {}) {
         this._dashboardAttributes.internalValue = config.dashboardAttributes;
         this._guardianAttributes.internalValue = config.guardianAttributes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

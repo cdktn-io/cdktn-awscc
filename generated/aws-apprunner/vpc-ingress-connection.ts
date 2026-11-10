@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVpcIngressConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration of customer?s VPC and related VPC endpoint
@@ -54,6 +55,15 @@ export class CcVpcIngressConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apprunner_vpc_ingress_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppRunner::VpcIngressConnection",l:[
+        {IngressVpcConfiguration:"@1",ServiceArn:1,Tags:"[@2]",VpcIngressConnectionName:1},
+        {VpcEndpointId:1,VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVpcIngressConnection { return cfnRuntime.fromCfn(CcVpcIngressConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +90,19 @@ export class CcVpcIngressConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVpcIngressConnectionProps) {
         this._ingressVpcConfiguration.internalValue = config.ingressVpcConfiguration;
         this._serviceArn = config.serviceArn;
         this._tags.internalValue = config.tags;
         this._vpcIngressConnectionName = config.vpcIngressConnectionName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/evs_environment#connectivity_info CcEnvironment#connectivity_info}
@@ -98,6 +99,21 @@ export class CcEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_evs_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EVS::Environment",l:[
+        {ConnectivityInfo:"@1",EnvironmentName:1,Hosts:"[@2]",InitialVlans:"@3",KmsKeyId:1,LicenseInfo:"@5",ServiceAccessSecurityGroups:"@6",ServiceAccessSubnetId:1,SiteId:1,Tags:"(@7)",TermsAccepted:"b",VcfHostnames:"@8",VcfVersion:1,VpcId:1},
+        {PrivateRouteServerPeerings:"[s]"},
+        {DedicatedHostId:1,HostName:1,InstanceType:1,KeyName:1,PlacementGroupId:1},
+        {EdgeVTep:"@4",ExpansionVlan1:["@4","expansion_vlan_1"],ExpansionVlan2:["@4","expansion_vlan_2"],Hcx:"@4",HcxNetworkAclId:1,IsHcxPublic:"b",NsxUpLink:"@4",VMotion:"@4",VSan:"@4",VTep:"@4",VmManagement:"@4",VmkManagement:"@4"},
+        {Cidr:1},
+        {SolutionKey:1,VsanKey:1},
+        {SecurityGroups:"[s]"},
+        {Key:1,Value:1},
+        {CloudBuilder:1,Nsx:1,NsxEdge1:["s","nsx_edge_1"],NsxEdge2:["s","nsx_edge_2"],NsxManager1:["s","nsx_manager_1"],NsxManager2:["s","nsx_manager_2"],NsxManager3:["s","nsx_manager_3"],SddcManager:1,VCenter:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironment { return cfnRuntime.fromCfn(CcEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +140,11 @@ export class CcEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProps) {
         this._connectivityInfo.internalValue = config.connectivityInfo;
         this._environmentName = config.environmentName;
         this._hosts.internalValue = config.hosts;
@@ -139,6 +160,9 @@ export class CcEnvironment extends cdktn.TerraformResource {
         this._vcfVersion = config.vcfVersion;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationHDFSProps extends cdktn.TerraformMetaArguments {
     /**
     * ARN(s) of the agent(s) to use for an HDFS location.
@@ -122,6 +123,18 @@ export class CcLocationHDFS extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_hdfs", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationHDFS",l:[
+        {AgentArns:"[s]",AuthenticationType:1,BlockSize:"n",CmkSecretConfig:"@1",CustomSecretConfig:"@2",KerberosKeytab:1,KerberosKrb5Conf:["s","kerberos_krb_5_conf"],KerberosPrincipal:1,KmsKeyProviderUri:1,NameNodes:"[@3]",QopConfiguration:"@4",ReplicationFactor:"n",SimpleUser:1,Subdirectory:1,Tags:"(@5)"},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {Hostname:1,Port:"n"},
+        {DataTransferProtection:1,RpcProtection:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationHDFS { return cfnRuntime.fromCfn(CcLocationHDFS, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +161,11 @@ export class CcLocationHDFS extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationHDFSProps) {
         this._agentArns = config.agentArns;
         this._authenticationType = config.authenticationType;
         this._blockSize = config.blockSize;
@@ -164,6 +182,9 @@ export class CcLocationHDFS extends cdktn.TerraformResource {
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

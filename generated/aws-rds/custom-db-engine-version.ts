@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomDBEngineVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_custom_db_engine_version#database_installation_files CcCustomDBEngineVersion#database_installation_files}
@@ -121,6 +122,14 @@ export class CcCustomDBEngineVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_custom_db_engine_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::CustomDBEngineVersion",l:[
+        {DatabaseInstallationFiles:"[s]",DatabaseInstallationFilesS3BucketName:1,DatabaseInstallationFilesS3Prefix:1,Description:1,Engine:1,EngineVersion:1,ImageId:1,KMSKeyId:1,Manifest:1,SourceCustomDbEngineVersionIdentifier:1,Status:1,Tags:"[@1]",UseAwsProvidedLatestImage:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomDBEngineVersion { return cfnRuntime.fromCfn(CcCustomDBEngineVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -147,6 +156,11 @@ export class CcCustomDBEngineVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomDBEngineVersionProps) {
         this._databaseInstallationFiles = config.databaseInstallationFiles;
         this._databaseInstallationFilesS3BucketName = config.databaseInstallationFilesS3BucketName;
         this._databaseInstallationFilesS3Prefix = config.databaseInstallationFilesS3Prefix;
@@ -161,6 +175,9 @@ export class CcCustomDBEngineVersion extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._useAwsProvidedLatestImage = config.useAwsProvidedLatestImage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

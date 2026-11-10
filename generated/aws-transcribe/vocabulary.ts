@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVocabularyProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input file.
@@ -68,6 +69,14 @@ export class CcVocabulary extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transcribe_vocabulary", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transcribe::Vocabulary",l:[
+        {DataAccessRoleArn:1,LanguageCode:1,Phrases:"[s]",Tags:"[@1]",VocabularyFileUri:1,VocabularyName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVocabulary { return cfnRuntime.fromCfn(CcVocabulary, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcVocabulary extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVocabularyProps) {
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._languageCode = config.languageCode;
         this._phrases = config.phrases;
@@ -101,6 +115,9 @@ export class CcVocabulary extends cdktn.TerraformResource {
         this._vocabularyFileUri = config.vocabularyFileUri;
         this._vocabularyName = config.vocabularyName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

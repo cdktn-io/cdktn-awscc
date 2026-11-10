@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayVpcAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_transit_gateway_vpc_attachment#add_subnet_ids CcTransitGatewayVpcAttachment#add_subnet_ids}
@@ -62,6 +63,15 @@ export class CcTransitGatewayVpcAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_vpc_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayVpcAttachment",l:[
+        {AddSubnetIds:"[s]",Options:"@1",RemoveSubnetIds:"[s]",SubnetIds:"[s]",Tags:"[@2]",TransitGatewayId:1,VpcId:1},
+        {ApplianceModeSupport:1,DnsSupport:1,Ipv6Support:["s","ipv_6_support"],SecurityGroupReferencingSupport:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayVpcAttachment { return cfnRuntime.fromCfn(CcTransitGatewayVpcAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,6 +98,11 @@ export class CcTransitGatewayVpcAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayVpcAttachmentProps) {
         this._addSubnetIds = config.addSubnetIds;
         this._options.internalValue = config.options;
         this._removeSubnetIds = config.removeSubnetIds;
@@ -96,6 +111,9 @@ export class CcTransitGatewayVpcAttachment extends cdktn.TerraformResource {
         this._transitGatewayId = config.transitGatewayId;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

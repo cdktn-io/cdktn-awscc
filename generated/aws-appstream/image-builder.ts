@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImageBuilderProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appstream_image_builder#access_endpoints CcImageBuilder#access_endpoints}
@@ -100,6 +101,18 @@ export class CcImageBuilder extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appstream_image_builder", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppStream::ImageBuilder",l:[
+        {AccessEndpoints:"[@1]",AppstreamAgentVersion:1,Description:1,DisableIMDSV1:"b",DisplayName:1,DomainJoinInfo:"@2",EnableDefaultInternetAccess:"b",IamRoleArn:1,ImageArn:1,ImageName:1,InstanceType:1,Name:1,RootVolumeConfig:"@3",SoftwaresToInstall:"[s]",SoftwaresToUninstall:"[s]",Tags:"[@4]",VpcConfig:"@5"},
+        {EndpointType:1,VpceId:1},
+        {DirectoryName:1,OrganizationalUnitDistinguishedName:1},
+        {VolumeSizeInGb:"n"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImageBuilder { return cfnRuntime.fromCfn(CcImageBuilder, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -126,6 +139,11 @@ export class CcImageBuilder extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcImageBuilderProps) {
         this._accessEndpoints.internalValue = config.accessEndpoints;
         this._appstreamAgentVersion = config.appstreamAgentVersion;
         this._description = config.description;
@@ -144,6 +162,9 @@ export class CcImageBuilder extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/verifiedpermissions_policy#definition CcPolicy#definition}
@@ -44,6 +45,17 @@ export class CcPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_verifiedpermissions_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VerifiedPermissions::Policy",l:[
+        {Definition:"@1",Name:1,PolicyStoreId:1},
+        {Static:"@2",TemplateLinked:"@3"},
+        {Description:1,Statement:1},
+        {PolicyTemplateId:1,Principal:"@4",Resource:"@4"},
+        {EntityId:1,EntityType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicy { return cfnRuntime.fromCfn(CcPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +82,18 @@ export class CcPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyProps) {
         this._definition.internalValue = config.definition;
         this._name = config.name;
         this._policyStoreId = config.policyStoreId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

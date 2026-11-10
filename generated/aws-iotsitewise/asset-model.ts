@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssetModelProps extends cdktn.TerraformMetaArguments {
     /**
     * The composite asset models that are part of this asset model. Composite asset models are asset models that contain specific properties.
@@ -86,6 +87,28 @@ export class CcAssetModel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_asset_model", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::AssetModel",l:[
+        {AssetModelCompositeModels:"[@1]",AssetModelDescription:1,AssetModelExternalId:1,AssetModelHierarchies:"[@12]",AssetModelName:1,AssetModelProperties:"[@2]",AssetModelType:1,EnforcedAssetModelInterfaceRelationships:"[@13]",Tags:"[@15]"},
+        {ComposedAssetModelId:1,CompositeModelProperties:"[@2]",Description:1,ExternalId:1,Id:1,Name:1,ParentAssetModelCompositeModelExternalId:1,Path:"[s]",Type:1},
+        {DataType:1,DataTypeSpec:1,ExternalId:1,Id:1,LogicalId:1,Name:1,Type:"@3",Unit:1},
+        {Attribute:"@4",Metric:"@5",Transform:"@11",TypeName:1},
+        {DefaultValue:1},
+        {Expression:1,Variables:"[@6]",Window:"@9"},
+        {Name:1,Value:"@7"},
+        {HierarchyExternalId:1,HierarchyId:1,HierarchyLogicalId:1,PropertyExternalId:1,PropertyId:1,PropertyLogicalId:1,PropertyPath:"[@8]"},
+        {Name:1},
+        {Tumbling:"@10"},
+        {Interval:1,Offset:1},
+        {Expression:1,Variables:"[@6]"},
+        {ChildAssetModelId:1,ExternalId:1,Id:1,LogicalId:1,Name:1},
+        {InterfaceAssetModelId:1,PropertyMappings:"[@14]"},
+        {AssetModelPropertyExternalId:1,AssetModelPropertyLogicalId:1,InterfaceAssetModelPropertyExternalId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssetModel { return cfnRuntime.fromCfn(CcAssetModel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +135,11 @@ export class CcAssetModel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssetModelProps) {
         this._assetModelCompositeModels.internalValue = config.assetModelCompositeModels;
         this._assetModelDescription = config.assetModelDescription;
         this._assetModelExternalId = config.assetModelExternalId;
@@ -122,6 +150,9 @@ export class CcAssetModel extends cdktn.TerraformResource {
         this._enforcedAssetModelInterfaceRelationships.internalValue = config.enforcedAssetModelInterfaceRelationships;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

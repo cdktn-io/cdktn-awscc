@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLinkProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/oam_link#label_template CcLink#label_template}
@@ -54,6 +55,15 @@ export class CcLink extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_oam_link", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Oam::Link",l:[
+        {LabelTemplate:1,LinkConfiguration:"@1",ResourceTypes:"(s)",SinkIdentifier:1,Tags:"<s>"},
+        {LogGroupConfiguration:"@2",MetricConfiguration:"@2"},
+        {Filter:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLink { return cfnRuntime.fromCfn(CcLink, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +90,20 @@ export class CcLink extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLinkProps) {
         this._labelTemplate = config.labelTemplate;
         this._linkConfiguration.internalValue = config.linkConfiguration;
         this._resourceTypes = config.resourceTypes;
         this._sinkIdentifier = config.sinkIdentifier;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

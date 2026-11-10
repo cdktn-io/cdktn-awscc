@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRestoreTestingPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backup_restore_testing_plan#recovery_point_selection CcRestoreTestingPlan#recovery_point_selection}
@@ -56,6 +57,15 @@ export class CcRestoreTestingPlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_restore_testing_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::RestoreTestingPlan",l:[
+        {RecoveryPointSelection:"@1",RestoreTestingPlanName:1,ScheduleExpression:1,ScheduleExpressionTimezone:1,StartWindowHours:"n",Tags:"(@2)"},
+        {Algorithm:1,ExcludeVaults:"[s]",IncludeVaults:"[s]",RecoveryPointTypes:"[s]",SelectionWindowDays:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRestoreTestingPlan { return cfnRuntime.fromCfn(CcRestoreTestingPlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +92,11 @@ export class CcRestoreTestingPlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRestoreTestingPlanProps) {
         this._recoveryPointSelection.internalValue = config.recoveryPointSelection;
         this._restoreTestingPlanName = config.restoreTestingPlanName;
         this._scheduleExpression = config.scheduleExpression;
@@ -89,6 +104,9 @@ export class CcRestoreTestingPlan extends cdktn.TerraformResource {
         this._startWindowHours = config.startWindowHours;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

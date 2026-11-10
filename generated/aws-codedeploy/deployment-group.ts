@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about the Amazon CloudWatch alarms that are associated with the deployment group.
@@ -158,6 +159,36 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codedeploy_deployment_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeDeploy::DeploymentGroup",l:[
+        {AlarmConfiguration:"@1",ApplicationName:1,AutoRollbackConfiguration:"@3",AutoScalingGroups:"[s]",BlueGreenDeploymentConfiguration:"@4",Deployment:"@8",DeploymentConfigName:1,DeploymentGroupName:1,DeploymentStyle:"@12",ECSServices:"[@13]",Ec2TagFilters:["[@14]","ec_2_tag_filters"],Ec2TagSet:["@15","ec_2_tag_set"],LoadBalancerInfo:"@17",OnPremisesInstanceTagFilters:"[@14]",OnPremisesTagSet:"@20",OutdatedInstancesStrategy:1,ServiceRoleArn:1,Tags:"[@22]",TerminationHookEnabled:"b",TriggerConfigurations:"[@23]"},
+        {Alarms:"[@2]",Enabled:"b",IgnorePollAlarmFailure:"b"},
+        {Name:1},
+        {Enabled:"b",Events:"[s]"},
+        {DeploymentReadyOption:"@5",GreenFleetProvisioningOption:"@6",TerminateBlueInstancesOnDeploymentSuccess:"@7"},
+        {ActionOnTimeout:1,WaitTimeInMinutes:"n"},
+        {Action:1},
+        {Action:1,TerminationWaitTimeInMinutes:"n"},
+        {Description:1,IgnoreApplicationStopFailures:"b",Revision:"@9"},
+        {GitHubLocation:"@10",RevisionType:1,S3Location:"@11"},
+        {CommitId:1,Repository:1},
+        {Bucket:1,BundleType:1,ETag:1,Key:1,Version:1},
+        {DeploymentOption:1,DeploymentType:1},
+        {ClusterName:1,ServiceName:1},
+        {Key:1,Type:1,Value:1},
+        {Ec2TagSetList:["[@16]","ec_2_tag_set_list"]},
+        {Ec2TagGroup:["[@14]","ec_2_tag_group"]},
+        {ElbInfoList:"[@2]",TargetGroupInfoList:"[@2]",TargetGroupPairInfoList:"[@18]"},
+        {ProdTrafficRoute:"@19",TargetGroups:"[@2]",TestTrafficRoute:"@19"},
+        {ListenerArns:"[s]"},
+        {OnPremisesTagSetList:"[@21]"},
+        {OnPremisesTagGroup:"[@14]"},
+        {Key:1,Value:1},
+        {TriggerEvents:"[s]",TriggerName:1,TriggerTargetArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeploymentGroup { return cfnRuntime.fromCfn(CcDeploymentGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -184,6 +215,11 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentGroupProps) {
         this._alarmConfiguration.internalValue = config.alarmConfiguration;
         this._applicationName = config.applicationName;
         this._autoRollbackConfiguration.internalValue = config.autoRollbackConfiguration;
@@ -206,6 +242,9 @@ export class CcDeploymentGroup extends cdktn.TerraformResource {
         this._terminationHookEnabled = config.terminationHookEnabled;
         this._triggerConfigurations.internalValue = config.triggerConfigurations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

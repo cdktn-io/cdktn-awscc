@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * Name of the channel
@@ -80,6 +81,31 @@ export class CcChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Channel",l:[
+        {ChannelName:1,ClusterArn:1,EncryptionConfiguration:"@1",IcebergDestinationConfiguration:"@2",LoggingInfo:"@10",S3DestinationConfiguration:"@14",Tags:"<s>",TopicConfigurationList:"[@16]"},
+        {KmsKeyArn:1},
+        {AppendOnly:"b",Catalog:"@3",CompressionType:1,DataFreshnessInSeconds:"n",DeadLetterQueueS3:"@4",DestinationTableList:"[@5]",SchemaEvolution:"@8",ServiceExecutionRoleArn:1,TableCreation:"@9"},
+        {CatalogArn:1,WarehouseLocation:1},
+        {BucketArn:1,ErrorOutputPrefix:1,ExpectedBucketOwner:1},
+        {DestinationDatabaseName:1,DestinationTableName:1,PartitionSpec:"@6"},
+        {PartitionStrategy:1,SourceList:"[@7]"},
+        {SourceName:1},
+        {EnableSchemaEvolution:"b"},
+        {EnableTableCreation:"b"},
+        {CloudWatchLogs:["@11","cloudwatch_logs"],Firehose:"@12",S3:"@13"},
+        {Enabled:"b",LogGroup:1},
+        {DeliveryStream:1,Enabled:"b"},
+        {Bucket:1,Enabled:"b",Prefix:1},
+        {DataFreshnessInSeconds:"n",DeadLetterQueueS3:"@4",ServiceExecutionRoleArn:1,Storage:"@15"},
+        {BucketArn:1,CompressionType:1,ExpectedBucketOwner:1,OutputKeyTemplate:1,OutputPrefix:1,StorageClass:1},
+        {RecordConverter:"@17",RecordSchema:"@18",TopicArn:1},
+        {ValueConverter:1},
+        {GsrArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannel { return cfnRuntime.fromCfn(CcChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +132,11 @@ export class CcChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelProps) {
         this._channelName = config.channelName;
         this._clusterArn = config.clusterArn;
         this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
@@ -115,6 +146,9 @@ export class CcChannel extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._topicConfigurationList.internalValue = config.topicConfigurationList;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

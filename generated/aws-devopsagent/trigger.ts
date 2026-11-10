@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTriggerProps extends cdktn.TerraformMetaArguments {
     /**
     * The action to perform when the trigger fires. A JSON object containing actionType and task.
@@ -62,6 +63,15 @@ export class CcTrigger extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_devopsagent_trigger", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::Trigger",l:[
+        {Action:"j",AgentSpaceId:1,Condition:"@1",Status:1,Type:1},
+        {Schedule:"@2"},
+        {Expression:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrigger { return cfnRuntime.fromCfn(CcTrigger, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcTrigger extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTriggerProps) {
         this._action = config.action;
         this._agentSpaceId = config.agentSpaceId;
         this._condition.internalValue = config.condition;
         this._status = config.status;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of gateway capability summaries that each contain a namespace and status.
@@ -62,6 +63,18 @@ export class CcGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::Gateway",l:[
+        {GatewayCapabilitySummaries:"(@1)",GatewayName:1,GatewayPlatform:"@2",GatewayVersion:1,Tags:"[@5]"},
+        {CapabilityConfiguration:1,CapabilityNamespace:1},
+        {Greengrass:0,GreengrassV2:"@3",SiemensIE:"@4"},
+        {CoreDeviceOperatingSystem:1,CoreDeviceThingName:1},
+        {IotCoreThingName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGateway { return cfnRuntime.fromCfn(CcGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +101,20 @@ export class CcGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayProps) {
         this._gatewayCapabilitySummaries.internalValue = config.gatewayCapabilitySummaries;
         this._gatewayName = config.gatewayName;
         this._gatewayPlatform.internalValue = config.gatewayPlatform;
         this._gatewayVersion = config.gatewayVersion;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

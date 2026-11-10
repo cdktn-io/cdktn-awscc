@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCaseRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * A description explaining the purpose and behavior of this case rule. Helps administrators understand when and why this rule applies to case fields.
@@ -62,6 +63,20 @@ export class CcCaseRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cases_case_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cases::CaseRule",l:[
+        {Description:1,DomainId:1,Name:1,Rule:"@1",Tags:"[@7]"},
+        {Hidden:"@2",Required:"@2"},
+        {Conditions:"[@3]",DefaultValue:"b"},
+        {EqualTo:"@4",NotEqualTo:"@4"},
+        {OperandOne:"@5",OperandTwo:"@6",Result:"b"},
+        {FieldId:1},
+        {BooleanValue:"b",DoubleValue:"n",EmptyValue:"j",StringValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCaseRule { return cfnRuntime.fromCfn(CcCaseRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +103,20 @@ export class CcCaseRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCaseRuleProps) {
         this._description = config.description;
         this._domainId = config.domainId;
         this._name = config.name;
         this._rule.internalValue = config.rule;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

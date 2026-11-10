@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledActionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Auto Scaling group.
@@ -80,6 +81,13 @@ export class CcScheduledAction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_scheduled_action", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::ScheduledAction",l:[
+        {AutoScalingGroupName:1,DesiredCapacity:"n",EndTime:1,MaxSize:"n",MinSize:"n",Recurrence:1,StartTime:1,TimeZone:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledAction { return cfnRuntime.fromCfn(CcScheduledAction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +114,11 @@ export class CcScheduledAction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledActionProps) {
         this._autoScalingGroupName = config.autoScalingGroupName;
         this._desiredCapacity = config.desiredCapacity;
         this._endTime = config.endTime;
@@ -115,6 +128,9 @@ export class CcScheduledAction extends cdktn.TerraformResource {
         this._startTime = config.startTime;
         this._timeZone = config.timeZone;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOdbPeeringConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The additional CIDR blocks for the ODB peering connection.
@@ -68,6 +69,14 @@ export class CcOdbPeeringConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_odb_odb_peering_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ODB::OdbPeeringConnection",l:[
+        {AdditionalPeerNetworkCidrs:"[s]",DisplayName:1,OdbNetworkId:1,PeerNetworkId:1,PeerNetworkRouteTableIds:"[s]",Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOdbPeeringConnection { return cfnRuntime.fromCfn(CcOdbPeeringConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcOdbPeeringConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOdbPeeringConnectionProps = {}) {
         this._additionalPeerNetworkCidrs = config.additionalPeerNetworkCidrs;
         this._displayName = config.displayName;
         this._odbNetworkId = config.odbNetworkId;
@@ -101,6 +115,9 @@ export class CcOdbPeeringConnection extends cdktn.TerraformResource {
         this._peerNetworkRouteTableIds = config.peerNetworkRouteTableIds;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

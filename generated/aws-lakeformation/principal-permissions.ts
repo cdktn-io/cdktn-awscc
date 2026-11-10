@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrincipalPermissionsProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier for the GLUDC. By default, the account ID. The GLUDC is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.
@@ -62,6 +63,25 @@ export class CcPrincipalPermissions extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lakeformation_principal_permissions", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LakeFormation::PrincipalPermissions",l:[
+        {Catalog:1,Permissions:"[s]",PermissionsWithGrantOption:"[s]",Principal:"@1",Resource:"@2"},
+        {DataLakePrincipalIdentifier:1},
+        {Catalog:"@3",DataCellsFilter:"@4",DataLocation:"@5",Database:"@6",LFTag:"@7",LFTagPolicy:"@8",Table:"@10",TableWithColumns:"@11"},
+        {Id:1},
+        {DatabaseName:1,Name:1,TableCatalogId:1,TableName:1},
+        {CatalogId:1,ResourceArn:1},
+        {CatalogId:1,Name:1},
+        {CatalogId:1,TagKey:1,TagValues:"[s]"},
+        {CatalogId:1,Expression:"[@9]",ResourceType:1},
+        {TagKey:1,TagValues:"[s]"},
+        {CatalogId:1,DatabaseName:1,Name:1,TableWildcard:"j"},
+        {CatalogId:1,ColumnNames:"[s]",ColumnWildcard:"@12",DatabaseName:1,Name:1},
+        {ExcludedColumnNames:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrincipalPermissions { return cfnRuntime.fromCfn(CcPrincipalPermissions, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +108,20 @@ export class CcPrincipalPermissions extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrincipalPermissionsProps) {
         this._catalog = config.catalog;
         this._permissions = config.permissions;
         this._permissionsWithGrantOption = config.permissionsWithGrantOption;
         this._principal.internalValue = config.principal;
         this._resource.internalValue = config.resource;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

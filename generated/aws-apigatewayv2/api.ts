@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiProps extends cdktn.TerraformMetaArguments {
     /**
     * An API key selection expression. Supported only for WebSocket APIs. See [API Key Selection Expressions](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-apikey-selection-expressions).
@@ -141,6 +142,15 @@ export class CcApi extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_api", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::Api",l:[
+        {ApiKeySelectionExpression:1,BasePath:1,Body:"j",BodyS3Location:"@1",CorsConfiguration:"@2",CredentialsArn:1,Description:1,DisableExecuteApiEndpoint:"b",DisableSchemaValidation:"b",FailOnWarnings:"b",IpAddressType:1,Name:1,ProtocolType:1,RouteKey:1,RouteSelectionExpression:1,Tags:"<s>",Target:1,Version:1},
+        {Bucket:1,Etag:1,Key:1,Version:1},
+        {AllowCredentials:"b",AllowHeaders:"[s]",AllowMethods:"[s]",AllowOrigins:"[s]",ExposeHeaders:"[s]",MaxAge:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApi { return cfnRuntime.fromCfn(CcApi, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -167,6 +177,11 @@ export class CcApi extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiProps = {}) {
         this._apiKeySelectionExpression = config.apiKeySelectionExpression;
         this._basePath = config.basePath;
         this._body = config.body;
@@ -186,6 +201,9 @@ export class CcApi extends cdktn.TerraformResource {
         this._target = config.target;
         this._version = config.version;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

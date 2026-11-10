@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about the capacity allocated to the connector.
@@ -116,6 +117,31 @@ export class CcConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kafkaconnect_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KafkaConnect::Connector",l:[
+        {Capacity:"@1",ConnectorConfiguration:"<s>",ConnectorDescription:1,ConnectorName:1,KafkaCluster:"@5",KafkaClusterClientAuthentication:"@8",KafkaClusterEncryptionInTransit:"@9",KafkaConnectVersion:1,LogDelivery:"@10",NetworkType:1,Plugins:"(@15)",ServiceExecutionRoleArn:1,Tags:"(@17)",WorkerConfiguration:"@18"},
+        {AutoScaling:"@2",ProvisionedCapacity:"@4"},
+        {MaxAutoscalingTaskCount:"n",MaxWorkerCount:"n",McuCount:"n",MinWorkerCount:"n",ScaleInPolicy:"@3",ScaleOutPolicy:"@3"},
+        {CpuUtilizationPercentage:"n"},
+        {McuCount:"n",WorkerCount:"n"},
+        {ApacheKafkaCluster:"@6"},
+        {BootstrapServers:1,Vpc:"@7"},
+        {SecurityGroups:"(s)",Subnets:"(s)"},
+        {AuthenticationType:1},
+        {EncryptionType:1},
+        {WorkerLogDelivery:"@11"},
+        {CloudWatchLogs:["@12","cloudwatch_logs"],Firehose:"@13",S3:"@14"},
+        {Enabled:"b",LogGroup:1},
+        {DeliveryStream:1,Enabled:"b"},
+        {Bucket:1,Enabled:"b",Prefix:1},
+        {CustomPlugin:"@16"},
+        {CustomPluginArn:1,Revision:"n"},
+        {Key:1,Value:1},
+        {Revision:"n",WorkerConfigurationArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnector { return cfnRuntime.fromCfn(CcConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -142,6 +168,11 @@ export class CcConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProps) {
         this._capacity.internalValue = config.capacity;
         this._connectorConfiguration = config.connectorConfiguration;
         this._connectorDescription = config.connectorDescription;
@@ -157,6 +188,9 @@ export class CcConnector extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workerConfiguration.internalValue = config.workerConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

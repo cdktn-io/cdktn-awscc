@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNFSFileShareProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the CloudWatch log group that receives the share's audit logs. Removing this property from a template detaches audit logging: the update sends the empty string, which the service treats as the reset.
@@ -158,6 +159,16 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_nfs_file_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StorageGateway::NFSFileShare",l:[
+        {AuditDestinationARN:1,BucketRegion:1,CacheAttributes:"@1",ClientList:"(s)",DefaultStorageClass:1,EncryptionType:1,FileShareName:1,GatewayARN:1,GuessMIMETypeEnabled:"b",KMSEncrypted:"b",KMSKey:1,LocationARN:1,NFSFileShareDefaults:"@2",NotificationPolicy:1,ObjectACL:1,ReadOnly:"b",RequesterPays:"b",Role:1,Squash:1,Tags:"(@3)",VPCEndpointDNSName:1},
+        {CacheStaleTimeoutInSeconds:"n"},
+        {DirectoryMode:1,FileMode:1,GroupId:"n",OwnerId:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNFSFileShare { return cfnRuntime.fromCfn(CcNFSFileShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -184,6 +195,11 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNFSFileShareProps) {
         this._auditDestinationArn = config.auditDestinationArn;
         this._bucketRegion = config.bucketRegion;
         this._cacheAttributes.internalValue = config.cacheAttributes;
@@ -206,6 +222,9 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcEndpointDnsName = config.vpcEndpointDnsName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

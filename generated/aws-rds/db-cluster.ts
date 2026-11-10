@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The amount of storage in gibibytes (GiB) to allocate to each DB instance in the Multi-AZ DB cluster.
@@ -648,6 +649,18 @@ export class CcDBCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBCluster",l:[
+        {AllocatedStorage:"n",AssociatedRoles:"[@1]",AutoMinorVersionUpgrade:"b",AvailabilityZones:"[s]",BacktrackWindow:"n",BackupRetentionPeriod:"n",ClusterScalabilityType:1,CopyTagsToSnapshot:"b",DBClusterIdentifier:1,DBClusterInstanceClass:1,DBClusterParameterGroupName:1,DBInstanceParameterGroupName:1,DBSubnetGroupName:1,DBSystemId:1,DatabaseInsightsMode:1,DatabaseName:1,DeleteAutomatedBackups:"b",DeletionProtection:"b",Domain:1,DomainIAMRoleName:1,EnableCloudwatchLogsExports:"[s]",EnableGlobalWriteForwarding:"b",EnableHttpEndpoint:"b",EnableIAMDatabaseAuthentication:"b",EnableLocalWriteForwarding:"b",Engine:1,EngineLifecycleSupport:1,EngineMode:1,EngineVersion:1,GlobalClusterIdentifier:1,Iops:"n",KmsKeyId:1,ManageMasterUserPassword:"b",MasterUserAuthenticationType:1,MasterUserPassword:1,MasterUserSecret:"@2",MasterUsername:1,MonitoringInterval:"n",MonitoringRoleArn:1,NetworkType:1,PerformanceInsightsEnabled:"b",PerformanceInsightsKmsKeyId:1,PerformanceInsightsRetentionPeriod:"n",Port:"n",PreferredBackupWindow:1,PreferredMaintenanceWindow:1,PubliclyAccessible:"b",ReplicationSourceIdentifier:1,RestoreToTime:1,RestoreType:1,ScalingConfiguration:"@3",ServerlessV2ScalingConfiguration:"@4",SnapshotIdentifier:1,SourceDBClusterIdentifier:1,SourceDbClusterResourceId:1,SourceRegion:1,StorageEncrypted:"b",StorageType:1,Tags:"(@5)",UseLatestRestorableTime:"b",VpcSecurityGroupIds:"[s]"},
+        {FeatureName:1,RoleArn:1},
+        {KmsKeyId:1,SecretArn:0},
+        {AutoPause:"b",MaxCapacity:"n",MinCapacity:"n",SecondsBeforeTimeout:"n",SecondsUntilAutoPause:"n",TimeoutAction:1},
+        {MaxCapacity:"n",MinCapacity:"n",SecondsUntilAutoPause:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBCluster { return cfnRuntime.fromCfn(CcDBCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -674,6 +687,11 @@ export class CcDBCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBClusterProps = {}) {
         this._allocatedStorage = config.allocatedStorage;
         this._associatedRoles.internalValue = config.associatedRoles;
         this._autoMinorVersionUpgrade = config.autoMinorVersionUpgrade;
@@ -737,6 +755,9 @@ export class CcDBCluster extends cdktn.TerraformResource {
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
         this._withExpressConfiguration = config.withExpressConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayPolicyTableAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of transit gateway attachment.
@@ -44,6 +45,13 @@ export class CcTransitGatewayPolicyTableAssociation extends cdktn.TerraformResou
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_policy_table_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayPolicyTableAssociation",l:[
+        {TransitGatewayAttachmentId:1,TransitGatewayPolicyTableId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayPolicyTableAssociation { return cfnRuntime.fromCfn(CcTransitGatewayPolicyTableAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +78,17 @@ export class CcTransitGatewayPolicyTableAssociation extends cdktn.TerraformResou
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayPolicyTableAssociationProps) {
         this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
         this._transitGatewayPolicyTableId = config.transitGatewayPolicyTableId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

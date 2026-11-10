@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessGrantProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration options of the grant location, which is the S3 path to the data to which you are granting access.
@@ -72,6 +73,16 @@ export class CcAccessGrant extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_access_grant", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::AccessGrant",l:[
+        {AccessGrantsLocationConfiguration:"@1",AccessGrantsLocationId:1,ApplicationArn:1,Grantee:"@2",Permission:1,S3PrefixType:1,Tags:"(@3)"},
+        {S3SubPrefix:1},
+        {GranteeIdentifier:1,GranteeType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessGrant { return cfnRuntime.fromCfn(CcAccessGrant, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +109,11 @@ export class CcAccessGrant extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessGrantProps) {
         this._accessGrantsLocationConfiguration.internalValue = config.accessGrantsLocationConfiguration;
         this._accessGrantsLocationId = config.accessGrantsLocationId;
         this._applicationArn = config.applicationArn;
@@ -106,6 +122,9 @@ export class CcAccessGrant extends cdktn.TerraformResource {
         this._s3PrefixType = config.s3PrefixType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

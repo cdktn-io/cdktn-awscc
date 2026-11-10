@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebAppProps extends cdktn.TerraformMetaArguments {
     /**
     * The AccessEndpoint is the URL that you provide to your users for them to interact with the Transfer Family web app. You can specify a custom URL or use the default value.
@@ -66,6 +67,19 @@ export class CcWebApp extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_web_app", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::WebApp",l:[
+        {AccessEndpoint:1,EndpointDetails:"@1",IdentityProviderDetails:"@3",Tags:"[@4]",WebAppCustomization:"@5",WebAppEndpointPolicy:1,WebAppUnits:"@6"},
+        {Vpc:"@2"},
+        {IpAddressType:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcId:1},
+        {ApplicationArn:0,InstanceArn:1,Role:1},
+        {Key:1,Value:1},
+        {FaviconFile:1,LogoFile:1,Title:1},
+        {Provisioned:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebApp { return cfnRuntime.fromCfn(CcWebApp, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +106,11 @@ export class CcWebApp extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWebAppProps) {
         this._accessEndpoint = config.accessEndpoint;
         this._endpointDetails.internalValue = config.endpointDetails;
         this._identityProviderDetails.internalValue = config.identityProviderDetails;
@@ -100,6 +119,9 @@ export class CcWebApp extends cdktn.TerraformResource {
         this._webAppEndpointPolicy = config.webAppEndpointPolicy;
         this._webAppUnits.internalValue = config.webAppUnits;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

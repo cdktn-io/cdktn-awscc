@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUsageLimitProps extends cdktn.TerraformMetaArguments {
     /**
     * The limit amount. If time-based, this amount is in minutes. If data-based, this amount is in terabytes (TB). The value must be a positive number.
@@ -74,6 +75,14 @@ export class CcUsageLimit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_usage_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::UsageLimit",l:[
+        {Amount:"n",BreachAction:1,ClusterIdentifier:1,FeatureType:1,LimitType:1,Period:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUsageLimit { return cfnRuntime.fromCfn(CcUsageLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcUsageLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUsageLimitProps) {
         this._amount = config.amount;
         this._breachAction = config.breachAction;
         this._clusterIdentifier = config.clusterIdentifier;
@@ -108,6 +122,9 @@ export class CcUsageLimit extends cdktn.TerraformResource {
         this._period = config.period;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppImageConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The Name of the AppImageConfig.
@@ -62,6 +63,19 @@ export class CcAppImageConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_app_image_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::AppImageConfig",l:[
+        {AppImageConfigName:1,CodeEditorAppImageConfig:"@1",JupyterLabAppImageConfig:"@1",KernelGatewayImageConfig:"@4",Tags:"[@3]"},
+        {ContainerConfig:"@2"},
+        {ContainerArguments:"[s]",ContainerEntrypoint:"[s]",ContainerEnvironmentVariables:"[@3]"},
+        {Key:1,Value:1},
+        {FileSystemConfig:"@5",KernelSpecs:"[@6]"},
+        {DefaultGid:"n",DefaultUid:"n",MountPath:1},
+        {DisplayName:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppImageConfig { return cfnRuntime.fromCfn(CcAppImageConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +102,20 @@ export class CcAppImageConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppImageConfigProps) {
         this._appImageConfigName = config.appImageConfigName;
         this._codeEditorAppImageConfig.internalValue = config.codeEditorAppImageConfig;
         this._jupyterLabAppImageConfig.internalValue = config.jupyterLabAppImageConfig;
         this._kernelGatewayImageConfig.internalValue = config.kernelGatewayImageConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

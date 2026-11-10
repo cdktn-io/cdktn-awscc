@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * Contact ID for the AWS SSM Incident Manager Contact to associate the plan.
@@ -50,6 +51,17 @@ export class CcPlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmcontacts_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMContacts::Plan",l:[
+        {ContactId:1,RotationIds:"[s]",Stages:"[@1]"},
+        {DurationInMinutes:"n",Targets:"[@2]"},
+        {ChannelTargetInfo:"@3",ContactTargetInfo:"@4"},
+        {ChannelId:1,RetryIntervalInMinutes:"n"},
+        {ContactId:1,IsEssential:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPlan { return cfnRuntime.fromCfn(CcPlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +88,18 @@ export class CcPlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPlanProps = {}) {
         this._contactId = config.contactId;
         this._rotationIds = config.rotationIds;
         this._stages.internalValue = config.stages;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

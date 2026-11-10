@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRepositoryProps extends cdktn.TerraformMetaArguments {
     /**
     * If true, deleting the repository force deletes the contents of the repository. If false, the repository must be empty before attempting to delete it.
@@ -89,6 +90,18 @@ export class CcRepository extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_repository", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::Repository",l:[
+        {EmptyOnDelete:"b",EncryptionConfiguration:"@1",ImageScanningConfiguration:"@2",ImageTagMutability:1,ImageTagMutabilityExclusionFilters:"[@3]",LifecyclePolicy:"@4",RepositoryName:1,RepositoryPolicyText:"j",Tags:"(@5)"},
+        {EncryptionType:1,KmsKey:1},
+        {ScanOnPush:"b"},
+        {ImageTagMutabilityExclusionFilterType:1,ImageTagMutabilityExclusionFilterValue:1},
+        {LifecyclePolicyText:1,RegistryId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRepository { return cfnRuntime.fromCfn(CcRepository, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -115,6 +128,11 @@ export class CcRepository extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRepositoryProps = {}) {
         this._emptyOnDelete = config.emptyOnDelete;
         this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
         this._imageScanningConfiguration.internalValue = config.imageScanningConfiguration;
@@ -125,6 +143,9 @@ export class CcRepository extends cdktn.TerraformResource {
         this._repositoryPolicyText = config.repositoryPolicyText;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

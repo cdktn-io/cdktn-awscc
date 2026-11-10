@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApiProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for an Event Api
@@ -56,6 +57,21 @@ export class CcApi extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appsync_api", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppSync::Api",l:[
+        {EventConfig:"@1",Name:1,OwnerContact:1,Tags:"(@8)"},
+        {AuthProviders:"[@2]",ConnectionAuthModes:"[@6]",DefaultPublishAuthModes:"[@6]",DefaultSubscribeAuthModes:"[@6]",LogConfig:"@7"},
+        {AuthType:1,CognitoConfig:"@3",LambdaAuthorizerConfig:"@4",OpenIDConnectConfig:"@5"},
+        {AppIdClientRegex:1,AwsRegion:1,UserPoolId:1},
+        {AuthorizerResultTtlInSeconds:"n",AuthorizerUri:1,IdentityValidationExpression:1},
+        {AuthTTL:"n",ClientId:1,IatTTL:"n",Issuer:1},
+        {AuthType:1},
+        {CloudWatchLogsRoleArn:["s","cloudwatch_logs_role_arn"],LogLevel:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApi { return cfnRuntime.fromCfn(CcApi, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +98,19 @@ export class CcApi extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApiProps) {
         this._eventConfig.internalValue = config.eventConfig;
         this._name = config.name;
         this._ownerContact = config.ownerContact;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

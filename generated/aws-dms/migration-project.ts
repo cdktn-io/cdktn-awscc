@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMigrationProjectProps extends cdktn.TerraformMetaArguments {
     /**
     * The optional description of the migration project.
@@ -86,6 +87,16 @@ export class CcMigrationProject extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_migration_project", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::MigrationProject",l:[
+        {Description:1,InstanceProfileIdentifier:1,MigrationProjectIdentifier:1,MigrationProjectName:1,SchemaConversionApplicationAttributes:"@1",SourceDataProviderDescriptors:"(@2)",Tags:"(@3)",TargetDataProviderDescriptors:"(@2)",TransformationRules:1},
+        {S3BucketPath:1,S3BucketRoleArn:1},
+        {DataProviderArn:1,DataProviderIdentifier:1,DataProviderName:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMigrationProject { return cfnRuntime.fromCfn(CcMigrationProject, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcMigrationProject extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMigrationProjectProps = {}) {
         this._description = config.description;
         this._instanceProfileIdentifier = config.instanceProfileIdentifier;
         this._migrationProjectIdentifier = config.migrationProjectIdentifier;
@@ -122,6 +138,9 @@ export class CcMigrationProject extends cdktn.TerraformResource {
         this._targetDataProviderDescriptors.internalValue = config.targetDataProviderDescriptors;
         this._transformationRules = config.transformationRules;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

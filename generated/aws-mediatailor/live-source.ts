@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLiveSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * <p>A list of HTTP package configuration parameters for this live source.</p>
@@ -52,6 +53,15 @@ export class CcLiveSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediatailor_live_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaTailor::LiveSource",l:[
+        {HttpPackageConfigurations:"[@1]",LiveSourceName:1,SourceLocationName:1,Tags:"(@2)"},
+        {Path:1,SourceGroup:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLiveSource { return cfnRuntime.fromCfn(CcLiveSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,11 +88,19 @@ export class CcLiveSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLiveSourceProps) {
         this._httpPackageConfigurations.internalValue = config.httpPackageConfigurations;
         this._liveSourceName = config.liveSourceName;
         this._sourceLocationName = config.sourceLocationName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

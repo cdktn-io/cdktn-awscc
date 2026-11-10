@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPaymentConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the payment connector
@@ -66,6 +67,15 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_payment_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::PaymentConnector",l:[
+        {ConnectorName:1,ConnectorType:1,CredentialProviderConfigurations:"[@1]",Description:1,PaymentManagerId:1,ProvisionMode:1},
+        {CoinbaseCDP:"@2",StripePrivy:"@2"},
+        {CredentialProviderArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPaymentConnector { return cfnRuntime.fromCfn(CcPaymentConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +102,11 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPaymentConnectorProps) {
         this._connectorName = config.connectorName;
         this._connectorType = config.connectorType;
         this._credentialProviderConfigurations.internalValue = config.credentialProviderConfigurations;
@@ -99,6 +114,9 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
         this._paymentManagerId = config.paymentManagerId;
         this._provisionMode = config.provisionMode;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

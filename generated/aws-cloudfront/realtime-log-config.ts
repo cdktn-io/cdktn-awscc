@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRealtimeLogConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Contains information about the Amazon Kinesis data stream where you are sending real-time log data for this real-time log configuration.
@@ -57,6 +58,15 @@ export class CcRealtimeLogConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_realtime_log_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::RealtimeLogConfig",l:[
+        {EndPoints:"[@1]",Fields:"[s]",Name:1,SamplingRate:"n"},
+        {KinesisStreamConfig:"@2",StreamType:1},
+        {RoleArn:1,StreamArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRealtimeLogConfig { return cfnRuntime.fromCfn(CcRealtimeLogConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -83,11 +93,19 @@ export class CcRealtimeLogConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRealtimeLogConfigProps) {
         this._endPoints.internalValue = config.endPoints;
         this._fields = config.fields;
         this._name = config.name;
         this._samplingRate = config.samplingRate;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

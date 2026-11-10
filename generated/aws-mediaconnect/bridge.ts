@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBridgeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconnect_bridge#egress_gateway_bridge CcBridge#egress_gateway_bridge}
@@ -70,6 +71,24 @@ export class CcBridge extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_bridge", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::Bridge",l:[
+        {EgressGatewayBridge:"@1",IngressGatewayBridge:"@2",Name:1,Outputs:"[@3]",PlacementArn:1,SourceFailoverConfig:"@5",Sources:"[@7]"},
+        {MaxBitrate:"n"},
+        {MaxBitrate:"n",MaxOutputs:"n"},
+        {NetworkOutput:"@4"},
+        {IpAddress:1,Name:1,NetworkName:1,Port:"n",Protocol:1,Ttl:"n"},
+        {FailoverMode:1,SourcePriority:"@6",State:1},
+        {PrimarySource:1},
+        {FlowSource:"@8",NetworkSource:"@10"},
+        {FlowArn:1,FlowVpcInterfaceAttachment:"@9",Name:1},
+        {VpcInterfaceName:1},
+        {MulticastIp:1,MulticastSourceSettings:"@11",Name:1,NetworkName:1,Port:"n",Protocol:1},
+        {MulticastSourceIp:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBridge { return cfnRuntime.fromCfn(CcBridge, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +115,11 @@ export class CcBridge extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBridgeProps) {
         this._egressGatewayBridge.internalValue = config.egressGatewayBridge;
         this._ingressGatewayBridge.internalValue = config.ingressGatewayBridge;
         this._name = config.name;
@@ -104,6 +128,9 @@ export class CcBridge extends cdktn.TerraformResource {
         this._sourceFailoverConfig.internalValue = config.sourceFailoverConfig;
         this._sources.internalValue = config.sources;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

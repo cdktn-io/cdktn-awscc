@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIPAMPrefixListResolverTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * The desired version of the Prefix List Resolver that this Target should synchronize with.
@@ -68,6 +69,14 @@ export class CcIPAMPrefixListResolverTarget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ipam_prefix_list_resolver_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::IPAMPrefixListResolverTarget",l:[
+        {DesiredVersion:"n",IpamPrefixListResolverId:1,PrefixListId:1,PrefixListRegion:1,Tags:"(@1)",TrackLatestVersion:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIPAMPrefixListResolverTarget { return cfnRuntime.fromCfn(CcIPAMPrefixListResolverTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcIPAMPrefixListResolverTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIPAMPrefixListResolverTargetProps) {
         this._desiredVersion = config.desiredVersion;
         this._ipamPrefixListResolverId = config.ipamPrefixListResolverId;
         this._prefixListId = config.prefixListId;
@@ -101,6 +115,9 @@ export class CcIPAMPrefixListResolverTarget extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._trackLatestVersion = config.trackLatestVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDetectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The models to associate with this detector.
@@ -76,6 +77,19 @@ export class CcDetector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_frauddetector_detector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FraudDetector::Detector",l:[
+        {AssociatedModels:"[@1]",Description:1,DetectorId:1,DetectorVersionStatus:1,EventType:"@2",RuleExecutionMode:1,Rules:"[@6]",Tags:"[@4]"},
+        {Arn:1},
+        {Arn:0,CreatedTime:0,Description:1,EntityTypes:"[@3]",EventVariables:"[@5]",Inline:"b",Labels:"[@3]",LastUpdatedTime:0,Name:1,Tags:"[@4]"},
+        {Arn:1,CreatedTime:1,Description:1,Inline:"b",LastUpdatedTime:1,Name:1,Tags:"[@4]"},
+        {Key:1,Value:1},
+        {Arn:1,CreatedTime:1,DataSource:1,DataType:1,DefaultValue:1,Description:1,Inline:"b",LastUpdatedTime:1,Name:1,Tags:"[@4]",VariableType:1},
+        {Arn:1,CreatedTime:1,Description:1,DetectorId:1,Expression:1,Language:1,LastUpdatedTime:1,Outcomes:"[@3]",RuleId:1,RuleVersion:1,Tags:"[@4]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDetector { return cfnRuntime.fromCfn(CcDetector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +116,11 @@ export class CcDetector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDetectorProps) {
         this._associatedModels.internalValue = config.associatedModels;
         this._description = config.description;
         this._detectorId = config.detectorId;
@@ -111,6 +130,9 @@ export class CcDetector extends cdktn.TerraformResource {
         this._rules.internalValue = config.rules;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

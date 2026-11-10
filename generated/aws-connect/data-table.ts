@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataTableProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Data Table.
@@ -74,6 +75,14 @@ export class CcDataTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_data_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::DataTable",l:[
+        {Description:1,InstanceArn:1,Name:1,Status:1,Tags:"(@1)",TimeZone:1,ValueLockLevel:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataTable { return cfnRuntime.fromCfn(CcDataTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcDataTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataTableProps) {
         this._description = config.description;
         this._instanceArn = config.instanceArn;
         this._name = config.name;
@@ -108,6 +122,9 @@ export class CcDataTable extends cdktn.TerraformResource {
         this._timeZone = config.timeZone;
         this._valueLockLevel = config.valueLockLevel;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

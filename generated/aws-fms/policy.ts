@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fms_policy#delete_all_policy_resources CcPolicy#delete_all_policy_resources}
@@ -100,6 +101,23 @@ export class CcPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fms_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FMS::Policy",l:[
+        {DeleteAllPolicyResources:"b",ExcludeMap:"@1",ExcludeResourceTags:"b",IncludeMap:"@1",PolicyDescription:1,PolicyName:1,RemediationEnabled:"b",ResourceSetIds:"[s]",ResourceTagLogicalOperator:1,ResourceTags:"[@2]",ResourceType:1,ResourceTypeList:"[s]",ResourcesCleanUp:"b",SecurityServicePolicyData:"@3",Tags:"[@2]"},
+        {ACCOUNT:"[s]",ORGUNIT:"[s]"},
+        {Key:1,Value:1},
+        {ManagedServiceData:1,PolicyOption:"@4",Type:1},
+        {NetworkAclCommonPolicy:"@5",NetworkFirewallPolicy:"@10",ThirdPartyFirewallPolicy:"@10"},
+        {NetworkAclEntrySet:"@6"},
+        {FirstEntries:"[@7]",ForceRemediateForFirstEntries:"b",ForceRemediateForLastEntries:"b",LastEntries:"[@7]"},
+        {CidrBlock:1,Egress:"b",IcmpTypeCode:"@8",Ipv6CidrBlock:["s","ipv_6_cidr_block"],PortRange:"@9",Protocol:1,RuleAction:1},
+        {Code:"n",Type:"n"},
+        {From:"n",To:"n"},
+        {FirewallDeploymentModel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPolicy { return cfnRuntime.fromCfn(CcPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -126,6 +144,11 @@ export class CcPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPolicyProps) {
         this._deleteAllPolicyResources = config.deleteAllPolicyResources;
         this._excludeMap.internalValue = config.excludeMap;
         this._excludeResourceTags = config.excludeResourceTags;
@@ -142,6 +165,9 @@ export class CcPolicy extends cdktn.TerraformResource {
         this._securityServicePolicyData.internalValue = config.securityServicePolicyData;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

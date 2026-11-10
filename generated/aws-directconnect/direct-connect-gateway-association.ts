@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDirectConnectGatewayAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the role to accept the Direct Connect Gateway association proposal. Needs directconnect:AcceptDirectConnectGatewayAssociationProposal permissions.
@@ -56,6 +57,13 @@ export class CcDirectConnectGatewayAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_direct_connect_gateway_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectConnect::DirectConnectGatewayAssociation",l:[
+        {AcceptDirectConnectGatewayAssociationProposalRoleArn:1,AllowedPrefixesToDirectConnectGateway:"(s)",AssociatedGatewayId:1,DirectConnectGatewayId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDirectConnectGatewayAssociation { return cfnRuntime.fromCfn(CcDirectConnectGatewayAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcDirectConnectGatewayAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDirectConnectGatewayAssociationProps) {
         this._acceptDirectConnectGatewayAssociationProposalRoleArn = config.acceptDirectConnectGatewayAssociationProposalRoleArn;
         this._allowedPrefixesToDirectConnectGateway = config.allowedPrefixesToDirectConnectGateway;
         this._associatedGatewayId = config.associatedGatewayId;
         this._directConnectGatewayId = config.directConnectGatewayId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

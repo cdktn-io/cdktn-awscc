@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectorProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Mode in which data transfer should be enabled. Private connection mode is currently enabled for Salesforce, Snowflake, Trendmicro and Singular
@@ -68,6 +69,43 @@ export class CcConnectorProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appflow_connector_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppFlow::ConnectorProfile",l:[
+        {ConnectionMode:1,ConnectorLabel:1,ConnectorProfileConfig:"@1",ConnectorProfileName:1,ConnectorType:1,KMSArn:1},
+        {ConnectorProfileCredentials:"@2",ConnectorProfileProperties:"@21"},
+        {Amplitude:"@3",CustomConnector:"@4",Datadog:"@10",Dynatrace:"@11",GoogleAnalytics:"@12",InforNexus:"@13",Marketo:"@14",Pardot:"@15",Redshift:"@6",SAPOData:"@16",Salesforce:"@17",ServiceNow:"@18",Singular:"@19",Slack:"@14",Snowflake:"@6",Trendmicro:"@20",Veeva:"@6",Zendesk:"@14"},
+        {ApiKey:1,SecretKey:1},
+        {ApiKey:"@5",AuthenticationType:1,Basic:"@6",Custom:"@7",Oauth2:["@8","oauth_2"]},
+        {ApiKey:1,ApiSecretKey:1},
+        {Password:1,Username:1},
+        {CredentialsMap:"<s>",CustomAuthenticationType:1},
+        {AccessToken:1,ClientId:1,ClientSecret:1,OAuthRequest:"@9",RefreshToken:1},
+        {AuthCode:1,RedirectUri:1},
+        {ApiKey:1,ApplicationKey:1},
+        {ApiToken:1},
+        {AccessToken:1,ClientId:1,ClientSecret:1,ConnectorOAuthRequest:"@9",RefreshToken:1},
+        {AccessKeyId:1,Datakey:1,SecretAccessKey:1,UserId:1},
+        {AccessToken:1,ClientId:1,ClientSecret:1,ConnectorOAuthRequest:"@9"},
+        {AccessToken:1,ClientCredentialsArn:1,ConnectorOAuthRequest:"@9",RefreshToken:1},
+        {BasicAuthCredentials:"@6",OAuthCredentials:"@12"},
+        {AccessToken:1,ClientCredentialsArn:1,ConnectorOAuthRequest:"@9",JwtToken:0,OAuth2GrantType:0,RefreshToken:1},
+        {OAuth2Credentials:0,Password:1,Username:1},
+        {ApiKey:1},
+        {ApiSecretKey:1},
+        {CustomConnector:"@22",Datadog:"@24",Dynatrace:"@24",InforNexus:"@24",Marketo:"@24",Pardot:"@25",Redshift:"@26",SAPOData:"@27",Salesforce:"@29",ServiceNow:"@24",Slack:"@24",Snowflake:"@30",Veeva:"@24",Zendesk:"@24"},
+        {OAuth2Properties:["@23","o_auth_2_properties"],ProfileProperties:"<s>"},
+        {OAuth2GrantType:["s","o_auth_2_grant_type"],TokenUrl:1,TokenUrlCustomProperties:"<s>"},
+        {InstanceUrl:1},
+        {BusinessUnitId:1,InstanceUrl:1,IsSandboxEnvironment:"b"},
+        {BucketName:1,BucketPrefix:1,ClusterIdentifier:1,DataApiRoleArn:1,DatabaseName:1,DatabaseUrl:1,IsRedshiftServerless:"b",RoleArn:1,WorkgroupName:1},
+        {ApplicationHostUrl:1,ApplicationServicePath:1,ClientNumber:1,DisableSSO:0,LogonLanguage:1,OAuthProperties:"@28",PortNumber:"n",PrivateLinkServiceName:1},
+        {AuthCodeUrl:1,OAuthScopes:"[s]",TokenUrl:1},
+        {InstanceUrl:1,isSandboxEnvironment:"b",usePrivateLinkForMetadataAndAuthorization:0},
+        {AccountName:1,BucketName:1,BucketPrefix:1,PrivateLinkServiceName:1,Region:1,Stage:1,Warehouse:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnectorProfile { return cfnRuntime.fromCfn(CcConnectorProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +132,11 @@ export class CcConnectorProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectorProfileProps) {
         this._connectionMode = config.connectionMode;
         this._connectorLabel = config.connectorLabel;
         this._connectorProfileConfig.internalValue = config.connectorProfileConfig;
@@ -101,6 +144,9 @@ export class CcConnectorProfile extends cdktn.TerraformResource {
         this._connectorType = config.connectorType;
         this._kmsArn = config.kmsArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPlaceIndexProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/location_place_index#data_source CcPlaceIndex#data_source}
@@ -58,6 +59,15 @@ export class CcPlaceIndex extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_location_place_index", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Location::PlaceIndex",l:[
+        {DataSource:1,DataSourceConfiguration:"@1",Description:1,IndexName:1,PricingPlan:1,Tags:"(@2)"},
+        {IntendedUse:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPlaceIndex { return cfnRuntime.fromCfn(CcPlaceIndex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,6 +94,11 @@ export class CcPlaceIndex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPlaceIndexProps) {
         this._dataSource = config.dataSource;
         this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
         this._description = config.description;
@@ -91,6 +106,9 @@ export class CcPlaceIndex extends cdktn.TerraformResource {
         this._pricingPlan = config.pricingPlan;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSyncConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the branch of the repository from which resources are to be synchronized,
@@ -80,6 +81,13 @@ export class CcSyncConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codestarconnections_sync_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeStarConnections::SyncConfiguration",l:[
+        {Branch:1,ConfigFile:1,PublishDeploymentStatus:1,RepositoryLinkId:1,ResourceName:1,RoleArn:1,SyncType:1,TriggerResourceUpdateOn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSyncConfiguration { return cfnRuntime.fromCfn(CcSyncConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +114,11 @@ export class CcSyncConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSyncConfigurationProps) {
         this._branch = config.branch;
         this._configFile = config.configFile;
         this._publishDeploymentStatus = config.publishDeploymentStatus;
@@ -115,6 +128,9 @@ export class CcSyncConfiguration extends cdktn.TerraformResource {
         this._syncType = config.syncType;
         this._triggerResourceUpdateOn = config.triggerResourceUpdateOn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

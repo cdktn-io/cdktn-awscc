@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The criteria that determine when and how a job abort takes place.
@@ -102,6 +103,24 @@ export class CcJobTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_job_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::JobTemplate",l:[
+        {AbortConfig:"@1",Description:1,DestinationPackageVersions:"[s]",Document:1,DocumentSource:1,JobArn:1,JobExecutionsRetryConfig:"@3",JobExecutionsRolloutConfig:"@5",JobTemplateId:1,MaintenanceWindows:"[@8]",PresignedUrlConfig:"@9",Tags:"(@10)",TimeoutConfig:"@11"},
+        {CriteriaList:"[@2]"},
+        {Action:1,FailureType:1,MinNumberOfExecutedThings:"n",ThresholdPercentage:"n"},
+        {RetryCriteriaList:"[@4]"},
+        {FailureType:1,NumberOfRetries:"n"},
+        {ExponentialRolloutRate:"@6",MaximumPerMinute:"n"},
+        {BaseRatePerMinute:"n",IncrementFactor:"n",RateIncreaseCriteria:"@7"},
+        {NumberOfNotifiedThings:"n",NumberOfSucceededThings:"n"},
+        {DurationInMinutes:"n",StartTime:1},
+        {ExpiresInSec:"n",RoleArn:1},
+        {Key:1,Value:1},
+        {InProgressTimeoutInMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJobTemplate { return cfnRuntime.fromCfn(CcJobTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -128,6 +147,11 @@ export class CcJobTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobTemplateProps) {
         this._abortConfig.internalValue = config.abortConfig;
         this._description = config.description;
         this._destinationPackageVersions = config.destinationPackageVersions;
@@ -142,6 +166,9 @@ export class CcJobTemplate extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeoutConfig.internalValue = config.timeoutConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

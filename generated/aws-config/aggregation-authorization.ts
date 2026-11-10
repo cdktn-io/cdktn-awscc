@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAggregationAuthorizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The 12-digit account ID of the account authorized to aggregate data.
@@ -50,6 +51,14 @@ export class CcAggregationAuthorization extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_aggregation_authorization", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::AggregationAuthorization",l:[
+        {AuthorizedAccountId:1,AuthorizedAwsRegion:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAggregationAuthorization { return cfnRuntime.fromCfn(CcAggregationAuthorization, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcAggregationAuthorization extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAggregationAuthorizationProps) {
         this._authorizedAccountId = config.authorizedAccountId;
         this._authorizedAwsRegion = config.authorizedAwsRegion;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

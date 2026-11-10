@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSecurityGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the security group.
@@ -68,6 +69,16 @@ export class CcSecurityGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_security_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SecurityGroup",l:[
+        {GroupDescription:1,GroupName:1,SecurityGroupEgress:"[@1]",SecurityGroupIngress:"[@2]",Tags:"[@3]",VpcId:1},
+        {CidrIp:1,CidrIpv6:["s","cidr_ipv_6"],Description:1,DestinationPrefixListId:1,DestinationSecurityGroupId:1,FromPort:"n",IpProtocol:1,ToPort:"n"},
+        {CidrIp:1,CidrIpv6:["s","cidr_ipv_6"],Description:1,FromPort:"n",IpProtocol:1,SourcePrefixListId:1,SourceSecurityGroupId:1,SourceSecurityGroupName:1,SourceSecurityGroupOwnerId:1,ToPort:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSecurityGroup { return cfnRuntime.fromCfn(CcSecurityGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcSecurityGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSecurityGroupProps) {
         this._groupDescription = config.groupDescription;
         this._groupName = config.groupName;
         this._securityGroupEgress.internalValue = config.securityGroupEgress;
@@ -101,6 +117,9 @@ export class CcSecurityGroup extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

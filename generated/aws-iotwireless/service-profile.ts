@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * LoRaWAN supports all LoRa specific attributes for service profile for CreateServiceProfile operation
@@ -50,6 +51,15 @@ export class CcServiceProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_service_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::ServiceProfile",l:[
+        {LoRaWAN:"@1",Name:1,Tags:"(@2)"},
+        {AddGwMetadata:"b",ChannelMask:0,DevStatusReqFreq:0,DlBucketSize:0,DlRate:0,DlRatePolicy:0,DrMax:0,DrMin:0,HrAllowed:0,MinGwDiversity:0,NwkGeoLoc:0,PrAllowed:"b",RaAllowed:"b",ReportDevStatusBattery:0,ReportDevStatusMargin:0,TargetPer:0,UlBucketSize:0,UlRate:0,UlRatePolicy:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceProfile { return cfnRuntime.fromCfn(CcServiceProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcServiceProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProfileProps = {}) {
         this._loRaWan.internalValue = config.loRaWan;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

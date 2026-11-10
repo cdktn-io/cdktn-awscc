@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatastoreProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotanalytics_datastore#datastore_name CcDatastore#datastore_name}
@@ -56,6 +57,27 @@ export class CcDatastore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotanalytics_datastore", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTAnalytics::Datastore",l:[
+        {DatastoreName:1,DatastorePartitions:"@1",DatastoreStorage:"@5",FileFormatConfiguration:"@9",RetentionPeriod:"@13",Tags:"[@14]"},
+        {Partitions:"[@2]"},
+        {Partition:"@3",TimestampPartition:"@4"},
+        {AttributeName:1},
+        {AttributeName:1,TimestampFormat:1},
+        {CustomerManagedS3:"@6",IotSiteWiseMultiLayerStorage:"@7",ServiceManagedS3:"j"},
+        {Bucket:1,KeyPrefix:1,RoleArn:1},
+        {CustomerManagedS3Storage:"@8"},
+        {Bucket:1,KeyPrefix:1},
+        {JsonConfiguration:"j",ParquetConfiguration:"@10"},
+        {SchemaDefinition:"@11"},
+        {Columns:"[@12]"},
+        {Name:1,Type:1},
+        {NumberOfDays:"n",Unlimited:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatastore { return cfnRuntime.fromCfn(CcDatastore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +104,11 @@ export class CcDatastore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatastoreProps = {}) {
         this._datastoreName = config.datastoreName;
         this._datastorePartitions.internalValue = config.datastorePartitions;
         this._datastoreStorage.internalValue = config.datastoreStorage;
@@ -89,6 +116,9 @@ export class CcDatastore extends cdktn.TerraformResource {
         this._retentionPeriod.internalValue = config.retentionPeriod;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

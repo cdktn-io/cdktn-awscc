@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnalysisTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The member who can query can provide this placeholder for a literal data value in an analysis template
@@ -80,6 +81,28 @@ export class CcAnalysisTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_analysis_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::AnalysisTemplate",l:[
+        {AnalysisParameters:"[@1]",Description:1,ErrorMessageConfiguration:"@2",Format:1,MembershipIdentifier:1,Name:1,Schema:"@3",Source:"@4",SourceMetadata:"@8",SyntheticDataParameters:"@11",Tags:"[@15]"},
+        {DefaultValue:1,Name:1,Type:1},
+        {Type:1},
+        {ReferencedTables:"[s]"},
+        {Artifacts:"@5",Text:1},
+        {AdditionalArtifacts:"[@6]",EntryPoint:"@6",RoleArn:1},
+        {Location:"@7"},
+        {Bucket:1,Key:1},
+        {Artifacts:"@9"},
+        {AdditionalArtifactHashes:"[@10]",EntryPointHash:"@10"},
+        {Sha256:["s","sha_256"]},
+        {MlSyntheticDataParameters:"@12"},
+        {ColumnClassification:"@13",Epsilon:"n",MaxMembershipInferenceAttackScore:"n"},
+        {ColumnMapping:"[@14]"},
+        {ColumnName:1,ColumnType:1,IsPredictiveValue:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnalysisTemplate { return cfnRuntime.fromCfn(CcAnalysisTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +129,11 @@ export class CcAnalysisTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnalysisTemplateProps) {
         this._analysisParameters.internalValue = config.analysisParameters;
         this._description = config.description;
         this._errorMessageConfiguration.internalValue = config.errorMessageConfiguration;
@@ -118,6 +146,9 @@ export class CcAnalysisTemplate extends cdktn.TerraformResource {
         this._syntheticDataParameters.internalValue = config.syntheticDataParameters;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

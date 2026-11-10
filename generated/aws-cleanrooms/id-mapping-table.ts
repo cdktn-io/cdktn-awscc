@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdMappingTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_id_mapping_table#description CcIdMappingTable#description}
@@ -56,6 +57,15 @@ export class CcIdMappingTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_id_mapping_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::IdMappingTable",l:[
+        {Description:1,InputReferenceConfig:"@1",KmsKeyArn:1,MembershipIdentifier:1,Name:1,Tags:"(@2)"},
+        {InputReferenceArn:1,ManageResourcePolicies:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdMappingTable { return cfnRuntime.fromCfn(CcIdMappingTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +92,11 @@ export class CcIdMappingTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdMappingTableProps) {
         this._description = config.description;
         this._inputReferenceConfig.internalValue = config.inputReferenceConfig;
         this._kmsKeyArn = config.kmsKeyArn;
@@ -89,6 +104,9 @@ export class CcIdMappingTable extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

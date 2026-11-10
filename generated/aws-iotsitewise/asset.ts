@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssetProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the asset
@@ -70,6 +71,16 @@ export class CcAsset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_asset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::Asset",l:[
+        {AssetDescription:1,AssetExternalId:1,AssetHierarchies:"[@1]",AssetModelId:1,AssetName:1,AssetProperties:"[@2]",Tags:"[@3]"},
+        {ChildAssetId:1,ExternalId:1,Id:1,LogicalId:1},
+        {Alias:1,ExternalId:1,Id:1,LogicalId:1,NotificationState:1,Unit:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAsset { return cfnRuntime.fromCfn(CcAsset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +107,11 @@ export class CcAsset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssetProps) {
         this._assetDescription = config.assetDescription;
         this._assetExternalId = config.assetExternalId;
         this._assetHierarchies.internalValue = config.assetHierarchies;
@@ -104,6 +120,9 @@ export class CcAsset extends cdktn.TerraformResource {
         this._assetProperties.internalValue = config.assetProperties;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

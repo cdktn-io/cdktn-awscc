@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataTableAttributeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_data_table_attribute#data_table_arn CcDataTableAttribute#data_table_arn}
@@ -60,6 +61,15 @@ export class CcDataTableAttribute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_data_table_attribute", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::DataTableAttribute",l:[
+        {DataTableArn:1,Description:1,InstanceArn:1,Name:1,Primary:"b",Validation:"@1",ValueType:1},
+        {Enum:"@2",ExclusiveMaximum:"n",ExclusiveMinimum:"n",MaxLength:"n",MaxValues:"n",Maximum:"n",MinLength:"n",MinValues:"n",Minimum:"n",MultipleOf:"n"},
+        {Strict:"b",Values:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataTableAttribute { return cfnRuntime.fromCfn(CcDataTableAttribute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +96,11 @@ export class CcDataTableAttribute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataTableAttributeProps) {
         this._dataTableArn = config.dataTableArn;
         this._description = config.description;
         this._instanceArn = config.instanceArn;
@@ -94,6 +109,9 @@ export class CcDataTableAttribute extends cdktn.TerraformResource {
         this._validation.internalValue = config.validation;
         this._valueType = config.valueType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

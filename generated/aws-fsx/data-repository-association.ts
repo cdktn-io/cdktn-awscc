@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataRepositoryAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * A boolean flag indicating whether an import data repository task to import metadata should run after the data repository association is created. The task runs if this flag is set to true.
@@ -74,6 +75,16 @@ export class CcDataRepositoryAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fsx_data_repository_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FSx::DataRepositoryAssociation",l:[
+        {BatchImportMetaDataOnCreate:"b",DataRepositoryPath:1,FileSystemId:1,FileSystemPath:1,ImportedFileChunkSize:"n",S3:"@1",Tags:"[@3]"},
+        {AutoExportPolicy:"@2",AutoImportPolicy:"@2"},
+        {Events:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataRepositoryAssociation { return cfnRuntime.fromCfn(CcDataRepositoryAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcDataRepositoryAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataRepositoryAssociationProps) {
         this._batchImportMetaDataOnCreate = config.batchImportMetaDataOnCreate;
         this._dataRepositoryPath = config.dataRepositoryPath;
         this._fileSystemId = config.fileSystemId;
@@ -108,6 +124,9 @@ export class CcDataRepositoryAssociation extends cdktn.TerraformResource {
         this._s3.internalValue = config.s3;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

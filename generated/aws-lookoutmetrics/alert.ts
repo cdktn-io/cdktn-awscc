@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAlertProps extends cdktn.TerraformMetaArguments {
     /**
     * The action to be taken by the alert when an anomaly is detected.
@@ -62,6 +63,16 @@ export class CcAlert extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lookoutmetrics_alert", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LookoutMetrics::Alert",l:[
+        {Action:"@1",AlertDescription:1,AlertName:1,AlertSensitivityThreshold:"n",AnomalyDetectorArn:1},
+        {LambdaConfiguration:"@2",SNSConfiguration:"@3"},
+        {LambdaArn:1,RoleArn:1},
+        {RoleArn:1,SnsTopicArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlert { return cfnRuntime.fromCfn(CcAlert, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcAlert extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAlertProps) {
         this._action.internalValue = config.action;
         this._alertDescription = config.alertDescription;
         this._alertName = config.alertName;
         this._alertSensitivityThreshold = config.alertSensitivityThreshold;
         this._anomalyDetectorArn = config.anomalyDetectorArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

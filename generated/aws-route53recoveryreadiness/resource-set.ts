@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceSetProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the resource set to create.
@@ -58,6 +59,19 @@ export class CcResourceSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53recoveryreadiness_resource_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53RecoveryReadiness::ResourceSet",l:[
+        {ResourceSetName:1,ResourceSetType:1,Resources:"[@1]",Tags:"[@6]"},
+        {ComponentId:1,DnsTargetResource:"@2",ReadinessScopes:"[s]",ResourceArn:1},
+        {DomainName:1,HostedZoneArn:1,RecordSetId:1,RecordType:1,TargetResource:"@3"},
+        {NLBResource:"@4",R53Resource:"@5"},
+        {Arn:1},
+        {DomainName:1,RecordSetId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceSet { return cfnRuntime.fromCfn(CcResourceSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,11 +98,19 @@ export class CcResourceSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceSetProps) {
         this._resourceSetName = config.resourceSetName;
         this._resourceSetType = config.resourceSetType;
         this._resources.internalValue = config.resources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

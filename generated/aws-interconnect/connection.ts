@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The activation key for accepting a connection proposal from a partner CSP. Mutually exclusive with EnvironmentId.
@@ -80,6 +81,16 @@ export class CcConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_interconnect_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Interconnect::Connection",l:[
+        {ActivationKey:1,AttachPoint:"@1",Bandwidth:1,Description:1,EnvironmentId:1,RemoteAccount:"@2",RemoteOwnerAccount:1,Tags:"(@3)"},
+        {Arn:1,DirectConnectGateway:1},
+        {Identifier:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConnection { return cfnRuntime.fromCfn(CcConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +117,11 @@ export class CcConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConnectionProps) {
         this._activationKey = config.activationKey;
         this._attachPoint.internalValue = config.attachPoint;
         this._bandwidth = config.bandwidth;
@@ -115,6 +131,9 @@ export class CcConnection extends cdktn.TerraformResource {
         this._remoteOwnerAccount = config.remoteOwnerAccount;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

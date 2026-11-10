@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the retention rule.
@@ -80,6 +81,17 @@ export class CcRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rbin_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Rbin::Rule",l:[
+        {Description:1,ExcludeResourceTags:"(@1)",LockConfiguration:"@2",ResourceTags:"(@1)",ResourceType:1,RetentionPeriod:"@3",Status:1,Tags:"(@4)"},
+        {ResourceTagKey:1,ResourceTagValue:1},
+        {UnlockDelayUnit:1,UnlockDelayValue:"n"},
+        {RetentionPeriodUnit:1,RetentionPeriodValue:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRule { return cfnRuntime.fromCfn(CcRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +118,11 @@ export class CcRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuleProps) {
         this._description = config.description;
         this._excludeResourceTags.internalValue = config.excludeResourceTags;
         this._lockConfiguration.internalValue = config.lockConfiguration;
@@ -115,6 +132,9 @@ export class CcRule extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessPointProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of key-value pairs to apply to this resource.
@@ -63,6 +64,17 @@ export class CcAccessPoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_efs_access_point", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EFS::AccessPoint",l:[
+        {AccessPointTags:"(@1)",ClientToken:1,FileSystemId:1,PosixUser:"@2",RootDirectory:"@3"},
+        {Key:1,Value:1},
+        {Gid:1,SecondaryGids:"[s]",Uid:1},
+        {CreationInfo:"@4",Path:1},
+        {OwnerGid:1,OwnerUid:1,Permissions:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessPoint { return cfnRuntime.fromCfn(CcAccessPoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -89,12 +101,20 @@ export class CcAccessPoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessPointProps) {
         this._accessPointTags.internalValue = config.accessPointTags;
         this._clientToken = config.clientToken;
         this._fileSystemId = config.fileSystemId;
         this._posixUser.internalValue = config.posixUser;
         this._rootDirectory.internalValue = config.rootDirectory;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

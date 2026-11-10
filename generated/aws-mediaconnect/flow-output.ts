@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowOutputProps extends cdktn.TerraformMetaArguments {
     /**
     * The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
@@ -168,6 +169,23 @@ export class CcFlowOutput extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_flow_output", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::FlowOutput",l:[
+        {CidrAllowList:"[s]",Description:1,Destination:1,Encryption:"@1",FlowArn:1,MaxLatency:"n",MediaStreamOutputConfigurations:"[@2]",MinLatency:"n",Name:1,NdiAudioReferenceLevel:"n",NdiOutputTimecodeSource:1,NdiProgramName:1,NdiSpeedHqQuality:"n",OutputStatus:1,Port:"n",Protocol:1,RemoteId:1,RouterIntegrationState:1,RouterIntegrationTransitEncryption:"@6",SmoothingLatency:"n",StreamId:1,Tags:"(@9)",VpcInterfaceAttachment:"@10"},
+        {Algorithm:1,KeyType:1,RoleArn:1,SecretArn:1},
+        {DestinationConfigurations:"[@3]",EncodingName:1,EncodingParameters:"@5",MediaStreamName:1},
+        {DestinationIp:1,DestinationPort:"n",Interface:"@4"},
+        {Name:1},
+        {CompressionFactor:"n",EncoderProfile:1},
+        {EncryptionKeyConfiguration:"@7",EncryptionKeyType:1},
+        {Automatic:"j",SecretsManager:"@8"},
+        {RoleArn:1,SecretArn:1},
+        {Key:1,Value:1},
+        {VpcInterfaceName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlowOutput { return cfnRuntime.fromCfn(CcFlowOutput, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -194,6 +212,11 @@ export class CcFlowOutput extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowOutputProps) {
         this._cidrAllowList = config.cidrAllowList;
         this._description = config.description;
         this._destination = config.destination;
@@ -218,6 +241,9 @@ export class CcFlowOutput extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcInterfaceAttachment.internalValue = config.vpcInterfaceAttachment;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

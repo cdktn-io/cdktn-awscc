@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCampaignProps extends cdktn.TerraformMetaArguments {
     /**
     * The possible types of channel subtype config parameters
@@ -98,6 +99,42 @@ export class CcCampaign extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connectcampaignsv2_campaign", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ConnectCampaignsV2::Campaign",l:[
+        {ChannelSubtypeConfig:"@1",CommunicationLimitsOverride:"@14",CommunicationTimeConfig:"@17",ConnectCampaignFlowArn:1,ConnectInstanceId:1,EntryLimitsConfig:"@25",Name:1,Schedule:"@26",Source:"@27",Tags:"(@29)",Type:1},
+        {Email:"@2",Sms:"@5",Telephony:"@7",WhatsApp:"@5"},
+        {Capacity:"n",DefaultOutboundConfig:"@3",OutboundMode:"@4"},
+        {ConnectSourceEmailAddress:1,SourceEmailAddressDisplayName:1,WisdomTemplateArn:1},
+        {AgentlessConfig:"j"},
+        {Capacity:"n",DefaultOutboundConfig:"@6",OutboundMode:"@4"},
+        {ConnectSourcePhoneNumberArn:1,WisdomTemplateArn:1},
+        {Capacity:"n",ConnectQueueId:1,DefaultOutboundConfig:"@8",OutboundMode:"@10"},
+        {AnswerMachineDetectionConfig:"@9",ConnectContactFlowId:1,ConnectSourcePhoneNumber:1,RingTimeout:"n"},
+        {AwaitAnswerMachinePrompt:"b",EnableAnswerMachineDetection:"b"},
+        {AgentlessConfig:"j",PredictiveConfig:"@11",PreviewConfig:"@12",ProgressiveConfig:"@11"},
+        {BandwidthAllocation:"n"},
+        {AgentActions:"[s]",BandwidthAllocation:"n",TimeoutConfig:"@13"},
+        {DurationInSeconds:"n"},
+        {AllChannelsSubtypes:"@15",InstanceLimitsHandling:1},
+        {CommunicationLimitList:"[@16]"},
+        {Frequency:"n",MaxCountPerRecipient:"n",Unit:1},
+        {Email:"@18",LocalTimeZoneConfig:"@24",Sms:"@18",Telephony:"@18",WhatsApp:"@18"},
+        {OpenHours:"@19",RestrictedPeriods:"@22"},
+        {DailyHours:"(@20)"},
+        {Key:1,Value:"[@21]"},
+        {EndTime:1,StartTime:1},
+        {RestrictedPeriodList:"[@23]"},
+        {EndDate:1,Name:1,StartDate:1},
+        {DefaultTimeZone:1,LocalTimeZoneDetection:"[s]",LocalTimeZoneDetectionScope:1},
+        {MaxEntryCount:"n",MinEntryInterval:1},
+        {EndTime:1,RefreshFrequency:1,StartTime:1},
+        {CustomerProfilesSegmentArn:1,EventTrigger:"@28"},
+        {CustomerProfilesDomainArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCampaign { return cfnRuntime.fromCfn(CcCampaign, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +161,11 @@ export class CcCampaign extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCampaignProps) {
         this._channelSubtypeConfig.internalValue = config.channelSubtypeConfig;
         this._communicationLimitsOverride.internalValue = config.communicationLimitsOverride;
         this._communicationTimeConfig.internalValue = config.communicationTimeConfig;
@@ -136,6 +178,9 @@ export class CcCampaign extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

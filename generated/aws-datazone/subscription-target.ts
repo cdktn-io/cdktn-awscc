@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriptionTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * The asset types that can be included in the subscription target.
@@ -86,6 +87,14 @@ export class CcSubscriptionTarget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_subscription_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::SubscriptionTarget",l:[
+        {ApplicableAssetTypes:"[s]",AuthorizedPrincipals:"[s]",DomainIdentifier:1,EnvironmentIdentifier:1,ManageAccessRole:1,Name:1,Provider:0,SubscriptionTargetConfig:"[@1]",Type:1},
+        {Content:1,FormName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscriptionTarget { return cfnRuntime.fromCfn(CcSubscriptionTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +121,11 @@ export class CcSubscriptionTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriptionTargetProps) {
         this._applicableAssetTypes = config.applicableAssetTypes;
         this._authorizedPrincipals = config.authorizedPrincipals;
         this._domainIdentifier = config.domainIdentifier;
@@ -122,6 +136,9 @@ export class CcSubscriptionTarget extends cdktn.TerraformResource {
         this._subscriptionTargetConfig.internalValue = config.subscriptionTargetConfig;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

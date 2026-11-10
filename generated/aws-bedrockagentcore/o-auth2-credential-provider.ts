@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOAuth2CredentialProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * The vendor of the OAuth2 credential provider
@@ -56,6 +57,31 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_o_auth_2_credential_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::OAuth2CredentialProvider",l:[
+        {CredentialProviderVendor:1,Name:1,Oauth2ProviderConfigInput:["@1","oauth_2_provider_config_input"],Tags:"[@18]"},
+        {AtlassianOauth2ProviderConfig:["@2","atlassian_oauth_2_provider_config"],CustomOauth2ProviderConfig:["@4","custom_oauth_2_provider_config"],GithubOauth2ProviderConfig:["@2","github_oauth_2_provider_config"],GoogleOauth2ProviderConfig:["@2","google_oauth_2_provider_config"],IncludedOauth2ProviderConfig:["@16","included_oauth_2_provider_config"],LinkedinOauth2ProviderConfig:["@2","linkedin_oauth_2_provider_config"],MicrosoftOauth2ProviderConfig:["@17","microsoft_oauth_2_provider_config"],SalesforceOauth2ProviderConfig:["@2","salesforce_oauth_2_provider_config"],SlackOauth2ProviderConfig:["@2","slack_oauth_2_provider_config"]},
+        {ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1},
+        {JsonKey:1,SecretId:1},
+        {ClientAuthenticationMethod:1,ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,OauthDiscovery:"@5",OnBehalfOfTokenExchangeConfig:"@7",PrivateEndpoint:"@9",PrivateEndpointOverrides:"[@12]",PrivateKeyJwtConfig:"@13"},
+        {AuthorizationServerMetadata:"@6",DiscoveryUrl:1},
+        {AuthorizationEndpoint:1,Issuer:1,ResponseTypes:"[s]",TokenEndpoint:1},
+        {GrantType:1,TokenExchangeGrantTypeConfig:"@8"},
+        {ActorTokenContent:1,ActorTokenScopes:"[s]"},
+        {ManagedVpcResource:"@10",SelfManagedLatticeResource:"@11"},
+        {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
+        {ResourceConfigurationIdentifier:1},
+        {Domain:1,PrivateEndpoint:"@9"},
+        {AdditionalHeaderClaims:"<s>",AdditionalPayloadClaims:"<s>",PrivateKeySource:"@14",SigningAlgorithm:1},
+        {KmsKeySource:"@15"},
+        {KmsKeyArn:1},
+        {AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,Issuer:1,TokenEndpoint:1},
+        {ClientId:1,ClientSecret:1,ClientSecretConfig:"@3",ClientSecretSource:1,TenantId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOAuth2CredentialProvider { return cfnRuntime.fromCfn(CcOAuth2CredentialProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +108,19 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOAuth2CredentialProviderProps) {
         this._credentialProviderVendor = config.credentialProviderVendor;
         this._name = config.name;
         this._oauth2ProviderConfigInput.internalValue = config.oauth2ProviderConfigInput;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

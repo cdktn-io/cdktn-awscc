@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAutoScalingGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Auto Scaling group. This name must be unique per Region per account.
@@ -285,6 +286,36 @@ export class CcAutoScalingGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscaling_auto_scaling_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScaling::AutoScalingGroup",l:[
+        {AutoScalingGroupName:1,AvailabilityZoneDistribution:"@1",AvailabilityZoneIds:"(s)",AvailabilityZoneImpairmentPolicy:"@2",AvailabilityZones:"[s]",CapacityRebalance:"b",CapacityReservationSpecification:"@3",Context:1,Cooldown:1,DefaultInstanceWarmup:"n",DeletionProtection:1,DesiredCapacity:1,DesiredCapacityType:1,HealthCheckGracePeriod:"n",HealthCheckType:1,InstanceId:1,InstanceLifecyclePolicy:"@5",InstanceMaintenancePolicy:"@7",LaunchConfigurationName:1,LaunchTemplate:"@8",LifecycleHookSpecificationList:"[@9]",LoadBalancerNames:"[s]",MaxInstanceLifetime:"n",MaxSize:1,MetricsCollection:"[@10]",MinSize:1,MixedInstancesPolicy:"@11",NewInstancesProtectedFromScaleIn:"b",NotificationConfiguration:"@21",NotificationConfigurations:"[@21]",PlacementGroup:1,ServiceLinkedRoleARN:1,SkipZonalShiftValidation:"b",Tags:"[@22]",TargetGroupARNs:"[s]",TerminationPolicies:"[s]",TrafficSources:"(@23)",VPCZoneIdentifier:"[s]"},
+        {CapacityDistributionStrategy:1},
+        {ImpairedZoneHealthCheckBehavior:1,ZonalShiftEnabled:"b"},
+        {CapacityReservationPreference:1,CapacityReservationTarget:"@4"},
+        {CapacityReservationIds:"[s]",CapacityReservationResourceGroupArns:"[s]"},
+        {RetentionTriggers:"@6"},
+        {TerminateHookAbandon:1},
+        {MaxHealthyPercentage:"n",MinHealthyPercentage:"n"},
+        {LaunchTemplateId:1,LaunchTemplateName:1,Version:1},
+        {DefaultResult:1,HeartbeatTimeout:"n",LifecycleHookName:1,LifecycleTransition:1,NotificationMetadata:1,NotificationTargetARN:1,RoleARN:1},
+        {Granularity:1,Metrics:"[s]"},
+        {InstancesDistribution:"@12",LaunchTemplate:"@14"},
+        {DistributionSegments:"[@13]",OnDemandAllocationStrategy:1,OnDemandBaseCapacity:"n",OnDemandPercentageAboveBaseCapacity:"n",SpotAllocationStrategy:1,SpotInstancePools:"n",SpotMaxPrice:1},
+        {TargetCapacityTypes:"[s]"},
+        {LaunchTemplateSpecification:"@8",Overrides:"[@15]"},
+        {ImageId:1,InstanceRequirements:"@16",InstanceType:1,LaunchTemplateSpecification:"@8",WeightedCapacity:1},
+        {AcceleratorCount:"@17",AcceleratorManufacturers:"(s)",AcceleratorNames:"(s)",AcceleratorTotalMemoryMiB:"@17",AcceleratorTypes:"(s)",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@17",BaselinePerformanceFactors:"@18",BurstablePerformance:1,CpuManufacturers:"(s)",ExcludedInstanceTypes:"[s]",InstanceGenerations:"(s)",LocalStorage:1,LocalStorageTypes:"(s)",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@17",MemoryMiB:"@17",NetworkBandwidthGbps:"@17",NetworkInterfaceCount:"@17",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@17",VCpuCount:"@17"},
+        {Max:"n",Min:"n"},
+        {Cpu:"@19"},
+        {References:"[@20]"},
+        {InstanceFamily:1},
+        {NotificationTypes:"[s]",TopicARN:1},
+        {Key:1,PropagateAtLaunch:"b",Value:1},
+        {Identifier:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAutoScalingGroup { return cfnRuntime.fromCfn(CcAutoScalingGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -311,6 +342,11 @@ export class CcAutoScalingGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAutoScalingGroupProps) {
         this._autoScalingGroupName = config.autoScalingGroupName;
         this._availabilityZoneDistribution.internalValue = config.availabilityZoneDistribution;
         this._availabilityZoneIds = config.availabilityZoneIds;
@@ -350,6 +386,9 @@ export class CcAutoScalingGroup extends cdktn.TerraformResource {
         this._trafficSources.internalValue = config.trafficSources;
         this._vpcZoneIdentifier = config.vpcZoneIdentifier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

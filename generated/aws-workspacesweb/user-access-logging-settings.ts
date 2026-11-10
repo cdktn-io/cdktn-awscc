@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserAccessLoggingSettingsProps extends cdktn.TerraformMetaArguments {
     /**
     * Kinesis stream ARN to which log events are published.
@@ -42,6 +43,14 @@ export class CcUserAccessLoggingSettings extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_user_access_logging_settings", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::UserAccessLoggingSettings",l:[
+        {KinesisStreamArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserAccessLoggingSettings { return cfnRuntime.fromCfn(CcUserAccessLoggingSettings, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -68,9 +77,17 @@ export class CcUserAccessLoggingSettings extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserAccessLoggingSettingsProps) {
         this._kinesisStreamArn = config.kinesisStreamArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

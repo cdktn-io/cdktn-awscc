@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProps extends cdktn.TerraformMetaArguments {
     /**
     * After Contact Work configurations of a user.
@@ -128,6 +129,23 @@ export class CcUser extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_user", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::User",l:[
+        {AfterContactWorkConfigs:"[@1]",AutoAcceptConfigs:"[@3]",DirectoryUserId:1,HierarchyGroupArn:1,IdentityInfo:"@4",InstanceArn:1,Password:1,PersistentConnectionConfigs:"[@5]",PhoneConfig:"@6",PhoneNumberConfigs:"[@7]",RoutingProfileArn:1,SecurityProfileArns:"(s)",Tags:"(@8)",UserProficiencies:"[@9]",Username:1,VoiceEnhancementConfigs:"[@10]"},
+        {AfterContactWorkConfig:"@2",AgentFirstCallbackAfterContactWorkConfig:"@2",Channel:1},
+        {AfterContactWorkMode:1,AfterContactWorkTimeLimit:"n"},
+        {AgentFirstCallbackAutoAccept:"b",AutoAccept:"b",Channel:1},
+        {Email:1,FirstName:1,LastName:1,Mobile:1,SecondaryEmail:1},
+        {Channel:1,PersistentConnection:"b"},
+        {AfterContactWorkTimeLimit:"n",AutoAccept:"b",DeskPhoneNumber:1,PersistentConnection:"b",PhoneType:1},
+        {Channel:1,PhoneNumber:1,PhoneType:1},
+        {Key:1,Value:1},
+        {AttributeName:1,AttributeValue:1,Level:"n"},
+        {Channel:1,VoiceEnhancementMode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUser { return cfnRuntime.fromCfn(CcUser, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +172,11 @@ export class CcUser extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserProps) {
         this._afterContactWorkConfigs.internalValue = config.afterContactWorkConfigs;
         this._autoAcceptConfigs.internalValue = config.autoAcceptConfigs;
         this._directoryUserId = config.directoryUserId;
@@ -171,6 +194,9 @@ export class CcUser extends cdktn.TerraformResource {
         this._username = config.username;
         this._voiceEnhancementConfigs.internalValue = config.voiceEnhancementConfigs;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

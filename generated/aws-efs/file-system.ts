@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFileSystemProps extends cdktn.TerraformMetaArguments {
     /**
     * For One Zone file systems, specify the AWS Availability Zone in which to create the file system. Use the format ``us-east-1a`` to specify the Availability Zone. For more information about One Zone file systems, see [EFS file system types](https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html#file-system-type) in the *Amazon EFS User Guide*.
@@ -125,6 +126,19 @@ export class CcFileSystem extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_efs_file_system", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EFS::FileSystem",l:[
+        {AvailabilityZoneName:1,BackupPolicy:"@1",BypassPolicyLockoutSafetyCheck:"b",Encrypted:"b",FileSystemPolicy:"j",FileSystemProtection:"@2",FileSystemTags:"[@3]",KmsKeyId:1,LifecyclePolicies:"[@4]",PerformanceMode:1,ProvisionedThroughputInMibps:"n",ReplicationConfiguration:"@5",ThroughputMode:1},
+        {Status:1},
+        {ReplicationOverwriteProtection:1},
+        {Key:1,Value:1},
+        {TransitionToArchive:1,TransitionToIA:1,TransitionToPrimaryStorageClass:1},
+        {Destinations:"[@6]"},
+        {AvailabilityZoneName:1,FileSystemId:1,KmsKeyId:1,Region:1,RoleArn:1,Status:1,StatusMessage:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFileSystem { return cfnRuntime.fromCfn(CcFileSystem, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -151,6 +165,11 @@ export class CcFileSystem extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFileSystemProps = {}) {
         this._availabilityZoneName = config.availabilityZoneName;
         this._backupPolicy.internalValue = config.backupPolicy;
         this._bypassPolicyLockoutSafetyCheck = config.bypassPolicyLockoutSafetyCheck;
@@ -165,6 +184,9 @@ export class CcFileSystem extends cdktn.TerraformResource {
         this._replicationConfiguration.internalValue = config.replicationConfiguration;
         this._throughputMode = config.throughputMode;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

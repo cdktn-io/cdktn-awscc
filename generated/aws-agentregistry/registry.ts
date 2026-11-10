@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRegistryProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration for the registry's record approval workflow.
@@ -92,6 +93,24 @@ export class CcRegistry extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_agentregistry_registry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AgentRegistry::Registry",l:[
+        {ApprovalConfiguration:"@1",AuthorizerType:1,AutoDetectionEnabled:"b",AutoDetectionScope:1,CustomMetadataSchemaConfiguration:"@2",Description:1,DiscoveryConfiguration:"@4",EncryptionConfiguration:"@10",Name:1,Tags:"[@11]"},
+        {AutoApprovalRules:"[s]"},
+        {DefaultSchema:1,RecordTypeSchemaOverrides:"[@3]"},
+        {RecordType:1,Schema:1},
+        {AuthorizerConfiguration:"@5"},
+        {CustomJWTAuthorizer:"@6"},
+        {AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@7]",DiscoveryUrl:1},
+        {AuthorizingClaimMatchValue:"@8",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@9"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {KmsKeyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRegistry { return cfnRuntime.fromCfn(CcRegistry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +137,11 @@ export class CcRegistry extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRegistryProps) {
         this._approvalConfiguration.internalValue = config.approvalConfiguration;
         this._authorizerType = config.authorizerType;
         this._autoDetectionEnabled = config.autoDetectionEnabled;
@@ -129,6 +153,9 @@ export class CcRegistry extends cdktn.TerraformResource {
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

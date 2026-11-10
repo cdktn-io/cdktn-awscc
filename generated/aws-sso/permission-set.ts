@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPermissionSetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sso_permission_set#customer_managed_policy_references CcPermissionSet#customer_managed_policy_references}
@@ -84,6 +85,16 @@ export class CcPermissionSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sso_permission_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSO::PermissionSet",l:[
+        {CustomerManagedPolicyReferences:"[@1]",Description:1,InlinePolicy:"j",InstanceArn:1,ManagedPolicies:"[s]",Name:1,PermissionsBoundary:"@2",RelayStateType:1,SessionDuration:1,Tags:"[@3]"},
+        {Name:1,Path:1},
+        {CustomerManagedPolicyReference:"@1",ManagedPolicyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPermissionSet { return cfnRuntime.fromCfn(CcPermissionSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +121,11 @@ export class CcPermissionSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPermissionSetProps) {
         this._customerManagedPolicyReferences.internalValue = config.customerManagedPolicyReferences;
         this._description = config.description;
         this._inlinePolicy = config.inlinePolicy;
@@ -121,6 +137,9 @@ export class CcPermissionSet extends cdktn.TerraformResource {
         this._sessionDuration = config.sessionDuration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

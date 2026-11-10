@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMountTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the file system for which to create the mount target.
@@ -69,6 +70,13 @@ export class CcMountTarget extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_efs_mount_target", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EFS::MountTarget",l:[
+        {FileSystemId:1,IpAddress:1,IpAddressType:1,Ipv6Address:["s","ipv_6_address"],SecurityGroups:"(s)",SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMountTarget { return cfnRuntime.fromCfn(CcMountTarget, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -95,6 +103,11 @@ export class CcMountTarget extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMountTargetProps) {
         this._fileSystemId = config.fileSystemId;
         this._ipAddress = config.ipAddress;
         this._ipAddressType = config.ipAddressType;
@@ -102,6 +115,9 @@ export class CcMountTarget extends cdktn.TerraformResource {
         this._securityGroups = config.securityGroups;
         this._subnetId = config.subnetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

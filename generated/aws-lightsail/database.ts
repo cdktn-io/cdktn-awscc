@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDatabaseProps extends cdktn.TerraformMetaArguments {
     /**
     * The Availability Zone in which to create your new database. Use the us-east-2a case-sensitive format.
@@ -122,6 +123,15 @@ export class CcDatabase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_database", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Database",l:[
+        {AvailabilityZone:1,BackupRetention:"b",CaCertificateIdentifier:1,MasterDatabaseName:1,MasterUserPassword:1,MasterUsername:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,PubliclyAccessible:"b",RelationalDatabaseBlueprintId:1,RelationalDatabaseBundleId:1,RelationalDatabaseName:1,RelationalDatabaseParameters:"(@1)",RotateMasterUserPassword:"b",Tags:"(@2)"},
+        {AllowedValues:1,ApplyMethod:1,ApplyType:1,DataType:1,Description:1,IsModifiable:"b",ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDatabase { return cfnRuntime.fromCfn(CcDatabase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +158,11 @@ export class CcDatabase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDatabaseProps) {
         this._availabilityZone = config.availabilityZone;
         this._backupRetention = config.backupRetention;
         this._caCertificateIdentifier = config.caCertificateIdentifier;
@@ -164,6 +179,9 @@ export class CcDatabase extends cdktn.TerraformResource {
         this._rotateMasterUserPassword = config.rotateMasterUserPassword;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

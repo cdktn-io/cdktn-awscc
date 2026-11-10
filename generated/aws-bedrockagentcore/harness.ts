@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHarnessProps extends cdktn.TerraformMetaArguments {
     /**
     * The tools that the agent is allowed to use.
@@ -134,6 +135,50 @@ export class CcHarness extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_harness", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Harness",l:[
+        {AllowedTools:"[s]",AuthorizerConfiguration:"@1",Environment:"@6",EnvironmentArtifact:"@13",EnvironmentVariables:"<s>",ExecutionRoleArn:1,HarnessName:1,Hooks:0,MaxIterations:"n",MaxTokens:"n",Memory:"@15",Model:"@18",Skills:"[@22]",SystemPrompt:"[@23]",Tags:"[@24]",TimeoutSeconds:"n",Tools:"[@25]",Truncation:"@34"},
+        {CustomJWTAuthorizer:"@2"},
+        {AdvertisedScopeMapping:0,AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@3]",DiscoveryUrl:1,PrivateEndpoint:0,PrivateEndpointOverrides:0},
+        {AuthorizingClaimMatchValue:"@4",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@5"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {AgentCoreRuntimeEnvironment:"@7"},
+        {AgentRuntimeArn:0,AgentRuntimeId:0,AgentRuntimeName:0,FilesystemConfigurations:"[@8]",LifecycleConfiguration:"@10",NetworkConfiguration:"@11"},
+        {EfsAccessPoint:0,S3FilesAccessPoint:0,SessionStorage:"@9"},
+        {MountPath:1},
+        {IdleRuntimeSessionTimeout:"n",MaxLifetime:"n"},
+        {NetworkMode:1,NetworkModeConfig:"@12"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {ContainerConfiguration:"@14"},
+        {ContainerUri:1},
+        {AgentCoreMemoryConfiguration:"@16",Disabled:0,ManagedMemoryConfiguration:0},
+        {ActorId:1,Arn:1,MessagesCount:"n",RetrievalConfig:"<@17>"},
+        {RelevanceScore:"n",StrategyId:1,TopK:"n"},
+        {BedrockModelConfig:"@19",GeminiModelConfig:"@20",LiteLlmModelConfig:0,OpenAiModelConfig:"@21"},
+        {AdditionalParams:0,ApiFormat:0,MaxTokens:"n",ModelId:1,Temperature:"n",TopP:"n"},
+        {AdditionalParams:0,ApiKeyArn:1,MaxTokens:"n",ModelId:1,Temperature:"n",TopK:"n",TopP:"n"},
+        {AdditionalParams:0,ApiBase:0,ApiFormat:0,ApiKeyArn:1,MaxTokens:"n",ModelId:1,Temperature:"n",TopP:"n"},
+        {AwsSkills:0,Git:0,Path:1,S3:0},
+        {Text:1},
+        {Key:1,Value:1},
+        {Config:"@26",Name:1,Type:1},
+        {AgentCoreBrowser:"@27",AgentCoreCodeInterpreter:"@28",AgentCoreGateway:"@29",InlineFunction:"@32",RemoteMcp:"@33"},
+        {BrowserArn:1},
+        {CodeInterpreterArn:1},
+        {GatewayArn:1,OutboundAuth:"@30"},
+        {AwsIam:"j",None:"j",Oauth:"@31"},
+        {CustomParameters:"<s>",DefaultReturnUrl:1,GrantType:1,ProviderArn:1,Scopes:"[s]"},
+        {Description:1,InputSchema:"j"},
+        {Headers:"<s>",Url:1},
+        {Config:"@35",Strategy:1},
+        {SlidingWindow:"@36",Summarization:"@37"},
+        {MessagesCount:"n"},
+        {PreserveRecentMessages:"n",SummarizationSystemPrompt:1,SummaryRatio:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHarness { return cfnRuntime.fromCfn(CcHarness, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -160,6 +205,11 @@ export class CcHarness extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHarnessProps) {
         this._allowedTools = config.allowedTools;
         this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
         this._environment.internalValue = config.environment;
@@ -178,6 +228,9 @@ export class CcHarness extends cdktn.TerraformResource {
         this._tools.internalValue = config.tools;
         this._truncation.internalValue = config.truncation;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCertificateProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the active date for the certificate.
@@ -80,6 +81,14 @@ export class CcCertificate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_certificate", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Certificate",l:[
+        {ActiveDate:1,Certificate:1,CertificateChain:1,Description:1,InactiveDate:1,PrivateKey:1,Tags:"(@1)",Usage:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCertificate { return cfnRuntime.fromCfn(CcCertificate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcCertificate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCertificateProps) {
         this._activeDate = config.activeDate;
         this._certificate = config.certificate;
         this._certificateChain = config.certificateChain;
@@ -115,6 +129,9 @@ export class CcCertificate extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._usage = config.usage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

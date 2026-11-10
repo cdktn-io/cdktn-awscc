@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStandardProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies which controls are to be disabled in a standard. 
@@ -45,6 +46,14 @@ export class CcStandard extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_standard", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::Standard",l:[
+        {DisabledStandardsControls:"[@1]",StandardsArn:1},
+        {Reason:1,StandardsControlArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStandard { return cfnRuntime.fromCfn(CcStandard, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -71,9 +80,17 @@ export class CcStandard extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStandardProps) {
         this._disabledStandardsControls.internalValue = config.disabledStandardsControls;
         this._standardsArn = config.standardsArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkInsightsAccessScopeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_network_insights_access_scope#exclude_paths CcNetworkInsightsAccessScope#exclude_paths}
@@ -44,6 +45,19 @@ export class CcNetworkInsightsAccessScope extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_insights_access_scope", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkInsightsAccessScope",l:[
+        {ExcludePaths:"[@1]",MatchPaths:"[@1]",Tags:"[@6]"},
+        {Destination:"@2",Source:"@2",ThroughResources:"[@5]"},
+        {PacketHeaderStatement:"@3",ResourceStatement:"@4"},
+        {DestinationAddresses:"[s]",DestinationPorts:"[s]",DestinationPrefixLists:"[s]",Protocols:"[s]",SourceAddresses:"[s]",SourcePorts:"[s]",SourcePrefixLists:"[s]"},
+        {ResourceTypes:"[s]",Resources:"[s]"},
+        {ResourceStatement:"@4"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkInsightsAccessScope { return cfnRuntime.fromCfn(CcNetworkInsightsAccessScope, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,10 +84,18 @@ export class CcNetworkInsightsAccessScope extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkInsightsAccessScopeProps = {}) {
         this._excludePaths.internalValue = config.excludePaths;
         this._matchPaths.internalValue = config.matchPaths;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

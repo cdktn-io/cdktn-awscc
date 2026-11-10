@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExtensionAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appconfig_extension_association#extension_identifier CcExtensionAssociation#extension_identifier}
@@ -54,6 +55,14 @@ export class CcExtensionAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_extension_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::ExtensionAssociation",l:[
+        {ExtensionIdentifier:1,ExtensionVersionNumber:"n",Parameters:"<s>",ResourceIdentifier:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExtensionAssociation { return cfnRuntime.fromCfn(CcExtensionAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +89,20 @@ export class CcExtensionAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExtensionAssociationProps = {}) {
         this._extensionIdentifier = config.extensionIdentifier;
         this._extensionVersionNumber = config.extensionVersionNumber;
         this._parameters = config.parameters;
         this._resourceIdentifier = config.resourceIdentifier;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

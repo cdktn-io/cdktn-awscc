@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentRunProps extends cdktn.TerraformMetaArguments {
     /**
     * The application name or ID used to create the experiment run.
@@ -68,6 +69,15 @@ export class CcExperimentRun extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_experiment_run", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::ExperimentRun",l:[
+        {ApplicationIdentifier:1,Description:1,ExperimentDefinitionIdentifier:1,ExposurePercentage:"n",Tags:"(@1)",TreatmentOverrides:"@2"},
+        {Key:1,Value:1},
+        {Inline:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperimentRun { return cfnRuntime.fromCfn(CcExperimentRun, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcExperimentRun extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentRunProps) {
         this._applicationIdentifier = config.applicationIdentifier;
         this._description = config.description;
         this._experimentDefinitionIdentifier = config.experimentDefinitionIdentifier;
@@ -101,6 +116,9 @@ export class CcExperimentRun extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._treatmentOverrides.internalValue = config.treatmentOverrides;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_domain#custom_domain_config CcUserPoolDomain#custom_domain_config}
@@ -52,6 +53,16 @@ export class CcUserPoolDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolDomain",l:[
+        {CustomDomainConfig:"@1",Domain:1,ManagedLoginVersion:"n",Routing:"@2",UserPoolId:1},
+        {CertificateArn:1,SecurityPolicy:1},
+        {Failover:"@3"},
+        {PrimaryRoute53HealthCheckId:["s","primary_route_53_health_check_id"],SecondaryRegion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolDomain { return cfnRuntime.fromCfn(CcUserPoolDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +89,20 @@ export class CcUserPoolDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolDomainProps) {
         this._customDomainConfig.internalValue = config.customDomainConfig;
         this._domain = config.domain;
         this._managedLoginVersion = config.managedLoginVersion;
         this._routing.internalValue = config.routing;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

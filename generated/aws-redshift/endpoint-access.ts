@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointAccessProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique identifier for the cluster. You use this identifier to refer to the cluster for any subsequent cluster operations such as deleting or modifying. All alphabetical characters must be lower case, no hypens at the end, no two consecutive hyphens. Cluster name should be unique for all clusters within an AWS account
@@ -62,6 +63,13 @@ export class CcEndpointAccess extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_endpoint_access", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::EndpointAccess",l:[
+        {ClusterIdentifier:1,EndpointName:1,ResourceOwner:1,SubnetGroupName:1,VpcSecurityGroupIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpointAccess { return cfnRuntime.fromCfn(CcEndpointAccess, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcEndpointAccess extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointAccessProps) {
         this._clusterIdentifier = config.clusterIdentifier;
         this._endpointName = config.endpointName;
         this._resourceOwner = config.resourceOwner;
         this._subnetGroupName = config.subnetGroupName;
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

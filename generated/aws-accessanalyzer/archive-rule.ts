@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcArchiveRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the analyzer for the archive rule.
@@ -50,6 +51,14 @@ export class CcArchiveRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_accessanalyzer_archive_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AccessAnalyzer::ArchiveRule",l:[
+        {AnalyzerName:1,Filter:"<@1>",RuleName:1},
+        {Contains:"[s]",Eq:"[s]",Exists:"b",Neq:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcArchiveRule { return cfnRuntime.fromCfn(CcArchiveRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcArchiveRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcArchiveRuleProps) {
         this._analyzerName = config.analyzerName;
         this._filter.internalValue = config.filter;
         this._ruleName = config.ruleName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

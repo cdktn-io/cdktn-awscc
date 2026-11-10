@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStreamProps extends cdktn.TerraformMetaArguments {
     /**
     * The number of hours till which Kinesis Video will retain the data in the stream
@@ -74,6 +75,15 @@ export class CcStream extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesisvideo_stream", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KinesisVideo::Stream",l:[
+        {DataRetentionInHours:"n",DeviceName:1,KmsKeyId:1,MediaType:1,Name:1,StreamStorageConfiguration:"@1",Tags:"[@2]"},
+        {DefaultStorageTier:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStream { return cfnRuntime.fromCfn(CcStream, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcStream extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStreamProps = {}) {
         this._dataRetentionInHours = config.dataRetentionInHours;
         this._deviceName = config.deviceName;
         this._kmsKeyId = config.kmsKeyId;
@@ -108,6 +123,9 @@ export class CcStream extends cdktn.TerraformResource {
         this._streamStorageConfiguration.internalValue = config.streamStorageConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

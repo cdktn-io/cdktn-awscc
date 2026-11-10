@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfiguredModelAlgorithmAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanroomsml_configured_model_algorithm_association#configured_model_algorithm_arn CcConfiguredModelAlgorithmAssociation#configured_model_algorithm_arn}
@@ -58,6 +59,24 @@ export class CcConfiguredModelAlgorithmAssociation extends cdktn.TerraformResour
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanroomsml_configured_model_algorithm_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRoomsML::ConfiguredModelAlgorithmAssociation",l:[
+        {ConfiguredModelAlgorithmArn:1,Description:1,MembershipIdentifier:1,Name:1,PrivacyConfiguration:"@1",Tags:"(@11)"},
+        {Policies:"@2"},
+        {TrainedModelExports:"@3",TrainedModelInferenceJobs:"@5",TrainedModels:"@9"},
+        {FilesToExport:"(s)",MaxSize:"@4"},
+        {Unit:1,Value:"n"},
+        {ContainerLogs:"(@6)",MaxOutputSize:"@4"},
+        {AllowedAccountIds:"[s]",FilterPattern:1,LogRedactionConfiguration:"@7",LogType:1},
+        {CustomEntityConfig:"@8",EntitiesToRedact:"(s)"},
+        {CustomDataIdentifiers:"(s)"},
+        {ContainerLogs:"(@6)",ContainerMetrics:"@10",MaxArtifactSize:"@4"},
+        {NoiseLevel:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfiguredModelAlgorithmAssociation { return cfnRuntime.fromCfn(CcConfiguredModelAlgorithmAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,6 +103,11 @@ export class CcConfiguredModelAlgorithmAssociation extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfiguredModelAlgorithmAssociationProps) {
         this._configuredModelAlgorithmArn = config.configuredModelAlgorithmArn;
         this._description = config.description;
         this._membershipIdentifier = config.membershipIdentifier;
@@ -91,6 +115,9 @@ export class CcConfiguredModelAlgorithmAssociation extends cdktn.TerraformResour
         this._privacyConfiguration.internalValue = config.privacyConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

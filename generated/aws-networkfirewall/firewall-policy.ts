@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#description CcFirewallPolicy#description}
@@ -48,6 +49,26 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkfirewall_firewall_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFirewall::FirewallPolicy",l:[
+        {Description:1,FirewallPolicy:"@1",FirewallPolicyName:1,Tags:"(@13)"},
+        {EnableTLSSessionHolding:"b",PolicyVariables:"@2",StatefulDefaultActions:"[s]",StatefulEngineOptions:"@4",StatefulRuleGroupReferences:"[@6]",StatelessCustomActions:"[@8]",StatelessDefaultActions:"[s]",StatelessFragmentDefaultActions:"[s]",StatelessRuleGroupReferences:"[@12]",TLSInspectionConfigurationArn:1},
+        {RuleVariables:"<@3>"},
+        {Definition:"[s]"},
+        {FlowTimeouts:"@5",RuleOrder:1,StreamExceptionPolicy:1},
+        {TcpIdleTimeoutSeconds:"n"},
+        {DeepThreatInspection:"b",Override:"@7",Priority:"n",ResourceArn:1},
+        {Action:1},
+        {ActionDefinition:"@9",ActionName:1},
+        {PublishMetricAction:"@10"},
+        {Dimensions:"[@11]"},
+        {Value:1},
+        {Priority:"n",ResourceArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallPolicy { return cfnRuntime.fromCfn(CcFirewallPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +95,19 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFirewallPolicyProps) {
         this._description = config.description;
         this._firewallPolicy.internalValue = config.firewallPolicy;
         this._firewallPolicyName = config.firewallPolicyName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProtectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The automatic application layer DDoS mitigation settings for a Protection. This configuration determines whether Shield Advanced automatically manages rules in the web ACL in order to respond to application layer events that Shield Advanced determines to be DDoS attacks.
@@ -62,6 +63,16 @@ export class CcProtection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_shield_protection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Shield::Protection",l:[
+        {ApplicationLayerAutomaticResponseConfiguration:"@1",HealthCheckArns:"[s]",Name:1,ResourceArn:1,Tags:"[@3]"},
+        {Action:"@2",Status:1},
+        {Block:"j",Count:"j"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProtection { return cfnRuntime.fromCfn(CcProtection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcProtection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProtectionProps) {
         this._applicationLayerAutomaticResponseConfiguration.internalValue = config.applicationLayerAutomaticResponseConfiguration;
         this._healthCheckArns = config.healthCheckArns;
         this._name = config.name;
         this._resourceArn = config.resourceArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

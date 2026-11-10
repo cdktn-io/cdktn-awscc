@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLaunchRoleConstraintProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code for the constraint.
@@ -68,6 +69,13 @@ export class CcLaunchRoleConstraint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_launch_role_constraint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::LaunchRoleConstraint",l:[
+        {AcceptLanguage:1,Description:1,LocalRoleName:1,PortfolioId:1,ProductId:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLaunchRoleConstraint { return cfnRuntime.fromCfn(CcLaunchRoleConstraint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcLaunchRoleConstraint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLaunchRoleConstraintProps) {
         this._acceptLanguage = config.acceptLanguage;
         this._description = config.description;
         this._localRoleName = config.localRoleName;
@@ -101,6 +114,9 @@ export class CcLaunchRoleConstraint extends cdktn.TerraformResource {
         this._productId = config.productId;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

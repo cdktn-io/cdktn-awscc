@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the rule.
@@ -87,6 +88,36 @@ export class CcRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_events_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Events::Rule",l:[
+        {Description:1,EventBusName:1,EventPattern:"j",Name:1,RoleArn:1,ScheduleExpression:1,State:1,Tags:"[@1]",Targets:"(@2)"},
+        {Key:1,Value:1},
+        {AppSyncParameters:"@3",Arn:1,BatchParameters:"@4",DeadLetterConfig:"@7",EcsParameters:"@8",HttpParameters:"@14",Id:1,Input:1,InputPath:1,InputTransformer:"@15",KinesisParameters:"@16",RedshiftDataParameters:"@17",RetryPolicy:"@18",RoleArn:1,RunCommandParameters:"@19",SageMakerPipelineParameters:"@21",SqsParameters:"@23"},
+        {GraphQLOperation:1},
+        {ArrayProperties:"@5",JobDefinition:1,JobName:1,RetryStrategy:"@6"},
+        {Size:"n"},
+        {Attempts:"n"},
+        {Arn:1},
+        {CapacityProviderStrategy:"[@9]",EnableECSManagedTags:"b",EnableExecuteCommand:"b",Group:1,LaunchType:1,NetworkConfiguration:"@10",PlacementConstraints:"[@12]",PlacementStrategies:"[@13]",PlatformVersion:1,PropagateTags:1,ReferenceId:1,TagList:"[@1]",TaskCount:"n",TaskDefinitionArn:1},
+        {Base:"n",CapacityProvider:1,Weight:"n"},
+        {AwsVpcConfiguration:"@11"},
+        {AssignPublicIp:1,SecurityGroups:"[s]",Subnets:"[s]"},
+        {Expression:1,Type:1},
+        {Field:1,Type:1},
+        {HeaderParameters:"<s>",PathParameterValues:"[s]",QueryStringParameters:"<s>"},
+        {InputPathsMap:"<s>",InputTemplate:1},
+        {PartitionKeyPath:1},
+        {Database:1,DbUser:1,SecretManagerArn:1,Sql:1,Sqls:"[s]",StatementName:1,WithEvent:"b"},
+        {MaximumEventAgeInSeconds:"n",MaximumRetryAttempts:"n"},
+        {RunCommandTargets:"[@20]"},
+        {Key:1,Values:"[s]"},
+        {PipelineParameterList:"[@22]"},
+        {Name:1,Value:1},
+        {MessageGroupId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRule { return cfnRuntime.fromCfn(CcRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -113,6 +144,11 @@ export class CcRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuleProps = {}) {
         this._description = config.description;
         this._eventBusName = config.eventBusName;
         this._eventPattern = config.eventPattern;
@@ -123,6 +159,9 @@ export class CcRule extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targets.internalValue = config.targets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

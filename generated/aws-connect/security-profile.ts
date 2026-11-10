@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSecurityProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the hierarchy group that a security profile uses to restrict access to resources in Amazon Connect.
@@ -102,6 +103,20 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_security_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::SecurityProfile",l:[
+        {AllowedAccessControlHierarchyGroupId:1,AllowedAccessControlTags:"(@1)",AllowedFlowModules:"(@2)",Applications:"(@3)",Description:1,GranularAccessControlConfiguration:"@4",HierarchyRestrictedResources:"(s)",InstanceArn:1,Permissions:"(s)",SecurityProfileName:1,TagRestrictedResources:"(s)",Tags:"(@1)"},
+        {Key:1,Value:1},
+        {FlowModuleId:1,Type:1},
+        {ApplicationPermissions:"(s)",Namespace:1,Type:1},
+        {DataTableAccessControlConfiguration:"@5"},
+        {PrimaryAttributeAccessControlConfiguration:"@6"},
+        {PrimaryAttributeValues:"[@7]"},
+        {AccessType:1,AttributeName:1,Values:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSecurityProfile { return cfnRuntime.fromCfn(CcSecurityProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -128,6 +143,11 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSecurityProfileProps) {
         this._allowedAccessControlHierarchyGroupId = config.allowedAccessControlHierarchyGroupId;
         this._allowedAccessControlTags.internalValue = config.allowedAccessControlTags;
         this._allowedFlowModules.internalValue = config.allowedFlowModules;
@@ -141,6 +161,9 @@ export class CcSecurityProfile extends cdktn.TerraformResource {
         this._tagRestrictedResources = config.tagRestrictedResources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

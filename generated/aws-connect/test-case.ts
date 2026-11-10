@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTestCaseProps extends cdktn.TerraformMetaArguments {
     /**
     * The content of the test case.
@@ -80,6 +81,17 @@ export class CcTestCase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_test_case", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::TestCase",l:[
+        {Content:1,Description:1,EntryPoint:"@1",InitializationData:1,InstanceArn:1,Name:1,Status:1,Tags:"(@4)"},
+        {ChatEntryPointParameters:"@2",Type:1,VoiceCallEntryPointParameters:"@3"},
+        {FlowId:1},
+        {DestinationPhoneNumber:1,FlowId:1,SourcePhoneNumber:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTestCase { return cfnRuntime.fromCfn(CcTestCase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +118,11 @@ export class CcTestCase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTestCaseProps) {
         this._content = config.content;
         this._description = config.description;
         this._entryPoint.internalValue = config.entryPoint;
@@ -115,6 +132,9 @@ export class CcTestCase extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

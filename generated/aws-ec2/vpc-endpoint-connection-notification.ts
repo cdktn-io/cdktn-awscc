@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCEndpointConnectionNotificationProps extends cdktn.TerraformMetaArguments {
     /**
     * The endpoint events for which to receive notifications.
@@ -56,6 +57,13 @@ export class CcVPCEndpointConnectionNotification extends cdktn.TerraformResource
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_endpoint_connection_notification", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEndpointConnectionNotification",l:[
+        {ConnectionEvents:"[s]",ConnectionNotificationArn:1,ServiceId:1,VPCEndpointId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEndpointConnectionNotification { return cfnRuntime.fromCfn(CcVPCEndpointConnectionNotification, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcVPCEndpointConnectionNotification extends cdktn.TerraformResource
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCEndpointConnectionNotificationProps) {
         this._connectionEvents = config.connectionEvents;
         this._connectionNotificationArn = config.connectionNotificationArn;
         this._serviceId = config.serviceId;
         this._vpcEndpointId = config.vpcEndpointId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

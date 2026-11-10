@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOAuthClientApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_o_auth_client_application#client_id CcOAuthClientApplication#client_id}
@@ -76,6 +77,15 @@ export class CcOAuthClientApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_o_auth_client_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::OAuthClientApplication",l:[
+        {ClientId:1,ClientSecret:1,DataSourceType:1,IdentityProviderVpcConnectionProperties:"@1",Name:1,OAuthAuthorizationEndpointUrl:1,OAuthClientApplicationId:1,OAuthClientAuthenticationType:1,OAuthScopes:1,OAuthTokenEndpointUrl:1,Tags:"[@2]"},
+        {VpcConnectionArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOAuthClientApplication { return cfnRuntime.fromCfn(CcOAuthClientApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +112,11 @@ export class CcOAuthClientApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOAuthClientApplicationProps) {
         this._clientId = config.clientId;
         this._clientSecret = config.clientSecret;
         this._dataSourceType = config.dataSourceType;
@@ -114,6 +129,9 @@ export class CcOAuthClientApplication extends cdktn.TerraformResource {
         this._oAuthTokenEndpointUrl = config.oAuthTokenEndpointUrl;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The deletion policy for the data source.
@@ -74,6 +75,61 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::DataSource",l:[
+        {DataDeletionPolicy:1,DataSourceConfiguration:"@1",Description:1,KnowledgeBaseId:1,Name:1,ServerSideEncryptionConfiguration:"@29",VectorIngestionConfiguration:"@30"},
+        {ConfluenceConfiguration:"@2",ManagedKnowledgeBaseConnectorConfiguration:"@8",S3Configuration:"@18",SalesforceConfiguration:"@19",SharePointConfiguration:"@21",Type:1,WebConfiguration:"@23"},
+        {CrawlerConfiguration:"@3",SourceConfiguration:"@7"},
+        {FilterConfiguration:"@4"},
+        {PatternObjectFilter:"@5",Type:1},
+        {Filters:"[@6]"},
+        {ExclusionFilters:"[s]",InclusionFilters:"[s]",ObjectType:1},
+        {AuthType:1,CredentialsSecretArn:1,HostType:1,HostUrl:1},
+        {ConnectorParameters:"j",DeletionProtectionConfiguration:"@9",MediaExtractionConfiguration:"@10",SyncSchedule:"@14"},
+        {DeletionProtectionStatus:1,DeletionProtectionThreshold:"n"},
+        {AudioExtractionConfiguration:"@11",ImageExtractionConfiguration:"@12",VideoExtractionConfiguration:"@13"},
+        {AudioExtractionStatus:1},
+        {ImageExtractionStatus:1},
+        {VideoExtractionStatus:1},
+        {Daily:"j",Monthly:"@15",Weekly:"@17"},
+        {DayOfMonth:"@16"},
+        {DayNumber:"n",LastDayOfMonth:"j"},
+        {DayOfWeek:1},
+        {BucketArn:1,BucketOwnerAccountId:1,InclusionPrefixes:"[s]"},
+        {CrawlerConfiguration:"@3",SourceConfiguration:"@20"},
+        {AuthType:1,CredentialsSecretArn:1,HostUrl:1},
+        {CrawlerConfiguration:"@3",SourceConfiguration:"@22"},
+        {AuthType:1,CredentialsSecretArn:1,Domain:1,HostType:1,SiteUrls:"[s]",TenantId:1},
+        {CrawlerConfiguration:"@24",SourceConfiguration:"@26"},
+        {CrawlerLimits:"@25",ExclusionFilters:"[s]",InclusionFilters:"[s]",Scope:1,UserAgent:1,UserAgentHeader:0},
+        {MaxPages:"n",RateLimit:"n"},
+        {UrlConfiguration:"@27"},
+        {SeedUrls:"[@28]"},
+        {Url:1},
+        {KmsKeyArn:1},
+        {ChunkingConfiguration:"@31",ContextEnrichmentConfiguration:"@36",CustomTransformationConfiguration:"@39",ParsingConfiguration:"@45"},
+        {ChunkingStrategy:1,FixedSizeChunkingConfiguration:"@32",HierarchicalChunkingConfiguration:"@33",SemanticChunkingConfiguration:"@35"},
+        {MaxTokens:"n",OverlapPercentage:"n"},
+        {LevelConfigurations:"[@34]",OverlapTokens:"n"},
+        {MaxTokens:"n"},
+        {BreakpointPercentileThreshold:"n",BufferSize:"n",MaxTokens:"n"},
+        {BedrockFoundationModelConfiguration:"@37",Type:1},
+        {EnrichmentStrategyConfiguration:"@38",ModelArn:1},
+        {Method:1},
+        {IntermediateStorage:"@40",Transformations:"[@42]"},
+        {S3Location:"@41"},
+        {URI:1},
+        {StepToApply:1,TransformationFunction:"@43"},
+        {TransformationLambdaConfiguration:"@44"},
+        {LambdaArn:1},
+        {BedrockDataAutomationConfiguration:"@46",BedrockFoundationModelConfiguration:"@47",ParsingStrategy:1},
+        {ParsingModality:1},
+        {ModelArn:1,ParsingModality:1,ParsingPrompt:"@48"},
+        {ParsingPromptText:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +156,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._dataDeletionPolicy = config.dataDeletionPolicy;
         this._dataSourceConfiguration.internalValue = config.dataSourceConfiguration;
         this._description = config.description;
@@ -108,6 +169,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._serverSideEncryptionConfiguration.internalValue = config.serverSideEncryptionConfiguration;
         this._vectorIngestionConfiguration.internalValue = config.vectorIngestionConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

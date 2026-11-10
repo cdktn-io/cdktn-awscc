@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrustStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * A CA certificates bundle source.
@@ -56,6 +57,16 @@ export class CcTrustStore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_trust_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::TrustStore",l:[
+        {CaCertificatesBundleSource:"@1",Name:1,Tags:"[@3]",UseClientCertificateOCSPEndpoint:"b"},
+        {CaCertificatesBundleS3Location:"@2"},
+        {Bucket:1,Key:1,Region:1,Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrustStore { return cfnRuntime.fromCfn(CcTrustStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcTrustStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrustStoreProps) {
         this._caCertificatesBundleSource.internalValue = config.caCertificatesBundleSource;
         this._name = config.name;
         this._tags.internalValue = config.tags;
         this._useClientCertificateOcspEndpoint = config.useClientCertificateOcspEndpoint;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

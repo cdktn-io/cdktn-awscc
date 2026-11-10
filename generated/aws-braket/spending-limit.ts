@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSpendingLimitProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the quantum device to apply the spending limit to.
@@ -56,6 +57,15 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_braket_spending_limit", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Braket::SpendingLimit",l:[
+        {DeviceArn:1,SpendingLimit:1,Tags:"(@1)",TimePeriod:"@2"},
+        {Key:1,Value:1},
+        {EndAt:1,StartAt:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSpendingLimit { return cfnRuntime.fromCfn(CcSpendingLimit, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcSpendingLimit extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSpendingLimitProps) {
         this._deviceArn = config.deviceArn;
         this._spendingLimit = config.spendingLimit;
         this._tags.internalValue = config.tags;
         this._timePeriod.internalValue = config.timePeriod;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceStorageConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Connect Instance ID with which the storage config will be associated
@@ -66,6 +67,18 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_instance_storage_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::InstanceStorageConfig",l:[
+        {InstanceArn:1,KinesisFirehoseConfig:"@1",KinesisStreamConfig:"@2",KinesisVideoStreamConfig:"@3",ResourceType:1,S3Config:"@5",StorageType:1},
+        {FirehoseArn:1},
+        {StreamArn:1},
+        {EncryptionConfig:"@4",Prefix:1,RetentionPeriodHours:"n"},
+        {EncryptionType:1,KeyId:1},
+        {BucketName:1,BucketPrefix:1,EncryptionConfig:"@4"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceStorageConfig { return cfnRuntime.fromCfn(CcInstanceStorageConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +105,11 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceStorageConfigProps) {
         this._instanceArn = config.instanceArn;
         this._kinesisFirehoseConfig.internalValue = config.kinesisFirehoseConfig;
         this._kinesisStreamConfig.internalValue = config.kinesisStreamConfig;
@@ -100,6 +118,9 @@ export class CcInstanceStorageConfig extends cdktn.TerraformResource {
         this._s3Config.internalValue = config.s3Config;
         this._storageType = config.storageType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

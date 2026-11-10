@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDaemonTaskDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of container definitions in JSON format that describe the containers that make up the daemon task.
@@ -92,6 +93,33 @@ export class CcDaemonTaskDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_daemon_task_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::DaemonTaskDefinition",l:[
+        {ContainerDefinitions:"(@1)",Cpu:1,ExecutionRoleArn:1,Family:1,IpcMode:1,Memory:1,PidMode:1,Tags:"[@18]",TaskRoleArn:1,Volumes:"(@19)"},
+        {Command:"[s]",Cpu:"n",DependsOn:"[@2]",EntryPoint:"[s]",Environment:"[@3]",EnvironmentFiles:"[@4]",Essential:"b",FirelensConfiguration:"@5",HealthCheck:"@6",Image:1,Interactive:"b",LinuxParameters:"@7",LogConfiguration:"@11",Memory:"n",MemoryReservation:"n",MountPoints:"[@13]",Name:1,Privileged:"b",PseudoTerminal:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",RestartPolicy:"@15",Secrets:"[@12]",StartTimeout:"n",StopTimeout:"n",SystemControls:"[@16]",Ulimits:"[@17]",User:1,WorkingDirectory:1},
+        {Condition:1,ContainerName:1},
+        {Name:1,Value:1},
+        {Type:1,Value:1},
+        {Options:"<s>",Type:1},
+        {Command:"[s]",Interval:"n",Retries:"n",StartPeriod:"n",Timeout:"n"},
+        {Capabilities:"@8",Devices:"[@9]",InitProcessEnabled:"b",Tmpfs:"[@10]"},
+        {Add:"[s]",Drop:"[s]"},
+        {ContainerPath:1,HostPath:1,Permissions:"[s]"},
+        {ContainerPath:1,MountOptions:"[s]",Size:"n"},
+        {LogDriver:1,Options:"<s>",SecretOptions:"[@12]"},
+        {Name:1,ValueFrom:1},
+        {ContainerPath:1,ReadOnly:"b",SourceVolume:1},
+        {CredentialsParameter:1},
+        {Enabled:"b",IgnoredExitCodes:"[n]",RestartAttemptPeriod:"n"},
+        {Namespace:1,Value:1},
+        {HardLimit:"n",Name:1,SoftLimit:"n"},
+        {Key:1,Value:1},
+        {Host:"@20",Name:1},
+        {SourcePath:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDaemonTaskDefinition { return cfnRuntime.fromCfn(CcDaemonTaskDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +146,11 @@ export class CcDaemonTaskDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDaemonTaskDefinitionProps = {}) {
         this._containerDefinitions.internalValue = config.containerDefinitions;
         this._cpu = config.cpu;
         this._executionRoleArn = config.executionRoleArn;
@@ -129,6 +162,9 @@ export class CcDaemonTaskDefinition extends cdktn.TerraformResource {
         this._taskRoleArn = config.taskRoleArn;
         this._volumes.internalValue = config.volumes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

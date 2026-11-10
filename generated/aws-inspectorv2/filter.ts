@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * Findings filter description.
@@ -60,6 +61,20 @@ export class CcFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_inspectorv2_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::InspectorV2::Filter",l:[
+        {Description:1,FilterAction:1,FilterCriteria:"@1",Name:1,Tags:"<s>"},
+        {AwsAccountId:"[@2]",CodeVulnerabilityDetectorName:"[@2]",CodeVulnerabilityDetectorTags:"[@2]",CodeVulnerabilityFilePath:"[@2]",ComponentId:"[@2]",ComponentType:"[@2]",Ec2InstanceImageId:["[@2]","ec_2_instance_image_id"],Ec2InstanceSubnetId:["[@2]","ec_2_instance_subnet_id"],Ec2InstanceVpcId:["[@2]","ec_2_instance_vpc_id"],EcrImageArchitecture:"[@2]",EcrImageHash:"[@2]",EcrImageInUseCount:"[@3]",EcrImagePushedAt:"[@4]",EcrImageRegistry:"[@2]",EcrImageRepositoryName:"[@2]",EcrImageTags:"[@2]",EpssScore:"[@3]",ExploitAvailable:"[@2]",FindingArn:"[@2]",FindingStatus:"[@2]",FindingType:"[@2]",FirstObservedAt:"[@4]",FixAvailable:"[@2]",InspectorScore:"[@3]",LambdaFunctionExecutionRoleArn:"[@2]",LambdaFunctionLastModifiedAt:"[@4]",LambdaFunctionLayers:"[@2]",LambdaFunctionName:"[@2]",LambdaFunctionRuntime:"[@2]",LastObservedAt:"[@4]",NetworkProtocol:"[@2]",PortRange:"[@5]",RelatedVulnerabilities:"[@2]",ResourceId:"[@2]",ResourceTags:"[@6]",ResourceType:"[@2]",Severity:"[@2]",Title:"[@2]",UpdatedAt:"[@4]",VendorSeverity:"[@2]",VulnerabilityId:"[@2]",VulnerabilitySource:"[@2]",VulnerablePackages:"[@7]"},
+        {Comparison:1,Value:1},
+        {LowerInclusive:"n",UpperInclusive:"n"},
+        {EndInclusive:"n",StartInclusive:"n"},
+        {BeginInclusive:"n",EndInclusive:"n"},
+        {Comparison:1,Key:1,Value:1},
+        {Architecture:"@2",Epoch:"@3",FilePath:"@2",Name:"@2",Release:"@2",SourceLambdaLayerArn:"@2",SourceLayerHash:"@2",Version:"@2"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFilter { return cfnRuntime.fromCfn(CcFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +101,20 @@ export class CcFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFilterProps) {
         this._description = config.description;
         this._filterAction = config.filterAction;
         this._filterCriteria.internalValue = config.filterCriteria;
         this._name = config.name;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

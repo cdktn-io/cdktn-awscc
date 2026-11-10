@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of ActionConnector ARNs (max 10) attached to the agent.
@@ -104,6 +105,17 @@ export class CcAgent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Agent",l:[
+        {ActionConnectors:"[s]",AgentId:1,AgentLifecycle:1,AwsAccountId:1,CustomPromptInput:"@1",Description:1,IconId:1,Name:1,Spaces:"[s]",StarterPrompts:"[s]",Tags:"[@4]",WelcomeMessage:1},
+        {ExistingPrompt:"@2",NewPrompt:"@3"},
+        {ModelProfileId:1,QbsAwsAccountId:1,SubscriptionId:1},
+        {CustomInstructions:1,Identity:1,OutputStyle:1,ResponseLength:1,Tone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgent { return cfnRuntime.fromCfn(CcAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +142,11 @@ export class CcAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAgentProps) {
         this._actionConnectors = config.actionConnectors;
         this._agentId = config.agentId;
         this._agentLifecycle = config.agentLifecycle;
@@ -143,6 +160,9 @@ export class CcAgent extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._welcomeMessage = config.welcomeMessage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSAMLProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * The private key from your external identity provider
@@ -66,6 +67,15 @@ export class CcSAMLProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_saml_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::SAMLProvider",l:[
+        {AddPrivateKey:1,AssertionEncryptionMode:1,Name:1,PrivateKeyList:"[@1]",RemovePrivateKey:1,SamlMetadataDocument:1,Tags:"[@2]"},
+        {KeyId:1,Timestamp:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSAMLProvider { return cfnRuntime.fromCfn(CcSAMLProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +102,11 @@ export class CcSAMLProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSAMLProviderProps = {}) {
         this._addPrivateKey = config.addPrivateKey;
         this._assertionEncryptionMode = config.assertionEncryptionMode;
         this._name = config.name;
@@ -100,6 +115,9 @@ export class CcSAMLProvider extends cdktn.TerraformResource {
         this._samlMetadataDocument = config.samlMetadataDocument;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

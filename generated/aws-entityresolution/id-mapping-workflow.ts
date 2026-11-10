@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdMappingWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the IdMappingWorkflow
@@ -68,6 +69,22 @@ export class CcIdMappingWorkflow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_entityresolution_id_mapping_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EntityResolution::IdMappingWorkflow",l:[
+        {Description:1,IdMappingIncrementalRunConfig:"@1",IdMappingTechniques:"@2",InputSourceConfig:"[@7]",OutputSourceConfig:"[@8]",RoleArn:1,Tags:"(@9)",WorkflowName:1},
+        {IncrementalRunType:1},
+        {IdMappingType:1,NormalizationVersion:1,ProviderProperties:"@3",RuleBasedProperties:"@5"},
+        {IntermediateSourceConfiguration:"@4",ProviderConfiguration:"<s>",ProviderServiceArn:1},
+        {IntermediateS3Path:1},
+        {AttributeMatchingModel:1,RecordMatchingModel:1,RuleDefinitionType:1,Rules:"[@6]"},
+        {MatchingKeys:"[s]",RuleName:1},
+        {InputSourceARN:1,SchemaArn:1,Type:1},
+        {KMSArn:1,OutputS3Path:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdMappingWorkflow { return cfnRuntime.fromCfn(CcIdMappingWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +111,11 @@ export class CcIdMappingWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdMappingWorkflowProps) {
         this._description = config.description;
         this._idMappingIncrementalRunConfig.internalValue = config.idMappingIncrementalRunConfig;
         this._idMappingTechniques.internalValue = config.idMappingTechniques;
@@ -103,6 +125,9 @@ export class CcIdMappingWorkflow extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._workflowName = config.workflowName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

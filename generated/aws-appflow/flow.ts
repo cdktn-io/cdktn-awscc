@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFlowProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the flow.
@@ -92,6 +93,49 @@ export class CcFlow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appflow_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppFlow::Flow",l:[
+        {Description:1,DestinationFlowConfigList:"[@1]",FlowName:1,FlowStatus:1,KMSArn:1,MetadataCatalogConfig:"@18",SourceFlowConfig:"@20",Tags:"[@32]",Tasks:"[@33]",TriggerConfig:"@35"},
+        {ApiVersion:1,ConnectorProfileName:1,ConnectorType:1,DestinationConnectorProperties:"@2"},
+        {CustomConnector:"@3",EventBridge:"@5",LookoutMetrics:"@6",Marketo:"@5",Redshift:"@7",S3:"@8",SAPOData:"@12",Salesforce:"@14",Snowflake:"@7",Upsolver:"@15",Zendesk:"@17"},
+        {CustomProperties:"<s>",EntityName:1,ErrorHandlingConfig:"@4",IdFieldNames:"[s]",WriteOperationType:1},
+        {BucketName:1,BucketPrefix:1,FailOnFirstError:"b"},
+        {ErrorHandlingConfig:"@4",Object:1},
+        {Object:1},
+        {BucketPrefix:1,ErrorHandlingConfig:"@4",IntermediateBucketName:1,Object:1},
+        {BucketName:1,BucketPrefix:1,S3OutputFormatConfig:"@9"},
+        {AggregationConfig:"@10",FileType:1,PrefixConfig:"@11",PreserveSourceDataTyping:"b"},
+        {AggregationType:1,TargetFileSize:"n"},
+        {PathPrefixHierarchy:"[s]",PrefixFormat:1,PrefixType:1},
+        {ErrorHandlingConfig:"@4",IdFieldNames:"[s]",ObjectPath:1,SuccessResponseHandlingConfig:"@13",WriteOperationType:1},
+        {BucketName:1,BucketPrefix:1},
+        {DataTransferApi:1,ErrorHandlingConfig:"@4",IdFieldNames:"[s]",Object:1,WriteOperationType:1},
+        {BucketName:1,BucketPrefix:1,S3OutputFormatConfig:"@16"},
+        {AggregationConfig:"@10",FileType:1,PrefixConfig:"@11"},
+        {ErrorHandlingConfig:"@4",IdFieldNames:"[s]",Object:1,WriteOperationType:1},
+        {GlueDataCatalog:"@19"},
+        {DatabaseName:1,RoleArn:1,TablePrefix:1},
+        {ApiVersion:1,ConnectorProfileName:1,ConnectorType:1,IncrementalPullConfig:"@21",SourceConnectorProperties:"@22"},
+        {DatetimeTypeFieldName:1},
+        {Amplitude:"@6",CustomConnector:"@23",Datadog:"@6",Dynatrace:"@6",GoogleAnalytics:"@6",InforNexus:"@6",Marketo:"@6",Pardot:"@6",S3:"@25",SAPOData:"@27",Salesforce:"@30",ServiceNow:"@6",Singular:"@6",Slack:"@6",Trendmicro:"@6",Veeva:"@31",Zendesk:"@6"},
+        {CustomProperties:"<s>",DataTransferApi:"@24",EntityName:1},
+        {Name:1,Type:1},
+        {BucketName:1,BucketPrefix:1,S3InputFormatConfig:"@26"},
+        {S3InputFileType:1},
+        {ObjectPath:1,paginationConfig:"@28",parallelismConfig:"@29"},
+        {maxPageSize:"n"},
+        {maxParallelism:"n"},
+        {DataTransferApi:1,EnableDynamicFieldUpdate:"b",IncludeDeletedRecords:"b",Object:1},
+        {DocumentType:1,IncludeAllVersions:"b",IncludeRenditions:"b",IncludeSourceFiles:"b",Object:1},
+        {Key:1,Value:1},
+        {ConnectorOperator:"@34",DestinationField:1,SourceFields:"[s]",TaskProperties:"[@32]",TaskType:1},
+        {Amplitude:1,CustomConnector:1,Datadog:1,Dynatrace:1,GoogleAnalytics:1,InforNexus:1,Marketo:1,Pardot:1,S3:1,SAPOData:1,Salesforce:1,ServiceNow:1,Singular:1,Slack:1,Trendmicro:1,Veeva:1,Zendesk:1},
+        {TriggerProperties:"@36",TriggerType:1},
+        {DataPullMode:1,FirstExecutionFrom:"n",FlowErrorDeactivationThreshold:"n",ScheduleEndTime:"n",ScheduleExpression:1,ScheduleOffset:"n",ScheduleStartTime:"n",TimeZone:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFlow { return cfnRuntime.fromCfn(CcFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +162,11 @@ export class CcFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFlowProps) {
         this._description = config.description;
         this._destinationFlowConfigList.internalValue = config.destinationFlowConfigList;
         this._flowName = config.flowName;
@@ -129,6 +178,9 @@ export class CcFlow extends cdktn.TerraformResource {
         this._tasks.internalValue = config.tasks;
         this._triggerConfig.internalValue = config.triggerConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

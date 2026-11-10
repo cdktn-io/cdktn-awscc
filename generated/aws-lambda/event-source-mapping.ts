@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventSourceMappingProps extends cdktn.TerraformMetaArguments {
     /**
     * Specific configuration settings for an Amazon Managed Streaming for Apache Kafka (Amazon MSK) event source.
@@ -231,6 +232,30 @@ export class CcEventSourceMapping extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_event_source_mapping", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::EventSourceMapping",l:[
+        {AmazonManagedKafkaEventSourceConfig:"@1",BatchSize:"n",BisectBatchOnFunctionError:"b",DestinationConfig:"@5",DocumentDBEventSourceConfig:"@7",Enabled:"b",EventSourceArn:1,FilterCriteria:"@8",FunctionName:1,FunctionResponseTypes:"[s]",KmsKeyArn:1,LoggingConfig:"@10",MaximumBatchingWindowInSeconds:"n",MaximumRecordAgeInSeconds:"n",MaximumRetryAttempts:"n",MetricsConfig:"@11",ParallelizationFactor:"n",ProvisionedPollerConfig:"@12",Queues:"[s]",ScalingConfig:"@13",SelfManagedEventSource:"@14",SelfManagedKafkaEventSourceConfig:"@16",SourceAccessConfigurations:"[@3]",StartingPosition:1,StartingPositionTimestamp:"n",Tags:"(@17)",Topics:"[s]",TumblingWindowInSeconds:"n"},
+        {ConsumerGroupId:1,SchemaRegistryConfig:"@2"},
+        {AccessConfigs:"[@3]",EventRecordFormat:1,SchemaRegistryURI:1,SchemaValidationConfigs:"[@4]"},
+        {Type:1,URI:1},
+        {Attribute:1},
+        {OnFailure:"@6"},
+        {Destination:1},
+        {CollectionName:1,DatabaseName:1,FullDocument:1},
+        {Filters:"[@9]"},
+        {Pattern:1},
+        {SystemLogLevel:1},
+        {Metrics:"[s]"},
+        {MaximumPollers:"n",MinimumPollers:"n",PollerGroupName:1},
+        {MaximumConcurrency:"n"},
+        {Endpoints:"@15"},
+        {KafkaBootstrapServers:"[s]"},
+        {ConsumerGroupId:1,ConsumptionMode:1,SchemaRegistryConfig:"@2"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventSourceMapping { return cfnRuntime.fromCfn(CcEventSourceMapping, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -257,6 +282,11 @@ export class CcEventSourceMapping extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventSourceMappingProps) {
         this._amazonManagedKafkaEventSourceConfig.internalValue = config.amazonManagedKafkaEventSourceConfig;
         this._batchSize = config.batchSize;
         this._bisectBatchOnFunctionError = config.bisectBatchOnFunctionError;
@@ -286,6 +316,9 @@ export class CcEventSourceMapping extends cdktn.TerraformResource {
         this._topics = config.topics;
         this._tumblingWindowInSeconds = config.tumblingWindowInSeconds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

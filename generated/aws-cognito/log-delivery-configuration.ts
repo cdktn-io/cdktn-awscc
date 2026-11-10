@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLogDeliveryConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_log_delivery_configuration#log_configurations CcLogDeliveryConfiguration#log_configurations}
@@ -40,6 +41,17 @@ export class CcLogDeliveryConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_log_delivery_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::LogDeliveryConfiguration",l:[
+        {LogConfigurations:"[@1]",UserPoolId:1},
+        {CloudWatchLogsConfiguration:["@2","cloudwatch_logs_configuration"],EventSource:1,FirehoseConfiguration:"@3",LogLevel:1,S3Configuration:"@4"},
+        {LogGroupArn:1},
+        {StreamArn:1},
+        {BucketArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLogDeliveryConfiguration { return cfnRuntime.fromCfn(CcLogDeliveryConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -66,9 +78,17 @@ export class CcLogDeliveryConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLogDeliveryConfigurationProps) {
         this._logConfigurations.internalValue = config.logConfigurations;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

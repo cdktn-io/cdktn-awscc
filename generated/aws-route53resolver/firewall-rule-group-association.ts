@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallRuleGroupAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * FirewallRuleGroupId
@@ -68,6 +69,14 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_firewall_rule_group_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::FirewallRuleGroupAssociation",l:[
+        {FirewallRuleGroupId:1,MutationProtection:1,Name:1,Priority:"n",Tags:"(@1)",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFirewallRuleGroupAssociation { return cfnRuntime.fromCfn(CcFirewallRuleGroupAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFirewallRuleGroupAssociationProps) {
         this._firewallRuleGroupId = config.firewallRuleGroupId;
         this._mutationProtection = config.mutationProtection;
         this._name = config.name;
@@ -101,6 +115,9 @@ export class CcFirewallRuleGroupAssociation extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

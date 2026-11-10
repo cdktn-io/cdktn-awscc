@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcS3TableIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * Encryption configuration for the S3 Table Integration
@@ -56,6 +57,16 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_s3_table_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::S3TableIntegration",l:[
+        {Encryption:"@1",LogSources:"(@2)",RoleArn:1,Tags:"(@3)"},
+        {KmsKeyArn:1,SseAlgorithm:1},
+        {Identifier:1,Name:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcS3TableIntegration { return cfnRuntime.fromCfn(CcS3TableIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcS3TableIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcS3TableIntegrationProps) {
         this._encryption.internalValue = config.encryption;
         this._logSources.internalValue = config.logSources;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

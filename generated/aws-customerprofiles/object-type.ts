@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcObjectTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether a profile should be created when data is received.
@@ -110,6 +111,18 @@ export class CcObjectType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_object_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::ObjectType",l:[
+        {AllowProfileCreation:"b",Description:1,DomainName:1,EncryptionKey:1,ExpirationDays:"n",Fields:"[@1]",Keys:"[@3]",MaxProfileObjectCount:"n",ObjectTypeName:1,SourceLastUpdatedTimestampFormat:1,SourcePriority:"n",Tags:"[@5]",TemplateId:1},
+        {Name:1,ObjectTypeField:"@2"},
+        {ContentType:1,Source:1,Target:1},
+        {Name:1,ObjectTypeKeyList:"[@4]"},
+        {FieldNames:"[s]",StandardIdentifiers:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcObjectType { return cfnRuntime.fromCfn(CcObjectType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +149,11 @@ export class CcObjectType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcObjectTypeProps) {
         this._allowProfileCreation = config.allowProfileCreation;
         this._description = config.description;
         this._domainName = config.domainName;
@@ -150,6 +168,9 @@ export class CcObjectType extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._templateId = config.templateId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

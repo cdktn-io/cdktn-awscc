@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVpcAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of a core network for the VPC attachment.
@@ -68,6 +69,15 @@ export class CcVpcAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_vpc_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::VpcAttachment",l:[
+        {CoreNetworkId:1,Options:"@1",ProposedSegmentChange:0,RoutingPolicyLabel:1,SubnetArns:"[s]",Tags:"(@2)",VpcArn:1},
+        {ApplianceModeSupport:"b",DnsSupport:"b",Ipv6Support:["b","ipv_6_support"],SecurityGroupReferencingSupport:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVpcAttachment { return cfnRuntime.fromCfn(CcVpcAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcVpcAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVpcAttachmentProps) {
         this._coreNetworkId = config.coreNetworkId;
         this._options.internalValue = config.options;
         this._routingPolicyLabel = config.routingPolicyLabel;
@@ -101,6 +116,9 @@ export class CcVpcAttachment extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcArn = config.vpcArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

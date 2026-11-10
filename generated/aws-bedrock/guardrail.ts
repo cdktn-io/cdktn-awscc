@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGuardrailProps extends cdktn.TerraformMetaArguments {
     /**
     * Optional configuration for integrating Automated Reasoning policies with the guardrail.
@@ -110,6 +111,29 @@ export class CcGuardrail extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_guardrail", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::Guardrail",l:[
+        {AutomatedReasoningPolicyConfig:"@1",BlockedInputMessaging:1,BlockedOutputsMessaging:1,ContentPolicyConfig:"@2",ContextualGroundingPolicyConfig:"@5",CrossRegionConfig:"@7",Description:1,KmsKeyArn:1,Name:1,SensitiveInformationPolicyConfig:"@8",Tags:"[@11]",TopicPolicyConfig:"@12",WordPolicyConfig:"@14"},
+        {ConfidenceThreshold:"n",Policies:"[s]"},
+        {ContentFiltersTierConfig:"@3",FiltersConfig:"[@4]"},
+        {TierName:1},
+        {InputAction:1,InputEnabled:"b",InputModalities:"[s]",InputStrength:1,OutputAction:1,OutputEnabled:"b",OutputModalities:"[s]",OutputStrength:1,Type:1},
+        {FiltersConfig:"[@6]"},
+        {Action:1,Enabled:"b",Threshold:"n",Type:1},
+        {GuardrailProfileArn:1},
+        {PiiEntitiesConfig:"[@9]",RegexesConfig:"[@10]"},
+        {Action:1,InputAction:1,InputEnabled:"b",OutputAction:1,OutputEnabled:"b",Type:1},
+        {Action:1,Description:1,InputAction:1,InputEnabled:"b",Name:1,OutputAction:1,OutputEnabled:"b",Pattern:1},
+        {Key:1,Value:1},
+        {TopicsConfig:"[@13]",TopicsTierConfig:"@3"},
+        {Definition:1,Examples:"[s]",InputAction:1,InputEnabled:"b",Name:1,OutputAction:1,OutputEnabled:"b",Type:1},
+        {ManagedWordListsConfig:"[@15]",WordsConfig:"[@16]"},
+        {InputAction:1,InputEnabled:"b",OutputAction:1,OutputEnabled:"b",Type:1},
+        {InputAction:1,InputEnabled:"b",OutputAction:1,OutputEnabled:"b",Text:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGuardrail { return cfnRuntime.fromCfn(CcGuardrail, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +160,11 @@ export class CcGuardrail extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGuardrailProps) {
         this._automatedReasoningPolicyConfig.internalValue = config.automatedReasoningPolicyConfig;
         this._blockedInputMessaging = config.blockedInputMessaging;
         this._blockedOutputsMessaging = config.blockedOutputsMessaging;
@@ -150,6 +179,9 @@ export class CcGuardrail extends cdktn.TerraformResource {
         this._topicPolicyConfig.internalValue = config.topicPolicyConfig;
         this._wordPolicyConfig.internalValue = config.wordPolicyConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

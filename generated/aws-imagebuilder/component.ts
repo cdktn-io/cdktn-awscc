@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcComponentProps extends cdktn.TerraformMetaArguments {
     /**
     * The change description of the component.
@@ -92,6 +93,13 @@ export class CcComponent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_component", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::Component",l:[
+        {ChangeDescription:1,Data:1,Description:1,KmsKeyId:1,Name:1,Platform:1,SupportedOsVersions:"[s]",Tags:"<s>",Uri:1,Version:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComponent { return cfnRuntime.fromCfn(CcComponent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +126,11 @@ export class CcComponent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcComponentProps) {
         this._changeDescription = config.changeDescription;
         this._data = config.data;
         this._description = config.description;
@@ -129,6 +142,9 @@ export class CcComponent extends cdktn.TerraformResource {
         this._uri = config.uri;
         this._version = config.version;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

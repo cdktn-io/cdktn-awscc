@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStudioLifecycleConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The App type that the Lifecycle Configuration is attached to.
@@ -56,6 +57,14 @@ export class CcStudioLifecycleConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_studio_lifecycle_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::StudioLifecycleConfig",l:[
+        {StudioLifecycleConfigAppType:1,StudioLifecycleConfigContent:1,StudioLifecycleConfigName:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStudioLifecycleConfig { return cfnRuntime.fromCfn(CcStudioLifecycleConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcStudioLifecycleConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStudioLifecycleConfigProps) {
         this._studioLifecycleConfigAppType = config.studioLifecycleConfigAppType;
         this._studioLifecycleConfigContent = config.studioLifecycleConfigContent;
         this._studioLifecycleConfigName = config.studioLifecycleConfigName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

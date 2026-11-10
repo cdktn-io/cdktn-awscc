@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the Amazon DataZone domain in which the user profile would be created.
@@ -62,6 +63,13 @@ export class CcUserProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_user_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::UserProfile",l:[
+        {DomainIdentifier:1,SessionName:1,Status:1,UserIdentifier:1,UserType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserProfile { return cfnRuntime.fromCfn(CcUserProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcUserProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserProfileProps) {
         this._domainIdentifier = config.domainIdentifier;
         this._sessionName = config.sessionName;
         this._status = config.status;
         this._userIdentifier = config.userIdentifier;
         this._userType = config.userType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

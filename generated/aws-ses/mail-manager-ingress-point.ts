@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMailManagerIngressPointProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ses_mail_manager_ingress_point#ingress_point_configuration CcMailManagerIngressPoint#ingress_point_configuration}
@@ -68,6 +69,20 @@ export class CcMailManagerIngressPoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_mail_manager_ingress_point", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::MailManagerIngressPoint",l:[
+        {IngressPointConfiguration:"@1",IngressPointName:1,NetworkConfiguration:"@4",RuleSetId:1,StatusToUpdate:1,Tags:"[@7]",TlsPolicy:1,TrafficPolicyId:1,Type:1},
+        {SecretArn:1,SmtpPassword:1,TlsAuthConfiguration:"@2"},
+        {TrustStore:"@3"},
+        {CAContent:1,CrlContent:1,KmsKeyArn:1},
+        {PrivateNetworkConfiguration:"@5",PublicNetworkConfiguration:"@6"},
+        {VpcEndpointId:1},
+        {IpType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMailManagerIngressPoint { return cfnRuntime.fromCfn(CcMailManagerIngressPoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +109,11 @@ export class CcMailManagerIngressPoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMailManagerIngressPointProps) {
         this._ingressPointConfiguration.internalValue = config.ingressPointConfiguration;
         this._ingressPointName = config.ingressPointName;
         this._networkConfiguration.internalValue = config.networkConfiguration;
@@ -104,6 +124,9 @@ export class CcMailManagerIngressPoint extends cdktn.TerraformResource {
         this._trafficPolicyId = config.trafficPolicyId;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

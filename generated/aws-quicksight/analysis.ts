@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnalysisProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_analysis#analysis_id CcAnalysis#analysis_id}
@@ -88,6 +89,22 @@ export class CcAnalysis extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_analysis", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Analysis",l:[
+        {AnalysisId:1,AwsAccountId:1,Definition:0,Errors:"[@1]",FolderArns:0,Name:1,Parameters:"@2",Permissions:"[@5]",Sheets:0,SourceEntity:"@6",Status:0,Tags:"[@9]",ThemeArn:1,ValidationStrategy:0},
+        {Message:1,Type:1,ViolatedEntities:0},
+        {DateTimeParameters:"[@3]",DecimalParameters:"[@4]",IntegerParameters:"[@4]",StringParameters:"[@3]"},
+        {Name:1,Values:"[s]"},
+        {Name:1,Values:"[n]"},
+        {Actions:"[s]",Principal:1,Resource:0},
+        {SourceTemplate:"@7"},
+        {Arn:1,DataSetReferences:"[@8]",TopicReferences:0},
+        {DataSetArn:1,DataSetPlaceholder:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnalysis { return cfnRuntime.fromCfn(CcAnalysis, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +131,11 @@ export class CcAnalysis extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnalysisProps) {
         this._analysisId = config.analysisId;
         this._awsAccountId = config.awsAccountId;
         this._errors.internalValue = config.errors;
@@ -124,6 +146,9 @@ export class CcAnalysis extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._themeArn = config.themeArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

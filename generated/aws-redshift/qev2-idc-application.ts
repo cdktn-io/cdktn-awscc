@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQEV2IdcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The display name for the Amazon Redshift Query Editor (QEV2) IAM Identity Center application. It appears in the console.
@@ -56,6 +57,14 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_qev2_idc_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::QEV2IdcApplication",l:[
+        {IdcDisplayName:1,IdcInstanceArn:1,Qev2IdcApplicationName:["s","qev_2_idc_application_name"],Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQEV2IdcApplication { return cfnRuntime.fromCfn(CcQEV2IdcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQEV2IdcApplicationProps) {
         this._idcDisplayName = config.idcDisplayName;
         this._idcInstanceArn = config.idcInstanceArn;
         this._qev2IdcApplicationName = config.qev2IdcApplicationName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

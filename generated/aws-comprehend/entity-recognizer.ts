@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEntityRecognizerProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the IAM role that grants Amazon Comprehend read access to your input data.
@@ -92,6 +93,21 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_comprehend_entity_recognizer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Comprehend::EntityRecognizer",l:[
+        {DataAccessRoleArn:1,InputDataConfig:"@1",LanguageCode:1,ModelKmsKeyId:1,ModelPolicy:1,RecognizerName:1,Tags:"(@7)",VersionName:1,VolumeKmsKeyId:1,VpcConfig:"@8"},
+        {Annotations:"@2",AugmentedManifests:"[@3]",DataFormat:1,Documents:"@4",EntityList:"@5",EntityTypes:"[@6]"},
+        {S3Uri:1,TestS3Uri:1},
+        {AnnotationDataS3Uri:1,AttributeNames:"[s]",DocumentType:1,S3Uri:1,SourceDocumentsS3Uri:1,Split:1},
+        {InputFormat:1,S3Uri:1,TestS3Uri:1},
+        {S3Uri:1},
+        {Type:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEntityRecognizer { return cfnRuntime.fromCfn(CcEntityRecognizer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +134,11 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEntityRecognizerProps) {
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._inputDataConfig.internalValue = config.inputDataConfig;
         this._languageCode = config.languageCode;
@@ -129,6 +150,9 @@ export class CcEntityRecognizer extends cdktn.TerraformResource {
         this._volumeKmsKeyId = config.volumeKmsKeyId;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

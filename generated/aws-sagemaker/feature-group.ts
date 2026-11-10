@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFeatureGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Description about the FeatureGroup.
@@ -86,6 +87,22 @@ export class CcFeatureGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_feature_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::FeatureGroup",l:[
+        {Description:1,EventTimeFeatureName:1,FeatureDefinitions:"[@1]",FeatureGroupName:1,OfflineStoreConfig:"@2",OnlineStoreConfig:"@5",RecordIdentifierFeatureName:1,RoleArn:1,Tags:"[@8]",ThroughputConfig:"@9"},
+        {FeatureName:1,FeatureType:1},
+        {DataCatalogConfig:"@3",DisableGlueTableCreation:"b",S3StorageConfig:"@4",TableFormat:1},
+        {Catalog:1,Database:1,TableName:1},
+        {KmsKeyId:1,S3Uri:1},
+        {EnableOnlineStore:"b",SecurityConfig:"@6",StorageType:1,TtlDuration:"@7"},
+        {KmsKeyId:1},
+        {Unit:1,Value:"n"},
+        {Key:1,Value:1},
+        {ProvisionedReadCapacityUnits:"n",ProvisionedWriteCapacityUnits:"n",ThroughputMode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFeatureGroup { return cfnRuntime.fromCfn(CcFeatureGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +129,11 @@ export class CcFeatureGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFeatureGroupProps) {
         this._description = config.description;
         this._eventTimeFeatureName = config.eventTimeFeatureName;
         this._featureDefinitions.internalValue = config.featureDefinitions;
@@ -123,6 +145,9 @@ export class CcFeatureGroup extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._throughputConfig.internalValue = config.throughputConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

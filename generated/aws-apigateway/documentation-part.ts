@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDocumentationPartProps extends cdktn.TerraformMetaArguments {
     /**
     * The ``Location`` property specifies the location of the Amazon API Gateway API entity that the documentation applies to. ``Location`` is a property of the [AWS::ApiGateway::DocumentationPart](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-apigateway-documentationpart.html) resource.
@@ -47,6 +48,14 @@ export class CcDocumentationPart extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigateway_documentation_part", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGateway::DocumentationPart",l:[
+        {Location:"@1",Properties:1,RestApiId:1},
+        {Method:1,Name:1,Path:1,StatusCode:1,Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDocumentationPart { return cfnRuntime.fromCfn(CcDocumentationPart, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -73,10 +82,18 @@ export class CcDocumentationPart extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDocumentationPartProps) {
         this._location.internalValue = config.location;
         this._properties = config.properties;
         this._restApiId = config.restApiId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRcsAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true the RCS agent can't be deleted. By default this is false.
@@ -98,6 +99,14 @@ export class CcRcsAgent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_rcs_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::RcsAgent",l:[
+        {DeletionProtectionEnabled:"b",OptOutListName:1,SelfManagedOptOutsEnabled:"b",Tags:"(@1)",TwoWayChannelArn:1,TwoWayChannelRole:1,TwoWayEnabled:"b",TwoWayMediaS3BucketName:1,TwoWayMediaS3KeyPrefix:1,TwoWayMediaS3Role:1,TwoWayRcsEventsEnabled:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRcsAgent { return cfnRuntime.fromCfn(CcRcsAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +133,11 @@ export class CcRcsAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRcsAgentProps = {}) {
         this._deletionProtectionEnabled = config.deletionProtectionEnabled;
         this._optOutListName = config.optOutListName;
         this._selfManagedOptOutsEnabled = config.selfManagedOptOutsEnabled;
@@ -136,6 +150,9 @@ export class CcRcsAgent extends cdktn.TerraformResource {
         this._twoWayMediaS3Role = config.twoWayMediaS3Role;
         this._twoWayRcsEventsEnabled = config.twoWayRcsEventsEnabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

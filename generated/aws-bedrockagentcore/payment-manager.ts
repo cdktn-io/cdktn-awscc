@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPaymentManagerProps extends cdktn.TerraformMetaArguments {
     /**
     * The authorizer configuration for the payment manager
@@ -68,6 +69,19 @@ export class CcPaymentManager extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_payment_manager", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::PaymentManager",l:[
+        {AuthorizerConfiguration:"@1",AuthorizerType:1,Description:1,Name:1,RoleArn:1,Tags:"(@6)"},
+        {CustomJWTAuthorizer:"@2"},
+        {AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@3]",DiscoveryUrl:1},
+        {AuthorizingClaimMatchValue:"@4",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@5"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPaymentManager { return cfnRuntime.fromCfn(CcPaymentManager, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +108,11 @@ export class CcPaymentManager extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPaymentManagerProps) {
         this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
         this._authorizerType = config.authorizerType;
         this._description = config.description;
@@ -101,6 +120,9 @@ export class CcPaymentManager extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

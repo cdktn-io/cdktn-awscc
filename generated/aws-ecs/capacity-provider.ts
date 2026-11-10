@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ecs_capacity_provider#auto_scaling_group_provider CcCapacityProvider#auto_scaling_group_provider}
@@ -52,6 +53,26 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_capacity_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::CapacityProvider",l:[
+        {AutoScalingGroupProvider:"@1",ClusterName:1,ManagedInstancesProvider:"@3",Name:1,Tags:"[@13]"},
+        {AutoScalingGroupArn:1,ManagedDraining:1,ManagedScaling:"@2",ManagedTerminationProtection:1},
+        {InstanceWarmupPeriod:"n",MaximumScalingStepSize:"n",MinimumScalingStepSize:"n",Status:1,TargetCapacity:"n"},
+        {AutoRepairConfiguration:"@4",InfrastructureOptimization:"@5",InfrastructureRoleArn:1,InstanceLaunchTemplate:"@6",PropagateTags:1},
+        {ActionsStatus:1},
+        {ScaleInAfter:"n"},
+        {CapacityOptionType:1,CapacityReservations:"@7",Ec2InstanceProfileArn:["s","ec_2_instance_profile_arn"],FipsEnabled:"b",InstanceMetadataTagsPropagation:"b",InstanceRequirements:"@8",LocalStorageConfiguration:"@10",Monitoring:1,NetworkConfiguration:"@11",StorageConfiguration:"@12"},
+        {ReservationGroupArn:1,ReservationPreference:1},
+        {AcceleratorCount:"@9",AcceleratorManufacturers:"[s]",AcceleratorNames:"[s]",AcceleratorTotalMemoryMiB:"@9",AcceleratorTypes:"[s]",AllowedInstanceTypes:"[s]",BareMetal:1,BaselineEbsBandwidthMbps:"@9",BurstablePerformance:1,CpuManufacturers:"[s]",ExcludedInstanceTypes:"[s]",InstanceGenerations:"[s]",LocalStorage:1,LocalStorageTypes:"[s]",MaxSpotPriceAsPercentageOfOptimalOnDemandPrice:"n",MemoryGiBPerVCpu:"@9",MemoryMiB:"@9",NetworkBandwidthGbps:"@9",NetworkInterfaceCount:"@9",OnDemandMaxPricePercentageOverLowestPrice:"n",RequireHibernateSupport:"b",SpotMaxPricePercentageOverLowestPrice:"n",TotalLocalStorageGB:"@9",VCpuCount:"@9"},
+        {Max:"n",Min:"n"},
+        {UseLocalStorage:"b"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {StorageSizeGiB:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityProvider { return cfnRuntime.fromCfn(CcCapacityProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +99,20 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityProviderProps = {}) {
         this._autoScalingGroupProvider.internalValue = config.autoScalingGroupProvider;
         this._clusterName = config.clusterName;
         this._managedInstancesProvider.internalValue = config.managedInstancesProvider;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

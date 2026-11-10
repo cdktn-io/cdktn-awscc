@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRemediationConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/config_remediation_configuration#automatic CcRemediationConfiguration#automatic}
@@ -72,6 +73,15 @@ export class CcRemediationConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_config_remediation_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Config::RemediationConfiguration",l:[
+        {Automatic:"b",ConfigRuleName:1,ExecutionControls:"@1",MaximumAutomaticAttempts:"n",Parameters:"j",ResourceType:1,RetryAttemptSeconds:"n",TargetId:1,TargetType:1,TargetVersion:1},
+        {SsmControls:"@2"},
+        {ConcurrentExecutionRatePercentage:"n",ErrorPercentage:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRemediationConfiguration { return cfnRuntime.fromCfn(CcRemediationConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +108,11 @@ export class CcRemediationConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRemediationConfigurationProps) {
         this._automatic = config.automatic;
         this._configRuleName = config.configRuleName;
         this._executionControls.internalValue = config.executionControls;
@@ -109,6 +124,9 @@ export class CcRemediationConfiguration extends cdktn.TerraformResource {
         this._targetType = config.targetType;
         this._targetVersion = config.targetVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

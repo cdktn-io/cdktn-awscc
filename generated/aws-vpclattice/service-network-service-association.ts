@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceNetworkServiceAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_service_network_service_association#dns_entry CcServiceNetworkServiceAssociation#dns_entry}
@@ -48,6 +49,15 @@ export class CcServiceNetworkServiceAssociation extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_service_network_service_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::ServiceNetworkServiceAssociation",l:[
+        {DnsEntry:"@1",ServiceIdentifier:1,ServiceNetworkIdentifier:1,Tags:"(@2)"},
+        {DomainName:0,HostedZoneId:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceNetworkServiceAssociation { return cfnRuntime.fromCfn(CcServiceNetworkServiceAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +84,19 @@ export class CcServiceNetworkServiceAssociation extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceNetworkServiceAssociationProps = {}) {
         this._dnsEntry.internalValue = config.dnsEntry;
         this._serviceIdentifier = config.serviceIdentifier;
         this._serviceNetworkIdentifier = config.serviceNetworkIdentifier;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

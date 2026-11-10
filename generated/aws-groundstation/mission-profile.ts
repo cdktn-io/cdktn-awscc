@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMissionProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Post-pass time needed after the contact.
@@ -86,6 +87,16 @@ export class CcMissionProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_groundstation_mission_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GroundStation::MissionProfile",l:[
+        {ContactPostPassDurationSeconds:"n",ContactPrePassDurationSeconds:"n",DataflowEdges:"[@1]",MinimumViableContactDurationSeconds:"n",Name:1,StreamsKmsKey:"@2",StreamsKmsRole:1,Tags:"[@3]",TelemetrySinkConfigArn:1,TrackingConfigArn:1},
+        {Destination:1,Source:1},
+        {KmsAliasArn:1,KmsAliasName:1,KmsKeyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMissionProfile { return cfnRuntime.fromCfn(CcMissionProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +123,11 @@ export class CcMissionProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMissionProfileProps) {
         this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds;
         this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds;
         this._dataflowEdges.internalValue = config.dataflowEdges;
@@ -123,6 +139,9 @@ export class CcMissionProfile extends cdktn.TerraformResource {
         this._telemetrySinkConfigArn = config.telemetrySinkConfigArn;
         this._trackingConfigArn = config.trackingConfigArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

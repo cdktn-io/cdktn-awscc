@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnomalyMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * The dimensions to evaluate
@@ -58,6 +59,14 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ce_anomaly_monitor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CE::AnomalyMonitor",l:[
+        {MonitorDimension:1,MonitorName:1,MonitorSpecification:1,MonitorType:1,ResourceTags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnomalyMonitor { return cfnRuntime.fromCfn(CcAnomalyMonitor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,12 +93,20 @@ export class CcAnomalyMonitor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnomalyMonitorProps) {
         this._monitorDimension = config.monitorDimension;
         this._monitorName = config.monitorName;
         this._monitorSpecification = config.monitorSpecification;
         this._monitorType = config.monitorType;
         this._resourceTags.internalValue = config.resourceTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

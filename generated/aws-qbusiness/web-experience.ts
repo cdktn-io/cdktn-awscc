@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebExperienceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/qbusiness_web_experience#application_id CcWebExperience#application_id}
@@ -76,6 +77,19 @@ export class CcWebExperience extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_web_experience", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::WebExperience",l:[
+        {ApplicationId:1,BrowserExtensionConfiguration:"@1",CustomizationConfiguration:"@2",IdentityProviderConfiguration:"@3",Origins:"[s]",RoleArn:1,SamplePromptsControlMode:1,Subtitle:1,Tags:"[@6]",Title:1,WelcomeMessage:1},
+        {EnabledBrowserExtensions:"(s)"},
+        {CustomCSSUrl:1,FaviconUrl:1,FontUrl:1,LogoUrl:1},
+        {OpenIDConnectConfiguration:"@4",SamlConfiguration:"@5"},
+        {SecretsArn:1,SecretsRole:1},
+        {AuthenticationUrl:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebExperience { return cfnRuntime.fromCfn(CcWebExperience, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +116,11 @@ export class CcWebExperience extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWebExperienceProps) {
         this._applicationId = config.applicationId;
         this._browserExtensionConfiguration.internalValue = config.browserExtensionConfiguration;
         this._customizationConfiguration.internalValue = config.customizationConfiguration;
@@ -114,6 +133,9 @@ export class CcWebExperience extends cdktn.TerraformResource {
         this._title = config.title;
         this._welcomeMessage = config.welcomeMessage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

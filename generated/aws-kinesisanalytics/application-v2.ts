@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationV2Props extends cdktn.TerraformMetaArguments {
     /**
     * Use this parameter to configure the application.
@@ -86,6 +87,51 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_kinesisanalyticsv2_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::KinesisAnalyticsV2::Application",l:[
+        {ApplicationConfiguration:"@1",ApplicationDescription:1,ApplicationMaintenanceConfiguration:"@34",ApplicationMode:1,ApplicationName:1,RunConfiguration:"@35",RuntimeEnvironment:1,ServiceExecutionRole:1,Tags:"[@38]"},
+        {ApplicationCodeConfiguration:"@2",ApplicationEncryptionConfiguration:"@5",ApplicationSnapshotConfiguration:"@6",ApplicationSystemRollbackConfiguration:"@7",EnvironmentProperties:"@8",FlinkApplicationConfiguration:"@10",SqlApplicationConfiguration:"@14",VpcConfigurations:"[@25]",ZeppelinApplicationConfiguration:"@26"},
+        {CodeContent:"@3",CodeContentType:1},
+        {S3ContentLocation:"@4",TextContent:1,ZipFileContent:1},
+        {BucketARN:1,FileKey:1,ObjectVersion:1},
+        {KeyId:1,KeyType:1},
+        {SnapshotsEnabled:"b"},
+        {RollbackEnabled:"b"},
+        {PropertyGroups:"[@9]"},
+        {PropertyGroupId:1,PropertyMap:"<s>"},
+        {CheckpointConfiguration:"@11",MonitoringConfiguration:"@12",ParallelismConfiguration:"@13"},
+        {CheckpointInterval:"n",CheckpointingEnabled:"b",ConfigurationType:1,MinPauseBetweenCheckpoints:"n"},
+        {ConfigurationType:1,LogLevel:1,MetricsLevel:1},
+        {AutoScalingEnabled:"b",ConfigurationType:1,Parallelism:"n",ParallelismPerKPU:"n"},
+        {Inputs:"[@15]"},
+        {InputParallelism:"@16",InputProcessingConfiguration:"@17",InputSchema:"@19",KinesisFirehoseInput:"@18",KinesisStreamsInput:"@18",NamePrefix:1},
+        {Count:"n"},
+        {InputLambdaProcessor:"@18"},
+        {ResourceARN:1},
+        {RecordColumns:"[@20]",RecordEncoding:1,RecordFormat:"@21"},
+        {Mapping:1,Name:1,SqlType:1},
+        {MappingParameters:"@22",RecordFormatType:1},
+        {CSVMappingParameters:"@23",JSONMappingParameters:"@24"},
+        {RecordColumnDelimiter:1,RecordRowDelimiter:1},
+        {RecordRowPath:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {CatalogConfiguration:"@27",CustomArtifactsConfiguration:"[@29]",DeployAsApplicationConfiguration:"@31",MonitoringConfiguration:"@33"},
+        {GlueDataCatalogConfiguration:"@28"},
+        {DatabaseARN:1},
+        {ArtifactType:1,MavenReference:"@30",S3ContentLocation:"@4"},
+        {ArtifactId:1,GroupId:1,Version:1},
+        {S3ContentLocation:"@32"},
+        {BasePath:1,BucketARN:1},
+        {LogLevel:1},
+        {ApplicationMaintenanceWindowStartTime:1},
+        {ApplicationRestoreConfiguration:"@36",FlinkRunConfiguration:"@37"},
+        {ApplicationRestoreType:1,SnapshotName:1},
+        {AllowNonRestoredState:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplicationV2 { return cfnRuntime.fromCfn(CcApplicationV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +158,11 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationV2Props) {
         this._applicationConfiguration.internalValue = config.applicationConfiguration;
         this._applicationDescription = config.applicationDescription;
         this._applicationMaintenanceConfiguration.internalValue = config.applicationMaintenanceConfiguration;
@@ -122,6 +173,9 @@ export class CcApplicationV2 extends cdktn.TerraformResource {
         this._serviceExecutionRole = config.serviceExecutionRole;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway_rule#actions CcGatewayRule#actions}
@@ -52,6 +53,27 @@ export class CcGatewayRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_gateway_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::GatewayRule",l:[
+        {Actions:"[@1]",Conditions:"[@10]",Description:1,GatewayIdentifier:1,Priority:"n"},
+        {ConfigurationBundle:"@2",RouteToTarget:"@6"},
+        {StaticOverride:"@3",WeightedOverride:"@4"},
+        {BundleArn:1,BundleVersion:1},
+        {TrafficSplit:"[@5]"},
+        {ConfigurationBundle:"@3",Description:1,Metadata:"<s>",Name:1,Weight:"n"},
+        {StaticRoute:"@7",WeightedRoute:"@8"},
+        {TargetName:1},
+        {TrafficSplit:"[@9]"},
+        {Description:1,Metadata:"<s>",Name:1,TargetName:1,Weight:"n"},
+        {MatchPaths:"@11",MatchPrincipals:"@12"},
+        {AnyOf:"[s]"},
+        {AnyOf:"[@13]"},
+        {IamPrincipal:"@14"},
+        {Arn:1,Operator:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGatewayRule { return cfnRuntime.fromCfn(CcGatewayRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +100,20 @@ export class CcGatewayRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayRuleProps) {
         this._actions.internalValue = config.actions;
         this._conditions.internalValue = config.conditions;
         this._description = config.description;
         this._gatewayIdentifier = config.gatewayIdentifier;
         this._priority = config.priority;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

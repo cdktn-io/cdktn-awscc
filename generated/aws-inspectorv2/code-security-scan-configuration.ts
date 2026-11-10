@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCodeSecurityScanConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Code Security Scan Configuration
@@ -60,6 +61,17 @@ export class CcCodeSecurityScanConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_inspectorv2_code_security_scan_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::InspectorV2::CodeSecurityScanConfiguration",l:[
+        {Configuration:"@1",Level:1,Name:1,ScopeSettings:"@4",Tags:"<s>"},
+        {continuousIntegrationScanConfiguration:"@2",periodicScanConfiguration:"@3",ruleSetCategories:"[s]"},
+        {supportedEvents:"[s]"},
+        {frequency:1,frequencyExpression:1},
+        {projectSelectionScope:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCodeSecurityScanConfiguration { return cfnRuntime.fromCfn(CcCodeSecurityScanConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,12 +98,20 @@ export class CcCodeSecurityScanConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCodeSecurityScanConfigurationProps = {}) {
         this._configuration.internalValue = config.configuration;
         this._level = config.level;
         this._name = config.name;
         this._scopeSettings.internalValue = config.scopeSettings;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

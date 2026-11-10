@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPNConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the customer gateway at your end of the VPN connection.
@@ -152,6 +153,19 @@ export class CcVPNConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpn_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPNConnection",l:[
+        {CustomerGatewayId:1,EnableAcceleration:"b",LocalIpv4NetworkCidr:["s","local_ipv_4_network_cidr"],LocalIpv6NetworkCidr:["s","local_ipv_6_network_cidr"],OutsideIpAddressType:1,PreSharedKeyStorage:1,RemoteIpv4NetworkCidr:["s","remote_ipv_4_network_cidr"],RemoteIpv6NetworkCidr:["s","remote_ipv_6_network_cidr"],StaticRoutesOnly:"b",Tags:"[@1]",TransitGatewayId:1,TransportTransitGatewayAttachmentId:1,TunnelBandwidth:1,TunnelInsideIpVersion:1,Type:1,VpnConcentratorId:1,VpnGatewayId:1,VpnTunnelOptionsSpecifications:"[@2]"},
+        {Key:1,Value:1},
+        {DPDTimeoutAction:1,DPDTimeoutSeconds:"n",EnableTunnelLifecycleControl:"b",IKEVersions:"[@3]",LogOptions:"@4",Phase1DHGroupNumbers:["[@6]","phase_1_dh_group_numbers"],Phase1EncryptionAlgorithms:["[@3]","phase_1_encryption_algorithms"],Phase1IntegrityAlgorithms:["[@3]","phase_1_integrity_algorithms"],Phase1LifetimeSeconds:["n","phase_1_lifetime_seconds"],Phase2DHGroupNumbers:["[@6]","phase_2_dh_group_numbers"],Phase2EncryptionAlgorithms:["[@3]","phase_2_encryption_algorithms"],Phase2IntegrityAlgorithms:["[@3]","phase_2_integrity_algorithms"],Phase2LifetimeSeconds:["n","phase_2_lifetime_seconds"],PreSharedKey:1,RekeyFuzzPercentage:"n",RekeyMarginTimeSeconds:"n",ReplayWindowSize:"n",StartupAction:1,TunnelInsideCidr:1,TunnelInsideIpv6Cidr:["s","tunnel_inside_ipv_6_cidr"]},
+        {Value:1},
+        {CloudwatchLogOptions:"@5"},
+        {BgpLogEnabled:"b",BgpLogGroupArn:1,BgpLogOutputFormat:1,LogEnabled:"b",LogGroupArn:1,LogOutputFormat:1},
+        {Value:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPNConnection { return cfnRuntime.fromCfn(CcVPNConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -178,6 +192,11 @@ export class CcVPNConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPNConnectionProps) {
         this._customerGatewayId = config.customerGatewayId;
         this._enableAcceleration = config.enableAcceleration;
         this._localIpv4NetworkCidr = config.localIpv4NetworkCidr;
@@ -197,6 +216,9 @@ export class CcVPNConnection extends cdktn.TerraformResource {
         this._vpnGatewayId = config.vpnGatewayId;
         this._vpnTunnelOptionsSpecifications.internalValue = config.vpnTunnelOptionsSpecifications;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

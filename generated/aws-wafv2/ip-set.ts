@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIPSetProps extends cdktn.TerraformMetaArguments {
     /**
     * List of IPAddresses.
@@ -66,6 +67,14 @@ export class CcIPSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wafv2_ip_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WAFv2::IPSet",l:[
+        {Addresses:"[s]",Description:1,IPAddressVersion:1,Name:1,Scope:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIPSet { return cfnRuntime.fromCfn(CcIPSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +101,11 @@ export class CcIPSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIPSetProps) {
         this._addresses = config.addresses;
         this._description = config.description;
         this._ipAddressVersion = config.ipAddressVersion;
@@ -99,6 +113,9 @@ export class CcIPSet extends cdktn.TerraformResource {
         this._scope = config.scope;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

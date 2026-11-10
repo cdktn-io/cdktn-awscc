@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReportGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/codebuild_report_group#delete_reports CcReportGroup#delete_reports}
@@ -52,6 +53,16 @@ export class CcReportGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codebuild_report_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeBuild::ReportGroup",l:[
+        {DeleteReports:"b",ExportConfig:"@1",Name:1,Tags:"[@3]",Type:1},
+        {ExportConfigType:1,S3Destination:"@2"},
+        {Bucket:1,BucketOwner:1,EncryptionDisabled:"b",EncryptionKey:1,Packaging:1,Path:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReportGroup { return cfnRuntime.fromCfn(CcReportGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +89,20 @@ export class CcReportGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReportGroupProps) {
         this._deleteReports = config.deleteReports;
         this._exportConfig.internalValue = config.exportConfig;
         this._name = config.name;
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

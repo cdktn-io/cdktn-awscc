@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBucketProps extends cdktn.TerraformMetaArguments {
     /**
     * The ABAC status of the general purpose bucket. When ABAC is enabled for the general purpose bucket, you can use tags to manage access to the general purpose buckets as well as for cost tracking purposes. When ABAC is disabled for the general purpose buckets, you can only use tags for cost tracking purposes. For more information, see [Using tags with S3 general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging.html).
@@ -190,6 +191,78 @@ export class CcBucket extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_bucket", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::Bucket",l:[
+        {AbacStatus:1,AccelerateConfiguration:"@1",AccessControl:1,AnalyticsConfigurations:"[@2]",BucketEncryption:"@7",BucketName:1,BucketNamePrefix:1,BucketNamespace:1,CorsConfiguration:"@11",IntelligentTieringConfigurations:"[@13]",InventoryConfigurations:"[@15]",LifecycleConfiguration:"@16",LoggingConfiguration:"@22",MetadataConfiguration:"@25",MetadataTableConfiguration:"@31",MetricsConfigurations:"[@33]",NotificationConfiguration:"@34",ObjectLockConfiguration:"@42",ObjectLockEnabled:"b",OwnershipControls:"@46",PublicAccessBlockConfiguration:"@48",ReplicationConfiguration:"@49",Tags:"[@6]",VersioningConfiguration:"@51",WebsiteConfiguration:"@61"},
+        {AccelerationStatus:1},
+        {Id:1,Prefix:1,StorageClassAnalysis:"@3",TagFilters:"[@6]"},
+        {DataExport:"@4"},
+        {Destination:"@5",OutputSchemaVersion:1},
+        {BucketAccountId:1,BucketArn:1,Format:1,Prefix:1},
+        {Key:1,Value:1},
+        {ServerSideEncryptionConfiguration:"[@8]"},
+        {BlockedEncryptionTypes:"@9",BucketKeyEnabled:"b",ServerSideEncryptionByDefault:"@10"},
+        {EncryptionType:"[s]"},
+        {KMSMasterKeyID:1,SSEAlgorithm:1},
+        {CorsRules:"[@12]"},
+        {AllowedHeaders:"[s]",AllowedMethods:"[s]",AllowedOrigins:"[s]",ExposedHeaders:"[s]",Id:1,MaxAge:"n"},
+        {Id:1,Prefix:1,Status:1,TagFilters:"[@6]",Tierings:"[@14]"},
+        {AccessTier:1,Days:"n"},
+        {Destination:"@5",Enabled:"b",Id:1,IncludedObjectVersions:1,OptionalFields:"[s]",Prefix:1,ScheduleFrequency:1},
+        {Rules:"[@17]",TransitionDefaultMinimumObjectSize:1},
+        {AbortIncompleteMultipartUpload:"@18",ExpirationDate:1,ExpirationInDays:"n",ExpiredObjectDeleteMarker:"b",Id:1,NoncurrentVersionExpiration:"@19",NoncurrentVersionExpirationInDays:"n",NoncurrentVersionTransition:"@20",NoncurrentVersionTransitions:"[@20]",ObjectSizeGreaterThan:1,ObjectSizeLessThan:1,Prefix:1,Status:1,TagFilters:"[@6]",Transition:"@21",Transitions:"[@21]"},
+        {DaysAfterInitiation:"n"},
+        {NewerNoncurrentVersions:"n",NoncurrentDays:"n"},
+        {NewerNoncurrentVersions:"n",StorageClass:1,TransitionInDays:"n"},
+        {StorageClass:1,TransitionDate:1,TransitionInDays:"n"},
+        {DestinationBucketName:1,LogFilePrefix:1,TargetObjectKeyFormat:"@23"},
+        {PartitionedPrefix:"@24",SimplePrefix:"j"},
+        {PartitionDateSource:1},
+        {AnnotationTableConfiguration:"@26",Destination:0,InventoryTableConfiguration:"@28",JournalTableConfiguration:"@29"},
+        {ConfigurationState:1,EncryptionConfiguration:"@27",Role:1,TableArn:0,TableName:0},
+        {KmsKeyArn:1,SseAlgorithm:1},
+        {ConfigurationState:1,EncryptionConfiguration:"@27",TableArn:0,TableName:0},
+        {EncryptionConfiguration:"@27",RecordExpiration:"@30",TableArn:0,TableName:0},
+        {Days:"n",Expiration:1},
+        {S3TablesDestination:"@32"},
+        {TableArn:0,TableBucketArn:1,TableName:1,TableNamespace:0},
+        {AccessPointArn:1,Id:1,Prefix:1,TagFilters:"[@6]"},
+        {EventBridgeConfiguration:"@35",LambdaConfigurations:"[@36]",QueueConfigurations:"[@40]",TopicConfigurations:"[@41]"},
+        {EventBridgeEnabled:"b"},
+        {Event:1,Filter:"@37",Function:1},
+        {S3Key:"@38"},
+        {Rules:"(@39)"},
+        {Name:1,Value:1},
+        {Event:1,Filter:"@37",Queue:1},
+        {Event:1,Filter:"@37",Topic:1},
+        {ObjectLockEnabled:1,Rule:"@43"},
+        {DefaultRetention:"@44"},
+        {Days:"n",DefaultEventHold:"@45",Mode:1,Years:"n"},
+        {Days:"n",Years:"n"},
+        {Rules:"[@47]"},
+        {ObjectOwnership:1},
+        {BlockPublicAcls:"b",BlockPublicPolicy:"b",IgnorePublicAcls:"b",RestrictPublicBuckets:"b"},
+        {Role:1,Rules:"[@50]"},
+        {DeleteMarkerReplication:"@51",Destination:"@52",Filter:"@58",Id:1,Prefix:1,Priority:"n",SourceSelectionCriteria:"@60",Status:1},
+        {Status:1},
+        {AccessControlTranslation:"@53",Account:1,Bucket:1,EncryptionConfiguration:"@54",Metrics:"@55",ReplicationTime:"@57",StorageClass:1},
+        {Owner:1},
+        {ReplicaKmsKeyID:1},
+        {EventThreshold:"@56",Status:1},
+        {Minutes:"n"},
+        {Status:1,Time:"@56"},
+        {And:"@59",Prefix:1,TagFilter:"@6"},
+        {Prefix:1,TagFilters:"[@6]"},
+        {ReplicaModifications:"@51",SseKmsEncryptedObjects:"@51"},
+        {ErrorDocument:1,IndexDocument:1,RedirectAllRequestsTo:"@62",RoutingRules:"[@63]"},
+        {HostName:1,Protocol:1},
+        {RedirectRule:"@64",RoutingRuleCondition:"@65"},
+        {HostName:1,HttpRedirectCode:1,Protocol:1,ReplaceKeyPrefixWith:1,ReplaceKeyWith:1},
+        {HttpErrorCodeReturnedEquals:1,KeyPrefixEquals:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBucket { return cfnRuntime.fromCfn(CcBucket, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -216,6 +289,11 @@ export class CcBucket extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBucketProps = {}) {
         this._abacStatus = config.abacStatus;
         this._accelerateConfiguration.internalValue = config.accelerateConfiguration;
         this._accessControl = config.accessControl;
@@ -242,6 +320,9 @@ export class CcBucket extends cdktn.TerraformResource {
         this._versioningConfiguration.internalValue = config.versioningConfiguration;
         this._websiteConfiguration.internalValue = config.websiteConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

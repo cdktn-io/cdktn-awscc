@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCertificateAuthorityActivationProps extends cdktn.TerraformMetaArguments {
     /**
     * Certificate Authority certificate that will be installed in the Certificate Authority.
@@ -56,6 +57,13 @@ export class CcCertificateAuthorityActivation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_acmpca_certificate_authority_activation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ACMPCA::CertificateAuthorityActivation",l:[
+        {Certificate:1,CertificateAuthorityArn:1,CertificateChain:1,Status:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCertificateAuthorityActivation { return cfnRuntime.fromCfn(CcCertificateAuthorityActivation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcCertificateAuthorityActivation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCertificateAuthorityActivationProps) {
         this._certificate = config.certificate;
         this._certificateAuthorityArn = config.certificateAuthorityArn;
         this._certificateChain = config.certificateChain;
         this._status = config.status;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

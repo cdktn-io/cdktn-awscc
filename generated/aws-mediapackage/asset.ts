@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssetProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier for the Asset.
@@ -74,6 +75,15 @@ export class CcAsset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediapackage_asset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaPackage::Asset",l:[
+        {EgressEndpoints:"[@1]",Id:["s","asset_id"],PackagingGroupId:1,ResourceId:1,SourceArn:1,SourceRoleArn:1,Tags:"[@2]"},
+        {PackagingConfigurationId:1,Url:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAsset { return cfnRuntime.fromCfn(CcAsset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcAsset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssetProps) {
         this._assetId = config.assetId;
         this._egressEndpoints.internalValue = config.egressEndpoints;
         this._packagingGroupId = config.packagingGroupId;
@@ -108,6 +123,9 @@ export class CcAsset extends cdktn.TerraformResource {
         this._sourceRoleArn = config.sourceRoleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

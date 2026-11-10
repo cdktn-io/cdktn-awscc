@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to use Availability Zone rebalancing for the service.
@@ -236,6 +237,52 @@ export class CcService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::Service",l:[
+        {AvailabilityZoneRebalancing:1,CapacityProviderStrategy:"[@1]",Cluster:1,DeploymentConfiguration:"@2",DeploymentController:"@11",DesiredCount:"n",EnableECSManagedTags:"b",EnableExecuteCommand:"b",ForceNewDeployment:"@12",HealthCheckGracePeriodSeconds:"n",LaunchType:1,LoadBalancers:"[@13]",Monitoring:"@15",NetworkConfiguration:"@17",PlacementConstraints:"[@19]",PlacementStrategies:"[@20]",PlatformVersion:1,PropagateTags:1,Role:1,SchedulingStrategy:1,ServiceConnectConfiguration:"@21",ServiceName:1,ServiceRegistries:"[@33]",Tags:"[@34]",TaskDefinition:1,VolumeConfigurations:"[@35]",VpcLatticeConfigurations:"[@38]"},
+        {Base:"n",CapacityProvider:1,Weight:"n"},
+        {Alarms:"@3",BakeTimeInMinutes:"n",CanaryConfiguration:"@4",DeploymentCircuitBreaker:"@5",EarlySuccessCriteria:"@7",LifecycleHooks:"[@8]",LinearConfiguration:"@10",MaximumPercent:"n",MinimumHealthyPercent:"n",Strategy:1},
+        {AlarmNames:"[s]",Enable:"b",Rollback:"b"},
+        {CanaryBakeTimeInMinutes:"n",CanaryPercent:"n"},
+        {Enable:"b",ResetOnHealthyTask:"b",Rollback:"b",ThresholdConfiguration:"@6"},
+        {Type:1,Value:"n"},
+        {Enable:"b",HealthyPercent:"n",SourceServiceRevisionCleanup:1},
+        {HookDetails:"j",HookTargetArn:1,LifecycleStages:"[s]",RoleArn:1,TargetType:1,TimeoutConfiguration:"@9"},
+        {Action:1,TimeoutInMinutes:"n"},
+        {StepBakeTimeInMinutes:"n",StepPercent:"n"},
+        {Type:1},
+        {EnableForceNewDeployment:"b",ForceNewDeploymentNonce:1},
+        {AdvancedConfiguration:"@14",ContainerName:1,ContainerPort:"n",LoadBalancerName:1,TargetGroupArn:1},
+        {AlternateTargetGroupArn:1,ProductionListenerRule:1,RoleArn:1,TestListenerRule:1},
+        {MetricConfigurations:"[@16]"},
+        {MetricNames:"[s]",ResolutionSeconds:"n"},
+        {AwsvpcConfiguration:"@18"},
+        {AssignPublicIp:1,SecurityGroups:"[s]",Subnets:"[s]"},
+        {Expression:1,Type:1},
+        {Field:1,Type:1},
+        {AccessLogConfiguration:"@22",Enabled:"b",LogConfiguration:"@23",Namespace:1,Services:"[@25]"},
+        {Format:1,IncludeQueryParameters:1},
+        {LogDriver:1,Options:"<s>",SecretOptions:"[@24]"},
+        {Name:1,ValueFrom:1},
+        {ClientAliases:"[@26]",DiscoveryName:1,IngressPortOverride:"n",PortName:1,Timeout:"@30",Tls:"@31"},
+        {DnsName:1,Port:"n",TestTrafficRules:"@27"},
+        {Header:"@28"},
+        {Name:1,Value:"@29"},
+        {Exact:1},
+        {IdleTimeoutSeconds:"n",PerRequestTimeoutSeconds:"n"},
+        {IssuerCertificateAuthority:"@32",KmsKey:1,RoleArn:1},
+        {AwsPcaAuthorityArn:1},
+        {ContainerName:1,ContainerPort:"n",Port:"n",RegistryArn:1},
+        {Key:1,Value:1},
+        {ManagedEBSVolume:"@36",Name:1},
+        {Encrypted:"b",FilesystemType:1,Iops:"n",KmsKeyId:1,RoleArn:1,SizeInGiB:"n",SnapshotId:1,TagSpecifications:"[@37]",Throughput:"n",VolumeInitializationRate:"n",VolumeType:1},
+        {PropagateTags:1,ResourceType:1,Tags:"[@34]"},
+        {AdvancedConfiguration:"@39",PortName:1,RoleArn:1,TargetGroupArn:1},
+        {AlternateTargetGroupArn:1,ProductionListenerRule:1,TestListenerRule:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -262,6 +309,11 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps = {}) {
         this._availabilityZoneRebalancing = config.availabilityZoneRebalancing;
         this._capacityProviderStrategy.internalValue = config.capacityProviderStrategy;
         this._cluster = config.cluster;
@@ -291,6 +343,9 @@ export class CcService extends cdktn.TerraformResource {
         this._volumeConfigurations.internalValue = config.volumeConfigurations;
         this._vpcLatticeConfigurations.internalValue = config.vpcLatticeConfigurations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

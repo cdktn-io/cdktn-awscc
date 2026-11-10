@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSecurityRequirementPackProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the pack
@@ -68,6 +69,15 @@ export class CcSecurityRequirementPack extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityagent_security_requirement_pack", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityAgent::SecurityRequirementPack",l:[
+        {Description:1,KmsKeyId:1,Name:1,SecurityRequirements:"[@1]",Status:1,Tags:"[@2]"},
+        {Description:1,Domain:1,Evaluation:1,Name:1,Remediation:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSecurityRequirementPack { return cfnRuntime.fromCfn(CcSecurityRequirementPack, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcSecurityRequirementPack extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSecurityRequirementPackProps) {
         this._description = config.description;
         this._kmsKeyId = config.kmsKeyId;
         this._name = config.name;
@@ -101,6 +116,9 @@ export class CcSecurityRequirementPack extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

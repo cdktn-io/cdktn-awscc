@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicProps extends cdktn.TerraformMetaArguments {
     /**
     * The ``ArchivePolicy`` determines the number of days SNS retains messages in FIFO topics. You can set a retention period ranging from 1 to 365 days. This property is only applicable to FIFO topics; attempting to use it with standard topics will result in a creation failure.
@@ -132,6 +133,16 @@ export class CcTopic extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sns_topic", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SNS::Topic",l:[
+        {ArchivePolicy:"j",ContentBasedDeduplication:"b",DataProtectionPolicy:"j",DeliveryStatusLogging:"(@1)",DisplayName:1,FifoThroughputScope:1,FifoTopic:"b",KmsMasterKeyId:1,MaximumMessageSize:"n",SignatureVersion:1,Subscription:"[@2]",Tags:"[@3]",TopicName:1,TracingConfig:1},
+        {FailureFeedbackRoleArn:1,Protocol:1,SuccessFeedbackRoleArn:1,SuccessFeedbackSampleRate:1},
+        {Endpoint:1,Protocol:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopic { return cfnRuntime.fromCfn(CcTopic, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -158,6 +169,11 @@ export class CcTopic extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicProps = {}) {
         this._archivePolicy = config.archivePolicy;
         this._contentBasedDeduplication = config.contentBasedDeduplication;
         this._dataProtectionPolicy = config.dataProtectionPolicy;
@@ -173,6 +189,9 @@ export class CcTopic extends cdktn.TerraformResource {
         this._topicName = config.topicName;
         this._tracingConfig = config.tracingConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

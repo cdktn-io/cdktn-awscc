@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcImageRecipeProps extends cdktn.TerraformMetaArguments {
     /**
     * Specify additional settings and launch scripts for your build instances.
@@ -98,6 +99,19 @@ export class CcImageRecipe extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_image_recipe", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::ImageRecipe",l:[
+        {AdditionalInstanceConfiguration:"@1",AmiTags:"<s>",AmiWatermarks:"[s]",BlockDeviceMappings:"[@3]",Components:"[@5]",Description:1,Name:1,ParentImage:1,Tags:"<s>",Version:1,WorkingDirectory:1},
+        {SystemsManagerAgent:"@2",UserDataOverride:1},
+        {UninstallAfterBuild:"b"},
+        {DeviceName:1,Ebs:"@4",NoDevice:1,VirtualName:1},
+        {DeleteOnTermination:"b",Encrypted:"b",Iops:"n",KmsKeyId:1,SnapshotId:1,Throughput:"n",VolumeSize:"n",VolumeType:1},
+        {ComponentArn:1,Parameters:"[@6]"},
+        {Name:1,Value:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcImageRecipe { return cfnRuntime.fromCfn(CcImageRecipe, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +138,11 @@ export class CcImageRecipe extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcImageRecipeProps) {
         this._additionalInstanceConfiguration.internalValue = config.additionalInstanceConfiguration;
         this._amiTags = config.amiTags;
         this._amiWatermarks = config.amiWatermarks;
@@ -136,6 +155,9 @@ export class CcImageRecipe extends cdktn.TerraformResource {
         this._version = config.version;
         this._workingDirectory = config.workingDirectory;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

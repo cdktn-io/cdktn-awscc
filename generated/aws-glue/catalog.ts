@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCatalogProps extends cdktn.TerraformMetaArguments {
     /**
     * Allows third-party engines to access data in Amazon S3 locations that are registered with Lake Formation.
@@ -98,6 +99,20 @@ export class CcCatalog extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_catalog", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Catalog",l:[
+        {AllowFullTableExternalDataAccess:1,CatalogProperties:"@1",CreateDatabaseDefaultPermissions:"[@3]",CreateTableDefaultPermissions:"[@3]",Description:1,FederatedCatalog:"@5",Name:1,OverwriteChildResourcePermissionsWithDefault:1,Parameters:"<s>",Tags:"(@6)",TargetRedshiftCatalog:"@7"},
+        {CustomProperties:0,DataLakeAccessProperties:"@2"},
+        {AllowFullTableExternalDataAccess:1,CatalogType:1,DataLakeAccess:"b",DataTransferRole:1,KmsKey:1,ManagedWorkgroupName:0,ManagedWorkgroupStatus:0,RedshiftDatabaseName:0},
+        {Permissions:"[s]",Principal:"@4"},
+        {DataLakePrincipalIdentifier:1},
+        {ConnectionName:1,Identifier:1},
+        {Key:1,Value:1},
+        {CatalogArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCatalog { return cfnRuntime.fromCfn(CcCatalog, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +139,11 @@ export class CcCatalog extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCatalogProps) {
         this._allowFullTableExternalDataAccess = config.allowFullTableExternalDataAccess;
         this._catalogProperties.internalValue = config.catalogProperties;
         this._createDatabaseDefaultPermissions.internalValue = config.createDatabaseDefaultPermissions;
@@ -136,6 +156,9 @@ export class CcCatalog extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetRedshiftCatalog.internalValue = config.targetRedshiftCatalog;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolClientProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_client#access_token_validity CcUserPoolClient#access_token_validity}
@@ -124,6 +125,16 @@ export class CcUserPoolClient extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_client", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolClient",l:[
+        {AccessTokenValidity:"n",AllowedOAuthFlows:"[s]",AllowedOAuthFlowsUserPoolClient:"b",AllowedOAuthScopes:"[s]",AnalyticsConfiguration:"@1",AuthSessionValidity:"n",CallbackURLs:"[s]",ClientName:1,DefaultRedirectURI:1,EnablePropagateAdditionalUserContextData:"b",EnableTokenRevocation:"b",ExplicitAuthFlows:"[s]",GenerateSecret:"b",IdTokenValidity:"n",LogoutURLs:"[s]",PreventUserExistenceErrors:1,ReadAttributes:"[s]",RefreshTokenRotation:"@2",RefreshTokenValidity:"n",SupportedIdentityProviders:"[s]",TokenValidityUnits:"@3",UserPoolId:1,WriteAttributes:"[s]"},
+        {ApplicationArn:1,ApplicationId:1,ExternalId:1,RoleArn:1,UserDataShared:"b"},
+        {Feature:1,RetryGracePeriodSeconds:"n"},
+        {AccessToken:1,IdToken:1,RefreshToken:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolClient { return cfnRuntime.fromCfn(CcUserPoolClient, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -150,6 +161,11 @@ export class CcUserPoolClient extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolClientProps) {
         this._accessTokenValidity = config.accessTokenValidity;
         this._allowedOAuthFlows = config.allowedOAuthFlows;
         this._allowedOAuthFlowsUserPoolClient = config.allowedOAuthFlowsUserPoolClient;
@@ -174,6 +190,9 @@ export class CcUserPoolClient extends cdktn.TerraformResource {
         this._userPoolId = config.userPoolId;
         this._writeAttributes = config.writeAttributes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

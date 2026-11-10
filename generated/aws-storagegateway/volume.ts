@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the gateway on which to create the volume.
@@ -86,6 +87,14 @@ export class CcVolume extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_storagegateway_volume", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StorageGateway::Volume",l:[
+        {GatewayARN:1,KMSEncrypted:"b",KMSKey:1,NetworkInterfaceId:1,SnapshotId:1,SourceVolumeARN:1,Tags:"[@1]",TargetName:1,VolumeSizeInBytes:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolume { return cfnRuntime.fromCfn(CcVolume, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +121,11 @@ export class CcVolume extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeProps) {
         this._gatewayArn = config.gatewayArn;
         this._kmsEncrypted = config.kmsEncrypted;
         this._kmsKey = config.kmsKey;
@@ -122,6 +136,9 @@ export class CcVolume extends cdktn.TerraformResource {
         this._targetName = config.targetName;
         this._volumeSizeInBytes = config.volumeSizeInBytes;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

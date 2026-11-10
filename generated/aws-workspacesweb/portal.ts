@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPortalProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspacesweb_portal#additional_encryption_context CcPortal#additional_encryption_context}
@@ -96,6 +97,14 @@ export class CcPortal extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_portal", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::Portal",l:[
+        {AdditionalEncryptionContext:"<s>",AuthenticationType:1,BrowserSettingsArn:1,CustomerManagedKey:1,DataProtectionSettingsArn:1,DisplayName:1,InstanceType:1,IpAccessSettingsArn:1,MaxConcurrentSessions:"n",NetworkSettingsArn:1,PortalCustomDomain:1,SessionLoggerArn:1,Tags:"[@1]",TrustStoreArn:1,UserAccessLoggingSettingsArn:1,UserSettingsArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPortal { return cfnRuntime.fromCfn(CcPortal, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -122,6 +131,11 @@ export class CcPortal extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPortalProps = {}) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._authenticationType = config.authenticationType;
         this._browserSettingsArn = config.browserSettingsArn;
@@ -139,6 +153,9 @@ export class CcPortal extends cdktn.TerraformResource {
         this._userAccessLoggingSettingsArn = config.userAccessLoggingSettingsArn;
         this._userSettingsArn = config.userSettingsArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

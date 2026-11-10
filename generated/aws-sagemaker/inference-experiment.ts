@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInferenceExperimentProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon S3 location and configuration for storing inference request and response data.
@@ -110,6 +111,22 @@ export class CcInferenceExperiment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_inference_experiment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::InferenceExperiment",l:[
+        {DataStorageConfig:"@1",Description:1,DesiredState:1,EndpointName:1,KmsKey:1,ModelVariants:"[@3]",Name:1,RoleArn:1,Schedule:"@6",ShadowModeConfig:"@7",StatusReason:1,Tags:"[@9]",Type:1},
+        {ContentType:"@2",Destination:1,KmsKey:1},
+        {CsvContentTypes:"[s]",JsonContentTypes:"[s]"},
+        {InfrastructureConfig:"@4",ModelName:1,VariantName:1},
+        {InfrastructureType:1,RealTimeInferenceConfig:"@5"},
+        {InstanceCount:"n",InstanceType:1},
+        {EndTime:1,StartTime:1},
+        {ShadowModelVariants:"[@8]",SourceModelVariantName:1},
+        {SamplingPercentage:"n",ShadowModelVariantName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInferenceExperiment { return cfnRuntime.fromCfn(CcInferenceExperiment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +153,11 @@ export class CcInferenceExperiment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInferenceExperimentProps) {
         this._dataStorageConfig.internalValue = config.dataStorageConfig;
         this._description = config.description;
         this._desiredState = config.desiredState;
@@ -150,6 +172,9 @@ export class CcInferenceExperiment extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppInstanceBotProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the AppInstance.
@@ -62,6 +63,17 @@ export class CcAppInstanceBot extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_app_instance_bot", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::AppInstanceBot",l:[
+        {AppInstanceArn:1,Configuration:"@1",Metadata:1,Name:1,Tags:"[@4]"},
+        {Lex:"@2"},
+        {InvokedBy:"@3",LexBotAliasArn:1,LocaleId:1,RespondsTo:1,WelcomeIntent:1},
+        {StandardMessages:1,TargetedMessages:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppInstanceBot { return cfnRuntime.fromCfn(CcAppInstanceBot, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +100,20 @@ export class CcAppInstanceBot extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppInstanceBotProps) {
         this._appInstanceArn = config.appInstanceArn;
         this._configuration.internalValue = config.configuration;
         this._metadata = config.metadata;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

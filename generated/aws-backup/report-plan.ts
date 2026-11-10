@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReportPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * A structure that contains information about where and how to deliver your reports, specifically your Amazon S3 bucket name, S3 key prefix, and the formats of your reports.
@@ -62,6 +63,16 @@ export class CcReportPlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_report_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::ReportPlan",l:[
+        {ReportDeliveryChannel:"@1",ReportPlanDescription:1,ReportPlanName:1,ReportPlanTags:"[@2]",ReportSetting:"@3"},
+        {Formats:"(s)",S3BucketName:1,S3KeyPrefix:1},
+        {Key:1,Value:1},
+        {Accounts:"(s)",FrameworkArns:"(s)",OrganizationUnits:"(s)",Regions:"(s)",ReportTemplate:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReportPlan { return cfnRuntime.fromCfn(CcReportPlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcReportPlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReportPlanProps) {
         this._reportDeliveryChannel.internalValue = config.reportDeliveryChannel;
         this._reportPlanDescription = config.reportPlanDescription;
         this._reportPlanName = config.reportPlanName;
         this._reportPlanTags.internalValue = config.reportPlanTags;
         this._reportSetting.internalValue = config.reportSetting;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayRouteTableVirtualInterfaceGroupAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the local gateway route table.
@@ -50,6 +51,14 @@ export class CcLocalGatewayRouteTableVirtualInterfaceGroupAssociation extends cd
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_route_table_virtual_interface_group_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayRouteTableVirtualInterfaceGroupAssociation",l:[
+        {LocalGatewayRouteTableId:1,LocalGatewayVirtualInterfaceGroupId:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayRouteTableVirtualInterfaceGroupAssociation { return cfnRuntime.fromCfn(CcLocalGatewayRouteTableVirtualInterfaceGroupAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcLocalGatewayRouteTableVirtualInterfaceGroupAssociation extends cd
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayRouteTableVirtualInterfaceGroupAssociationProps) {
         this._localGatewayRouteTableId = config.localGatewayRouteTableId;
         this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

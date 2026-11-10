@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The options for the transit gateway vpc attachment.
@@ -54,6 +55,15 @@ export class CcTransitGatewayAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayAttachment",l:[
+        {Options:"@1",SubnetIds:"[s]",Tags:"[@2]",TransitGatewayId:1,VpcId:1},
+        {ApplianceModeSupport:1,DnsSupport:1,Ipv6Support:["s","ipv_6_support"],SecurityGroupReferencingSupport:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayAttachment { return cfnRuntime.fromCfn(CcTransitGatewayAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +90,20 @@ export class CcTransitGatewayAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayAttachmentProps) {
         this._options.internalValue = config.options;
         this._subnetIds = config.subnetIds;
         this._tags.internalValue = config.tags;
         this._transitGatewayId = config.transitGatewayId;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

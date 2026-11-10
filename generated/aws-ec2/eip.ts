@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEIPProps extends cdktn.TerraformMetaArguments {
     /**
     * An Elastic IP address or a carrier IP address in a Wavelength Zone.
@@ -85,6 +86,14 @@ export class CcEIP extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_eip", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::EIP",l:[
+        {Address:1,Domain:1,InstanceId:1,IpamPoolId:1,NetworkBorderGroup:1,PublicIpv4Pool:["s","public_ipv_4_pool"],Tags:"[@1]",TransferAddress:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEIP { return cfnRuntime.fromCfn(CcEIP, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -111,6 +120,11 @@ export class CcEIP extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEIPProps = {}) {
         this._address = config.address;
         this._domain = config.domain;
         this._instanceId = config.instanceId;
@@ -120,6 +134,9 @@ export class CcEIP extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._transferAddress = config.transferAddress;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

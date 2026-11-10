@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAddonProps extends cdktn.TerraformMetaArguments {
     /**
     * Name of Addon
@@ -92,6 +93,16 @@ export class CcAddon extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_addon", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::Addon",l:[
+        {AddonName:1,AddonVersion:1,ClusterName:1,ConfigurationValues:1,NamespaceConfig:"@1",PodIdentityAssociations:"(@2)",PreserveOnDelete:"b",ResolveConflicts:1,ServiceAccountRoleArn:1,Tags:"(@3)"},
+        {Namespace:1},
+        {RoleArn:1,ServiceAccount:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAddon { return cfnRuntime.fromCfn(CcAddon, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcAddon extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAddonProps) {
         this._addonName = config.addonName;
         this._addonVersion = config.addonVersion;
         this._clusterName = config.clusterName;
@@ -129,6 +145,9 @@ export class CcAddon extends cdktn.TerraformResource {
         this._serviceAccountRoleArn = config.serviceAccountRoleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

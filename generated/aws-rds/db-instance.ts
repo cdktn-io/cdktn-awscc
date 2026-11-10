@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The additional storage volumes associated with the DB instance. RDS supports additional storage volumes for RDS for Oracle and RDS for SQL Server.
@@ -997,6 +998,18 @@ export class CcDBInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBInstance",l:[
+        {AdditionalStorageVolumes:"[@1]",AllocatedStorage:1,AllowMajorVersionUpgrade:"b",ApplyImmediately:"b",AssociatedRoles:"[@2]",AutoMinorVersionUpgrade:"b",AutomaticBackupReplicationKmsKeyId:1,AutomaticBackupReplicationRegion:1,AutomaticBackupReplicationRetentionPeriod:"n",AvailabilityZone:1,BackupRetentionPeriod:"n",BackupTarget:1,CACertificateIdentifier:1,CertificateRotationRestart:"b",CharacterSetName:1,CopyTagsToSnapshot:"b",CustomIAMInstanceProfile:1,DBClusterIdentifier:1,DBClusterSnapshotIdentifier:1,DBInstanceClass:1,DBInstanceIdentifier:1,DBName:1,DBParameterGroupName:1,DBSecurityGroups:"[s]",DBSnapshotIdentifier:1,DBSubnetGroupName:1,DBSystemId:1,DatabaseInsightsMode:1,DedicatedLogVolume:"b",DeleteAutomatedBackups:"b",DeletionProtection:"b",Domain:1,DomainAuthSecretArn:1,DomainDnsIps:"[s]",DomainFqdn:1,DomainIAMRoleName:1,DomainOu:1,EnableCloudwatchLogsExports:"[s]",EnableIAMDatabaseAuthentication:"b",EnablePerformanceInsights:"b",Engine:1,EngineLifecycleSupport:1,EngineVersion:1,Iops:"n",KmsKeyId:1,LicenseModel:1,ManageMasterUserPassword:"b",MasterUserAuthenticationType:1,MasterUserPassword:1,MasterUserSecret:"@3",MasterUsername:1,MaxAllocatedStorage:"n",MonitoringInterval:"n",MonitoringRoleArn:1,MultiAZ:"b",NcharCharacterSetName:1,NetworkType:1,OptionGroupName:1,PerformanceInsightsKMSKeyId:1,PerformanceInsightsRetentionPeriod:"n",Port:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,ProcessorFeatures:"[@4]",PromotionTier:"n",PubliclyAccessible:"b",ReplicaMode:1,RestoreTime:1,SourceDBClusterIdentifier:1,SourceDBInstanceAutomatedBackupsArn:1,SourceDBInstanceIdentifier:1,SourceDbiResourceId:1,SourceRegion:1,StorageEncrypted:"b",StorageThroughput:"n",StorageType:1,Tags:"[@5]",TdeCredentialArn:1,TdeCredentialPassword:1,Timezone:1,UseDefaultProcessorFeatures:"b",UseLatestRestorableTime:"b",VPCSecurityGroups:"[s]"},
+        {AllocatedStorage:1,Iops:"n",MaxAllocatedStorage:"n",StorageOperationPercentProgress:"n",StorageOperationStatus:1,StorageThroughput:"n",StorageType:1,VolumeName:1},
+        {FeatureName:1,RoleArn:1},
+        {KmsKeyId:1,SecretArn:0},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBInstance { return cfnRuntime.fromCfn(CcDBInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -1023,6 +1036,11 @@ export class CcDBInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBInstanceProps = {}) {
         this._additionalStorageVolumes.internalValue = config.additionalStorageVolumes;
         this._allocatedStorage = config.allocatedStorage;
         this._allowMajorVersionUpgrade = config.allowMajorVersionUpgrade;
@@ -1107,6 +1125,9 @@ export class CcDBInstance extends cdktn.TerraformResource {
         this._useLatestRestorableTime = config.useLatestRestorableTime;
         this._vpcSecurityGroups = config.vpcSecurityGroups;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

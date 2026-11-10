@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWebFunctionRevisionProps extends cdktn.TerraformMetaArguments {
     /**
     * The build configuration for the revision.
@@ -62,6 +63,20 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_web_function_revision", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::WebFunctionRevision",l:[
+        {BuildConfig:"@1",Description:1,FunctionName:1,KmsKeyArn:1,ServiceConfig:"@5"},
+        {CodeConfig:"@2",RuntimeConfig:"@4"},
+        {S3Object:"@3"},
+        {Bucket:1,Key:1,VersionId:1},
+        {Runtime:1},
+        {EgressNetworkConnectorArn:1,EnvironmentVariables:"<s>",ExecutionRoleArn:1,MaxConcurrencyPerEnvironment:"n",TelemetryConfig:"@6",TimeoutSeconds:"n"},
+        {LoggingConfig:"@7"},
+        {ApplicationLogLevel:1,LogGroup:1,SystemLogLevel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWebFunctionRevision { return cfnRuntime.fromCfn(CcWebFunctionRevision, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +103,20 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWebFunctionRevisionProps) {
         this._buildConfig.internalValue = config.buildConfig;
         this._description = config.description;
         this._functionName = config.functionName;
         this._kmsKeyArn = config.kmsKeyArn;
         this._serviceConfig.internalValue = config.serviceConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

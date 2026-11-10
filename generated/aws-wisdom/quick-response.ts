@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQuickResponseProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Connect contact channels this quick response applies to.
@@ -100,6 +101,16 @@ export class CcQuickResponse extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_quick_response", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::QuickResponse",l:[
+        {Channels:"[s]",Content:"@1",ContentType:1,Description:1,GroupingConfiguration:"@2",IsActive:"b",KnowledgeBaseArn:1,Language:1,Name:1,ShortcutKey:1,Tags:"(@3)"},
+        {Content:1},
+        {Criteria:1,Values:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQuickResponse { return cfnRuntime.fromCfn(CcQuickResponse, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -126,6 +137,11 @@ export class CcQuickResponse extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQuickResponseProps) {
         this._channels = config.channels;
         this._content.internalValue = config.content;
         this._contentType = config.contentType;
@@ -138,6 +154,9 @@ export class CcQuickResponse extends cdktn.TerraformResource {
         this._shortcutKey = config.shortcutKey;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

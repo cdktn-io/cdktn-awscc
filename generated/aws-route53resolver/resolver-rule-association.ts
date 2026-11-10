@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResolverRuleAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of an association between a Resolver rule and a VPC.
@@ -51,6 +52,13 @@ export class CcResolverRuleAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53resolver_resolver_rule_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Resolver::ResolverRuleAssociation",l:[
+        {Name:1,ResolverRuleId:1,VPCId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResolverRuleAssociation { return cfnRuntime.fromCfn(CcResolverRuleAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -77,10 +85,18 @@ export class CcResolverRuleAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResolverRuleAssociationProps) {
         this._name = config.name;
         this._resolverRuleId = config.resolverRuleId;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

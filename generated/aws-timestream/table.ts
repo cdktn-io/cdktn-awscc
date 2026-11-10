@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * The name for the database which the table to be created belongs to.
@@ -68,6 +69,20 @@ export class CcTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_timestream_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Timestream::Table",l:[
+        {DatabaseName:1,MagneticStoreWriteProperties:"@1",RetentionProperties:"@4",Schema:"@5",TableName:1,Tags:"[@7]"},
+        {EnableMagneticStoreWrites:"b",MagneticStoreRejectedDataLocation:"@2"},
+        {S3Configuration:"@3"},
+        {BucketName:1,EncryptionOption:1,KmsKeyId:1,ObjectKeyPrefix:1},
+        {MagneticStoreRetentionPeriodInDays:1,MemoryStoreRetentionPeriodInHours:1},
+        {CompositePartitionKey:"[@6]"},
+        {EnforcementInRecord:1,Name:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTable { return cfnRuntime.fromCfn(CcTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +109,11 @@ export class CcTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableProps) {
         this._databaseName = config.databaseName;
         this._magneticStoreWriteProperties.internalValue = config.magneticStoreWriteProperties;
         this._retentionProperties.internalValue = config.retentionProperties;
@@ -101,6 +121,9 @@ export class CcTable extends cdktn.TerraformResource {
         this._tableName = config.tableName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

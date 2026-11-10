@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOwnerProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the domain in which you want to add the entity owner.
@@ -56,6 +57,16 @@ export class CcOwner extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_owner", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::Owner",l:[
+        {DomainIdentifier:1,EntityIdentifier:1,EntityType:1,Owner:"@1"},
+        {Group:"@2",User:"@3"},
+        {GroupIdentifier:1},
+        {UserIdentifier:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOwner { return cfnRuntime.fromCfn(CcOwner, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcOwner extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOwnerProps) {
         this._domainIdentifier = config.domainIdentifier;
         this._entityIdentifier = config.entityIdentifier;
         this._entityType = config.entityType;
         this._owner.internalValue = config.owner;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

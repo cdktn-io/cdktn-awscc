@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScraperProps extends cdktn.TerraformMetaArguments {
     /**
     * Scraper alias.
@@ -74,6 +75,27 @@ export class CcScraper extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_aps_scraper", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::APS::Scraper",l:[
+        {Alias:1,Destination:"@1",RoleConfiguration:"@4",ScrapeConfiguration:"@5",ScraperLoggingConfiguration:"@6",Source:"@11",Tags:"(@14)"},
+        {AmpConfiguration:"@2",CloudWatchConfiguration:["@3","cloudwatch_configuration"]},
+        {WorkspaceArn:1},
+        {DatasetArn:1},
+        {SourceRoleArn:1,TargetRoleArn:1},
+        {ConfigurationBlob:1},
+        {LoggingDestination:"@7",ScraperComponents:"[@9]"},
+        {CloudWatchLogs:["@8","cloudwatch_logs"]},
+        {LogGroupArn:1},
+        {Config:"@10",Type:1},
+        {Options:"<s>"},
+        {EksConfiguration:"@12",VpcConfiguration:"@13"},
+        {ClusterArn:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScraper { return cfnRuntime.fromCfn(CcScraper, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +122,11 @@ export class CcScraper extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScraperProps) {
         this._alias = config.alias;
         this._destination.internalValue = config.destination;
         this._roleConfiguration.internalValue = config.roleConfiguration;
@@ -108,6 +135,9 @@ export class CcScraper extends cdktn.TerraformResource {
         this._source.internalValue = config.source;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

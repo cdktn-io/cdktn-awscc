@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/vpclattice_resource_gateway#ip_address_type CcResourceGateway#ip_address_type}
@@ -70,6 +71,14 @@ export class CcResourceGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_vpclattice_resource_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::VpcLattice::ResourceGateway",l:[
+        {IpAddressType:1,Ipv4AddressesPerEni:["n","ipv_4_addresses_per_eni"],Name:1,ResourceConfigDnsResolution:1,SecurityGroupIds:"(s)",SubnetIds:"(s)",Tags:"(@1)",VpcIdentifier:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceGateway { return cfnRuntime.fromCfn(CcResourceGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +105,11 @@ export class CcResourceGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceGatewayProps) {
         this._ipAddressType = config.ipAddressType;
         this._ipv4AddressesPerEni = config.ipv4AddressesPerEni;
         this._name = config.name;
@@ -105,6 +119,9 @@ export class CcResourceGateway extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcIdentifier = config.vpcIdentifier;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

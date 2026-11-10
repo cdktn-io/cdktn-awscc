@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to drop traffic that matches this route.
@@ -56,6 +57,13 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayRoute",l:[
+        {Blackhole:"b",DestinationCidrBlock:1,TransitGatewayAttachmentId:1,TransitGatewayRouteTableId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayRoute { return cfnRuntime.fromCfn(CcTransitGatewayRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcTransitGatewayRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayRouteProps) {
         this._blackhole = config.blackhole;
         this._destinationCidrBlock = config.destinationCidrBlock;
         this._transitGatewayAttachmentId = config.transitGatewayAttachmentId;
         this._transitGatewayRouteTableId = config.transitGatewayRouteTableId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

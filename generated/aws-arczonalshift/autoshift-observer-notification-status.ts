@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAutoshiftObserverNotificationStatusProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/arczonalshift_autoshift_observer_notification_status#status CcAutoshiftObserverNotificationStatus#status}
@@ -36,6 +37,13 @@ export class CcAutoshiftObserverNotificationStatus extends cdktn.TerraformResour
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_arczonalshift_autoshift_observer_notification_status", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",l:[
+        {Status:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAutoshiftObserverNotificationStatus { return cfnRuntime.fromCfn(CcAutoshiftObserverNotificationStatus, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -62,8 +70,16 @@ export class CcAutoshiftObserverNotificationStatus extends cdktn.TerraformResour
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAutoshiftObserverNotificationStatusProps) {
         this._status = config.status;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

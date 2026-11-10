@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration parameters for provisioning a AWS DMS Serverless replication
@@ -92,6 +93,15 @@ export class CcReplicationConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_replication_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::ReplicationConfig",l:[
+        {ComputeConfig:"@1",ReplicationConfigIdentifier:1,ReplicationSettings:"j",ReplicationType:1,ResourceIdentifier:1,SourceEndpointArn:1,SupplementalSettings:"j",TableMappings:"j",Tags:"[@2]",TargetEndpointArn:1},
+        {AvailabilityZone:1,DnsNameServers:1,KmsKeyId:1,MaxCapacityUnits:"n",MinCapacityUnits:"n",MultiAZ:"b",PreferredMaintenanceWindow:1,ReplicationSubnetGroupId:1,VpcSecurityGroupIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationConfig { return cfnRuntime.fromCfn(CcReplicationConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +128,11 @@ export class CcReplicationConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationConfigProps) {
         this._computeConfig.internalValue = config.computeConfig;
         this._replicationConfigIdentifier = config.replicationConfigIdentifier;
         this._replicationSettings = config.replicationSettings;
@@ -129,6 +144,9 @@ export class CcReplicationConfig extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetEndpointArn = config.targetEndpointArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

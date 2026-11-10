@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_job_definition#consumable_resource_properties CcJobDefinition#consumable_resource_properties}
@@ -94,6 +95,62 @@ export class CcJobDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_job_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::JobDefinition",l:[
+        {ConsumableResourceProperties:"@1",ContainerProperties:"@3",EcsProperties:"@23",EksProperties:"@28",JobDefinitionName:1,NodeProperties:"@41",Parameters:"<s>",PlatformCapabilities:"[s]",PropagateTags:"b",ResourceRetentionPolicy:"@46",RetryStrategy:"@47",SchedulingPriority:"n",Tags:"<s>",Timeout:"@49",Type:1},
+        {ConsumableResourceList:"[@2]"},
+        {ConsumableResource:1,Quantity:"n"},
+        {Command:"[s]",EnableExecuteCommand:"b",Environment:"[@4]",EphemeralStorage:"@5",ExecutionRoleArn:1,FargatePlatformConfiguration:"@6",Image:1,InstanceType:0,JobRoleArn:1,LinuxParameters:"@7",LogConfiguration:"@10",Memory:"n",MountPoints:"[@12]",NetworkConfiguration:"@13",Privileged:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",ResourceRequirements:"[@15]",RuntimePlatform:"@16",Secrets:"[@11]",Ulimits:"[@17]",User:1,Vcpus:"n",Volumes:"[@18]"},
+        {Name:1,Value:1},
+        {SizeInGiB:"n"},
+        {PlatformVersion:1},
+        {Devices:"[@8]",InitProcessEnabled:"b",MaxSwap:"n",SharedMemorySize:"n",Swappiness:"n",Tmpfs:"[@9]"},
+        {ContainerPath:1,HostPath:1,Permissions:"[s]"},
+        {ContainerPath:1,MountOptions:"[s]",Size:"n"},
+        {LogDriver:1,Options:"<s>",SecretOptions:"[@11]"},
+        {Name:1,ValueFrom:1},
+        {ContainerPath:1,ReadOnly:"b",SourceVolume:1},
+        {AssignPublicIp:1},
+        {CredentialsParameter:1},
+        {Type:1,Value:1},
+        {CpuArchitecture:1,OperatingSystemFamily:1},
+        {HardLimit:"n",Name:1,SoftLimit:"n"},
+        {EfsVolumeConfiguration:"@19",Host:"@21",Name:1,S3FilesVolumeConfiguration:"@22"},
+        {AuthorizationConfig:"@20",FileSystemId:1,RootDirectory:1,TransitEncryption:1,TransitEncryptionPort:"n"},
+        {AccessPointId:1,Iam:1},
+        {SourcePath:1},
+        {AccessPointArn:1,FileSystemArn:1,RootDirectory:1,TransitEncryptionPort:"n"},
+        {TaskProperties:"[@24]"},
+        {Containers:"[@25]",EnableExecuteCommand:"b",EphemeralStorage:"@5",ExecutionRoleArn:1,IpcMode:1,NetworkConfiguration:"@13",NetworkMode:1,PidMode:1,PlatformVersion:1,RuntimePlatform:"@16",TaskRoleArn:1,Volumes:"[@18]"},
+        {Command:"[s]",DependsOn:"[@26]",Environment:"[@4]",Essential:"b",FirelensConfiguration:"@27",Image:1,LinuxParameters:"@7",LogConfiguration:"@10",MountPoints:"[@12]",Name:1,Privileged:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",ResourceRequirements:"[@15]",Secrets:"[@11]",StartTimeout:"n",StopTimeout:"n",Ulimits:"[@17]",User:1},
+        {Condition:1,ContainerName:1},
+        {Options:"<s>",Type:1},
+        {PodProperties:"@29"},
+        {Containers:"[@30]",DnsPolicy:1,HostNetwork:"b",ImagePullSecrets:"[@34]",InitContainers:"[@30]",Metadata:"@35",ServiceAccountName:1,ShareProcessNamespace:"b",Volumes:"[@36]"},
+        {Args:"[s]",Command:"[s]",Env:"[@4]",Image:1,ImagePullPolicy:1,Name:1,Resources:"@31",SecurityContext:"@32",VolumeMounts:"[@33]"},
+        {Limits:"<s>",Requests:"<s>"},
+        {AllowPrivilegeEscalation:"b",Privileged:"b",ReadOnlyRootFilesystem:"b",RunAsGroup:"n",RunAsNonRoot:"b",RunAsUser:"n"},
+        {MountPath:1,Name:1,ReadOnly:"b",SubPath:1},
+        {Name:1},
+        {Annotations:"<s>",Labels:"<s>",Namespace:1},
+        {EmptyDir:"@37",HostPath:"@38",Name:1,PersistentVolumeClaim:"@39",Secret:"@40"},
+        {Medium:1,SizeLimit:1},
+        {Path:1},
+        {ClaimName:1,ReadOnly:"b"},
+        {Optional:"b",SecretName:1},
+        {MainNode:"n",NodeRangeProperties:"[@42]",NumNodes:"n"},
+        {ConsumableResourceProperties:"@1",Container:"@43",EcsProperties:"@44",EksProperties:"@28",InstanceTypes:"[s]",TargetNodes:1},
+        {Command:"[s]",EnableExecuteCommand:"b",Environment:"[@4]",EphemeralStorage:"@5",ExecutionRoleArn:1,Image:1,InstanceType:1,JobRoleArn:1,LinuxParameters:"@7",LogConfiguration:"@10",Memory:"n",MountPoints:"[@12]",Privileged:"b",ReadonlyRootFilesystem:"b",RepositoryCredentials:"@14",ResourceRequirements:"[@15]",RuntimePlatform:"@16",Secrets:"[@11]",Ulimits:"[@17]",User:1,Vcpus:"n",Volumes:"[@18]"},
+        {TaskProperties:"[@45]"},
+        {Containers:"[@25]",EnableExecuteCommand:"b",ExecutionRoleArn:1,IpcMode:1,PidMode:1,TaskRoleArn:1,Volumes:"[@18]"},
+        {SkipDeregisterOnUpdate:"b"},
+        {Attempts:"n",EvaluateOnExit:"[@48]"},
+        {Action:1,OnExitCode:1,OnReason:1,OnStatusReason:1},
+        {AttemptDurationSeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJobDefinition { return cfnRuntime.fromCfn(CcJobDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -120,6 +177,11 @@ export class CcJobDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobDefinitionProps) {
         this._consumableResourceProperties.internalValue = config.consumableResourceProperties;
         this._containerProperties.internalValue = config.containerProperties;
         this._ecsProperties.internalValue = config.ecsProperties;
@@ -136,6 +198,9 @@ export class CcJobDefinition extends cdktn.TerraformResource {
         this._timeout.internalValue = config.timeout;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

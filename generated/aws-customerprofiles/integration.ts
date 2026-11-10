@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique name of the domain.
@@ -78,6 +79,27 @@ export class CcIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_customerprofiles_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CustomerProfiles::Integration",l:[
+        {DomainName:1,EventTriggerNames:"[s]",FlowDefinition:"@1",ObjectTypeName:1,ObjectTypeNames:"[@14]",Scope:1,Tags:"[@14]",Uri:1},
+        {Description:1,FlowName:1,KmsArn:1,SourceFlowConfig:"@2",Tasks:"[@8]",TriggerConfig:"@11"},
+        {ConnectorProfileName:1,ConnectorType:1,IncrementalPullConfig:"@3",SourceConnectorProperties:"@4"},
+        {DatetimeTypeFieldName:1},
+        {Marketo:"@5",S3:"@6",Salesforce:"@7",ServiceNow:"@5",Zendesk:"@5"},
+        {Object:1},
+        {BucketName:1,BucketPrefix:1},
+        {EnableDynamicFieldUpdate:"b",IncludeDeletedRecords:"b",Object:1},
+        {ConnectorOperator:"@9",DestinationField:1,SourceFields:"[s]",TaskProperties:"[@10]",TaskType:1},
+        {Marketo:1,S3:1,Salesforce:1,ServiceNow:1,Zendesk:1},
+        {OperatorPropertyKey:1,Property:1},
+        {TriggerProperties:"@12",TriggerType:1},
+        {Scheduled:"@13"},
+        {DataPullMode:1,FirstExecutionFrom:"n",ScheduleEndTime:"n",ScheduleExpression:1,ScheduleOffset:"n",ScheduleStartTime:"n",Timezone:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntegration { return cfnRuntime.fromCfn(CcIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +126,11 @@ export class CcIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntegrationProps) {
         this._domainName = config.domainName;
         this._eventTriggerNames = config.eventTriggerNames;
         this._flowDefinition.internalValue = config.flowDefinition;
@@ -113,6 +140,9 @@ export class CcIntegration extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._uri = config.uri;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

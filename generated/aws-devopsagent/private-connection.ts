@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivateConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * Certificate for the Private Connection.
@@ -56,6 +57,17 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_devopsagent_private_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::PrivateConnection",l:[
+        {Certificate:1,ConnectionConfiguration:"@1",Name:1,Tags:"(@4)"},
+        {SelfManaged:"@2",ServiceManaged:"@3"},
+        {ResourceConfigurationId:1},
+        {DnsResolution:1,HostAddress:1,IpAddressType:1,Ipv4AddressesPerEni:["n","ipv_4_addresses_per_eni"],PortRanges:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]",VpcId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivateConnection { return cfnRuntime.fromCfn(CcPrivateConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +94,19 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrivateConnectionProps) {
         this._certificate = config.certificate;
         this._connectionConfiguration.internalValue = config.connectionConfiguration;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

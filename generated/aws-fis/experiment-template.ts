@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcExperimentTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The actions for the experiment.
@@ -78,6 +79,25 @@ export class CcExperimentTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fis_experiment_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FIS::ExperimentTemplate",l:[
+        {Actions:"<@1>",Description:1,ExperimentOptions:"@2",ExperimentReportConfiguration:"@3",LogConfiguration:"@8",RoleArn:1,StopConditions:"[@10]",Tags:"<s>",Targets:"<@11>"},
+        {ActionId:1,Description:1,Parameters:"<s>",StartAfter:"[s]",Targets:"<s>"},
+        {AccountTargeting:1,EmptyTargetResolutionMode:1},
+        {DataSources:"@4",Outputs:"@6",PostExperimentDuration:1,PreExperimentDuration:1},
+        {CloudWatchDashboards:["[@5]","cloudwatch_dashboards"]},
+        {DashboardIdentifier:1},
+        {ExperimentReportS3Configuration:"@7"},
+        {BucketName:1,Prefix:1},
+        {CloudWatchLogsConfiguration:["@9","cloudwatch_logs_configuration"],LogSchemaVersion:"n",S3Configuration:"@7"},
+        {LogGroupArn:1},
+        {Source:1,Value:1},
+        {Filters:"[@12]",Parameters:"<s>",ResourceArns:"[s]",ResourceTags:"<s>",ResourceType:1,SelectionMode:1},
+        {Path:1,Values:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcExperimentTemplate { return cfnRuntime.fromCfn(CcExperimentTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +124,11 @@ export class CcExperimentTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcExperimentTemplateProps) {
         this._actions.internalValue = config.actions;
         this._description = config.description;
         this._experimentOptions.internalValue = config.experimentOptions;
@@ -114,6 +139,9 @@ export class CcExperimentTemplate extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._targets.internalValue = config.targets;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

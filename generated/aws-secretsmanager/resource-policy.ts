@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourcePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies whether to block resource-based policies that allow broad access to the secret.
@@ -50,6 +51,13 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_secretsmanager_resource_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecretsManager::ResourcePolicy",l:[
+        {BlockPublicPolicy:"b",ResourcePolicy:"j",SecretId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourcePolicy { return cfnRuntime.fromCfn(CcResourcePolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourcePolicyProps) {
         this._blockPublicPolicy = config.blockPublicPolicy;
         this._resourcePolicy = config.resourcePolicy;
         this._secretId = config.secretId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

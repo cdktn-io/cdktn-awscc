@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The property describes an availability zone of the instance profile.
@@ -92,6 +93,14 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_instance_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::InstanceProfile",l:[
+        {AvailabilityZone:1,Description:1,InstanceProfileIdentifier:1,InstanceProfileName:1,KmsKeyArn:1,NetworkType:1,PubliclyAccessible:"b",SubnetGroupIdentifier:1,Tags:"(@1)",VpcSecurityGroups:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceProfile { return cfnRuntime.fromCfn(CcInstanceProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +127,11 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceProfileProps = {}) {
         this._availabilityZone = config.availabilityZone;
         this._description = config.description;
         this._instanceProfileIdentifier = config.instanceProfileIdentifier;
@@ -129,6 +143,9 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcSecurityGroups = config.vpcSecurityGroups;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

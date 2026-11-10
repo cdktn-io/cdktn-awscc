@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcThingGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_thing_group#parent_group_name CcThingGroup#parent_group_name}
@@ -54,6 +55,16 @@ export class CcThingGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_thing_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::ThingGroup",l:[
+        {ParentGroupName:1,QueryString:1,Tags:"(@1)",ThingGroupName:1,ThingGroupProperties:"@2"},
+        {Key:1,Value:1},
+        {AttributePayload:"@3",ThingGroupDescription:1},
+        {Attributes:"<s>"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcThingGroup { return cfnRuntime.fromCfn(CcThingGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +91,20 @@ export class CcThingGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcThingGroupProps = {}) {
         this._parentGroupName = config.parentGroupName;
         this._queryString = config.queryString;
         this._tags.internalValue = config.tags;
         this._thingGroupName = config.thingGroupName;
         this._thingGroupProperties.internalValue = config.thingGroupProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

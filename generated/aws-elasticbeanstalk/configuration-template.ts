@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Elastic Beanstalk application to associate with this configuration template. 
@@ -84,6 +85,15 @@ export class CcConfigurationTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticbeanstalk_configuration_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticBeanstalk::ConfigurationTemplate",l:[
+        {ApplicationName:1,Description:1,EnvironmentId:1,OptionSettings:"[@1]",PlatformArn:1,SolutionStackName:1,SourceConfiguration:"@2"},
+        {Namespace:1,OptionName:1,ResourceName:1,Value:1},
+        {ApplicationName:1,TemplateName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationTemplate { return cfnRuntime.fromCfn(CcConfigurationTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +120,11 @@ export class CcConfigurationTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationTemplateProps) {
         this._applicationName = config.applicationName;
         this._description = config.description;
         this._environmentId = config.environmentId;
@@ -118,6 +133,9 @@ export class CcConfigurationTemplate extends cdktn.TerraformResource {
         this._solutionStackName = config.solutionStackName;
         this._sourceConfiguration.internalValue = config.sourceConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProjectProps extends cdktn.TerraformMetaArguments {
     /**
     * Dataset name
@@ -66,6 +67,15 @@ export class CcProject extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_databrew_project", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataBrew::Project",l:[
+        {DatasetName:1,Name:1,RecipeName:1,RoleArn:1,Sample:"@1",Tags:"[@2]"},
+        {Size:"n",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProject { return cfnRuntime.fromCfn(CcProject, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -92,6 +102,11 @@ export class CcProject extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProjectProps) {
         this._datasetName = config.datasetName;
         this._name = config.name;
         this._recipeName = config.recipeName;
@@ -99,6 +114,9 @@ export class CcProject extends cdktn.TerraformResource {
         this._sample.internalValue = config.sample;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

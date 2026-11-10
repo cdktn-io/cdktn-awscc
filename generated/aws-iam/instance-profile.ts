@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the instance profile to create.
@@ -53,6 +54,13 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_instance_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::InstanceProfile",l:[
+        {InstanceProfileName:1,Path:1,Roles:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceProfile { return cfnRuntime.fromCfn(CcInstanceProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -79,10 +87,18 @@ export class CcInstanceProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceProfileProps) {
         this._instanceProfileName = config.instanceProfileName;
         this._path = config.path;
         this._roles = config.roles;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

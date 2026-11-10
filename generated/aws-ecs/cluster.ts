@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * The short name of one or more capacity providers to associate with the cluster. A capacity provider must be associated with a cluster before it can be included as part of the default capacity provider strategy of the cluster or used in a capacity provider strategy when calling the [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html) or [RunTask](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_RunTask.html) actions.
@@ -88,6 +89,21 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecs_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECS::Cluster",l:[
+        {CapacityProviders:"[s]",ClusterName:1,ClusterSettings:"[@1]",Configuration:"@2",DefaultCapacityProviderStrategy:"[@6]",ServiceConnectDefaults:"@7",Tags:"[@8]"},
+        {Name:1,Value:1},
+        {ExecuteCommandConfiguration:"@3",ManagedStorageConfiguration:"@5"},
+        {KmsKeyId:1,LogConfiguration:"@4",Logging:1},
+        {CloudWatchEncryptionEnabled:["b","cloudwatch_encryption_enabled"],CloudWatchLogGroupName:["s","cloudwatch_log_group_name"],S3BucketName:1,S3EncryptionEnabled:"b",S3KeyPrefix:1},
+        {FargateEphemeralStorageKmsKeyId:1,KmsKeyId:1},
+        {Base:"n",CapacityProvider:1,Weight:"n"},
+        {Namespace:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +130,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps = {}) {
         this._capacityProviders = config.capacityProviders;
         this._clusterName = config.clusterName;
         this._clusterSettings.internalValue = config.clusterSettings;
@@ -122,6 +143,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._serviceConnectDefaults.internalValue = config.serviceConnectDefaults;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

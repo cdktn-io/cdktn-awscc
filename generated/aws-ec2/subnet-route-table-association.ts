@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubnetRouteTableAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the route table.
@@ -45,6 +46,13 @@ export class CcSubnetRouteTableAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_subnet_route_table_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SubnetRouteTableAssociation",l:[
+        {RouteTableId:1,SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubnetRouteTableAssociation { return cfnRuntime.fromCfn(CcSubnetRouteTableAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -71,9 +79,17 @@ export class CcSubnetRouteTableAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubnetRouteTableAssociationProps) {
         this._routeTableId = config.routeTableId;
         this._subnetId = config.subnetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

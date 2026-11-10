@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataAutomationProjectProps extends cdktn.TerraformMetaArguments {
     /**
     * Custom output configuration
@@ -86,6 +87,38 @@ export class CcDataAutomationProject extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_data_automation_project", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::DataAutomationProject",l:[
+        {CustomOutputConfiguration:"@1",KmsEncryptionContext:"<s>",KmsKeyId:1,OverrideConfiguration:"@3",ProjectDescription:1,ProjectName:1,ProjectType:1,StandardOutputConfiguration:"@12",Tags:"[@25]"},
+        {Blueprints:"[@2]"},
+        {BlueprintArn:1,BlueprintStage:1,BlueprintVersion:1},
+        {Audio:"@4",Document:"@9",Image:"@10",ModalityRouting:"@11",Video:"@10"},
+        {LanguageConfiguration:"@5",ModalityProcessing:"@6",SensitiveDataConfiguration:"@7"},
+        {GenerativeOutputLanguage:1,IdentifyMultipleLanguages:"b",InputLanguages:"[s]"},
+        {State:1},
+        {DetectionMode:1,DetectionScope:"[s]",PiiEntitiesConfiguration:"@8"},
+        {PiiEntityTypes:"[s]",RedactionMaskMode:1},
+        {ModalityProcessing:"@6",SensitiveDataConfiguration:"@7",Splitter:"@6"},
+        {ModalityProcessing:"@6",SensitiveDataConfiguration:"@7"},
+        {jpeg:1,mov:1,mp4:["s","mp_4"],png:1},
+        {Audio:"@13",Document:"@19",Image:"@23",Video:"@23"},
+        {Extraction:"@14",GenerativeField:"@18"},
+        {Category:"@15"},
+        {State:1,TypeConfiguration:"@16",Types:"[s]"},
+        {Transcript:"@17"},
+        {ChannelLabeling:"@6",SpeakerLabeling:"@6"},
+        {State:1,Types:"[s]"},
+        {Extraction:"@20",GenerativeField:"@6",OutputFormat:"@22"},
+        {BoundingBox:"@6",Granularity:"@21"},
+        {Types:"[s]"},
+        {AdditionalFileFormat:"@6",TextFormat:"@21"},
+        {Extraction:"@24",GenerativeField:"@18"},
+        {BoundingBox:"@6",Category:"@18"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataAutomationProject { return cfnRuntime.fromCfn(CcDataAutomationProject, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +145,11 @@ export class CcDataAutomationProject extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataAutomationProjectProps) {
         this._customOutputConfiguration.internalValue = config.customOutputConfiguration;
         this._kmsEncryptionContext = config.kmsEncryptionContext;
         this._kmsKeyId = config.kmsKeyId;
@@ -122,6 +160,9 @@ export class CcDataAutomationProject extends cdktn.TerraformResource {
         this._standardOutputConfiguration.internalValue = config.standardOutputConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

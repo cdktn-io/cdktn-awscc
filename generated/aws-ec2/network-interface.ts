@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcNetworkInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_network_interface#connection_tracking_specification CcNetworkInterface#connection_tracking_specification}
@@ -138,6 +139,19 @@ export class CcNetworkInterface extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_network_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::NetworkInterface",l:[
+        {ConnectionTrackingSpecification:"@1",Description:1,EnablePrimaryIpv6:["b","enable_primary_ipv_6"],GroupSet:"[s]",InterfaceType:1,Ipv4PrefixCount:["n","ipv_4_prefix_count"],Ipv4Prefixes:["[@2]","ipv_4_prefixes"],Ipv6AddressCount:["n","ipv_6_address_count"],Ipv6Addresses:["(@3)","ipv_6_addresses"],Ipv6PrefixCount:["n","ipv_6_prefix_count"],Ipv6Prefixes:["[@4]","ipv_6_prefixes"],PrivateIpAddress:1,PrivateIpAddresses:"[@5]",PublicIpDnsHostnameTypeSpecification:1,SecondaryPrivateIpAddressCount:"n",SourceDestCheck:"b",SubnetId:1,Tags:"[@6]"},
+        {TcpEstablishedTimeout:"n",UdpStreamTimeout:"n",UdpTimeout:"n"},
+        {Ipv4Prefix:["s","ipv_4_prefix"]},
+        {Ipv6Address:["s","ipv_6_address"]},
+        {Ipv6Prefix:["s","ipv_6_prefix"]},
+        {Primary:"b",PrivateIpAddress:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcNetworkInterface { return cfnRuntime.fromCfn(CcNetworkInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -164,6 +178,11 @@ export class CcNetworkInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcNetworkInterfaceProps) {
         this._connectionTrackingSpecification.internalValue = config.connectionTrackingSpecification;
         this._description = config.description;
         this._enablePrimaryIpv6 = config.enablePrimaryIpv6;
@@ -183,6 +202,9 @@ export class CcNetworkInterface extends cdktn.TerraformResource {
         this._subnetId = config.subnetId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

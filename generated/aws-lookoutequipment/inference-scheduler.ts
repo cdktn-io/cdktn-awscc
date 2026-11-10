@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInferenceSchedulerProps extends cdktn.TerraformMetaArguments {
     /**
     * A period of time (in minutes) by which inference on the data is delayed after the data starts.
@@ -86,6 +87,18 @@ export class CcInferenceScheduler extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lookoutequipment_inference_scheduler", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LookoutEquipment::InferenceScheduler",l:[
+        {DataDelayOffsetInMinutes:"n",DataInputConfiguration:"@1",DataOutputConfiguration:"@4",DataUploadFrequency:1,InferenceSchedulerName:1,ModelName:1,RoleArn:1,ServerSideKmsKeyId:1,Tags:"(@5)"},
+        {InferenceInputNameConfiguration:"@2",InputTimeZoneOffset:1,S3InputConfiguration:"@3"},
+        {ComponentTimestampDelimiter:1,TimestampFormat:1},
+        {Bucket:1,Prefix:1},
+        {KmsKeyId:1,S3OutputConfiguration:"@3"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInferenceScheduler { return cfnRuntime.fromCfn(CcInferenceScheduler, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +125,11 @@ export class CcInferenceScheduler extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInferenceSchedulerProps) {
         this._dataDelayOffsetInMinutes = config.dataDelayOffsetInMinutes;
         this._dataInputConfiguration.internalValue = config.dataInputConfiguration;
         this._dataOutputConfiguration.internalValue = config.dataOutputConfiguration;
@@ -122,6 +140,9 @@ export class CcInferenceScheduler extends cdktn.TerraformResource {
         this._serverSideKmsKeyId = config.serverSideKmsKeyId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

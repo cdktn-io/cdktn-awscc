@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The metadata forms that are to be attached to the assets that this data source works with.
@@ -110,6 +111,26 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datazone_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataZone::DataSource",l:[
+        {AssetFormsInput:"[@1]",Configuration:"@2",ConnectionIdentifier:1,Description:1,DomainIdentifier:1,EnableSetting:1,EnvironmentIdentifier:1,Name:1,ProjectIdentifier:1,PublishOnImport:"b",Recommendation:"@12",Schedule:"@13",Type:1},
+        {Content:1,FormName:1,TypeIdentifier:1,TypeRevision:1},
+        {GlueRunConfiguration:"@3",RedshiftRunConfiguration:"@6",SageMakerRunConfiguration:"@11"},
+        {AutoImportDataQualityResult:"b",CatalogName:1,DataAccessRole:1,RelationalFilterConfigurations:"[@4]"},
+        {DatabaseName:1,FilterExpressions:"[@5]",SchemaName:1},
+        {Expression:1,Type:1},
+        {DataAccessRole:1,RedshiftCredentialConfiguration:"@7",RedshiftStorage:"@8",RelationalFilterConfigurations:"[@4]"},
+        {SecretManagerArn:1},
+        {RedshiftClusterSource:"@9",RedshiftServerlessSource:"@10"},
+        {ClusterName:1},
+        {WorkgroupName:1},
+        {TrackingAssets:"<[s]>"},
+        {EnableBusinessNameGeneration:"b"},
+        {Schedule:1,Timezone:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +157,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._assetFormsInput.internalValue = config.assetFormsInput;
         this._configuration.internalValue = config.configuration;
         this._connectionIdentifier = config.connectionIdentifier;
@@ -150,6 +176,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._schedule.internalValue = config.schedule;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

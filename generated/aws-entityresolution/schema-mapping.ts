@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSchemaMappingProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the SchemaMapping
@@ -54,6 +55,15 @@ export class CcSchemaMapping extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_entityresolution_schema_mapping", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EntityResolution::SchemaMapping",l:[
+        {Description:1,MappedInputFields:"[@1]",SchemaName:1,Tags:"(@2)"},
+        {FieldName:1,GroupName:1,Hashed:"b",MatchKey:1,SubType:1,Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSchemaMapping { return cfnRuntime.fromCfn(CcSchemaMapping, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +90,19 @@ export class CcSchemaMapping extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSchemaMappingProps) {
         this._description = config.description;
         this._mappedInputFields.internalValue = config.mappedInputFields;
         this._schemaName = config.schemaName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * Only publish a version if the hash value matches the value that's specified. Use this option to avoid publishing a version if the function code has changed since you last updated it. Updates are not supported for this property.
@@ -68,6 +69,16 @@ export class CcVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Version",l:[
+        {CodeSha256:["s","code_sha_256"],Description:1,FunctionName:1,FunctionScalingConfig:"@1",ProvisionedConcurrencyConfig:"@2",RuntimePolicy:"@3"},
+        {MaxExecutionEnvironments:"n",MinExecutionEnvironments:"n"},
+        {ProvisionedConcurrentExecutions:"n"},
+        {RuntimeVersionArn:1,UpdateRuntimeOn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVersion { return cfnRuntime.fromCfn(CcVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVersionProps) {
         this._codeSha256 = config.codeSha256;
         this._description = config.description;
         this._functionName = config.functionName;
@@ -101,6 +117,9 @@ export class CcVersion extends cdktn.TerraformResource {
         this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig;
         this._runtimePolicy.internalValue = config.runtimePolicy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

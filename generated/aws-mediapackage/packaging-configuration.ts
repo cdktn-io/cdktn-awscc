@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPackagingConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * A CMAF packaging configuration.
@@ -74,6 +75,26 @@ export class CcPackagingConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediapackage_packaging_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaPackage::PackagingConfiguration",l:[
+        {CmafPackage:"@1",DashPackage:"@7",HlsPackage:"@9",Id:["s","packaging_configuration_id"],MssPackage:"@11",PackagingGroupId:1,Tags:"[@13]"},
+        {Encryption:"@2",HlsManifests:"[@5]",IncludeEncoderConfigurationInSegments:"b",SegmentDurationSeconds:"n"},
+        {SpekeKeyProvider:"@3"},
+        {EncryptionContractConfiguration:"@4",RoleArn:1,SystemIds:"[s]",Url:1},
+        {PresetSpeke20Audio:["s","preset_speke_20_audio"],PresetSpeke20Video:["s","preset_speke_20_video"]},
+        {AdMarkers:1,IncludeIframeOnlyStream:"b",ManifestName:1,ProgramDateTimeIntervalSeconds:"n",RepeatExtXKey:"b",StreamSelection:"@6"},
+        {MaxVideoBitsPerSecond:"n",MinVideoBitsPerSecond:"n",StreamOrder:1},
+        {DashManifests:"[@8]",Encryption:"@2",IncludeEncoderConfigurationInSegments:"b",IncludeIframeOnlyStream:"b",PeriodTriggers:"[s]",SegmentDurationSeconds:"n",SegmentTemplateFormat:1},
+        {ManifestLayout:1,ManifestName:1,MinBufferTimeSeconds:"n",Profile:1,ScteMarkersSource:1,StreamSelection:"@6"},
+        {Encryption:"@10",HlsManifests:"[@5]",IncludeDvbSubtitles:"b",SegmentDurationSeconds:"n",UseAudioRenditionGroup:"b"},
+        {ConstantInitializationVector:1,EncryptionMethod:1,SpekeKeyProvider:"@3"},
+        {Encryption:"@2",MssManifests:"[@12]",SegmentDurationSeconds:"n"},
+        {ManifestName:1,StreamSelection:"@6"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPackagingConfiguration { return cfnRuntime.fromCfn(CcPackagingConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +121,11 @@ export class CcPackagingConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPackagingConfigurationProps) {
         this._cmafPackage.internalValue = config.cmafPackage;
         this._dashPackage.internalValue = config.dashPackage;
         this._hlsPackage.internalValue = config.hlsPackage;
@@ -108,6 +134,9 @@ export class CcPackagingConfiguration extends cdktn.TerraformResource {
         this._packagingGroupId = config.packagingGroupId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/codebuild_fleet#base_capacity CcFleet#base_capacity}
@@ -80,6 +81,20 @@ export class CcFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codebuild_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeBuild::Fleet",l:[
+        {BaseCapacity:"n",ComputeConfiguration:"@1",ComputeType:1,EnvironmentType:1,FleetProxyConfiguration:"@2",FleetServiceRole:1,FleetVpcConfig:"@4",ImageId:1,Name:1,OverflowBehavior:1,ScalingConfiguration:"@5",Tags:"[@7]"},
+        {disk:"n",instanceType:1,machineType:1,memory:"n",vCpu:"n"},
+        {DefaultBehavior:1,OrderedProxyRules:"[@3]"},
+        {Effect:1,Entities:"[s]",Type:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]",VpcId:1},
+        {MaxCapacity:"n",ScalingType:1,TargetTrackingScalingConfigs:"[@6]"},
+        {MetricType:1,TargetValue:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleet { return cfnRuntime.fromCfn(CcFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +121,11 @@ export class CcFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFleetProps = {}) {
         this._baseCapacity = config.baseCapacity;
         this._computeConfiguration.internalValue = config.computeConfiguration;
         this._computeType = config.computeType;
@@ -119,6 +139,9 @@ export class CcFleet extends cdktn.TerraformResource {
         this._scalingConfiguration.internalValue = config.scalingConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

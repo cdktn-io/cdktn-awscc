@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkteamProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the work team.
@@ -68,6 +69,18 @@ export class CcWorkteam extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_workteam", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Workteam",l:[
+        {Description:1,MemberDefinitions:"[@1]",NotificationConfiguration:"@4",Tags:"[@5]",WorkforceName:1,WorkteamName:1},
+        {CognitoMemberDefinition:"@2",OidcMemberDefinition:"@3"},
+        {CognitoClientId:1,CognitoUserGroup:1,CognitoUserPool:1},
+        {OidcGroups:"[s]"},
+        {NotificationTopicArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkteam { return cfnRuntime.fromCfn(CcWorkteam, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcWorkteam extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkteamProps) {
         this._description = config.description;
         this._memberDefinitions.internalValue = config.memberDefinitions;
         this._notificationConfiguration.internalValue = config.notificationConfiguration;
@@ -101,6 +119,9 @@ export class CcWorkteam extends cdktn.TerraformResource {
         this._workforceName = config.workforceName;
         this._workteamName = config.workteamName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

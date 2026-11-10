@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcManagedPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * A friendly description of the policy.
@@ -94,6 +95,13 @@ export class CcManagedPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iam_managed_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IAM::ManagedPolicy",l:[
+        {Description:1,Groups:"(s)",ManagedPolicyName:1,Path:1,PolicyDocument:"j",Roles:"(s)",Users:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcManagedPolicy { return cfnRuntime.fromCfn(CcManagedPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -120,6 +128,11 @@ export class CcManagedPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcManagedPolicyProps) {
         this._description = config.description;
         this._groups = config.groups;
         this._managedPolicyName = config.managedPolicyName;
@@ -128,6 +141,9 @@ export class CcManagedPolicy extends cdktn.TerraformResource {
         this._roles = config.roles;
         this._users = config.users;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

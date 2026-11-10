@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcThingTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_thing_type#deprecate_thing_type CcThingType#deprecate_thing_type}
@@ -50,6 +51,17 @@ export class CcThingType extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_thing_type", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::ThingType",l:[
+        {DeprecateThingType:"b",Tags:"(@1)",ThingTypeName:1,ThingTypeProperties:"@2"},
+        {Key:1,Value:1},
+        {Mqtt5Configuration:["@3","mqtt_5_configuration"],SearchableAttributes:"[s]",ThingTypeDescription:1},
+        {PropagatingAttributes:"[@4]"},
+        {ConnectionAttribute:1,ThingAttribute:1,UserPropertyKey:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcThingType { return cfnRuntime.fromCfn(CcThingType, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,11 +88,19 @@ export class CcThingType extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcThingTypeProps = {}) {
         this._deprecateThingType = config.deprecateThingType;
         this._tags.internalValue = config.tags;
         this._thingTypeName = config.thingTypeName;
         this._thingTypeProperties.internalValue = config.thingTypeProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

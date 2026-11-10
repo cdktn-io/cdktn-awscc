@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDLPSettingProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_dlp_setting#aws_account_id CcDLPSetting#aws_account_id}
@@ -64,6 +65,18 @@ export class CcDLPSetting extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_dlp_setting", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::DLPSetting",l:[
+        {AwsAccountId:1,DlpSettingId:1,Enabled:"b",Name:1,ProviderConfig:"@1",ProviderOutageAction:1,ProviderType:1,Tags:"[@5]"},
+        {MicrosoftPurview:"@2"},
+        {Credentials:"@3",LabelActionMappings:"[@4]",UnmappedAction:1},
+        {SecretArn:1},
+        {Action:1,LabelId:1,LabelName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDLPSetting { return cfnRuntime.fromCfn(CcDLPSetting, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +103,11 @@ export class CcDLPSetting extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDLPSettingProps) {
         this._awsAccountId = config.awsAccountId;
         this._dlpSettingId = config.dlpSettingId;
         this._enabled = config.enabled;
@@ -99,6 +117,9 @@ export class CcDLPSetting extends cdktn.TerraformResource {
         this._providerType = config.providerType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

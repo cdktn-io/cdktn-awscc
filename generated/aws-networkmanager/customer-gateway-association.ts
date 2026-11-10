@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomerGatewayAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the customer gateway.
@@ -56,6 +57,13 @@ export class CcCustomerGatewayAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_customer_gateway_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::CustomerGatewayAssociation",l:[
+        {CustomerGatewayArn:1,DeviceId:1,GlobalNetworkId:1,LinkId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomerGatewayAssociation { return cfnRuntime.fromCfn(CcCustomerGatewayAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcCustomerGatewayAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomerGatewayAssociationProps) {
         this._customerGatewayArn = config.customerGatewayArn;
         this._deviceId = config.deviceId;
         this._globalNetworkId = config.globalNetworkId;
         this._linkId = config.linkId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

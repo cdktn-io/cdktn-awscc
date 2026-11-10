@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccessGrantsInstanceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the specified AWS Identity Center.
@@ -42,6 +43,14 @@ export class CcAccessGrantsInstance extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_access_grants_instance", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::AccessGrantsInstance",l:[
+        {IdentityCenterArn:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccessGrantsInstance { return cfnRuntime.fromCfn(CcAccessGrantsInstance, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -68,9 +77,17 @@ export class CcAccessGrantsInstance extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccessGrantsInstanceProps = {}) {
         this._identityCenterArn = config.identityCenterArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

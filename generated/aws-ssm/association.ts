@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ssm_association#apply_only_at_cron_interval CcAssociation#apply_only_at_cron_interval}
@@ -126,6 +127,17 @@ export class CcAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::Association",l:[
+        {ApplyOnlyAtCronInterval:"b",AssociationDispatchAssumeRole:1,AssociationName:1,AutomationTargetParameterName:1,CalendarNames:"[s]",ComplianceSeverity:1,DocumentVersion:1,InstanceId:1,MaxConcurrency:1,MaxErrors:1,Name:1,OutputLocation:"@1",Parameters:"<[s]>",ScheduleExpression:1,ScheduleOffset:"n",SyncCompliance:1,Tags:"[@3]",Targets:"[@4]",WaitForSuccessTimeoutSeconds:"n"},
+        {S3Location:"@2"},
+        {OutputS3BucketName:1,OutputS3KeyPrefix:1,OutputS3Region:1},
+        {Key:1,Value:1},
+        {Key:1,Values:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssociation { return cfnRuntime.fromCfn(CcAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -152,6 +164,11 @@ export class CcAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssociationProps) {
         this._applyOnlyAtCronInterval = config.applyOnlyAtCronInterval;
         this._associationDispatchAssumeRole = config.associationDispatchAssumeRole;
         this._associationName = config.associationName;
@@ -172,6 +189,9 @@ export class CcAssociation extends cdktn.TerraformResource {
         this._targets.internalValue = config.targets;
         this._waitForSuccessTimeoutSeconds = config.waitForSuccessTimeoutSeconds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

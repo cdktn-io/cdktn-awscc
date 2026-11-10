@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelFlowProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the app instance.
@@ -56,6 +57,17 @@ export class CcChannelFlow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_channel_flow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::ChannelFlow",l:[
+        {AppInstanceArn:1,Name:1,Processors:"[@1]",Tags:"[@4]"},
+        {Configuration:"@2",ExecutionOrder:"n",FallbackAction:1,Name:1},
+        {Lambda:"@3"},
+        {InvocationType:1,ResourceArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannelFlow { return cfnRuntime.fromCfn(CcChannelFlow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +94,19 @@ export class CcChannelFlow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelFlowProps) {
         this._appInstanceArn = config.appInstanceArn;
         this._name = config.name;
         this._processors.internalValue = config.processors;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

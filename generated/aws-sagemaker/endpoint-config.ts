@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies configuration for how an endpoint performs asynchronous inference.
@@ -104,6 +105,38 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_endpoint_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::EndpointConfig",l:[
+        {AsyncInferenceConfig:"@1",DataCaptureConfig:"@5",EnableNetworkIsolation:"b",EndpointConfigName:1,ExecutionRoleArn:1,ExplainerConfig:"@8",KmsKeyId:1,MetricsConfig:"@14",ProductionVariants:"[@15]",ShadowProductionVariants:"[@15]",Tags:"[@24]",VpcConfig:"@25"},
+        {ClientConfig:"@2",OutputConfig:"@3"},
+        {MaxConcurrentInvocationsPerInstance:"n"},
+        {KmsKeyId:1,NotificationConfig:"@4",S3FailurePath:1,S3OutputPath:1},
+        {ErrorTopic:1,IncludeInferenceResponseIn:"[s]",SuccessTopic:1},
+        {CaptureContentTypeHeader:"@6",CaptureOptions:"[@7]",DestinationS3Uri:1,EnableCapture:"b",InitialSamplingPercentage:"n",KmsKeyId:1},
+        {CsvContentTypes:"[s]",JsonContentTypes:"[s]"},
+        {CaptureMode:1},
+        {ClarifyExplainerConfig:"@9"},
+        {EnableExplanations:1,InferenceConfig:"@10",ShapConfig:"@11"},
+        {ContentTemplate:1,FeatureHeaders:"[s]",FeatureTypes:"[s]",FeaturesAttribute:1,LabelAttribute:1,LabelHeaders:"[s]",LabelIndex:"n",MaxPayloadInMB:"n",MaxRecordCount:"n",ProbabilityAttribute:1,ProbabilityIndex:"n"},
+        {NumberOfSamples:"n",Seed:"n",ShapBaselineConfig:"@12",TextConfig:"@13",UseLogit:"b"},
+        {MimeType:1,ShapBaseline:1,ShapBaselineUri:1},
+        {Granularity:1,Language:1},
+        {EnableDetailedObservability:"b",EnableEnhancedMetrics:"b",MetricPublishFrequencyInSeconds:"n"},
+        {AcceleratorType:0,CapacityReservationConfig:"@16",ContainerStartupHealthCheckTimeoutInSeconds:"n",CoreDumpConfig:"@17",EnableSSMAccess:"b",InferenceAmiVersion:1,InitialInstanceCount:"n",InitialVariantWeight:"n",InstancePools:"[@18]",InstanceType:1,ManagedInstanceScaling:"@19",ModelDataDownloadTimeoutInSeconds:"n",ModelName:1,RoutingConfig:"@21",ServerlessConfig:"@23",VariantInstanceProvisionTimeoutInSeconds:"n",VariantName:1,VolumeSizeInGB:"n"},
+        {CapacityReservationPreference:1,MlReservationArn:1},
+        {DestinationS3Uri:1,KmsKeyId:1},
+        {InstanceType:1,ModelNameOverride:1,Priority:"n"},
+        {MaxInstanceCount:"n",MinInstanceCount:"n",ScaleInPolicy:"@20",Status:1},
+        {CooldownInMinutes:"n",MaximumStepSize:"n",Strategy:1},
+        {PrefixAwareRoutingConfig:"@22",RoutingStrategy:1},
+        {ConcurrencyThreshold:"n",PrefixLength:"n"},
+        {MaxConcurrency:"n",MemorySizeInMB:"n",ProvisionedConcurrency:"n"},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpointConfig { return cfnRuntime.fromCfn(CcEndpointConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +163,11 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointConfigProps) {
         this._asyncInferenceConfig.internalValue = config.asyncInferenceConfig;
         this._dataCaptureConfig.internalValue = config.dataCaptureConfig;
         this._enableNetworkIsolation = config.enableNetworkIsolation;
@@ -143,6 +181,9 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

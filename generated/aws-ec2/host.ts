@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHostProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Outpost hardware asset.
@@ -86,6 +87,14 @@ export class CcHost extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_host", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Host",l:[
+        {AssetId:1,AutoPlacement:1,AvailabilityZone:1,HostMaintenance:1,HostRecovery:1,InstanceFamily:1,InstanceType:1,OutpostArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHost { return cfnRuntime.fromCfn(CcHost, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +121,11 @@ export class CcHost extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHostProps) {
         this._assetId = config.assetId;
         this._autoPlacement = config.autoPlacement;
         this._availabilityZone = config.availabilityZone;
@@ -122,6 +136,9 @@ export class CcHost extends cdktn.TerraformResource {
         this._outpostArn = config.outpostArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

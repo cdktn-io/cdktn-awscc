@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicV2Props extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_topic_v2#aws_account_id CcTopicV2#aws_account_id}
@@ -72,6 +73,19 @@ export class CcTopicV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_topic_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::TopicV2",l:[
+        {AwsAccountId:1,CustomInstructions:"@1",DataSetRelations:"[@2]",DataSets:"[@4]",Description:1,FolderArns:"[s]",Name:1,Permissions:"[@5]",Tags:"[@6]",TopicId:1},
+        {CustomInstructionsString:1},
+        {Left:"@3",Right:"@3"},
+        {ColumnNames:"[s]",DataSetArn:1},
+        {DataSetArn:1,DataSetName:1},
+        {Actions:"[s]",Principal:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopicV2 { return cfnRuntime.fromCfn(CcTopicV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +112,11 @@ export class CcTopicV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicV2Props = {}) {
         this._awsAccountId = config.awsAccountId;
         this._customInstructions.internalValue = config.customInstructions;
         this._dataSetRelations.internalValue = config.dataSetRelations;
@@ -109,6 +128,9 @@ export class CcTopicV2 extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._topicId = config.topicId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

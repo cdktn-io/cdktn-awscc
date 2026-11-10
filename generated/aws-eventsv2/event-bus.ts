@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventBusProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the event bus. Control characters and Unicode line separators are not allowed.
@@ -62,6 +63,16 @@ export class CcEventBus extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eventsv2_event_bus", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EventsV2::EventBus",l:[
+        {Description:1,EncryptionConfiguration:"@1",Name:1,StorageConfiguration:"@2",Tags:"(@3)"},
+        {KmsKeyIdentifier:1},
+        {RetentionPeriodInDays:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventBus { return cfnRuntime.fromCfn(CcEventBus, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcEventBus extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventBusProps) {
         this._description = config.description;
         this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
         this._name = config.name;
         this._storageConfiguration.internalValue = config.storageConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

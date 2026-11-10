@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBrowserCustomProps extends cdktn.TerraformMetaArguments {
     /**
     * Browser signing configuration.
@@ -86,6 +87,21 @@ export class CcBrowserCustom extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_browser_custom", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::BrowserCustom",l:[
+        {BrowserSigning:"@1",Certificates:"[@2]",Description:1,EnterprisePolicies:"[@4]",ExecutionRoleArn:1,Name:1,NetworkConfiguration:"@6",RecordingConfig:"@8",Tags:"<s>"},
+        {Enabled:"b"},
+        {CertificateLocation:"@3"},
+        {SecretArn:1},
+        {Location:"@5",Type:1},
+        {Bucket:1,Prefix:1},
+        {NetworkMode:1,VpcConfig:"@7"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {Enabled:"b",S3Location:"@5"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBrowserCustom { return cfnRuntime.fromCfn(CcBrowserCustom, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +128,11 @@ export class CcBrowserCustom extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBrowserCustomProps) {
         this._browserSigning.internalValue = config.browserSigning;
         this._certificates.internalValue = config.certificates;
         this._description = config.description;
@@ -122,6 +143,9 @@ export class CcBrowserCustom extends cdktn.TerraformResource {
         this._recordingConfig.internalValue = config.recordingConfig;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

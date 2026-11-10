@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntelligentPromptRouterProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the Prompt Router.
@@ -68,6 +69,16 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrock_intelligent_prompt_router", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Bedrock::IntelligentPromptRouter",l:[
+        {Description:1,FallbackModel:"@1",Models:"[@1]",PromptRouterName:1,RoutingCriteria:"@2",Tags:"[@3]"},
+        {ModelArn:1},
+        {ResponseQualityDifference:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntelligentPromptRouter { return cfnRuntime.fromCfn(CcIntelligentPromptRouter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntelligentPromptRouterProps) {
         this._description = config.description;
         this._fallbackModel.internalValue = config.fallbackModel;
         this._models.internalValue = config.models;
@@ -101,6 +117,9 @@ export class CcIntelligentPromptRouter extends cdktn.TerraformResource {
         this._routingCriteria.internalValue = config.routingCriteria;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

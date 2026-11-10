@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfileResourceAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of an association between the  Profile and resource.
@@ -56,6 +57,13 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53profiles_profile_resource_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53Profiles::ProfileResourceAssociation",l:[
+        {Name:1,ProfileId:1,ResourceArn:1,ResourceProperties:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfileResourceAssociation { return cfnRuntime.fromCfn(CcProfileResourceAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcProfileResourceAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProfileResourceAssociationProps) {
         this._name = config.name;
         this._profileId = config.profileId;
         this._resourceArn = config.resourceArn;
         this._resourceProperties = config.resourceProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

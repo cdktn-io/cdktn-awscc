@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRecordSetProps extends cdktn.TerraformMetaArguments {
     /**
     * Alias resource record sets only: Information about the AWS resource, such as a CloudFront distribution or an Amazon S3 bucket, that you want to route traffic to.
@@ -128,6 +129,16 @@ export class CcRecordSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53_record_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::RecordSet",l:[
+        {AliasTarget:"@1",CidrRoutingConfig:"@2",Comment:1,Failover:1,GeoLocation:"@3",HealthCheckId:1,HostedZoneId:1,HostedZoneName:1,MultiValueAnswer:"b",Name:1,Region:1,ResourceRecords:"[s]",SetIdentifier:1,TTL:1,Type:1,Weight:"n"},
+        {DNSName:1,EvaluateTargetHealth:"b",HostedZoneId:1},
+        {CollectionId:1,LocationName:1},
+        {ContinentCode:1,CountryCode:1,SubdivisionCode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRecordSet { return cfnRuntime.fromCfn(CcRecordSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +165,11 @@ export class CcRecordSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRecordSetProps) {
         this._aliasTarget.internalValue = config.aliasTarget;
         this._cidrRoutingConfig.internalValue = config.cidrRoutingConfig;
         this._comment = config.comment;
@@ -171,6 +187,9 @@ export class CcRecordSet extends cdktn.TerraformResource {
         this._type = config.type;
         this._weight = config.weight;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

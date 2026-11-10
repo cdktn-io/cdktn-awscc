@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliveryProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the delivery destination that is associated with this delivery.
@@ -74,6 +75,14 @@ export class CcDelivery extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_delivery", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::Delivery",l:[
+        {DeliveryDestinationArn:1,DeliverySourceName:1,FieldDelimiter:1,RecordFields:"[s]",S3EnableHiveCompatiblePath:"b",S3SuffixPath:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDelivery { return cfnRuntime.fromCfn(CcDelivery, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcDelivery extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeliveryProps) {
         this._deliveryDestinationArn = config.deliveryDestinationArn;
         this._deliverySourceName = config.deliverySourceName;
         this._fieldDelimiter = config.fieldDelimiter;
@@ -108,6 +122,9 @@ export class CcDelivery extends cdktn.TerraformResource {
         this._s3SuffixPath = config.s3SuffixPath;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

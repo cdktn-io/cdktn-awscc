@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRoutingRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The resulting action based on matching a routing rules condition. Only InvokeApi is supported.
@@ -56,6 +57,19 @@ export class CcRoutingRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apigatewayv2_routing_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApiGatewayV2::RoutingRule",l:[
+        {Actions:"[@1]",Conditions:"[@3]",DomainNameArn:1,Priority:"n"},
+        {InvokeApi:"@2"},
+        {ApiId:1,Stage:1,StripBasePath:"b"},
+        {MatchBasePaths:"@4",MatchHeaders:"@5"},
+        {AnyOf:"[s]"},
+        {AnyOf:"[@6]"},
+        {Header:1,ValueGlob:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRoutingRule { return cfnRuntime.fromCfn(CcRoutingRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +96,19 @@ export class CcRoutingRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRoutingRuleProps) {
         this._actions.internalValue = config.actions;
         this._conditions.internalValue = config.conditions;
         this._domainNameArn = config.domainNameArn;
         this._priority = config.priority;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

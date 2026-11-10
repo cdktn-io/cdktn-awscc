@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBProxyEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier for the DB proxy endpoint. This name must be unique for all DB proxy endpoints owned by your AWS account in the specified AWS Region.
@@ -74,6 +75,14 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_proxy_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBProxyEndpoint",l:[
+        {DBProxyEndpointName:1,DBProxyName:1,EndpointNetworkType:1,Tags:"[@1]",TargetRole:1,VpcSecurityGroupIds:"[s]",VpcSubnetIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBProxyEndpoint { return cfnRuntime.fromCfn(CcDBProxyEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBProxyEndpointProps) {
         this._dbProxyEndpointName = config.dbProxyEndpointName;
         this._dbProxyName = config.dbProxyName;
         this._endpointNetworkType = config.endpointNetworkType;
@@ -108,6 +122,9 @@ export class CcDBProxyEndpoint extends cdktn.TerraformResource {
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
         this._vpcSubnetIds = config.vpcSubnetIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

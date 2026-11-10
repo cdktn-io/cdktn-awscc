@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSamplingRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the sampling rule. Specify a rule by either name or ARN, but not both.
@@ -56,6 +57,18 @@ export class CcSamplingRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_xray_sampling_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::XRay::SamplingRule",l:[
+        {RuleName:1,SamplingRule:"@1",SamplingRuleRecord:"@3",SamplingRuleUpdate:"@4",Tags:"[@5]"},
+        {Attributes:"<s>",FixedRate:"n",HTTPMethod:1,Host:1,Priority:"n",ReservoirSize:"n",ResourceARN:1,RuleARN:1,RuleName:1,SamplingRateBoost:"@2",ServiceName:1,ServiceType:1,URLPath:1,Version:"n"},
+        {CooldownWindowMinutes:"n",MaxRate:"n"},
+        {CreatedAt:1,ModifiedAt:1,SamplingRule:"@1"},
+        {Attributes:"<s>",FixedRate:"n",HTTPMethod:1,Host:1,Priority:"n",ReservoirSize:"n",ResourceARN:1,RuleARN:1,RuleName:1,SamplingRateBoost:"@2",ServiceName:1,ServiceType:1,URLPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSamplingRule { return cfnRuntime.fromCfn(CcSamplingRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,12 +95,20 @@ export class CcSamplingRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSamplingRuleProps = {}) {
         this._ruleName = config.ruleName;
         this._samplingRule.internalValue = config.samplingRule;
         this._samplingRuleRecord.internalValue = config.samplingRuleRecord;
         this._samplingRuleUpdate.internalValue = config.samplingRuleUpdate;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

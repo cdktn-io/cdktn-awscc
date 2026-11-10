@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstrumentationConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Client-side filters that target specific instances. Each object is AND-matched on keys, multiple objects are OR-matched.
@@ -92,6 +93,19 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_applicationsignals_instrumentation_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApplicationSignals::InstrumentationConfig",l:[
+        {AttributeFilters:"[<s>]",CaptureConfiguration:"@1",Description:1,Environment:1,ExpiresAt:1,InstrumentationType:1,Location:"@4",Service:1,SignalType:1,Tags:"[@6]"},
+        {CodeCapture:"@2"},
+        {CaptureArguments:"[s]",CaptureLimits:"@3",CaptureLocals:"[s]",CaptureReturn:"b",CaptureStackTrace:"b"},
+        {MaxCollectionDepth:"n",MaxCollectionWidth:"n",MaxFieldsPerObject:"n",MaxHits:"n",MaxObjectDepth:"n",MaxStackFrames:"n",MaxStackTraceSize:"n",MaxStringLength:"n"},
+        {CodeLocation:"@5"},
+        {ClassName:1,CodeUnit:1,FilePath:1,Language:1,LineNumber:"n",MethodName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstrumentationConfig { return cfnRuntime.fromCfn(CcInstrumentationConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +132,11 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstrumentationConfigProps) {
         this._attributeFilters = config.attributeFilters;
         this._captureConfiguration.internalValue = config.captureConfiguration;
         this._description = config.description;
@@ -129,6 +148,9 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
         this._signalType = config.signalType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

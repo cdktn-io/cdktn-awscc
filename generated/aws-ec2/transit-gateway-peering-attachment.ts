@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayPeeringAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the peer account
@@ -62,6 +63,14 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_peering_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayPeeringAttachment",l:[
+        {PeerAccountId:1,PeerRegion:1,PeerTransitGatewayId:1,Tags:"[@1]",TransitGatewayId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayPeeringAttachment { return cfnRuntime.fromCfn(CcTransitGatewayPeeringAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcTransitGatewayPeeringAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayPeeringAttachmentProps) {
         this._peerAccountId = config.peerAccountId;
         this._peerRegion = config.peerRegion;
         this._peerTransitGatewayId = config.peerTransitGatewayId;
         this._tags.internalValue = config.tags;
         this._transitGatewayId = config.transitGatewayId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

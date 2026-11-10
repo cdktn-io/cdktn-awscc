@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMeteringPolicyEntryProps extends cdktn.TerraformMetaArguments {
     /**
     * The list of IP addresses of the instances receiving traffic from the transit gateway
@@ -104,6 +105,13 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_metering_policy_entry", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMeteringPolicyEntry",l:[
+        {DestinationCidrBlock:1,DestinationPortRange:1,DestinationTransitGatewayAttachmentId:1,DestinationTransitGatewayAttachmentType:1,MeteredAccount:1,PolicyRuleNumber:"n",Protocol:1,SourceCidrBlock:1,SourcePortRange:1,SourceTransitGatewayAttachmentId:1,SourceTransitGatewayAttachmentType:1,TransitGatewayMeteringPolicyId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMeteringPolicyEntry { return cfnRuntime.fromCfn(CcTransitGatewayMeteringPolicyEntry, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +138,11 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMeteringPolicyEntryProps) {
         this._destinationCidrBlock = config.destinationCidrBlock;
         this._destinationPortRange = config.destinationPortRange;
         this._destinationTransitGatewayAttachmentId = config.destinationTransitGatewayAttachmentId;
@@ -143,6 +156,9 @@ export class CcTransitGatewayMeteringPolicyEntry extends cdktn.TerraformResource
         this._sourceTransitGatewayAttachmentType = config.sourceTransitGatewayAttachmentType;
         this._transitGatewayMeteringPolicyId = config.transitGatewayMeteringPolicyId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

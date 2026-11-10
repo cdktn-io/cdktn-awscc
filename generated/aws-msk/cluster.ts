@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster#broker_node_group_info CcCluster#broker_node_group_info}
@@ -90,6 +91,38 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_msk_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MSK::Cluster",l:[
+        {BrokerNodeGroupInfo:"@1",ClientAuthentication:"@11",ClusterName:1,ConfigurationInfo:"@13",CurrentVersion:0,EncryptionInfo:"@14",EnhancedMonitoring:1,KafkaVersion:1,LoggingInfo:"@17",NumberOfBrokerNodes:"n",OpenMonitoring:"@22",Rebalancing:"@25",StorageMode:1,Tags:"<s>",ZookeeperAccess:"@7"},
+        {BrokerAZDistribution:1,ClientSubnets:"[s]",ConnectivityInfo:"@2",InstanceType:1,SecurityGroups:"[s]",StorageInfo:"@8"},
+        {NetworkType:1,PublicAccess:"@3",VpcConnectivity:"@4"},
+        {Type:1},
+        {ClientAuthentication:"@5"},
+        {Sasl:"@6",Tls:"@7"},
+        {Iam:"@7",Scram:"@7"},
+        {Enabled:"b"},
+        {EBSStorageInfo:"@9"},
+        {ProvisionedThroughput:"@10",VolumeSize:"n"},
+        {Enabled:"b",VolumeThroughput:"n"},
+        {Sasl:"@6",Tls:"@12",Unauthenticated:"@7"},
+        {CertificateAuthorityArnList:"[s]",Enabled:"b"},
+        {Arn:1,Revision:"n"},
+        {EncryptionAtRest:"@15",EncryptionInTransit:"@16"},
+        {DataVolumeKMSKeyId:1},
+        {ClientBroker:1,InCluster:"b"},
+        {AuthorizerLogs:"@18",BrokerLogs:"@18"},
+        {CloudWatchLogs:["@19","cloudwatch_logs"],Firehose:"@20",S3:"@21"},
+        {Enabled:"b",LogGroup:1},
+        {DeliveryStream:1,Enabled:"b"},
+        {Bucket:1,Enabled:"b",Prefix:1},
+        {Prometheus:"@23"},
+        {JmxExporter:"@24",NodeExporter:"@24"},
+        {EnabledInBroker:"b"},
+        {Status:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +149,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._brokerNodeGroupInfo.internalValue = config.brokerNodeGroupInfo;
         this._clientAuthentication.internalValue = config.clientAuthentication;
         this._clusterName = config.clusterName;
@@ -131,6 +169,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._zookeeperAccess.internalValue = config.zookeeperAccess;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

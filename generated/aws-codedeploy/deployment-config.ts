@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The destination platform type for the deployment (Lambda, Server, or ECS).
@@ -62,6 +63,18 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_codedeploy_deployment_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CodeDeploy::DeploymentConfig",l:[
+        {ComputePlatform:1,DeploymentConfigName:1,MinimumHealthyHosts:"@1",TrafficRoutingConfig:"@2",ZonalConfig:"@5"},
+        {Type:1,Value:"n"},
+        {TimeBasedCanary:"@3",TimeBasedLinear:"@4",Type:1},
+        {CanaryInterval:"n",CanaryPercentage:"n"},
+        {LinearInterval:"n",LinearPercentage:"n"},
+        {FirstZoneMonitorDurationInSeconds:"n",MinimumHealthyHostsPerZone:"@1",MonitorDurationInSeconds:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeploymentConfig { return cfnRuntime.fromCfn(CcDeploymentConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +101,20 @@ export class CcDeploymentConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentConfigProps = {}) {
         this._computePlatform = config.computePlatform;
         this._deploymentConfigName = config.deploymentConfigName;
         this._minimumHealthyHosts.internalValue = config.minimumHealthyHosts;
         this._trafficRoutingConfig.internalValue = config.trafficRoutingConfig;
         this._zonalConfig.internalValue = config.zonalConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

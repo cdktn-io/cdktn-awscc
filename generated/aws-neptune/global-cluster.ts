@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGlobalClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether deletion protection is enabled.
@@ -74,6 +75,14 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptune_global_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Neptune::GlobalCluster",l:[
+        {DeletionProtection:"b",Engine:1,EngineVersion:1,GlobalClusterIdentifier:1,SourceDBClusterIdentifier:1,StorageEncrypted:"b",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGlobalCluster { return cfnRuntime.fromCfn(CcGlobalCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGlobalClusterProps = {}) {
         this._deletionProtection = config.deletionProtection;
         this._engine = config.engine;
         this._engineVersion = config.engineVersion;
@@ -108,6 +122,9 @@ export class CcGlobalCluster extends cdktn.TerraformResource {
         this._storageEncrypted = config.storageEncrypted;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

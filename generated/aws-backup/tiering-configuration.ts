@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTieringConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/backup_tiering_configuration#backup_vault_name CcTieringConfiguration#backup_vault_name}
@@ -48,6 +49,14 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_backup_tiering_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Backup::TieringConfiguration",l:[
+        {BackupVaultName:1,ResourceSelection:"[@1]",TieringConfigurationName:1,TieringConfigurationTags:"<s>"},
+        {ResourceType:1,Resources:"[s]",TieringDownSettingsInDays:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTieringConfiguration { return cfnRuntime.fromCfn(CcTieringConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +83,19 @@ export class CcTieringConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTieringConfigurationProps) {
         this._backupVaultName = config.backupVaultName;
         this._resourceSelection.internalValue = config.resourceSelection;
         this._tieringConfigurationName = config.tieringConfigurationName;
         this._tieringConfigurationTags = config.tieringConfigurationTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

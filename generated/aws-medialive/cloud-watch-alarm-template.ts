@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudWatchAlarmTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * The comparison operator used to compare the specified statistic and the threshold.
@@ -110,6 +111,13 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_cloudwatch_alarm_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::CloudWatchAlarmTemplate",l:[
+        {ComparisonOperator:1,DatapointsToAlarm:"n",Description:1,EvaluationPeriods:"n",GroupIdentifier:1,MetricName:1,Name:1,Period:"n",Statistic:1,Tags:"<s>",TargetResourceType:1,Threshold:"n",TreatMissingData:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudWatchAlarmTemplate { return cfnRuntime.fromCfn(CcCloudWatchAlarmTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +144,11 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudWatchAlarmTemplateProps) {
         this._comparisonOperator = config.comparisonOperator;
         this._datapointsToAlarm = config.datapointsToAlarm;
         this._description = config.description;
@@ -150,6 +163,9 @@ export class CcCloudWatchAlarmTemplate extends cdktn.TerraformResource {
         this._threshold = config.threshold;
         this._treatMissingData = config.treatMissingData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

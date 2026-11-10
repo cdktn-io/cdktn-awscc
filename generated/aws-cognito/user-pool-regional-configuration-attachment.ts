@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolRegionalConfigurationAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool_regional_configuration_attachment#email_configuration CcUserPoolRegionalConfigurationAttachment#email_configuration}
@@ -58,6 +59,18 @@ export class CcUserPoolRegionalConfigurationAttachment extends cdktn.TerraformRe
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_user_pool_regional_configuration_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::UserPoolRegionalConfigurationAttachment",l:[
+        {EmailConfiguration:"@1",LambdaConfig:"@2",SmsConfiguration:"@4",Status:1,UserPoolId:1,UserPoolTags:"<s>"},
+        {ConfigurationSet:1,EmailSendingAccount:1,From:1,ReplyToEmailAddress:1,SourceArn:1},
+        {CreateAuthChallenge:1,CustomEmailSender:"@3",CustomMessage:1,CustomSMSSender:"@3",DefineAuthChallenge:1,InboundFederation:"@3",KMSKeyID:1,PostAuthentication:1,PostConfirmation:1,PreAuthentication:1,PreSignUp:1,PreTokenGeneration:1,PreTokenGenerationConfig:"@3",UserMigration:1,VerifyAuthChallengeResponse:1},
+        {LambdaArn:1,LambdaVersion:1},
+        {EumsSms:"@5",ExternalId:1,SnsCallerArn:1,SnsRegion:1},
+        {CallerArn:1,ConfigurationSetName:1,ExternalId:1,InEntityId:1,InTemplateId:1,OriginationIdentity:1,Region:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserPoolRegionalConfigurationAttachment { return cfnRuntime.fromCfn(CcUserPoolRegionalConfigurationAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -84,6 +97,11 @@ export class CcUserPoolRegionalConfigurationAttachment extends cdktn.TerraformRe
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserPoolRegionalConfigurationAttachmentProps) {
         this._emailConfiguration.internalValue = config.emailConfiguration;
         this._lambdaConfig.internalValue = config.lambdaConfig;
         this._smsConfiguration.internalValue = config.smsConfiguration;
@@ -91,6 +109,9 @@ export class CcUserPoolRegionalConfigurationAttachment extends cdktn.TerraformRe
         this._userPoolId = config.userPoolId;
         this._userPoolTags = config.userPoolTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

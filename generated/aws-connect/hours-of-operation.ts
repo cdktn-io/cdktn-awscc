@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHoursOfOperationProps extends cdktn.TerraformMetaArguments {
     /**
     * List of child hours of operations.
@@ -86,6 +87,20 @@ export class CcHoursOfOperation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_hours_of_operation", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::HoursOfOperation",l:[
+        {ChildHoursOfOperations:"[@1]",Config:"(@2)",Description:1,HoursOfOperationOverrides:"[@4]",InstanceArn:1,Name:1,ParentHoursOfOperations:"[@1]",Tags:"(@7)",TimeZone:1},
+        {Id:1,Name:1},
+        {Day:1,EndTime:"@3",StartTime:"@3"},
+        {Hours:"n",Minutes:"n"},
+        {EffectiveFrom:1,EffectiveTill:1,HoursOfOperationOverrideId:1,OverrideConfig:"(@2)",OverrideDescription:1,OverrideName:1,OverrideType:1,RecurrenceConfig:"@5"},
+        {RecurrencePattern:"@6"},
+        {ByMonth:"[n]",ByMonthDay:"[n]",ByWeekdayOccurrence:"[n]",Frequency:1,Interval:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHoursOfOperation { return cfnRuntime.fromCfn(CcHoursOfOperation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +127,11 @@ export class CcHoursOfOperation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHoursOfOperationProps) {
         this._childHoursOfOperations.internalValue = config.childHoursOfOperations;
         this._config.internalValue = config.config;
         this._description = config.description;
@@ -122,6 +142,9 @@ export class CcHoursOfOperation extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._timeZone = config.timeZone;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

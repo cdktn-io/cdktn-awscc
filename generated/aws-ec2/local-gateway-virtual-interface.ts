@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayVirtualInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The local address.
@@ -80,6 +81,14 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_virtual_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayVirtualInterface",l:[
+        {LocalAddress:1,LocalGatewayVirtualInterfaceGroupId:1,OutpostLagId:1,PeerAddress:1,PeerBgpAsn:"n",PeerBgpAsnExtended:"n",Tags:"(@1)",Vlan:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayVirtualInterface { return cfnRuntime.fromCfn(CcLocalGatewayVirtualInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayVirtualInterfaceProps) {
         this._localAddress = config.localAddress;
         this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
         this._outpostLagId = config.outpostLagId;
@@ -115,6 +129,9 @@ export class CcLocalGatewayVirtualInterface extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vlan = config.vlan;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

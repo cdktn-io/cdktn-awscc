@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRuleGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_rule_group#capacity CcRuleGroup#capacity}
@@ -60,6 +61,37 @@ export class CcRuleGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkfirewall_rule_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkFirewall::RuleGroup",l:[
+        {Capacity:"n",Description:1,RuleGroup:"@1",RuleGroupName:1,SummaryConfiguration:"@23",Tags:"(@24)",Type:1},
+        {ReferenceSets:"@2",RuleVariables:"@4",RulesSource:"@6",StatefulRuleOptions:"@22"},
+        {IPSetReferences:"<@3>"},
+        {ReferenceArn:1},
+        {IPSets:"<@5>",PortSets:"<@5>"},
+        {Definition:"[s]"},
+        {RulesSourceList:"@7",RulesString:1,StatefulRules:"[@8]",StatelessRulesAndCustomActions:"@11"},
+        {GeneratedRulesType:1,TargetTypes:"[s]",Targets:"[s]"},
+        {Action:1,Header:"@9",RuleOptions:"[@10]"},
+        {Destination:1,DestinationPort:1,Direction:1,Protocol:1,Source:1,SourcePort:1},
+        {Keyword:1,Settings:"[s]"},
+        {CustomActions:"[@12]",StatelessRules:"[@16]"},
+        {ActionDefinition:"@13",ActionName:1},
+        {PublishMetricAction:"@14"},
+        {Dimensions:"[@15]"},
+        {Value:1},
+        {Priority:"n",RuleDefinition:"@17"},
+        {Actions:"[s]",MatchAttributes:"@18"},
+        {DestinationPorts:"[@19]",Destinations:"[@20]",Protocols:"[n]",SourcePorts:"[@19]",Sources:"[@20]",TCPFlags:"[@21]"},
+        {FromPort:"n",ToPort:"n"},
+        {AddressDefinition:1},
+        {Flags:"[s]",Masks:"[s]"},
+        {RuleOrder:1},
+        {RuleOptions:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRuleGroup { return cfnRuntime.fromCfn(CcRuleGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +118,11 @@ export class CcRuleGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRuleGroupProps) {
         this._capacity = config.capacity;
         this._description = config.description;
         this._ruleGroup.internalValue = config.ruleGroup;
@@ -94,6 +131,9 @@ export class CcRuleGroup extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

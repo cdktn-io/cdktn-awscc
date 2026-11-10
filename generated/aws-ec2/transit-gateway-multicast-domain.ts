@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTransitGatewayMulticastDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * The options for the transit gateway multicast domain.
@@ -50,6 +51,15 @@ export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_transit_gateway_multicast_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::TransitGatewayMulticastDomain",l:[
+        {Options:"@1",Tags:"[@2]",TransitGatewayId:1},
+        {AutoAcceptSharedAssociations:1,Igmpv2Support:["s","igmpv_2_support"],StaticSourcesSupport:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTransitGatewayMulticastDomain { return cfnRuntime.fromCfn(CcTransitGatewayMulticastDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcTransitGatewayMulticastDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTransitGatewayMulticastDomainProps) {
         this._options.internalValue = config.options;
         this._tags.internalValue = config.tags;
         this._transitGatewayId = config.transitGatewayId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

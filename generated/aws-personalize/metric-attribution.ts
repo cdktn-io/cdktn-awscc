@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMetricAttributionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the destination dataset group.
@@ -56,6 +57,16 @@ export class CcMetricAttribution extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_personalize_metric_attribution", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Personalize::MetricAttribution",l:[
+        {DatasetGroupArn:1,Metrics:"[@1]",MetricsOutputConfig:"@2",Name:1},
+        {EventType:1,Expression:1,MetricName:1},
+        {RoleArn:1,S3DataDestination:"@3"},
+        {KmsKeyArn:1,Path:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMetricAttribution { return cfnRuntime.fromCfn(CcMetricAttribution, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcMetricAttribution extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMetricAttributionProps) {
         this._datasetGroupArn = config.datasetGroupArn;
         this._metrics.internalValue = config.metrics;
         this._metricsOutputConfig.internalValue = config.metricsOutputConfig;
         this._name = config.name;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

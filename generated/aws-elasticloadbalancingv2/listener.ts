@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcListenerProps extends cdktn.TerraformMetaArguments {
     /**
     * [TLS listener] The name of the Application-Layer Protocol Negotiation (ALPN) policy.
@@ -94,6 +95,26 @@ export class CcListener extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_listener", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::Listener",l:[
+        {AlpnPolicy:"[s]",Certificates:"[@1]",DefaultActions:"[@2]",ListenerAttributes:"(@12)",LoadBalancerArn:1,MutualAuthentication:"@13",Port:"n",Protocol:1,SslPolicy:1,Tags:"[@12]"},
+        {CertificateArn:1},
+        {AuthenticateCognitoConfig:"@3",AuthenticateOidcConfig:"@4",FixedResponseConfig:"@5",ForwardConfig:"@6",JwtValidationConfig:"@9",Order:"n",RedirectConfig:"@11",TargetGroupArn:1,Type:1},
+        {AuthenticationRequestExtraParams:"<s>",OnUnauthenticatedRequest:1,Scope:1,SessionCookieName:1,SessionTimeout:1,UserPoolArn:1,UserPoolClientId:1,UserPoolDomain:1},
+        {AuthenticationRequestExtraParams:"<s>",AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,OnUnauthenticatedRequest:1,Scope:1,SessionCookieName:1,SessionTimeout:1,TokenEndpoint:1,UseExistingClientSecret:"b",UserInfoEndpoint:1},
+        {ContentType:1,MessageBody:1,StatusCode:1},
+        {TargetGroupStickinessConfig:"@7",TargetGroups:"[@8]"},
+        {DurationSeconds:"n",Enabled:"b"},
+        {TargetGroupArn:1,Weight:"n"},
+        {AdditionalClaims:"[@10]",Issuer:1,JwksEndpoint:1},
+        {Format:1,Name:1,Values:"[s]"},
+        {Host:1,Path:1,Port:1,Protocol:1,Query:1,StatusCode:1},
+        {Key:1,Value:1},
+        {AdvertiseTrustStoreCaNames:1,IgnoreClientCertificateExpiry:"b",Mode:1,TrustStoreArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcListener { return cfnRuntime.fromCfn(CcListener, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -120,6 +141,11 @@ export class CcListener extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcListenerProps) {
         this._alpnPolicy = config.alpnPolicy;
         this._certificates.internalValue = config.certificates;
         this._defaultActions.internalValue = config.defaultActions;
@@ -131,6 +157,9 @@ export class CcListener extends cdktn.TerraformResource {
         this._sslPolicy = config.sslPolicy;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAIPromptProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_ai_prompt#api_format CcAIPrompt#api_format}
@@ -68,6 +69,15 @@ export class CcAIPrompt extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_ai_prompt", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AIPrompt",l:[
+        {ApiFormat:1,AssistantId:1,Description:1,ModelId:1,Name:1,Tags:"<s>",TemplateConfiguration:"@1",TemplateType:1,Type:1},
+        {TextFullAIPromptEditTemplateConfiguration:"@2"},
+        {Text:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAIPrompt { return cfnRuntime.fromCfn(CcAIPrompt, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcAIPrompt extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAIPromptProps) {
         this._apiFormat = config.apiFormat;
         this._assistantId = config.assistantId;
         this._description = config.description;
@@ -104,6 +119,9 @@ export class CcAIPrompt extends cdktn.TerraformResource {
         this._templateType = config.templateType;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

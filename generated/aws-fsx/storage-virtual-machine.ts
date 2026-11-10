@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStorageVirtualMachineProps extends cdktn.TerraformMetaArguments {
     /**
     * Describes the Microsoft Active Directory configuration to which the SVM is joined, if applicable.
@@ -68,6 +69,16 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fsx_storage_virtual_machine", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FSx::StorageVirtualMachine",l:[
+        {ActiveDirectoryConfiguration:"@1",FileSystemId:1,Name:1,RootVolumeSecurityStyle:1,SvmAdminPassword:1,Tags:"[@3]"},
+        {NetBiosName:1,SelfManagedActiveDirectoryConfiguration:"@2"},
+        {DnsIps:"[s]",DomainJoinServiceAccountSecret:1,DomainName:1,FileSystemAdministratorsGroup:1,OrganizationalUnitDistinguishedName:1,Password:1,UserName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStorageVirtualMachine { return cfnRuntime.fromCfn(CcStorageVirtualMachine, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStorageVirtualMachineProps) {
         this._activeDirectoryConfiguration.internalValue = config.activeDirectoryConfiguration;
         this._fileSystemId = config.fileSystemId;
         this._name = config.name;
@@ -101,6 +117,9 @@ export class CcStorageVirtualMachine extends cdktn.TerraformResource {
         this._svmAdminPassword = config.svmAdminPassword;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

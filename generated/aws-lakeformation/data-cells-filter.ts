@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataCellsFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of columns to be included in this Data Cells Filter.
@@ -74,6 +75,15 @@ export class CcDataCellsFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lakeformation_data_cells_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LakeFormation::DataCellsFilter",l:[
+        {ColumnNames:"[s]",ColumnWildcard:"@1",DatabaseName:1,Name:1,RowFilter:"@2",TableCatalogId:1,TableName:1},
+        {ExcludedColumnNames:"[s]"},
+        {AllRowsWildcard:"j",FilterExpression:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataCellsFilter { return cfnRuntime.fromCfn(CcDataCellsFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcDataCellsFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataCellsFilterProps) {
         this._columnNames = config.columnNames;
         this._columnWildcard.internalValue = config.columnWildcard;
         this._databaseName = config.databaseName;
@@ -108,6 +123,9 @@ export class CcDataCellsFilter extends cdktn.TerraformResource {
         this._tableCatalogId = config.tableCatalogId;
         this._tableName = config.tableName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

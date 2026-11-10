@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcResourceShareProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies whether principals outside your organization in AWS Organizations can be associated with a resource share. A value of `true` lets you share with individual AWS accounts that are not in your organization. A value of `false` only has meaning if your account is a member of an AWS Organization. The default value is `true`.
@@ -90,6 +91,15 @@ export class CcResourceShare extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ram_resource_share", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RAM::ResourceShare",l:[
+        {AllowExternalPrincipals:"b",Name:1,PermissionArns:"[s]",Principals:"[s]",ResourceArns:"[s]",ResourceShareConfiguration:"@1",Sources:"[s]",Tags:"(@2)"},
+        {ExclusiveAccountAccess:"b",RetainSharingOnAccountLeaveOrganization:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcResourceShare { return cfnRuntime.fromCfn(CcResourceShare, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +126,11 @@ export class CcResourceShare extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcResourceShareProps) {
         this._allowExternalPrincipals = config.allowExternalPrincipals;
         this._name = config.name;
         this._permissionArns = config.permissionArns;
@@ -125,6 +140,9 @@ export class CcResourceShare extends cdktn.TerraformResource {
         this._sources = config.sources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOptionGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the name of the engine that this option group should be associated with.
@@ -88,6 +89,16 @@ export class CcOptionGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_option_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::OptionGroup",l:[
+        {EngineName:1,MajorEngineVersion:1,OptionConfigurations:"[@1]",OptionGroupDescription:1,OptionGroupName:1,Tags:"[@3]"},
+        {DBSecurityGroupMemberships:"(s)",OptionName:1,OptionSettings:"[@2]",OptionVersion:1,Port:"n",VpcSecurityGroupMemberships:"(s)"},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOptionGroup { return cfnRuntime.fromCfn(CcOptionGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -114,6 +125,11 @@ export class CcOptionGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOptionGroupProps) {
         this._engineName = config.engineName;
         this._majorEngineVersion = config.majorEngineVersion;
         this._optionConfigurations.internalValue = config.optionConfigurations;
@@ -121,6 +137,9 @@ export class CcOptionGroup extends cdktn.TerraformResource {
         this._optionGroupName = config.optionGroupName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * An optional set of non-secret key–value pairs that contains additional contextual information about the data.
@@ -68,6 +69,14 @@ export class CcIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::Integration",l:[
+        {AdditionalEncryptionContext:"<s>",IntegrationName:1,KMSKeyId:1,SourceArn:1,Tags:"(@1)",TargetArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntegration { return cfnRuntime.fromCfn(CcIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntegrationProps) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._integrationName = config.integrationName;
         this._kmsKeyId = config.kmsKeyId;
@@ -101,6 +115,9 @@ export class CcIntegration extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetArn = config.targetArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

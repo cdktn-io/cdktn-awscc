@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcManagedLoginBrandingProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_managed_login_branding#assets CcManagedLoginBranding#assets}
@@ -56,6 +57,14 @@ export class CcManagedLoginBranding extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_managed_login_branding", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::ManagedLoginBranding",l:[
+        {Assets:"[@1]",ClientId:1,ReturnMergedResources:"b",Settings:"j",UseCognitoProvidedValues:"b",UserPoolId:1},
+        {Bytes:1,Category:1,ColorMode:1,Extension:1,ResourceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcManagedLoginBranding { return cfnRuntime.fromCfn(CcManagedLoginBranding, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +91,11 @@ export class CcManagedLoginBranding extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcManagedLoginBrandingProps) {
         this._assets.internalValue = config.assets;
         this._clientId = config.clientId;
         this._returnMergedResources = config.returnMergedResources;
@@ -89,6 +103,9 @@ export class CcManagedLoginBranding extends cdktn.TerraformResource {
         this._useCognitoProvidedValues = config.useCognitoProvidedValues;
         this._userPoolId = config.userPoolId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

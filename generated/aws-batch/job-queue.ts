@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_job_queue#compute_environment_order CcJobQueue#compute_environment_order}
@@ -70,6 +71,16 @@ export class CcJobQueue extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_job_queue", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::JobQueue",l:[
+        {ComputeEnvironmentOrder:"[@1]",JobQueueName:1,JobQueueType:1,JobStateTimeLimitActions:"[@2]",Priority:"n",SchedulingPolicyArn:1,ServiceEnvironmentOrder:"[@3]",State:1,Tags:"<s>"},
+        {ComputeEnvironment:1,Order:"n"},
+        {Action:1,MaxTimeSeconds:"n",Reason:1,State:1},
+        {Order:"n",ServiceEnvironment:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJobQueue { return cfnRuntime.fromCfn(CcJobQueue, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +107,11 @@ export class CcJobQueue extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobQueueProps) {
         this._computeEnvironmentOrder.internalValue = config.computeEnvironmentOrder;
         this._jobQueueName = config.jobQueueName;
         this._jobQueueType = config.jobQueueType;
@@ -106,6 +122,9 @@ export class CcJobQueue extends cdktn.TerraformResource {
         this._state = config.state;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

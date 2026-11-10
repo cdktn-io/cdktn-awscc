@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWirelessDeviceImportTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * Destination Name for import task
@@ -50,6 +51,15 @@ export class CcWirelessDeviceImportTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_wireless_device_import_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::WirelessDeviceImportTask",l:[
+        {DestinationName:1,Sidewalk:"@1",Tags:"(@2)"},
+        {DeviceCreationFile:1,DeviceCreationFileList:0,Role:1,SidewalkManufacturingSn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWirelessDeviceImportTask { return cfnRuntime.fromCfn(CcWirelessDeviceImportTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcWirelessDeviceImportTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWirelessDeviceImportTaskProps) {
         this._destinationName = config.destinationName;
         this._sidewalk.internalValue = config.sidewalk;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

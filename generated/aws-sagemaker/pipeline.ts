@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPipelineProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_pipeline#parallelism_configuration CcPipeline#parallelism_configuration}
@@ -68,6 +69,17 @@ export class CcPipeline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_pipeline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Pipeline",l:[
+        {ParallelismConfiguration:"@1",PipelineDefinition:"@2",PipelineDescription:1,PipelineDisplayName:1,PipelineName:1,RoleArn:1,Tags:"[@4]"},
+        {MaxParallelExecutionSteps:"n"},
+        {PipelineDefinitionBody:1,PipelineDefinitionS3Location:"@3"},
+        {Bucket:1,ETag:1,Key:1,Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPipeline { return cfnRuntime.fromCfn(CcPipeline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +106,11 @@ export class CcPipeline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPipelineProps) {
         this._parallelismConfiguration.internalValue = config.parallelismConfiguration;
         this._pipelineDefinition.internalValue = config.pipelineDefinition;
         this._pipelineDescription = config.pipelineDescription;
@@ -102,6 +119,9 @@ export class CcPipeline extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

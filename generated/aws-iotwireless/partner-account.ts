@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPartnerAccountProps extends cdktn.TerraformMetaArguments {
     /**
     * Whether the partner account is linked to the AWS account.
@@ -74,6 +75,16 @@ export class CcPartnerAccount extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotwireless_partner_account", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTWireless::PartnerAccount",l:[
+        {AccountLinked:"b",PartnerAccountId:1,PartnerType:1,Sidewalk:"@1",SidewalkResponse:"@2",SidewalkUpdate:"@1",Tags:"(@3)"},
+        {AppServerPrivateKey:1},
+        {AmazonId:1,Arn:1,Fingerprint:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPartnerAccount { return cfnRuntime.fromCfn(CcPartnerAccount, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +111,11 @@ export class CcPartnerAccount extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPartnerAccountProps = {}) {
         this._accountLinked = config.accountLinked;
         this._partnerAccountId = config.partnerAccountId;
         this._partnerType = config.partnerType;
@@ -108,6 +124,9 @@ export class CcPartnerAccount extends cdktn.TerraformResource {
         this._sidewalkUpdate.internalValue = config.sidewalkUpdate;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

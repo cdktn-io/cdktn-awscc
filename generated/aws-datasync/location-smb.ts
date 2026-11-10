@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationSMBProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Names (ARNs) of agents to use for a Simple Message Block (SMB) location.
@@ -122,6 +123,17 @@ export class CcLocationSMB extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_smb", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationSMB",l:[
+        {AgentArns:"[s]",AuthenticationType:1,CmkSecretConfig:"@1",CustomSecretConfig:"@2",DnsIpAddresses:"[s]",Domain:1,KerberosKeytab:1,KerberosKrb5Conf:["s","kerberos_krb_5_conf"],KerberosPrincipal:1,MountOptions:"@3",Password:1,ServerHostname:1,Subdirectory:1,Tags:"(@4)",User:1},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {Version:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationSMB { return cfnRuntime.fromCfn(CcLocationSMB, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +160,11 @@ export class CcLocationSMB extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationSMBProps) {
         this._agentArns = config.agentArns;
         this._authenticationType = config.authenticationType;
         this._cmkSecretConfig.internalValue = config.cmkSecretConfig;
@@ -164,6 +181,9 @@ export class CcLocationSMB extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._user = config.user;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

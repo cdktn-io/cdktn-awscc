@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStateMachineProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/stepfunctions_state_machine#definition CcStateMachine#definition}
@@ -72,6 +73,19 @@ export class CcStateMachine extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_stepfunctions_state_machine", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::StepFunctions::StateMachine",l:[
+        {Definition:"j",DefinitionS3Location:"@1",DefinitionString:1,DefinitionSubstitutions:"<s>",EncryptionConfiguration:0,LoggingConfiguration:"@2",RoleArn:1,StateMachineName:1,StateMachineType:1,Tags:"[@5]",TracingConfiguration:"@6"},
+        {Bucket:1,Key:1,Version:1},
+        {Destinations:"[@3]",IncludeExecutionData:"b",Level:1},
+        {CloudWatchLogsLogGroup:["@4","cloudwatch_logs_log_group"]},
+        {LogGroupArn:1},
+        {Key:1,Value:1},
+        {Enabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStateMachine { return cfnRuntime.fromCfn(CcStateMachine, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +112,11 @@ export class CcStateMachine extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStateMachineProps) {
         this._definition = config.definition;
         this._definitionS3Location.internalValue = config.definitionS3Location;
         this._definitionString = config.definitionString;
@@ -109,6 +128,9 @@ export class CcStateMachine extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._tracingConfiguration.internalValue = config.tracingConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

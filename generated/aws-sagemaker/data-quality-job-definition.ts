@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataQualityJobDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Container image configuration object for the monitoring job.
@@ -98,6 +99,31 @@ export class CcDataQualityJobDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_data_quality_job_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::DataQualityJobDefinition",l:[
+        {DataQualityAppSpecification:"@1",DataQualityBaselineConfig:"@2",DataQualityJobInput:"@4",DataQualityJobOutputConfig:"@10",EndpointName:1,JobDefinitionName:1,JobResources:"@13",NetworkConfig:"@15",RoleArn:1,StoppingCondition:"@17",Tags:"[@18]"},
+        {ContainerArguments:"[s]",ContainerEntrypoint:"[s]",Environment:"<s>",ImageUri:1,PostAnalyticsProcessorSourceUri:1,RecordPreprocessorSourceUri:1},
+        {BaseliningJobName:1,ConstraintsResource:"@3",StatisticsResource:"@3"},
+        {S3Uri:1},
+        {BatchTransformInput:"@5",EndpointInput:"@9"},
+        {DataCapturedDestinationS3Uri:1,DatasetFormat:"@6",ExcludeFeaturesAttribute:1,LocalPath:1,S3DataDistributionType:1,S3InputMode:1},
+        {Csv:"@7",Json:"@8",Parquet:"b"},
+        {Header:"b"},
+        {Line:"b"},
+        {EndpointName:1,ExcludeFeaturesAttribute:1,LocalPath:1,S3DataDistributionType:1,S3InputMode:1},
+        {KmsKeyId:1,MonitoringOutputs:"[@11]"},
+        {S3Output:"@12"},
+        {LocalPath:1,S3UploadMode:1,S3Uri:1},
+        {ClusterConfig:"@14"},
+        {InstanceCount:"n",InstanceType:1,VolumeKmsKeyId:1,VolumeSizeInGB:"n"},
+        {EnableInterContainerTrafficEncryption:"b",EnableNetworkIsolation:"b",VpcConfig:"@16"},
+        {SecurityGroupIds:"[s]",Subnets:"[s]"},
+        {MaxRuntimeInSeconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataQualityJobDefinition { return cfnRuntime.fromCfn(CcDataQualityJobDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +150,11 @@ export class CcDataQualityJobDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataQualityJobDefinitionProps) {
         this._dataQualityAppSpecification.internalValue = config.dataQualityAppSpecification;
         this._dataQualityBaselineConfig.internalValue = config.dataQualityBaselineConfig;
         this._dataQualityJobInput.internalValue = config.dataQualityJobInput;
@@ -136,6 +167,9 @@ export class CcDataQualityJobDefinition extends cdktn.TerraformResource {
         this._stoppingCondition.internalValue = config.stoppingCondition;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

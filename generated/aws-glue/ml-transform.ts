@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMLTransformProps extends cdktn.TerraformMetaArguments {
     /**
     * A user-defined, long-form description text for the machine learning transform.
@@ -110,6 +111,19 @@ export class CcMLTransform extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_ml_transform", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::MLTransform",l:[
+        {Description:1,GlueVersion:1,InputRecordTables:"@1",MaxCapacity:"n",MaxRetries:"n",Name:1,NumberOfWorkers:"n",Role:1,Tags:"<s>",Timeout:"n",TransformEncryption:"@3",TransformParameters:"@5",WorkerType:1},
+        {GlueTables:"[@2]"},
+        {CatalogId:1,ConnectionName:1,DatabaseName:1,TableName:1},
+        {MLUserDataEncryption:"@4",TaskRunSecurityConfigurationName:1},
+        {KmsKeyId:1,MLUserDataEncryptionMode:1},
+        {FindMatchesParameters:"@6",TransformType:1},
+        {AccuracyCostTradeoff:"n",EnforceProvidedLabels:"b",PrecisionRecallTradeoff:"n",PrimaryKeyColumnName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMLTransform { return cfnRuntime.fromCfn(CcMLTransform, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +150,11 @@ export class CcMLTransform extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMLTransformProps) {
         this._description = config.description;
         this._glueVersion = config.glueVersion;
         this._inputRecordTables.internalValue = config.inputRecordTables;
@@ -150,6 +169,9 @@ export class CcMLTransform extends cdktn.TerraformResource {
         this._transformParameters.internalValue = config.transformParameters;
         this._workerType = config.workerType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

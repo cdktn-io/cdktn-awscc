@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcParameterProps extends cdktn.TerraformMetaArguments {
     /**
     * A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\d+$``
@@ -91,6 +92,13 @@ export class CcParameter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_parameter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::Parameter",l:[
+        {AllowedPattern:1,DataType:1,Description:1,Name:1,Policies:1,Tags:"<s>",Tier:1,Type:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcParameter { return cfnRuntime.fromCfn(CcParameter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -117,6 +125,11 @@ export class CcParameter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcParameterProps) {
         this._allowedPattern = config.allowedPattern;
         this._dataType = config.dataType;
         this._description = config.description;
@@ -127,6 +140,9 @@ export class CcParameter extends cdktn.TerraformResource {
         this._type = config.type;
         this._value = config.value;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

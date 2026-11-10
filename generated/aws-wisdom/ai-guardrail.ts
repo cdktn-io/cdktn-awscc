@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAIGuardrailProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_ai_guardrail#assistant_id CcAIGuardrail#assistant_id}
@@ -92,6 +93,25 @@ export class CcAIGuardrail extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_ai_guardrail", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::AIGuardrail",l:[
+        {AssistantId:1,BlockedInputMessaging:1,BlockedOutputsMessaging:1,ContentPolicyConfig:"@1",ContextualGroundingPolicyConfig:"@3",Description:1,Name:1,SensitiveInformationPolicyConfig:"@5",Tags:"<s>",TopicPolicyConfig:"@8",WordPolicyConfig:"@10"},
+        {FiltersConfig:"[@2]"},
+        {InputStrength:1,OutputStrength:1,Type:1},
+        {FiltersConfig:"[@4]"},
+        {Threshold:"n",Type:1},
+        {PiiEntitiesConfig:"[@6]",RegexesConfig:"[@7]"},
+        {Action:1,Type:1},
+        {Action:1,Description:1,Name:1,Pattern:1},
+        {TopicsConfig:"[@9]"},
+        {Definition:1,Examples:"[s]",Name:1,Type:1},
+        {ManagedWordListsConfig:"[@11]",WordsConfig:"[@12]"},
+        {Type:1},
+        {Text:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAIGuardrail { return cfnRuntime.fromCfn(CcAIGuardrail, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +138,11 @@ export class CcAIGuardrail extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAIGuardrailProps) {
         this._assistantId = config.assistantId;
         this._blockedInputMessaging = config.blockedInputMessaging;
         this._blockedOutputsMessaging = config.blockedOutputsMessaging;
@@ -130,6 +155,9 @@ export class CcAIGuardrail extends cdktn.TerraformResource {
         this._topicPolicyConfig.internalValue = config.topicPolicyConfig;
         this._wordPolicyConfig.internalValue = config.wordPolicyConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

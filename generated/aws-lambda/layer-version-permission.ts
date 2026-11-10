@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLayerVersionPermissionProps extends cdktn.TerraformMetaArguments {
     /**
     * The API action that grants access to the layer.
@@ -56,6 +57,13 @@ export class CcLayerVersionPermission extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_layer_version_permission", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::LayerVersionPermission",l:[
+        {Action:1,LayerVersionArn:1,OrganizationId:1,Principal:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLayerVersionPermission { return cfnRuntime.fromCfn(CcLayerVersionPermission, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcLayerVersionPermission extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLayerVersionPermissionProps) {
         this._action = config.action;
         this._layerVersionArn = config.layerVersionArn;
         this._organizationId = config.organizationId;
         this._principal = config.principal;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

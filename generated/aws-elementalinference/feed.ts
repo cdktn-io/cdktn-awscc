@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFeedProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/elementalinference_feed#access_role_arn CcFeed#access_role_arn}
@@ -48,6 +49,21 @@ export class CcFeed extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elementalinference_feed", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElementalInference::Feed",l:[
+        {AccessRoleArn:1,Name:1,Outputs:"[@1]",Tags:"<s>"},
+        {Description:1,Name:1,OutputConfig:"@2",Status:1},
+        {Clipping:"@3",Cropping:"@5",Subtitling:"@7"},
+        {CallbackMetadata:1,DataSourceConfiguration:"@4"},
+        {FixtureId:1},
+        {TemplateGroups:"[@6]"},
+        {Name:1,TemplateUris:"[s]"},
+        {AspectRatio:"@8",Dictionary:1,Language:1,ProfanityFilter:1},
+        {Height:"n",Width:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFeed { return cfnRuntime.fromCfn(CcFeed, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +90,19 @@ export class CcFeed extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFeedProps) {
         this._accessRoleArn = config.accessRoleArn;
         this._name = config.name;
         this._outputs.internalValue = config.outputs;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

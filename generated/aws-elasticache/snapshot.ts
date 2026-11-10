@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of an existing cluster to create a snapshot from. The snapshot is created from this cluster.
@@ -62,6 +63,14 @@ export class CcSnapshot extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticache_snapshot", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElastiCache::Snapshot",l:[
+        {CacheClusterId:1,KmsKeyId:1,ReplicationGroupId:1,SnapshotName:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSnapshot { return cfnRuntime.fromCfn(CcSnapshot, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcSnapshot extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSnapshotProps) {
         this._cacheClusterId = config.cacheClusterId;
         this._kmsKeyId = config.kmsKeyId;
         this._replicationGroupId = config.replicationGroupId;
         this._snapshotName = config.snapshotName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

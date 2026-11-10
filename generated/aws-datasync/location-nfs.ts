@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationNFSProps extends cdktn.TerraformMetaArguments {
     /**
     * The NFS mount options that DataSync can use to mount your NFS share.
@@ -62,6 +63,16 @@ export class CcLocationNFS extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_nfs", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationNFS",l:[
+        {MountOptions:"@1",OnPremConfig:"@2",ServerHostname:1,Subdirectory:1,Tags:"(@3)"},
+        {Version:1},
+        {AgentArns:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationNFS { return cfnRuntime.fromCfn(CcLocationNFS, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcLocationNFS extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationNFSProps) {
         this._mountOptions.internalValue = config.mountOptions;
         this._onPremConfig.internalValue = config.onPremConfig;
         this._serverHostname = config.serverHostname;
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

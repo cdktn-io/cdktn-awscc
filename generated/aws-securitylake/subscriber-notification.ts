@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubscriberNotificationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/securitylake_subscriber_notification#notification_configuration CcSubscriberNotification#notification_configuration}
@@ -42,6 +43,15 @@ export class CcSubscriberNotification extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securitylake_subscriber_notification", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityLake::SubscriberNotification",l:[
+        {NotificationConfiguration:"@1",SubscriberArn:1},
+        {HttpsNotificationConfiguration:"@2",SqsNotificationConfiguration:"j"},
+        {AuthorizationApiKeyName:1,AuthorizationApiKeyValue:1,Endpoint:1,HttpMethod:1,TargetRoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubscriberNotification { return cfnRuntime.fromCfn(CcSubscriberNotification, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -68,9 +78,17 @@ export class CcSubscriberNotification extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubscriberNotificationProps) {
         this._notificationConfiguration.internalValue = config.notificationConfiguration;
         this._subscriberArn = config.subscriberArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

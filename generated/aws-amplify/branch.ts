@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBranchProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/amplify_branch#app_id CcBranch#app_id}
@@ -96,6 +97,17 @@ export class CcBranch extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_amplify_branch", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Amplify::Branch",l:[
+        {AppId:1,Backend:"@1",BasicAuthConfig:"@2",BranchName:1,BuildSpec:1,ComputeRoleArn:1,Description:1,EnableAutoBuild:"b",EnablePerformanceMode:"b",EnablePullRequestPreview:"b",EnableSkewProtection:"b",EnvironmentVariables:"[@3]",Framework:1,PullRequestEnvironmentName:1,Stage:1,Tags:"[@4]"},
+        {StackArn:1},
+        {EnableBasicAuth:"b",Password:1,Username:1},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBranch { return cfnRuntime.fromCfn(CcBranch, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -122,6 +134,11 @@ export class CcBranch extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBranchProps) {
         this._appId = config.appId;
         this._backend.internalValue = config.backend;
         this._basicAuthConfig.internalValue = config.basicAuthConfig;
@@ -139,6 +156,9 @@ export class CcBranch extends cdktn.TerraformResource {
         this._stage = config.stage;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

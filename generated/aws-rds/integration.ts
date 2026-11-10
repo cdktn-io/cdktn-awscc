@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntegrationProps extends cdktn.TerraformMetaArguments {
     /**
     * An optional set of non-secret key?value pairs that contains additional contextual information about the data. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the *Key Management Service Developer Guide*.
@@ -81,6 +82,14 @@ export class CcIntegration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_integration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::Integration",l:[
+        {AdditionalEncryptionContext:"<s>",DataFilter:1,Description:1,IntegrationName:1,KMSKeyId:1,SourceArn:1,Tags:"(@1)",TargetArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntegration { return cfnRuntime.fromCfn(CcIntegration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -107,6 +116,11 @@ export class CcIntegration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntegrationProps) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._dataFilter = config.dataFilter;
         this._description = config.description;
@@ -116,6 +130,9 @@ export class CcIntegration extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._targetArn = config.targetArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

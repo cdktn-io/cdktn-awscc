@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTriggerProps extends cdktn.TerraformMetaArguments {
     /**
     * The actions initiated by this trigger.
@@ -92,6 +93,18 @@ export class CcTrigger extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_trigger", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::Trigger",l:[
+        {Actions:"[@1]",Description:1,EventBatchingCondition:"@3",Name:1,Predicate:"@4",Schedule:1,StartOnCreation:"b",Tags:"j",Type:1,WorkflowName:1},
+        {Arguments:"j",CrawlerName:1,JobName:1,NotificationProperty:"@2",SecurityConfiguration:1,Timeout:"n"},
+        {NotifyDelayAfter:"n"},
+        {BatchSize:"n",BatchWindow:"n"},
+        {Conditions:"[@5]",Logical:1},
+        {CrawlState:1,CrawlerName:1,JobName:1,LogicalOperator:1,State:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrigger { return cfnRuntime.fromCfn(CcTrigger, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +131,11 @@ export class CcTrigger extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTriggerProps) {
         this._actions.internalValue = config.actions;
         this._description = config.description;
         this._eventBatchingCondition.internalValue = config.eventBatchingCondition;
@@ -129,6 +147,9 @@ export class CcTrigger extends cdktn.TerraformResource {
         this._type = config.type;
         this._workflowName = config.workflowName;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

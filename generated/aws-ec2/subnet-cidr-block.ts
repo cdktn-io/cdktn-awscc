@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSubnetCidrBlockProps extends cdktn.TerraformMetaArguments {
     /**
     * The IPv6 network range for the subnet, in CIDR notation. The subnet size must use a /64 prefix length
@@ -56,6 +57,13 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_subnet_cidr_block", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SubnetCidrBlock",l:[
+        {Ipv6CidrBlock:["s","ipv_6_cidr_block"],Ipv6IpamPoolId:["s","ipv_6_ipam_pool_id"],Ipv6NetmaskLength:["n","ipv_6_netmask_length"],SubnetId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSubnetCidrBlock { return cfnRuntime.fromCfn(CcSubnetCidrBlock, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcSubnetCidrBlock extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSubnetCidrBlockProps) {
         this._ipv6CidrBlock = config.ipv6CidrBlock;
         this._ipv6IpamPoolId = config.ipv6IpamPoolId;
         this._ipv6NetmaskLength = config.ipv6NetmaskLength;
         this._subnetId = config.subnetId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

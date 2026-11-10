@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMicrosoftTeamsChannelConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the configuration
@@ -104,6 +105,14 @@ export class CcMicrosoftTeamsChannelConfiguration extends cdktn.TerraformResourc
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chatbot_microsoft_teams_channel_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chatbot::MicrosoftTeamsChannelConfiguration",l:[
+        {ConfigurationName:1,CustomizationResourceArns:"[s]",GuardrailPolicies:"[s]",IamRoleArn:1,LoggingLevel:1,SnsTopicArns:"[s]",Tags:"[@1]",TeamId:1,TeamsChannelId:1,TeamsChannelName:1,TeamsTenantId:1,UserRoleRequired:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMicrosoftTeamsChannelConfiguration { return cfnRuntime.fromCfn(CcMicrosoftTeamsChannelConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +139,11 @@ export class CcMicrosoftTeamsChannelConfiguration extends cdktn.TerraformResourc
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMicrosoftTeamsChannelConfigurationProps) {
         this._configurationName = config.configurationName;
         this._customizationResourceArns = config.customizationResourceArns;
         this._guardrailPolicies = config.guardrailPolicies;
@@ -143,6 +157,9 @@ export class CcMicrosoftTeamsChannelConfiguration extends cdktn.TerraformResourc
         this._teamsTenantId = config.teamsTenantId;
         this._userRoleRequired = config.userRoleRequired;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

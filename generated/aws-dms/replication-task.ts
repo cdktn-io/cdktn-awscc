@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReplicationTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates when you want a change data capture (CDC) operation to start. Use either CdcStartPosition or CdcStartTime to specify when you want a CDC operation to start. Specifying both values results in an error.
@@ -108,6 +109,14 @@ export class CcReplicationTask extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_replication_task", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::ReplicationTask",l:[
+        {CdcStartPosition:1,CdcStartTime:"n",CdcStopPosition:1,MigrationType:1,ReplicationInstanceArn:1,ReplicationTaskIdentifier:1,ReplicationTaskSettings:1,ResourceIdentifier:1,SourceEndpointArn:1,TableMappings:1,Tags:"(@1)",TargetEndpointArn:1,TaskData:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReplicationTask { return cfnRuntime.fromCfn(CcReplicationTask, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +143,11 @@ export class CcReplicationTask extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReplicationTaskProps) {
         this._cdcStartPosition = config.cdcStartPosition;
         this._cdcStartTime = config.cdcStartTime;
         this._cdcStopPosition = config.cdcStopPosition;
@@ -148,6 +162,9 @@ export class CcReplicationTask extends cdktn.TerraformResource {
         this._targetEndpointArn = config.targetEndpointArn;
         this._taskData = config.taskData;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

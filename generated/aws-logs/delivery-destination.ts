@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeliveryDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * IAM policy that grants permissions to CloudWatch Logs to deliver logs cross-account to a specified destination in this account.
@@ -72,6 +73,15 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_delivery_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::DeliveryDestination",l:[
+        {DeliveryDestinationPolicy:"@1",DeliveryDestinationType:1,DestinationResourceArn:1,Name:1,OutputFormat:1,Tags:"(@2)"},
+        {DeliveryDestinationName:1,DeliveryDestinationPolicy:"j"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeliveryDestination { return cfnRuntime.fromCfn(CcDeliveryDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +108,11 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeliveryDestinationProps) {
         this._deliveryDestinationPolicy.internalValue = config.deliveryDestinationPolicy;
         this._deliveryDestinationType = config.deliveryDestinationType;
         this._destinationResourceArn = config.destinationResourceArn;
@@ -105,6 +120,9 @@ export class CcDeliveryDestination extends cdktn.TerraformResource {
         this._outputFormat = config.outputFormat;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAppMonitorProps extends cdktn.TerraformMetaArguments {
     /**
     * AppMonitor configuration
@@ -90,6 +91,21 @@ export class CcAppMonitor extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rum_app_monitor", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RUM::AppMonitor",l:[
+        {AppMonitorConfiguration:"@1",CustomEvents:"@4",CwLogEnabled:"b",DeobfuscationConfiguration:"@5",Domain:1,DomainList:"[s]",Name:1,Platform:1,ResourcePolicy:"@7",Tags:"(@8)"},
+        {AllowCookies:"b",EnableXRay:"b",ExcludedPages:"[s]",FavoritePages:"[s]",GuestRoleArn:1,IdentityPoolId:1,IncludedPages:"[s]",MetricDestinations:"(@2)",SessionSampleRate:"n",Telemetries:"[s]"},
+        {Destination:1,DestinationArn:1,IamRoleArn:1,MetricDefinitions:"(@3)"},
+        {DimensionKeys:"<s>",EventPattern:1,Name:1,Namespace:1,UnitLabel:1,ValueKey:1},
+        {Status:1},
+        {JavaScriptSourceMaps:"@6"},
+        {S3Uri:1,Status:1},
+        {PolicyDocument:1,PolicyRevisionId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAppMonitor { return cfnRuntime.fromCfn(CcAppMonitor, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -116,6 +132,11 @@ export class CcAppMonitor extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAppMonitorProps) {
         this._appMonitorConfiguration.internalValue = config.appMonitorConfiguration;
         this._customEvents.internalValue = config.customEvents;
         this._cwLogEnabled = config.cwLogEnabled;
@@ -127,6 +148,9 @@ export class CcAppMonitor extends cdktn.TerraformResource {
         this._resourcePolicy.internalValue = config.resourcePolicy;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

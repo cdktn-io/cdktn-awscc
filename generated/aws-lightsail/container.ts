@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContainerProps extends cdktn.TerraformMetaArguments {
     /**
     * Describes a container deployment configuration of an Amazon Lightsail container service.
@@ -80,6 +81,23 @@ export class CcContainer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lightsail_container", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lightsail::Container",l:[
+        {ContainerServiceDeployment:"@1",IsDisabled:"b",Power:1,PrivateRegistryAccess:"@7",PublicDomainNames:"(@9)",Scale:"n",ServiceName:1,Tags:"(@10)"},
+        {Containers:"(@2)",PublicEndpoint:"@5"},
+        {Command:"(s)",ContainerName:1,Environment:"(@3)",Image:1,Ports:"(@4)"},
+        {Value:1,Variable:1},
+        {Port:1,Protocol:1},
+        {ContainerName:1,ContainerPort:"n",HealthCheckConfig:"@6"},
+        {HealthyThreshold:"n",IntervalSeconds:"n",Path:1,SuccessCodes:1,TimeoutSeconds:"n",UnhealthyThreshold:"n"},
+        {EcrImagePullerRole:"@8"},
+        {IsActive:"b",PrincipalArn:0},
+        {CertificateName:1,DomainNames:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContainer { return cfnRuntime.fromCfn(CcContainer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +124,11 @@ export class CcContainer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContainerProps) {
         this._containerServiceDeployment.internalValue = config.containerServiceDeployment;
         this._isDisabled = config.isDisabled;
         this._power = config.power;
@@ -115,6 +138,9 @@ export class CcContainer extends cdktn.TerraformResource {
         this._serviceName = config.serviceName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

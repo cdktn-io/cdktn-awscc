@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHealthCheckProps extends cdktn.TerraformMetaArguments {
     /**
     * A complex type that contains information about the health check.
@@ -44,6 +45,16 @@ export class CcHealthCheck extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_route53_health_check", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Route53::HealthCheck",l:[
+        {HealthCheckConfig:"@1",HealthCheckTags:"(@3)"},
+        {AlarmIdentifier:"@2",ChildHealthChecks:"[s]",EnableSNI:"b",FailureThreshold:"n",FullyQualifiedDomainName:1,HealthThreshold:"n",IPAddress:1,InsufficientDataHealthStatus:1,Inverted:"b",MeasureLatency:"b",Port:"n",Regions:"[s]",RequestInterval:"n",ResourcePath:1,RoutingControlArn:1,SearchString:1,Type:1},
+        {Name:1,Region:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHealthCheck { return cfnRuntime.fromCfn(CcHealthCheck, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +81,17 @@ export class CcHealthCheck extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHealthCheckProps) {
         this._healthCheckConfig.internalValue = config.healthCheckConfig;
         this._healthCheckTags.internalValue = config.healthCheckTags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

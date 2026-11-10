@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOrganizationTelemetryRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The telemetry rule
@@ -50,6 +51,31 @@ export class CcOrganizationTelemetryRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_organization_telemetry_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::OrganizationTelemetryRule",l:[
+        {Rule:"@1",RuleName:1,Tags:"(@18)"},
+        {AllRegions:"b",AllowFieldUpdates:"b",DestinationConfiguration:"@2",Regions:"(s)",ResourceType:1,Scope:1,SelectionCriteria:1,TelemetrySourceTypes:"(s)",TelemetryType:1},
+        {CloudtrailParameters:"@3",DestinationPattern:1,DestinationType:1,ELBLoadBalancerLoggingParameters:"@6",KmsKeyArn:1,LogDeliveryParameters:"@7",MskMonitoringParameters:"@8",RetentionInDays:"n",VPCFlowLogParameters:"@9",WAFLoggingParameters:"@10"},
+        {AdvancedEventSelectors:"(@4)"},
+        {FieldSelectors:"(@5)",Name:1},
+        {EndsWith:"(s)",Equals:["(s)","equals","equalTo"],Field:1,NotEndsWith:"(s)",NotEquals:"(s)",NotStartsWith:"(s)",StartsWith:"(s)"},
+        {FieldDelimiter:1,OutputFormat:1},
+        {LogTypes:"(s)"},
+        {EnhancedMonitoring:1},
+        {LogFormat:1,MaxAggregationInterval:"n",TrafficType:1},
+        {LogType:1,LoggingFilter:"@11",RedactedFields:"(@16)"},
+        {DefaultBehavior:1,Filters:"(@12)"},
+        {Behavior:1,Conditions:"(@13)",Requirement:1},
+        {ActionCondition:"@14",LabelNameCondition:"@15"},
+        {Action:1},
+        {LabelName:1},
+        {Method:1,QueryString:1,SingleHeader:"@17",UriPath:1},
+        {Name:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOrganizationTelemetryRule { return cfnRuntime.fromCfn(CcOrganizationTelemetryRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +102,18 @@ export class CcOrganizationTelemetryRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOrganizationTelemetryRuleProps) {
         this._rule.internalValue = config.rule;
         this._ruleName = config.ruleName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

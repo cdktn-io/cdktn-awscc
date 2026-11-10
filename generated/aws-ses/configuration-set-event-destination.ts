@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationSetEventDestinationProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the configuration set that contains the event destination.
@@ -44,6 +45,19 @@ export class CcConfigurationSetEventDestination extends cdktn.TerraformResource 
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_configuration_set_event_destination", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::ConfigurationSetEventDestination",l:[
+        {ConfigurationSetName:1,EventDestination:"@1"},
+        {CloudWatchDestination:["@2","cloudwatch_destination"],Enabled:"b",EventBridgeDestination:"@4",KinesisFirehoseDestination:"@5",MatchingEventTypes:"[s]",Name:1,SnsDestination:"@6"},
+        {DimensionConfigurations:"[@3]"},
+        {DefaultDimensionValue:1,DimensionName:1,DimensionValueSource:1},
+        {EventBusArn:1},
+        {DeliveryStreamARN:1,IAMRoleARN:1},
+        {TopicARN:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationSetEventDestination { return cfnRuntime.fromCfn(CcConfigurationSetEventDestination, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +84,17 @@ export class CcConfigurationSetEventDestination extends cdktn.TerraformResource 
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationSetEventDestinationProps) {
         this._configurationSetName = config.configurationSetName;
         this._eventDestination.internalValue = config.eventDestination;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

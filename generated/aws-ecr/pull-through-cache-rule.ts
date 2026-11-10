@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPullThroughCacheRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the Secrets Manager secret associated with the pull through cache rule.
@@ -68,6 +69,13 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ecr_pull_through_cache_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ECR::PullThroughCacheRule",l:[
+        {CredentialArn:1,CustomRoleArn:1,EcrRepositoryPrefix:1,UpstreamRegistry:1,UpstreamRegistryUrl:1,UpstreamRepositoryPrefix:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPullThroughCacheRule { return cfnRuntime.fromCfn(CcPullThroughCacheRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +102,11 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPullThroughCacheRuleProps = {}) {
         this._credentialArn = config.credentialArn;
         this._customRoleArn = config.customRoleArn;
         this._ecrRepositoryPrefix = config.ecrRepositoryPrefix;
@@ -101,6 +114,9 @@ export class CcPullThroughCacheRule extends cdktn.TerraformResource {
         this._upstreamRegistryUrl = config.upstreamRegistryUrl;
         this._upstreamRepositoryPrefix = config.upstreamRepositoryPrefix;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

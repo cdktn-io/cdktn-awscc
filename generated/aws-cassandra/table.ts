@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * Represents the read and write settings used for AutoScaling.
@@ -118,6 +119,26 @@ export class CcTable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cassandra_table", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cassandra::Table",l:[
+        {AutoScalingSpecifications:"@1",BillingMode:"@5",CdcSpecification:"@7",ClientSideTimestampsEnabled:"b",ClusteringKeyColumns:"[@9]",DefaultTimeToLive:"n",EncryptionSpecification:"@11",KeyspaceName:1,PartitionKeyColumns:"[@10]",PointInTimeRecoveryEnabled:"b",RegularColumns:"(@10)",ReplicaSpecifications:"[@12]",TableName:1,Tags:"[@8]",WarmThroughput:"@13"},
+        {ReadCapacityAutoScaling:"@2",WriteCapacityAutoScaling:"@2"},
+        {AutoScalingDisabled:"b",MaximumUnits:"n",MinimumUnits:"n",ScalingPolicy:"@3"},
+        {TargetTrackingScalingPolicyConfiguration:"@4"},
+        {DisableScaleIn:"b",ScaleInCooldown:"n",ScaleOutCooldown:"n",TargetValue:"n"},
+        {Mode:1,ProvisionedThroughput:"@6"},
+        {ReadCapacityUnits:"n",WriteCapacityUnits:"n"},
+        {Status:1,Tags:"[@8]",ViewType:1},
+        {Key:1,Value:1},
+        {Column:"@10",OrderBy:1},
+        {ColumnName:1,ColumnType:1},
+        {EncryptionType:1,KmsKeyIdentifier:1},
+        {ReadCapacityAutoScaling:"@2",ReadCapacityUnits:"n",Region:1},
+        {ReadUnitsPerSecond:"n",WriteUnitsPerSecond:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTable { return cfnRuntime.fromCfn(CcTable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -144,6 +165,11 @@ export class CcTable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTableProps) {
         this._autoScalingSpecifications.internalValue = config.autoScalingSpecifications;
         this._billingMode.internalValue = config.billingMode;
         this._cdcSpecification.internalValue = config.cdcSpecification;
@@ -160,6 +186,9 @@ export class CcTable extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._warmThroughput.internalValue = config.warmThroughput;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

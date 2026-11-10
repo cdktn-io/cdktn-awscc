@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDiscoveryProps extends cdktn.TerraformMetaArguments {
 }
 
@@ -32,6 +33,13 @@ export class CcDiscovery extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_applicationsignals_discovery", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApplicationSignals::Discovery",l:[
+        {}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDiscovery { return cfnRuntime.fromCfn(CcDiscovery, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -58,7 +66,15 @@ export class CcDiscovery extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
     }
+
+    /** @internal */
+    public _hydrate(_config: CcDiscoveryProps = {}) {
+    }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

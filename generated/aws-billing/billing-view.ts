@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBillingViewProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/billing_billing_view#data_filter_expression CcBillingView#data_filter_expression}
@@ -56,6 +57,17 @@ export class CcBillingView extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_billing_billing_view", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Billing::BillingView",l:[
+        {DataFilterExpression:"@1",Description:1,Name:1,SourceViews:"(s)",Tags:"(@4)"},
+        {Dimensions:"@2",Tags:"@2",TimeRange:"@3"},
+        {Key:1,Values:"[s]"},
+        {BeginDateInclusive:1,EndDateInclusive:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBillingView { return cfnRuntime.fromCfn(CcBillingView, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,12 +94,20 @@ export class CcBillingView extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBillingViewProps) {
         this._dataFilterExpression.internalValue = config.dataFilterExpression;
         this._description = config.description;
         this._name = config.name;
         this._sourceViews = config.sourceViews;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

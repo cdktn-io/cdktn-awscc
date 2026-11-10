@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The device name (for example, ``/dev/sdh`` or ``xvdh``).
@@ -56,6 +57,13 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_volume_attachment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VolumeAttachment",l:[
+        {Device:1,EbsCardIndex:"n",InstanceId:1,VolumeId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolumeAttachment { return cfnRuntime.fromCfn(CcVolumeAttachment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcVolumeAttachment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeAttachmentProps) {
         this._device = config.device;
         this._ebsCardIndex = config.ebsCardIndex;
         this._instanceId = config.instanceId;
         this._volumeId = config.volumeId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

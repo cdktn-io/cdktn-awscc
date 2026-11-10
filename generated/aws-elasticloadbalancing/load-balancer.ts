@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLoadBalancerProps extends cdktn.TerraformMetaArguments {
     /**
     * Information about where and how access logs are stored for the load balancer.
@@ -128,6 +129,23 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancing_load_balancer", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancing::LoadBalancer",l:[
+        {AccessLoggingPolicy:"@1",AppCookieStickinessPolicy:"[@2]",AvailabilityZones:"[s]",ConnectionDrainingPolicy:"@3",ConnectionSettings:"@4",CrossZone:"b",HealthCheck:"@5",Instances:"[s]",LBCookieStickinessPolicy:"[@6]",Listeners:"[@7]",LoadBalancerName:1,Policies:"[@8]",Scheme:1,SecurityGroups:"[s]",Subnets:"[s]",Tags:"[@10]"},
+        {EmitInterval:"n",Enabled:"b",S3BucketName:1,S3BucketPrefix:1},
+        {CookieName:1,PolicyName:1},
+        {Enabled:"b",Timeout:"n"},
+        {IdleTimeout:"n"},
+        {HealthyThreshold:1,Interval:1,Target:1,Timeout:1,UnhealthyThreshold:1},
+        {CookieExpirationPeriod:1,PolicyName:1},
+        {InstancePort:1,InstanceProtocol:1,LoadBalancerPort:1,PolicyNames:"[s]",Protocol:1,SSLCertificateId:1},
+        {Attributes:"[@9]",InstancePorts:"[s]",LoadBalancerPorts:"[s]",PolicyName:1,PolicyType:1},
+        {Name:1,Value:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLoadBalancer { return cfnRuntime.fromCfn(CcLoadBalancer, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +172,11 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLoadBalancerProps) {
         this._accessLoggingPolicy.internalValue = config.accessLoggingPolicy;
         this._appCookieStickinessPolicy.internalValue = config.appCookieStickinessPolicy;
         this._availabilityZones = config.availabilityZones;
@@ -171,6 +194,9 @@ export class CcLoadBalancer extends cdktn.TerraformResource {
         this._subnets = config.subnets;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the ID of the volume backup to use to create a new volume.
@@ -68,6 +69,25 @@ export class CcVolume extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_fsx_volume", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FSx::Volume",l:[
+        {BackupId:1,Name:1,OntapConfiguration:"@1",OpenZFSConfiguration:"@7",Tags:"[@12]",VolumeType:1},
+        {AggregateConfiguration:"@2",CopyTagsToBackups:1,JunctionPath:1,OntapVolumeType:1,SecurityStyle:1,SizeInBytes:1,SizeInMegabytes:1,SnaplockConfiguration:"@3",SnapshotPolicy:1,StorageEfficiencyEnabled:1,StorageVirtualMachineId:1,TieringPolicy:"@6",VolumeStyle:1},
+        {Aggregates:"[s]",ConstituentsPerAggregate:"n"},
+        {AuditLogVolume:1,AutocommitPeriod:"@4",PrivilegedDelete:1,RetentionPeriod:"@5",SnaplockType:1,VolumeAppendModeEnabled:1},
+        {Type:1,Value:"n"},
+        {DefaultRetention:"@4",MaximumRetention:"@4",MinimumRetention:"@4"},
+        {CoolingPeriod:"n",Name:1},
+        {CopyTagsToSnapshots:"b",DataCompressionType:1,NfsExports:"[@8]",Options:"[s]",OriginSnapshot:"@10",ParentVolumeId:1,ReadOnly:"b",RecordSizeKiB:"n",StorageCapacityQuotaGiB:"n",StorageCapacityReservationGiB:"n",UserAndGroupQuotas:"[@11]"},
+        {ClientConfigurations:"[@9]"},
+        {Clients:1,Options:"[s]"},
+        {CopyStrategy:1,SnapshotARN:1},
+        {Id:"n",StorageCapacityQuotaGiB:"n",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolume { return cfnRuntime.fromCfn(CcVolume, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +114,11 @@ export class CcVolume extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeProps) {
         this._backupId = config.backupId;
         this._name = config.name;
         this._ontapConfiguration.internalValue = config.ontapConfiguration;
@@ -101,6 +126,9 @@ export class CcVolume extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._volumeType = config.volumeType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

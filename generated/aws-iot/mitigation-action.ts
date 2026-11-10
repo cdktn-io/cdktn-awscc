@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMitigationActionProps extends cdktn.TerraformMetaArguments {
     /**
     * A unique identifier for the mitigation action.
@@ -54,6 +55,20 @@ export class CcMitigationAction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_mitigation_action", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::MitigationAction",l:[
+        {ActionName:1,ActionParams:"@1",RoleArn:1,Tags:"(@7)"},
+        {AddThingsToThingGroupParams:"@2",EnableIoTLoggingParams:"@3",PublishFindingToSnsParams:"@4",ReplaceDefaultPolicyVersionParams:"@5",UpdateCACertificateParams:"@6",UpdateDeviceCertificateParams:"@6"},
+        {OverrideDynamicGroups:"b",ThingGroupNames:"(s)"},
+        {LogLevel:1,RoleArnForLogging:1},
+        {TopicArn:1},
+        {TemplateName:1},
+        {Action:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMitigationAction { return cfnRuntime.fromCfn(CcMitigationAction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,11 +95,19 @@ export class CcMitigationAction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMitigationActionProps) {
         this._actionName = config.actionName;
         this._actionParams.internalValue = config.actionParams;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

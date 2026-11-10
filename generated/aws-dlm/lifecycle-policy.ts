@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLifecyclePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is false.
@@ -104,6 +105,33 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dlm_lifecycle_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DLM::LifecyclePolicy",l:[
+        {CopyTags:"b",CreateInterval:"n",CrossRegionCopyTargets:"[@1]",DefaultPolicy:1,Description:1,Exclusions:"@2",ExecutionRoleArn:1,ExtendDeletion:"b",PolicyDetails:"@4",RetainInterval:"n",State:1,Tags:"[@3]"},
+        {TargetRegion:1},
+        {ExcludeBootVolumes:"b",ExcludeTags:"[@3]",ExcludeVolumeTypes:"[s]"},
+        {Key:1,Value:1},
+        {Actions:"[@5]",CopyTags:"b",CreateInterval:"n",CrossRegionCopyTargets:"[@1]",EventSource:"@9",Exclusions:"@2",ExtendDeletion:"b",Parameters:"@11",PolicyLanguage:1,PolicyType:1,ResourceLocations:"[s]",ResourceType:1,ResourceTypes:"[s]",RetainInterval:"n",Schedules:"[@12]",TargetTags:"[@3]"},
+        {CrossRegionCopy:"[@6]",Name:1},
+        {EncryptionConfiguration:"@7",RetainRule:"@8",Target:1},
+        {CmkArn:1,Encrypted:"b"},
+        {Interval:"n",IntervalUnit:1},
+        {Parameters:"@10",Type:1},
+        {DescriptionRegex:1,EventType:1,SnapshotOwner:"[s]"},
+        {ExcludeBootVolume:"b",ExcludeDataVolumeTags:"[@3]",NoReboot:"b"},
+        {ArchiveRule:"@13",CopyTags:"b",CreateRule:"@16",CrossRegionCopyRules:"[@18]",DeprecateRule:"@15",FastRestoreRule:"@19",Name:1,RetainRule:"@15",ShareRules:"[@20]",TagsToAdd:"[@3]",VariableTags:"[@3]"},
+        {RetainRule:"@14"},
+        {RetentionArchiveTier:"@15"},
+        {Count:"n",Interval:"n",IntervalUnit:1},
+        {CronExpression:1,Interval:"n",IntervalUnit:1,Location:1,Scripts:"[@17]",Times:"[s]"},
+        {ExecuteOperationOnScriptFailure:"b",ExecutionHandler:1,ExecutionHandlerService:1,ExecutionTimeout:"n",MaximumRetryCount:"n",Stages:"[s]"},
+        {CmkArn:1,CopyTags:"b",DeprecateRule:"@8",Encrypted:"b",RetainRule:"@8",Target:1,TargetRegion:1},
+        {AvailabilityZoneIds:"[s]",AvailabilityZones:"[s]",Count:"n",Interval:"n",IntervalUnit:1},
+        {TargetAccounts:"[s]",UnshareInterval:"n",UnshareIntervalUnit:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLifecyclePolicy { return cfnRuntime.fromCfn(CcLifecyclePolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +158,11 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLifecyclePolicyProps = {}) {
         this._copyTags = config.copyTags;
         this._createInterval = config.createInterval;
         this._crossRegionCopyTargets.internalValue = config.crossRegionCopyTargets;
@@ -143,6 +176,9 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
         this._state = config.state;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

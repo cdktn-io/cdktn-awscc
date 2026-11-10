@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContentAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the associated resource.
@@ -62,6 +63,16 @@ export class CcContentAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_content_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::ContentAssociation",l:[
+        {Association:"@1",AssociationType:1,ContentId:1,KnowledgeBaseId:1,Tags:"[@3]"},
+        {AmazonConnectGuideAssociation:"@2"},
+        {FlowId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContentAssociation { return cfnRuntime.fromCfn(CcContentAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +99,20 @@ export class CcContentAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContentAssociationProps) {
         this._association.internalValue = config.association;
         this._associationType = config.associationType;
         this._contentId = config.contentId;
         this._knowledgeBaseId = config.knowledgeBaseId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

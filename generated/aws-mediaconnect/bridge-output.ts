@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBridgeOutputProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Number (ARN) of the bridge.
@@ -50,6 +51,14 @@ export class CcBridgeOutput extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconnect_bridge_output", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConnect::BridgeOutput",l:[
+        {BridgeArn:1,Name:1,NetworkOutput:"@1"},
+        {IpAddress:1,NetworkName:1,Port:"n",Protocol:1,Ttl:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBridgeOutput { return cfnRuntime.fromCfn(CcBridgeOutput, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +85,18 @@ export class CcBridgeOutput extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBridgeOutputProps) {
         this._bridgeArn = config.bridgeArn;
         this._name = config.name;
         this._networkOutput.internalValue = config.networkOutput;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

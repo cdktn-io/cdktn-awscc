@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSolutionProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the dataset group that provides the training data.
@@ -80,6 +81,22 @@ export class CcSolution extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_personalize_solution", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Personalize::Solution",l:[
+        {DatasetGroupArn:1,EventType:1,Name:1,PerformAutoML:"b",PerformHPO:"b",RecipeArn:1,SolutionConfig:"@1",Tags:"[@9]"},
+        {AlgorithmHyperParameters:"<s>",AutoMLConfig:"@2",EventValueThreshold:1,FeatureTransformationParameters:"<s>",HpoConfig:"@3"},
+        {MetricName:1,RecipeList:"[s]"},
+        {AlgorithmHyperParameterRanges:"@4",HpoObjective:"@7",HpoResourceConfig:"@8"},
+        {CategoricalHyperParameterRanges:"[@5]",ContinuousHyperParameterRanges:"[@6]",IntegerHyperParameterRanges:"[@6]"},
+        {Name:1,Values:"[s]"},
+        {MaxValue:"n",MinValue:"n",Name:1},
+        {MetricName:1,MetricRegex:1,Type:1},
+        {MaxNumberOfTrainingJobs:1,MaxParallelTrainingJobs:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSolution { return cfnRuntime.fromCfn(CcSolution, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +123,11 @@ export class CcSolution extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSolutionProps) {
         this._datasetGroupArn = config.datasetGroupArn;
         this._eventType = config.eventType;
         this._name = config.name;
@@ -115,6 +137,9 @@ export class CcSolution extends cdktn.TerraformResource {
         this._solutionConfig.internalValue = config.solutionConfig;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

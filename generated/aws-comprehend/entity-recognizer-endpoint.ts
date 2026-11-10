@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEntityRecognizerEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the IAM role that grants Amazon Comprehend read access to trained custom models encrypted with a customer managed key (ModelKmsKeyId).
@@ -68,6 +69,14 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_comprehend_entity_recognizer_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Comprehend::EntityRecognizerEndpoint",l:[
+        {DataAccessRoleArn:1,DesiredInferenceUnits:"n",EndpointName:1,FlywheelArn:1,ModelArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEntityRecognizerEndpoint { return cfnRuntime.fromCfn(CcEntityRecognizerEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEntityRecognizerEndpointProps) {
         this._dataAccessRoleArn = config.dataAccessRoleArn;
         this._desiredInferenceUnits = config.desiredInferenceUnits;
         this._endpointName = config.endpointName;
@@ -101,6 +115,9 @@ export class CcEntityRecognizerEndpoint extends cdktn.TerraformResource {
         this._modelArn = config.modelArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

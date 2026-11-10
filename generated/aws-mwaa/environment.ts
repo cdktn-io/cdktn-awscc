@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Key/value pairs representing Airflow configuration variables.
@@ -208,6 +209,16 @@ export class CcEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mwaa_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MWAA::Environment",l:[
+        {AirflowConfigurationOptions:"j",AirflowVersion:1,DagS3Path:1,EndpointManagement:1,EnvironmentClass:1,ExecutionRoleArn:1,KmsKey:1,LoggingConfiguration:"@1",MaxWebservers:"n",MaxWorkers:"n",MinWebservers:"n",MinWorkers:"n",Name:1,NetworkConfiguration:"@3",PluginsS3ObjectVersion:1,PluginsS3Path:1,RequirementsS3ObjectVersion:1,RequirementsS3Path:1,Schedulers:"n",SourceBucketArn:1,StartupScriptS3ObjectVersion:1,StartupScriptS3Path:1,Tags:"j",WebserverAccessMode:1,WeeklyMaintenanceWindowStart:1,WorkerReplacementStrategy:1},
+        {DagProcessingLogs:"@2",SchedulerLogs:"@2",TaskLogs:"@2",WebserverLogs:"@2",WorkerLogs:"@2"},
+        {CloudWatchLogGroupArn:0,Enabled:"b",LogLevel:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironment { return cfnRuntime.fromCfn(CcEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -234,6 +245,11 @@ export class CcEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProps) {
         this._airflowConfigurationOptions = config.airflowConfigurationOptions;
         this._airflowVersion = config.airflowVersion;
         this._dagS3Path = config.dagS3Path;
@@ -261,6 +277,9 @@ export class CcEnvironment extends cdktn.TerraformResource {
         this._weeklyMaintenanceWindowStart = config.weeklyMaintenanceWindowStart;
         this._workerReplacementStrategy = config.workerReplacementStrategy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

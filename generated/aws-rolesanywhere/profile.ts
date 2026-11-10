@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rolesanywhere_profile#accept_role_session_name CcProfile#accept_role_session_name}
@@ -72,6 +73,16 @@ export class CcProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rolesanywhere_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RolesAnywhere::Profile",l:[
+        {AcceptRoleSessionName:"b",AttributeMappings:"[@1]",DurationSeconds:"n",Enabled:"b",ManagedPolicyArns:"[s]",Name:1,RequireInstanceProperties:"b",RoleArns:"[s]",SessionPolicy:1,Tags:"[@3]"},
+        {CertificateField:1,MappingRules:"[@2]"},
+        {Specifier:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcProfile { return cfnRuntime.fromCfn(CcProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -98,6 +109,11 @@ export class CcProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcProfileProps) {
         this._acceptRoleSessionName = config.acceptRoleSessionName;
         this._attributeMappings.internalValue = config.attributeMappings;
         this._durationSeconds = config.durationSeconds;
@@ -109,6 +125,9 @@ export class CcProfile extends cdktn.TerraformResource {
         this._sessionPolicy = config.sessionPolicy;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

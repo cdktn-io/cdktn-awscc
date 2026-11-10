@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocationFSxONTAPProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration settings for NFS or SMB protocol.
@@ -62,6 +63,20 @@ export class CcLocationFSxONTAP extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_location_fsx_ontap", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::LocationFSxONTAP",l:[
+        {Protocol:"@1",SecurityGroupArns:"[s]",StorageVirtualMachineArn:1,Subdirectory:1,Tags:"(@7)"},
+        {NFS:"@2",SMB:"@4"},
+        {MountOptions:"@3"},
+        {Version:1},
+        {CmkSecretConfig:"@5",CustomSecretConfig:"@6",Domain:1,ManagedSecretConfig:0,MountOptions:"@3",Password:1,User:1},
+        {KmsKeyArn:1,SecretArn:0},
+        {SecretAccessRoleArn:1,SecretArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocationFSxONTAP { return cfnRuntime.fromCfn(CcLocationFSxONTAP, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +103,20 @@ export class CcLocationFSxONTAP extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocationFSxONTAPProps) {
         this._protocol.internalValue = config.protocol;
         this._securityGroupArns = config.securityGroupArns;
         this._storageVirtualMachineArn = config.storageVirtualMachineArn;
         this._subdirectory = config.subdirectory;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

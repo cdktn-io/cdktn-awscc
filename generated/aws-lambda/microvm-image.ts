@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMicrovmImageProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_microvm_image#additional_os_capabilities CcMicrovmImage#additional_os_capabilities}
@@ -106,6 +107,22 @@ export class CcMicrovmImage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_microvm_image", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::MicrovmImage",l:[
+        {AdditionalOsCapabilities:"(s)",BaseImageArn:1,BaseImageVersion:1,BuildRoleArn:1,CodeArtifact:"@1",CpuConfigurations:"(@2)",Description:1,EgressNetworkConnectors:"(s)",EnvironmentVariables:"(@3)",Hooks:"@4",Logging:"@7",Name:1,Resources:"(@9)",Tags:"(@3)"},
+        {Uri:1},
+        {Architecture:1},
+        {Key:1,Value:1},
+        {MicrovmHooks:"@5",MicrovmImageHooks:"@6",Port:"n"},
+        {Resume:1,ResumeTimeoutInSeconds:"n",Run:1,RunTimeoutInSeconds:"n",Suspend:1,SuspendTimeoutInSeconds:"n",Terminate:1,TerminateTimeoutInSeconds:"n"},
+        {Ready:1,ReadyTimeoutInSeconds:"n",Validate:1,ValidateTimeoutInSeconds:"n"},
+        {CloudWatch:["@8","cloudwatch"],Disabled:"b"},
+        {LogGroup:1,LogStream:1},
+        {MinimumMemoryInMiB:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMicrovmImage { return cfnRuntime.fromCfn(CcMicrovmImage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -132,6 +149,11 @@ export class CcMicrovmImage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMicrovmImageProps) {
         this._additionalOsCapabilities = config.additionalOsCapabilities;
         this._baseImageArn = config.baseImageArn;
         this._baseImageVersion = config.baseImageVersion;
@@ -147,6 +169,9 @@ export class CcMicrovmImage extends cdktn.TerraformResource {
         this._resources.internalValue = config.resources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

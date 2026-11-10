@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPreferencesProps extends cdktn.TerraformMetaArguments {
     /**
     * The set of preferences used for recording RDP connections in the requesting AWS account and AWS Region. This includes details such as which S3 bucket recordings are stored in.
@@ -38,6 +39,16 @@ export class CcPreferences extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssmguiconnect_preferences", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSMGuiConnect::Preferences",l:[
+        {ConnectionRecordingPreferences:"@1"},
+        {KMSKeyArn:1,RecordingDestinations:"@2"},
+        {S3Buckets:"[@3]"},
+        {BucketName:1,BucketOwner:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPreferences { return cfnRuntime.fromCfn(CcPreferences, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +75,16 @@ export class CcPreferences extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPreferencesProps = {}) {
         this._connectionRecordingPreferences.internalValue = config.connectionRecordingPreferences;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

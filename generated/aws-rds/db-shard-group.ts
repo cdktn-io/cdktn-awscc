@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBShardGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies whether to create standby standby DB data access shard for the DB shard group. Valid values are the following:
@@ -87,6 +88,14 @@ export class CcDBShardGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_rds_db_shard_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::RDS::DBShardGroup",l:[
+        {ComputeRedundancy:"n",DBClusterIdentifier:1,DBShardGroupIdentifier:1,MaxACU:"n",MinACU:"n",PubliclyAccessible:"b",Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBShardGroup { return cfnRuntime.fromCfn(CcDBShardGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -113,6 +122,11 @@ export class CcDBShardGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBShardGroupProps) {
         this._computeRedundancy = config.computeRedundancy;
         this._dbClusterIdentifier = config.dbClusterIdentifier;
         this._dbShardGroupIdentifier = config.dbShardGroupIdentifier;
@@ -121,6 +135,9 @@ export class CcDBShardGroup extends cdktn.TerraformResource {
         this._publiclyAccessible = config.publiclyAccessible;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

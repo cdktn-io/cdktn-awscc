@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * <p>A set of alternate data source parameters that you want to share for the credentials
@@ -108,6 +109,40 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::DataSource",l:[
+        {AlternateDataSourceParameters:"[@1]",AwsAccountId:1,Credentials:"@20",DataSourceId:1,DataSourceParameters:"@1",ErrorInfo:"@24",FolderArns:"[s]",Name:1,Permissions:"[@25]",SslProperties:"@26",Tags:"[@27]",Type:1,VpcConnectionProperties:"@8"},
+        {AmazonElasticsearchParameters:"@2",AmazonOpenSearchParameters:"@2",AthenaParameters:"@3",AuroraParameters:"@5",AuroraPostgreSqlParameters:"@5",DatabricksParameters:"@6",MariaDbParameters:"@5",MySqlParameters:"@5",OracleParameters:"@9",PostgreSqlParameters:"@5",PrestoParameters:"@10",RdsParameters:"@11",RedshiftParameters:"@12",S3Parameters:"@14",S3TablesParameters:"@16",SnowflakeParameters:"@17",SparkParameters:"@18",SqlServerParameters:"@5",StarburstParameters:"@19",TeradataParameters:"@5",TrinoParameters:"@10"},
+        {Domain:1},
+        {ConsumerAccountRoleArn:1,IdentityCenterConfiguration:"@4",RoleArn:1,WorkGroup:1},
+        {EnableIdentityPropagation:"b"},
+        {Database:1,Host:1,Port:"n"},
+        {AuthenticationType:1,Host:1,OAuthParameters:"@7",Port:"n",SqlEndpointPath:1},
+        {IdentityProviderResourceUri:1,IdentityProviderVpcConnectionProperties:"@8",OAuthScope:1,TokenProviderUrl:1},
+        {VpcConnectionArn:1},
+        {Database:1,Host:1,Port:"n",UseServiceName:"b"},
+        {Catalog:1,Host:1,Port:"n"},
+        {Database:1,InstanceId:1},
+        {ClusterId:1,Database:1,Host:1,IAMParameters:"@13",IdentityCenterConfiguration:"@4",Port:"n"},
+        {AutoCreateDatabaseUser:"b",DatabaseGroups:"[s]",DatabaseUser:1,RoleArn:1},
+        {ManifestFileLocation:"@15",RoleArn:1},
+        {Bucket:1,Key:1},
+        {TableBucketArn:1},
+        {AuthenticationType:1,Database:1,DatabaseAccessControlRole:1,Host:1,OAuthParameters:"@7",Warehouse:1},
+        {Host:1,Port:"n"},
+        {AuthenticationType:1,Catalog:1,DatabaseAccessControlRole:1,Host:1,OAuthParameters:"@7",Port:"n",ProductType:1},
+        {CopySourceArn:1,CredentialPair:"@21",KeyPairCredentials:"@22",OAuthClientCredentials:"@23",SecretArn:1},
+        {AlternateDataSourceParameters:"[@1]",Password:1,Username:1},
+        {KeyPairUsername:1,PrivateKey:1,PrivateKeyPassphrase:1},
+        {ClientId:1,ClientSecret:1,Username:1},
+        {Message:1,Type:1},
+        {Actions:"[s]",Principal:1,Resource:1},
+        {DisableSsl:"b"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +169,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._alternateDataSourceParameters.internalValue = config.alternateDataSourceParameters;
         this._awsAccountId = config.awsAccountId;
         this._credentials.internalValue = config.credentials;
@@ -148,6 +188,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._type = config.type;
         this._vpcConnectionProperties.internalValue = config.vpcConnectionProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

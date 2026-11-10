@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * If set to true, the managed policies for SSM and CW will be attached to the instance roles if they are missing
@@ -104,6 +105,32 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_applicationinsights_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApplicationInsights::Application",l:[
+        {AttachMissingPermission:"b",AutoConfigurationEnabled:"b",CWEMonitorEnabled:"b",ComponentMonitoringSettings:"[@1]",CustomComponents:"[@16]",GroupingType:1,LogPatternSets:"[@17]",OpsCenterEnabled:"b",OpsItemSNSTopicArn:1,ResourceGroupName:1,SNSNotificationArn:1,Tags:"[@19]"},
+        {ComponentARN:1,ComponentConfigurationMode:1,ComponentName:1,CustomComponentConfiguration:"@2",DefaultOverwriteComponentConfiguration:"@2",Tier:1},
+        {ConfigurationDetails:"@3",SubComponentTypeConfigurations:"[@14]"},
+        {AlarmMetrics:"[@4]",Alarms:"[@5]",HAClusterPrometheusExporter:"@6",HANAPrometheusExporter:"@7",JMXPrometheusExporter:"@8",Logs:"[@9]",NetWeaverPrometheusExporter:"@10",Processes:"[@11]",SQLServerPrometheusExporter:"@12",WindowsEvents:"[@13]"},
+        {AlarmMetricName:1},
+        {AlarmName:1,Severity:1},
+        {PrometheusPort:1},
+        {AgreeToInstallHANADBClient:"b",HANAPort:1,HANASID:1,HANASecretName:1,PrometheusPort:1},
+        {HostPort:1,JMXURL:1,PrometheusPort:1},
+        {Encoding:1,LogGroupName:1,LogPath:1,LogType:1,PatternSet:1},
+        {InstanceNumbers:"[s]",PrometheusPort:1,SAPSID:1},
+        {AlarmMetrics:"[@4]",ProcessName:1},
+        {PrometheusPort:1,SQLSecretName:1},
+        {EventLevels:"[s]",EventName:1,LogGroupName:1,PatternSet:1},
+        {SubComponentConfigurationDetails:"@15",SubComponentType:1},
+        {AlarmMetrics:"[@4]",Logs:"[@9]",Processes:"[@11]",WindowsEvents:"[@13]"},
+        {ComponentName:1,ResourceList:"[s]"},
+        {LogPatterns:"[@18]",PatternSetName:1},
+        {Pattern:1,PatternName:1,Rank:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +157,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._attachMissingPermission = config.attachMissingPermission;
         this._autoConfigurationEnabled = config.autoConfigurationEnabled;
         this._componentMonitoringSettings.internalValue = config.componentMonitoringSettings;
@@ -143,6 +175,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._snsNotificationArn = config.snsNotificationArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

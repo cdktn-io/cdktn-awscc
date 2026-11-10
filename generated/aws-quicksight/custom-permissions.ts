@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCustomPermissionsProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_custom_permissions#aws_account_id CcCustomPermissions#aws_account_id}
@@ -48,6 +49,15 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_custom_permissions", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::CustomPermissions",l:[
+        {AwsAccountId:1,Capabilities:"@1",CustomPermissionsName:1,Tags:"[@2]"},
+        {AccessAppsNativeDataStore:1,Action:1,AddOrRunAnomalyDetectionForAnalyses:1,AmazonBedrockARSAction:1,AmazonBedrockFSAction:1,AmazonBedrockKRSAction:1,AmazonSThreeAction:1,Analysis:1,ApproveFlowShareRequests:1,Apps:1,AsanaAction:1,Automate:1,BambooHRAction:1,BoxAgentAction:1,BuildCalculatedFieldWithQ:1,CanvaAgentAction:1,ChatAgent:1,ComprehendAction:1,ComprehendMedicalAction:1,ConfluenceAction:1,CreateAndUpdateAmazonBedrockARSAction:1,CreateAndUpdateAmazonBedrockFSAction:1,CreateAndUpdateAmazonBedrockKRSAction:1,CreateAndUpdateAmazonSThreeAction:1,CreateAndUpdateApps:1,CreateAndUpdateAsanaAction:1,CreateAndUpdateBambooHRAction:1,CreateAndUpdateBoxAgentAction:1,CreateAndUpdateCanvaAgentAction:1,CreateAndUpdateComprehendAction:1,CreateAndUpdateComprehendMedicalAction:1,CreateAndUpdateConfluenceAction:1,CreateAndUpdateDashboardEmailReports:1,CreateAndUpdateDataSources:1,CreateAndUpdateDatasets:1,CreateAndUpdateFactSetAction:1,CreateAndUpdateGenericHTTPAction:1,CreateAndUpdateGithubAction:1,CreateAndUpdateGoogleCalendarAction:1,CreateAndUpdateHubspotAction:1,CreateAndUpdateHuggingFaceAction:1,CreateAndUpdateIntercomAction:1,CreateAndUpdateJiraAction:1,CreateAndUpdateKnowledgeBases:1,CreateAndUpdateLinearAction:1,CreateAndUpdateMCPAction:1,CreateAndUpdateMSExchangeAction:1,CreateAndUpdateMSTeamsAction:1,CreateAndUpdateMondayAction:1,CreateAndUpdateNewRelicAction:1,CreateAndUpdateNotionAction:1,CreateAndUpdateOneDriveAction:1,CreateAndUpdateOpenAPIAction:1,CreateAndUpdatePagerDutyAction:1,CreateAndUpdateSAPBillOfMaterialAction:1,CreateAndUpdateSAPBusinessPartnerAction:1,CreateAndUpdateSAPMaterialStockAction:1,CreateAndUpdateSAPPhysicalInventoryAction:1,CreateAndUpdateSAPProductMasterDataAction:1,CreateAndUpdateSalesforceAction:1,CreateAndUpdateSandPGMIAction:1,CreateAndUpdateSandPGlobalEnergyAction:1,CreateAndUpdateServiceNowAction:1,CreateAndUpdateSharePointAction:1,CreateAndUpdateSlackAction:1,CreateAndUpdateSmartsheetAction:1,CreateAndUpdateTextractAction:1,CreateAndUpdateThemes:1,CreateAndUpdateThresholdAlerts:1,CreateAndUpdateZendeskAction:1,CreateChatAgents:1,CreateDashboardExecutiveSummaryWithQ:1,CreateSPICEDataset:1,CreateSharedFolders:1,CreateSpaces:1,Dashboard:1,EditVisualWithQ:1,ExportToCsv:1,ExportToCsvInScheduledReports:1,ExportToExcel:1,ExportToExcelInScheduledReports:1,ExportToPdf:1,ExportToPdfInScheduledReports:1,Extension:1,FactSetAction:1,Flow:1,GenericHTTPAction:1,GithubAction:1,GoogleCalendarAction:1,HubspotAction:1,HuggingFaceAction:1,IncludeContentInScheduledReportsEmail:1,IntercomAction:1,InvokeAppsAIInference:1,JiraAction:1,KnowledgeBase:1,LinearAction:1,MCPAction:1,MSExchangeAction:1,MSTeamsAction:1,ManageSharedFolders:1,MondayAction:1,NewRelicAction:1,NotionAction:1,OneDriveAction:1,OpenAPIAction:1,PagerDutyAction:1,PerformFlowUiTask:1,PrintReports:1,PublishWithoutApproval:1,RenameSharedFolders:1,Research:1,SAPBillOfMaterialAction:1,SAPBusinessPartnerAction:1,SAPMaterialStockAction:1,SAPPhysicalInventoryAction:1,SAPProductMasterDataAction:1,SalesforceAction:1,SandPGMIAction:1,SandPGlobalEnergyAction:1,ServiceNowAction:1,ShareAmazonBedrockARSAction:1,ShareAmazonBedrockFSAction:1,ShareAmazonBedrockKRSAction:1,ShareAmazonSThreeAction:1,ShareAnalyses:1,ShareApps:1,ShareAsanaAction:1,ShareBambooHRAction:1,ShareBoxAgentAction:1,ShareCanvaAgentAction:1,ShareChatAgents:1,ShareComprehendAction:1,ShareComprehendMedicalAction:1,ShareConfluenceAction:1,ShareDashboards:1,ShareDataSources:1,ShareDatasets:1,ShareFactSetAction:1,ShareGenericHTTPAction:1,ShareGithubAction:1,ShareGoogleCalendarAction:1,ShareHubspotAction:1,ShareHuggingFaceAction:1,ShareIntercomAction:1,ShareJiraAction:1,ShareKnowledgeBases:1,ShareLinearAction:1,ShareMCPAction:1,ShareMSExchangeAction:1,ShareMSTeamsAction:1,ShareMondayAction:1,ShareNewRelicAction:1,ShareNotionAction:1,ShareOneDriveAction:1,ShareOpenAPIAction:1,SharePagerDutyAction:1,SharePointAction:1,ShareSAPBillOfMaterialAction:1,ShareSAPBusinessPartnerAction:1,ShareSAPMaterialStockAction:1,ShareSAPPhysicalInventoryAction:1,ShareSAPProductMasterDataAction:1,ShareSalesforceAction:1,ShareSandPGMIAction:1,ShareSandPGlobalEnergyAction:1,ShareServiceNowAction:1,ShareSharePointAction:1,ShareSlackAction:1,ShareSmartsheetAction:1,ShareSpaces:1,ShareTextractAction:1,ShareZendeskAction:1,SlackAction:1,SmartsheetAction:1,Space:1,SubscribeDashboardEmailReports:1,TextractAction:1,Topic:1,UseAgentWebSearch:1,UseAmazonBedrockARSAction:1,UseAmazonBedrockFSAction:1,UseAmazonBedrockKRSAction:1,UseAmazonSThreeAction:1,UseAsanaAction:1,UseBambooHRAction:1,UseBedrockModels:1,UseBoxAgentAction:1,UseCanvaAgentAction:1,UseComprehendAction:1,UseComprehendMedicalAction:1,UseConfluenceAction:1,UseFactSetAction:1,UseGenericHTTPAction:1,UseGithubAction:1,UseGoogleCalendarAction:1,UseHubspotAction:1,UseHuggingFaceAction:1,UseIntercomAction:1,UseJiraAction:1,UseLinearAction:1,UseMCPAction:1,UseMSExchangeAction:1,UseMSTeamsAction:1,UseMondayAction:1,UseNewRelicAction:1,UseNotionAction:1,UseOneDriveAction:1,UseOpenAPIAction:1,UsePagerDutyAction:1,UseSAPBillOfMaterialAction:1,UseSAPBusinessPartnerAction:1,UseSAPMaterialStockAction:1,UseSAPPhysicalInventoryAction:1,UseSAPProductMasterDataAction:1,UseSalesforceAction:1,UseSandPGMIAction:1,UseSandPGlobalEnergyAction:1,UseServiceNowAction:1,UseSharePointAction:1,UseSlackAction:1,UseSmartsheetAction:1,UseTextractAction:1,UseZendeskAction:1,ViewAccountSPICECapacity:1,ZendeskAction:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCustomPermissions { return cfnRuntime.fromCfn(CcCustomPermissions, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +84,19 @@ export class CcCustomPermissions extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCustomPermissionsProps) {
         this._awsAccountId = config.awsAccountId;
         this._capabilities.internalValue = config.capabilities;
         this._customPermissionsName = config.customPermissionsName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

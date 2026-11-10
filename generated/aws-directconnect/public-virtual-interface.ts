@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPublicVirtualInterfaceProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the role to allocate the public virtual interface. Needs directconnect:AllocatePublicVirtualInterface permissions and tag permissions if applicable.
@@ -80,6 +81,15 @@ export class CcPublicVirtualInterface extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directconnect_public_virtual_interface", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectConnect::PublicVirtualInterface",l:[
+        {AllocatePublicVirtualInterfaceRoleArn:1,BgpPeers:"(@1)",ConnectionId:1,RateLimit:1,RouteFilterPrefixes:"(s)",Tags:"(@2)",VirtualInterfaceName:1,Vlan:"n"},
+        {AddressFamily:1,AmazonAddress:1,Asn:1,AuthKey:1,BgpPeerId:1,CustomerAddress:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPublicVirtualInterface { return cfnRuntime.fromCfn(CcPublicVirtualInterface, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +116,11 @@ export class CcPublicVirtualInterface extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPublicVirtualInterfaceProps) {
         this._allocatePublicVirtualInterfaceRoleArn = config.allocatePublicVirtualInterfaceRoleArn;
         this._bgpPeers.internalValue = config.bgpPeers;
         this._connectionId = config.connectionId;
@@ -115,6 +130,9 @@ export class CcPublicVirtualInterface extends cdktn.TerraformResource {
         this._virtualInterfaceName = config.virtualInterfaceName;
         this._vlan = config.vlan;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

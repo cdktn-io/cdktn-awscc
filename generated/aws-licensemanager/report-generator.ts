@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcReportGeneratorProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the report generator.
@@ -68,6 +69,16 @@ export class CcReportGenerator extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_licensemanager_report_generator", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::LicenseManager::ReportGenerator",l:[
+        {Description:1,ReportContext:"@1",ReportFrequency:"@2",ReportGeneratorName:1,ReportType:"[s]",Tags:"(@3)"},
+        {LicenseAssetGroupArns:"[s]",LicenseConfigurationArns:"[s]",ReportEndDate:1,ReportStartDate:1},
+        {Period:1,Value:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcReportGenerator { return cfnRuntime.fromCfn(CcReportGenerator, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcReportGenerator extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcReportGeneratorProps) {
         this._description = config.description;
         this._reportContext.internalValue = config.reportContext;
         this._reportFrequency.internalValue = config.reportFrequency;
@@ -101,6 +117,9 @@ export class CcReportGenerator extends cdktn.TerraformResource {
         this._reportType = config.reportType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

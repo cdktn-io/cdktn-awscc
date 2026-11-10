@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDocumentClassifierEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The desired number of inference units to be used by the model. Each inference unit represents throughput of 100 characters per second.
@@ -56,6 +57,14 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_comprehend_document_classifier_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Comprehend::DocumentClassifierEndpoint",l:[
+        {DesiredInferenceUnits:"n",EndpointName:1,ModelArn:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDocumentClassifierEndpoint { return cfnRuntime.fromCfn(CcDocumentClassifierEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +91,19 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDocumentClassifierEndpointProps) {
         this._desiredInferenceUnits = config.desiredInferenceUnits;
         this._endpointName = config.endpointName;
         this._modelArn = config.modelArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

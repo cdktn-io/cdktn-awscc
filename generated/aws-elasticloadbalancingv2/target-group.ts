@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTargetGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether health checks are enabled. If the target type is lambda, health checks are disabled by default but can be enabled. If the target type is instance, ip, or alb, health checks are always enabled and cannot be disabled.
@@ -152,6 +153,16 @@ export class CcTargetGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_target_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::TargetGroup",l:[
+        {HealthCheckEnabled:"b",HealthCheckIntervalSeconds:"n",HealthCheckPath:1,HealthCheckPort:1,HealthCheckProtocol:1,HealthCheckTimeoutSeconds:"n",HealthyThresholdCount:"n",IpAddressType:1,Matcher:"@1",Name:1,Port:"n",Protocol:1,ProtocolVersion:1,Tags:"[@2]",TargetControlPort:"n",TargetGroupAttributes:"(@2)",TargetType:1,Targets:"(@3)",UnhealthyThresholdCount:"n",VpcId:1},
+        {GrpcCode:1,HttpCode:1},
+        {Key:1,Value:1},
+        {AvailabilityZone:1,Id:1,Port:"n",QuicServerId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTargetGroup { return cfnRuntime.fromCfn(CcTargetGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -178,6 +189,11 @@ export class CcTargetGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTargetGroupProps = {}) {
         this._healthCheckEnabled = config.healthCheckEnabled;
         this._healthCheckIntervalSeconds = config.healthCheckIntervalSeconds;
         this._healthCheckPath = config.healthCheckPath;
@@ -199,6 +215,9 @@ export class CcTargetGroup extends cdktn.TerraformResource {
         this._unhealthyThresholdCount = config.unhealthyThresholdCount;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

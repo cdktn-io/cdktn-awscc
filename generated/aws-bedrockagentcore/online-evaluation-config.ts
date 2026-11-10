@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOnlineEvaluationConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for clustering analysis of evaluation results.
@@ -98,6 +99,26 @@ export class CcOnlineEvaluationConfig extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_online_evaluation_config", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::OnlineEvaluationConfig",l:[
+        {ClusteringConfig:"@1",DataSourceConfig:"@2",Description:1,EvaluationExecutionRoleArn:1,Evaluators:"[@4]",ExecutionStatus:1,Insights:"[@5]",OnlineEvaluationConfigName:1,OutputConfig:"@6",Rule:"@8",Tags:"[@13]"},
+        {Frequencies:"[s]"},
+        {CloudWatchLogs:["@3","cloudwatch_logs"]},
+        {LogGroupNamePrefixes:"[s]",LogGroupNames:"[s]",ServiceNames:"[s]"},
+        {EvaluatorId:1},
+        {InsightId:1},
+        {CloudWatchConfig:["@7","cloudwatch_config"]},
+        {LogGroupName:1,MetricsNamespace:1,ResultDestination:1},
+        {Filters:"[@9]",SamplingConfig:"@11",SessionConfig:"@12"},
+        {Key:1,Operator:1,Value:"@10"},
+        {BooleanValue:"b",DoubleValue:"n",StringValue:1},
+        {SamplingPercentage:"n"},
+        {SessionTimeoutMinutes:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOnlineEvaluationConfig { return cfnRuntime.fromCfn(CcOnlineEvaluationConfig, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -124,6 +145,11 @@ export class CcOnlineEvaluationConfig extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOnlineEvaluationConfigProps) {
         this._clusteringConfig.internalValue = config.clusteringConfig;
         this._dataSourceConfig.internalValue = config.dataSourceConfig;
         this._description = config.description;
@@ -136,6 +162,9 @@ export class CcOnlineEvaluationConfig extends cdktn.TerraformResource {
         this._rule.internalValue = config.rule;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

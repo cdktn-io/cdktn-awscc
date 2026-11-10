@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcHostedConfigurationVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The application ID.
@@ -74,6 +75,13 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_hosted_configuration_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::HostedConfigurationVersion",l:[
+        {ApplicationId:1,ConfigurationProfileId:1,Content:1,ContentType:1,Description:1,LatestVersionNumber:"n",VersionLabel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcHostedConfigurationVersion { return cfnRuntime.fromCfn(CcHostedConfigurationVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +108,11 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcHostedConfigurationVersionProps) {
         this._applicationId = config.applicationId;
         this._configurationProfileId = config.configurationProfileId;
         this._content = config.content;
@@ -108,6 +121,9 @@ export class CcHostedConfigurationVersion extends cdktn.TerraformResource {
         this._latestVersionNumber = config.latestVersionNumber;
         this._versionLabel = config.versionLabel;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSecurityGroupIngressProps extends cdktn.TerraformMetaArguments {
     /**
     * The IPv4 ranges
@@ -118,6 +119,13 @@ export class CcSecurityGroupIngress extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_security_group_ingress", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::SecurityGroupIngress",l:[
+        {CidrIp:1,CidrIpv6:["s","cidr_ipv_6"],Description:1,FromPort:"n",GroupId:1,GroupName:1,IpProtocol:1,SourcePrefixListId:1,SourceSecurityGroupId:1,SourceSecurityGroupName:1,SourceSecurityGroupOwnerId:1,ToPort:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSecurityGroupIngress { return cfnRuntime.fromCfn(CcSecurityGroupIngress, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -144,6 +152,11 @@ export class CcSecurityGroupIngress extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSecurityGroupIngressProps) {
         this._cidrIp = config.cidrIp;
         this._cidrIpv6 = config.cidrIpv6;
         this._description = config.description;
@@ -157,6 +170,9 @@ export class CcSecurityGroupIngress extends cdktn.TerraformResource {
         this._sourceSecurityGroupOwnerId = config.sourceSecurityGroupOwnerId;
         this._toPort = config.toPort;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

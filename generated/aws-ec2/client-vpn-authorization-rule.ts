@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClientVpnAuthorizationRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the group to grant access to, for example, the Active Directory group or identity provider (IdP) group. Required if `AuthorizeAllGroups` is `false` or not specified.
@@ -62,6 +63,13 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_client_vpn_authorization_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::ClientVpnAuthorizationRule",l:[
+        {AccessGroupId:1,AuthorizeAllGroups:"b",ClientVpnEndpointId:1,Description:1,TargetNetworkCidr:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcClientVpnAuthorizationRule { return cfnRuntime.fromCfn(CcClientVpnAuthorizationRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +96,20 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClientVpnAuthorizationRuleProps) {
         this._accessGroupId = config.accessGroupId;
         this._authorizeAllGroups = config.authorizeAllGroups;
         this._clientVpnEndpointId = config.clientVpnEndpointId;
         this._description = config.description;
         this._targetNetworkCidr = config.targetNetworkCidr;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

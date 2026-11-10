@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPortalProps extends cdktn.TerraformMetaArguments {
     /**
     * Contains the configuration information of an alarm created in an AWS IoT SiteWise Monitor portal. You can use the alarm to monitor an asset property and get notified when the asset property value is outside a specified range.
@@ -92,6 +93,16 @@ export class CcPortal extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotsitewise_portal", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTSiteWise::Portal",l:[
+        {Alarms:"@1",NotificationSenderEmail:1,PortalAuthMode:1,PortalContactEmail:1,PortalDescription:1,PortalName:1,PortalType:1,PortalTypeConfiguration:"<@2>",RoleArn:1,Tags:"[@3]"},
+        {AlarmRoleArn:1,NotificationLambdaArn:1},
+        {PortalTools:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPortal { return cfnRuntime.fromCfn(CcPortal, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +129,11 @@ export class CcPortal extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPortalProps) {
         this._alarms.internalValue = config.alarms;
         this._notificationSenderEmail = config.notificationSenderEmail;
         this._portalAuthMode = config.portalAuthMode;
@@ -129,6 +145,9 @@ export class CcPortal extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

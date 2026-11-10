@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCapacityProviderProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_capacity_provider#capacity_provider_name CcCapacityProvider#capacity_provider_name}
@@ -84,6 +85,22 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_capacity_provider", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::CapacityProvider",l:[
+        {CapacityProviderName:1,CapacityProviderScalingConfig:"@1",InstanceRequirements:"@3",KmsKeyArn:1,PermissionsConfig:"@4",PropagateTags:"@5",Tags:"(@6)",TelemetryConfig:"@7",VpcConfig:"@9"},
+        {MaxVCpuCount:"n",ScalingMode:1,ScalingPolicies:"[@2]"},
+        {PredefinedMetricType:1,TargetValue:"n"},
+        {AllowedInstanceTypes:"[s]",Architectures:"[s]",ExcludedInstanceTypes:"[s]"},
+        {CapacityProviderOperatorRoleArn:1},
+        {ExplicitTags:"(@6)",Mode:1},
+        {Key:1,Value:1},
+        {LoggingConfig:"@8"},
+        {LogGroup:1,SystemLogLevel:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCapacityProvider { return cfnRuntime.fromCfn(CcCapacityProvider, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +127,11 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCapacityProviderProps) {
         this._capacityProviderName = config.capacityProviderName;
         this._capacityProviderScalingConfig.internalValue = config.capacityProviderScalingConfig;
         this._instanceRequirements.internalValue = config.instanceRequirements;
@@ -120,6 +142,9 @@ export class CcCapacityProvider extends cdktn.TerraformResource {
         this._telemetryConfig.internalValue = config.telemetryConfig;
         this._vpcConfig.internalValue = config.vpcConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

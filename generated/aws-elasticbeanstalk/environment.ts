@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the application that is associated with this environment.
@@ -104,6 +105,16 @@ export class CcEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticbeanstalk_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticBeanstalk::Environment",l:[
+        {ApplicationName:1,CNAMEPrefix:1,Description:1,EnvironmentName:1,OperationsRole:1,OptionSettings:"[@1]",PlatformArn:1,SolutionStackName:1,Tags:"[@2]",TemplateName:1,Tier:"@3",VersionLabel:1},
+        {Namespace:1,OptionName:1,ResourceName:1,Value:1},
+        {Key:1,Value:1},
+        {Name:1,Type:1,Version:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironment { return cfnRuntime.fromCfn(CcEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +141,11 @@ export class CcEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentProps) {
         this._applicationName = config.applicationName;
         this._cnamePrefix = config.cnamePrefix;
         this._description = config.description;
@@ -143,6 +159,9 @@ export class CcEnvironment extends cdktn.TerraformResource {
         this._tier.internalValue = config.tier;
         this._versionLabel = config.versionLabel;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

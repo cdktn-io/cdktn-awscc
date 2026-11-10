@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCloudConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the AWS Config connector.
@@ -68,6 +69,18 @@ export class CcCloudConnector extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_cloud_connector", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::CloudConnector",l:[
+        {ConfigConnectorArn:1,Configuration:"@1",Description:1,DisplayName:1,RoleArn:1,Tags:"[@5]"},
+        {AzureConfiguration:"@2"},
+        {ApplicationDisplayName:1,ApplicationId:1,Targets:"@3",TenantDisplayName:1,TenantId:1},
+        {Subscriptions:"[@4]"},
+        {DisplayName:1,Id:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCloudConnector { return cfnRuntime.fromCfn(CcCloudConnector, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcCloudConnector extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCloudConnectorProps) {
         this._configConnectorArn = config.configConnectorArn;
         this._configuration.internalValue = config.configuration;
         this._description = config.description;
@@ -101,6 +119,9 @@ export class CcCloudConnector extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

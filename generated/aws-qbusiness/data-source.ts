@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/qbusiness_data_source#application_id CcDataSource#application_id}
@@ -76,6 +77,25 @@ export class CcDataSource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_data_source", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::DataSource",l:[
+        {ApplicationId:1,Configuration:"j",Description:1,DisplayName:1,DocumentEnrichmentConfiguration:"@1",IndexId:1,MediaExtractionConfiguration:"@7",RoleArn:1,SyncSchedule:1,Tags:"[@11]",VpcConfiguration:"@12"},
+        {InlineConfigurations:"[@2]",PostExtractionHookConfiguration:"@6",PreExtractionHookConfiguration:"@6"},
+        {Condition:"@3",DocumentContentOperator:1,Target:"@5"},
+        {Key:1,Operator:1,Value:"@4"},
+        {DateValue:1,LongValue:"n",StringListValue:"[s]",StringValue:1},
+        {AttributeValueOperator:1,Key:1,Value:"@4"},
+        {InvocationCondition:"@3",LambdaArn:1,RoleArn:1,S3BucketName:1},
+        {AudioExtractionConfiguration:"@8",ImageExtractionConfiguration:"@9",VideoExtractionConfiguration:"@10"},
+        {AudioExtractionStatus:1},
+        {ImageExtractionStatus:1},
+        {VideoExtractionStatus:1},
+        {Key:1,Value:1},
+        {SecurityGroupIds:"[s]",SubnetIds:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataSource { return cfnRuntime.fromCfn(CcDataSource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +122,11 @@ export class CcDataSource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataSourceProps) {
         this._applicationId = config.applicationId;
         this._configuration = config.configuration;
         this._description = config.description;
@@ -114,6 +139,9 @@ export class CcDataSource extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcConfiguration.internalValue = config.vpcConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

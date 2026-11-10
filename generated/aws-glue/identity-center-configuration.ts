@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityCenterConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The IAM identity center instance arn
@@ -50,6 +51,13 @@ export class CcIdentityCenterConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_identity_center_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::IdentityCenterConfiguration",l:[
+        {InstanceArn:1,Scopes:"[s]",UserBackgroundSessionsEnabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityCenterConfiguration { return cfnRuntime.fromCfn(CcIdentityCenterConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcIdentityCenterConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityCenterConfigurationProps) {
         this._instanceArn = config.instanceArn;
         this._scopes = config.scopes;
         this._userBackgroundSessionsEnabled = config.userBackgroundSessionsEnabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

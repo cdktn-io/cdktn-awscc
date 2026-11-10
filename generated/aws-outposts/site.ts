@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSiteProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/outposts_site#description CcSite#description}
@@ -60,6 +61,16 @@ export class CcSite extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_outposts_site", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Outposts::Site",l:[
+        {Description:1,Name:1,Notes:1,OperatingAddress:"@1",RackPhysicalProperties:"@2",ShippingAddress:"@1",Tags:"[@3]"},
+        {AddressLine1:["s","address_line_1"],AddressLine2:["s","address_line_2"],AddressLine3:["s","address_line_3"],City:1,ContactName:1,ContactPhoneNumber:1,CountryCode:1,DistrictOrCounty:1,Municipality:1,PostalCode:1,StateOrRegion:1},
+        {FiberOpticCableType:1,MaximumSupportedWeightLbs:1,OpticalStandard:1,PowerConnector:1,PowerDrawKva:1,PowerFeedDrop:1,PowerPhase:1,UplinkCount:1,UplinkGbps:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSite { return cfnRuntime.fromCfn(CcSite, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +97,11 @@ export class CcSite extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSiteProps) {
         this._description = config.description;
         this._name = config.name;
         this._notes = config.notes;
@@ -94,6 +110,9 @@ export class CcSite extends cdktn.TerraformResource {
         this._shippingAddress.internalValue = config.shippingAddress;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

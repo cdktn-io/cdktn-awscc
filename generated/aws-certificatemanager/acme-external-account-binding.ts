@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAcmeExternalAccountBindingProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the ACME endpoint this binding is associated with.
@@ -56,6 +57,15 @@ export class CcAcmeExternalAccountBinding extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_certificatemanager_acme_external_account_binding", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CertificateManager::AcmeExternalAccountBinding",l:[
+        {AcmeEndpointArn:1,Expiration:"@1",RoleArn:1,Tags:"[@2]"},
+        {Type:1,Value:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAcmeExternalAccountBinding { return cfnRuntime.fromCfn(CcAcmeExternalAccountBinding, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcAcmeExternalAccountBinding extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAcmeExternalAccountBindingProps) {
         this._acmeEndpointArn = config.acmeEndpointArn;
         this._expiration.internalValue = config.expiration;
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

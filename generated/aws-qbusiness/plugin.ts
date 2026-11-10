@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPluginProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/qbusiness_plugin#application_id CcPlugin#application_id}
@@ -64,6 +65,20 @@ export class CcPlugin extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_qbusiness_plugin", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QBusiness::Plugin",l:[
+        {ApplicationId:1,AuthConfiguration:"@1",CustomPluginConfiguration:"@4",DisplayName:1,ServerUrl:1,State:1,Tags:"[@7]",Type:1},
+        {BasicAuthConfiguration:"@2",NoAuthConfiguration:"j",OAuth2ClientCredentialConfiguration:["@3","o_auth_2_client_credential_configuration"]},
+        {RoleArn:1,SecretArn:1},
+        {AuthorizationUrl:1,RoleArn:1,SecretArn:1,TokenUrl:1},
+        {ApiSchema:"@5",ApiSchemaType:1,Description:1},
+        {Payload:1,S3:"@6"},
+        {Bucket:1,Key:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPlugin { return cfnRuntime.fromCfn(CcPlugin, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +105,11 @@ export class CcPlugin extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPluginProps) {
         this._applicationId = config.applicationId;
         this._authConfiguration.internalValue = config.authConfiguration;
         this._customPluginConfiguration.internalValue = config.customPluginConfiguration;
@@ -99,6 +119,9 @@ export class CcPlugin extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

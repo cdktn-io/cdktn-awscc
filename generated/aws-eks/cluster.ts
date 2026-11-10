@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * An object representing the Access Config to use for the cluster.
@@ -168,6 +169,41 @@ export class CcCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::Cluster",l:[
+        {AccessConfig:"@1",ActiveCertificateAuthorityId:0,BootstrapSelfManagedAddons:"b",CertificateAuthority:0,ComputeConfig:"@2",ControlPlaneScalingConfig:"@3",DeletionProtection:"b",EncryptionConfig:"[@4]",Force:"b",KubeApiServerConfig:"@6",KubeControllerManagerConfig:"@8",KubeSchedulerConfig:"@10",KubernetesNetworkConfig:"@14",Logging:"@16",Name:1,OutpostConfig:"@19",RemoteNetworkConfig:"@22",ResourcesVpcConfig:"@24",RoleArn:1,RollbackConfig:"@25",StorageConfig:"@26",Tags:"(@27)",UpgradePolicy:"@28",Version:1,ZonalShiftConfig:"@15"},
+        {AuthenticationMode:1,BootstrapClusterCreatorAdminPermissions:"b"},
+        {Enabled:"b",NodePools:"[s]",NodeRoleArn:1},
+        {Tier:1},
+        {Provider:"@5",Resources:"[s]"},
+        {KeyArn:1},
+        {EventTtl:1,ServiceNodePortRange:"@7"},
+        {MaxPort:"n",MinPort:"n"},
+        {HorizontalPodAutoscalerControllerConfig:"@9",PodGcControllerConfig:0},
+        {HorizontalPodAutoscalerSyncPeriod:1},
+        {NodeResourcesFit:"@11"},
+        {ScoringStrategy:"@12"},
+        {Resources:"[@13]",Type:1},
+        {Name:1,Weight:"n"},
+        {ElasticLoadBalancing:"@15",IpFamily:1,ServiceIpv4Cidr:["s","service_ipv_4_cidr"],ServiceIpv6Cidr:0},
+        {Enabled:"b"},
+        {ClusterLogging:"@17"},
+        {EnabledTypes:"[@18]"},
+        {Type:1},
+        {ControlPlaneInstanceType:1,ControlPlanePlacement:"@20",EtcdInstanceType:1,EtcdPlacement:"@21",OutpostArns:"[s]"},
+        {GroupName:1,SpreadLevel:1},
+        {SpreadLevel:1},
+        {RemoteNodeNetworks:"[@23]",RemotePodNetworks:"[@23]"},
+        {Cidrs:"[s]"},
+        {ControlPlaneEgressMode:1,EndpointPrivateAccess:"b",EndpointPublicAccess:"b",PublicAccessCidrs:"[s]",SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {TimeoutMinutes:"n"},
+        {BlockStorage:"@15"},
+        {Key:1,Value:1},
+        {SupportType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCluster { return cfnRuntime.fromCfn(CcCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -194,6 +230,11 @@ export class CcCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcClusterProps) {
         this._accessConfig.internalValue = config.accessConfig;
         this._bootstrapSelfManagedAddons = config.bootstrapSelfManagedAddons;
         this._computeConfig.internalValue = config.computeConfig;
@@ -218,6 +259,9 @@ export class CcCluster extends cdktn.TerraformResource {
         this._version = config.version;
         this._zonalShiftConfig.internalValue = config.zonalShiftConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

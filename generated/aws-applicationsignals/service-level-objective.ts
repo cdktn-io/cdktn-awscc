@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceLevelObjectiveProps extends cdktn.TerraformMetaArguments {
     /**
     * Each object in this array defines the length of the look-back window used to calculate one burn rate metric for this SLO. The burn rate measures how fast the service is consuming the error budget, relative to the attainment goal of the SLO.
@@ -80,6 +81,35 @@ export class CcServiceLevelObjective extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_applicationsignals_service_level_objective", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ApplicationSignals::ServiceLevelObjective",l:[
+        {BurnRateConfigurations:"(@1)",Description:1,ExclusionWindows:"(@2)",Goal:"@5",Name:1,RequestBasedSli:"@8",Sli:"@20",Tags:"(@22)"},
+        {LookBackWindowMinutes:"n"},
+        {Reason:1,RecurrenceRule:"@3",StartTime:1,Window:"@4"},
+        {Expression:1},
+        {Duration:"n",DurationUnit:1},
+        {AttainmentGoal:"n",Interval:"@6",WarningThreshold:"n"},
+        {CalendarInterval:"@7",RollingInterval:"@4"},
+        {Duration:"n",DurationUnit:1,StartTime:"n"},
+        {ComparisonOperator:1,MetricThreshold:"n",RequestBasedSliMetric:"@9"},
+        {CompositeSliConfig:"@10",DependencyConfig:"@13",KeyAttributes:"<s>",MetricName:1,MetricSource:"@14",MetricType:1,MonitoredRequestCountMetric:"@15",OperationName:1,TotalRequestCountMetric:"[@16]"},
+        {CompositeSliComponents:"[@11]",SelectionConfig:"@12"},
+        {OperationName:1},
+        {Pattern:1,Type:1},
+        {DependencyKeyAttributes:"<s>",DependencyOperationName:1},
+        {MetricSourceAttributes:"<s>",MetricSourceKeyAttributes:"<s>"},
+        {BadCountMetric:"[@16]",GoodCountMetric:"[@16]"},
+        {AccountId:1,Expression:1,Id:1,MetricStat:"@17",ReturnData:"b"},
+        {Metric:"@18",Period:"n",Stat:1,Unit:1},
+        {Dimensions:"[@19]",MetricName:1,Namespace:1},
+        {Name:1,Value:1},
+        {ComparisonOperator:1,MetricThreshold:"n",SliMetric:"@21"},
+        {CompositeSliConfig:"@10",DependencyConfig:"@13",KeyAttributes:"<s>",MetricDataQueries:"[@16]",MetricName:1,MetricSource:"@14",MetricType:1,OperationName:1,PeriodSeconds:"n",Statistic:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcServiceLevelObjective { return cfnRuntime.fromCfn(CcServiceLevelObjective, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +136,11 @@ export class CcServiceLevelObjective extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceLevelObjectiveProps) {
         this._burnRateConfigurations.internalValue = config.burnRateConfigurations;
         this._description = config.description;
         this._exclusionWindows.internalValue = config.exclusionWindows;
@@ -115,6 +150,9 @@ export class CcServiceLevelObjective extends cdktn.TerraformResource {
         this._sli.internalValue = config.sli;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

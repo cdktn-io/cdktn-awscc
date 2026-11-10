@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Autoscaling configuration ARN
@@ -84,6 +85,30 @@ export class CcService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_apprunner_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppRunner::Service",l:[
+        {AutoScalingConfigurationArn:1,EncryptionConfiguration:"@1",HealthCheckConfiguration:"@2",InstanceConfiguration:"@3",NetworkConfiguration:"@4",ObservabilityConfiguration:"@7",ServiceName:1,SourceConfiguration:"@8",Tags:"[@17]"},
+        {KmsKey:1},
+        {HealthyThreshold:"n",Interval:"n",Path:1,Protocol:1,Timeout:"n",UnhealthyThreshold:"n"},
+        {Cpu:1,InstanceRoleArn:1,Memory:1},
+        {EgressConfiguration:"@5",IngressConfiguration:"@6",IpAddressType:1},
+        {EgressType:1,VpcConnectorArn:1},
+        {IsPubliclyAccessible:"b"},
+        {ObservabilityConfigurationArn:1,ObservabilityEnabled:"b"},
+        {AuthenticationConfiguration:"@9",AutoDeploymentsEnabled:"b",CodeRepository:"@10",ImageRepository:"@15"},
+        {AccessRoleArn:1,ConnectionArn:1},
+        {CodeConfiguration:"@11",RepositoryUrl:1,SourceCodeVersion:"@14",SourceDirectory:1},
+        {CodeConfigurationValues:"@12",ConfigurationSource:1},
+        {BuildCommand:1,Port:1,Runtime:1,RuntimeEnvironmentSecrets:"[@13]",RuntimeEnvironmentVariables:"[@13]",StartCommand:1},
+        {Name:1,Value:1},
+        {Type:1,Value:1},
+        {ImageConfiguration:"@16",ImageIdentifier:1,ImageRepositoryType:1},
+        {Port:1,RuntimeEnvironmentSecrets:"[@13]",RuntimeEnvironmentVariables:"[@13]",StartCommand:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +135,11 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps) {
         this._autoScalingConfigurationArn = config.autoScalingConfigurationArn;
         this._encryptionConfiguration.internalValue = config.encryptionConfiguration;
         this._healthCheckConfiguration.internalValue = config.healthCheckConfiguration;
@@ -120,6 +150,9 @@ export class CcService extends cdktn.TerraformResource {
         this._sourceConfiguration.internalValue = config.sourceConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

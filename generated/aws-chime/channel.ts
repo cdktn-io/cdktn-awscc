@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the AppInstance that contains the channel.
@@ -104,6 +105,16 @@ export class CcChannel extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_chime_channel", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Chime::Channel",l:[
+        {AppInstanceArn:1,ChannelId:1,ChimeBearer:1,ElasticChannelConfiguration:"@1",ExpirationSettings:"@2",MemberArns:"[s]",Metadata:1,Mode:1,ModeratorArns:"[s]",Name:1,Privacy:1,Tags:"[@3]"},
+        {MaximumSubChannels:"n",MinimumMembershipPercentage:"n",TargetMembershipsPerSubChannel:"n"},
+        {ExpirationCriterion:1,ExpirationDays:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcChannel { return cfnRuntime.fromCfn(CcChannel, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +141,11 @@ export class CcChannel extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcChannelProps) {
         this._appInstanceArn = config.appInstanceArn;
         this._channelId = config.channelId;
         this._chimeBearer = config.chimeBearer;
@@ -143,6 +159,9 @@ export class CcChannel extends cdktn.TerraformResource {
         this._privacy = config.privacy;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

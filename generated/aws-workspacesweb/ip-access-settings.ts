@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIpAccessSettingsProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/workspacesweb_ip_access_settings#additional_encryption_context CcIpAccessSettings#additional_encryption_context}
@@ -56,6 +57,15 @@ export class CcIpAccessSettings extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspacesweb_ip_access_settings", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpacesWeb::IpAccessSettings",l:[
+        {AdditionalEncryptionContext:"<s>",CustomerManagedKey:1,Description:1,DisplayName:1,IpRules:"[@1]",Tags:"[@2]"},
+        {Description:1,IpRange:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIpAccessSettings { return cfnRuntime.fromCfn(CcIpAccessSettings, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,6 +92,11 @@ export class CcIpAccessSettings extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIpAccessSettingsProps) {
         this._additionalEncryptionContext = config.additionalEncryptionContext;
         this._customerManagedKey = config.customerManagedKey;
         this._description = config.description;
@@ -89,6 +104,9 @@ export class CcIpAccessSettings extends cdktn.TerraformResource {
         this._ipRules.internalValue = config.ipRules;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVariableProps extends cdktn.TerraformMetaArguments {
     /**
     * The source of the data.
@@ -74,6 +75,14 @@ export class CcVariable extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_frauddetector_variable", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::FraudDetector::Variable",l:[
+        {DataSource:1,DataType:1,DefaultValue:1,Description:1,Name:1,Tags:"[@1]",VariableType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVariable { return cfnRuntime.fromCfn(CcVariable, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcVariable extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVariableProps) {
         this._dataSource = config.dataSource;
         this._dataType = config.dataType;
         this._defaultValue = config.defaultValue;
@@ -108,6 +122,9 @@ export class CcVariable extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._variableType = config.variableType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The cpu architecture of an application.
@@ -104,6 +105,23 @@ export class CcApplication extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_emrserverless_application", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EMRServerless::Application",l:[
+        {Architecture:1,AutoStartConfiguration:"@1",AutoStopConfiguration:"@2",IdentityCenterConfiguration:0,ImageConfiguration:"@3",InitialCapacity:"(@4)",InteractiveConfiguration:0,MaximumCapacity:"@7",MonitoringConfiguration:0,Name:1,NetworkConfiguration:"@8",ReleaseLabel:1,RuntimeConfiguration:0,SchedulerConfiguration:0,Tags:"(@9)",Type:1,WorkerTypeSpecifications:"<@10>"},
+        {Enabled:"b"},
+        {Enabled:"b",IdleTimeoutMinutes:"n"},
+        {ImageUri:1},
+        {Key:1,Value:"@5"},
+        {WorkerConfiguration:"@6",WorkerCount:"n"},
+        {Cpu:1,Disk:1,DiskType:0,Memory:1},
+        {Cpu:1,Disk:1,Memory:1},
+        {SecurityGroupIds:"(s)",SubnetIds:"(s)"},
+        {Key:1,Value:1},
+        {ImageConfiguration:"@3"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcApplication { return cfnRuntime.fromCfn(CcApplication, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +148,11 @@ export class CcApplication extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcApplicationProps) {
         this._architecture = config.architecture;
         this._autoStartConfiguration.internalValue = config.autoStartConfiguration;
         this._autoStopConfiguration.internalValue = config.autoStopConfiguration;
@@ -143,6 +166,9 @@ export class CcApplication extends cdktn.TerraformResource {
         this._type = config.type;
         this._workerTypeSpecifications.internalValue = config.workerTypeSpecifications;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

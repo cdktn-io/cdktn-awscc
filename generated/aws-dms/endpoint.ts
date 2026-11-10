@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) for the certificate.
@@ -218,6 +219,31 @@ export class CcEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::Endpoint",l:[
+        {CertificateArn:1,DatabaseName:1,DocDbSettings:"@1",DynamoDbSettings:"@2",ElasticsearchSettings:"@3",EndpointIdentifier:1,EndpointType:1,EngineName:1,ExtraConnectionAttributes:1,GcpMySQLSettings:"@4",IbmDb2Settings:["@5","ibm_db_2_settings"],KafkaSettings:"@6",KinesisSettings:"@7",KmsKeyId:1,MicrosoftSqlServerSettings:"@8",MongoDbSettings:"@9",MySqlSettings:"@10",NeptuneSettings:"@11",OracleSettings:"@12",Password:1,Port:"n",PostgreSqlSettings:"@13",RedisSettings:"@14",RedshiftSettings:"@15",ResourceIdentifier:1,S3Settings:"@16",ServerName:1,SslMode:1,SybaseSettings:"@17",Tags:"[@18]",Username:1},
+        {DocsToInvestigate:"n",ExtractDocId:"b",NestingLevel:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1},
+        {ServiceAccessRoleArn:1},
+        {EndpointUri:1,ErrorRetryDuration:"n",FullLoadErrorPercentage:"n",ServiceAccessRoleArn:1},
+        {AfterConnectScript:1,CleanSourceMetadataOnMismatch:"b",DatabaseName:1,EventsPollInterval:"n",MaxFileSize:"n",ParallelLoadThreads:"n",Password:1,Port:"n",SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,ServerName:1,ServerTimezone:1,Username:1},
+        {CurrentLsn:1,KeepCsvFiles:"b",LoadTimeout:"n",MaxFileSize:"n",MaxKBytesPerRead:"n",SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,SetDataCaptureChanges:"b",WriteBufferSize:"n"},
+        {Broker:1,IncludeControlDetails:"b",IncludeNullAndEmpty:"b",IncludePartitionValue:"b",IncludeTableAlterOperations:"b",IncludeTransactionDetails:"b",MessageFormat:1,MessageMaxBytes:"n",NoHexPrefix:"b",PartitionIncludeSchemaTable:"b",SaslPassword:1,SaslUserName:1,SecurityProtocol:1,SslCaCertificateArn:1,SslClientCertificateArn:1,SslClientKeyArn:1,SslClientKeyPassword:1,Topic:1},
+        {IncludeControlDetails:"b",IncludeNullAndEmpty:"b",IncludePartitionValue:"b",IncludeTableAlterOperations:"b",IncludeTransactionDetails:"b",MessageFormat:1,NoHexPrefix:"b",PartitionIncludeSchemaTable:"b",ServiceAccessRoleArn:1,StreamArn:1},
+        {BcpPacketSize:"n",ControlTablesFileGroup:1,DatabaseName:1,ForceLobLookup:"b",Password:1,Port:"n",QuerySingleAlwaysOnNode:"b",ReadBackupOnly:"b",SafeguardPolicy:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,ServerName:1,TlogAccessMode:1,TrimSpaceInChar:"b",UseBcpFullLoad:"b",UseThirdPartyBackupDevice:"b",Username:1},
+        {AuthMechanism:1,AuthSource:1,AuthType:1,DatabaseName:1,DocsToInvestigate:1,ExtractDocId:1,NestingLevel:1,Password:1,Port:"n",SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,ServerName:1,Username:1},
+        {AfterConnectScript:1,CleanSourceMetadataOnMismatch:"b",EventsPollInterval:"n",MaxFileSize:"n",ParallelLoadThreads:"n",SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,ServerTimezone:1,TargetDbType:1},
+        {ErrorRetryDuration:"n",IamAuthEnabled:"b",MaxFileSize:"n",MaxRetryCount:"n",S3BucketFolder:1,S3BucketName:1,ServiceAccessRoleArn:1},
+        {AccessAlternateDirectly:"b",AddSupplementalLogging:"b",AdditionalArchivedLogDestId:"n",AllowSelectNestedTables:"b",ArchivedLogDestId:"n",ArchivedLogsOnly:"b",AsmPassword:1,AsmServer:1,AsmUser:1,CharLengthSemantics:1,DirectPathNoLog:"b",DirectPathParallelLoad:"b",EnableHomogenousTablespace:"b",ExtraArchivedLogDestIds:"[n]",FailTasksOnLobTruncation:"b",NumberDatatypeScale:"n",OraclePathPrefix:1,ParallelAsmReadThreads:"n",ReadAheadBlocks:"n",ReadTableSpaceName:"b",ReplacePathPrefix:"b",RetryInterval:"n",SecretsManagerAccessRoleArn:1,SecretsManagerOracleAsmAccessRoleArn:1,SecretsManagerOracleAsmSecretId:1,SecretsManagerSecretId:1,SecurityDbEncryption:1,SecurityDbEncryptionName:1,SpatialDataOptionToGeoJsonFunctionName:1,StandbyDelayTime:"n",UseAlternateFolderForOnline:"b",UseBFile:"b",UseDirectPathFullLoad:"b",UseLogminerReader:"b",UsePathPrefix:1},
+        {AfterConnectScript:1,BabelfishDatabaseName:1,CaptureDdls:"b",DatabaseMode:1,DdlArtifactsSchema:1,ExecuteTimeout:"n",FailTasksOnLobTruncation:"b",HeartbeatEnable:"b",HeartbeatFrequency:"n",HeartbeatSchema:1,MapBooleanAsBoolean:"b",MaxFileSize:"n",PluginName:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,SlotName:1},
+        {AuthPassword:1,AuthType:1,AuthUserName:1,Port:"n",ServerName:1,SslCaCertificateArn:1,SslSecurityProtocol:1},
+        {AcceptAnyDate:"b",AfterConnectScript:1,BucketFolder:1,BucketName:1,CaseSensitiveNames:"b",CompUpdate:"b",ConnectionTimeout:"n",DateFormat:1,EmptyAsNull:"b",EncryptionMode:1,ExplicitIds:"b",FileTransferUploadStreams:"n",LoadTimeout:"n",MapBooleanAsBoolean:"b",MaxFileSize:"n",RemoveQuotes:"b",ReplaceChars:1,ReplaceInvalidChars:1,SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1,ServerSideEncryptionKmsKeyId:1,ServiceAccessRoleArn:1,TimeFormat:1,TrimBlanks:"b",TruncateColumns:"b",WriteBufferSize:"n"},
+        {AddColumnName:"b",AddTrailingPaddingCharacter:"b",BucketFolder:1,BucketName:1,CannedAclForObjects:1,CdcInsertsAndUpdates:"b",CdcInsertsOnly:"b",CdcMaxBatchInterval:"n",CdcMinFileSize:"n",CdcPath:1,CompressionType:1,CsvDelimiter:1,CsvNoSupValue:1,CsvNullValue:1,CsvRowDelimiter:1,DataFormat:1,DataPageSize:"n",DatePartitionDelimiter:1,DatePartitionEnabled:"b",DatePartitionSequence:1,DatePartitionTimezone:1,DictPageSizeLimit:"n",EnableStatistics:"b",EncodingType:1,EncryptionMode:1,ExpectedBucketOwner:1,ExternalTableDefinition:1,GlueCatalogGeneration:"b",IgnoreHeaderRows:"n",IncludeOpForFullLoad:"b",MaxFileSize:"n",ParquetTimestampInMillisecond:"b",ParquetVersion:1,PreserveTransactions:"b",Rfc4180:["b","rfc_4180"],RowGroupLength:"n",ServerSideEncryptionKmsKeyId:1,ServiceAccessRoleArn:1,TimestampColumnName:1,UseCsvNoSupValue:"b",UseTaskStartTimeForFullLoadTimestamp:"b"},
+        {SecretsManagerAccessRoleArn:1,SecretsManagerSecretId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEndpoint { return cfnRuntime.fromCfn(CcEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -244,6 +270,11 @@ export class CcEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEndpointProps) {
         this._certificateArn = config.certificateArn;
         this._databaseName = config.databaseName;
         this._docDbSettings.internalValue = config.docDbSettings;
@@ -276,6 +307,9 @@ export class CcEndpoint extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._username = config.username;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

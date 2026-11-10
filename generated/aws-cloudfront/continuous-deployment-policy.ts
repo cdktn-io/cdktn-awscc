@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContinuousDeploymentPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * Contains the configuration for a continuous deployment policy.
@@ -38,6 +39,18 @@ export class CcContinuousDeploymentPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_continuous_deployment_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::ContinuousDeploymentPolicy",l:[
+        {ContinuousDeploymentPolicyConfig:"@1"},
+        {Enabled:"b",SingleHeaderPolicyConfig:"@2",SingleWeightPolicyConfig:"@3",StagingDistributionDnsNames:"[s]",TrafficConfig:"@5",Type:1},
+        {Header:1,Value:1},
+        {SessionStickinessConfig:"@4",Weight:"n"},
+        {IdleTTL:"n",MaximumTTL:"n"},
+        {SingleHeaderConfig:"@2",SingleWeightConfig:"@3",Type:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContinuousDeploymentPolicy { return cfnRuntime.fromCfn(CcContinuousDeploymentPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +77,16 @@ export class CcContinuousDeploymentPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContinuousDeploymentPolicyProps) {
         this._continuousDeploymentPolicyConfig.internalValue = config.continuousDeploymentPolicyConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

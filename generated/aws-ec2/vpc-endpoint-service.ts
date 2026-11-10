@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVPCEndpointServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_vpc_endpoint_service#acceptance_required CcVPCEndpointService#acceptance_required}
@@ -78,6 +79,15 @@ export class CcVPCEndpointService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_vpc_endpoint_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VPCEndpointService",l:[
+        {AcceptanceRequired:"b",ContributorInsightsEnabled:"b",GatewayLoadBalancerArns:"[s]",NetworkLoadBalancerArns:"[s]",PayerResponsibility:1,PrivateDnsName:1,PrivateDnsNameConfiguration:"@1",SupportedIpAddressTypes:"[s]",SupportedRegions:"(s)",Tags:"[@2]"},
+        {Name:0,State:0,Type:0,Value:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVPCEndpointService { return cfnRuntime.fromCfn(CcVPCEndpointService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +114,11 @@ export class CcVPCEndpointService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVPCEndpointServiceProps = {}) {
         this._acceptanceRequired = config.acceptanceRequired;
         this._contributorInsightsEnabled = config.contributorInsightsEnabled;
         this._gatewayLoadBalancerArns = config.gatewayLoadBalancerArns;
@@ -115,6 +130,9 @@ export class CcVPCEndpointService extends cdktn.TerraformResource {
         this._supportedRegions = config.supportedRegions;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

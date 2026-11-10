@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDashboardProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_dashboard#aws_account_id CcDashboard#aws_account_id}
@@ -96,6 +97,24 @@ export class CcDashboard extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_dashboard", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Dashboard",l:[
+        {AwsAccountId:1,DashboardId:1,DashboardPublishOptions:"@1",Definition:0,FolderArns:0,LinkEntities:0,LinkSharingConfiguration:0,Name:1,Parameters:"@4",Permissions:"[@7]",SourceEntity:"@8",Tags:"[@11]",ThemeArn:1,ValidationStrategy:0,VersionDescription:1},
+        {AdHocFilteringOption:"@2",DataPointDrillUpDownOption:0,DataPointMenuLabelOption:0,DataPointTooltipOption:0,DataQAEnabledOption:0,DataStoriesSharingOption:0,ExecutiveSummaryOption:0,ExportToCSVOption:"@2",ExportWithHiddenFieldsOption:0,QuickSuiteActionsOption:0,SheetControlsOption:"@3",SheetLayoutElementMaximizationOption:0,VisualAxisSortOption:0,VisualMenuOption:0,VisualPublishOptions:0},
+        {AvailabilityStatus:1},
+        {VisibilityState:1},
+        {DateTimeParameters:"[@5]",DecimalParameters:"[@6]",IntegerParameters:"[@6]",StringParameters:"[@5]"},
+        {Name:1,Values:"[s]"},
+        {Name:1,Values:"[n]"},
+        {Actions:"[s]",Principal:1,Resource:0},
+        {SourceTemplate:"@9"},
+        {Arn:1,DataSetReferences:"[@10]",TopicReferences:0},
+        {DataSetArn:1,DataSetPlaceholder:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDashboard { return cfnRuntime.fromCfn(CcDashboard, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -122,6 +141,11 @@ export class CcDashboard extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDashboardProps) {
         this._awsAccountId = config.awsAccountId;
         this._dashboardId = config.dashboardId;
         this._dashboardPublishOptions.internalValue = config.dashboardPublishOptions;
@@ -133,6 +157,9 @@ export class CcDashboard extends cdktn.TerraformResource {
         this._themeArn = config.themeArn;
         this._versionDescription = config.versionDescription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOriginRequestPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The origin request policy configuration.
@@ -38,6 +39,17 @@ export class CcOriginRequestPolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudfront_origin_request_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFront::OriginRequestPolicy",l:[
+        {OriginRequestPolicyConfig:"@1"},
+        {Comment:1,CookiesConfig:"@2",HeadersConfig:"@3",Name:1,QueryStringsConfig:"@4"},
+        {CookieBehavior:1,Cookies:"[s]"},
+        {HeaderBehavior:1,Headers:"[s]"},
+        {QueryStringBehavior:1,QueryStrings:"[s]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOriginRequestPolicy { return cfnRuntime.fromCfn(CcOriginRequestPolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -64,8 +76,16 @@ export class CcOriginRequestPolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOriginRequestPolicyProps) {
         this._originRequestPolicyConfig.internalValue = config.originRequestPolicyConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

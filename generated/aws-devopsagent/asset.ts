@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssetProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the parent Agent Space. The asset is created as a child of this agent space.
@@ -62,6 +63,14 @@ export class CcAsset extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_devopsagent_asset", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::Asset",l:[
+        {AgentSpaceId:1,AssetType:1,Files:"[@1]",Metadata:"j",Zip:1},
+        {ContentBytes:1,ContentText:1,Metadata:"j",Path:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAsset { return cfnRuntime.fromCfn(CcAsset, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcAsset extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssetProps) {
         this._agentSpaceId = config.agentSpaceId;
         this._assetType = config.assetType;
         this._files.internalValue = config.files;
         this._metadata = config.metadata;
         this._zip = config.zip;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

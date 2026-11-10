@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcJobTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Accelerated transcoding can significantly speed up jobs with long, visually complex content. Outputs that use this feature incur pro-tier pricing.
@@ -92,6 +93,15 @@ export class CcJobTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_mediaconvert_job_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaConvert::JobTemplate",l:[
+        {AccelerationSettings:"@1",Category:1,Description:1,HopDestinations:"[@2]",Name:1,Priority:"n",Queue:1,SettingsJson:"j",StatusUpdateInterval:1,Tags:"j"},
+        {Mode:1},
+        {Priority:"n",Queue:1,WaitMinutes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcJobTemplate { return cfnRuntime.fromCfn(CcJobTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +128,11 @@ export class CcJobTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcJobTemplateProps) {
         this._accelerationSettings.internalValue = config.accelerationSettings;
         this._category = config.category;
         this._description = config.description;
@@ -129,6 +144,9 @@ export class CcJobTemplate extends cdktn.TerraformResource {
         this._statusUpdateInterval = config.statusUpdateInterval;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

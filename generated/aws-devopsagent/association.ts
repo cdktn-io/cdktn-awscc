@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAssociationProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the AgentSpace
@@ -56,6 +57,34 @@ export class CcAssociation extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_devopsagent_association", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DevOpsAgent::Association",l:[
+        {AgentSpaceId:1,Configuration:"@1",LinkedAssociationIds:"[s]",ServiceId:1},
+        {Aws:"@2",Azure:"@5",Dynatrace:"@6",EventChannel:"@7",GitHub:"@8",GitLab:"@9",MCPServer:"@10",MCPServerDatadog:"@11",MCPServerGrafana:"@12",MCPServerNewRelic:"@13",MCPServerSigV4:"@14",MCPServerSplunk:"@15",PagerDuty:"@16",ServiceNow:"@17",Slack:"@18",SourceAws:"@2"},
+        {AccountId:1,AccountType:1,AgentElevatedRoleArn:1,AssumableRoleArn:1,Resources:"[@3]",Tags:"[@4]"},
+        {ResourceArn:1,ResourceMetadata:"j",ResourceType:1},
+        {Key:1,Value:1},
+        {SubscriptionId:1},
+        {EnableWebhookUpdates:"b",EnvId:1,Resources:"[s]"},
+        {EnableWebhookUpdates:"b"},
+        {Owner:1,OwnerType:1,RepoId:1,RepoName:1},
+        {EnableWebhookUpdates:"b",InstanceIdentifier:1,ProjectId:1,ProjectPath:1},
+        {Description:1,EnableWebhookUpdates:"b",Endpoint:1,Name:1,Tools:"[s]"},
+        {Description:1,EnableWebhookUpdates:"b",EnabledElevatedTools:"[s]",Endpoint:1,Name:1},
+        {EnableWebhookUpdates:"b",EnabledElevatedTools:"[s]",Endpoint:1,Tools:"[s]"},
+        {AccountId:1,Endpoint:1},
+        {Tools:"[s]"},
+        {Description:1,EnableWebhookUpdates:"b",Endpoint:1,Name:1},
+        {CustomerEmail:1,EnableWebhookUpdates:"b",Services:"[s]"},
+        {EnableWebhookUpdates:"b",InstanceId:1},
+        {Bidirectional:"@19",TransmissionTarget:"@20",WorkspaceId:1,WorkspaceName:1},
+        {Enabled:"b",RoleArn:1},
+        {IncidentResponseTarget:"@21"},
+        {ChannelId:1,ChannelName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAssociation { return cfnRuntime.fromCfn(CcAssociation, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +111,19 @@ export class CcAssociation extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAssociationProps) {
         this._agentSpaceId = config.agentSpaceId;
         this._configuration.internalValue = config.configuration;
         this._linkedAssociationIds = config.linkedAssociationIds;
         this._serviceId = config.serviceId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

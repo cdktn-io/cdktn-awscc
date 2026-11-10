@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIntegrationResourcePropertyProps extends cdktn.TerraformMetaArguments {
     /**
     * The connection ARN of the source, or the database ARN of the target.
@@ -56,6 +57,16 @@ export class CcIntegrationResourceProperty extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_glue_integration_resource_property", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Glue::IntegrationResourceProperty",l:[
+        {ResourceArn:1,SourceProcessingProperties:"@1",Tags:"(@2)",TargetProcessingProperties:"@3"},
+        {RoleArn:1},
+        {Key:1,Value:1},
+        {ConnectionName:1,EventBusArn:1,KmsArn:1,RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIntegrationResourceProperty { return cfnRuntime.fromCfn(CcIntegrationResourceProperty, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +93,19 @@ export class CcIntegrationResourceProperty extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIntegrationResourcePropertyProps) {
         this._resourceArn = config.resourceArn;
         this._sourceProcessingProperties.internalValue = config.sourceProcessingProperties;
         this._tags.internalValue = config.tags;
         this._targetProcessingProperties.internalValue = config.targetProcessingProperties;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

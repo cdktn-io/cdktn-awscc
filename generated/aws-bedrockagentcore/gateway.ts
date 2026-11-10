@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#authorizer_configuration CcGateway#authorizer_configuration}
@@ -84,6 +85,33 @@ export class CcGateway extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_bedrockagentcore_gateway", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::BedrockAgentCore::Gateway",l:[
+        {AuthorizerConfiguration:"@1",AuthorizerType:1,Description:1,ExceptionLevel:1,InterceptorConfigurations:"[@9]",KmsKeyArn:1,Name:1,PolicyEngineConfiguration:"@15",ProtocolConfiguration:"@16",ProtocolType:1,RoleArn:1,Tags:"<s>",WafConfiguration:"@20"},
+        {CustomJWTAuthorizer:"@2"},
+        {AdvertisedScopeMapping:"<s>",AllowedAudience:"[s]",AllowedClients:"[s]",AllowedScopes:"[s]",CustomClaims:"[@3]",DiscoveryUrl:1,PrivateEndpoint:"@6"},
+        {AuthorizingClaimMatchValue:"@4",InboundTokenClaimName:1,InboundTokenClaimValueType:1},
+        {ClaimMatchOperator:1,ClaimMatchValue:"@5"},
+        {MatchValueString:1,MatchValueStringList:"[s]"},
+        {ManagedVpcResource:"@7",SelfManagedLatticeResource:"@8"},
+        {EndpointIpAddressType:1,RoutingDomain:1,SecurityGroupIds:"[s]",SubnetIds:"[s]",Tags:"<s>",VpcIdentifier:1},
+        {ResourceConfigurationIdentifier:1},
+        {InputConfiguration:"@10",InterceptionPoints:"[s]",Interceptor:"@13"},
+        {PassRequestHeaders:"b",PayloadFilter:"@11"},
+        {Exclude:"[@12]"},
+        {Field:1},
+        {Lambda:"@14"},
+        {Arn:1},
+        {Arn:1,Mode:1},
+        {Mcp:"@17"},
+        {Instructions:1,SearchType:1,SessionConfiguration:"@18",StreamingConfiguration:"@19",SupportedVersions:"[s]"},
+        {SessionTimeoutInSeconds:"n"},
+        {EnableResponseStreaming:"b"},
+        {FailureMode:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGateway { return cfnRuntime.fromCfn(CcGateway, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +138,11 @@ export class CcGateway extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGatewayProps) {
         this._authorizerConfiguration.internalValue = config.authorizerConfiguration;
         this._authorizerType = config.authorizerType;
         this._description = config.description;
@@ -124,6 +157,9 @@ export class CcGateway extends cdktn.TerraformResource {
         this._tags = config.tags;
         this._wafConfiguration.internalValue = config.wafConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

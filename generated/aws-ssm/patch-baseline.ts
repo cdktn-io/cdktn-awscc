@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPatchBaselineProps extends cdktn.TerraformMetaArguments {
     /**
     * A set of rules defining the approval rules for a patch baseline.
@@ -122,6 +123,19 @@ export class CcPatchBaseline extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ssm_patch_baseline", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSM::PatchBaseline",l:[
+        {ApprovalRules:"@1",ApprovedPatches:"[s]",ApprovedPatchesComplianceLevel:1,ApprovedPatchesEnableNonSecurity:"b",AvailableSecurityUpdatesComplianceStatus:1,DefaultBaseline:"b",Description:1,GlobalFilters:"@3",Name:1,OperatingSystem:1,PatchGroups:"[s]",RejectedPatches:"[s]",RejectedPatchesAction:1,Sources:"[@5]",Tags:"[@6]"},
+        {PatchRules:"[@2]"},
+        {ApproveAfterDays:"n",ApproveUntilDate:1,ComplianceLevel:1,EnableNonSecurity:"b",PatchFilterGroup:"@3"},
+        {PatchFilters:"[@4]"},
+        {Key:1,Values:"[s]"},
+        {Configuration:1,Name:1,Products:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPatchBaseline { return cfnRuntime.fromCfn(CcPatchBaseline, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -148,6 +162,11 @@ export class CcPatchBaseline extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPatchBaselineProps) {
         this._approvalRules.internalValue = config.approvalRules;
         this._approvedPatches = config.approvedPatches;
         this._approvedPatchesComplianceLevel = config.approvedPatchesComplianceLevel;
@@ -164,6 +183,9 @@ export class CcPatchBaseline extends cdktn.TerraformResource {
         this._sources.internalValue = config.sources;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

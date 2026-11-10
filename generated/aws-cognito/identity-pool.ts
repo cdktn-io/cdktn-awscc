@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_identity_pool#allow_classic_flow CcIdentityPool#allow_classic_flow}
@@ -82,6 +83,17 @@ export class CcIdentityPool extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_identity_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::IdentityPool",l:[
+        {AllowClassicFlow:"b",AllowUnauthenticatedIdentities:"b",CognitoEvents:"j",CognitoIdentityProviders:"[@1]",CognitoStreams:"@2",DeveloperProviderName:1,IdentityPoolName:1,IdentityPoolTags:"(@3)",OpenIdConnectProviderARNs:"[s]",PushSync:"@4",SamlProviderARNs:"[s]",SupportedLoginProviders:"j"},
+        {ClientId:1,ProviderName:1,ServerSideTokenCheck:"b"},
+        {RoleArn:1,StreamName:1,StreamingStatus:1},
+        {Key:1,Value:1},
+        {ApplicationArns:"[s]",RoleArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityPool { return cfnRuntime.fromCfn(CcIdentityPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -108,6 +120,11 @@ export class CcIdentityPool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityPoolProps) {
         this._allowClassicFlow = config.allowClassicFlow;
         this._allowUnauthenticatedIdentities = config.allowUnauthenticatedIdentities;
         this._cognitoEvents = config.cognitoEvents;
@@ -121,6 +138,9 @@ export class CcIdentityPool extends cdktn.TerraformResource {
         this._samlProviderArNs = config.samlProviderArNs;
         this._supportedLoginProviders = config.supportedLoginProviders;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

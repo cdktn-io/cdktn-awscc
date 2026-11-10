@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcGraphProps extends cdktn.TerraformMetaArguments {
     /**
     * Value that indicates whether the Graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
@@ -102,6 +103,18 @@ export class CcGraph extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptunegraph_graph", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NeptuneGraph::Graph",l:[
+        {DeletionProtection:"b",GraphName:1,ImportTask:"@1",KmsKeyIdentifier:1,ProvisionedMemory:"n",PublicConnectivity:"b",ReplicaCount:"n",Tags:"(@4)",VectorSearchConfiguration:"@5"},
+        {BlankNodeHandling:1,FailOnError:"b",Format:1,ImportOptions:"@2",MaxProvisionedMemory:"n",MinProvisionedMemory:"n",ParquetType:1,RoleArn:1,Source:1},
+        {Neptune:"@3"},
+        {PreserveDefaultVertexLabels:"b",PreserveEdgeIds:"b",S3ExportKmsKeyId:1,S3ExportPath:1},
+        {Key:1,Value:1},
+        {VectorSearchDimension:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcGraph { return cfnRuntime.fromCfn(CcGraph, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -128,6 +141,11 @@ export class CcGraph extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcGraphProps) {
         this._deletionProtection = config.deletionProtection;
         this._graphName = config.graphName;
         this._importTask.internalValue = config.importTask;
@@ -138,6 +156,9 @@ export class CcGraph extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vectorSearchConfiguration.internalValue = config.vectorSearchConfiguration;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

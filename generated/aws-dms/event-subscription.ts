@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventSubscriptionProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether to activate the subscription. If you don't specify this property, CloudFormation activates the subscription.
@@ -80,6 +81,14 @@ export class CcEventSubscription extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_dms_event_subscription", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DMS::EventSubscription",l:[
+        {Enabled:"b",EventCategories:"[s]",SnsTopicArn:1,SourceIds:"[s]",SourceType:1,SubscriptionName:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventSubscription { return cfnRuntime.fromCfn(CcEventSubscription, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +115,11 @@ export class CcEventSubscription extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventSubscriptionProps) {
         this._enabled = config.enabled;
         this._eventCategories = config.eventCategories;
         this._snsTopicArn = config.snsTopicArn;
@@ -114,6 +128,9 @@ export class CcEventSubscription extends cdktn.TerraformResource {
         this._subscriptionName = config.subscriptionName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

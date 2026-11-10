@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEmailIdentityProps extends cdktn.TerraformMetaArguments {
     /**
     * Used to associate a configuration set with an email identity.
@@ -74,6 +75,19 @@ export class CcEmailIdentity extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_email_identity", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::EmailIdentity",l:[
+        {ConfigurationSetAttributes:"@1",DkimAttributes:"@2",DkimSigningAttributes:"@3",EmailIdentity:1,FeedbackAttributes:"@4",MailFromAttributes:"@5",Tags:"[@6]"},
+        {ConfigurationSetName:1},
+        {SigningEnabled:"b"},
+        {DomainSigningPrivateKey:1,DomainSigningSelector:1,NextSigningKeyLength:1},
+        {EmailForwardingEnabled:"b"},
+        {BehaviorOnMxFailure:1,MailFromDomain:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEmailIdentity { return cfnRuntime.fromCfn(CcEmailIdentity, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +114,11 @@ export class CcEmailIdentity extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEmailIdentityProps) {
         this._configurationSetAttributes.internalValue = config.configurationSetAttributes;
         this._dkimAttributes.internalValue = config.dkimAttributes;
         this._dkimSigningAttributes.internalValue = config.dkimSigningAttributes;
@@ -108,6 +127,9 @@ export class CcEmailIdentity extends cdktn.TerraformResource {
         this._mailFromAttributes.internalValue = config.mailFromAttributes;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

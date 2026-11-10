@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_queue#allowed_storage_profile_ids CcQueue#allowed_storage_profile_ids}
@@ -78,6 +79,23 @@ export class CcQueue extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_queue", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Queue",l:[
+        {AllowedStorageProfileIds:"[s]",DefaultBudgetAction:1,Description:1,DisplayName:1,FarmId:1,JobAttachmentSettings:"@1",JobRunAsUser:"@2",RequiredFileSystemLocationNames:"[s]",RoleArn:1,SchedulingConfiguration:"@5",Tags:"(@10)"},
+        {RootPrefix:1,S3BucketName:1},
+        {Posix:"@3",RunAs:1,Windows:"@4"},
+        {Group:1,User:1},
+        {PasswordArn:1,User:1},
+        {PriorityBalanced:"@6",PriorityFifo:"j",WeightedBalanced:"@7"},
+        {RenderingTaskBuffer:"n"},
+        {ErrorWeight:"n",MaxPriorityOverride:"@8",MinPriorityOverride:"@9",PriorityWeight:"n",RenderingTaskBuffer:"n",RenderingTaskWeight:"n",SubmissionTimeWeight:"n"},
+        {AlwaysScheduleFirst:"j"},
+        {AlwaysScheduleLast:"j"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcQueue { return cfnRuntime.fromCfn(CcQueue, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -104,6 +122,11 @@ export class CcQueue extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcQueueProps) {
         this._allowedStorageProfileIds = config.allowedStorageProfileIds;
         this._defaultBudgetAction = config.defaultBudgetAction;
         this._description = config.description;
@@ -116,6 +139,9 @@ export class CcQueue extends cdktn.TerraformResource {
         this._schedulingConfiguration.internalValue = config.schedulingConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDBClusterProps extends cdktn.TerraformMetaArguments {
     /**
     * Provides a list of the AWS Identity and Access Management (IAM) roles that are associated with the DB cluster. IAM roles that are associated with a DB cluster grant permission for the DB cluster to access other AWS services on your behalf.
@@ -226,6 +227,16 @@ export class CcDBCluster extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_neptune_db_cluster", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Neptune::DBCluster",l:[
+        {AssociatedRoles:"[@1]",AvailabilityZones:"[s]",BackupRetentionPeriod:"n",CopyTagsToSnapshot:"b",DBClusterIdentifier:1,DBClusterParameterGroupName:1,DBInstanceParameterGroupName:1,DBPort:"n",DBSubnetGroupName:1,DeletionProtection:"b",EnableCloudwatchLogsExports:"[s]",EngineVersion:1,GlobalClusterIdentifier:1,IamAuthEnabled:"b",KmsKeyId:1,NetworkType:1,PreferredBackupWindow:1,PreferredMaintenanceWindow:1,RestoreToTime:1,RestoreType:1,ServerlessScalingConfiguration:"@2",SnapshotIdentifier:1,SourceDBClusterIdentifier:1,StorageEncrypted:"b",Tags:"(@3)",UseLatestRestorableTime:"b",VpcSecurityGroupIds:"[s]"},
+        {FeatureName:1,RoleArn:1},
+        {MaxCapacity:"n",MinCapacity:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDBCluster { return cfnRuntime.fromCfn(CcDBCluster, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -252,6 +263,11 @@ export class CcDBCluster extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDBClusterProps = {}) {
         this._associatedRoles.internalValue = config.associatedRoles;
         this._availabilityZones = config.availabilityZones;
         this._backupRetentionPeriod = config.backupRetentionPeriod;
@@ -280,6 +296,9 @@ export class CcDBCluster extends cdktn.TerraformResource {
         this._useLatestRestorableTime = config.useLatestRestorableTime;
         this._vpcSecurityGroupIds = config.vpcSecurityGroupIds;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

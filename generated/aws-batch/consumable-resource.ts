@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConsumableResourceProps extends cdktn.TerraformMetaArguments {
     /**
     * Name of ConsumableResource.
@@ -56,6 +57,13 @@ export class CcConsumableResource extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_consumable_resource", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::ConsumableResource",l:[
+        {ConsumableResourceName:1,ResourceType:1,Tags:"<s>",TotalQuantity:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConsumableResource { return cfnRuntime.fromCfn(CcConsumableResource, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcConsumableResource extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConsumableResourceProps) {
         this._consumableResourceName = config.consumableResourceName;
         this._resourceType = config.resourceType;
         this._tags = config.tags;
         this._totalQuantity = config.totalQuantity;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

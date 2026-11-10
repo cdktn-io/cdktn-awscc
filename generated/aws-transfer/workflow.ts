@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * A textual description for the workflow.
@@ -62,6 +63,24 @@ export class CcWorkflow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_transfer_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Transfer::Workflow",l:[
+        {Description:1,OnExceptionSteps:"[@1]",Steps:"[@1]",Tags:"(@11)"},
+        {CopyStepDetails:"@2",CustomStepDetails:"@5",DecryptStepDetails:"@6",DeleteStepDetails:"@9",TagStepDetails:"@10",Type:1},
+        {DestinationFileLocation:"@3",Name:1,OverwriteExisting:1,SourceFileLocation:1},
+        {S3FileLocation:"@4"},
+        {Bucket:1,Key:1},
+        {Name:1,SourceFileLocation:1,Target:1,TimeoutSeconds:"n"},
+        {DestinationFileLocation:"@7",Name:1,OverwriteExisting:1,SourceFileLocation:1,Type:1},
+        {EfsFileLocation:"@8",S3FileLocation:"@4"},
+        {FileSystemId:1,Path:1},
+        {Name:1,SourceFileLocation:1},
+        {Name:1,SourceFileLocation:1,Tags:"(@11)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflow { return cfnRuntime.fromCfn(CcWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +107,20 @@ export class CcWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowProps) {
         this._description = config.description;
         this._onExceptionSteps.internalValue = config.onExceptionSteps;
         this._steps.internalValue = config.steps;
         this._structuredLogDestinations = config.structuredLogDestinations;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

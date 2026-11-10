@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCACertificateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iot_ca_certificate#auto_registration_status CcCACertificate#auto_registration_status}
@@ -68,6 +69,15 @@ export class CcCACertificate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_ca_certificate", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::CACertificate",l:[
+        {AutoRegistrationStatus:1,CACertificatePem:1,CertificateMode:1,RegistrationConfig:"@1",RemoveAutoRegistration:"b",Status:1,Tags:"(@2)",VerificationCertificatePem:1},
+        {RoleArn:1,TemplateBody:1,TemplateName:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCACertificate { return cfnRuntime.fromCfn(CcCACertificate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +104,11 @@ export class CcCACertificate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCACertificateProps) {
         this._autoRegistrationStatus = config.autoRegistrationStatus;
         this._caCertificatePem = config.caCertificatePem;
         this._certificateMode = config.certificateMode;
@@ -103,6 +118,9 @@ export class CcCACertificate extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._verificationCertificatePem = config.verificationCertificatePem;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

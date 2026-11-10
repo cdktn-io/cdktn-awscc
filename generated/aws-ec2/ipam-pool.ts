@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIPAMPoolProps extends cdktn.TerraformMetaArguments {
     /**
     * The address family of the address space in this pool. Either IPv4 or IPv6.
@@ -126,6 +127,16 @@ export class CcIPAMPool extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_ipam_pool", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::IPAMPool",l:[
+        {AddressFamily:1,AllocationDefaultNetmaskLength:"n",AllocationMaxNetmaskLength:"n",AllocationMinNetmaskLength:"n",AllocationResourceTags:"(@1)",AutoImport:"b",AwsService:1,Description:1,IpamScopeId:1,Locale:1,ProvisionedCidrs:"(@2)",PublicIpSource:1,PubliclyAdvertisable:"b",SourceIpamPoolId:1,SourceResource:"@3",Tags:"(@1)"},
+        {Key:1,Value:1},
+        {Cidr:1},
+        {ResourceId:1,ResourceOwner:1,ResourceRegion:1,ResourceType:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIPAMPool { return cfnRuntime.fromCfn(CcIPAMPool, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -152,6 +163,11 @@ export class CcIPAMPool extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIPAMPoolProps) {
         this._addressFamily = config.addressFamily;
         this._allocationDefaultNetmaskLength = config.allocationDefaultNetmaskLength;
         this._allocationMaxNetmaskLength = config.allocationMaxNetmaskLength;
@@ -169,6 +185,9 @@ export class CcIPAMPool extends cdktn.TerraformResource {
         this._sourceResource.internalValue = config.sourceResource;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the alias.
@@ -68,6 +69,16 @@ export class CcAlias extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_lambda_alias", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Lambda::Alias",l:[
+        {Description:1,FunctionName:1,FunctionVersion:1,Name:1,ProvisionedConcurrencyConfig:"@1",RoutingConfig:"@2"},
+        {ProvisionedConcurrentExecutions:"n"},
+        {AdditionalVersionWeights:"(@3)"},
+        {FunctionVersion:1,FunctionWeight:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAlias { return cfnRuntime.fromCfn(CcAlias, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +105,11 @@ export class CcAlias extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAliasProps) {
         this._description = config.description;
         this._functionName = config.functionName;
         this._functionVersion = config.functionVersion;
@@ -101,6 +117,9 @@ export class CcAlias extends cdktn.TerraformResource {
         this._provisionedConcurrencyConfig.internalValue = config.provisionedConcurrencyConfig;
         this._routingConfig.internalValue = config.routingConfig;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContentProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the knowledge base.
@@ -74,6 +75,14 @@ export class CcContent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_wisdom_content", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Wisdom::Content",l:[
+        {KnowledgeBaseId:1,Metadata:"<s>",Name:1,OverrideLinkOutUri:1,Tags:"[@1]",Title:1,UploadId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContent { return cfnRuntime.fromCfn(CcContent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcContent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContentProps) {
         this._knowledgeBaseId = config.knowledgeBaseId;
         this._metadata = config.metadata;
         this._name = config.name;
@@ -108,6 +122,9 @@ export class CcContent extends cdktn.TerraformResource {
         this._title = config.title;
         this._uploadId = config.uploadId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

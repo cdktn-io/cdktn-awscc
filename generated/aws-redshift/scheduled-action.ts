@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScheduledActionProps extends cdktn.TerraformMetaArguments {
     /**
     * If true, the schedule is enabled. If false, the scheduled action does not trigger.
@@ -80,6 +81,16 @@ export class CcScheduledAction extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_redshift_scheduled_action", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Redshift::ScheduledAction",l:[
+        {Enable:"b",EndTime:1,IamRole:1,Schedule:1,ScheduledActionDescription:1,ScheduledActionName:1,StartTime:1,TargetAction:"@1"},
+        {PauseCluster:"@2",ResizeCluster:"@3",ResumeCluster:"@2"},
+        {ClusterIdentifier:1},
+        {Classic:"b",ClusterIdentifier:1,ClusterType:1,NodeType:1,NumberOfNodes:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScheduledAction { return cfnRuntime.fromCfn(CcScheduledAction, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +117,11 @@ export class CcScheduledAction extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScheduledActionProps) {
         this._enable = config.enable;
         this._endTime = config.endTime;
         this._iamRole = config.iamRole;
@@ -115,6 +131,9 @@ export class CcScheduledAction extends cdktn.TerraformResource {
         this._startTime = config.startTime;
         this._targetAction.internalValue = config.targetAction;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

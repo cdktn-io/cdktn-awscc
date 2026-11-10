@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScriptProps extends cdktn.TerraformMetaArguments {
     /**
     * A descriptive label that is associated with a script. Script names do not need to be unique.
@@ -62,6 +63,15 @@ export class CcScript extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_script", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::Script",l:[
+        {Name:1,NodeJsVersion:1,StorageLocation:"@1",Tags:"(@2)",Version:1},
+        {Bucket:1,Key:1,ObjectVersion:1,RoleArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScript { return cfnRuntime.fromCfn(CcScript, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +98,20 @@ export class CcScript extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScriptProps) {
         this._name = config.name;
         this._nodeJsVersion = config.nodeJsVersion;
         this._storageLocation.internalValue = config.storageLocation;
         this._tags.internalValue = config.tags;
         this._version = config.version;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMetricFilterProps extends cdktn.TerraformMetaArguments {
     /**
     * This parameter is valid only for log groups that have an active log transformer. For more information about log transformers, see [PutTransformer](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html).
@@ -75,6 +76,15 @@ export class CcMetricFilter extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_logs_metric_filter", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Logs::MetricFilter",l:[
+        {ApplyOnTransformedLogs:"b",EmitSystemFieldDimensions:"[s]",FieldSelectionCriteria:1,FilterName:1,FilterPattern:1,LogGroupName:1,MetricTransformations:"[@1]"},
+        {DefaultValue:"n",Dimensions:"(@2)",MetricName:1,MetricNamespace:1,MetricValue:1,Unit:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMetricFilter { return cfnRuntime.fromCfn(CcMetricFilter, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -101,6 +111,11 @@ export class CcMetricFilter extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMetricFilterProps) {
         this._applyOnTransformedLogs = config.applyOnTransformedLogs;
         this._emitSystemFieldDimensions = config.emitSystemFieldDimensions;
         this._fieldSelectionCriteria = config.fieldSelectionCriteria;
@@ -109,6 +124,9 @@ export class CcMetricFilter extends cdktn.TerraformResource {
         this._logGroupName = config.logGroupName;
         this._metricTransformations.internalValue = config.metricTransformations;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

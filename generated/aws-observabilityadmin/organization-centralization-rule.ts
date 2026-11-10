@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcOrganizationCentralizationRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_organization_centralization_rule#rule CcOrganizationCentralizationRule#rule}
@@ -46,6 +47,26 @@ export class CcOrganizationCentralizationRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_observabilityadmin_organization_centralization_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ObservabilityAdmin::OrganizationCentralizationRule",l:[
+        {Rule:"@1",RuleName:1,Tags:"(@13)"},
+        {Destination:"@2",Source:"@10"},
+        {Account:1,DestinationLogsConfiguration:"@3",DestinationMetricsConfiguration:"@8",Region:1},
+        {BackupConfiguration:"@4",LogGroupNameConfiguration:"@5",LogsEncryptionConfiguration:"@6",TagPropagationConfiguration:"@7"},
+        {KmsKeyArn:1,Region:1},
+        {LogGroupNamePattern:1},
+        {EncryptionConflictResolutionStrategy:1,EncryptionScope:1,EncryptionStrategy:1,KmsKeyArn:1},
+        {DestinationRoleArn:1,TagConflictResolutionStrategy:1},
+        {BackupConfiguration:"@9"},
+        {Region:1},
+        {Regions:"(s)",Scope:1,SourceLogsConfiguration:"@11",SourceMetricsConfiguration:"@12"},
+        {DataSourceSelectionCriteria:1,EncryptedLogGroupStrategy:1,LogGroupSelectionCriteria:1},
+        {MetricsSelectionCriteria:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcOrganizationCentralizationRule { return cfnRuntime.fromCfn(CcOrganizationCentralizationRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -72,10 +93,18 @@ export class CcOrganizationCentralizationRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcOrganizationCentralizationRuleProps) {
         this._rule.internalValue = config.rule;
         this._ruleName = config.ruleName;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

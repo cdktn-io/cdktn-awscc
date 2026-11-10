@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVolumeProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates whether the volume is auto-enabled for I/O operations. By default, EBS disables I/O to the volume from attached EC2 instances when it determines that a volume's data is potentially inconsistent. If the consistency of the volume is not a concern, and you prefer that the volume be made available immediately if it's impaired, you can configure the volume to automatically enable I/O.
@@ -172,6 +173,14 @@ export class CcVolume extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_volume", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Volume",l:[
+        {AutoEnableIO:"b",AvailabilityZone:1,AvailabilityZoneId:1,Encrypted:"b",Iops:"n",KmsKeyId:1,MultiAttachEnabled:"b",OutpostArn:1,Size:"n",SnapshotId:1,SourceVolumeId:1,Tags:"[@1]",Throughput:"n",VolumeInitializationRate:"n",VolumeType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVolume { return cfnRuntime.fromCfn(CcVolume, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -198,6 +207,11 @@ export class CcVolume extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVolumeProps = {}) {
         this._autoEnableIo = config.autoEnableIo;
         this._availabilityZone = config.availabilityZone;
         this._availabilityZoneId = config.availabilityZoneId;
@@ -214,6 +228,9 @@ export class CcVolume extends cdktn.TerraformResource {
         this._volumeInitializationRate = config.volumeInitializationRate;
         this._volumeType = config.volumeType;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

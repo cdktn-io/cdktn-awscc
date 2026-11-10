@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcServiceProps extends cdktn.TerraformMetaArguments {
     /**
     * Assertions associated with this service.
@@ -108,6 +109,28 @@ export class CcService extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_resiliencehubv2_service", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ResilienceHubV2::Service",l:[
+        {Assertions:"[@1]",AssociatedSystems:"[@2]",DependencyDiscovery:1,Description:1,DevOpsAgentConfiguration:"@3",InputSources:"[@4]",KmsKeyId:1,Name:1,PermissionModel:"@10",PolicyArn:1,Regions:"[s]",ReportConfiguration:"@12",Tags:"(@15)"},
+        {Text:1},
+        {SystemArn:1,UserJourneyIds:"[s]"},
+        {AgentSpaceArn:1},
+        {ResourceConfiguration:"@5"},
+        {CfnStackArn:1,DesignFileS3Url:1,Eks:"@6",ResourceTags:"[@9]",TfStateFileUrl:1},
+        {ClusterArn:1,LabelSelector:"@7",Namespaces:"[s]"},
+        {MatchExpressions:"[@8]",MatchLabels:"<s>"},
+        {Key:1,Operator:1,Values:"[s]"},
+        {Key:1,Values:"[s]"},
+        {CrossAccountRoleArns:"[@11]",InvokerRoleName:1},
+        {CrossAccountRoleArn:1,ExternalId:1},
+        {ReportOutput:"[@13]"},
+        {S3:"@14"},
+        {BucketOwner:1,BucketPath:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcService { return cfnRuntime.fromCfn(CcService, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -134,6 +157,11 @@ export class CcService extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcServiceProps) {
         this._assertions.internalValue = config.assertions;
         this._associatedSystems.internalValue = config.associatedSystems;
         this._dependencyDiscovery = config.dependencyDiscovery;
@@ -148,6 +176,9 @@ export class CcService extends cdktn.TerraformResource {
         this._reportConfiguration.internalValue = config.reportConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

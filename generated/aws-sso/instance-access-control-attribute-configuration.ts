@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcInstanceAccessControlAttributeConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sso_instance_access_control_attribute_configuration#access_control_attributes CcInstanceAccessControlAttributeConfiguration#access_control_attributes}
@@ -48,6 +49,16 @@ export class CcInstanceAccessControlAttributeConfiguration extends cdktn.Terrafo
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sso_instance_access_control_attribute_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SSO::InstanceAccessControlAttributeConfiguration",l:[
+        {AccessControlAttributes:"[@1]",InstanceAccessControlAttributeConfiguration:"@3",InstanceArn:1},
+        {Key:1,Value:"@2"},
+        {Source:"[s]"},
+        {AccessControlAttributes:"[@1]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcInstanceAccessControlAttributeConfiguration { return cfnRuntime.fromCfn(CcInstanceAccessControlAttributeConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,10 +85,18 @@ export class CcInstanceAccessControlAttributeConfiguration extends cdktn.Terrafo
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcInstanceAccessControlAttributeConfigurationProps) {
         this._accessControlAttributes.internalValue = config.accessControlAttributes;
         this._instanceAccessControlAttributeConfiguration.internalValue = config.instanceAccessControlAttributeConfiguration;
         this._instanceArn = config.instanceArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

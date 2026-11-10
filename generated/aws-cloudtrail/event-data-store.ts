@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEventDataStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * The advanced event selectors that were used to select events for the data store.
@@ -126,6 +127,18 @@ export class CcEventDataStore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudtrail_event_data_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudTrail::EventDataStore",l:[
+        {AdvancedEventSelectors:"(@1)",BillingMode:1,ContextKeySelectors:"(@3)",FederationEnabled:"b",FederationRoleArn:1,IngestionEnabled:"b",InsightSelectors:"(@4)",InsightsDestination:1,KmsKeyId:1,MaxEventSize:1,MultiRegionEnabled:"b",Name:1,OrganizationEnabled:"b",RetentionPeriod:"n",Tags:"[@5]",TerminationProtectionEnabled:"b"},
+        {FieldSelectors:"(@2)",Name:1},
+        {EndsWith:"(s)",Equals:["(s)","equals","equalTo"],Field:1,NotEndsWith:"(s)",NotEquals:"(s)",NotStartsWith:"(s)",StartsWith:"(s)"},
+        {Equals:["(s)","equals","equalTo"],Type:1},
+        {InsightType:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEventDataStore { return cfnRuntime.fromCfn(CcEventDataStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -152,6 +165,11 @@ export class CcEventDataStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEventDataStoreProps = {}) {
         this._advancedEventSelectors.internalValue = config.advancedEventSelectors;
         this._billingMode = config.billingMode;
         this._contextKeySelectors.internalValue = config.contextKeySelectors;
@@ -169,6 +187,9 @@ export class CcEventDataStore extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._terminationProtectionEnabled = config.terminationProtectionEnabled;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

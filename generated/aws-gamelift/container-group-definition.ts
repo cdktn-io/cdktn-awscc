@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContainerGroupDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * The scope of the container group
@@ -92,6 +93,23 @@ export class CcContainerGroupDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_gamelift_container_group_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GameLift::ContainerGroupDefinition",l:[
+        {ContainerGroupType:1,GameServerContainerDefinition:"@1",Name:1,OperatingSystem:1,SourceVersionNumber:"n",SupportContainerDefinitions:"(@8)",Tags:"(@10)",TotalMemoryLimitMebibytes:"n",TotalVcpuLimit:"n",VersionDescription:1},
+        {ContainerName:1,DependsOn:"[@2]",EnvironmentOverride:"(@3)",ImageUri:1,LinuxCapabilities:"@4",MountPoints:"(@5)",PortConfiguration:"@6",ResolvedImageDigest:1,ServerSdkVersion:1,Vcpu:"n"},
+        {Condition:1,ContainerName:1},
+        {Name:1,Value:1},
+        {Include:"(s)"},
+        {AccessLevel:1,ContainerPath:1,InstancePath:1},
+        {ContainerPortRanges:"(@7)"},
+        {FromPort:"n",Protocol:1,ToPort:"n"},
+        {ContainerName:1,DependsOn:"[@2]",EnvironmentOverride:"(@3)",Essential:"b",HealthCheck:"@9",ImageUri:1,LinuxCapabilities:"@4",MemoryHardLimitMebibytes:"n",MountPoints:"(@5)",PortConfiguration:"@6",ResolvedImageDigest:1,Vcpu:"n"},
+        {Command:"[s]",Interval:"n",Retries:"n",StartPeriod:"n",Timeout:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContainerGroupDefinition { return cfnRuntime.fromCfn(CcContainerGroupDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +136,11 @@ export class CcContainerGroupDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContainerGroupDefinitionProps) {
         this._containerGroupType = config.containerGroupType;
         this._gameServerContainerDefinition.internalValue = config.gameServerContainerDefinition;
         this._name = config.name;
@@ -129,6 +152,9 @@ export class CcContainerGroupDefinition extends cdktn.TerraformResource {
         this._totalVcpuLimit = config.totalVcpuLimit;
         this._versionDescription = config.versionDescription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcModuleVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the module being registered.
@@ -46,6 +47,13 @@ export class CcModuleVersion extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudformation_module_version", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudFormation::ModuleVersion",l:[
+        {ModuleName:1,ModulePackage:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcModuleVersion { return cfnRuntime.fromCfn(CcModuleVersion, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -72,9 +80,17 @@ export class CcModuleVersion extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcModuleVersionProps) {
         this._moduleName = config.moduleName;
         this._modulePackage = config.modulePackage;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/pcaconnectorad_template#connector_arn CcTemplate#connector_arn}
@@ -52,6 +53,34 @@ export class CcTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_pcaconnectorad_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::PCAConnectorAD::Template",l:[
+        {ConnectorArn:1,Definition:"@1",Name:1,ReenrollAllCertificateHolders:"b",Tags:"<s>"},
+        {TemplateV2:"@2",TemplateV3:"@15",TemplateV4:"@20"},
+        {CertificateValidity:"@3",EnrollmentFlags:"@5",Extensions:"@6",GeneralFlags:"@11",PrivateKeyAttributes:"@12",PrivateKeyFlags:"@13",SubjectNameFlags:"@14",SupersededTemplates:"[s]"},
+        {RenewalPeriod:"@4",ValidityPeriod:"@4"},
+        {Period:"n",PeriodType:1},
+        {EnableKeyReuseOnNtTokenKeysetStorageFull:"b",IncludeSymmetricAlgorithms:"b",NoSecurityExtension:"b",RemoveInvalidCertificateFromPersonalStore:"b",UserInteractionRequired:"b"},
+        {ApplicationPolicies:"@7",KeyUsage:"@9"},
+        {Critical:"b",Policies:"[@8]"},
+        {PolicyObjectIdentifier:1,PolicyType:1},
+        {Critical:"b",UsageFlags:"@10"},
+        {DataEncipherment:"b",DigitalSignature:"b",KeyAgreement:"b",KeyEncipherment:"b",NonRepudiation:"b"},
+        {AutoEnrollment:"b",MachineType:"b"},
+        {CryptoProviders:"[s]",KeySpec:1,MinimalKeyLength:"n"},
+        {ClientVersion:1,ExportableKey:"b",StrongKeyProtectionRequired:"b"},
+        {RequireCommonName:"b",RequireDirectoryPath:"b",RequireDnsAsCn:"b",RequireEmail:"b",SanRequireDirectoryGuid:"b",SanRequireDns:"b",SanRequireDomainDns:"b",SanRequireEmail:"b",SanRequireSpn:"b",SanRequireUpn:"b"},
+        {CertificateValidity:"@3",EnrollmentFlags:"@5",Extensions:"@6",GeneralFlags:"@11",HashAlgorithm:1,PrivateKeyAttributes:"@16",PrivateKeyFlags:"@19",SubjectNameFlags:"@14",SupersededTemplates:"[s]"},
+        {Algorithm:1,CryptoProviders:"[s]",KeySpec:1,KeyUsageProperty:"@17",MinimalKeyLength:"n"},
+        {PropertyFlags:"@18",PropertyType:1},
+        {Decrypt:"b",KeyAgreement:"b",Sign:"b"},
+        {ClientVersion:1,ExportableKey:"b",RequireAlternateSignatureAlgorithm:"b",StrongKeyProtectionRequired:"b"},
+        {CertificateValidity:"@3",EnrollmentFlags:"@5",Extensions:"@6",GeneralFlags:"@11",HashAlgorithm:1,PrivateKeyAttributes:"@16",PrivateKeyFlags:"@21",SubjectNameFlags:"@14",SupersededTemplates:"[s]"},
+        {ClientVersion:1,ExportableKey:"b",RequireAlternateSignatureAlgorithm:"b",RequireSameKeyRenewal:"b",StrongKeyProtectionRequired:"b",UseLegacyProvider:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplate { return cfnRuntime.fromCfn(CcTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,12 +107,20 @@ export class CcTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateProps) {
         this._connectorArn = config.connectorArn;
         this._definition.internalValue = config.definition;
         this._name = config.name;
         this._reenrollAllCertificateHolders = config.reenrollAllCertificateHolders;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

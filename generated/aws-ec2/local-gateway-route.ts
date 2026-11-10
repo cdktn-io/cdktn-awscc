@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLocalGatewayRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * The CIDR block used for destination matches.
@@ -56,6 +57,13 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_local_gateway_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::LocalGatewayRoute",l:[
+        {DestinationCidrBlock:1,LocalGatewayRouteTableId:1,LocalGatewayVirtualInterfaceGroupId:1,NetworkInterfaceId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLocalGatewayRoute { return cfnRuntime.fromCfn(CcLocalGatewayRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +90,19 @@ export class CcLocalGatewayRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLocalGatewayRouteProps = {}) {
         this._destinationCidrBlock = config.destinationCidrBlock;
         this._localGatewayRouteTableId = config.localGatewayRouteTableId;
         this._localGatewayVirtualInterfaceGroupId = config.localGatewayVirtualInterfaceGroupId;
         this._networkInterfaceId = config.networkInterfaceId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

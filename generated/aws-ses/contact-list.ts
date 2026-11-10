@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcContactListProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the contact list.
@@ -56,6 +57,15 @@ export class CcContactList extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ses_contact_list", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SES::ContactList",l:[
+        {ContactListName:1,Description:1,Tags:"[@1]",Topics:"[@2]"},
+        {Key:1,Value:1},
+        {DefaultSubscriptionStatus:1,Description:1,DisplayName:1,TopicName:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcContactList { return cfnRuntime.fromCfn(CcContactList, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcContactList extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcContactListProps = {}) {
         this._contactListName = config.contactListName;
         this._description = config.description;
         this._tags.internalValue = config.tags;
         this._topics.internalValue = config.topics;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

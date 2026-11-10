@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStorageLensGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Sets the Storage Lens Group filter.
@@ -50,6 +51,18 @@ export class CcStorageLensGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_s3_storage_lens_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::S3::StorageLensGroup",l:[
+        {Filter:"@1",Name:1,Tags:"[@3]"},
+        {And:"@2",MatchAnyPrefix:"(s)",MatchAnySuffix:"(s)",MatchAnyTag:"(@3)",MatchObjectAge:"@4",MatchObjectSize:"@5",Or:"@2"},
+        {MatchAnyPrefix:"(s)",MatchAnySuffix:"(s)",MatchAnyTag:"(@3)",MatchObjectAge:"@4",MatchObjectSize:"@5"},
+        {Key:1,Value:1},
+        {DaysGreaterThan:"n",DaysLessThan:"n"},
+        {BytesGreaterThan:"n",BytesLessThan:"n"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStorageLensGroup { return cfnRuntime.fromCfn(CcStorageLensGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +89,18 @@ export class CcStorageLensGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStorageLensGroupProps) {
         this._filter.internalValue = config.filter;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

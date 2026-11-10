@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEnvironmentAccountConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of an IAM service role in the environment account. AWS Proton uses this role to provision infrastructure resources using CodeBuild-based provisioning in the associated environment account.
@@ -76,6 +77,14 @@ export class CcEnvironmentAccountConnection extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_proton_environment_account_connection", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Proton::EnvironmentAccountConnection",l:[
+        {CodebuildRoleArn:1,ComponentRoleArn:1,EnvironmentAccountId:1,EnvironmentName:1,ManagementAccountId:1,RoleArn:1,Tags:"(@1)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEnvironmentAccountConnection { return cfnRuntime.fromCfn(CcEnvironmentAccountConnection, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -102,6 +111,11 @@ export class CcEnvironmentAccountConnection extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEnvironmentAccountConnectionProps = {}) {
         this._codebuildRoleArn = config.codebuildRoleArn;
         this._componentRoleArn = config.componentRoleArn;
         this._environmentAccountId = config.environmentAccountId;
@@ -110,6 +124,9 @@ export class CcEnvironmentAccountConnection extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

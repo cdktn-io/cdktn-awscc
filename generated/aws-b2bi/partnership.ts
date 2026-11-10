@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPartnershipProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/b2bi_partnership#capabilities CcPartnership#capabilities}
@@ -60,6 +61,26 @@ export class CcPartnership extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_b2bi_partnership", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::B2BI::Partnership",l:[
+        {Capabilities:"[s]",CapabilityOptions:"@1",Email:1,Name:1,Phone:1,ProfileId:1,Tags:"[@13]"},
+        {InboundEdi:"@2",OutboundEdi:"@5"},
+        {X12:"@3"},
+        {AcknowledgmentOptions:"@4"},
+        {FunctionalAcknowledgment:1,TechnicalAcknowledgment:1},
+        {X12:"@6"},
+        {Common:"@7",WrapOptions:"@12"},
+        {ControlNumbers:"@8",Delimiters:"@9",FunctionalGroupHeaders:"@10",Gs05TimeFormat:["s","gs_05_time_format"],InterchangeControlHeaders:"@11",ValidateEdi:"b"},
+        {StartingFunctionalGroupControlNumber:"n",StartingInterchangeControlNumber:"n",StartingTransactionSetControlNumber:"n"},
+        {ComponentSeparator:1,DataElementSeparator:1,SegmentTerminator:1},
+        {ApplicationReceiverCode:1,ApplicationSenderCode:1,ResponsibleAgencyCode:1},
+        {AcknowledgmentRequestedCode:1,ReceiverId:1,ReceiverIdQualifier:1,RepetitionSeparator:1,SenderId:1,SenderIdQualifier:1,UsageIndicatorCode:1},
+        {LineLength:"n",LineTerminator:1,WrapBy:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPartnership { return cfnRuntime.fromCfn(CcPartnership, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +107,11 @@ export class CcPartnership extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPartnershipProps) {
         this._capabilities = config.capabilities;
         this._capabilityOptions.internalValue = config.capabilityOptions;
         this._email = config.email;
@@ -94,6 +120,9 @@ export class CcPartnership extends cdktn.TerraformResource {
         this._profileId = config.profileId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

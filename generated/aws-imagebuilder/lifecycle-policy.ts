@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLifecyclePolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the lifecycle policy.
@@ -80,6 +81,22 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_imagebuilder_lifecycle_policy", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ImageBuilder::LifecyclePolicy",l:[
+        {Description:1,ExecutionRole:1,Name:1,PolicyDetails:"[@1]",ResourceSelection:"@8",ResourceType:1,Status:1,Tags:"<s>"},
+        {Action:"@2",ExclusionRules:"@4",Filter:"@7"},
+        {IncludeResources:"@3",Type:1},
+        {Amis:"b",Containers:"b",Snapshots:"b"},
+        {Amis:"@5",TagMap:"<s>"},
+        {IsPublic:"b",LastLaunched:"@6",Regions:"[s]",SharedAccounts:"[s]",TagMap:"<s>"},
+        {Unit:1,Value:"n"},
+        {RetainAtLeast:"n",Type:1,Unit:1,Value:"n"},
+        {Recipes:"[@9]",TagMap:"<s>"},
+        {Name:1,SemanticVersion:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLifecyclePolicy { return cfnRuntime.fromCfn(CcLifecyclePolicy, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +123,11 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLifecyclePolicyProps) {
         this._description = config.description;
         this._executionRole = config.executionRole;
         this._name = config.name;
@@ -115,6 +137,9 @@ export class CcLifecyclePolicy extends cdktn.TerraformResource {
         this._status = config.status;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcLinkProps extends cdktn.TerraformMetaArguments {
     /**
     * The Bandwidth for the link.
@@ -74,6 +75,15 @@ export class CcLink extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_networkmanager_link", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::NetworkManager::Link",l:[
+        {Bandwidth:"@1",Description:1,GlobalNetworkId:1,Provider:0,SiteId:1,Tags:"(@2)",Type:1},
+        {DownloadSpeed:"n",UploadSpeed:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcLink { return cfnRuntime.fromCfn(CcLink, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +110,11 @@ export class CcLink extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcLinkProps) {
         this._bandwidth.internalValue = config.bandwidth;
         this._description = config.description;
         this._globalNetworkId = config.globalNetworkId;
@@ -108,6 +123,9 @@ export class CcLink extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._type = config.type;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

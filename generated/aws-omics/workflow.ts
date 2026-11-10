@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/omics_workflow#accelerators CcWorkflow#accelerators}
@@ -74,6 +75,14 @@ export class CcWorkflow extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_workflow", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::Workflow",l:[
+        {Accelerators:1,ContainerRegistryMap:0,ContainerRegistryMapUri:0,DefinitionRepository:0,DefinitionUri:1,Description:1,Engine:1,Main:1,Name:1,ParameterTemplate:"<@1>",ParameterTemplatePath:0,StorageCapacity:"n",StorageType:1,Tags:"<s>",WorkflowBucketOwnerId:0,readmeMarkdown:0,readmePath:0,readmeUri:0},
+        {Description:1,Optional:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkflow { return cfnRuntime.fromCfn(CcWorkflow, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcWorkflow extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkflowProps = {}) {
         this._accelerators = config.accelerators;
         this._definitionUri = config.definitionUri;
         this._description = config.description;
@@ -111,6 +125,9 @@ export class CcWorkflow extends cdktn.TerraformResource {
         this._storageType = config.storageType;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

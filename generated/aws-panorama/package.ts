@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPackageProps extends cdktn.TerraformMetaArguments {
     /**
     * A name for the package.
@@ -50,6 +51,15 @@ export class CcPackage extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_panorama_package", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Panorama::Package",l:[
+        {PackageName:1,StorageLocation:"@1",Tags:"(@2)"},
+        {BinaryPrefixLocation:0,Bucket:0,GeneratedPrefixLocation:0,ManifestPrefixLocation:0,RepoPrefixLocation:0},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPackage { return cfnRuntime.fromCfn(CcPackage, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +86,18 @@ export class CcPackage extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPackageProps) {
         this._packageName = config.packageName;
         this._storageLocation.internalValue = config.storageLocation;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPrivacyBudgetTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cleanrooms_privacy_budget_template#auto_refresh CcPrivacyBudgetTemplate#auto_refresh}
@@ -54,6 +55,16 @@ export class CcPrivacyBudgetTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cleanrooms_privacy_budget_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CleanRooms::PrivacyBudgetTemplate",l:[
+        {AutoRefresh:1,MembershipIdentifier:1,Parameters:"@1",PrivacyBudgetType:1,Tags:"[@3]"},
+        {BudgetParameters:"[@2]",Epsilon:"n",ResourceArn:1,UsersNoisePerQuery:"n"},
+        {AutoRefresh:1,Budget:"n",Type:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPrivacyBudgetTemplate { return cfnRuntime.fromCfn(CcPrivacyBudgetTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -80,12 +91,20 @@ export class CcPrivacyBudgetTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPrivacyBudgetTemplateProps) {
         this._autoRefresh = config.autoRefresh;
         this._membershipIdentifier = config.membershipIdentifier;
         this._parameters.internalValue = config.parameters;
         this._privacyBudgetType = config.privacyBudgetType;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

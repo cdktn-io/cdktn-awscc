@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcPhoneNumberProps extends cdktn.TerraformMetaArguments {
     /**
     * When set to true the sender ID can't be deleted. By default this is set to false.
@@ -92,6 +93,18 @@ export class CcPhoneNumber extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_phone_number", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::PhoneNumber",l:[
+        {DeletionProtectionEnabled:"b",IsoCountryCode:1,MandatoryKeywords:"@1",NumberCapabilities:"(s)",NumberType:1,OptOutListName:1,OptionalKeywords:"(@3)",SelfManagedOptOutsEnabled:"b",Tags:"(@4)",TwoWay:"@5"},
+        {HELP:"@2",STOP:"@2"},
+        {Message:1},
+        {Action:1,Keyword:1,Message:1},
+        {Key:1,Value:1},
+        {ChannelArn:1,ChannelRole:1,Enabled:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcPhoneNumber { return cfnRuntime.fromCfn(CcPhoneNumber, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -118,6 +131,11 @@ export class CcPhoneNumber extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcPhoneNumberProps) {
         this._deletionProtectionEnabled = config.deletionProtectionEnabled;
         this._isoCountryCode = config.isoCountryCode;
         this._mandatoryKeywords.internalValue = config.mandatoryKeywords;
@@ -129,6 +147,9 @@ export class CcPhoneNumber extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._twoWay.internalValue = config.twoWay;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

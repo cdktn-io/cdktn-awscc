@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcBrandProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_definition CcBrand#brand_definition}
@@ -48,6 +49,20 @@ export class CcBrand extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_brand", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Brand",l:[
+        {BrandDefinition:"@1",BrandId:1,Tags:"[@7]"},
+        {ApplicationTheme:"@2",BrandName:1,Description:1},
+        {BrandColorPalette:"@3",BrandElementStyle:"@5"},
+        {Accent:"@4",Danger:"@4",Dimension:"@4",Info:"@4",Measure:"@4",Primary:"@4",Secondary:"@4",Success:"@4",Warning:"@4"},
+        {Background:1,Foreground:1},
+        {NavbarStyle:"@6"},
+        {ContextualNavbar:"@4",GlobalNavbar:"@4"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcBrand { return cfnRuntime.fromCfn(CcBrand, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,10 +89,18 @@ export class CcBrand extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcBrandProps) {
         this._brandDefinition.internalValue = config.brandDefinition;
         this._brandId = config.brandId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

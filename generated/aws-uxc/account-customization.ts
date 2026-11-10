@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccountCustomizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The color theme assigned to the account for visual identification in the AWS Console.
@@ -50,6 +51,13 @@ export class CcAccountCustomization extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_uxc_account_customization", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::UXC::AccountCustomization",l:[
+        {AccountColor:1,VisibleRegions:"(s)",VisibleServices:"(s)"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccountCustomization { return cfnRuntime.fromCfn(CcAccountCustomization, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -76,10 +84,18 @@ export class CcAccountCustomization extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccountCustomizationProps = {}) {
         this._accountColor = config.accountColor;
         this._visibleRegions = config.visibleRegions;
         this._visibleServices = config.visibleServices;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

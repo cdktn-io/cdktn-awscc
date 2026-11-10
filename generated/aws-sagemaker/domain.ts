@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDomainProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the VPC used for non-EFS traffic. The default value is PublicInternetOnly.
@@ -110,6 +111,40 @@ export class CcDomain extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_sagemaker_domain", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SageMaker::Domain",l:[
+        {AppNetworkAccessType:1,AppSecurityGroupManagement:1,AuthMode:1,DefaultSpaceSettings:"@1",DefaultUserSettings:"@16",DomainName:1,DomainSettings:"@23",HomeEfsFileSystemCreation:1,KmsKeyId:1,SubnetIds:"[s]",TagPropagation:1,Tags:"[@27]",VpcId:1},
+        {CustomFileSystemConfigs:"[@2]",CustomPosixUserConfig:"@5",ExecutionRole:1,JupyterLabAppSettings:"@6",JupyterServerAppSettings:"@12",KernelGatewayAppSettings:"@13",SecurityGroups:"[s]",SpaceStorageSettings:"@14"},
+        {EFSFileSystemConfig:"@3",FSxLustreFileSystemConfig:["@3","fsx_lustre_file_system_config"],S3FileSystemConfig:"@4"},
+        {FileSystemId:1,FileSystemPath:1},
+        {MountPath:1,S3Uri:1},
+        {Gid:"n",Uid:"n"},
+        {AppLifecycleManagement:"@7",BuiltInLifecycleConfigArn:1,CodeRepositories:"[@9]",CustomImages:"[@10]",DefaultResourceSpec:"@11",LifecycleConfigArns:"[s]"},
+        {IdleSettings:"@8"},
+        {IdleTimeoutInMinutes:"n",LifecycleManagement:1,MaxIdleTimeoutInMinutes:"n",MinIdleTimeoutInMinutes:"n"},
+        {RepositoryUrl:1},
+        {AppImageConfigName:1,ImageName:1,ImageVersionNumber:"n"},
+        {InstanceType:1,LifecycleConfigArn:1,SageMakerImageArn:1,SageMakerImageVersionArn:1,TrainingPlanArn:1},
+        {DefaultResourceSpec:"@11",LifecycleConfigArns:"[s]"},
+        {CustomImages:"[@10]",DefaultResourceSpec:"@11",LifecycleConfigArns:"[s]"},
+        {DefaultEbsStorageSettings:"@15"},
+        {DefaultEbsVolumeSizeInGb:"n",MaximumEbsVolumeSizeInGb:"n"},
+        {AutoMountHomeEFS:1,CodeEditorAppSettings:"@17",CustomFileSystemConfigs:"[@2]",CustomPosixUserConfig:"@5",DefaultLandingUri:1,ExecutionRole:1,JupyterLabAppSettings:"@6",JupyterServerAppSettings:"@12",KernelGatewayAppSettings:"@13",RSessionAppSettings:"@18",RStudioServerProAppSettings:"@19",SecurityGroups:"[s]",SharingSettings:"@20",SpaceStorageSettings:"@14",StudioWebPortal:1,StudioWebPortalSettings:"@21"},
+        {AppLifecycleManagement:"@7",BuiltInLifecycleConfigArn:1,CustomImages:"[@10]",DefaultResourceSpec:"@11",LifecycleConfigArns:"[s]"},
+        {CustomImages:"[@10]",DefaultResourceSpec:"@11"},
+        {AccessStatus:1,UserGroup:1},
+        {NotebookOutputOption:1,S3KmsKeyId:1,S3OutputPath:1},
+        {HiddenAppTypes:"(s)",HiddenInstanceTypes:"(s)",HiddenMlTools:"(s)",HiddenSageMakerImageVersionAliases:"(@22)"},
+        {SageMakerImageName:1,VersionAliases:"[s]"},
+        {DockerSettings:"@24",ExecutionRoleIdentityConfig:1,IpAddressType:1,RStudioServerProDomainSettings:"@25",SecurityGroupIds:"[s]",UnifiedStudioSettings:"@26"},
+        {EnableDockerAccess:1,VpcOnlyTrustedAccounts:"[s]"},
+        {DefaultResourceSpec:"@11",DomainExecutionRoleArn:1,RStudioConnectUrl:1,RStudioPackageManagerUrl:1},
+        {DomainAccountId:1,DomainId:1,DomainRegion:1,EnvironmentId:1,ProjectId:1,ProjectS3Path:1,StudioWebPortalAccess:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDomain { return cfnRuntime.fromCfn(CcDomain, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -136,6 +171,11 @@ export class CcDomain extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDomainProps) {
         this._appNetworkAccessType = config.appNetworkAccessType;
         this._appSecurityGroupManagement = config.appSecurityGroupManagement;
         this._authMode = config.authMode;
@@ -150,6 +190,9 @@ export class CcDomain extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcId = config.vpcId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

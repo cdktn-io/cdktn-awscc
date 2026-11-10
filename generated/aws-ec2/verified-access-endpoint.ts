@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcVerifiedAccessEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The DNS name for users to reach your application.
@@ -128,6 +129,20 @@ export class CcVerifiedAccessEndpoint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_verified_access_endpoint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::VerifiedAccessEndpoint",l:[
+        {ApplicationDomain:1,AttachmentType:1,CidrOptions:"@1",Description:1,DomainCertificateArn:1,EndpointDomainPrefix:1,EndpointType:1,LoadBalancerOptions:"@3",NetworkInterfaceOptions:"@4",PolicyDocument:1,PolicyEnabled:"b",RdsOptions:"@5",SecurityGroupIds:"(s)",SseSpecification:"@6",Tags:"(@7)",VerifiedAccessGroupId:1},
+        {Cidr:1,PortRanges:"(@2)",Protocol:1,SubnetIds:"(s)"},
+        {FromPort:"n",ToPort:"n"},
+        {LoadBalancerArn:1,Port:"n",PortRanges:"(@2)",Protocol:1,SubnetIds:"(s)"},
+        {NetworkInterfaceId:1,Port:"n",PortRanges:"(@2)",Protocol:1},
+        {Port:"n",Protocol:1,RdsDbClusterArn:1,RdsDbInstanceArn:1,RdsDbProxyArn:1,RdsEndpoint:1,SubnetIds:"(s)"},
+        {CustomerManagedKeyEnabled:"b",KmsKeyArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcVerifiedAccessEndpoint { return cfnRuntime.fromCfn(CcVerifiedAccessEndpoint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -154,6 +169,11 @@ export class CcVerifiedAccessEndpoint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcVerifiedAccessEndpointProps) {
         this._applicationDomain = config.applicationDomain;
         this._attachmentType = config.attachmentType;
         this._cidrOptions.internalValue = config.cidrOptions;
@@ -171,6 +191,9 @@ export class CcVerifiedAccessEndpoint extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._verifiedAccessGroupId = config.verifiedAccessGroupId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

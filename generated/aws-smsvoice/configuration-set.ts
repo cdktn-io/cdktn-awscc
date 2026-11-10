@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcConfigurationSetProps extends cdktn.TerraformMetaArguments {
     /**
     * The name to use for the configuration set.
@@ -68,6 +69,18 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_smsvoice_configuration_set", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SMSVOICE::ConfigurationSet",l:[
+        {ConfigurationSetName:1,DefaultSenderId:1,EventDestinations:"[@1]",MessageFeedbackEnabled:"b",ProtectConfigurationId:1,Tags:"(@5)"},
+        {CloudWatchLogsDestination:["@2","cloudwatch_logs_destination"],Enabled:"b",EventDestinationName:1,KinesisFirehoseDestination:"@3",MatchingEventTypes:"(s)",SnsDestination:"@4"},
+        {IamRoleArn:1,LogGroupArn:1},
+        {DeliveryStreamArn:1,IamRoleArn:1},
+        {TopicArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcConfigurationSet { return cfnRuntime.fromCfn(CcConfigurationSet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +107,11 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcConfigurationSetProps = {}) {
         this._configurationSetName = config.configurationSetName;
         this._defaultSenderId = config.defaultSenderId;
         this._eventDestinations.internalValue = config.eventDestinations;
@@ -101,6 +119,9 @@ export class CcConfigurationSet extends cdktn.TerraformResource {
         this._protectConfigurationId = config.protectConfigurationId;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

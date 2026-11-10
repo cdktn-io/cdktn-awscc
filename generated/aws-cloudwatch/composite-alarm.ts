@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcCompositeAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration that applies to the notifications this alarm sends when it performs its actions.
@@ -104,6 +105,16 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cloudwatch_composite_alarm", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::CloudWatch::CompositeAlarm",l:[
+        {ActionConfiguration:"@1",ActionsEnabled:"b",ActionsSuppressor:1,ActionsSuppressorExtensionPeriod:"n",ActionsSuppressorWaitPeriod:"n",AlarmActions:"[s]",AlarmDescription:1,AlarmName:1,AlarmRule:1,InsufficientDataActions:"[s]",OKActions:"[s]",Tags:"[@3]"},
+        {AlarmTagsPropagation:"@2"},
+        {Enabled:"b",ExcludedTagKeys:"(s)",IncludedTagKeys:"(s)"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcCompositeAlarm { return cfnRuntime.fromCfn(CcCompositeAlarm, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -130,6 +141,11 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcCompositeAlarmProps) {
         this._actionConfiguration.internalValue = config.actionConfiguration;
         this._actionsEnabled = config.actionsEnabled;
         this._actionsSuppressor = config.actionsSuppressor;
@@ -143,6 +159,9 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
         this._okActions = config.okActions;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

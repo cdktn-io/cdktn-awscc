@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcStackSetConstraintProps extends cdktn.TerraformMetaArguments {
     /**
     * The language code.
@@ -86,6 +87,13 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_servicecatalog_stack_set_constraint", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ServiceCatalog::StackSetConstraint",l:[
+        {AcceptLanguage:1,AccountList:"[s]",AdminRole:1,Description:1,ExecutionRole:1,PortfolioId:1,ProductId:1,RegionList:"[s]",StackInstanceControl:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcStackSetConstraint { return cfnRuntime.fromCfn(CcStackSetConstraint, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -112,6 +120,11 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcStackSetConstraintProps) {
         this._acceptLanguage = config.acceptLanguage;
         this._accountList = config.accountList;
         this._adminRole = config.adminRole;
@@ -122,6 +135,9 @@ export class CcStackSetConstraint extends cdktn.TerraformResource {
         this._regionList = config.regionList;
         this._stackInstanceControl = config.stackInstanceControl;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

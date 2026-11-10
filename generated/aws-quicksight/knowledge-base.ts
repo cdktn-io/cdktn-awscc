@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcKnowledgeBaseProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_knowledge_base#access_control_configuration CcKnowledgeBase#access_control_configuration}
@@ -80,6 +81,22 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_knowledge_base", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::KnowledgeBase",l:[
+        {AccessControlConfiguration:"@1",AwsAccountId:1,DataSourceArn:1,Description:1,IsEmailNotificationOptedForIngestionFailures:"b",KnowledgeBaseConfiguration:"@2",KnowledgeBaseId:1,MediaExtractionConfiguration:"@4",Name:1,Permissions:"[@8]",PrimaryOwnerArn:1,Tags:"[@9]"},
+        {IsACLEnabled:"b"},
+        {TemplateConfiguration:"@3"},
+        {Template:"j"},
+        {AudioExtractionConfiguration:"@5",ImageExtractionConfiguration:"@6",VideoExtractionConfiguration:"@7"},
+        {AudioExtractionStatus:1},
+        {ImageExtractionStatus:1},
+        {VideoExtractionStatus:1,VideoExtractionType:1},
+        {Actions:"[s]",Principal:1,Resource:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcKnowledgeBase { return cfnRuntime.fromCfn(CcKnowledgeBase, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +123,11 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcKnowledgeBaseProps) {
         this._accessControlConfiguration.internalValue = config.accessControlConfiguration;
         this._awsAccountId = config.awsAccountId;
         this._dataSourceArn = config.dataSourceArn;
@@ -119,6 +141,9 @@ export class CcKnowledgeBase extends cdktn.TerraformResource {
         this._primaryOwnerArn = config.primaryOwnerArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

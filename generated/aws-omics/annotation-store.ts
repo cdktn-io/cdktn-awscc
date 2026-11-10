@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAnnotationStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/omics_annotation_store#description CcAnnotationStore#description}
@@ -60,6 +61,17 @@ export class CcAnnotationStore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_omics_annotation_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Omics::AnnotationStore",l:[
+        {Description:1,Name:1,Reference:"@1",SseConfig:"@2",StoreFormat:1,StoreOptions:"@3",Tags:"<s>"},
+        {ReferenceArn:1},
+        {KeyArn:1,Type:1},
+        {TsvStoreOptions:"@4"},
+        {AnnotationType:1,FormatToHeader:"<s>",Schema:"[<s>]"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAnnotationStore { return cfnRuntime.fromCfn(CcAnnotationStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -86,6 +98,11 @@ export class CcAnnotationStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAnnotationStoreProps) {
         this._description = config.description;
         this._name = config.name;
         this._reference.internalValue = config.reference;
@@ -94,6 +111,9 @@ export class CcAnnotationStore extends cdktn.TerraformResource {
         this._storeOptions.internalValue = config.storeOptions;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

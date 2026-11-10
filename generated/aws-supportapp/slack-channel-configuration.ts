@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSlackChannelConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * The channel ID in Slack, which identifies a channel within a workspace.
@@ -80,6 +81,13 @@ export class CcSlackChannelConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_supportapp_slack_channel_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SupportApp::SlackChannelConfiguration",l:[
+        {ChannelId:1,ChannelName:1,ChannelRoleArn:1,NotifyOnAddCorrespondenceToCase:"b",NotifyOnCaseSeverity:1,NotifyOnCreateOrReopenCase:"b",NotifyOnResolveCase:"b",TeamId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSlackChannelConfiguration { return cfnRuntime.fromCfn(CcSlackChannelConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -106,6 +114,11 @@ export class CcSlackChannelConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSlackChannelConfigurationProps) {
         this._channelId = config.channelId;
         this._channelName = config.channelName;
         this._channelRoleArn = config.channelRoleArn;
@@ -115,6 +128,9 @@ export class CcSlackChannelConfiguration extends cdktn.TerraformResource {
         this._notifyOnResolveCase = config.notifyOnResolveCase;
         this._teamId = config.teamId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

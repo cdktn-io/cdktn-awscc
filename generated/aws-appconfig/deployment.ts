@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDeploymentProps extends cdktn.TerraformMetaArguments {
     /**
     * The application ID.
@@ -84,6 +85,15 @@ export class CcDeployment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_appconfig_deployment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AppConfig::Deployment",l:[
+        {ApplicationId:1,ConfigurationProfileId:1,ConfigurationVersion:1,DeploymentStrategyId:1,Description:1,DynamicExtensionParameters:"[@1]",EnvironmentId:1,KmsKeyIdentifier:1,Tags:"(@2)"},
+        {ExtensionReference:1,ParameterName:1,ParameterValue:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDeployment { return cfnRuntime.fromCfn(CcDeployment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -110,6 +120,11 @@ export class CcDeployment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDeploymentProps) {
         this._applicationId = config.applicationId;
         this._configurationProfileId = config.configurationProfileId;
         this._configurationVersion = config.configurationVersion;
@@ -120,6 +135,9 @@ export class CcDeployment extends cdktn.TerraformResource {
         this._kmsKeyIdentifier = config.kmsKeyIdentifier;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcComputeEnvironmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/batch_compute_environment#compute_environment_name CcComputeEnvironment#compute_environment_name}
@@ -82,6 +83,30 @@ export class CcComputeEnvironment extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_batch_compute_environment", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Batch::ComputeEnvironment",l:[
+        {ComputeEnvironmentName:1,ComputeResources:"@1",Context:1,EcsSettings:"@14",EksConfiguration:"@15",ReplaceComputeEnvironment:"b",ServiceRole:1,State:1,Tags:"<s>",Type:1,UnmanagedvCpus:"n",UpdatePolicy:"@17"},
+        {AllocationStrategy:1,BidPercentage:"n",CapacityTags:"<s>",DesiredvCpus:"n",Ec2Configuration:["[@2]","ec_2_configuration"],Ec2KeyPair:["s","ec_2_key_pair"],ImageId:1,InstanceRole:1,InstanceTypes:"[s]",LaunchTemplate:"@3",ManagedInstancesProvider:"@5",MaxvCpus:"n",MinvCpus:"n",PlacementGroup:1,ScalingPolicy:"@13",SecurityGroupIds:"[s]",SpotIamFleetRole:1,Subnets:"[s]",Tags:"<s>",Type:1,UpdateToLatestImageVersion:"b"},
+        {BatchImageStatus:1,ImageIdOverride:1,ImageKubernetesVersion:1,ImageType:1},
+        {LaunchTemplateId:1,LaunchTemplateName:1,Overrides:"[@4]",UserdataType:1,Version:1},
+        {LaunchTemplateId:1,LaunchTemplateName:1,TargetInstanceTypes:"[s]",UserdataType:1,Version:1},
+        {InfrastructureOptimization:"@6",InfrastructureRoleArn:1,InstanceLaunchTemplate:"@7",PropagateTags:1},
+        {ScaleInAfter:"n"},
+        {CapacityOptionType:1,CapacityReservations:"@8",Ec2InstanceProfileArn:["s","ec_2_instance_profile_arn"],FipsEnabled:"b",InstanceMetadataTagsPropagation:"b",InstanceRequirements:"@9",LocalStorageConfiguration:"@10",Monitoring:1,NetworkConfiguration:"@11",StorageConfiguration:"@12"},
+        {ReservationGroupArn:1,ReservationPreference:1},
+        {AllowedInstanceTypes:"[s]"},
+        {UseLocalStorage:"b"},
+        {SecurityGroups:"[s]",Subnets:"[s]"},
+        {StorageSizeGiB:"n"},
+        {MinScaleDownDelayMinutes:"n"},
+        {ContainerInsights:1},
+        {AccessEntry:"@16",EksClusterArn:1,KubernetesNamespace:1},
+        {DesiredState:1,Status:0},
+        {JobExecutionTimeoutMinutes:"n",TerminateJobsOnUpdate:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcComputeEnvironment { return cfnRuntime.fromCfn(CcComputeEnvironment, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -108,6 +133,11 @@ export class CcComputeEnvironment extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcComputeEnvironmentProps) {
         this._computeEnvironmentName = config.computeEnvironmentName;
         this._computeResources.internalValue = config.computeResources;
         this._context = config.context;
@@ -121,6 +151,9 @@ export class CcComputeEnvironment extends cdktn.TerraformResource {
         this._unmanagedvCpus = config.unmanagedvCpus;
         this._updatePolicy.internalValue = config.updatePolicy;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

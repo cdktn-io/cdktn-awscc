@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFargateProfileProps extends cdktn.TerraformMetaArguments {
     /**
     * Name of the Cluster
@@ -64,6 +65,15 @@ export class CcFargateProfile extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_eks_fargate_profile", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EKS::FargateProfile",l:[
+        {ClusterName:1,FargateProfileName:1,PodExecutionRoleArn:1,Selectors:"[@1]",Subnets:"[s]",Tags:"[@2]"},
+        {Labels:"[@2]",Namespace:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFargateProfile { return cfnRuntime.fromCfn(CcFargateProfile, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -90,6 +100,11 @@ export class CcFargateProfile extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFargateProfileProps) {
         this._clusterName = config.clusterName;
         this._fargateProfileName = config.fargateProfileName;
         this._podExecutionRoleArn = config.podExecutionRoleArn;
@@ -97,6 +112,9 @@ export class CcFargateProfile extends cdktn.TerraformResource {
         this._subnets = config.subnets;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcIdentityPoolPrincipalTagProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_identity_pool_principal_tag#identity_pool_id CcIdentityPoolPrincipalTag#identity_pool_id}
@@ -48,6 +49,13 @@ export class CcIdentityPoolPrincipalTag extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_cognito_identity_pool_principal_tag", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Cognito::IdentityPoolPrincipalTag",l:[
+        {IdentityPoolId:1,IdentityProviderName:1,PrincipalTags:"j",UseDefaults:"b"}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcIdentityPoolPrincipalTag { return cfnRuntime.fromCfn(CcIdentityPoolPrincipalTag, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -74,11 +82,19 @@ export class CcIdentityPoolPrincipalTag extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcIdentityPoolPrincipalTagProps) {
         this._identityPoolId = config.identityPoolId;
         this._identityProviderName = config.identityProviderName;
         this._principalTags = config.principalTags;
         this._useDefaults = config.useDefaults;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

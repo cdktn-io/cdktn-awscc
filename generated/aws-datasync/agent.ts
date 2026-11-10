@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAgentProps extends cdktn.TerraformMetaArguments {
     /**
     * Activation key of the Agent.
@@ -68,6 +69,14 @@ export class CcAgent extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_datasync_agent", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DataSync::Agent",l:[
+        {ActivationKey:1,AgentName:1,SecurityGroupArns:"[s]",SubnetArns:"[s]",Tags:"(@1)",VpcEndpointId:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAgent { return cfnRuntime.fromCfn(CcAgent, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -94,6 +103,11 @@ export class CcAgent extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAgentProps = {}) {
         this._activationKey = config.activationKey;
         this._agentName = config.agentName;
         this._securityGroupArns = config.securityGroupArns;
@@ -101,6 +115,9 @@ export class CcAgent extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._vpcEndpointId = config.vpcEndpointId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

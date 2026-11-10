@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcListenerRuleProps extends cdktn.TerraformMetaArguments {
     /**
     * The actions.
@@ -67,6 +68,33 @@ export class CcListenerRule extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_listener_rule", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::ListenerRule",l:[
+        {Actions:"(@1)",Conditions:"(@11)",ListenerArn:1,Priority:"n",Tags:"[@16]",Transforms:"(@18)"},
+        {AuthenticateCognitoConfig:"@2",AuthenticateOidcConfig:"@3",FixedResponseConfig:"@4",ForwardConfig:"@5",JwtValidationConfig:"@8",Order:"n",RedirectConfig:"@10",TargetGroupArn:1,Type:1},
+        {AuthenticationRequestExtraParams:"<s>",OnUnauthenticatedRequest:1,Scope:1,SessionCookieName:1,SessionTimeout:"n",UserPoolArn:1,UserPoolClientId:1,UserPoolDomain:1},
+        {AuthenticationRequestExtraParams:"<s>",AuthorizationEndpoint:1,ClientId:1,ClientSecret:1,Issuer:1,OnUnauthenticatedRequest:1,Scope:1,SessionCookieName:1,SessionTimeout:"n",TokenEndpoint:1,UseExistingClientSecret:"b",UserInfoEndpoint:1},
+        {ContentType:1,MessageBody:1,StatusCode:1},
+        {TargetGroupStickinessConfig:"@6",TargetGroups:"(@7)"},
+        {DurationSeconds:"n",Enabled:"b"},
+        {TargetGroupArn:1,Weight:"n"},
+        {AdditionalClaims:"[@9]",Issuer:1,JwksEndpoint:1},
+        {Format:1,Name:1,Values:"[s]"},
+        {Host:1,Path:1,Port:1,Protocol:1,Query:1,StatusCode:1},
+        {Field:1,HostHeaderConfig:"@12",HttpHeaderConfig:"@13",HttpRequestMethodConfig:"@14",PathPatternConfig:"@12",QueryStringConfig:"@15",RegexValues:"(s)",SourceIpConfig:"@17",Values:"(s)"},
+        {RegexValues:"(s)",Values:"(s)"},
+        {HttpHeaderName:1,RegexValues:"(s)",Values:"(s)"},
+        {Values:"(s)"},
+        {Values:"(@16)"},
+        {Key:1,Value:1},
+        {IpAddressType:1,Values:"(s)"},
+        {HostHeaderRewriteConfig:"@19",Type:1,UrlRewriteConfig:"@19"},
+        {Rewrites:"(@20)"},
+        {Regex:1,Replace:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcListenerRule { return cfnRuntime.fromCfn(CcListenerRule, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -93,6 +121,11 @@ export class CcListenerRule extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcListenerRuleProps) {
         this._actions.internalValue = config.actions;
         this._conditions.internalValue = config.conditions;
         this._listenerArn = config.listenerArn;
@@ -100,6 +133,9 @@ export class CcListenerRule extends cdktn.TerraformResource {
         this._tags.internalValue = config.tags;
         this._transforms.internalValue = config.transforms;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

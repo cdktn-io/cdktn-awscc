@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcWorkspaceIpGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the group.
@@ -56,6 +57,15 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_workspaces_workspace_ip_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::WorkSpaces::WorkspaceIpGroup",l:[
+        {GroupDesc:1,GroupName:1,Tags:"[@1]",UserRules:"[@2]"},
+        {Key:1,Value:1},
+        {IpRule:1,RuleDesc:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcWorkspaceIpGroup { return cfnRuntime.fromCfn(CcWorkspaceIpGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +92,19 @@ export class CcWorkspaceIpGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcWorkspaceIpGroupProps) {
         this._groupDesc = config.groupDesc;
         this._groupName = config.groupName;
         this._tags.internalValue = config.tags;
         this._userRules.internalValue = config.userRules;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

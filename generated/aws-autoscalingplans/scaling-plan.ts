@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcScalingPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * A CloudFormation stack or a set of tags. You can create one scaling plan per application source. The ApplicationSource property must be present to ensure interoperability with the AWS Auto Scaling console.
@@ -44,6 +45,21 @@ export class CcScalingPlan extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_autoscalingplans_scaling_plan", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AutoScalingPlans::ScalingPlan",l:[
+        {ApplicationSource:"@1",ScalingInstructions:"[@3]"},
+        {CloudFormationStackARN:["s","cloudformation_stack_arn"],TagFilters:"[@2]"},
+        {Key:1,Values:"[s]"},
+        {CustomizedLoadMetricSpecification:"@4",DisableDynamicScaling:"b",MaxCapacity:"n",MinCapacity:"n",PredefinedLoadMetricSpecification:"@6",PredictiveScalingMaxCapacityBehavior:1,PredictiveScalingMaxCapacityBuffer:"n",PredictiveScalingMode:1,ResourceId:1,ScalableDimension:1,ScalingPolicyUpdateBehavior:1,ScheduledActionBufferTime:"n",ServiceNamespace:1,TargetTrackingConfigurations:"[@7]"},
+        {Dimensions:"[@5]",MetricName:1,Namespace:1,Statistic:1,Unit:1},
+        {Name:1,Value:1},
+        {PredefinedLoadMetricType:1,ResourceLabel:1},
+        {CustomizedScalingMetricSpecification:"@4",DisableScaleIn:"b",EstimatedInstanceWarmup:"n",PredefinedScalingMetricSpecification:"@8",ScaleInCooldown:"n",ScaleOutCooldown:"n",TargetValue:"n"},
+        {PredefinedScalingMetricType:1,ResourceLabel:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcScalingPlan { return cfnRuntime.fromCfn(CcScalingPlan, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +86,17 @@ export class CcScalingPlan extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcScalingPlanProps) {
         this._applicationSource.internalValue = config.applicationSource;
         this._scalingInstructions.internalValue = config.scalingInstructions;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

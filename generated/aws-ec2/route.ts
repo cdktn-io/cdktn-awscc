@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcRouteProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the carrier gateway.
@@ -129,6 +130,13 @@ export class CcRoute extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_ec2_route", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::EC2::Route",l:[
+        {CarrierGatewayId:1,CoreNetworkArn:1,DestinationCidrBlock:1,DestinationIpv6CidrBlock:["s","destination_ipv_6_cidr_block"],DestinationPrefixListId:1,EgressOnlyInternetGatewayId:1,GatewayId:1,InstanceId:1,LocalGatewayId:1,NatGatewayId:1,NetworkInterfaceId:1,OdbNetworkArn:1,RouteTableId:1,TransitGatewayId:1,VpcEndpointId:1,VpcPeeringConnectionId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcRoute { return cfnRuntime.fromCfn(CcRoute, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -155,6 +163,11 @@ export class CcRoute extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcRouteProps) {
         this._carrierGatewayId = config.carrierGatewayId;
         this._coreNetworkArn = config.coreNetworkArn;
         this._destinationCidrBlock = config.destinationCidrBlock;
@@ -172,6 +185,9 @@ export class CcRoute extends cdktn.TerraformResource {
         this._vpcEndpointId = config.vpcEndpointId;
         this._vpcPeeringConnectionId = config.vpcPeeringConnectionId;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

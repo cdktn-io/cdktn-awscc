@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTemplateProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_template#aws_account_id CcTemplate#aws_account_id}
@@ -73,6 +74,19 @@ export class CcTemplate extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_template", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Template",l:[
+        {AwsAccountId:1,Definition:0,Name:1,Permissions:"[@1]",SourceEntity:"@2",Tags:"[@6]",TemplateId:1,ValidationStrategy:0,VersionDescription:1},
+        {Actions:"[s]",Principal:1,Resource:0},
+        {SourceAnalysis:"@3",SourceTemplate:"@5"},
+        {Arn:1,DataSetReferences:"[@4]",TopicReferences:0},
+        {DataSetArn:1,DataSetPlaceholder:1},
+        {Arn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTemplate { return cfnRuntime.fromCfn(CcTemplate, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -99,6 +113,11 @@ export class CcTemplate extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTemplateProps) {
         this._awsAccountId = config.awsAccountId;
         this._name = config.name;
         this._permissions.internalValue = config.permissions;
@@ -107,6 +126,9 @@ export class CcTemplate extends cdktn.TerraformResource {
         this._templateId = config.templateId;
         this._versionDescription = config.versionDescription;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTopicProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_topic#aws_account_id CcTopic#aws_account_id}
@@ -74,6 +75,41 @@ export class CcTopic extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_quicksight_topic", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::QuickSight::Topic",l:[
+        {AwsAccountId:1,ConfigOptions:"@1",CustomInstructions:"@2",DataSets:"[@3]",Description:1,FolderArns:"[s]",Name:1,Tags:"[@28]",TopicId:1,UserExperienceVersion:1},
+        {QBusinessInsightsEnabled:"b"},
+        {CustomInstructionsString:1},
+        {CalculatedFields:"[@4]",Columns:"[@11]",DataAggregation:"@12",DatasetArn:1,DatasetDescription:1,DatasetName:1,Filters:"[@13]",NamedEntities:"[@24]"},
+        {Aggregation:1,AllowedAggregations:"[s]",CalculatedFieldDescription:1,CalculatedFieldName:1,CalculatedFieldSynonyms:"[s]",CellValueSynonyms:"[@5]",ColumnDataRole:1,ComparativeOrder:"@6",DefaultFormatting:"@7",DisableIndexing:"b",Expression:1,IsIncludedInTopic:"b",NeverAggregateInFilter:"b",NonAdditive:"b",NotAllowedAggregations:"[s]",SemanticType:"@10",TimeGranularity:1},
+        {CellValue:1,Synonyms:"[s]"},
+        {SpecifedOrder:"[s]",TreatUndefinedSpecifiedValues:1,UseOrdering:1},
+        {DisplayFormat:1,DisplayFormatOptions:"@8"},
+        {BlankCellFormat:1,CurrencySymbol:1,DateFormat:1,DecimalSeparator:1,FractionDigits:"n",GroupingSeparator:1,NegativeFormat:"@9",Prefix:1,Suffix:1,UnitScaler:1,UseBlankCellFormat:"b",UseGrouping:"b"},
+        {Prefix:1,Suffix:1},
+        {FalseyCellValue:1,FalseyCellValueSynonyms:"[s]",SubTypeName:1,TruthyCellValue:1,TruthyCellValueSynonyms:"[s]",TypeName:1,TypeParameters:"<s>"},
+        {Aggregation:1,AllowedAggregations:"[s]",CellValueSynonyms:"[@5]",ColumnDataRole:1,ColumnDescription:1,ColumnFriendlyName:1,ColumnName:1,ColumnSynonyms:"[s]",ComparativeOrder:"@6",DefaultFormatting:"@7",DisableIndexing:"b",IsIncludedInTopic:"b",NeverAggregateInFilter:"b",NonAdditive:"b",NotAllowedAggregations:"[s]",SemanticType:"@10",TimeGranularity:1},
+        {DatasetRowDateGranularity:1,DefaultDateColumnName:1},
+        {CategoryFilter:"@14",DateRangeFilter:"@17",FilterClass:1,FilterDescription:1,FilterName:1,FilterSynonyms:"[s]",FilterType:1,NumericEqualityFilter:"@20",NumericRangeFilter:"@22",OperandFieldName:1,RelativeDateFilter:"@23"},
+        {CategoryFilterFunction:1,CategoryFilterType:1,Constant:"@15",Inverse:"b"},
+        {CollectiveConstant:"@16",ConstantType:1,SingularConstant:1},
+        {ValueList:"[s]"},
+        {Constant:"@18",Inclusive:"b"},
+        {ConstantType:1,RangeConstant:"@19"},
+        {Maximum:1,Minimum:1},
+        {Aggregation:1,Constant:"@21"},
+        {ConstantType:1,SingularConstant:1},
+        {Aggregation:1,Constant:"@18",Inclusive:"b"},
+        {Constant:"@21",RelativeDateFilterFunction:1,TimeGranularity:1},
+        {Definition:"[@25]",EntityDescription:1,EntityName:1,EntitySynonyms:"[s]",SemanticEntityType:"@27"},
+        {FieldName:1,Metric:"@26",PropertyName:1,PropertyRole:1,PropertyUsage:1},
+        {Aggregation:1,AggregationFunctionParameters:"<s>"},
+        {SubTypeName:1,TypeName:1,TypeParameters:"<s>"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTopic { return cfnRuntime.fromCfn(CcTopic, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +136,11 @@ export class CcTopic extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTopicProps = {}) {
         this._awsAccountId = config.awsAccountId;
         this._configOptions.internalValue = config.configOptions;
         this._customInstructions.internalValue = config.customInstructions;
@@ -111,6 +152,9 @@ export class CcTopic extends cdktn.TerraformResource {
         this._topicId = config.topicId;
         this._userExperienceVersion = config.userExperienceVersion;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

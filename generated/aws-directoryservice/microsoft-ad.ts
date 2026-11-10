@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMicrosoftADProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies an alias for a directory and assigns the alias to the directory. The alias is used to construct the access URL for the directory, such as http://<alias>.awsapps.com. By default, AWS CloudFormation does not create an alias.
@@ -74,6 +75,14 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_directoryservice_microsoft_ad", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::DirectoryService::MicrosoftAD",l:[
+        {CreateAlias:"b",Edition:1,EnableSso:"b",Name:1,Password:1,ShortName:1,VpcSettings:"@1"},
+        {SubnetIds:"(s)",VpcId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMicrosoftAD { return cfnRuntime.fromCfn(CcMicrosoftAD, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +109,11 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMicrosoftADProps) {
         this._createAlias = config.createAlias;
         this._edition = config.edition;
         this._enableSso = config.enableSso;
@@ -108,6 +122,9 @@ export class CcMicrosoftAD extends cdktn.TerraformResource {
         this._shortName = config.shortName;
         this._vpcSettings.internalValue = config.vpcSettings;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

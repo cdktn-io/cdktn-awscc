@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcSuiteDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/iotcoredeviceadvisor_suite_definition#suite_definition_configuration CcSuiteDefinition#suite_definition_configuration}
@@ -42,6 +43,16 @@ export class CcSuiteDefinition extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iotcoredeviceadvisor_suite_definition", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoTCoreDeviceAdvisor::SuiteDefinition",l:[
+        {SuiteDefinitionConfiguration:"@1",Tags:"(@3)"},
+        {DevicePermissionRoleArn:1,Devices:"[@2]",IntendedForQualification:"b",RootGroup:1,SuiteDefinitionName:1},
+        {CertificateArn:1,ThingArn:1},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcSuiteDefinition { return cfnRuntime.fromCfn(CcSuiteDefinition, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -68,9 +79,17 @@ export class CcSuiteDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcSuiteDefinitionProps) {
         this._suiteDefinitionConfiguration.internalValue = config.suiteDefinitionConfiguration;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

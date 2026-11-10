@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcEntitlementProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the application
@@ -44,6 +45,17 @@ export class CcEntitlement extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_accountaccess_entitlement", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::AccountAccess::Entitlement",l:[
+        {ApplicationArn:1,Entitlement:"@1"},
+        {PrincipalRole:"@2"},
+        {Account:0,Principal:"@3",RoleArn:1},
+        {IdentityCenter:"@4"},
+        {GroupId:1,UserId:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcEntitlement { return cfnRuntime.fromCfn(CcEntitlement, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +82,17 @@ export class CcEntitlement extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcEntitlementProps) {
         this._applicationArn = config.applicationArn;
         this._entitlement.internalValue = config.entitlement;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

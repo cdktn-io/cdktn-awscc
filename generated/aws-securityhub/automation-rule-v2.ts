@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAutomationRuleV2Props extends cdktn.TerraformMetaArguments {
     /**
     * A list of actions to be performed when the rule criteria is met
@@ -74,6 +75,30 @@ export class CcAutomationRuleV2 extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_securityhub_automation_rule_v2", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::SecurityHub::AutomationRuleV2",l:[
+        {Actions:"[@1]",Criteria:"@4",Description:1,RuleName:1,RuleOrder:"n",RuleStatus:1,Tags:"<s>"},
+        {ExternalIntegrationConfiguration:"@2",FindingFieldsUpdate:"@3",Type:1},
+        {ConnectorArn:1},
+        {Comment:1,SeverityId:"n",StatusId:"n"},
+        {OcsfFindingCriteria:"@5"},
+        {CompositeFilters:"[@6]",CompositeOperator:1},
+        {BooleanFilters:"[@7]",DateFilters:"[@9]",MapFilters:"[@12]",NumberFilters:"[@14]",Operator:1,StringFilters:"[@16]"},
+        {FieldName:1,Filter:"@8"},
+        {Value:"b"},
+        {FieldName:1,Filter:"@10"},
+        {DateRange:"@11",End:1,Start:1},
+        {Unit:1,Value:"n"},
+        {FieldName:1,Filter:"@13"},
+        {Comparison:1,Key:1,Value:1},
+        {FieldName:1,Filter:"@15"},
+        {Eq:"n",Gte:"n",Lte:"n"},
+        {FieldName:1,Filter:"@17"},
+        {Comparison:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAutomationRuleV2 { return cfnRuntime.fromCfn(CcAutomationRuleV2, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -100,6 +125,11 @@ export class CcAutomationRuleV2 extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAutomationRuleV2Props) {
         this._actions.internalValue = config.actions;
         this._criteria.internalValue = config.criteria;
         this._description = config.description;
@@ -108,6 +138,9 @@ export class CcAutomationRuleV2 extends cdktn.TerraformResource {
         this._ruleStatus = config.ruleStatus;
         this._tags = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

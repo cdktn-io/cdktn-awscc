@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcMultiplexProps extends cdktn.TerraformMetaArguments {
     /**
     * A list of availability zones for the multiplex.
@@ -62,6 +63,17 @@ export class CcMultiplex extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_medialive_multiplex", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::MediaLive::Multiplex",l:[
+        {AvailabilityZones:"[s]",Destinations:"[@1]",MultiplexSettings:"@3",Name:1,Tags:"[@4]"},
+        {MultiplexMediaConnectOutputDestinationSettings:"@2"},
+        {EntitlementArn:1},
+        {MaximumVideoBufferDelayMilliseconds:"n",TransportStreamBitrate:"n",TransportStreamId:"n",TransportStreamReservedBitrate:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcMultiplex { return cfnRuntime.fromCfn(CcMultiplex, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +100,20 @@ export class CcMultiplex extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcMultiplexProps) {
         this._availabilityZones = config.availabilityZones;
         this._destinations.internalValue = config.destinations;
         this._multiplexSettings.internalValue = config.multiplexSettings;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

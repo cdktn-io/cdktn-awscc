@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcUserHierarchyStructureProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the Amazon Connect instance.
@@ -44,6 +45,15 @@ export class CcUserHierarchyStructure extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_connect_user_hierarchy_structure", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Connect::UserHierarchyStructure",l:[
+        {InstanceArn:1,UserHierarchyStructure:"@1"},
+        {LevelFive:"@2",LevelFour:"@2",LevelOne:"@2",LevelThree:"@2",LevelTwo:"@2"},
+        {HierarchyLevelArn:1,HierarchyLevelId:1,Name:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcUserHierarchyStructure { return cfnRuntime.fromCfn(CcUserHierarchyStructure, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -70,9 +80,17 @@ export class CcUserHierarchyStructure extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcUserHierarchyStructureProps) {
         this._instanceArn = config.instanceArn;
         this._userHierarchyStructure.internalValue = config.userHierarchyStructure;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

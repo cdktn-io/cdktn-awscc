@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcTrustStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the S3 bucket to fetch the CA certificate bundle from.
@@ -62,6 +63,14 @@ export class CcTrustStore extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_elasticloadbalancingv2_trust_store", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::ElasticLoadBalancingV2::TrustStore",l:[
+        {CaCertificatesBundleS3Bucket:1,CaCertificatesBundleS3Key:1,CaCertificatesBundleS3ObjectVersion:1,Name:1,Tags:"[@1]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcTrustStore { return cfnRuntime.fromCfn(CcTrustStore, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -88,12 +97,20 @@ export class CcTrustStore extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcTrustStoreProps = {}) {
         this._caCertificatesBundleS3Bucket = config.caCertificatesBundleS3Bucket;
         this._caCertificatesBundleS3Key = config.caCertificatesBundleS3Key;
         this._caCertificatesBundleS3ObjectVersion = config.caCertificatesBundleS3ObjectVersion;
         this._name = config.name;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

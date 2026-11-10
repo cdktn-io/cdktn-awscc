@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcAccountAuditConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
     * Your 12-digit account ID (used as the primary identifier for the CloudFormation resource).
@@ -56,6 +57,21 @@ export class CcAccountAuditConfiguration extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_iot_account_audit_configuration", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::IoT::AccountAuditConfiguration",l:[
+        {AccountId:1,AuditCheckConfigurations:"@1",AuditNotificationTargetConfigurations:"@7",RoleArn:1},
+        {AuthenticatedCognitoRoleOverlyPermissiveCheck:"@2",CaCertificateExpiringCheck:"@2",CaCertificateKeyQualityCheck:"@2",ConflictingClientIdsCheck:"@2",DeviceCertificateAgeCheck:"@3",DeviceCertificateExpiringCheck:"@5",DeviceCertificateKeyQualityCheck:"@2",DeviceCertificateSharedCheck:"@2",IntermediateCaRevokedForActiveDeviceCertificatesCheck:"@2",IoTPolicyPotentialMisConfigurationCheck:"@2",IotPolicyOverlyPermissiveCheck:"@2",IotRoleAliasAllowsAccessToUnusedServicesCheck:"@2",IotRoleAliasOverlyPermissiveCheck:"@2",LoggingDisabledCheck:"@2",RevokedCaCertificateStillActiveCheck:"@2",RevokedDeviceCertificateStillActiveCheck:"@2",UnauthenticatedCognitoRoleOverlyPermissiveCheck:"@2"},
+        {Enabled:"b"},
+        {Configuration:"@4",Enabled:"b"},
+        {CertAgeThresholdInDays:1},
+        {Configuration:"@6",Enabled:"b"},
+        {CertExpirationThresholdInDays:1},
+        {Sns:"@8"},
+        {Enabled:"b",RoleArn:1,TargetArn:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcAccountAuditConfiguration { return cfnRuntime.fromCfn(CcAccountAuditConfiguration, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -82,11 +98,19 @@ export class CcAccountAuditConfiguration extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcAccountAuditConfigurationProps) {
         this._accountId = config.accountId;
         this._auditCheckConfigurations.internalValue = config.auditCheckConfigurations;
         this._auditNotificationTargetConfigurations.internalValue = config.auditNotificationTargetConfigurations;
         this._roleArn = config.roleArn;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

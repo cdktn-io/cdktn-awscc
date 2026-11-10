@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcDataflowEndpointGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * Amount of time, in seconds, after a contact ends that the Ground Station Dataflow Endpoint Group will be in a POSTPASS state. A Ground Station Dataflow Endpoint Group State Change event will be emitted when the Dataflow Endpoint Group enters and exits the POSTPASS state.
@@ -52,6 +53,23 @@ export class CcDataflowEndpointGroup extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_groundstation_dataflow_endpoint_group", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::GroundStation::DataflowEndpointGroup",l:[
+        {ContactPostPassDurationSeconds:"n",ContactPrePassDurationSeconds:"n",EndpointDetails:"[@1]",Tags:"[@10]"},
+        {AwsGroundStationAgentEndpoint:"@2",Endpoint:"@8",SecurityDetails:"@9"},
+        {AgentStatus:1,AuditResults:1,EgressAddress:"@3",IngressAddress:"@5",Name:1},
+        {Mtu:"n",SocketAddress:"@4"},
+        {Name:1,Port:"n"},
+        {Mtu:"n",SocketAddress:"@6"},
+        {Name:1,PortRange:"@7"},
+        {Maximum:"n",Minimum:"n"},
+        {Address:"@4",Mtu:"n",Name:1},
+        {RoleArn:1,SecurityGroupIds:"[s]",SubnetIds:"[s]"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcDataflowEndpointGroup { return cfnRuntime.fromCfn(CcDataflowEndpointGroup, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -78,11 +96,19 @@ export class CcDataflowEndpointGroup extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcDataflowEndpointGroupProps) {
         this._contactPostPassDurationSeconds = config.contactPostPassDurationSeconds;
         this._contactPrePassDurationSeconds = config.contactPrePassDurationSeconds;
         this._endpointDetails.internalValue = config.endpointDetails;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES

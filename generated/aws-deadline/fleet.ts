@@ -5,6 +5,7 @@
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
+import * as cfnRuntime from '../_from-cfn';
 export interface CcFleetProps extends cdktn.TerraformMetaArguments {
     /**
     * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/deadline_fleet#configuration CcFleet#configuration}
@@ -70,6 +71,31 @@ export class CcFleet extends cdktn.TerraformResource {
         return new cdktn.ImportableResource(scope, importToId, { terraformResourceType: "awscc_deadline_fleet", importId: importFromId, provider });
       }
 
+    /** @internal */
+    public static get _CFN_SHAPE(): cfnRuntime.CfnShape { return {v:1,t:"AWS::Deadline::Fleet",l:[
+        {Configuration:"@1",Description:1,DisplayName:1,FarmId:1,HostConfiguration:"@17",MaxWorkerCount:"n",MinWorkerCount:"n",RoleArn:1,Tags:"(@18)"},
+        {CustomerManaged:"@2",ServiceManagedEc2:["@8","service_managed_ec_2"]},
+        {AutoScalingConfiguration:"@3",Mode:1,StorageProfileId:1,TagPropagationMode:1,WorkerCapabilities:"@4"},
+        {ScaleOutWorkersPerMinute:"n",StandbyWorkerCount:"n",WorkerIdleDurationSeconds:"n"},
+        {AcceleratorCount:"@5",AcceleratorTotalMemoryMiB:"@5",AcceleratorTypes:"[s]",CpuArchitectureType:1,CustomAmounts:"[@6]",CustomAttributes:"[@7]",MemoryMiB:"@5",OsFamily:1,VCpuCount:"@5"},
+        {Max:"n",Min:"n"},
+        {Max:"n",Min:"n",Name:1},
+        {Name:1,Values:"[s]"},
+        {AutoScalingConfiguration:"@3",InstanceCapabilities:"@9",InstanceMarketOptions:"@14",PersistentVolumeConfiguration:"@15",StorageProfileId:1,VpcConfiguration:"@16"},
+        {AcceleratorCapabilities:"@10",AllowedInstanceTypes:"[s]",CpuArchitectureType:1,CustomAmounts:"[@6]",CustomAttributes:"[@7]",ExcludedInstanceTypes:"[s]",MemoryMiB:"@5",OsFamily:1,RootEbsVolume:"@12",SoftwareAddOns:"[@13]",VCpuCount:"@5"},
+        {Count:"@5",Selections:"[@11]"},
+        {Name:1,Runtime:1},
+        {Iops:"n",SizeGiB:"n",ThroughputMiB:"n"},
+        {Name:1},
+        {Type:1},
+        {Iops:"n",LastUsedTtlHours:"n",MountPath:1,SizeGiB:"n",ThroughputMiB:"n"},
+        {ResourceConfigurationArns:"[s]"},
+        {ScriptBody:1,ScriptTimeoutSeconds:"n"},
+        {Key:1,Value:1}
+    ]}; }
+    /** @internal */
+    public static _fromCfn(scope: Construct, id: string, props: any, options?: cfnRuntime.FromCfnOptions): CcFleet { return cfnRuntime.fromCfn(CcFleet, scope, id, props, options); }
+
     // ===========
     // INITIALIZER
     // ===========
@@ -96,6 +122,11 @@ export class CcFleet extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._hydrate(config);
+    }
+
+    /** @internal */
+    public _hydrate(config: CcFleetProps) {
         this._configuration.internalValue = config.configuration;
         this._description = config.description;
         this._displayName = config.displayName;
@@ -106,6 +137,9 @@ export class CcFleet extends cdktn.TerraformResource {
         this._roleArn = config.roleArn;
         this._tags.internalValue = config.tags;
     }
+
+    /** @internal */
+    public _hydrateFromCfn(props: any, options?: cfnRuntime.FromCfnOptions): void { cfnRuntime.hydrateFromCfn(this, props, options); }
 
     // ==========
     // ATTRIBUTES
