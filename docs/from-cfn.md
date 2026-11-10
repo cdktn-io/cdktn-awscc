@@ -74,25 +74,42 @@ map also accepts a key valid at another level (`PolicyName` under `Tags[]`); the
   A string that is exactly one token in a struct, list, map, number or boolean position becomes that token's
   IResolvable; a string concatenating tokens there is an error.
 - Objects where awscc wants a JSON string go through `options.encodeJson`; the default is `Fn.jsonencode` when the
-  value contains tokens, else `JSON.stringify`. Literal `${` and `%{` in plain string leaves and in statically encoded JSON are escaped
-  (`$${`, `%%{`) so Terraform does not interpolate them; in a string that mixes tokens with literals only the
-  literal parts are escaped (the parts are separated at the `${TfToken[...]}` markers). In a token-bearing JSON
-  document every literal string (containing `"`, `\`, a control character, `${` or `%{`) is wrapped in a
-  `RawLiteral`, which renders as an HCL-quoted string inside `Fn.jsonencode(...)`; cdktn core prints such literals raw
-  and unescaped there (the same class as the `Fn.rawString` defect). `options.escapeInterpolation: false` turns all
-  of that off, and a custom `encodeJson` owns its own escaping. Object keys are not wrapped.
+  value contains tokens, else `JSON.stringify`. Terraform reads every string of `cdk.tf.json`, map keys included, as
+  a template, so `${`/`%{` become `$${`/`%%{` in plain strings, map keys and static JSON; in a string mixing tokens
+  and literals only the literal parts are escaped. Inside a token-bearing document cdktn prints strings as raw HCL
+  (the same class as the `Fn.rawString` defect), so a whole literal becomes an HCL-quoted `RawLiteral` and a string
+  mixing tokens and literals becomes `join("", [...])` over its parts. A test evaluates all of these with the real
+  `terraform` binary. `options.escapeInterpolation: false` turns it off; a custom `encodeJson` owns its own
+  escaping. Object keys INSIDE a JSON document are not escaped (open issue).
+- A whole-struct IResolvable or `Lazy` passes through unvalidated: it must produce the terraform (snake_case) shape.
 - `NaN` and `Infinity` in a number position are errors (they would render as `null`).
 - `_hydrateFromCfn` merges: the generated `_hydrate` assigns only the keys that are present, so values set earlier
   through setters, or by an earlier hydrate, survive. A key present in both: the later write wins.
 - An encoded list token (`Token.asList`) in a list-of-struct position is reversed to the list's IResolvable. `null`
   list elements and non-decimal number strings (`"0x10"`, `"1e3"`) are errors.
-- Required-property checks are not duplicated: Terraform validates them.
+- Required-property checks are not duplicated: Terraform validates them. `v` is not checked at runtime yet.
+
+## Using it from a bridge (instead of setter hydration)
+
+Handles are still created props-less (`new K(l1, 'Cc', {})`, so references can be taken early). The per-key
+`props()` walk, the `put*`/setter loop and the `synthesizeAttributes()` drop audit become one call per resource:
+
+```ts
+const bag = resolveIntrinsics(def.Properties ?? {});   // Ref/GetAtt/Fn::* -> cdktn tokens, as today
+res._hydrateFromCfn(withStackTags(K._CFN_SHAPE, bag)); // throws CfnShapeError naming type + path
+```
+
+- Intrinsics must already be tokens: a leftover `{"Fn::Sub": ...}` is an unknown key or a type error.
+- Drop the bridge's own literal escaping: `_fromCfn` escapes, and escaping twice turns `$${` into `$$${`.
+- Merge stack tags into the CloudFormation bag before the call, in CFN shape: `Tags` coded `[@N]`/`(@N)` takes
+  `{Key, Value}` items, `<s>` a plain map. Sorting stays with the bridge.
+- The flat `CFN_PROPERTY_NAME_MAP`, coercion lookups and camelizing are no longer needed for typed classes; the
+  decomposed path (`AWS::IAM::Policy` and other decompose entries, which have no class) still uses bridge data.
 
 ## Size
 
 awscc 1.109.0, 1,722 classes: the 2,322 tracked files of `generated/` go from 87,897,312 (2,321 files) to
-90,200,746 bytes (+2,303,434, +2.62%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
-0.5 MB of that). The figures below predate the guards. The
-tables themselves are 827 KB (0.94%); the rest is glue per class (the `_fromCfn`/`_hydrate`/`_hydrateFromCfn`
-members, one import) plus the 10.5 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
+90,201,184 bytes (+2,303,872, +2.62%; the `if (x !== undefined)` guards of the merging `_hydrate` are about
+0.5 MB of that). The tables themselves are 827 KB (0.94%); the rest is glue per class (the
+`_fromCfn`/`_hydrate`/`_hydrateFromCfn` members, one import) plus the 14 KB runtime. Sharing identical levels and deriving `tf`/`ts` names from the CFN
 name is what keeps it there: the first, naive format (explicit names, no sharing) was +3.5 MB (+4.0%).
