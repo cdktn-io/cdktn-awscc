@@ -159,6 +159,25 @@ describe("dedupeDefinitionNames", () => {
     expectGrammar(expected);
   });
 
+  it("gives way to an unrecovered top-level attribute whose own name is the recovered one", () => {
+    // awscc_mediatailor_program (aws-service-spec 0.1.222): the spec types the nested
+    // `ClipRange` but has no definition for awscc's top-level `clip_range`, whose fallback name has
+    // nothing to fall back to. Keeping `ClipRange` anywhere would push one of them to `…Property2`.
+    const entries = [
+      { path: ["clip_range"] },
+      { path: ["audience_media", "alternate_media", "clip_range"], definitionName: "ClipRange" },
+      { path: ["schedule_configuration", "clip_range"], definitionName: "ClipRange" },
+    ];
+    const expected = {
+      clip_range: "ClipRangeProperty",
+      "audience_media.alternate_media.clip_range": "AudienceMediaAlternateMediaClipRangeProperty",
+      "schedule_configuration.clip_range": "ScheduleConfigurationClipRangeProperty",
+    };
+    expect(names(entries)).toEqual(expected);
+    expect(names([...entries].reverse())).toEqual(expected);
+    expectGrammar(expected);
+  });
+
   it("compares reused definition names case-insensitively (iteration 5, Go target)", () => {
     // `HACluster` and `HaCluster` are one name to `go build`, so only one of them may survive —
     // otherwise the loser reaches `propertyTypeNamesForResource` as a second recovered name and is
