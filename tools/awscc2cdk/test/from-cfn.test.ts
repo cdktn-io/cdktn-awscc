@@ -142,12 +142,13 @@ describe("loss-free typed materialization", () => {
       },
       "awscc_iam_role",
     );
+    // the provider's read-back form (keys sorted), so a plan after apply shows no diff
     expect(body.assume_role_policy_document).toBe(
-      '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"},"Action":"sts:AssumeRole"}]}',
+      '{"Statement":[{"Action":"sts:AssumeRole","Effect":"Allow","Principal":{"Service":"lambda.amazonaws.com"}}],"Version":"2012-10-17"}',
     );
     expect(body.managed_policy_arns).toEqual(["arn:aws:iam::aws:policy/ReadOnlyAccess"]);
     expect(body.max_session_duration).toBe(7200);
-    expect(body.policies).toEqual([{ policy_name: "inline", policy_document: '{"Version":"2012-10-17","Statement":[]}' }]);
+    expect(body.policies).toEqual([{ policy_name: "inline", policy_document: '{"Statement":[],"Version":"2012-10-17"}' }]);
     expect(body.tags).toEqual([{ key: "a", value: "b" }]);
   });
 
@@ -161,7 +162,7 @@ describe("loss-free typed materialization", () => {
       queue_name: "q.fifo",
       fifo_queue: true,
       visibility_timeout: 30,
-      redrive_policy: '{"maxReceiveCount":5,"deadLetterTargetArn":"arn:aws:sqs:eu-west-1:1:dlq"}',
+      redrive_policy: '{"deadLetterTargetArn":"arn:aws:sqs:eu-west-1:1:dlq","maxReceiveCount":5}',
     });
   });
 
@@ -369,26 +370,13 @@ describe("tokens pass through untouched in every position", () => {
     expect(bodyOf(stack, "awscc_s3_bucket", "B").lifecycle_configuration.rules[0].object_size_greater_than).toBe("${var.n}");
   });
 
-  it("whole struct: the very same IResolvable reaches the instance", () => {
+  it("whole list of scalars: an encoded list token, and a list whose elements are tokens", () => {
     const stack = newStack();
-    const env = Lazy.anyValue({ produce: () => ({ variables: { A: "1" } }) });
-    const f = CcFunction()._fromCfn(stack, "F", { Environment: env });
-    expect(f.environmentInput).toBe(env);
-    expect(bodyOf(stack, "awscc_lambda_function", "F").environment).toEqual({ variables: { A: "1" } });
-  });
-
-  it("whole list, and a list whose elements are tokens", () => {
-    const stack = newStack();
-    const tags = Lazy.anyValue({ produce: () => [{ key: "k", value: "v" }] });
     const subnets = Token.asList(Lazy.anyValue({ produce: () => ["s-1", "s-2"] }));
     const sg = new TerraformVariable(stack, "sg", { type: "string" });
-    const f = CcFunction()._fromCfn(stack, "F", { Tags: tags, VpcConfig: { SubnetIds: subnets, SecurityGroupIds: [sg.stringValue, "sg-2"] } });
-    expect(f.tagsInput).toBe(tags);
+    const f = CcFunction()._fromCfn(stack, "F", { VpcConfig: { SubnetIds: subnets, SecurityGroupIds: [sg.stringValue, "sg-2"] } });
     expect(f.vpcConfigInput.subnetIds).toBe(subnets);
-    expect(bodyOf(stack, "awscc_lambda_function", "F")).toEqual({
-      tags: [{ key: "k", value: "v" }],
-      vpc_config: { subnet_ids: ["s-1", "s-2"], security_group_ids: ["${var.sg}", "sg-2"] },
-    });
+    expect(bodyOf(stack, "awscc_lambda_function", "F")).toEqual({ vpc_config: { subnet_ids: ["s-1", "s-2"], security_group_ids: ["${var.sg}", "sg-2"] } });
   });
 
   it("an encoded list token in a list-of-struct position is kept, not rendered as [{}]", () => {
@@ -408,14 +396,6 @@ describe("tokens pass through untouched in every position", () => {
       expect(failure(() => CcQueue()._fromCfn(newStack(), "Q", { VisibilityTimeout: bad }))).toMatchObject({ path: "VisibilityTimeout" });
     }
     expect(render(CcQueue(), { VisibilityTimeout: "30" }, "awscc_sqs_queue").visibility_timeout).toBe(30);
-  });
-
-  it("a single-token STRING standing for a struct or list is turned back into its IResolvable", () => {
-    const stack = newStack();
-    const asString = Token.asString(Lazy.anyValue({ produce: () => ({ variables: { A: "1" } }) }));
-    const f = CcFunction()._fromCfn(stack, "F", { Environment: asString });
-    expect(Tokenization.isResolvable(f.environmentInput)).toBe(true);
-    expect(bodyOf(stack, "awscc_lambda_function", "F").environment).toEqual({ variables: { A: "1" } });
   });
 
   it("string tokens in number and boolean positions resolve to the same reference; concatenations are refused", () => {
@@ -673,7 +653,7 @@ describe("rendered text: literals next to tokens", () => {
     const inMap = failure(() => CcParameter()._fromCfn(stack, "P", { Name: "/p", Type: "String", Value: "v", Tags: tags }));
     expect(inMap).toMatchObject({ path: "Tags.__proto__" });
     expect(inMap.message).toContain('"__proto__"');
-    expect(render(CcRole(), { AssumeRolePolicyDocument: proto("x") }, "awscc_iam_role").assume_role_policy_document).toBe('{"__proto__":{"a":"b"},"R":"x"}');
+    expect(render(CcRole(), { AssumeRolePolicyDocument: proto("x") }, "awscc_iam_role").assume_role_policy_document).toBe('{"R":"x","__proto__":{"a":"b"}}');
   });
 
   it("finding number tokens in a long run of number-like characters takes linear time", () => {
@@ -721,5 +701,136 @@ describe("rendered text: literals next to tokens", () => {
     expect(role({ AssumeRolePolicyDocument: { K: '${x}"', R: tok } }, "assume_role_policy_document", optOut)()).toBe(
       '${jsonencode({"K" = "${x}\\"", "R" = tostring(var.tok)})}',
     );
+  });
+});
+
+describe("the bridge entry point (@cdktn/awscc/bridge, the runtime file)", () => {
+  const bridge = require(path.join(generatedDir, "_from-cfn"));
+  /** what Terraform JSON gets for each standalone rendering */
+  function synthOutputs(build: (stack: any, tok: string) => Record<string, string>): Record<string, any> {
+    const stack = newStack();
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    for (const [id, value] of Object.entries(build(stack, tok))) new TerraformOutput(stack, id, { value });
+    return Object.fromEntries(Object.entries<any>(JSON.parse(Testing.synth(stack)).output).map(([k, v]) => [k, v.value]));
+  }
+
+  it("cfnText renders like a string attribute, cfnDocument like a JSON attribute", () => {
+    expect(
+      synthOutputs((_s, tok) => ({
+        literal: bridge.cfnText("${aws:username}"),
+        mixed: bridge.cfnText(`a$${tok}`),
+        number: bridge.cfnText(5),
+        lazy: bridge.cfnText(Lazy.stringValue({ produce: () => "%{x}" })),
+        staticDoc: bridge.cfnDocument({ Version: "2012-10-17", Statement: [{ Action: ["b", "a"], Resource: "${x}" }] }),
+        tokenDoc: bridge.cfnDocument({ Statement: [{ Action: [tok, "a"] }] }),
+        text: bridge.cfnDocument('{"k":"${x}"}'),
+        raw: bridge.cfnDocument({ b: 1, a: "${x}" }, { escapeInterpolation: false, canonicalDocuments: false }),
+      })),
+    ).toEqual({
+      literal: "$${aws:username}",
+      mixed: '${join("", ["a$", var.tok])}',
+      number: "5",
+      lazy: "%%{x}",
+      staticDoc: '{"Statement":[{"Action":["a","b"],"Resource":"$${x}"}],"Version":"2012-10-17"}',
+      tokenDoc: '${jsonencode({"Statement" = [{"Action" = sort(distinct([tostring(var.tok), "a"]))}]})}',
+      text: '{"k":"$${x}"}',
+      raw: '{"b":1,"a":"${x}"}',
+    });
+    const e = failure(() => bridge.cfnText("x\udc00", { label: "Stack.toJsonString" }));
+    expect(e).toBeInstanceOf(bridge.CfnShapeError);
+    expect(e.message).toContain("Stack.toJsonString: property <root>: the string holds an unpaired UTF-16 surrogate");
+  });
+
+  it("typed fromCfn / hydrateFromCfn build the same resource as the class members, and refuse a class that is not generated", () => {
+    const props = { QueueName: "q", Tags: [{ Key: "k", Value: "v" }] };
+    const a = newStack();
+    expect(bridge.fromCfn(CcQueue(), a, "Q", props)).toBeInstanceOf(CcQueue());
+    const b = newStack();
+    bridge.hydrateFromCfn(new (CcQueue())(b, "Q", {}), props);
+    expect(bodyOf(b, "awscc_sqs_queue", "Q")).toEqual(bodyOf(a, "awscc_sqs_queue", "Q"));
+    expect(bridge.cfnShapeOf(CcQueue())).toEqual(CcQueue()._CFN_SHAPE);
+    expect(() => bridge.fromCfn(TerraformVariable, newStack(), "V", {})).toThrow("TerraformVariable is not a generated Cc* class");
+    expect(() => bridge.hydrateFromCfn(new TerraformVariable(newStack(), "V", {}), {})).toThrow(TypeError);
+  });
+
+  it("a shape table with another format version is refused; the generated tables carry this runtime's version", () => {
+    expect(bridge.CFN_SHAPE_VERSION).toBe(1);
+    expect(CcRole()._CFN_SHAPE.v).toBe(bridge.CFN_SHAPE_VERSION);
+    const e = failure(() => bridge.cfnToConfig({ v: 2, t: "Test::Future::Thing", l: [{}] }, {}));
+    expect(e).toBeInstanceOf(bridge.CfnShapeError);
+    expect(e.message).toBe("Test::Future::Thing: property <root>: shape table format version 2 is not the version 1 this runtime reads");
+  });
+});
+
+/**
+ * A Lazy standing for a whole struct, struct list or map produces CloudFormation data. Before it
+ * was converted, its PascalCase keys reached cdk.tf.json verbatim (`environment: {Variables: ...}`),
+ * which `terraform validate` against the awscc 1.109.0 schema accepts: the data was lost silently.
+ */
+describe("a Lazy in a struct, struct-list or map position is converted by the shape when it resolves", () => {
+  const any = (v: any) => Lazy.anyValue({ produce: () => v });
+  /** the body of `props` given directly, and given with `props[key]` wrapped */
+  function both(K: any, type: string, props: any, key: string, wrap: (v: any) => any = any): [direct: any, produced: any] {
+    const direct = newStack();
+    K._fromCfn(direct, "R", props);
+    const produced = newStack();
+    K._fromCfn(produced, "R", { ...props, [key]: wrap(props[key]) });
+    return [bodyOf(direct, type, "R"), bodyOf(produced, type, "R")];
+  }
+
+  it("a struct, a list of structs, a map: the same body as the value given directly", () => {
+    const lambda = { Role: "r", Environment: { Variables: { A: "${x}", B: "1" } }, Tags: [{ Key: "k", Value: "%{v}" }] };
+    for (const key of ["Environment", "Tags"]) {
+      const [direct, produced] = both(CcFunction(), "awscc_lambda_function", lambda, key);
+      expect(produced).toEqual(direct);
+    }
+    expect(both(CcFunction(), "awscc_lambda_function", lambda, "Environment")[1].environment).toEqual({ variables: { A: "$${x}", B: "1" } });
+    const [direct, produced] = both(CcParameter(), "awscc_ssm_parameter", { Name: "/p", Type: "String", Value: "v", Tags: { "k${x}": "${y}" } }, "Tags");
+    expect(produced).toEqual(direct);
+    expect(produced.tags).toEqual({ "k$${x}": "$${y}" });
+  });
+
+  it("deep nesting with coercion, a Lazy inside the produced value, a single-token string standing for the struct", () => {
+    const bucket = {
+      LifecycleConfiguration: { Rules: [{ Status: "Enabled", ObjectSizeGreaterThan: 128, Transitions: [{ StorageClass: "GLACIER", TransitionInDays: "30" }] }] },
+    };
+    const [direct, produced] = both(CcBucket(), "awscc_s3_bucket", bucket, "LifecycleConfiguration", (v) => any({ Rules: any(v.Rules) }));
+    expect(produced).toEqual(direct);
+    expect(produced.lifecycle_configuration.rules[0]).toEqual({
+      status: "Enabled",
+      object_size_greater_than: "128",
+      transitions: [{ storage_class: "GLACIER", transition_in_days: 30 }],
+    });
+    expect(both(CcBucket(), "awscc_s3_bucket", bucket, "LifecycleConfiguration", (v) => Token.asString(any(v)))[1]).toEqual(direct);
+  });
+
+  it("a reference (not a Lazy) still passes through as its HCL expression; a Lazy producing nothing leaves the attribute unset", () => {
+    const stack = newStack();
+    const env = new TerraformVariable(stack, "env", { type: "object({variables = map(string)})" });
+    const tags = new TerraformVariable(stack, "tags", { type: "list(any)" });
+    CcFunction()._fromCfn(stack, "F", { Role: "r", Environment: env.value, Tags: tags.listValue, VpcConfig: any(undefined) });
+    expect(bodyOf(stack, "awscc_lambda_function", "F")).toEqual({ role: "r", environment: "${var.env}", tags: "${var.tags}" });
+  });
+
+  it("an error in the produced value is a CfnShapeError at synth naming the construct and the property path", () => {
+    const { CfnShapeError } = require(path.join(generatedDir, "_from-cfn"));
+    const stack = newStack();
+    CcFunction()._fromCfn(stack, "F", { Role: "r", Environment: any({ Variables: { A: "1" }, Bogus: 1 }) });
+    const e: any = failure(() => Testing.synth(stack));
+    expect(e).toBeInstanceOf(CfnShapeError);
+    expect(e).toMatchObject({ resourceType: "AWS::Lambda::Function", path: "Environment.Bogus", constructPath: "s/F" });
+    expect(e.message).toContain("AWS::Lambda::Function (CcFunction) at s/F: property Environment.Bogus: unknown property");
+    // a props-less handle filled later, and a string Lazy, name their construct too
+    const late = newStack();
+    new (CcFunction())(late, "G", {})._hydrateFromCfn({ Tags: any([{ Key: "k", Valu: "v" }]) });
+    expect(failure(() => Testing.synth(late))).toMatchObject({ path: "Tags[0].Valu", constructPath: "s/G" });
+    const str = newStack();
+    CcRole()._fromCfn(str, "R", { Description: Lazy.stringValue({ produce: () => "x\udc00" }) });
+    expect(failure(() => Testing.synth(str))).toMatchObject({ path: "Description", constructPath: "s/R" });
+  });
+
+  it("a Lazy where awscc has no typed equivalent is refused at hydrate time, like the value itself", () => {
+    const CcResiliencyPolicy = load("aws-resiliencehub", "CcResiliencyPolicy");
+    expect(failure(() => CcResiliencyPolicy._fromCfn(newStack(), "P", { Policy: any({}) }))).toMatchObject({ path: "Policy" });
   });
 });

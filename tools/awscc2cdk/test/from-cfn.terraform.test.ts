@@ -112,7 +112,7 @@ interface Position {
   readonly props: (s: string, t: Tokens) => any;
   /** the attribute value Terraform must produce, from the CloudFormation props with values for tokens */
   readonly want: (p: any) => any;
-  /** documents are JSON: compared parsed (jsonencode reorders keys and escapes <>&, see docs/from-cfn.md) */
+  /** documents are JSON: compared parsed (jsonencode reorders keys and escapes <>&, see docs/from-cfn-rendering.md) */
   readonly json?: boolean;
 }
 
@@ -164,10 +164,31 @@ const POSITIONS: Record<string, Position> = {
   },
 };
 
-/** a document without any token: CloudFormation's exact bytes (JSON.stringify), compared as strings */
+/** UTF-8 byte order, which Go's sort.Strings and its map-key order use */
+const utf8Order = (a: string, b: string): number => Buffer.compare(Buffer.from(a, "utf8"), Buffer.from(b, "utf8"));
+const GO_HTML = new RegExp(`[<>&${String.fromCharCode(0x2028, 0x2029)}]`, "g");
+/** Go's json.Marshal of decoded JSON (keys in byte order, compact, <>& U+2028 U+2029 escaped): the awscc provider's read-back */
+const goMarshal = (v: any): string =>
+  Array.isArray(v) ? `[${v.map(goMarshal).join(",")}]`
+    : v && typeof v === "object" ? `{${Object.keys(v).sort(utf8Order).map((k) => `${goMarshal(k)}:${goMarshal(v[k])}`).join(",")}}`
+      : typeof v === "string" ? JSON.stringify(v).replace(GO_HTML, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
+        : JSON.stringify(v);
+/** the provider sorts and de-duplicates the string lists directly inside each statement */
+const sortedSet = (l: string[]): string[] => [...new Set(l)].sort(utf8Order);
+
+/** a document without any token: the provider's read-back bytes, compared as strings */
 const STATIC_DOCUMENT: Position = {
   K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document",
-  props: (s) => ({ AssumeRolePolicyDocument: { [s]: s, list: [s] } }), want: (p) => JSON.stringify(p.AssumeRolePolicyDocument),
+  props: (s) => ({ AssumeRolePolicyDocument: { [s]: s, list: [s, "a"] } }), want: (p) => goMarshal(p.AssumeRolePolicyDocument),
+};
+/** a policy document without any token: its statement lists sorted and de-duplicated too */
+const STATIC_POLICY: Position = {
+  K: CcRole, type: "awscc_iam_role", attr: "assume_role_policy_document",
+  props: (s) => ({ AssumeRolePolicyDocument: { Version: "2012-10-17", Statement: [{ Action: [s, "b", "B", s], Principal: { AWS: ["z", s] } }] } }),
+  want: (p) => {
+    const st = p.AssumeRolePolicyDocument.Statement[0];
+    return goMarshal({ ...p.AssumeRolePolicyDocument, Statement: [{ ...st, Action: sortedSet(st.Action) }] });
+  },
 };
 
 interface Case {
@@ -286,6 +307,7 @@ describe("literal text reaches Terraform byte for byte next to tokens, in every 
           }
         }
         add(safeName(`staticDocument__${lit}`), STATIC_DOCUMENT, () => l);
+        add(safeName(`staticPolicy__${lit}`), STATIC_POLICY, () => l);
       }
       // a number token concatenated into a string is a token too, also right after `-` or a digit
       // (where cdktn's own number-token pattern takes in the neighbour and misses it)
@@ -317,6 +339,29 @@ describe("literal text reaches Terraform byte for byte next to tokens, in every 
     // the documented limit, pinned so a change in Terraform's encoder is noticed
     expect(got).toBe('{"Statement":[{"Big":1000000000000000000000,"Resource":"TOK","Sid":"\\u003ca\\u0026b\\u003e\\u2028\\u2029"}],"Version":"2012-10-17"}');
     expect(got).not.toBe(JSON.stringify(doc("TOK")));
+  });
+
+  it("a token-bearing policy list reaches the provider's order: Terraform's sort(distinct()) is Go's sort.Strings, also for case and non-ASCII", () => {
+    const stack = new TerraformStack(Testing.app(), "s");
+    const tok = new TerraformVariable(stack, "tok", { type: "string" }).stringValue;
+    const CASES = ["b", "B", "a", "A", "_", "10", "9", "é", "😀", String.fromCharCode(0xe000), String.fromCharCode(0xffff), "b", ...Object.values(LITERALS)];
+    const docs: Record<string, (t: string) => any> = {
+      // statement list: sorted and de-duplicated; the Principal list below it keeps its order
+      sorted: (t) => ({ Version: "2012-10-17", Statement: [{ Action: [...CASES.map((l) => `${l}${t}`), ...CASES, t], Principal: { AWS: [t, "z", "a"] } }] }),
+      // a single statement object is read with its prior: de-duplicated, order kept
+      kept: (t) => ({ Statement: { Action: [`z${t}`, "a", `z${t}`, "a"], Resource: t } }),
+    };
+    for (const [id, doc] of Object.entries(docs)) CcRole._fromCfn(stack, id, { AssumeRolePolicyDocument: doc(tok) });
+    const synth = JSON.parse(Testing.synth(stack));
+    expect(synth.resource.awscc_iam_role.sorted.assume_role_policy_document).toContain("sort(distinct([");
+    const got = evaluate(
+      Object.fromEntries(Object.keys(docs).map((id) => [id, { value: synth.resource.awscc_iam_role[id].assume_role_policy_document }])),
+      synth.variable,
+    );
+    const sorted = docs.sorted("TOK");
+    sorted.Statement[0].Action = sortedSet(sorted.Statement[0].Action);
+    expect(got.sorted).toBe(goMarshal(sorted));
+    expect(got.kept).toBe(goMarshal({ Statement: { Action: ["zTOK", "a"], Resource: "TOK" } }));
   });
 
   it("escapeInterpolation: false hands ${ and %{ to Terraform in every position, and still keeps quotes and backslashes", () => {

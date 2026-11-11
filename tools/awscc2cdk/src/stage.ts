@@ -24,6 +24,12 @@ export interface StageOptions {
 /** Extra root files a consumer expects next to `package.json` — copied if present, skipped if not. */
 const EXTRA_FILES = ["README.md", "LICENSE", "NOTICE"];
 
+/**
+ * `@cdktn/awscc/bridge`: the TypeScript-only fromCfn API (docs/from-cfn.md). It points at the
+ * runtime every class imports, which no barrel re-exports, so jsii never sees it.
+ */
+export const BRIDGE_EXPORT = { "./bridge": { types: "./generated/_from-cfn.d.ts", default: "./generated/_from-cfn.js" } };
+
 export function stagePackage({ packageRoot, version, stageDir }: StageOptions): void {
   const jsiiManifestPath = path.join(packageRoot, "tools", "awscc2cdk", "jsii", "package.json");
   const generatedDir = path.join(packageRoot, "generated");
@@ -43,6 +49,7 @@ export function stagePackage({ packageRoot, version, stageDir }: StageOptions): 
   // via the standard `require("<pkg>/package.json")` / `import.meta.resolve` convention (bundlers,
   // doc generators, version probes) don't hit ERR_PACKAGE_PATH_NOT_EXPORTED.
   pkg.exports["./package.json"] = "./package.json";
+  Object.assign(pkg.exports, BRIDGE_EXPORT);
   fs.writeFileSync(path.join(stageDir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
 
   for (const file of EXTRA_FILES) {
