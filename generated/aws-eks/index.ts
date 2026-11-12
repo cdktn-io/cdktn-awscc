@@ -7,4 +7,5 @@ export * from './certificate-authority';
 export * from './cluster';
 export * from './fargate-profile';
 export * from './identity-provider-config';
+export * from './nodegroup';
 export * from './pod-identity-association';

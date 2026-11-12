@@ -97,7 +97,7 @@ export class StructEmitter {
 
     if (hcl) {
       this.code.open(`const attrs = {`);
-      for (const att of struct.assignableAttributes) this.attributesEmitter.emitToHclTerraform(att, true);
+      for (const att of struct.assignableAttributes) this.attributesEmitter.emitToHclTerraform(att, true, false, struct.isObjectType);
       this.code.close(`};`);
       if (struct.assignableAttributes.length > 0) {
         this.code.line();
@@ -110,7 +110,7 @@ export class StructEmitter {
       }
     } else {
       this.code.openBlock("return");
-      for (const att of struct.assignableAttributes) this.attributesEmitter.emitToTerraform(att, true);
+      for (const att of struct.assignableAttributes) this.attributesEmitter.emitToTerraform(att, true, false, struct.isObjectType);
       this.code.closeBlock(";");
     }
 

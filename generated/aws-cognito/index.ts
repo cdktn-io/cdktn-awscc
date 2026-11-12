@@ -6,6 +6,7 @@ export * from './identity-pool-role-attachment';
 export * from './log-delivery-configuration';
 export * from './managed-login-branding';
 export * from './terms';
+export * from './user-pool';
 export * from './user-pool-client';
 export * from './user-pool-domain';
 export * from './user-pool-group';

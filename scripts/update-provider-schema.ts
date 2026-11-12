@@ -62,6 +62,16 @@ async function main(): Promise<void> {
       );
     }
 
+    // A `dev_overrides` provider (a locally built awscc fork, via TF_CLI_CONFIG_FILE) reports no
+    // version; record the requested one so generated doc links stay pinned instead of "latest".
+    const versions = (providerSchema as any).provider_versions ?? {};
+    const awsccKey = "registry.terraform.io/hashicorp/awscc";
+    if (version && !versions[awsccKey]) {
+      // eslint-disable-next-line no-console
+      console.warn(`[update-provider-schema] provider reported no version (dev override?); recording ${version}`);
+      (providerSchema as any).provider_versions = { ...versions, [awsccKey]: version };
+    }
+
     fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
     fs.writeFileSync(OUT_PATH, JSON.stringify(providerSchema, null, 2) + "\n");
     // eslint-disable-next-line no-console

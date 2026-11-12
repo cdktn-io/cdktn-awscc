@@ -110,6 +110,11 @@ same code path the `RUN_FULL=1` test suite calls, so `pnpm schema:fetch && pnpm 
 diff --stat generated/` is the offline way to check the committed tree is current — `build.yml`
 runs exactly this as its "generated/ is current" gate.
 
+On branch `feat/awscc-lift`, `generated/` comes from a locally built awscc fork (1.109.0 plus CloudFront
+Distribution, Cognito UserPool, CodeBuild Project and EKS Nodegroup, 1,726 resources): run `pnpm schema:fetch`
+with `TF_CLI_CONFIG_FILE` pointing at a CLI config whose `dev_overrides` names the fork's build directory. The
+provider then reports no version, and the script records the pinned one.
+
 Bumping the pinned version is `upgrade.yml`'s job (weekly + on demand): it resolves the newest
 `hashicorp/awscc` version, regenerates against it, and opens a PR if anything changed, without
 touching `main` directly.

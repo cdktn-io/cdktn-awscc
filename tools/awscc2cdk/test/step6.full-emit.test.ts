@@ -25,10 +25,11 @@ import {
 } from "./helpers/paths";
 
 /**
- * awscc 1.109.0: 1691 matched + the 31 resources the pinned aws-service-spec (0.1.222) does not
+ * awscc 1.109.0 plus the four lifted types of the poc/lift-suppressions fork (CloudFront Distribution,
+ * Cognito UserPool, CodeBuild Project, EKS Nodegroup): 1695 matched + the 31 resources the pinned aws-service-spec (0.1.222) does not
  * know (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
-const RESOURCE_FILES = 1722;
+const RESOURCE_FILES = 1726;
 /** distinct module directories over the effective (auto-extended) scope map */
 const MODULE_DIRS = 297;
 const GENERATOR_FILES = ["index.ts", "MANIFEST.sha256", "scope-map.effective.json", "package.exports.json"];

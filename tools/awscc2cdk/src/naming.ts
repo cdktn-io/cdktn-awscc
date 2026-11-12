@@ -303,6 +303,8 @@ export const NAME_GRAMMAR = {
   propertyInterface: /^[A-Z][A-Za-z0-9]*Property$/,
   propertyOutputReference: /^[A-Z][A-Za-z0-9]*PropertyOutputReference$/,
   propertyList: /^[A-Z][A-Za-z0-9]*PropertyList$/,
+  /** the stored class of a list of lists of structs (awscc CodeBuild Triggers.FilterGroups) */
+  propertyListList: /^[A-Z][A-Za-z0-9]*PropertyListList$/,
   propertyMap: /^[A-Z][A-Za-z0-9]*PropertyMap$/,
   mapperFunction: /^[a-z][A-Za-z0-9]*To(Hcl)?Terraform$/,
 } as const;

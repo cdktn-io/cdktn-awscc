@@ -5,6 +5,7 @@ export * from './cloud-front-origin-access-identity';
 export * from './connection-function';
 export * from './connection-group';
 export * from './continuous-deployment-policy';
+export * from './distribution';
 export * from './distribution-tenant';
 export * from './field-level-encryption-config';
 export * from './field-level-encryption-profile';
