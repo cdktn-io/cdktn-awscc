@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,73 +9,73 @@ export interface CcCatalogProps extends cdktn.TerraformMetaArguments {
     /**
     * Allows third-party engines to access data in Amazon S3 locations that are registered with Lake Formation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#allow_full_table_external_data_access CcCatalog#allow_full_table_external_data_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#allow_full_table_external_data_access CcCatalog#allow_full_table_external_data_access}
     */
     readonly allowFullTableExternalDataAccess?: string;
     /**
     * A structure that specifies data lake access properties and other custom properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#catalog_properties CcCatalog#catalog_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#catalog_properties CcCatalog#catalog_properties}
     */
     readonly catalogProperties?: CcCatalog.CatalogPropertiesProperty;
     /**
     * An array of PrincipalPermissions objects for default database permissions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#create_database_default_permissions CcCatalog#create_database_default_permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#create_database_default_permissions CcCatalog#create_database_default_permissions}
     */
     readonly createDatabaseDefaultPermissions?: CcCatalog.PrincipalPermissionsProperty[] | cdktn.IResolvable;
     /**
     * An array of PrincipalPermissions objects for default table permissions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#create_table_default_permissions CcCatalog#create_table_default_permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#create_table_default_permissions CcCatalog#create_table_default_permissions}
     */
     readonly createTableDefaultPermissions?: CcCatalog.CreateTableDefaultPermissionsProperty[] | cdktn.IResolvable;
     /**
     * A description of the catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#description CcCatalog#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#description CcCatalog#description}
     */
     readonly description?: string;
     /**
     * A FederatedCatalog structure that references an entity outside the Glue Data Catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#federated_catalog CcCatalog#federated_catalog}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#federated_catalog CcCatalog#federated_catalog}
     */
     readonly federatedCatalog?: CcCatalog.FederatedCatalogProperty;
     /**
     * The name of the catalog to create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#name CcCatalog#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#name CcCatalog#name}
     */
     readonly name: string;
     /**
     * Specifies whether to overwrite child resource permissions with the default permissions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#overwrite_child_resource_permissions_with_default CcCatalog#overwrite_child_resource_permissions_with_default}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#overwrite_child_resource_permissions_with_default CcCatalog#overwrite_child_resource_permissions_with_default}
     */
     readonly overwriteChildResourcePermissionsWithDefault?: string;
     /**
     * A map of key-value pairs that define parameters and properties of the catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#parameters CcCatalog#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#parameters CcCatalog#parameters}
     */
     readonly parameters?: { [key: string]: string };
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#tags CcCatalog#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#tags CcCatalog#tags}
     */
     readonly tags?: CcCatalog.TagProperty[] | cdktn.IResolvable;
     /**
     * A structure that describes a target catalog for resource linking.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#target_redshift_catalog CcCatalog#target_redshift_catalog}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#target_redshift_catalog CcCatalog#target_redshift_catalog}
     */
     readonly targetRedshiftCatalog?: CcCatalog.TargetRedshiftCatalogProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog awscc_glue_catalog}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog awscc_glue_catalog}
 */
 export class CcCatalog extends cdktn.TerraformResource {
 
@@ -91,7 +91,7 @@ export class CcCatalog extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCatalog resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCatalog to import
-    * @param importFromId The id of the existing CcCatalog that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCatalog that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCatalog to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -103,7 +103,7 @@ export class CcCatalog extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog awscc_glue_catalog} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog awscc_glue_catalog} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +114,7 @@ export class CcCatalog extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_catalog',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -212,7 +212,7 @@ export class CcCatalog extends cdktn.TerraformResource {
 
     // create_time - computed: true, optional: false, required: false
     public get createTime() {
-        return this.getNumberAttribute('create_time');
+        return this.getStringAttribute('create_time');
     }
 
     // description - computed: true, optional: true, required: false
@@ -336,7 +336,7 @@ export class CcCatalog extends cdktn.TerraformResource {
 
     // update_time - computed: true, optional: false, required: false
     public get updateTime() {
-        return this.getNumberAttribute('update_time');
+        return this.getStringAttribute('update_time');
     }
 
     // =========
@@ -656,6 +656,208 @@ export function ccCatalogCreateTableDefaultPermissionsPropertyToHclTerraform(str
 }
 
 
+export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccCatalogAssetsSyncConfigurationPropertyToTerraform(struct?: CcCatalog.AssetsSyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        refresh_interval_minutes: cdktn.numberToTerraform(struct!.refreshIntervalMinutes),
+        status: cdktn.stringToTerraform(struct!.status),
+    }
+}
+
+
+export function ccCatalogAssetsSyncConfigurationPropertyToHclTerraform(struct?: CcCatalog.AssetsSyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        refresh_interval_minutes: {
+            value: cdktn.numberToHclTerraform(struct!.refreshIntervalMinutes),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        status: {
+            value: cdktn.stringToHclTerraform(struct!.status),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsPropertyToTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccCatalogFederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsPropertyToHclTerraform(struct?: CcCatalog.FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccCatalogLineageSyncConfigurationPropertyToTerraform(struct?: CcCatalog.LineageSyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        refresh_interval_minutes: cdktn.numberToTerraform(struct!.refreshIntervalMinutes),
+        status: cdktn.stringToTerraform(struct!.status),
+    }
+}
+
+
+export function ccCatalogLineageSyncConfigurationPropertyToHclTerraform(struct?: CcCatalog.LineageSyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        refresh_interval_minutes: {
+            value: cdktn.numberToHclTerraform(struct!.refreshIntervalMinutes),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        status: {
+            value: cdktn.stringToHclTerraform(struct!.status),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccCatalogSyncConfigurationPropertyToTerraform(struct?: CcCatalog.SyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        assets_sync_configuration: ccCatalogAssetsSyncConfigurationPropertyToTerraform(struct!.assetsSyncConfiguration),
+        lineage_sync_configuration: ccCatalogLineageSyncConfigurationPropertyToTerraform(struct!.lineageSyncConfiguration),
+        role_arn: cdktn.stringToTerraform(struct!.roleArn),
+    }
+}
+
+
+export function ccCatalogSyncConfigurationPropertyToHclTerraform(struct?: CcCatalog.SyncConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        assets_sync_configuration: {
+            value: ccCatalogAssetsSyncConfigurationPropertyToHclTerraform(struct!.assetsSyncConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "AssetsSyncConfigurationProperty",
+        },
+        lineage_sync_configuration: {
+            value: ccCatalogLineageSyncConfigurationPropertyToHclTerraform(struct!.lineageSyncConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "LineageSyncConfigurationProperty",
+        },
+        role_arn: {
+            value: cdktn.stringToHclTerraform(struct!.roleArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccCatalogFederatedCatalogPropertyToTerraform(struct?: CcCatalog.FederatedCatalogProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -663,7 +865,9 @@ export function ccCatalogFederatedCatalogPropertyToTerraform(struct?: CcCatalog.
     }
     return {
         connection_name: cdktn.stringToTerraform(struct!.connectionName),
+        connection_type: cdktn.stringToTerraform(struct!.connectionType),
         identifier: cdktn.stringToTerraform(struct!.identifier),
+        sync_configuration: ccCatalogSyncConfigurationPropertyToTerraform(struct!.syncConfiguration),
     }
 }
 
@@ -680,11 +884,23 @@ export function ccCatalogFederatedCatalogPropertyToHclTerraform(struct?: CcCatal
             type: "simple",
             storageClassType: "string",
         },
+        connection_type: {
+            value: cdktn.stringToHclTerraform(struct!.connectionType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
         identifier: {
             value: cdktn.stringToHclTerraform(struct!.identifier),
             isBlock: false,
             type: "simple",
             storageClassType: "string",
+        },
+        sync_configuration: {
+            value: ccCatalogSyncConfigurationPropertyToHclTerraform(struct!.syncConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "SyncConfigurationProperty",
         },
     };
 
@@ -765,31 +981,31 @@ export interface DataLakeAccessPropertiesProperty {
     /**
     * Allows third-party engines to access data in Amazon S3 locations that are registered with Lake Formation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#allow_full_table_external_data_access CcCatalog#allow_full_table_external_data_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#allow_full_table_external_data_access CcCatalog#allow_full_table_external_data_access}
     */
     readonly allowFullTableExternalDataAccess?: string;
     /**
     * Specifies a federated catalog type for the native catalog resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#catalog_type CcCatalog#catalog_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#catalog_type CcCatalog#catalog_type}
     */
     readonly catalogType?: string;
     /**
     * Turns on or off data lake access for Apache Spark applications that access Amazon Redshift databases in the Data Catalog from any non-Redshift engine.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#data_lake_access CcCatalog#data_lake_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#data_lake_access CcCatalog#data_lake_access}
     */
     readonly dataLakeAccess?: boolean | cdktn.IResolvable;
     /**
     * A role that will be assumed by Glue for transferring data into/out of the staging bucket during a query.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#data_transfer_role CcCatalog#data_transfer_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#data_transfer_role CcCatalog#data_transfer_role}
     */
     readonly dataTransferRole?: string;
     /**
     * An encryption key that will be used for the staging bucket that will be created along with the catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#kms_key CcCatalog#kms_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#kms_key CcCatalog#kms_key}
     */
     readonly kmsKey?: string;
 }
@@ -958,7 +1174,7 @@ export interface CatalogPropertiesProperty {
     /**
     * Data lake access properties for the catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#data_lake_access_properties CcCatalog#data_lake_access_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#data_lake_access_properties CcCatalog#data_lake_access_properties}
     */
     readonly dataLakeAccessProperties?: DataLakeAccessPropertiesProperty;
 }
@@ -1030,7 +1246,7 @@ export interface DataLakePrincipalProperty {
     /**
     * An identifier for the Lake Formation principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#data_lake_principal_identifier CcCatalog#data_lake_principal_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#data_lake_principal_identifier CcCatalog#data_lake_principal_identifier}
     */
     readonly dataLakePrincipalIdentifier?: string;
 }
@@ -1096,13 +1312,13 @@ export interface PrincipalPermissionsProperty {
     /**
     * The permissions that are granted to the principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#permissions CcCatalog#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#permissions CcCatalog#permissions}
     */
     readonly permissions?: string[];
     /**
     * The Lake Formation principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#principal CcCatalog#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#principal CcCatalog#principal}
     */
     readonly principal?: DataLakePrincipalProperty;
 }
@@ -1212,7 +1428,7 @@ export interface PrincipalProperty {
     /**
     * An identifier for the Lake Formation principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#data_lake_principal_identifier CcCatalog#data_lake_principal_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#data_lake_principal_identifier CcCatalog#data_lake_principal_identifier}
     */
     readonly dataLakePrincipalIdentifier?: string;
 }
@@ -1278,13 +1494,13 @@ export interface CreateTableDefaultPermissionsProperty {
     /**
     * The permissions that are granted to the principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#permissions CcCatalog#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#permissions CcCatalog#permissions}
     */
     readonly permissions?: string[];
     /**
     * The Lake Formation principal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#principal CcCatalog#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#principal CcCatalog#principal}
     */
     readonly principal?: PrincipalProperty;
 }
@@ -1390,19 +1606,517 @@ export class CreateTableDefaultPermissionsPropertyList extends cdktn.ComplexList
         return new CreateTableDefaultPermissionsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
+export interface FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty {
+}
+export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // error_code - computed: true, optional: false, required: false
+    public get errorCode() {
+        return this.getStringAttribute('error_code');
+    }
+
+    // error_message - computed: true, optional: false, required: false
+    public get errorMessage() {
+        return this.getStringAttribute('error_message');
+    }
+}
+export interface FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty {
+}
+export class FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // crawler_arn - computed: true, optional: false, required: false
+    public get crawlerArn() {
+        return this.getStringAttribute('crawler_arn');
+    }
+
+    // error - computed: true, optional: false, required: false
+    private _error = new FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference(this, "error");
+    public get error() {
+        return this._error;
+    }
+
+    // status - computed: true, optional: false, required: false
+    public get status() {
+        return this.getStringAttribute('status');
+    }
+}
+export interface AssetsSyncConfigurationProperty {
+    /**
+    * How often the crawler synchronizes assets, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#refresh_interval_minutes CcCatalog#refresh_interval_minutes}
+    */
+    readonly refreshIntervalMinutes?: number;
+    /**
+    * Whether asset synchronization is enabled.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#status CcCatalog#status}
+    */
+    readonly status?: string;
+}
+export class AssetsSyncConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AssetsSyncConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._refreshIntervalMinutes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.refreshIntervalMinutes = this._refreshIntervalMinutes;
+        }
+        if (this._status !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.status = this._status;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AssetsSyncConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._refreshIntervalMinutes = undefined;
+            this._status = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._refreshIntervalMinutes = value.refreshIntervalMinutes;
+            this._status = value.status;
+        }
+    }
+
+    // managed_crawler_details - computed: true, optional: false, required: false
+    private _managedCrawlerDetails = new FederatedCatalogSyncConfigurationAssetsSyncConfigurationManagedCrawlerDetailsPropertyOutputReference(this, "managed_crawler_details");
+    public get managedCrawlerDetails() {
+        return this._managedCrawlerDetails;
+    }
+
+    // refresh_interval_minutes - computed: true, optional: true, required: false
+    private _refreshIntervalMinutes?: number; 
+    public get refreshIntervalMinutes() {
+        return this.getNumberAttribute('refresh_interval_minutes');
+    }
+    public set refreshIntervalMinutes(value: number) {
+        this._refreshIntervalMinutes = value;
+    }
+    public resetRefreshIntervalMinutes() {
+        this._refreshIntervalMinutes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get refreshIntervalMinutesInput() {
+        return this._refreshIntervalMinutes;
+    }
+
+    // status - computed: true, optional: true, required: false
+    private _status?: string; 
+    public get status() {
+        return this.getStringAttribute('status');
+    }
+    public set status(value: string) {
+        this._status = value;
+    }
+    public resetStatus() {
+        this._status = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get statusInput() {
+        return this._status;
+    }
+}
+export interface FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty {
+}
+export class FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // error_code - computed: true, optional: false, required: false
+    public get errorCode() {
+        return this.getStringAttribute('error_code');
+    }
+
+    // error_message - computed: true, optional: false, required: false
+    public get errorMessage() {
+        return this.getStringAttribute('error_message');
+    }
+}
+export interface FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsProperty {
+}
+export class FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // crawler_arn - computed: true, optional: false, required: false
+    public get crawlerArn() {
+        return this.getStringAttribute('crawler_arn');
+    }
+
+    // error - computed: true, optional: false, required: false
+    private _error = new FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsErrorPropertyOutputReference(this, "error");
+    public get error() {
+        return this._error;
+    }
+
+    // status - computed: true, optional: false, required: false
+    public get status() {
+        return this.getStringAttribute('status');
+    }
+}
+export interface LineageSyncConfigurationProperty {
+    /**
+    * How often the crawler synchronizes lineage, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#refresh_interval_minutes CcCatalog#refresh_interval_minutes}
+    */
+    readonly refreshIntervalMinutes?: number;
+    /**
+    * Whether lineage synchronization is enabled.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#status CcCatalog#status}
+    */
+    readonly status?: string;
+}
+export class LineageSyncConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): LineageSyncConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._refreshIntervalMinutes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.refreshIntervalMinutes = this._refreshIntervalMinutes;
+        }
+        if (this._status !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.status = this._status;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: LineageSyncConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._refreshIntervalMinutes = undefined;
+            this._status = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._refreshIntervalMinutes = value.refreshIntervalMinutes;
+            this._status = value.status;
+        }
+    }
+
+    // managed_crawler_details - computed: true, optional: false, required: false
+    private _managedCrawlerDetails = new FederatedCatalogSyncConfigurationLineageSyncConfigurationManagedCrawlerDetailsPropertyOutputReference(this, "managed_crawler_details");
+    public get managedCrawlerDetails() {
+        return this._managedCrawlerDetails;
+    }
+
+    // refresh_interval_minutes - computed: true, optional: true, required: false
+    private _refreshIntervalMinutes?: number; 
+    public get refreshIntervalMinutes() {
+        return this.getNumberAttribute('refresh_interval_minutes');
+    }
+    public set refreshIntervalMinutes(value: number) {
+        this._refreshIntervalMinutes = value;
+    }
+    public resetRefreshIntervalMinutes() {
+        this._refreshIntervalMinutes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get refreshIntervalMinutesInput() {
+        return this._refreshIntervalMinutes;
+    }
+
+    // status - computed: true, optional: true, required: false
+    private _status?: string; 
+    public get status() {
+        return this.getStringAttribute('status');
+    }
+    public set status(value: string) {
+        this._status = value;
+    }
+    public resetStatus() {
+        this._status = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get statusInput() {
+        return this._status;
+    }
+}
+export interface SyncConfigurationProperty {
+    /**
+    * Configuration for synchronizing assets from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing assets.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#assets_sync_configuration CcCatalog#assets_sync_configuration}
+    */
+    readonly assetsSyncConfiguration?: AssetsSyncConfigurationProperty;
+    /**
+    * Configuration for synchronizing lineage from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing lineage.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#lineage_sync_configuration CcCatalog#lineage_sync_configuration}
+    */
+    readonly lineageSyncConfiguration?: LineageSyncConfigurationProperty;
+    /**
+    * The IAM role, in the catalog owner's account, that the crawlers Glue manages on your behalf assume.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#role_arn CcCatalog#role_arn}
+    */
+    readonly roleArn?: string;
+}
+export class SyncConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SyncConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._assetsSyncConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.assetsSyncConfiguration = this._assetsSyncConfiguration?.internalValue;
+        }
+        if (this._lineageSyncConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.lineageSyncConfiguration = this._lineageSyncConfiguration?.internalValue;
+        }
+        if (this._roleArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.roleArn = this._roleArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SyncConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._assetsSyncConfiguration.internalValue = undefined;
+            this._lineageSyncConfiguration.internalValue = undefined;
+            this._roleArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._assetsSyncConfiguration.internalValue = value.assetsSyncConfiguration;
+            this._lineageSyncConfiguration.internalValue = value.lineageSyncConfiguration;
+            this._roleArn = value.roleArn;
+        }
+    }
+
+    // assets_sync_configuration - computed: true, optional: true, required: false
+    private _assetsSyncConfiguration = new AssetsSyncConfigurationPropertyOutputReference(this, "assets_sync_configuration");
+    public get assetsSyncConfiguration() {
+        return this._assetsSyncConfiguration;
+    }
+    public putAssetsSyncConfiguration(value: AssetsSyncConfigurationProperty) {
+        this._assetsSyncConfiguration.internalValue = value;
+    }
+    public resetAssetsSyncConfiguration() {
+        this._assetsSyncConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get assetsSyncConfigurationInput() {
+        return this._assetsSyncConfiguration.internalValue;
+    }
+
+    // lineage_sync_configuration - computed: true, optional: true, required: false
+    private _lineageSyncConfiguration = new LineageSyncConfigurationPropertyOutputReference(this, "lineage_sync_configuration");
+    public get lineageSyncConfiguration() {
+        return this._lineageSyncConfiguration;
+    }
+    public putLineageSyncConfiguration(value: LineageSyncConfigurationProperty) {
+        this._lineageSyncConfiguration.internalValue = value;
+    }
+    public resetLineageSyncConfiguration() {
+        this._lineageSyncConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get lineageSyncConfigurationInput() {
+        return this._lineageSyncConfiguration.internalValue;
+    }
+
+    // role_arn - computed: true, optional: true, required: false
+    private _roleArn?: string; 
+    public get roleArn() {
+        return this.getStringAttribute('role_arn');
+    }
+    public set roleArn(value: string) {
+        this._roleArn = value;
+    }
+    public resetRoleArn() {
+        this._roleArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get roleArnInput() {
+        return this._roleArn;
+    }
+}
 export interface FederatedCatalogProperty {
     /**
     * The name of the connection to an external data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#connection_name CcCatalog#connection_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#connection_name CcCatalog#connection_name}
     */
     readonly connectionName?: string;
     /**
+    * The type of connection used to access the federated catalog. Synchronization is only supported for certain connection types.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#connection_type CcCatalog#connection_type}
+    */
+    readonly connectionType?: string;
+    /**
     * A unique identifier for the federated catalog.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#identifier CcCatalog#identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#identifier CcCatalog#identifier}
     */
     readonly identifier?: string;
+    /**
+    * Configuration for synchronizing a federated catalog with its external data source. Removing this property does not disable synchronization: Glue keeps the stored configuration for anything omitted from an update. To stop synchronizing, set the Status of each mode to DISABLED.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#sync_configuration CcCatalog#sync_configuration}
+    */
+    readonly syncConfiguration?: SyncConfigurationProperty;
 }
 export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1426,9 +2140,17 @@ export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject
             hasAnyValues = true;
             internalValueResult.connectionName = this._connectionName;
         }
+        if (this._connectionType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.connectionType = this._connectionType;
+        }
         if (this._identifier !== undefined) {
             hasAnyValues = true;
             internalValueResult.identifier = this._identifier;
+        }
+        if (this._syncConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.syncConfiguration = this._syncConfiguration?.internalValue;
         }
         return hasAnyValues ? internalValueResult : undefined;
     }
@@ -1438,7 +2160,9 @@ export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._connectionName = undefined;
+            this._connectionType = undefined;
             this._identifier = undefined;
+            this._syncConfiguration.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -1448,7 +2172,9 @@ export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._connectionName = value.connectionName;
+            this._connectionType = value.connectionType;
             this._identifier = value.identifier;
+            this._syncConfiguration.internalValue = value.syncConfiguration;
         }
     }
 
@@ -1468,6 +2194,22 @@ export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject
         return this._connectionName;
     }
 
+    // connection_type - computed: true, optional: true, required: false
+    private _connectionType?: string; 
+    public get connectionType() {
+        return this.getStringAttribute('connection_type');
+    }
+    public set connectionType(value: string) {
+        this._connectionType = value;
+    }
+    public resetConnectionType() {
+        this._connectionType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get connectionTypeInput() {
+        return this._connectionType;
+    }
+
     // identifier - computed: true, optional: true, required: false
     private _identifier?: string; 
     public get identifier() {
@@ -1483,18 +2225,34 @@ export class FederatedCatalogPropertyOutputReference extends cdktn.ComplexObject
     public get identifierInput() {
         return this._identifier;
     }
+
+    // sync_configuration - computed: true, optional: true, required: false
+    private _syncConfiguration = new SyncConfigurationPropertyOutputReference(this, "sync_configuration");
+    public get syncConfiguration() {
+        return this._syncConfiguration;
+    }
+    public putSyncConfiguration(value: SyncConfigurationProperty) {
+        this._syncConfiguration.internalValue = value;
+    }
+    public resetSyncConfiguration() {
+        this._syncConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get syncConfigurationInput() {
+        return this._syncConfiguration.internalValue;
+    }
 }
 export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#key CcCatalog#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#key CcCatalog#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#value CcCatalog#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#value CcCatalog#value}
     */
     readonly value?: string;
 }
@@ -1604,7 +2362,7 @@ export interface TargetRedshiftCatalogProperty {
     /**
     * The Amazon Resource Name (ARN) of the catalog resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/glue_catalog#catalog_arn CcCatalog#catalog_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/glue_catalog#catalog_arn CcCatalog#catalog_arn}
     */
     readonly catalogArn?: string;
 }

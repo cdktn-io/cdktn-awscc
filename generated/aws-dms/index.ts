@@ -8,4 +8,6 @@ export * from './event-subscription';
 export * from './instance-profile';
 export * from './migration-project';
 export * from './replication-config';
+export * from './replication-instance';
 export * from './replication-subnet-group';
+export * from './replication-task';

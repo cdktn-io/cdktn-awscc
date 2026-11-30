@@ -1,0 +1,13 @@
+{
+  "targets": {
+    "python": {
+      "module": "cdktn_awscc.aws_apiportal"
+    },
+    "dotnet": {
+      "namespace": "Io.Cdktn.AwsCc.Apiportal"
+    },
+    "java": {
+      "package": "io.cdktn.awscc.services.apiportal"
+    }
+  }
+}

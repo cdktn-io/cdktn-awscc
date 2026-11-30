@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,41 +9,41 @@ export interface CcPaymentConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the payment connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#connector_name CcPaymentConnector#connector_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#connector_name CcPaymentConnector#connector_name}
     */
     readonly connectorName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#connector_type CcPaymentConnector#connector_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#connector_type CcPaymentConnector#connector_type}
     */
     readonly connectorType: string;
     /**
     * The credential provider configurations for the connector. Required when ProvisionMode is MANUAL or not specified. Empty for QUICK_CREATE until provisioning completes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_configurations CcPaymentConnector#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_configurations CcPaymentConnector#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: CcPaymentConnector.CredentialsProviderConfigurationProperty[] | cdktn.IResolvable;
     /**
     * A description of the payment connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#description CcPaymentConnector#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#description CcPaymentConnector#description}
     */
     readonly description?: string;
     /**
     * The identifier of the parent payment manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#payment_manager_id CcPaymentConnector#payment_manager_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#payment_manager_id CcPaymentConnector#payment_manager_id}
     */
     readonly paymentManagerId: string;
     /**
     * The provision mode for creating the connector. MANUAL requires CredentialProviderConfigurations; QUICK_CREATE orchestrates OAuth consent and credential provisioning.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#provision_mode CcPaymentConnector#provision_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#provision_mode CcPaymentConnector#provision_mode}
     */
     readonly provisionMode?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector awscc_bedrockagentcore_payment_connector}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector awscc_bedrockagentcore_payment_connector}
 */
 export class CcPaymentConnector extends cdktn.TerraformResource {
 
@@ -59,7 +59,7 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPaymentConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPaymentConnector to import
-    * @param importFromId The id of the existing CcPaymentConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPaymentConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPaymentConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -71,7 +71,7 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector awscc_bedrockagentcore_payment_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector awscc_bedrockagentcore_payment_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +82,7 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_payment_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -107,6 +107,11 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
     // authorization_url - computed: true, optional: false, required: false
     public get authorizationUrl() {
         return this.getStringAttribute('authorization_url');
+    }
+
+    // aws_billing_iam_role_arn - computed: true, optional: false, required: false
+    public get awsBillingIamRoleArn() {
+        return this.getStringAttribute('aws_billing_iam_role_arn');
     }
 
     // connector_created_at - computed: true, optional: false, required: false
@@ -286,6 +291,36 @@ export class CcPaymentConnector extends cdktn.TerraformResource {
     }
 }
 
+export function ccPaymentConnectorAmazonPayPropertyToTerraform(struct?: CcPaymentConnector.AmazonPayProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider_arn: cdktn.stringToTerraform(struct!.credentialProviderArn),
+    }
+}
+
+
+export function ccPaymentConnectorAmazonPayPropertyToHclTerraform(struct?: CcPaymentConnector.AmazonPayProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider_arn: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccPaymentConnectorPaymentCredentialProviderConfigurationPropertyToTerraform(struct?: CcPaymentConnector.PaymentCredentialProviderConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -298,6 +333,66 @@ export function ccPaymentConnectorPaymentCredentialProviderConfigurationProperty
 
 
 export function ccPaymentConnectorPaymentCredentialProviderConfigurationPropertyToHclTerraform(struct?: CcPaymentConnector.PaymentCredentialProviderConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider_arn: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentConnectorPayPalPropertyToTerraform(struct?: CcPaymentConnector.PayPalProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider_arn: cdktn.stringToTerraform(struct!.credentialProviderArn),
+    }
+}
+
+
+export function ccPaymentConnectorPayPalPropertyToHclTerraform(struct?: CcPaymentConnector.PayPalProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider_arn: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentConnectorStripePropertyToTerraform(struct?: CcPaymentConnector.StripeProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider_arn: cdktn.stringToTerraform(struct!.credentialProviderArn),
+    }
+}
+
+
+export function ccPaymentConnectorStripePropertyToHclTerraform(struct?: CcPaymentConnector.StripeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -352,7 +447,10 @@ export function ccPaymentConnectorCredentialsProviderConfigurationPropertyToTerr
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        amazon_pay: ccPaymentConnectorAmazonPayPropertyToTerraform(struct!.amazonPay),
         coinbase_cdp: ccPaymentConnectorPaymentCredentialProviderConfigurationPropertyToTerraform(struct!.coinbaseCdp),
+        pay_pal: ccPaymentConnectorPayPalPropertyToTerraform(struct!.payPal),
+        stripe: ccPaymentConnectorStripePropertyToTerraform(struct!.stripe),
         stripe_privy: ccPaymentConnectorStripePrivyPropertyToTerraform(struct!.stripePrivy),
     }
 }
@@ -364,11 +462,29 @@ export function ccPaymentConnectorCredentialsProviderConfigurationPropertyToHclT
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        amazon_pay: {
+            value: ccPaymentConnectorAmazonPayPropertyToHclTerraform(struct!.amazonPay),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "AmazonPayProperty",
+        },
         coinbase_cdp: {
             value: ccPaymentConnectorPaymentCredentialProviderConfigurationPropertyToHclTerraform(struct!.coinbaseCdp),
             isBlock: true,
             type: "struct",
             storageClassType: "PaymentCredentialProviderConfigurationProperty",
+        },
+        pay_pal: {
+            value: ccPaymentConnectorPayPalPropertyToHclTerraform(struct!.payPal),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "PayPalProperty",
+        },
+        stripe: {
+            value: ccPaymentConnectorStripePropertyToHclTerraform(struct!.stripe),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "StripeProperty",
         },
         stripe_privy: {
             value: ccPaymentConnectorStripePrivyPropertyToHclTerraform(struct!.stripePrivy),
@@ -384,11 +500,77 @@ export function ccPaymentConnectorCredentialsProviderConfigurationPropertyToHclT
 
 
 export namespace CcPaymentConnector {
+export interface AmazonPayProperty {
+    /**
+    * The ARN of the payment credential provider
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
+    */
+    readonly credentialProviderArn?: string;
+}
+export class AmazonPayPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AmazonPayProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProviderArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderArn = this._credentialProviderArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AmazonPayProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = value.credentialProviderArn;
+        }
+    }
+
+    // credential_provider_arn - computed: true, optional: true, required: false
+    private _credentialProviderArn?: string; 
+    public get credentialProviderArn() {
+        return this.getStringAttribute('credential_provider_arn');
+    }
+    public set credentialProviderArn(value: string) {
+        this._credentialProviderArn = value;
+    }
+    public resetCredentialProviderArn() {
+        this._credentialProviderArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderArnInput() {
+        return this._credentialProviderArn;
+    }
+}
 export interface PaymentCredentialProviderConfigurationProperty {
     /**
     * The ARN of the payment credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
     */
     readonly credentialProviderArn?: string;
 }
@@ -450,11 +632,143 @@ export class PaymentCredentialProviderConfigurationPropertyOutputReference exten
         return this._credentialProviderArn;
     }
 }
+export interface PayPalProperty {
+    /**
+    * The ARN of the payment credential provider
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
+    */
+    readonly credentialProviderArn?: string;
+}
+export class PayPalPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): PayPalProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProviderArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderArn = this._credentialProviderArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: PayPalProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = value.credentialProviderArn;
+        }
+    }
+
+    // credential_provider_arn - computed: true, optional: true, required: false
+    private _credentialProviderArn?: string; 
+    public get credentialProviderArn() {
+        return this.getStringAttribute('credential_provider_arn');
+    }
+    public set credentialProviderArn(value: string) {
+        this._credentialProviderArn = value;
+    }
+    public resetCredentialProviderArn() {
+        this._credentialProviderArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderArnInput() {
+        return this._credentialProviderArn;
+    }
+}
+export interface StripeProperty {
+    /**
+    * The ARN of the payment credential provider
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
+    */
+    readonly credentialProviderArn?: string;
+}
+export class StripePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): StripeProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProviderArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderArn = this._credentialProviderArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: StripeProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProviderArn = value.credentialProviderArn;
+        }
+    }
+
+    // credential_provider_arn - computed: true, optional: true, required: false
+    private _credentialProviderArn?: string; 
+    public get credentialProviderArn() {
+        return this.getStringAttribute('credential_provider_arn');
+    }
+    public set credentialProviderArn(value: string) {
+        this._credentialProviderArn = value;
+    }
+    public resetCredentialProviderArn() {
+        this._credentialProviderArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderArnInput() {
+        return this._credentialProviderArn;
+    }
+}
 export interface StripePrivyProperty {
     /**
     * The ARN of the payment credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#credential_provider_arn CcPaymentConnector#credential_provider_arn}
     */
     readonly credentialProviderArn?: string;
 }
@@ -518,11 +832,23 @@ export class StripePrivyPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CredentialsProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#coinbase_cdp CcPaymentConnector#coinbase_cdp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#amazon_pay CcPaymentConnector#amazon_pay}
+    */
+    readonly amazonPay?: AmazonPayProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#coinbase_cdp CcPaymentConnector#coinbase_cdp}
     */
     readonly coinbaseCdp?: PaymentCredentialProviderConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_payment_connector#stripe_privy CcPaymentConnector#stripe_privy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#pay_pal CcPaymentConnector#pay_pal}
+    */
+    readonly payPal?: PayPalProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#stripe CcPaymentConnector#stripe}
+    */
+    readonly stripe?: StripeProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_payment_connector#stripe_privy CcPaymentConnector#stripe_privy}
     */
     readonly stripePrivy?: StripePrivyProperty;
 }
@@ -546,9 +872,21 @@ export class CredentialsProviderConfigurationPropertyOutputReference extends cdk
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._amazonPay?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.amazonPay = this._amazonPay?.internalValue;
+        }
         if (this._coinbaseCdp?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.coinbaseCdp = this._coinbaseCdp?.internalValue;
+        }
+        if (this._payPal?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.payPal = this._payPal?.internalValue;
+        }
+        if (this._stripe?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.stripe = this._stripe?.internalValue;
         }
         if (this._stripePrivy?.internalValue !== undefined) {
             hasAnyValues = true;
@@ -561,7 +899,10 @@ export class CredentialsProviderConfigurationPropertyOutputReference extends cdk
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._amazonPay.internalValue = undefined;
             this._coinbaseCdp.internalValue = undefined;
+            this._payPal.internalValue = undefined;
+            this._stripe.internalValue = undefined;
             this._stripePrivy.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -571,9 +912,28 @@ export class CredentialsProviderConfigurationPropertyOutputReference extends cdk
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._amazonPay.internalValue = value.amazonPay;
             this._coinbaseCdp.internalValue = value.coinbaseCdp;
+            this._payPal.internalValue = value.payPal;
+            this._stripe.internalValue = value.stripe;
             this._stripePrivy.internalValue = value.stripePrivy;
         }
+    }
+
+    // amazon_pay - computed: true, optional: true, required: false
+    private _amazonPay = new AmazonPayPropertyOutputReference(this, "amazon_pay");
+    public get amazonPay() {
+        return this._amazonPay;
+    }
+    public putAmazonPay(value: AmazonPayProperty) {
+        this._amazonPay.internalValue = value;
+    }
+    public resetAmazonPay() {
+        this._amazonPay.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get amazonPayInput() {
+        return this._amazonPay.internalValue;
     }
 
     // coinbase_cdp - computed: true, optional: true, required: false
@@ -590,6 +950,38 @@ export class CredentialsProviderConfigurationPropertyOutputReference extends cdk
     // Temporarily expose input value. Use with caution.
     public get coinbaseCdpInput() {
         return this._coinbaseCdp.internalValue;
+    }
+
+    // pay_pal - computed: true, optional: true, required: false
+    private _payPal = new PayPalPropertyOutputReference(this, "pay_pal");
+    public get payPal() {
+        return this._payPal;
+    }
+    public putPayPal(value: PayPalProperty) {
+        this._payPal.internalValue = value;
+    }
+    public resetPayPal() {
+        this._payPal.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get payPalInput() {
+        return this._payPal.internalValue;
+    }
+
+    // stripe - computed: true, optional: true, required: false
+    private _stripe = new StripePropertyOutputReference(this, "stripe");
+    public get stripe() {
+        return this._stripe;
+    }
+    public putStripe(value: StripeProperty) {
+        this._stripe.internalValue = value;
+    }
+    public resetStripe() {
+        this._stripe.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get stripeInput() {
+        return this._stripe.internalValue;
     }
 
     // stripe_privy - computed: true, optional: true, required: false
