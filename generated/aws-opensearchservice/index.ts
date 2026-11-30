@@ -2,3 +2,4 @@
 // SPDX-License-Identifier: MPL-2.0
 export * from './application';
 export * from './domain';
+export * from './replication-peer';

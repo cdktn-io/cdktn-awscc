@@ -1,51 +1,55 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 export interface CcAIPromptProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#api_format CcAIPrompt#api_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#api_format CcAIPrompt#api_format}
     */
     readonly apiFormat: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#assistant_id CcAIPrompt#assistant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#assistant_id CcAIPrompt#assistant_id}
     */
     readonly assistantId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#description CcAIPrompt#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#description CcAIPrompt#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#model_id CcAIPrompt#model_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#inference_configuration CcAIPrompt#inference_configuration}
+    */
+    readonly inferenceConfiguration?: CcAIPrompt.InferenceConfigurationProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#model_id CcAIPrompt#model_id}
     */
     readonly modelId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#name CcAIPrompt#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#name CcAIPrompt#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#tags CcAIPrompt#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#tags CcAIPrompt#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#template_configuration CcAIPrompt#template_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#template_configuration CcAIPrompt#template_configuration}
     */
     readonly templateConfiguration: CcAIPrompt.AIPromptTemplateConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#template_type CcAIPrompt#template_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#template_type CcAIPrompt#template_type}
     */
     readonly templateType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#type CcAIPrompt#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#type CcAIPrompt#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt awscc_wisdom_ai_prompt}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt awscc_wisdom_ai_prompt}
 */
 export class CcAIPrompt extends cdktn.TerraformResource {
 
@@ -61,7 +65,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAIPrompt resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAIPrompt to import
-    * @param importFromId The id of the existing CcAIPrompt that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAIPrompt that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAIPrompt to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -73,7 +77,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt awscc_wisdom_ai_prompt} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt awscc_wisdom_ai_prompt} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +88,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wisdom_ai_prompt',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -97,6 +101,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
         this._apiFormat = config.apiFormat;
         this._assistantId = config.assistantId;
         this._description = config.description;
+        this._inferenceConfiguration.internalValue = config.inferenceConfiguration;
         this._modelId = config.modelId;
         this._name = config.name;
         this._tags = config.tags;
@@ -172,6 +177,22 @@ export class CcAIPrompt extends cdktn.TerraformResource {
     // id - computed: true, optional: false, required: false
     public get id() {
         return this.getStringAttribute('id');
+    }
+
+    // inference_configuration - computed: true, optional: true, required: false
+    private _inferenceConfiguration = new CcAIPrompt.InferenceConfigurationPropertyOutputReference(this, "inference_configuration");
+    public get inferenceConfiguration() {
+        return this._inferenceConfiguration;
+    }
+    public putInferenceConfiguration(value: CcAIPrompt.InferenceConfigurationProperty) {
+        this._inferenceConfiguration.internalValue = value;
+    }
+    public resetInferenceConfiguration() {
+        this._inferenceConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get inferenceConfigurationInput() {
+        return this._inferenceConfiguration.internalValue;
     }
 
     // model_id - computed: false, optional: false, required: true
@@ -272,6 +293,7 @@ export class CcAIPrompt extends cdktn.TerraformResource {
             api_format: cdktn.stringToTerraform(this._apiFormat),
             assistant_id: cdktn.stringToTerraform(this._assistantId),
             description: cdktn.stringToTerraform(this._description),
+            inference_configuration: ccAIPromptInferenceConfigurationPropertyToTerraform(this._inferenceConfiguration.internalValue),
             model_id: cdktn.stringToTerraform(this._modelId),
             name: cdktn.stringToTerraform(this._name),
             tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._tags),
@@ -300,6 +322,12 @@ export class CcAIPrompt extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            inference_configuration: {
+                value: ccAIPromptInferenceConfigurationPropertyToHclTerraform(this._inferenceConfiguration.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcAIPrompt.InferenceConfigurationProperty",
             },
             model_id: {
                 value: cdktn.stringToHclTerraform(this._modelId),
@@ -343,6 +371,57 @@ export class CcAIPrompt extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccAIPromptInferenceConfigurationPropertyToTerraform(struct?: CcAIPrompt.InferenceConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        max_tokens_to_sample: cdktn.numberToTerraform(struct!.maxTokensToSample),
+        temperature: cdktn.numberToTerraform(struct!.temperature),
+        top_k: cdktn.numberToTerraform(struct!.topK),
+        top_p: cdktn.numberToTerraform(struct!.topP),
+    }
+}
+
+
+export function ccAIPromptInferenceConfigurationPropertyToHclTerraform(struct?: CcAIPrompt.InferenceConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        max_tokens_to_sample: {
+            value: cdktn.numberToHclTerraform(struct!.maxTokensToSample),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        temperature: {
+            value: cdktn.numberToHclTerraform(struct!.temperature),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        top_k: {
+            value: cdktn.numberToHclTerraform(struct!.topK),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        top_p: {
+            value: cdktn.numberToHclTerraform(struct!.topP),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
 
 export function ccAIPromptTextFullAIPromptEditTemplateConfigurationPropertyToTerraform(struct?: CcAIPrompt.TextFullAIPromptEditTemplateConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -405,9 +484,151 @@ export function ccAIPromptAIPromptTemplateConfigurationPropertyToHclTerraform(st
 
 
 export namespace CcAIPrompt {
+export interface InferenceConfigurationProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#max_tokens_to_sample CcAIPrompt#max_tokens_to_sample}
+    */
+    readonly maxTokensToSample?: number;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#temperature CcAIPrompt#temperature}
+    */
+    readonly temperature?: number;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#top_k CcAIPrompt#top_k}
+    */
+    readonly topK?: number;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#top_p CcAIPrompt#top_p}
+    */
+    readonly topP?: number;
+}
+export class InferenceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): InferenceConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._maxTokensToSample !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.maxTokensToSample = this._maxTokensToSample;
+        }
+        if (this._temperature !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.temperature = this._temperature;
+        }
+        if (this._topK !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.topK = this._topK;
+        }
+        if (this._topP !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.topP = this._topP;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: InferenceConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._maxTokensToSample = undefined;
+            this._temperature = undefined;
+            this._topK = undefined;
+            this._topP = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._maxTokensToSample = value.maxTokensToSample;
+            this._temperature = value.temperature;
+            this._topK = value.topK;
+            this._topP = value.topP;
+        }
+    }
+
+    // max_tokens_to_sample - computed: true, optional: true, required: false
+    private _maxTokensToSample?: number; 
+    public get maxTokensToSample() {
+        return this.getNumberAttribute('max_tokens_to_sample');
+    }
+    public set maxTokensToSample(value: number) {
+        this._maxTokensToSample = value;
+    }
+    public resetMaxTokensToSample() {
+        this._maxTokensToSample = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get maxTokensToSampleInput() {
+        return this._maxTokensToSample;
+    }
+
+    // temperature - computed: true, optional: true, required: false
+    private _temperature?: number; 
+    public get temperature() {
+        return this.getNumberAttribute('temperature');
+    }
+    public set temperature(value: number) {
+        this._temperature = value;
+    }
+    public resetTemperature() {
+        this._temperature = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get temperatureInput() {
+        return this._temperature;
+    }
+
+    // top_k - computed: true, optional: true, required: false
+    private _topK?: number; 
+    public get topK() {
+        return this.getNumberAttribute('top_k');
+    }
+    public set topK(value: number) {
+        this._topK = value;
+    }
+    public resetTopK() {
+        this._topK = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get topKInput() {
+        return this._topK;
+    }
+
+    // top_p - computed: true, optional: true, required: false
+    private _topP?: number; 
+    public get topP() {
+        return this.getNumberAttribute('top_p');
+    }
+    public set topP(value: number) {
+        this._topP = value;
+    }
+    public resetTopP() {
+        this._topP = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get topPInput() {
+        return this._topP;
+    }
+}
 export interface TextFullAIPromptEditTemplateConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#text CcAIPrompt#text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#text CcAIPrompt#text}
     */
     readonly text?: string;
 }
@@ -471,7 +692,7 @@ export class TextFullAIPromptEditTemplateConfigurationPropertyOutputReference ex
 }
 export interface AIPromptTemplateConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/wisdom_ai_prompt#text_full_ai_prompt_edit_template_configuration CcAIPrompt#text_full_ai_prompt_edit_template_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/wisdom_ai_prompt#text_full_ai_prompt_edit_template_configuration CcAIPrompt#text_full_ai_prompt_edit_template_configuration}
     */
     readonly textFullAiPromptEditTemplateConfiguration?: TextFullAIPromptEditTemplateConfigurationProperty;
 }

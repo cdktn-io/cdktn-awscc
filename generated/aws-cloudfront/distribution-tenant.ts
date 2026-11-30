@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,61 +9,69 @@ export interface CcDistributionTenantProps extends cdktn.TerraformMetaArguments 
     /**
     * The ID of the connection group for the distribution tenant. If you don't specify a connection group, CloudFront uses the default connection group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#connection_group_id CcDistributionTenant#connection_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#connection_group_id CcDistributionTenant#connection_group_id}
     */
     readonly connectionGroupId?: string;
     /**
     * Customizations for the distribution tenant. For each distribution tenant, you can specify the geographic restrictions, and the Amazon Resource Names (ARNs) for the ACM certificate and WAF web ACL. These are specific values that you can override or disable from the multi-tenant distribution that was used to create the distribution tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#customizations CcDistributionTenant#customizations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#customizations CcDistributionTenant#customizations}
     */
     readonly customizations?: CcDistributionTenant.CustomizationsProperty;
     /**
     * The ID of the multi-tenant distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#distribution_id CcDistributionTenant#distribution_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#distribution_id CcDistributionTenant#distribution_id}
     */
     readonly distributionId: string;
     /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#domain_mappings CcDistributionTenant#domain_mappings}
+    */
+    readonly domainMappings?: CcDistributionTenant.DomainMappingsProperty[] | cdktn.IResolvable;
+    /**
     * The domains associated with the distribution tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#domains CcDistributionTenant#domains}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#domains CcDistributionTenant#domains}
     */
     readonly domains: string[];
     /**
     * Indicates whether the distribution tenant is in an enabled state. If disabled, the distribution tenant won't serve traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#enabled CcDistributionTenant#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#enabled CcDistributionTenant#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * An object that represents the request for the Amazon CloudFront managed ACM certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#managed_certificate_request CcDistributionTenant#managed_certificate_request}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#managed_certificate_request CcDistributionTenant#managed_certificate_request}
     */
     readonly managedCertificateRequest?: CcDistributionTenant.ManagedCertificateRequestProperty;
     /**
     * The name of the distribution tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#name CcDistributionTenant#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#name CcDistributionTenant#name}
     */
     readonly name: string;
     /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#on_domain_takeover CcDistributionTenant#on_domain_takeover}
+    */
+    readonly onDomainTakeover?: string;
+    /**
     * A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#parameters CcDistributionTenant#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#parameters CcDistributionTenant#parameters}
     */
     readonly parameters?: CcDistributionTenant.ParameterProperty[] | cdktn.IResolvable;
     /**
     * A complex type that contains zero or more ``Tag`` elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#tags CcDistributionTenant#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#tags CcDistributionTenant#tags}
     */
     readonly tags?: CcDistributionTenant.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant awscc_cloudfront_distribution_tenant}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant awscc_cloudfront_distribution_tenant}
 */
 export class CcDistributionTenant extends cdktn.TerraformResource {
 
@@ -79,7 +87,7 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDistributionTenant resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDistributionTenant to import
-    * @param importFromId The id of the existing CcDistributionTenant that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDistributionTenant that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDistributionTenant to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -91,7 +99,7 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant awscc_cloudfront_distribution_tenant} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant awscc_cloudfront_distribution_tenant} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +110,7 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudfront_distribution_tenant',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -115,10 +123,12 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
         this._connectionGroupId = config.connectionGroupId;
         this._customizations.internalValue = config.customizations;
         this._distributionId = config.distributionId;
+        this._domainMappings.internalValue = config.domainMappings;
         this._domains = config.domains;
         this._enabled = config.enabled;
         this._managedCertificateRequest.internalValue = config.managedCertificateRequest;
         this._name = config.name;
+        this._onDomainTakeover = config.onDomainTakeover;
         this._parameters.internalValue = config.parameters;
         this._tags.internalValue = config.tags;
     }
@@ -185,6 +195,22 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
     // distribution_tenant_id - computed: true, optional: false, required: false
     public get distributionTenantId() {
         return this.getStringAttribute('distribution_tenant_id');
+    }
+
+    // domain_mappings - computed: true, optional: true, required: false
+    private _domainMappings = new CcDistributionTenant.DomainMappingsPropertyList(this, "domain_mappings", false);
+    public get domainMappings() {
+        return this._domainMappings;
+    }
+    public putDomainMappings(value: CcDistributionTenant.DomainMappingsProperty[] | cdktn.IResolvable) {
+        this._domainMappings.internalValue = value;
+    }
+    public resetDomainMappings() {
+        this._domainMappings.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get domainMappingsInput() {
+        return this._domainMappings.internalValue;
     }
 
     // domain_results - computed: true, optional: false, required: false
@@ -266,6 +292,22 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
         return this._name;
     }
 
+    // on_domain_takeover - computed: true, optional: true, required: false
+    private _onDomainTakeover?: string; 
+    public get onDomainTakeover() {
+        return this.getStringAttribute('on_domain_takeover');
+    }
+    public set onDomainTakeover(value: string) {
+        this._onDomainTakeover = value;
+    }
+    public resetOnDomainTakeover() {
+        this._onDomainTakeover = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get onDomainTakeoverInput() {
+        return this._onDomainTakeover;
+    }
+
     // parameters - computed: true, optional: true, required: false
     private _parameters = new CcDistributionTenant.ParameterPropertyList(this, "parameters", false);
     public get parameters() {
@@ -312,10 +354,12 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
             connection_group_id: cdktn.stringToTerraform(this._connectionGroupId),
             customizations: ccDistributionTenantCustomizationsPropertyToTerraform(this._customizations.internalValue),
             distribution_id: cdktn.stringToTerraform(this._distributionId),
+            domain_mappings: cdktn.listMapper(ccDistributionTenantDomainMappingsPropertyToTerraform, false)(this._domainMappings.internalValue),
             domains: cdktn.listMapper(cdktn.stringToTerraform, false)(this._domains),
             enabled: cdktn.booleanToTerraform(this._enabled),
             managed_certificate_request: ccDistributionTenantManagedCertificateRequestPropertyToTerraform(this._managedCertificateRequest.internalValue),
             name: cdktn.stringToTerraform(this._name),
+            on_domain_takeover: cdktn.stringToTerraform(this._onDomainTakeover),
             parameters: cdktn.listMapper(ccDistributionTenantParameterPropertyToTerraform, false)(this._parameters.internalValue),
             tags: cdktn.listMapper(ccDistributionTenantTagPropertyToTerraform, false)(this._tags.internalValue),
         };
@@ -341,6 +385,12 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
                 type: "simple",
                 storageClassType: "string",
             },
+            domain_mappings: {
+                value: cdktn.listMapperHcl(ccDistributionTenantDomainMappingsPropertyToHclTerraform, false)(this._domainMappings.internalValue),
+                isBlock: true,
+                type: "list",
+                storageClassType: "CcDistributionTenant.DomainMappingsPropertyList",
+            },
             domains: {
                 value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(this._domains),
                 isBlock: false,
@@ -361,6 +411,12 @@ export class CcDistributionTenant extends cdktn.TerraformResource {
             },
             name: {
                 value: cdktn.stringToHclTerraform(this._name),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
+            on_domain_takeover: {
+                value: cdktn.stringToHclTerraform(this._onDomainTakeover),
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
@@ -532,6 +588,43 @@ export function ccDistributionTenantCustomizationsPropertyToHclTerraform(struct?
 }
 
 
+export function ccDistributionTenantDomainMappingsPropertyToTerraform(struct?: CcDistributionTenant.DomainMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        domain: cdktn.stringToTerraform(struct!.domain),
+        serve_on: cdktn.stringToTerraform(struct!.serveOn),
+    }
+}
+
+
+export function ccDistributionTenantDomainMappingsPropertyToHclTerraform(struct?: CcDistributionTenant.DomainMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        domain: {
+            value: cdktn.stringToHclTerraform(struct!.domain),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        serve_on: {
+            value: cdktn.stringToHclTerraform(struct!.serveOn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccDistributionTenantDomainResultsPropertyToTerraform(struct?: CcDistributionTenant.DomainResultsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -676,7 +769,7 @@ export interface CertificateProperty {
     /**
     * The Amazon Resource Name (ARN) of the ACM certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#arn CcDistributionTenant#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#arn CcDistributionTenant#arn}
     */
     readonly arn?: string;
 }
@@ -742,7 +835,7 @@ export interface GeoRestrictionCustomizationProperty {
     /**
     * The locations for geographic restrictions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#locations CcDistributionTenant#locations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#locations CcDistributionTenant#locations}
     */
     readonly locations?: string[];
     /**
@@ -751,7 +844,7 @@ export interface GeoRestrictionCustomizationProperty {
     *   +  ``blacklist``: The ``Location`` elements specify the countries in which you don't want CloudFront to distribute your content.
     *   +  ``whitelist``: The ``Location`` elements specify the countries in which you want CloudFront to distribute your content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#restriction_type CcDistributionTenant#restriction_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#restriction_type CcDistributionTenant#restriction_type}
     */
     readonly restrictionType?: string;
 }
@@ -839,13 +932,13 @@ export interface WebAclCustomizationProperty {
     /**
     * The action for the WAF web ACL customization. You can specify ``override`` to specify a separate WAF web ACL for the distribution tenant. If you specify ``disable``, the distribution tenant won't have WAF web ACL protections and won't inherit from the multi-tenant distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#action CcDistributionTenant#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#action CcDistributionTenant#action}
     */
     readonly action?: string;
     /**
     * The Amazon Resource Name (ARN) of the WAF web ACL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#arn CcDistributionTenant#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#arn CcDistributionTenant#arn}
     */
     readonly arn?: string;
 }
@@ -933,19 +1026,19 @@ export interface CustomizationsProperty {
     /**
     * The ACMlong (ACM) certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#certificate CcDistributionTenant#certificate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#certificate CcDistributionTenant#certificate}
     */
     readonly certificate?: CertificateProperty;
     /**
     * The geographic restrictions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#geo_restrictions CcDistributionTenant#geo_restrictions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#geo_restrictions CcDistributionTenant#geo_restrictions}
     */
     readonly geoRestrictions?: GeoRestrictionCustomizationProperty;
     /**
     * The WAF web ACL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#web_acl CcDistributionTenant#web_acl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#web_acl CcDistributionTenant#web_acl}
     */
     readonly webAcl?: WebAclCustomizationProperty;
 }
@@ -1051,6 +1144,122 @@ export class CustomizationsPropertyOutputReference extends cdktn.ComplexObject {
         return this._webAcl.internalValue;
     }
 }
+export interface DomainMappingsProperty {
+    /**
+    * The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#domain CcDistributionTenant#domain}
+    */
+    readonly domain?: string;
+    /**
+    * Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#serve_on CcDistributionTenant#serve_on}
+    */
+    readonly serveOn?: string;
+}
+export class DomainMappingsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): DomainMappingsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._domain !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.domain = this._domain;
+        }
+        if (this._serveOn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.serveOn = this._serveOn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DomainMappingsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._domain = undefined;
+            this._serveOn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._domain = value.domain;
+            this._serveOn = value.serveOn;
+        }
+    }
+
+    // domain - computed: true, optional: true, required: false
+    private _domain?: string; 
+    public get domain() {
+        return this.getStringAttribute('domain');
+    }
+    public set domain(value: string) {
+        this._domain = value;
+    }
+    public resetDomain() {
+        this._domain = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get domainInput() {
+        return this._domain;
+    }
+
+    // serve_on - computed: true, optional: true, required: false
+    private _serveOn?: string; 
+    public get serveOn() {
+        return this.getStringAttribute('serve_on');
+    }
+    public set serveOn(value: string) {
+        this._serveOn = value;
+    }
+    public resetServeOn() {
+        this._serveOn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get serveOnInput() {
+        return this._serveOn;
+    }
+}
+
+export class DomainMappingsPropertyList extends cdktn.ComplexList {
+    public internalValue? : DomainMappingsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): DomainMappingsPropertyOutputReference {
+        return new DomainMappingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface DomainResultsProperty {
 }
 export class DomainResultsPropertyOutputReference extends cdktn.ComplexObject {
@@ -1086,9 +1295,24 @@ export class DomainResultsPropertyOutputReference extends cdktn.ComplexObject {
         return this.getStringAttribute('domain');
     }
 
+    // serve_on - computed: true, optional: false, required: false
+    public get serveOn() {
+        return this.getStringAttribute('serve_on');
+    }
+
     // status - computed: true, optional: false, required: false
     public get status() {
         return this.getStringAttribute('status');
+    }
+
+    // status_reason - computed: true, optional: false, required: false
+    public get statusReason() {
+        return this.getStringAttribute('status_reason');
+    }
+
+    // status_reason_code - computed: true, optional: false, required: false
+    public get statusReasonCode() {
+        return this.getStringAttribute('status_reason_code');
     }
 }
 
@@ -1114,13 +1338,13 @@ export interface ManagedCertificateRequestProperty {
     /**
     * You can opt out of certificate transparency logging by specifying the ``disabled`` option. Opt in by specifying ``enabled``. For more information, see [Certificate Transparency Logging](https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency) in the *User Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#certificate_transparency_logging_preference CcDistributionTenant#certificate_transparency_logging_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#certificate_transparency_logging_preference CcDistributionTenant#certificate_transparency_logging_preference}
     */
     readonly certificateTransparencyLoggingPreference?: string;
     /**
     * The primary domain name associated with the CloudFront managed ACM certificate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#primary_domain_name CcDistributionTenant#primary_domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#primary_domain_name CcDistributionTenant#primary_domain_name}
     */
     readonly primaryDomainName?: string;
     /**
@@ -1128,7 +1352,7 @@ export interface ManagedCertificateRequestProperty {
     *   +  For ``cloudfront``, CloudFront will automatically serve the validation token. Choose this mode if you can point the domain's DNS to CloudFront immediately.
     *   +  For ``self-hosted``, you serve the validation token from your existing infrastructure. Choose this mode when you need to maintain current traffic flow while your certificate is being issued. You can place the validation token at the well-known path on your existing web server, wait for ACM to validate and issue the certificate, and then update your DNS to point to CloudFront.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#validation_token_host CcDistributionTenant#validation_token_host}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#validation_token_host CcDistributionTenant#validation_token_host}
     */
     readonly validationTokenHost?: string;
 }
@@ -1238,13 +1462,13 @@ export interface ParameterProperty {
     /**
     * The parameter name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#name CcDistributionTenant#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#name CcDistributionTenant#name}
     */
     readonly name?: string;
     /**
     * The parameter value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#value CcDistributionTenant#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#value CcDistributionTenant#value}
     */
     readonly value?: string;
 }
@@ -1355,14 +1579,14 @@ export interface TagProperty {
     * A string that contains ``Tag`` key.
     *  The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#key CcDistributionTenant#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#key CcDistributionTenant#key}
     */
     readonly key?: string;
     /**
     * A string that contains an optional ``Tag`` value.
     *  The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/cloudfront_distribution_tenant#value CcDistributionTenant#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/cloudfront_distribution_tenant#value CcDistributionTenant#value}
     */
     readonly value?: string;
 }

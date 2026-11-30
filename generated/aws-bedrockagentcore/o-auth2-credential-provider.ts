@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,31 +9,31 @@ export interface CcOAuth2CredentialProviderProps extends cdktn.TerraformMetaArgu
     /**
     * The vendor of the OAuth2 credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#credential_provider_vendor CcOAuth2CredentialProvider#credential_provider_vendor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#credential_provider_vendor CcOAuth2CredentialProvider#credential_provider_vendor}
     */
     readonly credentialProviderVendor: string;
     /**
     * The name of the OAuth2 credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#name CcOAuth2CredentialProvider#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#name CcOAuth2CredentialProvider#name}
     */
     readonly name: string;
     /**
     * The configuration settings for the OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#oauth_2_provider_config_input CcOAuth2CredentialProvider#oauth_2_provider_config_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#oauth_2_provider_config_input CcOAuth2CredentialProvider#oauth_2_provider_config_input}
     */
     readonly oauth2ProviderConfigInput?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputProperty;
     /**
     * Tags to assign to the OAuth2 credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
     */
     readonly tags?: CcOAuth2CredentialProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider awscc_bedrockagentcore_o_auth_2_credential_provider}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider awscc_bedrockagentcore_o_auth_2_credential_provider}
 */
 export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
 
@@ -49,7 +49,7 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOAuth2CredentialProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOAuth2CredentialProvider to import
-    * @param importFromId The id of the existing CcOAuth2CredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOAuth2CredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOAuth2CredentialProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -61,7 +61,7 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider awscc_bedrockagentcore_o_auth_2_credential_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider awscc_bedrockagentcore_o_auth_2_credential_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +72,7 @@ export class CcOAuth2CredentialProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_o_auth_2_credential_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -349,6 +349,110 @@ export function ccOAuth2CredentialProviderAtlassianOauth2ProviderConfigInputProp
             isBlock: false,
             type: "simple",
             storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        bucket_owner_account_id: cdktn.stringToTerraform(struct!.bucketOwnerAccountId),
+        uri: cdktn.stringToTerraform(struct!.uri),
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        bucket_owner_account_id: {
+            value: cdktn.stringToHclTerraform(struct!.bucketOwnerAccountId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        uri: {
+            value: cdktn.stringToHclTerraform(struct!.uri),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        secret_arn: cdktn.stringToTerraform(struct!.secretArn),
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        secret_arn: {
+            value: cdktn.stringToHclTerraform(struct!.secretArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        s3: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToTerraform(struct!.s3),
+        secrets_manager: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToTerraform(struct!.secretsManager),
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        s3: {
+            value: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyToHclTerraform(struct!.s3),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property",
+        },
+        secrets_manager: {
+            value: ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty",
         },
     };
 
@@ -974,6 +1078,7 @@ export function ccOAuth2CredentialProviderCustomOauth2ProviderConfigInputPropert
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        certificate_configurations: cdktn.listMapper(ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToTerraform, false)(struct!.certificateConfigurations),
         client_authentication_method: cdktn.stringToTerraform(struct!.clientAuthenticationMethod),
         client_id: cdktn.stringToTerraform(struct!.clientId),
         client_secret: cdktn.stringToTerraform(struct!.clientSecret),
@@ -994,6 +1099,12 @@ export function ccOAuth2CredentialProviderCustomOauth2ProviderConfigInputPropert
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        certificate_configurations: {
+            value: cdktn.listMapperHcl(ccOAuth2CredentialProviderOauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyToHclTerraform, false)(struct!.certificateConfigurations),
+            isBlock: true,
+            type: "list",
+            storageClassType: "Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList",
+        },
         client_authentication_method: {
             value: cdktn.stringToHclTerraform(struct!.clientAuthenticationMethod),
             isBlock: false,
@@ -1791,6 +1902,69 @@ export function ccOAuth2CredentialProviderOauth2ProviderConfigInputPropertyToHcl
 }
 
 
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsS3PropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsS3Property): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsS3PropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsS3Property): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsPropertyToTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccOAuth2CredentialProviderOauth2ProviderConfigOutputCertificateConfigurationsPropertyToHclTerraform(struct?: CcOAuth2CredentialProvider.Oauth2ProviderConfigOutputCertificateConfigurationsProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
 export function ccOAuth2CredentialProviderAuthorizationServerMetadataPropertyToTerraform(struct?: CcOAuth2CredentialProvider.AuthorizationServerMetadataProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -2181,13 +2355,13 @@ export interface SecretReferenceProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -2273,21 +2447,21 @@ export class SecretReferencePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface AtlassianOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: SecretReferenceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -2415,17 +2589,293 @@ export class AtlassianOauth2ProviderConfigInputPropertyOutputReference extends c
         return this._clientSecretSource;
     }
 }
+export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property {
+    /**
+    * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#bucket_owner_account_id CcOAuth2CredentialProvider#bucket_owner_account_id}
+    */
+    readonly bucketOwnerAccountId?: string;
+    /**
+    * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#uri CcOAuth2CredentialProvider#uri}
+    */
+    readonly uri?: string;
+}
+export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._bucketOwnerAccountId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.bucketOwnerAccountId = this._bucketOwnerAccountId;
+        }
+        if (this._uri !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.uri = this._uri;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = undefined;
+            this._uri = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = value.bucketOwnerAccountId;
+            this._uri = value.uri;
+        }
+    }
+
+    // bucket_owner_account_id - computed: true, optional: true, required: false
+    private _bucketOwnerAccountId?: string; 
+    public get bucketOwnerAccountId() {
+        return this.getStringAttribute('bucket_owner_account_id');
+    }
+    public set bucketOwnerAccountId(value: string) {
+        this._bucketOwnerAccountId = value;
+    }
+    public resetBucketOwnerAccountId() {
+        this._bucketOwnerAccountId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get bucketOwnerAccountIdInput() {
+        return this._bucketOwnerAccountId;
+    }
+
+    // uri - computed: true, optional: true, required: false
+    private _uri?: string; 
+    public get uri() {
+        return this.getStringAttribute('uri');
+    }
+    public set uri(value: string) {
+        this._uri = value;
+    }
+    public resetUri() {
+        this._uri = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get uriInput() {
+        return this._uri;
+    }
+}
+export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty {
+    /**
+    * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_arn CcOAuth2CredentialProvider#secret_arn}
+    */
+    readonly secretArn?: string;
+}
+export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._secretArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretArn = this._secretArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._secretArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._secretArn = value.secretArn;
+        }
+    }
+
+    // secret_arn - computed: true, optional: true, required: false
+    private _secretArn?: string; 
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+    public set secretArn(value: string) {
+        this._secretArn = value;
+    }
+    public resetSecretArn() {
+        this._secretArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretArnInput() {
+        return this._secretArn;
+    }
+}
+export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty {
+    /**
+    * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#s3 CcOAuth2CredentialProvider#s3}
+    */
+    readonly s3?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property;
+    /**
+    * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secrets_manager CcOAuth2CredentialProvider#secrets_manager}
+    */
+    readonly secretsManager?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty;
+}
+export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._s3?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.s3 = this._s3?.internalValue;
+        }
+        if (this._secretsManager?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretsManager = this._secretsManager?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = undefined;
+            this._secretsManager.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = value.s3;
+            this._secretsManager.internalValue = value.secretsManager;
+        }
+    }
+
+    // s3 - computed: true, optional: true, required: false
+    private _s3 = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3PropertyOutputReference(this, "s3");
+    public get s3() {
+        return this._s3;
+    }
+    public putS3(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsS3Property) {
+        this._s3.internalValue = value;
+    }
+    public resetS3() {
+        this._s3.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get s3Input() {
+        return this._s3.internalValue;
+    }
+
+    // secrets_manager - computed: true, optional: true, required: false
+    private _secretsManager = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    public get secretsManager() {
+        return this._secretsManager;
+    }
+    public putSecretsManager(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsSecretsManagerProperty) {
+        this._secretsManager.internalValue = value;
+    }
+    public resetSecretsManager() {
+        this._secretsManager.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretsManagerInput() {
+        return this._secretsManager.internalValue;
+    }
+}
+
+export class Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference {
+        return new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigClientSecretConfigProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -2513,25 +2963,25 @@ export interface Oauth2AuthorizationServerMetadataProperty {
     /**
     * The authorization endpoint URL
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_endpoint CcOAuth2CredentialProvider#authorization_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_endpoint CcOAuth2CredentialProvider#authorization_endpoint}
     */
     readonly authorizationEndpoint?: string;
     /**
     * The issuer URL for the OAuth2 authorization server
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#issuer CcOAuth2CredentialProvider#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#issuer CcOAuth2CredentialProvider#issuer}
     */
     readonly issuer?: string;
     /**
     * The supported response types
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#response_types CcOAuth2CredentialProvider#response_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#response_types CcOAuth2CredentialProvider#response_types}
     */
     readonly responseTypes?: string[];
     /**
     * The token endpoint URL
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_endpoint CcOAuth2CredentialProvider#token_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_endpoint CcOAuth2CredentialProvider#token_endpoint}
     */
     readonly tokenEndpoint?: string;
 }
@@ -2663,13 +3113,13 @@ export interface Oauth2DiscoveryProperty {
     /**
     * Authorization server metadata for the OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_server_metadata CcOAuth2CredentialProvider#authorization_server_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_server_metadata CcOAuth2CredentialProvider#authorization_server_metadata}
     */
     readonly authorizationServerMetadata?: Oauth2AuthorizationServerMetadataProperty;
     /**
-    * The discovery URL for the OAuth2 provider
+    * OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#discovery_url CcOAuth2CredentialProvider#discovery_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#discovery_url CcOAuth2CredentialProvider#discovery_url}
     */
     readonly discoveryUrl?: string;
 }
@@ -2757,13 +3207,13 @@ export interface TokenExchangeGrantTypeConfigProperty {
     /**
     * The actor token content type
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#actor_token_content CcOAuth2CredentialProvider#actor_token_content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#actor_token_content CcOAuth2CredentialProvider#actor_token_content}
     */
     readonly actorTokenContent?: string;
     /**
     * The actor token scopes. Only valid when ActorTokenContent is M2M.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#actor_token_scopes CcOAuth2CredentialProvider#actor_token_scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#actor_token_scopes CcOAuth2CredentialProvider#actor_token_scopes}
     */
     readonly actorTokenScopes?: string[];
 }
@@ -2851,13 +3301,13 @@ export interface OnBehalfOfTokenExchangeConfigProperty {
     /**
     * The grant type for on-behalf-of token exchange
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#grant_type CcOAuth2CredentialProvider#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#grant_type CcOAuth2CredentialProvider#grant_type}
     */
     readonly grantType?: string;
     /**
     * Configuration for RFC 8693 Token Exchange
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_exchange_grant_type_config CcOAuth2CredentialProvider#token_exchange_grant_type_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_exchange_grant_type_config CcOAuth2CredentialProvider#token_exchange_grant_type_config}
     */
     readonly tokenExchangeGrantTypeConfig?: TokenExchangeGrantTypeConfigProperty;
 }
@@ -2945,37 +3395,37 @@ export interface ManagedVpcResourceProperty {
     /**
     * The IP address type for the resource configuration endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#endpoint_ip_address_type CcOAuth2CredentialProvider#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#endpoint_ip_address_type CcOAuth2CredentialProvider#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
     * An intermediate publicly resolvable domain used as the VPC Lattice resource configuration endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#routing_domain CcOAuth2CredentialProvider#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#routing_domain CcOAuth2CredentialProvider#routing_domain}
     */
     readonly routingDomain?: string;
     /**
     * The security group IDs to associate with the VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#security_group_ids CcOAuth2CredentialProvider#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#security_group_ids CcOAuth2CredentialProvider#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnet IDs within the VPC where the VPC Lattice resource gateway is placed
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#subnet_ids CcOAuth2CredentialProvider#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#subnet_ids CcOAuth2CredentialProvider#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * Tags to apply to the managed VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The ID of the VPC that contains your private resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#vpc_identifier CcOAuth2CredentialProvider#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#vpc_identifier CcOAuth2CredentialProvider#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -3151,7 +3601,7 @@ export interface SelfManagedLatticeResourceProperty {
     /**
     * The ARN or ID of the VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#resource_configuration_identifier CcOAuth2CredentialProvider#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#resource_configuration_identifier CcOAuth2CredentialProvider#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -3217,13 +3667,13 @@ export interface PrivateEndpointProperty {
     /**
     * Configuration for a managed VPC Lattice resource. AgentCore creates and manages the VPC Lattice resource gateway and resource configuration on your behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#managed_vpc_resource CcOAuth2CredentialProvider#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#managed_vpc_resource CcOAuth2CredentialProvider#managed_vpc_resource}
     */
     readonly managedVpcResource?: ManagedVpcResourceProperty;
     /**
     * Configuration for a self-managed VPC Lattice resource. You create and manage the VPC Lattice resource gateway and resource configuration, then provide the resource configuration identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#self_managed_lattice_resource CcOAuth2CredentialProvider#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#self_managed_lattice_resource CcOAuth2CredentialProvider#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: SelfManagedLatticeResourceProperty;
 }
@@ -3311,37 +3761,37 @@ export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpo
     /**
     * The IP address type for the resource configuration endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#endpoint_ip_address_type CcOAuth2CredentialProvider#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#endpoint_ip_address_type CcOAuth2CredentialProvider#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
     * An intermediate publicly resolvable domain used as the VPC Lattice resource configuration endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#routing_domain CcOAuth2CredentialProvider#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#routing_domain CcOAuth2CredentialProvider#routing_domain}
     */
     readonly routingDomain?: string;
     /**
     * The security group IDs to associate with the VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#security_group_ids CcOAuth2CredentialProvider#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#security_group_ids CcOAuth2CredentialProvider#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnet IDs within the VPC where the VPC Lattice resource gateway is placed
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#subnet_ids CcOAuth2CredentialProvider#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#subnet_ids CcOAuth2CredentialProvider#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * Tags to apply to the managed VPC Lattice resource gateway
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tags CcOAuth2CredentialProvider#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The ID of the VPC that contains your private resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#vpc_identifier CcOAuth2CredentialProvider#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#vpc_identifier CcOAuth2CredentialProvider#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -3517,7 +3967,7 @@ export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpo
     /**
     * The ARN or ID of the VPC Lattice resource configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#resource_configuration_identifier CcOAuth2CredentialProvider#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#resource_configuration_identifier CcOAuth2CredentialProvider#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -3583,13 +4033,13 @@ export interface Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpo
     /**
     * Configuration for a managed VPC Lattice resource. AgentCore creates and manages the VPC Lattice resource gateway and resource configuration on your behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#managed_vpc_resource CcOAuth2CredentialProvider#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#managed_vpc_resource CcOAuth2CredentialProvider#managed_vpc_resource}
     */
     readonly managedVpcResource?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpointOverridesPrivateEndpointManagedVpcResourceProperty;
     /**
     * Configuration for a self-managed VPC Lattice resource. You create and manage the VPC Lattice resource gateway and resource configuration, then provide the resource configuration identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#self_managed_lattice_resource CcOAuth2CredentialProvider#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#self_managed_lattice_resource CcOAuth2CredentialProvider#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpointOverridesPrivateEndpointSelfManagedLatticeResourceProperty;
 }
@@ -3677,13 +4127,13 @@ export interface PrivateEndpointOverrideProperty {
     /**
     * The domain to override with a private endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#domain CcOAuth2CredentialProvider#domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#domain CcOAuth2CredentialProvider#domain}
     */
     readonly domain?: string;
     /**
     * The private endpoint configuration for connecting to private resources in your VPC
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint CcOAuth2CredentialProvider#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint CcOAuth2CredentialProvider#private_endpoint}
     */
     readonly privateEndpoint?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigPrivateEndpointOverridesPrivateEndpointProperty;
 }
@@ -3793,7 +4243,7 @@ export interface KmsKeySourceTypeProperty {
     /**
     * The Amazon Resource Name (ARN) of the KMS key used to sign the JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#kms_key_arn CcOAuth2CredentialProvider#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#kms_key_arn CcOAuth2CredentialProvider#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
 }
@@ -3859,7 +4309,7 @@ export interface PrivateKeySourceProperty {
     /**
     * Contains the KMS key configuration for a JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#kms_key_source CcOAuth2CredentialProvider#kms_key_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#kms_key_source CcOAuth2CredentialProvider#kms_key_source}
     */
     readonly kmsKeySource?: KmsKeySourceTypeProperty;
 }
@@ -3925,25 +4375,25 @@ export interface PrivateKeyJwtConfigProperty {
     /**
     * A map of additional claims to include in the JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#additional_header_claims CcOAuth2CredentialProvider#additional_header_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#additional_header_claims CcOAuth2CredentialProvider#additional_header_claims}
     */
     readonly additionalHeaderClaims?: { [key: string]: string };
     /**
     * A map of additional claims to include in the JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#additional_payload_claims CcOAuth2CredentialProvider#additional_payload_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#additional_payload_claims CcOAuth2CredentialProvider#additional_payload_claims}
     */
     readonly additionalPayloadClaims?: { [key: string]: string };
     /**
     * Contains the private key source configuration for a JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_key_source CcOAuth2CredentialProvider#private_key_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_key_source CcOAuth2CredentialProvider#private_key_source}
     */
     readonly privateKeySource?: PrivateKeySourceProperty;
     /**
     * The algorithm used to sign the JWT client assertion
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#signing_algorithm CcOAuth2CredentialProvider#signing_algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#signing_algorithm CcOAuth2CredentialProvider#signing_algorithm}
     */
     readonly signingAlgorithm?: string;
 }
@@ -4073,63 +4523,69 @@ export class PrivateKeyJwtConfigPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface CustomOauth2ProviderConfigInputProperty {
     /**
+    * Private certificate authority (CA) configurations for the identity provider, referenced by Amazon S3 object or AWS Secrets Manager secret
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#certificate_configurations CcOAuth2CredentialProvider#certificate_configurations}
+    */
+    readonly certificateConfigurations?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable;
+    /**
     * The client authentication method to use when authenticating with the token endpoint
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_authentication_method CcOAuth2CredentialProvider#client_authentication_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_authentication_method CcOAuth2CredentialProvider#client_authentication_method}
     */
     readonly clientAuthenticationMethod?: string;
     /**
     * The client ID for the custom OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
     * The client secret for the custom OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputCustomOauth2ProviderConfigClientSecretConfigProperty;
     /**
     * The source of the client secret
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
     /**
     * Discovery information for an OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#oauth_discovery CcOAuth2CredentialProvider#oauth_discovery}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#oauth_discovery CcOAuth2CredentialProvider#oauth_discovery}
     */
     readonly oauthDiscovery?: Oauth2DiscoveryProperty;
     /**
     * Configuration for on-behalf-of token exchange
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#on_behalf_of_token_exchange_config CcOAuth2CredentialProvider#on_behalf_of_token_exchange_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#on_behalf_of_token_exchange_config CcOAuth2CredentialProvider#on_behalf_of_token_exchange_config}
     */
     readonly onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigProperty;
     /**
     * The private endpoint configuration for connecting to private resources in your VPC
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint CcOAuth2CredentialProvider#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint CcOAuth2CredentialProvider#private_endpoint}
     */
     readonly privateEndpoint?: PrivateEndpointProperty;
     /**
     * A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint_overrides CcOAuth2CredentialProvider#private_endpoint_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_endpoint_overrides CcOAuth2CredentialProvider#private_endpoint_overrides}
     */
     readonly privateEndpointOverrides?: PrivateEndpointOverrideProperty[] | cdktn.IResolvable;
     /**
     * Configuration for private_key_jwt client authentication (RFC 7523)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_key_jwt_config CcOAuth2CredentialProvider#private_key_jwt_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#private_key_jwt_config CcOAuth2CredentialProvider#private_key_jwt_config}
     */
     readonly privateKeyJwtConfig?: PrivateKeyJwtConfigProperty;
 }
@@ -4151,6 +4607,10 @@ export class CustomOauth2ProviderConfigInputPropertyOutputReference extends cdkt
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._certificateConfigurations?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.certificateConfigurations = this._certificateConfigurations?.internalValue;
+        }
         if (this._clientAuthenticationMethod !== undefined) {
             hasAnyValues = true;
             internalValueResult.clientAuthenticationMethod = this._clientAuthenticationMethod;
@@ -4198,6 +4658,7 @@ export class CustomOauth2ProviderConfigInputPropertyOutputReference extends cdkt
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._certificateConfigurations.internalValue = undefined;
             this._clientAuthenticationMethod = undefined;
             this._clientId = undefined;
             this._clientSecret = undefined;
@@ -4216,6 +4677,7 @@ export class CustomOauth2ProviderConfigInputPropertyOutputReference extends cdkt
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._certificateConfigurations.internalValue = value.certificateConfigurations;
             this._clientAuthenticationMethod = value.clientAuthenticationMethod;
             this._clientId = value.clientId;
             this._clientSecret = value.clientSecret;
@@ -4227,6 +4689,22 @@ export class CustomOauth2ProviderConfigInputPropertyOutputReference extends cdkt
             this._privateEndpointOverrides.internalValue = value.privateEndpointOverrides;
             this._privateKeyJwtConfig.internalValue = value.privateKeyJwtConfig;
         }
+    }
+
+    // certificate_configurations - computed: true, optional: true, required: false
+    private _certificateConfigurations = new Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsPropertyList(this, "certificate_configurations", false);
+    public get certificateConfigurations() {
+        return this._certificateConfigurations;
+    }
+    public putCertificateConfigurations(value: Oauth2ProviderConfigInputCustomOauth2ProviderConfigCertificateConfigurationsProperty[] | cdktn.IResolvable) {
+        this._certificateConfigurations.internalValue = value;
+    }
+    public resetCertificateConfigurations() {
+        this._certificateConfigurations.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get certificateConfigurationsInput() {
+        return this._certificateConfigurations.internalValue;
     }
 
     // client_authentication_method - computed: true, optional: true, required: false
@@ -4393,13 +4871,13 @@ export interface Oauth2ProviderConfigInputGithubOauth2ProviderConfigClientSecret
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -4485,21 +4963,21 @@ export class Oauth2ProviderConfigInputGithubOauth2ProviderConfigClientSecretConf
 }
 export interface GithubOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputGithubOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -4631,13 +5109,13 @@ export interface Oauth2ProviderConfigInputGoogleOauth2ProviderConfigClientSecret
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -4723,21 +5201,21 @@ export class Oauth2ProviderConfigInputGoogleOauth2ProviderConfigClientSecretConf
 }
 export interface GoogleOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputGoogleOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -4869,13 +5347,13 @@ export interface Oauth2ProviderConfigInputIncludedOauth2ProviderConfigClientSecr
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -4963,37 +5441,37 @@ export interface IncludedOauth2ProviderConfigInputProperty {
     /**
     * OAuth2 authorization endpoint for your isolated OAuth2 application tenant
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_endpoint CcOAuth2CredentialProvider#authorization_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#authorization_endpoint CcOAuth2CredentialProvider#authorization_endpoint}
     */
     readonly authorizationEndpoint?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputIncludedOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
     /**
     * Token issuer of your isolated OAuth2 application tenant
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#issuer CcOAuth2CredentialProvider#issuer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#issuer CcOAuth2CredentialProvider#issuer}
     */
     readonly issuer?: string;
     /**
     * OAuth2 token endpoint for your isolated OAuth2 application tenant
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_endpoint CcOAuth2CredentialProvider#token_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#token_endpoint CcOAuth2CredentialProvider#token_endpoint}
     */
     readonly tokenEndpoint?: string;
 }
@@ -5191,13 +5669,13 @@ export interface Oauth2ProviderConfigInputLinkedinOauth2ProviderConfigClientSecr
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -5283,21 +5761,21 @@ export class Oauth2ProviderConfigInputLinkedinOauth2ProviderConfigClientSecretCo
 }
 export interface LinkedinOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputLinkedinOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -5429,13 +5907,13 @@ export interface Oauth2ProviderConfigInputMicrosoftOauth2ProviderConfigClientSec
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -5521,27 +5999,27 @@ export class Oauth2ProviderConfigInputMicrosoftOauth2ProviderConfigClientSecretC
 }
 export interface MicrosoftOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputMicrosoftOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
     /**
     * The Microsoft Entra ID tenant ID
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tenant_id CcOAuth2CredentialProvider#tenant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#tenant_id CcOAuth2CredentialProvider#tenant_id}
     */
     readonly tenantId?: string;
 }
@@ -5695,13 +6173,13 @@ export interface Oauth2ProviderConfigInputSalesforceOauth2ProviderConfigClientSe
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -5787,21 +6265,21 @@ export class Oauth2ProviderConfigInputSalesforceOauth2ProviderConfigClientSecret
 }
 export interface SalesforceOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputSalesforceOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -5933,13 +6411,13 @@ export interface Oauth2ProviderConfigInputSlackOauth2ProviderConfigClientSecretC
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#json_key CcOAuth2CredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#secret_id CcOAuth2CredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -6025,21 +6503,21 @@ export class Oauth2ProviderConfigInputSlackOauth2ProviderConfigClientSecretConfi
 }
 export interface SlackOauth2ProviderConfigInputProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_id CcOAuth2CredentialProvider#client_id}
     */
     readonly clientId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret CcOAuth2CredentialProvider#client_secret}
     */
     readonly clientSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_config CcOAuth2CredentialProvider#client_secret_config}
     */
     readonly clientSecretConfig?: Oauth2ProviderConfigInputSlackOauth2ProviderConfigClientSecretConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#client_secret_source CcOAuth2CredentialProvider#client_secret_source}
     */
     readonly clientSecretSource?: string;
 }
@@ -6171,55 +6649,55 @@ export interface Oauth2ProviderConfigInputProperty {
     /**
     * Input configuration for an Atlassian OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#atlassian_oauth_2_provider_config CcOAuth2CredentialProvider#atlassian_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#atlassian_oauth_2_provider_config CcOAuth2CredentialProvider#atlassian_oauth_2_provider_config}
     */
     readonly atlassianOauth2ProviderConfig?: AtlassianOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a custom OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#custom_oauth_2_provider_config CcOAuth2CredentialProvider#custom_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#custom_oauth_2_provider_config CcOAuth2CredentialProvider#custom_oauth_2_provider_config}
     */
     readonly customOauth2ProviderConfig?: CustomOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a GitHub OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#github_oauth_2_provider_config CcOAuth2CredentialProvider#github_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#github_oauth_2_provider_config CcOAuth2CredentialProvider#github_oauth_2_provider_config}
     */
     readonly githubOauth2ProviderConfig?: GithubOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a Google OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#google_oauth_2_provider_config CcOAuth2CredentialProvider#google_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#google_oauth_2_provider_config CcOAuth2CredentialProvider#google_oauth_2_provider_config}
     */
     readonly googleOauth2ProviderConfig?: GoogleOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a supported non-custom OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#included_oauth_2_provider_config CcOAuth2CredentialProvider#included_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#included_oauth_2_provider_config CcOAuth2CredentialProvider#included_oauth_2_provider_config}
     */
     readonly includedOauth2ProviderConfig?: IncludedOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a LinkedIn OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#linkedin_oauth_2_provider_config CcOAuth2CredentialProvider#linkedin_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#linkedin_oauth_2_provider_config CcOAuth2CredentialProvider#linkedin_oauth_2_provider_config}
     */
     readonly linkedinOauth2ProviderConfig?: LinkedinOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a Microsoft OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#microsoft_oauth_2_provider_config CcOAuth2CredentialProvider#microsoft_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#microsoft_oauth_2_provider_config CcOAuth2CredentialProvider#microsoft_oauth_2_provider_config}
     */
     readonly microsoftOauth2ProviderConfig?: MicrosoftOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a Salesforce OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#salesforce_oauth_2_provider_config CcOAuth2CredentialProvider#salesforce_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#salesforce_oauth_2_provider_config CcOAuth2CredentialProvider#salesforce_oauth_2_provider_config}
     */
     readonly salesforceOauth2ProviderConfig?: SalesforceOauth2ProviderConfigInputProperty;
     /**
     * Input configuration for a Slack OAuth2 provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#slack_oauth_2_provider_config CcOAuth2CredentialProvider#slack_oauth_2_provider_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#slack_oauth_2_provider_config CcOAuth2CredentialProvider#slack_oauth_2_provider_config}
     */
     readonly slackOauth2ProviderConfig?: SlackOauth2ProviderConfigInputProperty;
 }
@@ -6455,6 +6933,138 @@ export class Oauth2ProviderConfigInputPropertyOutputReference extends cdktn.Comp
     // Temporarily expose input value. Use with caution.
     public get slackOauth2ProviderConfigInput() {
         return this._slackOauth2ProviderConfig.internalValue;
+    }
+}
+export interface Oauth2ProviderConfigOutputCertificateConfigurationsS3Property {
+}
+export class Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsS3Property | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsS3Property | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // bucket_owner_account_id - computed: true, optional: false, required: false
+    public get bucketOwnerAccountId() {
+        return this.getStringAttribute('bucket_owner_account_id');
+    }
+
+    // uri - computed: true, optional: false, required: false
+    public get uri() {
+        return this.getStringAttribute('uri');
+    }
+}
+export interface Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty {
+}
+export class Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // secret_arn - computed: true, optional: false, required: false
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+}
+export interface Oauth2ProviderConfigOutputCertificateConfigurationsProperty {
+}
+export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): Oauth2ProviderConfigOutputCertificateConfigurationsProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Oauth2ProviderConfigOutputCertificateConfigurationsProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // s3 - computed: true, optional: false, required: false
+    private _s3 = new Oauth2ProviderConfigOutputCertificateConfigurationsS3PropertyOutputReference(this, "s3");
+    public get s3() {
+        return this._s3;
+    }
+
+    // secrets_manager - computed: true, optional: false, required: false
+    private _secretsManager = new Oauth2ProviderConfigOutputCertificateConfigurationsSecretsManagerPropertyOutputReference(this, "secrets_manager");
+    public get secretsManager() {
+        return this._secretsManager;
+    }
+}
+
+export class Oauth2ProviderConfigOutputCertificateConfigurationsPropertyList extends cdktn.ComplexList {
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference {
+        return new Oauth2ProviderConfigOutputCertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface AuthorizationServerMetadataProperty {
@@ -7091,6 +7701,12 @@ export class Oauth2ProviderConfigOutputPropertyOutputReference extends cdktn.Com
         }
     }
 
+    // certificate_configurations - computed: true, optional: false, required: false
+    private _certificateConfigurations = new Oauth2ProviderConfigOutputCertificateConfigurationsPropertyList(this, "certificate_configurations", false);
+    public get certificateConfigurations() {
+        return this._certificateConfigurations;
+    }
+
     // client_authentication_method - computed: true, optional: false, required: false
     public get clientAuthenticationMethod() {
         return this.getStringAttribute('client_authentication_method');
@@ -7133,11 +7749,11 @@ export class Oauth2ProviderConfigOutputPropertyOutputReference extends cdktn.Com
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#key CcOAuth2CredentialProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#key CcOAuth2CredentialProvider#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#value CcOAuth2CredentialProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/bedrockagentcore_o_auth_2_credential_provider#value CcOAuth2CredentialProvider#value}
     */
     readonly value?: string;
 }

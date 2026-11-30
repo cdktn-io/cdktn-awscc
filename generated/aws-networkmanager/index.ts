@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: MPL-2.0
 export * from './connect-attachment';
 export * from './connect-peer';
+export * from './connection';
+export * from './context-store';
+export * from './context-store-association';
 export * from './core-network';
 export * from './core-network-prefix-list-association';
 export * from './customer-gateway-association';

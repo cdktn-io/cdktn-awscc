@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,37 +9,37 @@ export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Optional description of the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#description CcConnector#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#description CcConnector#description}
     */
     readonly description?: string;
     /**
     * Display name for the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#name CcConnector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#name CcConnector#name}
     */
     readonly name: string;
     /**
     * Provider-specific configuration including regions and scope.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#provider_configuration CcConnector#provider_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#provider_configuration CcConnector#provider_configuration}
     */
     readonly providerConfiguration: CcConnector.ProviderConfigurationProperty;
     /**
     * The cloud provider for this connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#provider_name CcConnector#provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#provider_name CcConnector#provider_name}
     */
     readonly providerName: string;
     /**
     * Tags to apply to the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#tags CcConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#tags CcConnector#tags}
     */
     readonly tags?: CcConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector}
 */
 export class CcConnector extends cdktn.TerraformResource {
 
@@ -55,7 +55,7 @@ export class CcConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnector to import
-    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -67,7 +67,7 @@ export class CcConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +78,7 @@ export class CcConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_inspectorv2_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -317,7 +317,7 @@ export function ccConnectorScopeConfigurationPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccConnectorServerlessScanningPropertyToTerraform(struct?: CcConnector.ServerlessScanningProperty | cdktn.IResolvable): any {
+export function ccConnectorProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyToTerraform(struct?: CcConnector.ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -329,7 +329,7 @@ export function ccConnectorServerlessScanningPropertyToTerraform(struct?: CcConn
 }
 
 
-export function ccConnectorServerlessScanningPropertyToHclTerraform(struct?: CcConnector.ServerlessScanningProperty | cdktn.IResolvable): any {
+export function ccConnectorProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyToHclTerraform(struct?: CcConnector.ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -354,7 +354,7 @@ export function ccConnectorServerlessScanningPropertyToHclTerraform(struct?: CcC
 }
 
 
-export function ccConnectorVmScanningPropertyToTerraform(struct?: CcConnector.VmScanningProperty | cdktn.IResolvable): any {
+export function ccConnectorProviderConfigurationAzureScopeConfigurationVmScanningPropertyToTerraform(struct?: CcConnector.ProviderConfigurationAzureScopeConfigurationVmScanningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -366,7 +366,7 @@ export function ccConnectorVmScanningPropertyToTerraform(struct?: CcConnector.Vm
 }
 
 
-export function ccConnectorVmScanningPropertyToHclTerraform(struct?: CcConnector.VmScanningProperty | cdktn.IResolvable): any {
+export function ccConnectorProviderConfigurationAzureScopeConfigurationVmScanningPropertyToHclTerraform(struct?: CcConnector.ProviderConfigurationAzureScopeConfigurationVmScanningProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -398,8 +398,8 @@ export function ccConnectorAzureScopeConfigurationMapPropertyToTerraform(struct?
     }
     return {
         container_image_scanning: ccConnectorScopeConfigurationPropertyToTerraform(struct!.containerImageScanning),
-        serverless_scanning: ccConnectorServerlessScanningPropertyToTerraform(struct!.serverlessScanning),
-        vm_scanning: ccConnectorVmScanningPropertyToTerraform(struct!.vmScanning),
+        serverless_scanning: ccConnectorProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyToTerraform(struct!.serverlessScanning),
+        vm_scanning: ccConnectorProviderConfigurationAzureScopeConfigurationVmScanningPropertyToTerraform(struct!.vmScanning),
     }
 }
 
@@ -417,16 +417,16 @@ export function ccConnectorAzureScopeConfigurationMapPropertyToHclTerraform(stru
             storageClassType: "ScopeConfigurationProperty",
         },
         serverless_scanning: {
-            value: ccConnectorServerlessScanningPropertyToHclTerraform(struct!.serverlessScanning),
+            value: ccConnectorProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyToHclTerraform(struct!.serverlessScanning),
             isBlock: true,
             type: "struct",
-            storageClassType: "ServerlessScanningProperty",
+            storageClassType: "ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty",
         },
         vm_scanning: {
-            value: ccConnectorVmScanningPropertyToHclTerraform(struct!.vmScanning),
+            value: ccConnectorProviderConfigurationAzureScopeConfigurationVmScanningPropertyToHclTerraform(struct!.vmScanning),
             isBlock: true,
             type: "struct",
-            storageClassType: "VmScanningProperty",
+            storageClassType: "ProviderConfigurationAzureScopeConfigurationVmScanningProperty",
         },
     };
 
@@ -486,6 +486,212 @@ export function ccConnectorAzureProviderConfigurationPropertyToHclTerraform(stru
 }
 
 
+export function ccConnectorContainerImageScanningPropertyToTerraform(struct?: CcConnector.ContainerImageScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        scope_type: cdktn.stringToTerraform(struct!.scopeType),
+        scope_values: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.scopeValues),
+    }
+}
+
+
+export function ccConnectorContainerImageScanningPropertyToHclTerraform(struct?: CcConnector.ContainerImageScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        scope_type: {
+            value: cdktn.stringToHclTerraform(struct!.scopeType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        scope_values: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.scopeValues),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyToTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        scope_type: cdktn.stringToTerraform(struct!.scopeType),
+        scope_values: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.scopeValues),
+    }
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyToHclTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        scope_type: {
+            value: cdktn.stringToHclTerraform(struct!.scopeType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        scope_values: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.scopeValues),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationVmScanningPropertyToTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationVmScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        scope_type: cdktn.stringToTerraform(struct!.scopeType),
+        scope_values: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.scopeValues),
+    }
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationVmScanningPropertyToHclTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationVmScanningProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        scope_type: {
+            value: cdktn.stringToHclTerraform(struct!.scopeType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        scope_values: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.scopeValues),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationPropertyToTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        container_image_scanning: ccConnectorContainerImageScanningPropertyToTerraform(struct!.containerImageScanning),
+        serverless_scanning: ccConnectorProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyToTerraform(struct!.serverlessScanning),
+        vm_scanning: ccConnectorProviderConfigurationGcpScopeConfigurationVmScanningPropertyToTerraform(struct!.vmScanning),
+    }
+}
+
+
+export function ccConnectorProviderConfigurationGcpScopeConfigurationPropertyToHclTerraform(struct?: CcConnector.ProviderConfigurationGcpScopeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        container_image_scanning: {
+            value: ccConnectorContainerImageScanningPropertyToHclTerraform(struct!.containerImageScanning),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ContainerImageScanningProperty",
+        },
+        serverless_scanning: {
+            value: ccConnectorProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyToHclTerraform(struct!.serverlessScanning),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty",
+        },
+        vm_scanning: {
+            value: ccConnectorProviderConfigurationGcpScopeConfigurationVmScanningPropertyToHclTerraform(struct!.vmScanning),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationGcpScopeConfigurationVmScanningProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorGcpPropertyToTerraform(struct?: CcConnector.GcpProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        auto_install_vm_scanner: cdktn.booleanToTerraform(struct!.autoInstallVmScanner),
+        aws_config_connector_arn: cdktn.stringToTerraform(struct!.awsConfigConnectorArn),
+        gcp_regions: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.gcpRegions),
+        scope_configuration: ccConnectorProviderConfigurationGcpScopeConfigurationPropertyToTerraform(struct!.scopeConfiguration),
+    }
+}
+
+
+export function ccConnectorGcpPropertyToHclTerraform(struct?: CcConnector.GcpProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        auto_install_vm_scanner: {
+            value: cdktn.booleanToHclTerraform(struct!.autoInstallVmScanner),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "boolean",
+        },
+        aws_config_connector_arn: {
+            value: cdktn.stringToHclTerraform(struct!.awsConfigConnectorArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        gcp_regions: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.gcpRegions),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        scope_configuration: {
+            value: ccConnectorProviderConfigurationGcpScopeConfigurationPropertyToHclTerraform(struct!.scopeConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationGcpScopeConfigurationProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccConnectorProviderConfigurationPropertyToTerraform(struct?: CcConnector.ProviderConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -493,6 +699,7 @@ export function ccConnectorProviderConfigurationPropertyToTerraform(struct?: CcC
     }
     return {
         azure: ccConnectorAzureProviderConfigurationPropertyToTerraform(struct!.azure),
+        gcp: ccConnectorGcpPropertyToTerraform(struct!.gcp),
     }
 }
 
@@ -508,6 +715,12 @@ export function ccConnectorProviderConfigurationPropertyToHclTerraform(struct?: 
             isBlock: true,
             type: "struct",
             storageClassType: "AzureProviderConfigurationProperty",
+        },
+        gcp: {
+            value: ccConnectorGcpPropertyToHclTerraform(struct!.gcp),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "GcpProperty",
         },
     };
 
@@ -599,13 +812,13 @@ export class HealthPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ScopeConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
-    * List of subscription IDs. Empty for TENANT scope.
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -699,19 +912,19 @@ export class ScopeConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this.getStringAttribute('state_reason');
     }
 }
-export interface ServerlessScanningProperty {
+export interface ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
-    * List of subscription IDs. Empty for TENANT scope.
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
-export class ServerlessScanningPropertyOutputReference extends cdktn.ComplexObject {
+export class ProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -723,7 +936,7 @@ export class ServerlessScanningPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ServerlessScanningProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -740,7 +953,7 @@ export class ServerlessScanningPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ServerlessScanningProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -801,19 +1014,19 @@ export class ServerlessScanningPropertyOutputReference extends cdktn.ComplexObje
         return this.getStringAttribute('state_reason');
     }
 }
-export interface VmScanningProperty {
+export interface ProviderConfigurationAzureScopeConfigurationVmScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
-    * List of subscription IDs. Empty for TENANT scope.
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
-export class VmScanningPropertyOutputReference extends cdktn.ComplexObject {
+export class ProviderConfigurationAzureScopeConfigurationVmScanningPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -825,7 +1038,7 @@ export class VmScanningPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): VmScanningProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProviderConfigurationAzureScopeConfigurationVmScanningProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -842,7 +1055,7 @@ export class VmScanningPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: VmScanningProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProviderConfigurationAzureScopeConfigurationVmScanningProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -905,23 +1118,23 @@ export class VmScanningPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface AzureScopeConfigurationMapProperty {
     /**
-    * Defines the scope of Azure resources to monitor for a specific resource type.
+    * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
     */
     readonly containerImageScanning?: ScopeConfigurationProperty;
     /**
-    * Defines the scope of Azure resources to monitor for a specific resource type.
+    * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
     */
-    readonly serverlessScanning?: ServerlessScanningProperty;
+    readonly serverlessScanning?: ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty;
     /**
-    * Defines the scope of Azure resources to monitor for a specific resource type.
+    * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
     */
-    readonly vmScanning?: VmScanningProperty;
+    readonly vmScanning?: ProviderConfigurationAzureScopeConfigurationVmScanningProperty;
 }
 export class AzureScopeConfigurationMapPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -994,11 +1207,11 @@ export class AzureScopeConfigurationMapPropertyOutputReference extends cdktn.Com
     }
 
     // serverless_scanning - computed: true, optional: true, required: false
-    private _serverlessScanning = new ServerlessScanningPropertyOutputReference(this, "serverless_scanning");
+    private _serverlessScanning = new ProviderConfigurationAzureScopeConfigurationServerlessScanningPropertyOutputReference(this, "serverless_scanning");
     public get serverlessScanning() {
         return this._serverlessScanning;
     }
-    public putServerlessScanning(value: ServerlessScanningProperty) {
+    public putServerlessScanning(value: ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty) {
         this._serverlessScanning.internalValue = value;
     }
     public resetServerlessScanning() {
@@ -1010,11 +1223,11 @@ export class AzureScopeConfigurationMapPropertyOutputReference extends cdktn.Com
     }
 
     // vm_scanning - computed: true, optional: true, required: false
-    private _vmScanning = new VmScanningPropertyOutputReference(this, "vm_scanning");
+    private _vmScanning = new ProviderConfigurationAzureScopeConfigurationVmScanningPropertyOutputReference(this, "vm_scanning");
     public get vmScanning() {
         return this._vmScanning;
     }
-    public putVmScanning(value: VmScanningProperty) {
+    public putVmScanning(value: ProviderConfigurationAzureScopeConfigurationVmScanningProperty) {
         this._vmScanning.internalValue = value;
     }
     public resetVmScanning() {
@@ -1029,27 +1242,27 @@ export interface AzureProviderConfigurationProperty {
     /**
     * Whether to automatically install the VM scanner. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
     */
     readonly autoInstallVmScanner?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the AWS Config connector used for Azure resource discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
     */
-    readonly awsConfigConnectorArn: string;
+    readonly awsConfigConnectorArn?: string;
     /**
     * List of Azure regions to scan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#azure_regions CcConnector#azure_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#azure_regions CcConnector#azure_regions}
     */
-    readonly azureRegions: string[];
+    readonly azureRegions?: string[];
     /**
     * Defines which resource types to scan and at what scope level.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
     */
-    readonly scopeConfiguration: AzureScopeConfigurationMapProperty;
+    readonly scopeConfiguration?: AzureScopeConfigurationMapProperty;
 }
 export class AzureProviderConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1127,7 +1340,7 @@ export class AzureProviderConfigurationPropertyOutputReference extends cdktn.Com
         return this._autoInstallVmScanner;
     }
 
-    // aws_config_connector_arn - computed: false, optional: false, required: true
+    // aws_config_connector_arn - computed: true, optional: true, required: false
     private _awsConfigConnectorArn?: string; 
     public get awsConfigConnectorArn() {
         return this.getStringAttribute('aws_config_connector_arn');
@@ -1135,12 +1348,15 @@ export class AzureProviderConfigurationPropertyOutputReference extends cdktn.Com
     public set awsConfigConnectorArn(value: string) {
         this._awsConfigConnectorArn = value;
     }
+    public resetAwsConfigConnectorArn() {
+        this._awsConfigConnectorArn = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get awsConfigConnectorArnInput() {
         return this._awsConfigConnectorArn;
     }
 
-    // azure_regions - computed: false, optional: false, required: true
+    // azure_regions - computed: true, optional: true, required: false
     private _azureRegions?: string[]; 
     public get azureRegions() {
         return this.getListAttribute('azure_regions');
@@ -1148,18 +1364,602 @@ export class AzureProviderConfigurationPropertyOutputReference extends cdktn.Com
     public set azureRegions(value: string[]) {
         this._azureRegions = value;
     }
+    public resetAzureRegions() {
+        this._azureRegions = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get azureRegionsInput() {
         return this._azureRegions;
     }
 
-    // scope_configuration - computed: false, optional: false, required: true
+    // scope_configuration - computed: true, optional: true, required: false
     private _scopeConfiguration = new AzureScopeConfigurationMapPropertyOutputReference(this, "scope_configuration");
     public get scopeConfiguration() {
         return this._scopeConfiguration;
     }
     public putScopeConfiguration(value: AzureScopeConfigurationMapProperty) {
         this._scopeConfiguration.internalValue = value;
+    }
+    public resetScopeConfiguration() {
+        this._scopeConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeConfigurationInput() {
+        return this._scopeConfiguration.internalValue;
+    }
+}
+export interface ContainerImageScanningProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    */
+    readonly scopeType?: string;
+    /**
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    */
+    readonly scopeValues?: string[];
+}
+export class ContainerImageScanningPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ContainerImageScanningProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._scopeType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeType = this._scopeType;
+        }
+        if (this._scopeValues !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeValues = this._scopeValues;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ContainerImageScanningProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._scopeType = undefined;
+            this._scopeValues = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._scopeType = value.scopeType;
+            this._scopeValues = value.scopeValues;
+        }
+    }
+
+    // scope_type - computed: true, optional: true, required: false
+    private _scopeType?: string; 
+    public get scopeType() {
+        return this.getStringAttribute('scope_type');
+    }
+    public set scopeType(value: string) {
+        this._scopeType = value;
+    }
+    public resetScopeType() {
+        this._scopeType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeTypeInput() {
+        return this._scopeType;
+    }
+
+    // scope_values - computed: true, optional: true, required: false
+    private _scopeValues?: string[]; 
+    public get scopeValues() {
+        return this.getListAttribute('scope_values');
+    }
+    public set scopeValues(value: string[]) {
+        this._scopeValues = value;
+    }
+    public resetScopeValues() {
+        this._scopeValues = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeValuesInput() {
+        return this._scopeValues;
+    }
+
+    // state - computed: true, optional: false, required: false
+    public get state() {
+        return this.getStringAttribute('state');
+    }
+
+    // state_reason - computed: true, optional: false, required: false
+    public get stateReason() {
+        return this.getStringAttribute('state_reason');
+    }
+}
+export interface ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    */
+    readonly scopeType?: string;
+    /**
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    */
+    readonly scopeValues?: string[];
+}
+export class ProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._scopeType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeType = this._scopeType;
+        }
+        if (this._scopeValues !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeValues = this._scopeValues;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._scopeType = undefined;
+            this._scopeValues = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._scopeType = value.scopeType;
+            this._scopeValues = value.scopeValues;
+        }
+    }
+
+    // scope_type - computed: true, optional: true, required: false
+    private _scopeType?: string; 
+    public get scopeType() {
+        return this.getStringAttribute('scope_type');
+    }
+    public set scopeType(value: string) {
+        this._scopeType = value;
+    }
+    public resetScopeType() {
+        this._scopeType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeTypeInput() {
+        return this._scopeType;
+    }
+
+    // scope_values - computed: true, optional: true, required: false
+    private _scopeValues?: string[]; 
+    public get scopeValues() {
+        return this.getListAttribute('scope_values');
+    }
+    public set scopeValues(value: string[]) {
+        this._scopeValues = value;
+    }
+    public resetScopeValues() {
+        this._scopeValues = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeValuesInput() {
+        return this._scopeValues;
+    }
+
+    // state - computed: true, optional: false, required: false
+    public get state() {
+        return this.getStringAttribute('state');
+    }
+
+    // state_reason - computed: true, optional: false, required: false
+    public get stateReason() {
+        return this.getStringAttribute('state_reason');
+    }
+}
+export interface ProviderConfigurationGcpScopeConfigurationVmScanningProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    */
+    readonly scopeType?: string;
+    /**
+    * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    */
+    readonly scopeValues?: string[];
+}
+export class ProviderConfigurationGcpScopeConfigurationVmScanningPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationGcpScopeConfigurationVmScanningProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._scopeType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeType = this._scopeType;
+        }
+        if (this._scopeValues !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeValues = this._scopeValues;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationGcpScopeConfigurationVmScanningProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._scopeType = undefined;
+            this._scopeValues = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._scopeType = value.scopeType;
+            this._scopeValues = value.scopeValues;
+        }
+    }
+
+    // scope_type - computed: true, optional: true, required: false
+    private _scopeType?: string; 
+    public get scopeType() {
+        return this.getStringAttribute('scope_type');
+    }
+    public set scopeType(value: string) {
+        this._scopeType = value;
+    }
+    public resetScopeType() {
+        this._scopeType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeTypeInput() {
+        return this._scopeType;
+    }
+
+    // scope_values - computed: true, optional: true, required: false
+    private _scopeValues?: string[]; 
+    public get scopeValues() {
+        return this.getListAttribute('scope_values');
+    }
+    public set scopeValues(value: string[]) {
+        this._scopeValues = value;
+    }
+    public resetScopeValues() {
+        this._scopeValues = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeValuesInput() {
+        return this._scopeValues;
+    }
+
+    // state - computed: true, optional: false, required: false
+    public get state() {
+        return this.getStringAttribute('state');
+    }
+
+    // state_reason - computed: true, optional: false, required: false
+    public get stateReason() {
+        return this.getStringAttribute('state_reason');
+    }
+}
+export interface ProviderConfigurationGcpScopeConfigurationProperty {
+    /**
+    * Defines the scope of cloud resources to monitor for a specific resource type.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
+    */
+    readonly containerImageScanning?: ContainerImageScanningProperty;
+    /**
+    * Defines the scope of cloud resources to monitor for a specific resource type.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
+    */
+    readonly serverlessScanning?: ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty;
+    /**
+    * Defines the scope of cloud resources to monitor for a specific resource type.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
+    */
+    readonly vmScanning?: ProviderConfigurationGcpScopeConfigurationVmScanningProperty;
+}
+export class ProviderConfigurationGcpScopeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationGcpScopeConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._containerImageScanning?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.containerImageScanning = this._containerImageScanning?.internalValue;
+        }
+        if (this._serverlessScanning?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.serverlessScanning = this._serverlessScanning?.internalValue;
+        }
+        if (this._vmScanning?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.vmScanning = this._vmScanning?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationGcpScopeConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._containerImageScanning.internalValue = undefined;
+            this._serverlessScanning.internalValue = undefined;
+            this._vmScanning.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._containerImageScanning.internalValue = value.containerImageScanning;
+            this._serverlessScanning.internalValue = value.serverlessScanning;
+            this._vmScanning.internalValue = value.vmScanning;
+        }
+    }
+
+    // container_image_scanning - computed: true, optional: true, required: false
+    private _containerImageScanning = new ContainerImageScanningPropertyOutputReference(this, "container_image_scanning");
+    public get containerImageScanning() {
+        return this._containerImageScanning;
+    }
+    public putContainerImageScanning(value: ContainerImageScanningProperty) {
+        this._containerImageScanning.internalValue = value;
+    }
+    public resetContainerImageScanning() {
+        this._containerImageScanning.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get containerImageScanningInput() {
+        return this._containerImageScanning.internalValue;
+    }
+
+    // serverless_scanning - computed: true, optional: true, required: false
+    private _serverlessScanning = new ProviderConfigurationGcpScopeConfigurationServerlessScanningPropertyOutputReference(this, "serverless_scanning");
+    public get serverlessScanning() {
+        return this._serverlessScanning;
+    }
+    public putServerlessScanning(value: ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty) {
+        this._serverlessScanning.internalValue = value;
+    }
+    public resetServerlessScanning() {
+        this._serverlessScanning.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get serverlessScanningInput() {
+        return this._serverlessScanning.internalValue;
+    }
+
+    // vm_scanning - computed: true, optional: true, required: false
+    private _vmScanning = new ProviderConfigurationGcpScopeConfigurationVmScanningPropertyOutputReference(this, "vm_scanning");
+    public get vmScanning() {
+        return this._vmScanning;
+    }
+    public putVmScanning(value: ProviderConfigurationGcpScopeConfigurationVmScanningProperty) {
+        this._vmScanning.internalValue = value;
+    }
+    public resetVmScanning() {
+        this._vmScanning.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get vmScanningInput() {
+        return this._vmScanning.internalValue;
+    }
+}
+export interface GcpProperty {
+    /**
+    * Whether to automatically install the VM scanner. Defaults to true.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
+    */
+    readonly autoInstallVmScanner?: boolean | cdktn.IResolvable;
+    /**
+    * The ARN of the AWS Config connector used for GCP resource discovery.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
+    */
+    readonly awsConfigConnectorArn?: string;
+    /**
+    * List of GCP regions to scan (e.g. us-central1).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#gcp_regions CcConnector#gcp_regions}
+    */
+    readonly gcpRegions?: string[];
+    /**
+    * Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
+    */
+    readonly scopeConfiguration?: ProviderConfigurationGcpScopeConfigurationProperty;
+}
+export class GcpPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): GcpProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._autoInstallVmScanner !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.autoInstallVmScanner = this._autoInstallVmScanner;
+        }
+        if (this._awsConfigConnectorArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.awsConfigConnectorArn = this._awsConfigConnectorArn;
+        }
+        if (this._gcpRegions !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.gcpRegions = this._gcpRegions;
+        }
+        if (this._scopeConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeConfiguration = this._scopeConfiguration?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: GcpProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._autoInstallVmScanner = undefined;
+            this._awsConfigConnectorArn = undefined;
+            this._gcpRegions = undefined;
+            this._scopeConfiguration.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._autoInstallVmScanner = value.autoInstallVmScanner;
+            this._awsConfigConnectorArn = value.awsConfigConnectorArn;
+            this._gcpRegions = value.gcpRegions;
+            this._scopeConfiguration.internalValue = value.scopeConfiguration;
+        }
+    }
+
+    // auto_install_vm_scanner - computed: true, optional: true, required: false
+    private _autoInstallVmScanner?: boolean | cdktn.IResolvable; 
+    public get autoInstallVmScanner() {
+        return this.getBooleanAttribute('auto_install_vm_scanner');
+    }
+    public set autoInstallVmScanner(value: boolean | cdktn.IResolvable) {
+        this._autoInstallVmScanner = value;
+    }
+    public resetAutoInstallVmScanner() {
+        this._autoInstallVmScanner = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get autoInstallVmScannerInput() {
+        return this._autoInstallVmScanner;
+    }
+
+    // aws_config_connector_arn - computed: true, optional: true, required: false
+    private _awsConfigConnectorArn?: string; 
+    public get awsConfigConnectorArn() {
+        return this.getStringAttribute('aws_config_connector_arn');
+    }
+    public set awsConfigConnectorArn(value: string) {
+        this._awsConfigConnectorArn = value;
+    }
+    public resetAwsConfigConnectorArn() {
+        this._awsConfigConnectorArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get awsConfigConnectorArnInput() {
+        return this._awsConfigConnectorArn;
+    }
+
+    // gcp_regions - computed: true, optional: true, required: false
+    private _gcpRegions?: string[]; 
+    public get gcpRegions() {
+        return this.getListAttribute('gcp_regions');
+    }
+    public set gcpRegions(value: string[]) {
+        this._gcpRegions = value;
+    }
+    public resetGcpRegions() {
+        this._gcpRegions = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get gcpRegionsInput() {
+        return this._gcpRegions;
+    }
+
+    // scope_configuration - computed: true, optional: true, required: false
+    private _scopeConfiguration = new ProviderConfigurationGcpScopeConfigurationPropertyOutputReference(this, "scope_configuration");
+    public get scopeConfiguration() {
+        return this._scopeConfiguration;
+    }
+    public putScopeConfiguration(value: ProviderConfigurationGcpScopeConfigurationProperty) {
+        this._scopeConfiguration.internalValue = value;
+    }
+    public resetScopeConfiguration() {
+        this._scopeConfiguration.internalValue = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get scopeConfigurationInput() {
@@ -1168,9 +1968,13 @@ export class AzureProviderConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface ProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#azure CcConnector#azure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#azure CcConnector#azure}
     */
-    readonly azure: AzureProviderConfigurationProperty;
+    readonly azure?: AzureProviderConfigurationProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#gcp CcConnector#gcp}
+    */
+    readonly gcp?: GcpProperty;
 }
 export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1194,6 +1998,10 @@ export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexO
             hasAnyValues = true;
             internalValueResult.azure = this._azure?.internalValue;
         }
+        if (this._gcp?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.gcp = this._gcp?.internalValue;
+        }
         return hasAnyValues ? internalValueResult : undefined;
     }
 
@@ -1202,6 +2010,7 @@ export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexO
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._azure.internalValue = undefined;
+            this._gcp.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -1211,10 +2020,11 @@ export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexO
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._azure.internalValue = value.azure;
+            this._gcp.internalValue = value.gcp;
         }
     }
 
-    // azure - computed: false, optional: false, required: true
+    // azure - computed: true, optional: true, required: false
     private _azure = new AzureProviderConfigurationPropertyOutputReference(this, "azure");
     public get azure() {
         return this._azure;
@@ -1222,18 +2032,37 @@ export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexO
     public putAzure(value: AzureProviderConfigurationProperty) {
         this._azure.internalValue = value;
     }
+    public resetAzure() {
+        this._azure.internalValue = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get azureInput() {
         return this._azure.internalValue;
     }
+
+    // gcp - computed: true, optional: true, required: false
+    private _gcp = new GcpPropertyOutputReference(this, "gcp");
+    public get gcp() {
+        return this._gcp;
+    }
+    public putGcp(value: GcpProperty) {
+        this._gcp.internalValue = value;
+    }
+    public resetGcp() {
+        this._gcp.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get gcpInput() {
+        return this._gcp.internalValue;
+    }
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#key CcConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#key CcConnector#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/inspectorv2_connector#value CcConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/inspectorv2_connector#value CcConnector#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens
+// https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,19 +9,19 @@ export interface CcStorageLensProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies the details of Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_lens_configuration CcStorageLens#storage_lens_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_lens_configuration CcStorageLens#storage_lens_configuration}
     */
     readonly storageLensConfiguration: CcStorageLens.StorageLensConfigurationProperty;
     /**
     * A set of tags (key-value pairs) for this Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#tags CcStorageLens#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#tags CcStorageLens#tags}
     */
     readonly tags?: CcStorageLens.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens awscc_s3_storage_lens}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens awscc_s3_storage_lens}
 */
 export class CcStorageLens extends cdktn.TerraformResource {
 
@@ -37,7 +37,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcStorageLens resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcStorageLens to import
-    * @param importFromId The id of the existing CcStorageLens that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcStorageLens that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcStorageLens to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -49,7 +49,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens awscc_s3_storage_lens} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens awscc_s3_storage_lens} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -60,7 +60,7 @@ export class CcStorageLens extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_s3_storage_lens',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -789,6 +789,110 @@ export function ccStorageLensAwsOrgPropertyToHclTerraform(struct?: CcStorageLens
 }
 
 
+export function ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyToTerraform(struct?: CcStorageLens.StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        max_depth: cdktn.numberToTerraform(struct!.maxDepth),
+        min_depth: cdktn.numberToTerraform(struct!.minDepth),
+    }
+}
+
+
+export function ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyToHclTerraform(struct?: CcStorageLens.StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        max_depth: {
+            value: cdktn.numberToHclTerraform(struct!.maxDepth),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        min_depth: {
+            value: cdktn.numberToHclTerraform(struct!.minDepth),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyToTerraform(struct?: CcStorageLens.StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        is_enabled: cdktn.booleanToTerraform(struct!.isEnabled),
+        selection_criteria: ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyToTerraform(struct!.selectionCriteria),
+    }
+}
+
+
+export function ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyToHclTerraform(struct?: CcStorageLens.StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        is_enabled: {
+            value: cdktn.booleanToHclTerraform(struct!.isEnabled),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "boolean",
+        },
+        selection_criteria: {
+            value: ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyToHclTerraform(struct!.selectionCriteria),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccStorageLensCostAndUsageReportsPublishPropertyToTerraform(struct?: CcStorageLens.CostAndUsageReportsPublishProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        prefix_level: ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyToTerraform(struct!.prefixLevel),
+    }
+}
+
+
+export function ccStorageLensCostAndUsageReportsPublishPropertyToHclTerraform(struct?: CcStorageLens.CostAndUsageReportsPublishProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        prefix_level: {
+            value: ccStorageLensStorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyToHclTerraform(struct!.prefixLevel),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccStorageLensCloudWatchMetricsPropertyToTerraform(struct?: CcStorageLens.CloudWatchMetricsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1446,6 +1550,36 @@ export function ccStorageLensIncludePropertyToHclTerraform(struct?: CcStorageLen
 }
 
 
+export function ccStorageLensIntAccessTiersPropertyToTerraform(struct?: CcStorageLens.IntAccessTiersProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        is_enabled: cdktn.booleanToTerraform(struct!.isEnabled),
+    }
+}
+
+
+export function ccStorageLensIntAccessTiersPropertyToHclTerraform(struct?: CcStorageLens.IntAccessTiersProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        is_enabled: {
+            value: cdktn.booleanToHclTerraform(struct!.isEnabled),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "boolean",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccStorageLensStorageLensConfigurationPropertyToTerraform(struct?: CcStorageLens.StorageLensConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1454,11 +1588,13 @@ export function ccStorageLensStorageLensConfigurationPropertyToTerraform(struct?
     return {
         account_level: ccStorageLensAccountLevelPropertyToTerraform(struct!.accountLevel),
         aws_org: ccStorageLensAwsOrgPropertyToTerraform(struct!.awsOrg),
+        cost_and_usage_reports_publish: ccStorageLensCostAndUsageReportsPublishPropertyToTerraform(struct!.costAndUsageReportsPublish),
         data_export: ccStorageLensDataExportPropertyToTerraform(struct!.dataExport),
         exclude: ccStorageLensBucketsAndRegionsPropertyToTerraform(struct!.exclude),
         expanded_prefixes_data_export: ccStorageLensStorageLensExpandedPrefixesDataExportPropertyToTerraform(struct!.expandedPrefixesDataExport),
         id: cdktn.stringToTerraform(struct!.id),
         include: ccStorageLensIncludePropertyToTerraform(struct!.include),
+        int_access_tiers: ccStorageLensIntAccessTiersPropertyToTerraform(struct!.intAccessTiers),
         is_enabled: cdktn.booleanToTerraform(struct!.isEnabled),
         prefix_delimiter: cdktn.stringToTerraform(struct!.prefixDelimiter),
     }
@@ -1482,6 +1618,12 @@ export function ccStorageLensStorageLensConfigurationPropertyToHclTerraform(stru
             isBlock: true,
             type: "struct",
             storageClassType: "AwsOrgProperty",
+        },
+        cost_and_usage_reports_publish: {
+            value: ccStorageLensCostAndUsageReportsPublishPropertyToHclTerraform(struct!.costAndUsageReportsPublish),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "CostAndUsageReportsPublishProperty",
         },
         data_export: {
             value: ccStorageLensDataExportPropertyToHclTerraform(struct!.dataExport),
@@ -1512,6 +1654,12 @@ export function ccStorageLensStorageLensConfigurationPropertyToHclTerraform(stru
             isBlock: true,
             type: "struct",
             storageClassType: "IncludeProperty",
+        },
+        int_access_tiers: {
+            value: ccStorageLensIntAccessTiersPropertyToHclTerraform(struct!.intAccessTiers),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "IntAccessTiersProperty",
         },
         is_enabled: {
             value: cdktn.booleanToHclTerraform(struct!.isEnabled),
@@ -1574,7 +1722,7 @@ export interface ActivityMetricsProperty {
     /**
     * Specifies whether activity metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1640,7 +1788,7 @@ export interface AdvancedCostOptimizationMetricsProperty {
     /**
     * Specifies whether advanced cost optimization metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1706,7 +1854,7 @@ export interface AdvancedDataProtectionMetricsProperty {
     /**
     * Specifies whether advanced data protection metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1772,7 +1920,7 @@ export interface AdvancedPerformanceMetricsProperty {
     /**
     * Specifies whether the Advanced Performance Metrics is enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1838,7 +1986,7 @@ export interface StorageLensConfigurationAccountLevelBucketLevelActivityMetricsP
     /**
     * Specifies whether activity metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1904,7 +2052,7 @@ export interface StorageLensConfigurationAccountLevelBucketLevelAdvancedCostOpti
     /**
     * Specifies whether advanced cost optimization metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -1970,7 +2118,7 @@ export interface StorageLensConfigurationAccountLevelBucketLevelAdvancedDataProt
     /**
     * Specifies whether advanced data protection metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -2036,7 +2184,7 @@ export interface StorageLensConfigurationAccountLevelBucketLevelAdvancedPerforma
     /**
     * Specifies whether the Advanced Performance Metrics is enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -2102,7 +2250,7 @@ export interface DetailedStatusCodesMetricsProperty {
     /**
     * Specifies whether detailed status codes metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -2168,19 +2316,19 @@ export interface SelectionCriteriaProperty {
     /**
     * Delimiter to divide S3 key into hierarchy of prefixes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#delimiter CcStorageLens#delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#delimiter CcStorageLens#delimiter}
     */
     readonly delimiter?: string;
     /**
     * Max depth of prefixes of S3 key that Amazon S3 Storage Lens will analyze.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#max_depth CcStorageLens#max_depth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#max_depth CcStorageLens#max_depth}
     */
     readonly maxDepth?: number;
     /**
     * The minimum storage bytes threshold for the prefixes to be included in the analysis.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#min_storage_bytes_percentage CcStorageLens#min_storage_bytes_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#min_storage_bytes_percentage CcStorageLens#min_storage_bytes_percentage}
     */
     readonly minStorageBytesPercentage?: number;
 }
@@ -2290,13 +2438,13 @@ export interface PrefixLevelStorageMetricsProperty {
     /**
     * Specifies whether prefix-level storage metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
     /**
     * Selection criteria for prefix-level metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#selection_criteria CcStorageLens#selection_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#selection_criteria CcStorageLens#selection_criteria}
     */
     readonly selectionCriteria?: SelectionCriteriaProperty;
 }
@@ -2382,7 +2530,7 @@ export class PrefixLevelStorageMetricsPropertyOutputReference extends cdktn.Comp
 }
 export interface PrefixLevelProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_metrics CcStorageLens#storage_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_metrics CcStorageLens#storage_metrics}
     */
     readonly storageMetrics?: PrefixLevelStorageMetricsProperty;
 }
@@ -2448,37 +2596,37 @@ export interface BucketLevelProperty {
     /**
     * Enables activity metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#activity_metrics CcStorageLens#activity_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#activity_metrics CcStorageLens#activity_metrics}
     */
     readonly activityMetrics?: StorageLensConfigurationAccountLevelBucketLevelActivityMetricsProperty;
     /**
     * Enables advanced cost optimization metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_cost_optimization_metrics CcStorageLens#advanced_cost_optimization_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_cost_optimization_metrics CcStorageLens#advanced_cost_optimization_metrics}
     */
     readonly advancedCostOptimizationMetrics?: StorageLensConfigurationAccountLevelBucketLevelAdvancedCostOptimizationMetricsProperty;
     /**
     * Enables advanced data protection metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_data_protection_metrics CcStorageLens#advanced_data_protection_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_data_protection_metrics CcStorageLens#advanced_data_protection_metrics}
     */
     readonly advancedDataProtectionMetrics?: StorageLensConfigurationAccountLevelBucketLevelAdvancedDataProtectionMetricsProperty;
     /**
     * Advanced Performance Metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_performance_metrics CcStorageLens#advanced_performance_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_performance_metrics CcStorageLens#advanced_performance_metrics}
     */
     readonly advancedPerformanceMetrics?: StorageLensConfigurationAccountLevelBucketLevelAdvancedPerformanceMetricsProperty;
     /**
     * Enables detailed status codes metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#detailed_status_codes_metrics CcStorageLens#detailed_status_codes_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#detailed_status_codes_metrics CcStorageLens#detailed_status_codes_metrics}
     */
     readonly detailedStatusCodesMetrics?: DetailedStatusCodesMetricsProperty;
     /**
     * Prefix-level metrics configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#prefix_level CcStorageLens#prefix_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#prefix_level CcStorageLens#prefix_level}
     */
     readonly prefixLevel?: PrefixLevelProperty;
 }
@@ -2654,7 +2802,7 @@ export interface StorageLensConfigurationAccountLevelDetailedStatusCodesMetricsP
     /**
     * Specifies whether detailed status codes metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -2718,11 +2866,11 @@ export class StorageLensConfigurationAccountLevelDetailedStatusCodesMetricsPrope
 }
 export interface StorageLensGroupSelectionCriteriaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#exclude CcStorageLens#exclude}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#exclude CcStorageLens#exclude}
     */
     readonly exclude?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#include CcStorageLens#include}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#include CcStorageLens#include}
     */
     readonly include?: string[];
 }
@@ -2810,7 +2958,7 @@ export interface StorageLensGroupLevelProperty {
     /**
     * Selection criteria for Storage Lens Group level metrics
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_lens_group_selection_criteria CcStorageLens#storage_lens_group_selection_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_lens_group_selection_criteria CcStorageLens#storage_lens_group_selection_criteria}
     */
     readonly storageLensGroupSelectionCriteria?: StorageLensGroupSelectionCriteriaProperty;
 }
@@ -2876,43 +3024,43 @@ export interface AccountLevelProperty {
     /**
     * Enables activity metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#activity_metrics CcStorageLens#activity_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#activity_metrics CcStorageLens#activity_metrics}
     */
     readonly activityMetrics?: ActivityMetricsProperty;
     /**
     * Enables advanced cost optimization metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_cost_optimization_metrics CcStorageLens#advanced_cost_optimization_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_cost_optimization_metrics CcStorageLens#advanced_cost_optimization_metrics}
     */
     readonly advancedCostOptimizationMetrics?: AdvancedCostOptimizationMetricsProperty;
     /**
     * Enables advanced data protection metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_data_protection_metrics CcStorageLens#advanced_data_protection_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_data_protection_metrics CcStorageLens#advanced_data_protection_metrics}
     */
     readonly advancedDataProtectionMetrics?: AdvancedDataProtectionMetricsProperty;
     /**
     * Advanced Performance Metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#advanced_performance_metrics CcStorageLens#advanced_performance_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#advanced_performance_metrics CcStorageLens#advanced_performance_metrics}
     */
     readonly advancedPerformanceMetrics?: AdvancedPerformanceMetricsProperty;
     /**
     * Bucket-level metrics configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#bucket_level CcStorageLens#bucket_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#bucket_level CcStorageLens#bucket_level}
     */
     readonly bucketLevel: BucketLevelProperty;
     /**
     * Enables detailed status codes metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#detailed_status_codes_metrics CcStorageLens#detailed_status_codes_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#detailed_status_codes_metrics CcStorageLens#detailed_status_codes_metrics}
     */
     readonly detailedStatusCodesMetrics?: StorageLensConfigurationAccountLevelDetailedStatusCodesMetricsProperty;
     /**
     * Specifies the details of Amazon S3 Storage Lens Group configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_lens_group_level CcStorageLens#storage_lens_group_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_lens_group_level CcStorageLens#storage_lens_group_level}
     */
     readonly storageLensGroupLevel?: StorageLensGroupLevelProperty;
 }
@@ -3107,7 +3255,7 @@ export interface AwsOrgProperty {
     /**
     * The Amazon Resource Name (ARN) of the specified resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
     */
     readonly arn?: string;
 }
@@ -3169,11 +3317,265 @@ export class AwsOrgPropertyOutputReference extends cdktn.ComplexObject {
         return this._arn;
     }
 }
+export interface StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty {
+    /**
+    * The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#max_depth CcStorageLens#max_depth}
+    */
+    readonly maxDepth?: number;
+    /**
+    * The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#min_depth CcStorageLens#min_depth}
+    */
+    readonly minDepth?: number;
+}
+export class StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._maxDepth !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.maxDepth = this._maxDepth;
+        }
+        if (this._minDepth !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.minDepth = this._minDepth;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._maxDepth = undefined;
+            this._minDepth = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._maxDepth = value.maxDepth;
+            this._minDepth = value.minDepth;
+        }
+    }
+
+    // max_depth - computed: true, optional: true, required: false
+    private _maxDepth?: number; 
+    public get maxDepth() {
+        return this.getNumberAttribute('max_depth');
+    }
+    public set maxDepth(value: number) {
+        this._maxDepth = value;
+    }
+    public resetMaxDepth() {
+        this._maxDepth = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get maxDepthInput() {
+        return this._maxDepth;
+    }
+
+    // min_depth - computed: true, optional: true, required: false
+    private _minDepth?: number; 
+    public get minDepth() {
+        return this.getNumberAttribute('min_depth');
+    }
+    public set minDepth(value: number) {
+        this._minDepth = value;
+    }
+    public resetMinDepth() {
+        this._minDepth = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get minDepthInput() {
+        return this._minDepth;
+    }
+}
+export interface StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty {
+    /**
+    * Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    */
+    readonly isEnabled?: boolean | cdktn.IResolvable;
+    /**
+    * Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#selection_criteria CcStorageLens#selection_criteria}
+    */
+    readonly selectionCriteria?: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty;
+}
+export class StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._isEnabled !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.isEnabled = this._isEnabled;
+        }
+        if (this._selectionCriteria?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.selectionCriteria = this._selectionCriteria?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._isEnabled = undefined;
+            this._selectionCriteria.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._isEnabled = value.isEnabled;
+            this._selectionCriteria.internalValue = value.selectionCriteria;
+        }
+    }
+
+    // is_enabled - computed: true, optional: true, required: false
+    private _isEnabled?: boolean | cdktn.IResolvable; 
+    public get isEnabled() {
+        return this.getBooleanAttribute('is_enabled');
+    }
+    public set isEnabled(value: boolean | cdktn.IResolvable) {
+        this._isEnabled = value;
+    }
+    public resetIsEnabled() {
+        this._isEnabled = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get isEnabledInput() {
+        return this._isEnabled;
+    }
+
+    // selection_criteria - computed: true, optional: true, required: false
+    private _selectionCriteria = new StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaPropertyOutputReference(this, "selection_criteria");
+    public get selectionCriteria() {
+        return this._selectionCriteria;
+    }
+    public putSelectionCriteria(value: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelSelectionCriteriaProperty) {
+        this._selectionCriteria.internalValue = value;
+    }
+    public resetSelectionCriteria() {
+        this._selectionCriteria.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get selectionCriteriaInput() {
+        return this._selectionCriteria.internalValue;
+    }
+}
+export interface CostAndUsageReportsPublishProperty {
+    /**
+    * Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#prefix_level CcStorageLens#prefix_level}
+    */
+    readonly prefixLevel?: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty;
+}
+export class CostAndUsageReportsPublishPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): CostAndUsageReportsPublishProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._prefixLevel?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.prefixLevel = this._prefixLevel?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CostAndUsageReportsPublishProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._prefixLevel.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._prefixLevel.internalValue = value.prefixLevel;
+        }
+    }
+
+    // prefix_level - computed: true, optional: true, required: false
+    private _prefixLevel = new StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelPropertyOutputReference(this, "prefix_level");
+    public get prefixLevel() {
+        return this._prefixLevel;
+    }
+    public putPrefixLevel(value: StorageLensConfigurationCostAndUsageReportsPublishPrefixLevelProperty) {
+        this._prefixLevel.internalValue = value;
+    }
+    public resetPrefixLevel() {
+        this._prefixLevel.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get prefixLevelInput() {
+        return this._prefixLevel.internalValue;
+    }
+}
 export interface CloudWatchMetricsProperty {
     /**
     * Specifies whether CloudWatch metrics are enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -3239,7 +3641,7 @@ export interface SSEKMSProperty {
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
     */
     readonly keyId?: string;
 }
@@ -3305,13 +3707,13 @@ export interface EncryptionProperty {
     /**
     * AWS KMS server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
     */
     readonly ssekms?: SSEKMSProperty;
     /**
     * S3 default server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
     */
     readonly sses3?: string;
 }
@@ -3399,37 +3801,37 @@ export interface S3BucketDestinationProperty {
     /**
     * The AWS account ID that owns the destination S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#account_id CcStorageLens#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#account_id CcStorageLens#account_id}
     */
     readonly accountId?: string;
     /**
     * The ARN of the bucket to which Amazon S3 Storage Lens exports will be placed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
     */
     readonly arn?: string;
     /**
     * Configures the server-side encryption for Amazon S3 Storage Lens report files with either S3-managed keys (SSE-S3) or KMS-managed keys (SSE-KMS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: EncryptionProperty;
     /**
     * Specifies the file format to use when exporting Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#format CcStorageLens#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#format CcStorageLens#format}
     */
     readonly format?: string;
     /**
     * The version of the output schema to use when exporting Amazon S3 Storage Lens metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#output_schema_version CcStorageLens#output_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#output_schema_version CcStorageLens#output_schema_version}
     */
     readonly outputSchemaVersion?: string;
     /**
     * The prefix to use for Amazon S3 Storage Lens export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#prefix CcStorageLens#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#prefix CcStorageLens#prefix}
     */
     readonly prefix?: string;
 }
@@ -3605,7 +4007,7 @@ export interface StorageLensConfigurationDataExportStorageLensTableDestinationEn
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
     */
     readonly keyId?: string;
 }
@@ -3671,13 +4073,13 @@ export interface StorageLensConfigurationDataExportStorageLensTableDestinationEn
     /**
     * AWS KMS server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
     */
     readonly ssekms?: StorageLensConfigurationDataExportStorageLensTableDestinationEncryptionSsekmsProperty;
     /**
     * S3 default server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
     */
     readonly sses3?: string;
 }
@@ -3765,13 +4167,13 @@ export interface StorageLensTableDestinationProperty {
     /**
     * Configures the server-side encryption for Amazon S3 Storage Lens report files with either S3-managed keys (SSE-S3) or KMS-managed keys (SSE-KMS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: StorageLensConfigurationDataExportStorageLensTableDestinationEncryptionProperty;
     /**
     * Specifies whether the export to S3 Tables is enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -3859,19 +4261,19 @@ export interface DataExportProperty {
     /**
     * CloudWatch metrics settings for the Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#cloudwatch_metrics CcStorageLens#cloudwatch_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#cloudwatch_metrics CcStorageLens#cloudwatch_metrics}
     */
     readonly cloudwatchMetrics?: CloudWatchMetricsProperty;
     /**
     * S3 bucket destination settings for the Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
     */
     readonly s3BucketDestination?: S3BucketDestinationProperty;
     /**
     * S3 Tables destination settings for the Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
     */
     readonly storageLensTableDestination?: StorageLensTableDestinationProperty;
 }
@@ -3979,11 +4381,11 @@ export class DataExportPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface BucketsAndRegionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#buckets CcStorageLens#buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#buckets CcStorageLens#buckets}
     */
     readonly buckets?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#regions CcStorageLens#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#regions CcStorageLens#regions}
     */
     readonly regions?: string[];
 }
@@ -4071,7 +4473,7 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportS3BucketDesti
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
     */
     readonly keyId?: string;
 }
@@ -4137,13 +4539,13 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportS3BucketDesti
     /**
     * AWS KMS server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
     */
     readonly ssekms?: StorageLensConfigurationExpandedPrefixesDataExportS3BucketDestinationEncryptionSsekmsProperty;
     /**
     * S3 default server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
     */
     readonly sses3?: string;
 }
@@ -4231,37 +4633,37 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportS3BucketDesti
     /**
     * The AWS account ID that owns the destination S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#account_id CcStorageLens#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#account_id CcStorageLens#account_id}
     */
     readonly accountId?: string;
     /**
     * The ARN of the bucket to which Amazon S3 Storage Lens exports will be placed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#arn CcStorageLens#arn}
     */
     readonly arn?: string;
     /**
     * Configures the server-side encryption for Amazon S3 Storage Lens report files with either S3-managed keys (SSE-S3) or KMS-managed keys (SSE-KMS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: StorageLensConfigurationExpandedPrefixesDataExportS3BucketDestinationEncryptionProperty;
     /**
     * Specifies the file format to use when exporting Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#format CcStorageLens#format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#format CcStorageLens#format}
     */
     readonly format?: string;
     /**
     * The version of the output schema to use when exporting Amazon S3 Storage Lens metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#output_schema_version CcStorageLens#output_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#output_schema_version CcStorageLens#output_schema_version}
     */
     readonly outputSchemaVersion?: string;
     /**
     * The prefix to use for Amazon S3 Storage Lens export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#prefix CcStorageLens#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#prefix CcStorageLens#prefix}
     */
     readonly prefix?: string;
 }
@@ -4437,7 +4839,7 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportStorageLensTa
     /**
     * The ARN of the KMS key to use for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#key_id CcStorageLens#key_id}
     */
     readonly keyId?: string;
 }
@@ -4503,13 +4905,13 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportStorageLensTa
     /**
     * AWS KMS server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#ssekms CcStorageLens#ssekms}
     */
     readonly ssekms?: StorageLensConfigurationExpandedPrefixesDataExportStorageLensTableDestinationEncryptionSsekmsProperty;
     /**
     * S3 default server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#sses3 CcStorageLens#sses3}
     */
     readonly sses3?: string;
 }
@@ -4597,13 +4999,13 @@ export interface StorageLensConfigurationExpandedPrefixesDataExportStorageLensTa
     /**
     * Configures the server-side encryption for Amazon S3 Storage Lens report files with either S3-managed keys (SSE-S3) or KMS-managed keys (SSE-KMS).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#encryption CcStorageLens#encryption}
     */
     readonly encryption?: StorageLensConfigurationExpandedPrefixesDataExportStorageLensTableDestinationEncryptionProperty;
     /**
     * Specifies whether the export to S3 Tables is enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled?: boolean | cdktn.IResolvable;
 }
@@ -4691,13 +5093,13 @@ export interface StorageLensExpandedPrefixesDataExportProperty {
     /**
     * S3 bucket destination settings for the Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#s3_bucket_destination CcStorageLens#s3_bucket_destination}
     */
     readonly s3BucketDestination?: StorageLensConfigurationExpandedPrefixesDataExportS3BucketDestinationProperty;
     /**
     * S3 Tables destination settings for the Amazon S3 Storage Lens metrics export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#storage_lens_table_destination CcStorageLens#storage_lens_table_destination}
     */
     readonly storageLensTableDestination?: StorageLensConfigurationExpandedPrefixesDataExportStorageLensTableDestinationProperty;
 }
@@ -4783,11 +5185,11 @@ export class StorageLensExpandedPrefixesDataExportPropertyOutputReference extend
 }
 export interface IncludeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#buckets CcStorageLens#buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#buckets CcStorageLens#buckets}
     */
     readonly buckets?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#regions CcStorageLens#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#regions CcStorageLens#regions}
     */
     readonly regions?: string[];
 }
@@ -4871,41 +5273,113 @@ export class IncludePropertyOutputReference extends cdktn.ComplexObject {
         return this._regions;
     }
 }
+export interface IntAccessTiersProperty {
+    /**
+    * Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    */
+    readonly isEnabled?: boolean | cdktn.IResolvable;
+}
+export class IntAccessTiersPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): IntAccessTiersProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._isEnabled !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.isEnabled = this._isEnabled;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: IntAccessTiersProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._isEnabled = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._isEnabled = value.isEnabled;
+        }
+    }
+
+    // is_enabled - computed: true, optional: true, required: false
+    private _isEnabled?: boolean | cdktn.IResolvable; 
+    public get isEnabled() {
+        return this.getBooleanAttribute('is_enabled');
+    }
+    public set isEnabled(value: boolean | cdktn.IResolvable) {
+        this._isEnabled = value;
+    }
+    public resetIsEnabled() {
+        this._isEnabled = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get isEnabledInput() {
+        return this._isEnabled;
+    }
+}
 export interface StorageLensConfigurationProperty {
     /**
     * Account-level metrics configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#account_level CcStorageLens#account_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#account_level CcStorageLens#account_level}
     */
     readonly accountLevel: AccountLevelProperty;
     /**
     * The AWS Organizations ARN to use in the Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#aws_org CcStorageLens#aws_org}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#aws_org CcStorageLens#aws_org}
     */
     readonly awsOrg?: AwsOrgProperty;
     /**
+    * Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#cost_and_usage_reports_publish CcStorageLens#cost_and_usage_reports_publish}
+    */
+    readonly costAndUsageReportsPublish?: CostAndUsageReportsPublishProperty;
+    /**
     * Specifies how Amazon S3 Storage Lens metrics should be exported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#data_export CcStorageLens#data_export}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#data_export CcStorageLens#data_export}
     */
     readonly dataExport?: DataExportProperty;
     /**
     * S3 buckets and Regions to include/exclude in the Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#exclude CcStorageLens#exclude}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#exclude CcStorageLens#exclude}
     */
     readonly exclude?: BucketsAndRegionsProperty;
     /**
     * Expanded Prefixes Data Export.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#expanded_prefixes_data_export CcStorageLens#expanded_prefixes_data_export}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#expanded_prefixes_data_export CcStorageLens#expanded_prefixes_data_export}
     */
     readonly expandedPrefixesDataExport?: StorageLensExpandedPrefixesDataExportProperty;
     /**
     * The ID that identifies the Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#id CcStorageLens#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#id CcStorageLens#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -4914,19 +5388,25 @@ export interface StorageLensConfigurationProperty {
     /**
     * S3 buckets and Regions to include/exclude in the Amazon S3 Storage Lens configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#include CcStorageLens#include}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#include CcStorageLens#include}
     */
     readonly include?: IncludeProperty;
     /**
+    * Metric breakdown per Intelligent-Tiering access tiers.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#int_access_tiers CcStorageLens#int_access_tiers}
+    */
+    readonly intAccessTiers?: IntAccessTiersProperty;
+    /**
     * Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#is_enabled CcStorageLens#is_enabled}
     */
     readonly isEnabled: boolean | cdktn.IResolvable;
     /**
     * The delimiter to divide S3 key into hierarchy of prefixes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#prefix_delimiter CcStorageLens#prefix_delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#prefix_delimiter CcStorageLens#prefix_delimiter}
     */
     readonly prefixDelimiter?: string;
 }
@@ -4956,6 +5436,10 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
             hasAnyValues = true;
             internalValueResult.awsOrg = this._awsOrg?.internalValue;
         }
+        if (this._costAndUsageReportsPublish?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.costAndUsageReportsPublish = this._costAndUsageReportsPublish?.internalValue;
+        }
         if (this._dataExport?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.dataExport = this._dataExport?.internalValue;
@@ -4976,6 +5460,10 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
             hasAnyValues = true;
             internalValueResult.include = this._include?.internalValue;
         }
+        if (this._intAccessTiers?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.intAccessTiers = this._intAccessTiers?.internalValue;
+        }
         if (this._isEnabled !== undefined) {
             hasAnyValues = true;
             internalValueResult.isEnabled = this._isEnabled;
@@ -4993,11 +5481,13 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
             this.resolvableValue = undefined;
             this._accountLevel.internalValue = undefined;
             this._awsOrg.internalValue = undefined;
+            this._costAndUsageReportsPublish.internalValue = undefined;
             this._dataExport.internalValue = undefined;
             this._exclude.internalValue = undefined;
             this._expandedPrefixesDataExport.internalValue = undefined;
             this._id = undefined;
             this._include.internalValue = undefined;
+            this._intAccessTiers.internalValue = undefined;
             this._isEnabled = undefined;
             this._prefixDelimiter = undefined;
         }
@@ -5010,11 +5500,13 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
             this.resolvableValue = undefined;
             this._accountLevel.internalValue = value.accountLevel;
             this._awsOrg.internalValue = value.awsOrg;
+            this._costAndUsageReportsPublish.internalValue = value.costAndUsageReportsPublish;
             this._dataExport.internalValue = value.dataExport;
             this._exclude.internalValue = value.exclude;
             this._expandedPrefixesDataExport.internalValue = value.expandedPrefixesDataExport;
             this._id = value.id;
             this._include.internalValue = value.include;
+            this._intAccessTiers.internalValue = value.intAccessTiers;
             this._isEnabled = value.isEnabled;
             this._prefixDelimiter = value.prefixDelimiter;
         }
@@ -5047,6 +5539,22 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
     // Temporarily expose input value. Use with caution.
     public get awsOrgInput() {
         return this._awsOrg.internalValue;
+    }
+
+    // cost_and_usage_reports_publish - computed: true, optional: true, required: false
+    private _costAndUsageReportsPublish = new CostAndUsageReportsPublishPropertyOutputReference(this, "cost_and_usage_reports_publish");
+    public get costAndUsageReportsPublish() {
+        return this._costAndUsageReportsPublish;
+    }
+    public putCostAndUsageReportsPublish(value: CostAndUsageReportsPublishProperty) {
+        this._costAndUsageReportsPublish.internalValue = value;
+    }
+    public resetCostAndUsageReportsPublish() {
+        this._costAndUsageReportsPublish.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get costAndUsageReportsPublishInput() {
+        return this._costAndUsageReportsPublish.internalValue;
     }
 
     // data_export - computed: true, optional: true, required: false
@@ -5126,6 +5634,22 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
         return this._include.internalValue;
     }
 
+    // int_access_tiers - computed: true, optional: true, required: false
+    private _intAccessTiers = new IntAccessTiersPropertyOutputReference(this, "int_access_tiers");
+    public get intAccessTiers() {
+        return this._intAccessTiers;
+    }
+    public putIntAccessTiers(value: IntAccessTiersProperty) {
+        this._intAccessTiers.internalValue = value;
+    }
+    public resetIntAccessTiers() {
+        this._intAccessTiers.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get intAccessTiersInput() {
+        return this._intAccessTiers.internalValue;
+    }
+
     // is_enabled - computed: false, optional: false, required: true
     private _isEnabled?: boolean | cdktn.IResolvable; 
     public get isEnabled() {
@@ -5162,11 +5686,11 @@ export class StorageLensConfigurationPropertyOutputReference extends cdktn.Compl
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#key CcStorageLens#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#key CcStorageLens#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/s3_storage_lens#value CcStorageLens#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.111.0/docs/resources/s3_storage_lens#value CcStorageLens#value}
     */
     readonly value?: string;
 }
