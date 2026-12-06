@@ -13,7 +13,7 @@ concurrency:
 permissions: {}
 
 env:
-  # jsii compiling all 276 submodules / 1,494 resources at once peaks in the multi-gigabyte range
+  # jsii compiling all 300 submodules / 1,772 resources at once peaks in the multi-gigabyte range
   # (measured 5.3-6.5 GB RSS — see docs/phase1-results.md); depot-ubuntu-24.04-8 is the 8 core /
   # 32 GB runner the fleet's other heap-heavy providers (e.g. aws, datadog) use for the same reason.
   NODE_OPTIONS: --max-old-space-size=16384

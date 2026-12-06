@@ -6,7 +6,7 @@
  * generated output carries the header `grouped-generate.ts` is supposed to emit.
  *
  * Kept fast: no schema loading, no generation — only reads files already on disk (a small,
- * bounded sample of `generated/`, not the whole 1,494-resource tree).
+ * bounded sample of `generated/`, not the whole generated tree).
  */
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -163,7 +163,7 @@ describe("tools/awscc2cdk/src/grouped — adapted MPL-2.0 derivatives", () => {
 
 describe("generated/ — emitted bindings carry the cdktn-io MPL-2.0 header", () => {
   /** bounded sample: the root barrel, one full module, and a few resource files spread across
-   * the tree — not all 1,494 resource files (this test must stay fast). */
+   * the tree — not every resource file (this test must stay fast). */
   function sampleGeneratedTsFiles(): string[] {
     const files = [path.join(generatedDir, "index.ts")];
     const modules = fs
@@ -172,7 +172,7 @@ describe("generated/ — emitted bindings carry the cdktn-io MPL-2.0 header", ()
       .map((e) => e.name)
       .sort();
     expect(modules.length).toBeGreaterThan(0);
-    // every 37th module (coprime-ish stride over ~276 modules) keeps the sample small but spread out
+    // every 37th module (coprime-ish stride over ~300 modules) keeps the sample small but spread out
     for (let i = 0; i < modules.length; i += 37) {
       const moduleDir = path.join(generatedDir, modules[i]);
       files.push(path.join(moduleDir, "index.ts"));

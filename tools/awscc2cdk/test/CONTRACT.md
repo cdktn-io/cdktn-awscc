@@ -914,16 +914,16 @@ aws-ec2/index.ts .jsiirc.json vpc.ts subnet.ts …
 
 Asserted:
 
-* **1,494 resource files** — 1,493 matched plus `awscc_datasync_storage_system`, which the pinned
-  spec does not know. **Rule for an unmatched awscc resource** (plan §2 step 4's fallback, made
-  explicit): module = `aws-<awscc service token>` resolved through the effective map (auto-extended
-  if absent), class = `Cc` + PascalCase of the awscc name minus the service token, file = the
+* **1,772 resource files** for cdktn-io/awscc 1.111.0 — 1,700 matched plus 72 the pinned spec does
+  not know (frozen as 1,494 = 1,493 + `awscc_datasync_storage_system` on the upstream schema).
+  **Rule for an unmatched awscc resource** (plan §2 step 4's fallback, made explicit):
+  module = `aws-<awscc service token>` resolved through the effective map (auto-extended if absent), class = `Cc` + PascalCase of the awscc name minus the service token, file = the
   kebab-cased class name, and every nested type falls back to the attribute-path naming (no CFN
   recovery is possible). So `awscc_datasync_storage_system` → `aws-datasync/storage-system.ts`,
   `CcStorageSystem` / `CcStorageSystemProps`. It is **emitted**, not skipped: dropping resources
   because a pinned spec lags would make the package's contents depend on spec timing.
-* **276 module directories**, each with `index.ts` + `.jsiirc.json`; the module barrel exports every
-  resource file of that module and no shard; the root barrel has exactly one
+* **300 module directories** (276 when frozen), each with `index.ts` + `.jsiirc.json`; the module
+  barrel exports every resource file of that module and no shard; the root barrel has exactly one
   `export * as <snake_case> from './<dir>';` per directory, sorted.
 * **No empty module**: `core` and `interfaces` must not appear (every module has ≥1 resource).
 * `MANIFEST.sha256` lists exactly the emitted files (sorted, itself excluded) and every hash
@@ -993,8 +993,9 @@ Asserted in the default suite (cheap, and it is what has to be right before the 
 Gated on `RUN_FULL_JSII=1`:
 
 * `jsii --project-references=false --silence-warnings=reserved-word` exits **0**; `.jsii` exists and
-  has **276** submodules including `@cdktn/awscc.aws_ec2`, the type `@cdktn/awscc.aws_ec2.CcVPC`,
-  and more than 1,494 types;
+  has **300** submodules including `@cdktn/awscc.aws_ec2`, the type `@cdktn/awscc.aws_ec2.CcVPC`,
+  and more than 1,772 types (the counts `step6.full-emit.test.ts` asserts for cdktn-io/awscc
+  1.111.0; written as 276 / 1,494 against the upstream schema this contract was frozen on);
 * `jsii-pacmak --targets python` exits **0**, `dist/python/src/cdktn_awscc/aws_ec2/__init__.py`
   exists and exactly one `.whl` is produced. Escape hatch, auditable: `PACMAK_WHEEL=0` downgrades
   to `--code-only` when this machine's pip cannot provision pacmak's venv (measured in iteration 2)
@@ -1375,7 +1376,8 @@ Acceptance, in order:
    (`var value = require("./aws-…")`).
 5. `generated/index.js` declares `_noFold` and contains a getter for `aws_ec2` → `./aws-ec2` and for
    `aws_s3` → `./aws-s3`; the count of `Object.defineProperty(exports, _noFold = "aws_…` occurrences
-   is exactly **552** = 276 submodules × 2 (the getter, plus the memoising re-definition inside it).
+   is exactly **600** = 300 submodules × 2 (the getter, plus the memoising re-definition inside it;
+   552 = 276 × 2 against the upstream schema this contract was frozen on).
 6. `generated/aws-ec2/index.js` has no `__exportStar(require(` **call** left (the helper
    *definition* stays — it is emitted unconditionally by tsc) and has a `CcVPC` → `./vpc` getter.
 7. Through a consumer with the package symlinked into `node_modules/@cdktn/awscc`, both
@@ -1437,7 +1439,7 @@ before-lazify (a) median*. It is enforced as:
   noise and must not decide a graded suite;
 * **hard failure**, always, if `after.modulesLoaded ≥ before.modulesLoaded × 0.5`. This is the
   assertion with teeth: it is noise-free, and it is the actual claim — `require('@cdktn/awscc')`
-  must stop dragging 276 barrels and 1,494 resource files into `require.cache`. Half is a
+  must stop dragging every submodule barrel and resource file into `require.cache`. Half is a
   deliberately loose ratchet; the floor is the `cdktn`/`constructs` kernel chain, which lazify
   cannot remove.
 

@@ -27,8 +27,9 @@ import {
   phase1ResultsPath,
 } from "./helpers/paths";
 
-const MODULE_DIRS = 276;
-const RESOURCE_FILES = 1494;
+/** same counts as step6.full-emit.test.ts: cdktn-io/awscc 1.111.0 over the effective scope map */
+const MODULE_DIRS = 300;
+const RESOURCE_FILES = 1772;
 const jsiiRun = process.env.RUN_FULL_JSII === "1" ? describe : describe.skip;
 
 /* ------------------------------------------------------------------ the manifest */
@@ -135,8 +136,13 @@ jsiiRun("jsii + jsii-pacmak over the whole provider (RUN_FULL_JSII=1)", () => {
   }, 900000);
 
   afterAll(() => {
+    // Only a complete run may leave the file: its mere existence arms the default-suite check below.
     fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(fullBuildMetricsPath, JSON.stringify(metrics, null, 2) + "\n");
+    if (metrics.jsii && metrics.pacmak_python) {
+      fs.writeFileSync(fullBuildMetricsPath, JSON.stringify(metrics, null, 2) + "\n");
+    } else {
+      fs.rmSync(fullBuildMetricsPath, { force: true });
+    }
     if (stage) fs.rmSync(stage, { recursive: true, force: true });
   });
 
