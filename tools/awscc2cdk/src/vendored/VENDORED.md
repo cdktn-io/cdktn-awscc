@@ -55,9 +55,9 @@ guard, a `Scope.baseName` refactor, one AWS custom default, and pruning bookkeep
 `legacy-generate.ts` (the golden check) runs this tree. `src/grouped/` keeps its own adapted copies,
 which are unchanged, except `src/grouped/models/scope.ts`. That file was a verbatim copy of
 `models/scope.ts`, so it now takes the same `baseName` refactor (same names; `licensing.test.ts`
-requires a copy without a modification note to stay byte-identical). The spec2cdk rows below still name `a9e6639d`; their bytes, apart from the
-cdktn-io headers and the documented `util/jsii.ts` import, are identical to aws-cdk v2.275.0
-(`de532360` in `~/cdktn/aws-cdk-seam`).
+requires a copy without a modification note to stay byte-identical). The spec2cdk rows below still
+name `a9e6639d`; their bytes, apart from the cdktn-io headers and the documented `util/jsii.ts`
+import, are identical to aws-cdk v2.275.0 (`de532360` in `~/cdktn/aws-cdk-seam`).
 
 Not vendored from the plan's spec2cdk list: `packages/aws-cdk-lib/scripts/scope-map.json` is
 present (as `src/vendored/scope-map.json`, unmodified) but its loader in this iteration is the
