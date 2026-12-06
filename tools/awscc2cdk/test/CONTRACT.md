@@ -280,6 +280,10 @@ needs it). `constructs` is **pinned to 10.7.0**: cdktn 0.24.0 declares `peerDepe
 version >=10.6.0 <10.8.0 of constructs, but version 10.8.1 was found") — measured while validating
 this contract. Do not float it back to `^10.4.2`.
 
+**2026-12-06, cdktn 0.25.1 bump:** cdktn 0.25 widened its constructs peer range to `^10.6.0`
+(cdk-terrain #395), so the reason for the 10.7.0 pin is gone. The pin stays (still in range);
+unpinning changes the published peer range and is left to a separate change.
+
 ## Iteration 2 — debt from iteration 1 (`iter2.debt.test.ts`)
 
 (a) **`tsc --noEmit` must be clean.** It is red today only because three vendored spec2cdk files
@@ -981,8 +985,9 @@ Asserted in the default suite (cheap, and it is what has to be right before the 
   `java {package: 'io.cdktn.awscc', maven: {groupId: 'io.cdktn', artifactId: 'cdktn-awscc'}}`,
   `dotnet {namespace: 'Io.Cdktn.AwsCc', packageId: 'Io.Cdktn.AwsCc'}`,
   `go {moduleName: 'github.com/cdktn-io/cdktn-awscc-go'}`;
-* `peerDependencies` exactly `{cdktn: '^0.24.0', constructs: '^10.7.0'}`, with `devDependencies`
-  pinning `cdktn 0.24.0` / `constructs 10.7.0` (the range jsii accepts, iteration-2 finding);
+* `peerDependencies` exactly `{cdktn: '^0.25.1', constructs: '^10.7.0'}`, with `devDependencies`
+  pinning `cdktn 0.25.1` / `constructs 10.7.0` (the range jsii accepts, iteration-2 finding;
+  cdktn moved from 0.24.0 to 0.25.1 on 2026-12-06);
 * no hand-written `exports` map — the generator owns it.
 
 Gated on `RUN_FULL_JSII=1`:

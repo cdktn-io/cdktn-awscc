@@ -70,10 +70,10 @@ describe("tools/awscc2cdk/jsii/package.json — the published @cdktn/awscc manif
   });
 
   it("takes cdktn and constructs as peers", () => {
-    expect(pkg.peerDependencies).toEqual({ cdktn: "^0.24.0", constructs: "^10.7.0" });
-    // jsii refuses a tree outside cdktn 0.24's constructs range (CONTRACT.md, iteration 2)
+    expect(pkg.peerDependencies).toEqual({ cdktn: "^0.25.1", constructs: "^10.7.0" });
+    // constructs stays pinned to 10.7.0 although cdktn 0.25 widened its peer range (CONTRACT.md)
     expect(pkg.devDependencies.constructs).toBe("10.7.0");
-    expect(pkg.devDependencies.cdktn).toBe("0.24.0");
+    expect(pkg.devDependencies.cdktn).toBe("0.25.1");
   });
 
   it("carries no hand-written exports map — the generator writes it", () => {
