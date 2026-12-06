@@ -1,7 +1,7 @@
 {
  "format_version": "1.0",
  "provider_schemas": {
-  "registry.terraform.io/hashicorp/awscc": {
+  "registry.terraform.io/cdktn-io/awscc": {
    "resource_schemas": {
     "awscc_apigateway_resource": {
      "block": {
@@ -828,6 +828,6 @@
   }
  },
  "provider_versions": {
-  "registry.terraform.io/hashicorp/awscc": "1.109.0"
+  "registry.terraform.io/cdktn-io/awscc": "1.111.0"
  }
 }

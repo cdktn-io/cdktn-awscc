@@ -278,7 +278,8 @@ describe("finding 5 — the shape-parity ratchet is raised to the observed numbe
       awscc_ec2_subnet: { propertyTypesCommon: 2 },
       awscc_ec2_vpc: { propertyTypesCommon: 3 },
       awscc_iotwireless_device_profile: { propertyTypesCommon: 1 },
-      awscc_kinesisanalyticsv2_application: { propertyTypesCommon: 39 },
+      // 39 until awscc 1.111.0 dropped sql_application_configuration (13 nested types) from the schema
+      awscc_kinesisanalyticsv2_application: { propertyTypesCommon: 26 },
       awscc_kinesisfirehose_delivery_stream: { propertyTypesCommon: 66 },
       awscc_lambda_function: { propertyTypesCommon: 17 },
       awscc_lex_bot: { propertyTypesCommon: 65 },

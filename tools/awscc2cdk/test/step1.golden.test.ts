@@ -28,7 +28,7 @@ const RESOURCE_DIRS = [
   "s3-bucket",
 ];
 
-/** the only fixture resource whose structs exceed STRUCT_SHARDING_THRESHOLD (400), at awscc 1.98.0 and still at 1.109.0 */
+/** the only fixture resource whose structs exceed STRUCT_SHARDING_THRESHOLD (400), at awscc 1.98.0 and still at 1.111.0 */
 const SHARDED = "lex-bot";
 
 type GenerateLegacy = (

@@ -1,5 +1,5 @@
 {
-  "awsccProviderVersion": "1.109.0",
+  "awsccProviderVersion": "1.111.0",
   "formatVersion": 1,
   "module": "aws-apigateway",
   "overrides": {},

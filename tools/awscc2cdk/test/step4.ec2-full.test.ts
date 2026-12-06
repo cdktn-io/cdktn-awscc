@@ -18,8 +18,8 @@ import {
 } from "./helpers/emit";
 import { AWSCC_FQPN, outDir, toolRoot } from "./helpers/paths";
 
-/** every awscc_ec2_* resource in awscc 1.109.0 (1.99.0 had 110; 1.109.0 adds 11, e.g. client_vpn_route) */
-const EC2_RESOURCES = 121;
+/** every awscc_ec2_* resource in awscc 1.111.0 (1.109.0 had 121; 1.111.0 adds 5, e.g. client_vpn_endpoint) */
+const EC2_RESOURCES = 126;
 /** provisional (CONTRACT.md): at least this share of nested types must get a CFN definition name */
 const MIN_RECOVERED_RATIO = 0.6;
 
