@@ -42,6 +42,23 @@ them). `aws-eks-v2` also claims `AWS::EKS`; `aws-eks` still wins by sort order. 
 `.ts` files are unchanged between `a9e6639d` and v2.275.0, so they needed no update for the newer
 `@aws-cdk/service-spec-types` 0.0.288.
 
+**cdktn v0.25.1 refresh** (2026-12-06, dependency bump to cdktn 0.25.1): the `src/vendored/cdktn/**`
+rows now point at cdk-terrain tag `v0.25.1` (`4c32282398d83ae2fa5a4be74a424201f1c90d13`). Seven
+files changed upstream since `358edc7c3` and were re-copied with
+`git -C ~/cdktn/cdk-terrain show v0.25.1:packages/@cdktn/provider-generator/src/<path>`:
+`resource-parser.ts`, `provider-generator.ts`, `custom-defaults.ts`, `models/attribute-type-model.ts`,
+`models/resource-model.ts`, `models/scope.ts`, `emitter/struct-emitter.ts`. The `../util` import edit
+above was re-applied to `models/attribute-type-model.ts` and `emitter/struct-emitter.ts`. The other
+files are byte-identical at both commits. The upstream changes are: the docs registry now comes from
+`targetVersions` (with none declared it is still the Terraform Registry), a `provider_functions` name
+guard, a `Scope.baseName` refactor, one AWS custom default, and pruning bookkeeping. Only
+`legacy-generate.ts` (the golden check) runs this tree. `src/grouped/` keeps its own adapted copies,
+which are unchanged, except `src/grouped/models/scope.ts`. That file was a verbatim copy of
+`models/scope.ts`, so it now takes the same `baseName` refactor (same names; `licensing.test.ts`
+requires a copy without a modification note to stay byte-identical). The spec2cdk rows below still name `a9e6639d`; their bytes, apart from the
+cdktn-io headers and the documented `util/jsii.ts` import, are identical to aws-cdk v2.275.0
+(`de532360` in `~/cdktn/aws-cdk-seam`).
+
 Not vendored from the plan's spec2cdk list: `packages/aws-cdk-lib/scripts/scope-map.json` is
 present (as `src/vendored/scope-map.json`, unmodified) but its loader in this iteration is the
 new `src/scope-map.ts`, not spec2cdk's `module-topology.ts` `readModuleMap` (that reads/writes the
@@ -51,26 +68,26 @@ imported by any step 1/2 code.
 
 | vendored | origin | commit |
 | --- | --- | --- |
-| src/vendored/cdktn/resource-parser.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/resource-parser.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/provider-generator.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/provider-generator.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/custom-defaults.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/custom-defaults.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/loop-detection.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/loop-detection.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/sanitized-comments.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/sanitized-comments.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/skipped-attributes.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/skipped-attributes.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/util.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/util.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/attribute-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/attribute-model.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/attribute-type-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/attribute-type-model.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/index.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/index.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/provider-function-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/provider-function-model.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/resource-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/resource-model.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/scope.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/scope.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/struct.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/struct.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/models/supported-stored-classes.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/supported-stored-classes.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/emitter/attributes-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/attributes-emitter.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/emitter/index.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/index.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/emitter/provider-functions-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/provider-functions-emitter.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/emitter/resource-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/resource-emitter.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
-| src/vendored/cdktn/emitter/struct-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/struct-emitter.ts | 358edc7c39b0b380ba89fd31881f0577fe9b6214 |
+| src/vendored/cdktn/resource-parser.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/resource-parser.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/provider-generator.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/provider-generator.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/custom-defaults.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/custom-defaults.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/loop-detection.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/loop-detection.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/sanitized-comments.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/sanitized-comments.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/skipped-attributes.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/skipped-attributes.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/util.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/util.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/attribute-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/attribute-model.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/attribute-type-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/attribute-type-model.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/index.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/index.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/provider-function-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/provider-function-model.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/resource-model.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/resource-model.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/scope.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/scope.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/struct.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/struct.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/models/supported-stored-classes.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/models/supported-stored-classes.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/emitter/attributes-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/attributes-emitter.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/emitter/index.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/index.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/emitter/provider-functions-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/provider-functions-emitter.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/emitter/resource-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/resource-emitter.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
+| src/vendored/cdktn/emitter/struct-emitter.ts | /Users/vincentsmet/cdktn/cdk-terrain/packages/@cdktn/provider-generator/src/get/generator/emitter/struct-emitter.ts | 4c32282398d83ae2fa5a4be74a424201f1c90d13 |
 | src/vendored/scope-map.json | /Users/vincentsmet/cdktn/aws-cdk-seam/packages/aws-cdk-lib/scripts/scope-map.json | de532360ea9203cfe43029d3f33083932576fba5 |
 | src/vendored/spec2cdk/naming/conventions.ts | /Users/vincentsmet/cdk/aws-cdk/tools/@aws-cdk/spec2cdk/lib/naming/conventions.ts | a9e6639df5ed1cbed0f247d3d18bc3db1eaf5ee1 |
 | src/vendored/spec2cdk/module-topology.ts | /Users/vincentsmet/cdk/aws-cdk/tools/@aws-cdk/spec2cdk/lib/module-topology.ts | a9e6639df5ed1cbed0f247d3d18bc3db1eaf5ee1 |
