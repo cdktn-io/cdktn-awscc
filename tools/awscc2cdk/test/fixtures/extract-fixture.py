@@ -2,7 +2,7 @@
 """Deterministically extract the mini awscc schema fixture used by the awscc2cdk contract tests.
 
 Input : ../../../../schemas/schema.json  (full `terraform providers schema -json`
-        output for hashicorp/aws + hashicorp/awscc, gitignored, ~34 MB)
+        output for cdktn-io/awscc, gitignored, ~34 MB)
 Output: ./awscc-mini.schema.json            (committed, < 3 MB)
 
 The output keeps the exact shape `terraform providers schema -json` emits
@@ -22,7 +22,7 @@ import json
 import os
 import sys
 
-FQPN = "registry.terraform.io/hashicorp/awscc"
+FQPN = "registry.terraform.io/cdktn-io/awscc"
 
 # NOTE (contract writer, 2026-08-28): the plan's fixture list names
 # `awscc_kinesisanalytics_application`, but the awscc provider (1.98.0) has no

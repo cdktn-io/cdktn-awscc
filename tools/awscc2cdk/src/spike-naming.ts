@@ -15,8 +15,7 @@ import { cfnTypeFor } from "./cfn-map";
 import { resolveDefinitionName } from "./grouped/cfn-recovery";
 import { breaksJsii, breaksJsiiEmitted, type EmittedKind } from "./grouped/jsii-evidence";
 import { propertyNameFromCloudFormation, santitizeFieldName, sanitizeTypeName } from "./grouped/sanitizers";
-
-const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
+import { AWSCC_FQPN as DEFAULT_FQPN } from "./provider-address";
 /** awscc 1.98.0 has no `provider_versions` entry in the un-fixtured full schema; this is the
  * version CONTRACT.md pins `../schemas/schema.json` at, used only as a documentation fallback. */
 const FALLBACK_PROVIDER_VERSION = "1.98.0";

@@ -21,9 +21,9 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { generateGroupedWithStats } from "../src/grouped-generate";
+import { AWSCC_FQPN } from "../src/provider-address";
 
 const PACKAGE_ROOT = path.resolve(__dirname, "..", "..", "..");
-const AWSCC_FQPN = "registry.terraform.io/hashicorp/awscc";
 const GENERATED_DIR = path.join(PACKAGE_ROOT, "generated");
 
 const GITATTRIBUTES = "* linguist-generated=true\n";

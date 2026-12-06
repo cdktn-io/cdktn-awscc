@@ -1,5 +1,5 @@
 /**
- * Fetches the hashicorp/awscc terraform provider schema (via the terraform/opentofu CLI,
+ * Fetches the cdktn-io/awscc terraform provider schema (via the terraform CLI,
  * `@cdktn/provider-schema`'s `readSchema()`) and writes it to `cdktn-awscc/schemas/schema.json`
  * (gitignored — this repo is standalone, not nested one level under a workspace root), which is
  * the single path every test helper (`tools/awscc2cdk/test/helpers/paths.ts#fullSchemaPath`) reads
@@ -7,8 +7,10 @@
  * `schemas/` directory instead (a stale "awscc." + "schema.json" path under `cdktn-awscc/`); that
  * path is retired (iteration-2 debt (b), see CONTRACT.md "Iteration 2 — debt from iteration 1").
  *
- * Needs network + a terraform-or-opentofu binary on `PATH` (or `TERRAFORM_BINARY_NAME`); CI runs
- * this in `build.yml` / `upgrade.yml` behind `hashicorp/setup-terraform`, caching the result with
+ * Needs network + a terraform binary on `PATH` (or `TERRAFORM_BINARY_NAME`). Not OpenTofu: its
+ * registry does not serve cdktn-io/awscc yet, and it keys the schema `registry.opentofu.org/...`,
+ * which the generator does not look up. The provider must report its version (no `dev_overrides`).
+ * CI runs this in `build.yml` / `upgrade.yml` behind `hashicorp/setup-terraform`, caching the result with
  * `actions/cache` keyed on the resolved awscc provider version so a schema that hasn't changed
  * doesn't get re-fetched (and re-run `terraform init`) on every build.
  *
@@ -30,6 +32,7 @@ import * as os from "node:os";
 import * as path from "node:path";
 import { TerraformProviderConstraint } from "@cdktn/commons";
 import { readSchema } from "@cdktn/provider-schema";
+import { AWSCC_FQPN, AWSCC_SOURCE } from "../tools/awscc2cdk/src/provider-address";
 
 const OUT_PATH = path.join(__dirname, "..", "schemas", "schema.json");
 const PINNED_VERSION_PATH = path.join(__dirname, "..", "schemas", "PROVIDER_VERSION");
@@ -45,10 +48,10 @@ async function main(): Promise<void> {
     // eslint-disable-next-line no-console
     console.warn(
       "[update-provider-schema] no version given and no schemas/PROVIDER_VERSION found — " +
-        "fetching the newest hashicorp/awscc, which will not match the pinned generated/ tree.",
+        `fetching the newest ${AWSCC_SOURCE}, which will not match the pinned generated/ tree.`,
     );
   }
-  const source = version ? `hashicorp/awscc@${version}` : "hashicorp/awscc";
+  const source = version ? `${AWSCC_SOURCE}@${version}` : AWSCC_SOURCE;
   const constraint = new TerraformProviderConstraint(source);
 
   const cacheDir = fs.mkdtempSync(
@@ -62,14 +65,10 @@ async function main(): Promise<void> {
       );
     }
 
-    // A `dev_overrides` provider (a locally built awscc fork, via TF_CLI_CONFIG_FILE) reports no
-    // version; record the requested one so generated doc links stay pinned instead of "latest".
-    const versions = (providerSchema as any).provider_versions ?? {};
-    const awsccKey = "registry.terraform.io/hashicorp/awscc";
-    if (version && !versions[awsccKey]) {
-      // eslint-disable-next-line no-console
-      console.warn(`[update-provider-schema] provider reported no version (dev override?); recording ${version}`);
-      (providerSchema as any).provider_versions = { ...versions, [awsccKey]: version };
+    // A registry install reports its version; none means a dev override or another CLI's key.
+    const reported = (providerSchema as any).provider_versions?.[AWSCC_FQPN];
+    if (!reported || (version && reported !== version)) {
+      throw new Error(`[update-provider-schema] ${AWSCC_FQPN} reported version ${reported ?? "none"}, wanted ${version ?? "any"}`);
     }
 
     fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });

@@ -32,8 +32,7 @@ import { ResourceEmitter } from "./grouped/emitter/resource-emitter";
 import { StructEmitter } from "./grouped/emitter/struct-emitter";
 import { withQualifier, withResourcePrefix } from "./grouped/namespace-context";
 import { downcaseFirst } from "./grouped/util";
-
-const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
+import { AWSCC_FQPN as DEFAULT_FQPN, AWSCC_SOURCE } from "./provider-address";
 
 /**
  * Licence header stamped on every `.ts` file this module writes to `generated/` (resource files
@@ -298,7 +297,7 @@ function emitResourceFile(
   const header = [
     ...GENERATED_LICENSE_HEADER,
     `// generated from terraform resource schema (awscc provider) — do not edit by hand`,
-    `// https://registry.terraform.io/providers/hashicorp/awscc/${providerVersion ?? "latest"}/docs/resources/${planned.awsccName.replace(/^awscc_/, "")}`,
+    `// https://registry.terraform.io/providers/${AWSCC_SOURCE}/${providerVersion ?? "latest"}/docs/resources/${planned.awsccName.replace(/^awscc_/, "")}`,
     ``,
     `import { Construct } from 'constructs';`,
     `import * as cdktn from 'cdktn';`,

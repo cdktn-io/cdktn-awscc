@@ -17,7 +17,7 @@ import json
 import os
 import sys
 
-FQPN = "registry.terraform.io/hashicorp/awscc"
+FQPN = "registry.terraform.io/cdktn-io/awscc"
 
 RESOURCES = {
     # composite CFN identifier [VpcCidrBlockId (renamed from Id), VpcId]

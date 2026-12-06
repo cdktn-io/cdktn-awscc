@@ -1,7 +1,7 @@
 /**
  * Normalisation used by the golden test. Kept deliberately narrow: it removes only the
  * differences that cannot exist in generator output (the repo licence header) or that depend on
- * the provider version / ConstructsMakerTarget, which `generateLegacy` does not take.
+ * the provider address / version / ConstructsMakerTarget, which `generateLegacy` does not take.
  * See CONTRACT.md, "Step 1".
  */
 export function normalizeGenerated(source: string): string {
@@ -13,11 +13,11 @@ export function normalizeGenerated(source: string): string {
     /providerVersion: '[^']*',\n\s*providerVersionConstraint: '[^']*'/g,
     "providerVersion: '<VERSION>'",
   );
-  // 3. provider version in the metadata field and in registry doc links
+  // 3. provider version in the metadata field; registry namespace and version in doc links
   out = out.replace(/providerVersion: '[^']*'/g, "providerVersion: '<VERSION>'");
   out = out.replace(
-    /(providers\/hashicorp\/awscc\/)[^/]+(\/docs)/g,
-    "$1<VERSION>$2",
+    /(providers\/)[^/]+(\/awscc\/)[^/]+(\/docs)/g,
+    "$1<NAMESPACE>$2<VERSION>$3",
   );
   return out;
 }

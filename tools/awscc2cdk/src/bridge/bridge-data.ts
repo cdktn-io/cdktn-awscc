@@ -30,9 +30,9 @@ import {
 } from "./cfn-type-index";
 import { buildResourceCoercions, type Coercion, type CoercionKind } from "./coercions";
 import { buildResourceRef, type RefEntry } from "./ref-table";
+import { AWSCC_FQPN as DEFAULT_FQPN } from "../provider-address";
 
 export const BRIDGE_DATA_FORMAT_VERSION = 1;
-const DEFAULT_FQPN = "registry.terraform.io/hashicorp/awscc";
 
 export const CURATED_OVERRIDES: Overrides = overridesJson as unknown as Overrides;
 

@@ -93,7 +93,7 @@ making) must appear in the table, and the table must list at least the vendored 
 import type { ProviderSchema } from '@cdktn/commons';
 
 export interface GenerateLegacyOptions {
-  /** provider fqpn to generate; default 'registry.terraform.io/hashicorp/awscc' */
+  /** provider fqpn to generate; default 'registry.terraform.io/cdktn-io/awscc' */
   readonly fqpn?: string;
 }
 
@@ -455,7 +455,7 @@ if jsii's own reserved-word lists reject it, or if it collides with a generator-
 
 ```ts
 export interface GenerateGroupedOptions {
-  readonly fqpn?: string;                 // default 'registry.terraform.io/hashicorp/awscc'
+  readonly fqpn?: string;                 // default 'registry.terraform.io/cdktn-io/awscc'
   readonly modules?: string[];            // module dirs to emit, e.g. ['aws-ec2']
   readonly resources?: string[];          // awscc resource names to emit
 }                                          // modules & resources intersect when both are given

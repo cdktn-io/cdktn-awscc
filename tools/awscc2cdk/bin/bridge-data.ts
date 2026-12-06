@@ -8,6 +8,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { buildBridgeData, formatCoverage, writeBridgeData } from "../src/bridge/bridge-data";
+import { AWSCC_FQPN } from "../src/provider-address";
 
 const PACKAGE_ROOT = path.resolve(__dirname, "..", "..", "..");
 
@@ -32,7 +33,7 @@ function main(): void {
   const schemaJson = JSON.parse(fs.readFileSync(schemaPath, "utf8"));
   // The fetched schema is gitignored: refuse a stale one rather than emit data for the wrong version.
   const pinFile = path.join(PACKAGE_ROOT, "schemas", "PROVIDER_VERSION");
-  const found = schemaJson.provider_versions?.["registry.terraform.io/hashicorp/awscc"];
+  const found = schemaJson.provider_versions?.[AWSCC_FQPN];
   if (!explicitSchema && fs.existsSync(pinFile)) {
     const pinned = fs.readFileSync(pinFile, "utf8").trim();
     if (found !== pinned) {

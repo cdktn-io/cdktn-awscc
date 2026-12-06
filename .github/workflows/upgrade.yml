@@ -24,9 +24,9 @@ jobs:
       - name: Resolve latest awscc provider version
         id: latest
         run: |
-          version=$(curl -sf https://registry.terraform.io/v1/providers/hashicorp/awscc | jq -r .version)
+          version=$(curl -sf https://registry.terraform.io/v1/providers/cdktn-io/awscc | jq -r .version)
           if [ -z "$version" ] || [ "$version" = "null" ]; then
-            echo "::error::could not resolve the latest hashicorp/awscc version from the registry API"
+            echo "::error::could not resolve the latest cdktn-io/awscc version from the registry API"
             exit 1
           fi
           if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
@@ -90,7 +90,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: schemas/schema.json
-          key: awscc-schema-${{ steps.latest.outputs.version }}
+          key: awscc-schema-cdktn-io-${{ steps.latest.outputs.version }}
 
       - name: Fetch new schema and regenerate
         if: steps.latest.outputs.version != steps.current.outputs.version
