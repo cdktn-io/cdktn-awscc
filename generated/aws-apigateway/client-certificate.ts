@@ -1,24 +1,24 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcClientCertificateProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate#description CcClientCertificate#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate#description CcClientCertificate#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate#tags CcClientCertificate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate#tags CcClientCertificate#tags}
     */
     readonly tags?: CcClientCertificate.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate awscc_apigateway_client_certificate}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate awscc_apigateway_client_certificate}
 */
 export class CcClientCertificate extends cdktn.TerraformResource {
 
@@ -34,7 +34,7 @@ export class CcClientCertificate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcClientCertificate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcClientCertificate to import
-    * @param importFromId The id of the existing CcClientCertificate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcClientCertificate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcClientCertificate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -54,7 +54,7 @@ export class CcClientCertificate extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate awscc_apigateway_client_certificate} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate awscc_apigateway_client_certificate} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -65,7 +65,7 @@ export class CcClientCertificate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apigateway_client_certificate',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -207,13 +207,13 @@ export interface TagProperty {
     /**
     * A string you can use to assign a value. The combination of tag keys and values can help you organize and categorize your resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate#key CcClientCertificate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate#key CcClientCertificate#key}
     */
     readonly key?: string;
     /**
     * The value for the specified tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/apigateway_client_certificate#value CcClientCertificate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apigateway_client_certificate#value CcClientCertificate#value}
     */
     readonly value?: string;
 }

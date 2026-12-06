@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcRecommenderProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the Domain dataset group that the recommender is created for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#dataset_group_arn CcRecommender#dataset_group_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#dataset_group_arn CcRecommender#dataset_group_arn}
     */
     readonly datasetGroupArn: string;
     /**
     * The name of the recommender.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#name CcRecommender#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#name CcRecommender#name}
     */
     readonly name: string;
     /**
     * The ARN of the recipe (Domain dataset group use case) that the recommender uses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#recipe_arn CcRecommender#recipe_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#recipe_arn CcRecommender#recipe_arn}
     */
     readonly recipeArn: string;
     /**
     * The configuration details of the recommender.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#recommender_config CcRecommender#recommender_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#recommender_config CcRecommender#recommender_config}
     */
     readonly recommenderConfig?: CcRecommender.RecommenderConfigProperty;
     /**
     * Tags to associate with the recommender.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#tags CcRecommender#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#tags CcRecommender#tags}
     */
     readonly tags?: CcRecommender.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender awscc_personalize_recommender}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender awscc_personalize_recommender}
 */
 export class CcRecommender extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcRecommender extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRecommender resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRecommender to import
-    * @param importFromId The id of the existing CcRecommender that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRecommender that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRecommender to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcRecommender extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender awscc_personalize_recommender} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender awscc_personalize_recommender} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcRecommender extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_personalize_recommender',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -387,7 +387,7 @@ export interface TrainingDataConfigProperty {
     /**
     * Specifies the columns to exclude from training. Each key is a dataset type, and each value is a list of columns.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#excluded_dataset_columns CcRecommender#excluded_dataset_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#excluded_dataset_columns CcRecommender#excluded_dataset_columns}
     */
     readonly excludedDatasetColumns?: { [key: string]: string[] } | cdktn.IResolvable;
 }
@@ -453,25 +453,25 @@ export interface RecommenderConfigProperty {
     /**
     * Whether metadata with recommendations is enabled for the recommender.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#enable_metadata_with_recommendations CcRecommender#enable_metadata_with_recommendations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#enable_metadata_with_recommendations CcRecommender#enable_metadata_with_recommendations}
     */
     readonly enableMetadataWithRecommendations?: boolean | cdktn.IResolvable;
     /**
     * Specifies the exploration configuration hyperparameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#item_exploration_config CcRecommender#item_exploration_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#item_exploration_config CcRecommender#item_exploration_config}
     */
     readonly itemExplorationConfig?: { [key: string]: string };
     /**
     * Specifies the requested minimum provisioned recommendation requests per second.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#min_recommendation_requests_per_second CcRecommender#min_recommendation_requests_per_second}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#min_recommendation_requests_per_second CcRecommender#min_recommendation_requests_per_second}
     */
     readonly minRecommendationRequestsPerSecond?: number;
     /**
     * The training data configuration to use when creating a domain recommender.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#training_data_config CcRecommender#training_data_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#training_data_config CcRecommender#training_data_config}
     */
     readonly trainingDataConfig?: TrainingDataConfigProperty;
 }
@@ -603,13 +603,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#key CcRecommender#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#key CcRecommender#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/personalize_recommender#value CcRecommender#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/personalize_recommender#value CcRecommender#value}
     */
     readonly value?: string;
 }

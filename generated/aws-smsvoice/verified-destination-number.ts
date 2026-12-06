@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcVerifiedDestinationNumberProps extends cdktn.TerraformMetaArg
     /**
     * The verified destination phone number, in E.164 format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number#destination_phone_number CcVerifiedDestinationNumber#destination_phone_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number#destination_phone_number CcVerifiedDestinationNumber#destination_phone_number}
     */
     readonly destinationPhoneNumber: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number#tags CcVerifiedDestinationNumber#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number#tags CcVerifiedDestinationNumber#tags}
     */
     readonly tags?: CcVerifiedDestinationNumber.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number awscc_smsvoice_verified_destination_number}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number awscc_smsvoice_verified_destination_number}
 */
 export class CcVerifiedDestinationNumber extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcVerifiedDestinationNumber extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVerifiedDestinationNumber resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVerifiedDestinationNumber to import
-    * @param importFromId The id of the existing CcVerifiedDestinationNumber that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVerifiedDestinationNumber that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVerifiedDestinationNumber to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcVerifiedDestinationNumber extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number awscc_smsvoice_verified_destination_number} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number awscc_smsvoice_verified_destination_number} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcVerifiedDestinationNumber extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_smsvoice_verified_destination_number',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -223,13 +223,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number#key CcVerifiedDestinationNumber#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number#key CcVerifiedDestinationNumber#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_verified_destination_number#value CcVerifiedDestinationNumber#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_verified_destination_number#value CcVerifiedDestinationNumber#value}
     */
     readonly value?: string;
 }

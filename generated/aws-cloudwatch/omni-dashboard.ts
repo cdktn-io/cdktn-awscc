@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcOmniDashboardProps extends cdktn.TerraformMetaArguments {
     /**
     * The dashboard definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#body CcOmniDashboard#body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#body CcOmniDashboard#body}
     */
     readonly body: string;
     /**
     * An optional description of the dashboard.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#description CcOmniDashboard#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#description CcOmniDashboard#description}
     */
     readonly description?: string;
     /**
     * A name that identifies the dashboard.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#name CcOmniDashboard#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#name CcOmniDashboard#name}
     */
     readonly name: string;
     /**
     * The unique ID of the space to create the dashboard in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#space_id CcOmniDashboard#space_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#space_id CcOmniDashboard#space_id}
     */
     readonly spaceId: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#tags CcOmniDashboard#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#tags CcOmniDashboard#tags}
     */
     readonly tags?: CcOmniDashboard.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard awscc_cloudwatch_omni_dashboard}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard awscc_cloudwatch_omni_dashboard}
 */
 export class CcOmniDashboard extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcOmniDashboard extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOmniDashboard resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOmniDashboard to import
-    * @param importFromId The id of the existing CcOmniDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOmniDashboard that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOmniDashboard to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcOmniDashboard extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard awscc_cloudwatch_omni_dashboard} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard awscc_cloudwatch_omni_dashboard} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcOmniDashboard extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_omni_dashboard',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -311,13 +311,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#key CcOmniDashboard#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#key CcOmniDashboard#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_omni_dashboard#value CcOmniDashboard#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_omni_dashboard#value CcOmniDashboard#value}
     */
     readonly value?: string;
 }

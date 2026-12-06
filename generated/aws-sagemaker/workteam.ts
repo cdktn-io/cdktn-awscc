@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcWorkteamProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the work team.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#description CcWorkteam#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#description CcWorkteam#description}
     */
     readonly description: string;
     /**
     * A list of MemberDefinition objects that contains objects that identify the workers that make up the work team.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#member_definitions CcWorkteam#member_definitions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#member_definitions CcWorkteam#member_definitions}
     */
     readonly memberDefinitions: CcWorkteam.MemberDefinitionProperty[] | cdktn.IResolvable;
     /**
     * Configures SNS notifications of available or expiring work items for work teams.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#notification_configuration CcWorkteam#notification_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#notification_configuration CcWorkteam#notification_configuration}
     */
     readonly notificationConfiguration?: CcWorkteam.NotificationConfigurationProperty;
     /**
     * An array of key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#tags CcWorkteam#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#tags CcWorkteam#tags}
     */
     readonly tags?: CcWorkteam.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the Workforce
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#workforce_name CcWorkteam#workforce_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#workforce_name CcWorkteam#workforce_name}
     */
     readonly workforceName?: string;
     /**
     * The name of the work team.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#workteam_name CcWorkteam#workteam_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#workteam_name CcWorkteam#workteam_name}
     */
     readonly workteamName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam awscc_sagemaker_workteam}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam awscc_sagemaker_workteam}
 */
 export class CcWorkteam extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcWorkteam extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkteam resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkteam to import
-    * @param importFromId The id of the existing CcWorkteam that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkteam that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkteam to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -86,7 +86,7 @@ export class CcWorkteam extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam awscc_sagemaker_workteam} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam awscc_sagemaker_workteam} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -97,7 +97,7 @@ export class CcWorkteam extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_workteam',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -470,19 +470,19 @@ export interface CognitoMemberDefinitionProperty {
     /**
     * An identifier for an application client. You must create the app client ID using Amazon Cognito.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#cognito_client_id CcWorkteam#cognito_client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#cognito_client_id CcWorkteam#cognito_client_id}
     */
     readonly cognitoClientId?: string;
     /**
     * An identifier for a user group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#cognito_user_group CcWorkteam#cognito_user_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#cognito_user_group CcWorkteam#cognito_user_group}
     */
     readonly cognitoUserGroup?: string;
     /**
     * An identifier for a user pool. The user pool must be in the same region as the service that you are calling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#cognito_user_pool CcWorkteam#cognito_user_pool}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#cognito_user_pool CcWorkteam#cognito_user_pool}
     */
     readonly cognitoUserPool?: string;
 }
@@ -592,7 +592,7 @@ export interface OidcMemberDefinitionProperty {
     /**
     * A list of OIDC group names whose members will be part of this workteam
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#oidc_groups CcWorkteam#oidc_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#oidc_groups CcWorkteam#oidc_groups}
     */
     readonly oidcGroups?: string[];
 }
@@ -658,13 +658,13 @@ export interface MemberDefinitionProperty {
     /**
     * The Amazon Cognito user group that is part of the work team
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#cognito_member_definition CcWorkteam#cognito_member_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#cognito_member_definition CcWorkteam#cognito_member_definition}
     */
     readonly cognitoMemberDefinition?: CognitoMemberDefinitionProperty;
     /**
     * A list user groups that exist in your OIDC Identity Provider (IdP).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#oidc_member_definition CcWorkteam#oidc_member_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#oidc_member_definition CcWorkteam#oidc_member_definition}
     */
     readonly oidcMemberDefinition?: OidcMemberDefinitionProperty;
 }
@@ -774,7 +774,7 @@ export interface NotificationConfigurationProperty {
     /**
     * The Amazon Resource Name (ARN) of the Amazon SNS topic to which notifications should be published.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#notification_topic_arn CcWorkteam#notification_topic_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#notification_topic_arn CcWorkteam#notification_topic_arn}
     */
     readonly notificationTopicArn?: string;
 }
@@ -840,13 +840,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#key CcWorkteam#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#key CcWorkteam#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_workteam#value CcWorkteam#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_workteam#value CcWorkteam#value}
     */
     readonly value?: string;
 }

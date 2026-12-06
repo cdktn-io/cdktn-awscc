@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcClientVpnAuthorizationRuleProps extends cdktn.TerraformMetaAr
     /**
     * The ID of the group to grant access to, for example, the Active Directory group or identity provider (IdP) group. Required if `AuthorizeAllGroups` is `false` or not specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#access_group_id CcClientVpnAuthorizationRule#access_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#access_group_id CcClientVpnAuthorizationRule#access_group_id}
     */
     readonly accessGroupId?: string;
     /**
     * Indicates whether to grant access to all clients. Specify `true` to grant all clients who successfully establish a VPN connection access to the network. Must be set to `true` if `AccessGroupId` is not specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#authorize_all_groups CcClientVpnAuthorizationRule#authorize_all_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#authorize_all_groups CcClientVpnAuthorizationRule#authorize_all_groups}
     */
     readonly authorizeAllGroups?: boolean | cdktn.IResolvable;
     /**
     * The ID of the Client VPN endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#client_vpn_endpoint_id CcClientVpnAuthorizationRule#client_vpn_endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#client_vpn_endpoint_id CcClientVpnAuthorizationRule#client_vpn_endpoint_id}
     */
     readonly clientVpnEndpointId: string;
     /**
     * A brief description of the authorization rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#description CcClientVpnAuthorizationRule#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#description CcClientVpnAuthorizationRule#description}
     */
     readonly description?: string;
     /**
     * The IPv4 address range, in CIDR notation, of the network for which access is being authorized.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#target_network_cidr CcClientVpnAuthorizationRule#target_network_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#target_network_cidr CcClientVpnAuthorizationRule#target_network_cidr}
     */
     readonly targetNetworkCidr: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule awscc_ec2_client_vpn_authorization_rule}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule awscc_ec2_client_vpn_authorization_rule}
 */
 export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcClientVpnAuthorizationRule resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcClientVpnAuthorizationRule to import
-    * @param importFromId The id of the existing CcClientVpnAuthorizationRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcClientVpnAuthorizationRule that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcClientVpnAuthorizationRule to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_client_vpn_authorization_rule awscc_ec2_client_vpn_authorization_rule} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_client_vpn_authorization_rule awscc_ec2_client_vpn_authorization_rule} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcClientVpnAuthorizationRule extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_client_vpn_authorization_rule',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

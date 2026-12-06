@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,83 +10,83 @@ export interface CcReplicationTaskProps extends cdktn.TerraformMetaArguments {
     /**
     * Indicates when you want a change data capture (CDC) operation to start. Use either CdcStartPosition or CdcStartTime to specify when you want a CDC operation to start. Specifying both values results in an error.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#cdc_start_position CcReplicationTask#cdc_start_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#cdc_start_position CcReplicationTask#cdc_start_position}
     */
     readonly cdcStartPosition?: string;
     /**
     * Indicates the start time for a change data capture (CDC) operation. Use either CdcStartTime or CdcStartPosition to specify when you want a CDC operation to start. Specifying both values results in an error.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#cdc_start_time CcReplicationTask#cdc_start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#cdc_start_time CcReplicationTask#cdc_start_time}
     */
     readonly cdcStartTime?: number;
     /**
     * Indicates when you want a change data capture (CDC) operation to stop. The value can be either server time or commit time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#cdc_stop_position CcReplicationTask#cdc_stop_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#cdc_stop_position CcReplicationTask#cdc_stop_position}
     */
     readonly cdcStopPosition?: string;
     /**
     * The migration type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#migration_type CcReplicationTask#migration_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#migration_type CcReplicationTask#migration_type}
     */
     readonly migrationType: string;
     /**
     * The Amazon Resource Name (ARN) of a replication instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#replication_instance_arn CcReplicationTask#replication_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#replication_instance_arn CcReplicationTask#replication_instance_arn}
     */
     readonly replicationInstanceArn: string;
     /**
     * An identifier for the replication task.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#replication_task_identifier CcReplicationTask#replication_task_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#replication_task_identifier CcReplicationTask#replication_task_identifier}
     */
     readonly replicationTaskIdentifier?: string;
     /**
     * Overall settings for the task, in JSON format
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#replication_task_settings CcReplicationTask#replication_task_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#replication_task_settings CcReplicationTask#replication_task_settings}
     */
     readonly replicationTaskSettings?: string;
     /**
     * A friendly name for the resource identifier at the end of the EndpointArn response parameter that is returned in the created Endpoint object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#resource_identifier CcReplicationTask#resource_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#resource_identifier CcReplicationTask#resource_identifier}
     */
     readonly resourceIdentifier?: string;
     /**
     * An Amazon Resource Name (ARN) that uniquely identifies the source endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#source_endpoint_arn CcReplicationTask#source_endpoint_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#source_endpoint_arn CcReplicationTask#source_endpoint_arn}
     */
     readonly sourceEndpointArn: string;
     /**
     * The table mappings for the task, in JSON format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#table_mappings CcReplicationTask#table_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#table_mappings CcReplicationTask#table_mappings}
     */
     readonly tableMappings: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#tags CcReplicationTask#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#tags CcReplicationTask#tags}
     */
     readonly tags?: CcReplicationTask.TagProperty[] | cdktn.IResolvable;
     /**
     * An Amazon Resource Name (ARN) that uniquely identifies the target endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#target_endpoint_arn CcReplicationTask#target_endpoint_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#target_endpoint_arn CcReplicationTask#target_endpoint_arn}
     */
     readonly targetEndpointArn: string;
     /**
     * Supplemental information that the task requires to migrate the data for certain source and target endpoints.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#task_data CcReplicationTask#task_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#task_data CcReplicationTask#task_data}
     */
     readonly taskData?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task awscc_dms_replication_task}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task awscc_dms_replication_task}
 */
 export class CcReplicationTask extends cdktn.TerraformResource {
 
@@ -102,7 +102,7 @@ export class CcReplicationTask extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReplicationTask resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReplicationTask to import
-    * @param importFromId The id of the existing CcReplicationTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReplicationTask that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReplicationTask to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -122,7 +122,7 @@ export class CcReplicationTask extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task awscc_dms_replication_task} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task awscc_dms_replication_task} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -133,7 +133,7 @@ export class CcReplicationTask extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_dms_replication_task',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -524,13 +524,13 @@ export interface TagProperty {
     /**
     * Tag key
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#key CcReplicationTask#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#key CcReplicationTask#key}
     */
     readonly key?: string;
     /**
     * Tag value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/dms_replication_task#value CcReplicationTask#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/dms_replication_task#value CcReplicationTask#value}
     */
     readonly value?: string;
 }

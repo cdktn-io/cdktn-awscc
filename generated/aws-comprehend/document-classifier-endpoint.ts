@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcDocumentClassifierEndpointProps extends cdktn.TerraformMetaAr
     /**
     * The desired number of inference units to be used by the model. Each inference unit represents throughput of 100 characters per second.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#desired_inference_units CcDocumentClassifierEndpoint#desired_inference_units}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#desired_inference_units CcDocumentClassifierEndpoint#desired_inference_units}
     */
     readonly desiredInferenceUnits: number;
     /**
     * The name of the endpoint. The name must be unique within the AWS Region and account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#endpoint_name CcDocumentClassifierEndpoint#endpoint_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#endpoint_name CcDocumentClassifierEndpoint#endpoint_name}
     */
     readonly endpointName: string;
     /**
     * The Amazon Resource Name (ARN) of the document classifier model to which the endpoint is attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#model_arn CcDocumentClassifierEndpoint#model_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#model_arn CcDocumentClassifierEndpoint#model_arn}
     */
     readonly modelArn: string;
     /**
     * Tags associated with the endpoint being created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#tags CcDocumentClassifierEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#tags CcDocumentClassifierEndpoint#tags}
     */
     readonly tags?: CcDocumentClassifierEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint awscc_comprehend_document_classifier_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint awscc_comprehend_document_classifier_endpoint}
 */
 export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDocumentClassifierEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDocumentClassifierEndpoint to import
-    * @param importFromId The id of the existing CcDocumentClassifierEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDocumentClassifierEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDocumentClassifierEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint awscc_comprehend_document_classifier_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint awscc_comprehend_document_classifier_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcDocumentClassifierEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_comprehend_document_classifier_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -277,13 +277,13 @@ export interface TagProperty {
     /**
     * The initial part of a key-value pair that forms a tag associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#key CcDocumentClassifierEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#key CcDocumentClassifierEndpoint#key}
     */
     readonly key?: string;
     /**
     * The second part of a key-value pair that forms a tag associated with a given resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/comprehend_document_classifier_endpoint#value CcDocumentClassifierEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/comprehend_document_classifier_endpoint#value CcDocumentClassifierEndpoint#value}
     */
     readonly value?: string;
 }

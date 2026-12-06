@@ -1,51 +1,51 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcThemeProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#aws_account_id CcTheme#aws_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#aws_account_id CcTheme#aws_account_id}
     */
     readonly awsAccountId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#base_theme_id CcTheme#base_theme_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#base_theme_id CcTheme#base_theme_id}
     */
     readonly baseThemeId: string;
     /**
     * <p>The theme configuration. This configuration contains all of the display properties for
     *             a theme.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#configuration CcTheme#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#configuration CcTheme#configuration}
     */
     readonly configuration: CcTheme.ThemeConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#permissions CcTheme#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#permissions CcTheme#permissions}
     */
     readonly permissions?: CcTheme.ResourcePermissionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#tags CcTheme#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#tags CcTheme#tags}
     */
     readonly tags?: CcTheme.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#theme_id CcTheme#theme_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#theme_id CcTheme#theme_id}
     */
     readonly themeId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#version_description CcTheme#version_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#version_description CcTheme#version_description}
     */
     readonly versionDescription?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme awscc_quicksight_theme}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme awscc_quicksight_theme}
 */
 export class CcTheme extends cdktn.TerraformResource {
 
@@ -61,7 +61,7 @@ export class CcTheme extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTheme resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTheme to import
-    * @param importFromId The id of the existing CcTheme that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTheme that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTheme to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -97,7 +97,7 @@ export class CcTheme extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme awscc_quicksight_theme} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme awscc_quicksight_theme} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +108,7 @@ export class CcTheme extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_theme',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -2789,20 +2789,20 @@ export interface DataColorPaletteProperty {
     /**
     * <p>The hexadecimal codes for the colors.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#colors CcTheme#colors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#colors CcTheme#colors}
     */
     readonly colors?: string[];
     /**
     * <p>The hexadecimal code of a color that applies to charts where a lack of data is
     *             highlighted.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#empty_fill_color CcTheme#empty_fill_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#empty_fill_color CcTheme#empty_fill_color}
     */
     readonly emptyFillColor?: string;
     /**
     * <p>The minimum and maximum hexadecimal codes that describe a color gradient. </p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#min_max_gradient CcTheme#min_max_gradient}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#min_max_gradient CcTheme#min_max_gradient}
     */
     readonly minMaxGradient?: string[];
 }
@@ -2912,11 +2912,11 @@ export interface SheetBackgroundStyleProperty {
     /**
     * String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#color CcTheme#color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#color CcTheme#color}
     */
     readonly color?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#gradient CcTheme#gradient}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#gradient CcTheme#gradient}
     */
     readonly gradient?: string;
 }
@@ -3004,19 +3004,19 @@ export interface BorderStyleProperty {
     /**
     * String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#color CcTheme#color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#color CcTheme#color}
     */
     readonly color?: string;
     /**
     * <p>The option to enable display of borders for visuals.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#show CcTheme#show}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#show CcTheme#show}
     */
     readonly show?: boolean | cdktn.IResolvable;
     /**
     * String to encapsulate the most generic way Width can be formatted with whatever units (px, em etc)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#width CcTheme#width}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#width CcTheme#width}
     */
     readonly width?: string;
 }
@@ -3126,21 +3126,21 @@ export interface TileStyleProperty {
     /**
     * String to encapsulate the most generic way Color can be formatted (words, hexStrings etc)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#background_color CcTheme#background_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#background_color CcTheme#background_color}
     */
     readonly backgroundColor?: string;
     /**
     * <p>The display options for tile borders for visuals.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#border CcTheme#border}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#border CcTheme#border}
     */
     readonly border?: BorderStyleProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#border_radius CcTheme#border_radius}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#border_radius CcTheme#border_radius}
     */
     readonly borderRadius?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#padding CcTheme#padding}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#padding CcTheme#padding}
     */
     readonly padding?: string;
 }
@@ -3273,7 +3273,7 @@ export interface GutterStyleProperty {
     * <p>This Boolean value controls whether to display a gutter space between sheet tiles.
     *         </p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#show CcTheme#show}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#show CcTheme#show}
     */
     readonly show?: boolean | cdktn.IResolvable;
 }
@@ -3339,7 +3339,7 @@ export interface MarginStyleProperty {
     /**
     * <p>This Boolean value controls whether to display sheet margins.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#show CcTheme#show}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#show CcTheme#show}
     */
     readonly show?: boolean | cdktn.IResolvable;
 }
@@ -3405,13 +3405,13 @@ export interface TileLayoutStyleProperty {
     /**
     * <p>The display options for gutter spacing between tiles on a sheet.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#gutter CcTheme#gutter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#gutter CcTheme#gutter}
     */
     readonly gutter?: GutterStyleProperty;
     /**
     * <p>The display options for margins around the outside edge of sheets.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#margin CcTheme#margin}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#margin CcTheme#margin}
     */
     readonly margin?: MarginStyleProperty;
 }
@@ -3497,19 +3497,19 @@ export class TileLayoutStylePropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface SheetStyleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#background CcTheme#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#background CcTheme#background}
     */
     readonly background?: SheetBackgroundStyleProperty;
     /**
     * <p>Display options related to tiles on a sheet.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#tile CcTheme#tile}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#tile CcTheme#tile}
     */
     readonly tile?: TileStyleProperty;
     /**
     * <p>The display options for the layout of tiles on a sheet.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#tile_layout CcTheme#tile_layout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#tile_layout CcTheme#tile_layout}
     */
     readonly tileLayout?: TileLayoutStyleProperty;
 }
@@ -3619,7 +3619,7 @@ export interface FontSizeProperty {
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -3683,7 +3683,7 @@ export class FontSizePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -3747,29 +3747,29 @@ export class FontWeightPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface FontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: FontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: FontWeightProperty;
 }
@@ -3945,7 +3945,7 @@ export interface ConfigurationTypographyAxisTitleFontConfigurationFontSizeProper
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -4009,7 +4009,7 @@ export class ConfigurationTypographyAxisTitleFontConfigurationFontSizePropertyOu
 }
 export interface ConfigurationTypographyAxisTitleFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -4073,29 +4073,29 @@ export class ConfigurationTypographyAxisTitleFontConfigurationFontWeightProperty
 }
 export interface ConfigurationTypographyAxisTitleFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyAxisTitleFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyAxisTitleFontConfigurationFontWeightProperty;
 }
@@ -4271,7 +4271,7 @@ export interface ConfigurationTypographyDataLabelFontConfigurationFontSizeProper
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -4335,7 +4335,7 @@ export class ConfigurationTypographyDataLabelFontConfigurationFontSizePropertyOu
 }
 export interface ConfigurationTypographyDataLabelFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -4399,29 +4399,29 @@ export class ConfigurationTypographyDataLabelFontConfigurationFontWeightProperty
 }
 export interface ConfigurationTypographyDataLabelFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyDataLabelFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyDataLabelFontConfigurationFontWeightProperty;
 }
@@ -4595,7 +4595,7 @@ export class ConfigurationTypographyDataLabelFontConfigurationPropertyOutputRefe
 }
 export interface FontProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
 }
@@ -4683,7 +4683,7 @@ export interface ConfigurationTypographyLegendTitleFontConfigurationFontSizeProp
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -4747,7 +4747,7 @@ export class ConfigurationTypographyLegendTitleFontConfigurationFontSizeProperty
 }
 export interface ConfigurationTypographyLegendTitleFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -4811,29 +4811,29 @@ export class ConfigurationTypographyLegendTitleFontConfigurationFontWeightProper
 }
 export interface ConfigurationTypographyLegendTitleFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyLegendTitleFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyLegendTitleFontConfigurationFontWeightProperty;
 }
@@ -5009,7 +5009,7 @@ export interface ConfigurationTypographyLegendValueFontConfigurationFontSizeProp
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -5073,7 +5073,7 @@ export class ConfigurationTypographyLegendValueFontConfigurationFontSizeProperty
 }
 export interface ConfigurationTypographyLegendValueFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -5137,29 +5137,29 @@ export class ConfigurationTypographyLegendValueFontConfigurationFontWeightProper
 }
 export interface ConfigurationTypographyLegendValueFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyLegendValueFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyLegendValueFontConfigurationFontWeightProperty;
 }
@@ -5335,7 +5335,7 @@ export interface ConfigurationTypographyVisualSubtitleFontConfigurationFontConfi
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -5399,7 +5399,7 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigura
 }
 export interface ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -5463,29 +5463,29 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigura
 }
 export interface ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigurationFontWeightProperty;
 }
@@ -5659,15 +5659,15 @@ export class ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigura
 }
 export interface VisualSubtitleFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
     */
     readonly fontConfiguration?: ConfigurationTypographyVisualSubtitleFontConfigurationFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#text_alignment CcTheme#text_alignment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#text_alignment CcTheme#text_alignment}
     */
     readonly textAlignment?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#text_transform CcTheme#text_transform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#text_transform CcTheme#text_transform}
     */
     readonly textTransform?: string;
 }
@@ -5777,7 +5777,7 @@ export interface ConfigurationTypographyVisualTitleFontConfigurationFontConfigur
     /**
     * <p>The font size that you want to use in px.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#absolute CcTheme#absolute}
     */
     readonly absolute?: string;
 }
@@ -5841,7 +5841,7 @@ export class ConfigurationTypographyVisualTitleFontConfigurationFontConfiguratio
 }
 export interface ConfigurationTypographyVisualTitleFontConfigurationFontConfigurationFontWeightProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#name CcTheme#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#name CcTheme#name}
     */
     readonly name?: string;
 }
@@ -5905,29 +5905,29 @@ export class ConfigurationTypographyVisualTitleFontConfigurationFontConfiguratio
 }
 export interface ConfigurationTypographyVisualTitleFontConfigurationFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_color CcTheme#font_color}
     */
     readonly fontColor?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_decoration CcTheme#font_decoration}
     */
     readonly fontDecoration?: string;
     /**
     * <p>The font family that you want to use.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_family CcTheme#font_family}
     */
     readonly fontFamily?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_size CcTheme#font_size}
     */
     readonly fontSize?: ConfigurationTypographyVisualTitleFontConfigurationFontConfigurationFontSizeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_style CcTheme#font_style}
     */
     readonly fontStyle?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_weight CcTheme#font_weight}
     */
     readonly fontWeight?: ConfigurationTypographyVisualTitleFontConfigurationFontConfigurationFontWeightProperty;
 }
@@ -6101,15 +6101,15 @@ export class ConfigurationTypographyVisualTitleFontConfigurationFontConfiguratio
 }
 export interface VisualTitleFontConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_configuration CcTheme#font_configuration}
     */
     readonly fontConfiguration?: ConfigurationTypographyVisualTitleFontConfigurationFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#text_alignment CcTheme#text_alignment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#text_alignment CcTheme#text_alignment}
     */
     readonly textAlignment?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#text_transform CcTheme#text_transform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#text_transform CcTheme#text_transform}
     */
     readonly textTransform?: string;
 }
@@ -6217,35 +6217,35 @@ export class VisualTitleFontConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface TypographyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#axis_label_font_configuration CcTheme#axis_label_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#axis_label_font_configuration CcTheme#axis_label_font_configuration}
     */
     readonly axisLabelFontConfiguration?: FontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#axis_title_font_configuration CcTheme#axis_title_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#axis_title_font_configuration CcTheme#axis_title_font_configuration}
     */
     readonly axisTitleFontConfiguration?: ConfigurationTypographyAxisTitleFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#data_label_font_configuration CcTheme#data_label_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#data_label_font_configuration CcTheme#data_label_font_configuration}
     */
     readonly dataLabelFontConfiguration?: ConfigurationTypographyDataLabelFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#font_families CcTheme#font_families}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#font_families CcTheme#font_families}
     */
     readonly fontFamilies?: FontProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#legend_title_font_configuration CcTheme#legend_title_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#legend_title_font_configuration CcTheme#legend_title_font_configuration}
     */
     readonly legendTitleFontConfiguration?: ConfigurationTypographyLegendTitleFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#legend_value_font_configuration CcTheme#legend_value_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#legend_value_font_configuration CcTheme#legend_value_font_configuration}
     */
     readonly legendValueFontConfiguration?: ConfigurationTypographyLegendValueFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#visual_subtitle_font_configuration CcTheme#visual_subtitle_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#visual_subtitle_font_configuration CcTheme#visual_subtitle_font_configuration}
     */
     readonly visualSubtitleFontConfiguration?: VisualSubtitleFontConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#visual_title_font_configuration CcTheme#visual_title_font_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#visual_title_font_configuration CcTheme#visual_title_font_configuration}
     */
     readonly visualTitleFontConfiguration?: VisualTitleFontConfigurationProperty;
 }
@@ -6465,107 +6465,107 @@ export interface UIColorPaletteProperty {
     /**
     * <p>This color is that applies to selected states and buttons.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#accent CcTheme#accent}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#accent CcTheme#accent}
     */
     readonly accent?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             accent color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#accent_foreground CcTheme#accent_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#accent_foreground CcTheme#accent_foreground}
     */
     readonly accentForeground?: string;
     /**
     * <p>The color that applies to error messages.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#danger CcTheme#danger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#danger CcTheme#danger}
     */
     readonly danger?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             error color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#danger_foreground CcTheme#danger_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#danger_foreground CcTheme#danger_foreground}
     */
     readonly dangerForeground?: string;
     /**
     * <p>The color that applies to the names of fields that are identified as
     *             dimensions.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#dimension CcTheme#dimension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#dimension CcTheme#dimension}
     */
     readonly dimension?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             dimension color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#dimension_foreground CcTheme#dimension_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#dimension_foreground CcTheme#dimension_foreground}
     */
     readonly dimensionForeground?: string;
     /**
     * <p>The color that applies to the names of fields that are identified as measures.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#measure CcTheme#measure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#measure CcTheme#measure}
     */
     readonly measure?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             measure color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#measure_foreground CcTheme#measure_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#measure_foreground CcTheme#measure_foreground}
     */
     readonly measureForeground?: string;
     /**
     * <p>The background color that applies to visuals and other high emphasis UI.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#primary_background CcTheme#primary_background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#primary_background CcTheme#primary_background}
     */
     readonly primaryBackground?: string;
     /**
     * <p>The color of text and other foreground elements that appear over the primary
     *             background regions, such as grid lines, borders, table banding, icons, and so on.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#primary_foreground CcTheme#primary_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#primary_foreground CcTheme#primary_foreground}
     */
     readonly primaryForeground?: string;
     /**
     * <p>The background color that applies to the sheet background and sheet controls.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#secondary_background CcTheme#secondary_background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#secondary_background CcTheme#secondary_background}
     */
     readonly secondaryBackground?: string;
     /**
     * <p>The foreground color that applies to any sheet title, sheet control text, or UI that
     *             appears over the secondary background.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#secondary_foreground CcTheme#secondary_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#secondary_foreground CcTheme#secondary_foreground}
     */
     readonly secondaryForeground?: string;
     /**
     * <p>The color that applies to success messages, for example the check mark for a
     *             successful download.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#success CcTheme#success}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#success CcTheme#success}
     */
     readonly success?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             success color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#success_foreground CcTheme#success_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#success_foreground CcTheme#success_foreground}
     */
     readonly successForeground?: string;
     /**
     * <p>This color that applies to warning and informational messages.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#warning CcTheme#warning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#warning CcTheme#warning}
     */
     readonly warning?: string;
     /**
     * <p>The foreground color that applies to any text or other elements that appear over the
     *             warning color.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#warning_foreground CcTheme#warning_foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#warning_foreground CcTheme#warning_foreground}
     */
     readonly warningForeground?: string;
 }
@@ -6963,17 +6963,17 @@ export interface ThemeConfigurationProperty {
     *             hexadecimal color code that consists of six alphanumerical characters, prefixed with
     *                 <code>#</code>, for example #37BFF5. </p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#data_color_palette CcTheme#data_color_palette}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#data_color_palette CcTheme#data_color_palette}
     */
     readonly dataColorPalette?: DataColorPaletteProperty;
     /**
     * <p>The theme display options for sheets. </p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#sheet CcTheme#sheet}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#sheet CcTheme#sheet}
     */
     readonly sheet?: SheetStyleProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#typography CcTheme#typography}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#typography CcTheme#typography}
     */
     readonly typography?: TypographyProperty;
     /**
@@ -6983,7 +6983,7 @@ export interface ThemeConfigurationProperty {
     *                 Guide.</i>
     *          </p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#ui_color_palette CcTheme#ui_color_palette}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#ui_color_palette CcTheme#ui_color_palette}
     */
     readonly uiColorPalette?: UIColorPaletteProperty;
 }
@@ -7115,7 +7115,7 @@ export interface ResourcePermissionProperty {
     /**
     * <p>The IAM action to grant or revoke permissions on.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#actions CcTheme#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#actions CcTheme#actions}
     */
     readonly actions?: string[];
     /**
@@ -7135,7 +7135,7 @@ export interface ResourcePermissionProperty {
     *             </li>
     *          </ul>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#principal CcTheme#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#principal CcTheme#principal}
     */
     readonly principal?: string;
 }
@@ -7245,13 +7245,13 @@ export interface TagProperty {
     /**
     * <p>Tag key.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#key CcTheme#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#key CcTheme#key}
     */
     readonly key?: string;
     /**
     * <p>Tag value.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_theme#value CcTheme#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_theme#value CcTheme#value}
     */
     readonly value?: string;
 }

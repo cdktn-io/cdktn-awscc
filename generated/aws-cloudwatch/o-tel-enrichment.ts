@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcOTelEnrichmentProps extends cdktn.TerraformMetaArguments {
     /**
     * Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#exclude_filters CcOTelEnrichment#exclude_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#exclude_filters CcOTelEnrichment#exclude_filters}
     */
     readonly excludeFilters?: CcOTelEnrichment.OTelEnrichmentMetricSelectorProperty[] | cdktn.IResolvable;
     /**
     * Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#include_filters CcOTelEnrichment#include_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#include_filters CcOTelEnrichment#include_filters}
     */
     readonly includeFilters?: CcOTelEnrichment.IncludeFiltersProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment awscc_cloudwatch_otel_enrichment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment awscc_cloudwatch_otel_enrichment}
 */
 export class CcOTelEnrichment extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcOTelEnrichment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOTelEnrichment to import
-    * @param importFromId The id of the existing CcOTelEnrichment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOTelEnrichment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOTelEnrichment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment awscc_cloudwatch_otel_enrichment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment awscc_cloudwatch_otel_enrichment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcOTelEnrichment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_otel_enrichment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -253,13 +253,13 @@ export interface OTelEnrichmentMetricSelectorProperty {
     /**
     * Absent or empty means every metric in this namespace, in whichever direction this selector appears. Present means only these metric names.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#metric_names CcOTelEnrichment#metric_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#metric_names CcOTelEnrichment#metric_names}
     */
     readonly metricNames?: string[];
     /**
     * The CloudWatch namespace this selector applies to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#namespace CcOTelEnrichment#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#namespace CcOTelEnrichment#namespace}
     */
     readonly namespace?: string;
 }
@@ -369,13 +369,13 @@ export interface IncludeFiltersProperty {
     /**
     * Absent or empty means every metric in this namespace, in whichever direction this selector appears. Present means only these metric names.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#metric_names CcOTelEnrichment#metric_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#metric_names CcOTelEnrichment#metric_names}
     */
     readonly metricNames?: string[];
     /**
     * The CloudWatch namespace this selector applies to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_otel_enrichment#namespace CcOTelEnrichment#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_otel_enrichment#namespace CcOTelEnrichment#namespace}
     */
     readonly namespace?: string;
 }

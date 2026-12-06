@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group#description CcGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group#description CcGroup#description}
     */
     readonly description?: string;
     /**
     * A name for the group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group#group_name CcGroup#group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group#group_name CcGroup#group_name}
     */
     readonly groupName: string;
     /**
     * The namespace that you want the group to be a part of.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group#namespace CcGroup#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group#namespace CcGroup#namespace}
     */
     readonly namespace: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group awscc_quicksight_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group awscc_quicksight_group}
 */
 export class CcGroup extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGroup to import
-    * @param importFromId The id of the existing CcGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_group awscc_quicksight_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_group awscc_quicksight_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

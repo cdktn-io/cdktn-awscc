@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcLexiconProps extends cdktn.TerraformMetaArguments {
     /**
     * The content of the PLS lexicon in string format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon#content CcLexicon#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon#content CcLexicon#content}
     */
     readonly content: string;
     /**
     * The name of the lexicon. Must be an alphanumeric string up to 20 characters long.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon#name CcLexicon#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon#name CcLexicon#name}
     */
     readonly name: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon awscc_polly_lexicon}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon awscc_polly_lexicon}
 */
 export class CcLexicon extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcLexicon extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLexicon resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLexicon to import
-    * @param importFromId The id of the existing CcLexicon that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLexicon that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLexicon to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcLexicon extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/polly_lexicon awscc_polly_lexicon} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/polly_lexicon awscc_polly_lexicon} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcLexicon extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_polly_lexicon',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,61 +10,61 @@ export interface CcRegistryRecordProps extends cdktn.TerraformMetaArguments {
     /**
     * The custom metadata to attach to the registry record. Each key must match a property defined in the registry's custom metadata schema. Values can be strings (maximum 128 characters) or native JSON booleans (true or false).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#custom_metadata CcRegistryRecord#custom_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#custom_metadata CcRegistryRecord#custom_metadata}
     */
     readonly customMetadata?: string;
     /**
     * The description of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#description CcRegistryRecord#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#description CcRegistryRecord#description}
     */
     readonly description?: string;
     /**
     * The typed set of descriptors for a registry record. Exactly one descriptor field is populated based on the record type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#descriptors CcRegistryRecord#descriptors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#descriptors CcRegistryRecord#descriptors}
     */
     readonly descriptors: CcRegistryRecord.DescriptorsProperty;
     /**
     * The human-readable display name of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#display_name CcRegistryRecord#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#display_name CcRegistryRecord#display_name}
     */
     readonly displayName?: string;
     /**
     * The name of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#name CcRegistryRecord#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#name CcRegistryRecord#name}
     */
     readonly name: string;
     /**
     * The type of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#record_type CcRegistryRecord#record_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#record_type CcRegistryRecord#record_type}
     */
     readonly recordType: string;
     /**
     * The version of the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#record_version CcRegistryRecord#record_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#record_version CcRegistryRecord#record_version}
     */
     readonly recordVersion?: string;
     /**
     * The identifier of the registry in which to create the record. You can specify either the registry ID or the registry Amazon Resource Name (ARN). Use the ARN form to reference a registry shared from another account via AWS Resource Access Manager (RAM).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#registry_id CcRegistryRecord#registry_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#registry_id CcRegistryRecord#registry_id}
     */
     readonly registryId?: string;
     /**
     * Tags to assign to the registry record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#tags CcRegistryRecord#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#tags CcRegistryRecord#tags}
     */
     readonly tags?: CcRegistryRecord.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record}
 */
 export class CcRegistryRecord extends cdktn.TerraformResource {
 
@@ -80,7 +80,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRegistryRecord resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRegistryRecord to import
-    * @param importFromId The id of the existing CcRegistryRecord that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRegistryRecord that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRegistryRecord to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -118,7 +118,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record awscc_agentregistry_registry_record} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -129,7 +129,7 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_agentregistry_registry_record',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -161,6 +161,12 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
     // ==========
     // ATTRIBUTES
     // ==========
+
+    // artifact - computed: true, optional: false, required: false
+    private _artifact = new CcRegistryRecord.ArtifactPropertyOutputReference(this, "artifact");
+    public get artifact() {
+        return this._artifact;
+    }
 
     // created_at - computed: true, optional: false, required: false
     public get createdAt() {
@@ -316,6 +322,12 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
         return this.getStringAttribute('status');
     }
 
+    // synchronized_source - computed: true, optional: false, required: false
+    private _synchronizedSource = new CcRegistryRecord.SynchronizedSourcePropertyOutputReference(this, "synchronized_source");
+    public get synchronizedSource() {
+        return this._synchronizedSource;
+    }
+
     // tags - computed: true, optional: true, required: false
     private _tags = new CcRegistryRecord.TagPropertyList(this, "tags", false);
     public get tags() {
@@ -417,6 +429,27 @@ export class CcRegistryRecord extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccRegistryRecordArtifactPropertyToTerraform(struct?: CcRegistryRecord.ArtifactProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccRegistryRecordArtifactPropertyToHclTerraform(struct?: CcRegistryRecord.ArtifactProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
 
 export function ccRegistryRecordRegistryRecordIamCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.RegistryRecordIamCredentialProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -698,12 +731,124 @@ export function ccRegistryRecordA2aAgentCardDescriptorPropertyToHclTerraform(str
 }
 
 
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        region: cdktn.stringToTerraform(struct!.region),
+        role_arn: cdktn.stringToTerraform(struct!.roleArn),
+        service: cdktn.stringToTerraform(struct!.service),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        region: {
+            value: cdktn.stringToHclTerraform(struct!.region),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        role_arn: {
+            value: cdktn.stringToHclTerraform(struct!.roleArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        service: {
+            value: cdktn.stringToHclTerraform(struct!.service),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        iam_credential_provider: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct!.iamCredentialProvider),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        iam_credential_provider: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct!.iamCredentialProvider),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct!.credentialProvider),
+        credential_provider_type: cdktn.stringToTerraform(struct!.credentialProviderType),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct!.credentialProvider),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty",
+        },
+        credential_provider_type: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRegistryRecordSkillMdSourceFromUrlPropertyToTerraform(struct?: CcRegistryRecord.SkillMdSourceFromUrlProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        credential_provider_configurations: cdktn.listMapper(ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform, false)(struct!.credentialProviderConfigurations),
         url: cdktn.stringToTerraform(struct!.url),
     }
 }
@@ -715,6 +860,12 @@ export function ccRegistryRecordSkillMdSourceFromUrlPropertyToHclTerraform(struc
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        credential_provider_configurations: {
+            value: cdktn.listMapperHcl(ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform, false)(struct!.credentialProviderConfigurations),
+            isBlock: true,
+            type: "list",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyList",
+        },
         url: {
             value: cdktn.stringToHclTerraform(struct!.url),
             isBlock: false,
@@ -802,6 +953,274 @@ export function ccRegistryRecordAgentSkillsMdDescriptorPropertyToHclTerraform(st
 }
 
 
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        region: cdktn.stringToTerraform(struct!.region),
+        role_arn: cdktn.stringToTerraform(struct!.roleArn),
+        service: cdktn.stringToTerraform(struct!.service),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        region: {
+            value: cdktn.stringToHclTerraform(struct!.region),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        role_arn: {
+            value: cdktn.stringToHclTerraform(struct!.roleArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        service: {
+            value: cdktn.stringToHclTerraform(struct!.service),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        iam_credential_provider: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct!.iamCredentialProvider),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        iam_credential_provider: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct!.iamCredentialProvider),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct!.credentialProvider),
+        credential_provider_type: cdktn.stringToTerraform(struct!.credentialProviderType),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct!.credentialProvider),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty",
+        },
+        credential_provider_type: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        credential_provider_configurations: cdktn.listMapper(ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform, false)(struct!.credentialProviderConfigurations),
+        url: cdktn.stringToTerraform(struct!.url),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        credential_provider_configurations: {
+            value: cdktn.listMapperHcl(ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform, false)(struct!.credentialProviderConfigurations),
+            isBlock: true,
+            type: "list",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyList",
+        },
+        url: {
+            value: cdktn.stringToHclTerraform(struct!.url),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        from_url: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyToTerraform(struct!.fromUrl),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        from_url: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyToHclTerraform(struct!.fromUrl),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordSkillPackagePropertyToTerraform(struct?: CcRegistryRecord.SkillPackageProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        source: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyToTerraform(struct!.source),
+    }
+}
+
+
+export function ccRegistryRecordSkillPackagePropertyToHclTerraform(struct?: CcRegistryRecord.SkillPackageProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        source: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyToHclTerraform(struct!.source),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyToTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        bucket_owner_account_id: cdktn.stringToTerraform(struct!.bucketOwnerAccountId),
+    }
+}
+
+
+export function ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        bucket_owner_account_id: {
+            value: cdktn.stringToHclTerraform(struct!.bucketOwnerAccountId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccRegistryRecordSourceConfigurationPropertyToTerraform(struct?: CcRegistryRecord.SourceConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        s3: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyToTerraform(struct!.s3),
+    }
+}
+
+
+export function ccRegistryRecordSourceConfigurationPropertyToHclTerraform(struct?: CcRegistryRecord.SourceConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        s3: {
+            value: ccRegistryRecordDescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyToHclTerraform(struct!.s3),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRegistryRecordAgentSkillsAdditionalDataPropertyToTerraform(struct?: CcRegistryRecord.AgentSkillsAdditionalDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -809,6 +1228,8 @@ export function ccRegistryRecordAgentSkillsAdditionalDataPropertyToTerraform(str
     }
     return {
         skill_md: ccRegistryRecordAgentSkillsMdDescriptorPropertyToTerraform(struct!.skillMd),
+        skill_package: ccRegistryRecordSkillPackagePropertyToTerraform(struct!.skillPackage),
+        source_configuration: ccRegistryRecordSourceConfigurationPropertyToTerraform(struct!.sourceConfiguration),
     }
 }
 
@@ -824,6 +1245,18 @@ export function ccRegistryRecordAgentSkillsAdditionalDataPropertyToHclTerraform(
             isBlock: true,
             type: "struct",
             storageClassType: "AgentSkillsMdDescriptorProperty",
+        },
+        skill_package: {
+            value: ccRegistryRecordSkillPackagePropertyToHclTerraform(struct!.skillPackage),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "SkillPackageProperty",
+        },
+        source_configuration: {
+            value: ccRegistryRecordSourceConfigurationPropertyToHclTerraform(struct!.sourceConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "SourceConfigurationProperty",
         },
     };
 
@@ -1153,7 +1586,7 @@ export function ccRegistryRecordMcpServerAdditionalDataPropertyToHclTerraform(st
 }
 
 
-export function ccRegistryRecordIamCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.IamCredentialProviderProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1166,7 +1599,7 @@ export function ccRegistryRecordIamCredentialProviderPropertyToTerraform(struct?
 }
 
 
-export function ccRegistryRecordIamCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.IamCredentialProviderProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -1248,29 +1681,29 @@ export function ccRegistryRecordOauthCredentialProviderPropertyToHclTerraform(st
 }
 
 
-export function ccRegistryRecordCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.CredentialProviderProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        iam_credential_provider: ccRegistryRecordIamCredentialProviderPropertyToTerraform(struct!.iamCredentialProvider),
+        iam_credential_provider: ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToTerraform(struct!.iamCredentialProvider),
         oauth_credential_provider: ccRegistryRecordOauthCredentialProviderPropertyToTerraform(struct!.oauthCredentialProvider),
     }
 }
 
 
-export function ccRegistryRecordCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.CredentialProviderProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         iam_credential_provider: {
-            value: ccRegistryRecordIamCredentialProviderPropertyToHclTerraform(struct!.iamCredentialProvider),
+            value: ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyToHclTerraform(struct!.iamCredentialProvider),
             isBlock: true,
             type: "struct",
-            storageClassType: "IamCredentialProviderProperty",
+            storageClassType: "DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty",
         },
         oauth_credential_provider: {
             value: ccRegistryRecordOauthCredentialProviderPropertyToHclTerraform(struct!.oauthCredentialProvider),
@@ -1285,29 +1718,29 @@ export function ccRegistryRecordCredentialProviderPropertyToHclTerraform(struct?
 }
 
 
-export function ccRegistryRecordCredentialProviderConfigurationsPropertyToTerraform(struct?: CcRegistryRecord.CredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        credential_provider: ccRegistryRecordCredentialProviderPropertyToTerraform(struct!.credentialProvider),
+        credential_provider: ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToTerraform(struct!.credentialProvider),
         credential_provider_type: cdktn.stringToTerraform(struct!.credentialProviderType),
     }
 }
 
 
-export function ccRegistryRecordCredentialProviderConfigurationsPropertyToHclTerraform(struct?: CcRegistryRecord.CredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
+export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform(struct?: CcRegistryRecord.DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
         credential_provider: {
-            value: ccRegistryRecordCredentialProviderPropertyToHclTerraform(struct!.credentialProvider),
+            value: ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyToHclTerraform(struct!.credentialProvider),
             isBlock: true,
             type: "struct",
-            storageClassType: "CredentialProviderProperty",
+            storageClassType: "DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty",
         },
         credential_provider_type: {
             value: cdktn.stringToHclTerraform(struct!.credentialProviderType),
@@ -1328,7 +1761,7 @@ export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlPropertyToTerra
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        credential_provider_configurations: cdktn.listMapper(ccRegistryRecordCredentialProviderConfigurationsPropertyToTerraform, false)(struct!.credentialProviderConfigurations),
+        credential_provider_configurations: cdktn.listMapper(ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyToTerraform, false)(struct!.credentialProviderConfigurations),
         url: cdktn.stringToTerraform(struct!.url),
     }
 }
@@ -1341,10 +1774,10 @@ export function ccRegistryRecordDescriptorsMcpServerSourceFromUrlPropertyToHclTe
     }
     const attrs = {
         credential_provider_configurations: {
-            value: cdktn.listMapperHcl(ccRegistryRecordCredentialProviderConfigurationsPropertyToHclTerraform, false)(struct!.credentialProviderConfigurations),
+            value: cdktn.listMapperHcl(ccRegistryRecordDescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyToHclTerraform, false)(struct!.credentialProviderConfigurations),
             isBlock: true,
             type: "list",
-            storageClassType: "CredentialProviderConfigurationsPropertyList",
+            storageClassType: "DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyList",
         },
         url: {
             value: cdktn.stringToHclTerraform(struct!.url),
@@ -1505,6 +1938,48 @@ export function ccRegistryRecordDescriptorsPropertyToHclTerraform(struct?: CcReg
 }
 
 
+export function ccRegistryRecordSynchronizedSourceS3PropertyToTerraform(struct?: CcRegistryRecord.SynchronizedSourceS3Property): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccRegistryRecordSynchronizedSourceS3PropertyToHclTerraform(struct?: CcRegistryRecord.SynchronizedSourceS3Property): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccRegistryRecordSynchronizedSourcePropertyToTerraform(struct?: CcRegistryRecord.SynchronizedSourceProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccRegistryRecordSynchronizedSourcePropertyToHclTerraform(struct?: CcRegistryRecord.SynchronizedSourceProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
 export function ccRegistryRecordTagPropertyToTerraform(struct?: CcRegistryRecord.TagProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1543,23 +2018,56 @@ export function ccRegistryRecordTagPropertyToHclTerraform(struct?: CcRegistryRec
 
 
 export namespace CcRegistryRecord {
+export interface ArtifactProperty {
+}
+export class ArtifactPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ArtifactProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ArtifactProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // sha_256 - computed: true, optional: false, required: false
+    public get sha256() {
+        return this.getStringAttribute('sha_256');
+    }
+}
 export interface RegistryRecordIamCredentialProviderProperty {
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
@@ -1669,23 +2177,23 @@ export interface RegistryRecordOAuthCredentialProviderProperty {
     /**
     * Additional custom parameters for the OAuth flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
     */
     readonly customParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
     */
     readonly grantType?: string;
     /**
     * The ARN of the OAuth credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
     */
     readonly providerArn?: string;
     /**
     * OAuth scopes to request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
     */
     readonly scopes?: string[];
 }
@@ -1817,13 +2325,13 @@ export interface RegistryRecordCredentialProviderUnionProperty {
     /**
     * IAM credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
     readonly iamCredentialProvider?: RegistryRecordIamCredentialProviderProperty;
     /**
     * OAuth credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
     */
     readonly oauthCredentialProvider?: RegistryRecordOAuthCredentialProviderProperty;
 }
@@ -1911,11 +2419,11 @@ export interface RegistryRecordCredentialProviderConfigurationProperty {
     /**
     * The credential provider details. Specify exactly one member.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
     readonly credentialProvider?: RegistryRecordCredentialProviderUnionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
@@ -2025,13 +2533,13 @@ export interface DescriptorSourceFromUrlProperty {
     /**
     * The credential providers used to authenticate when fetching descriptor content from the source URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
     readonly credentialProviderConfigurations?: RegistryRecordCredentialProviderConfigurationProperty[] | cdktn.IResolvable;
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -2119,7 +2627,7 @@ export interface DescriptorSourceProperty {
     /**
     * URL-based descriptor source configuration, with credential provider configurations for authenticated URL retrieval.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorSourceFromUrlProperty;
 }
@@ -2185,19 +2693,19 @@ export interface A2aAgentCardDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
     * The source configuration that defines where descriptor content is retrieved from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorSourceProperty;
 }
@@ -2303,11 +2811,321 @@ export class A2aAgentCardDescriptorPropertyOutputReference extends cdktn.Complex
         return this._source.internalValue;
     }
 }
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty {
+    /**
+    * The SigV4 signing region.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    */
+    readonly region?: string;
+    /**
+    * The ARN of the IAM role.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    */
+    readonly roleArn?: string;
+    /**
+    * The SigV4 signing service name.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    */
+    readonly service?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._region !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.region = this._region;
+        }
+        if (this._roleArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.roleArn = this._roleArn;
+        }
+        if (this._service !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.service = this._service;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._region = undefined;
+            this._roleArn = undefined;
+            this._service = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._region = value.region;
+            this._roleArn = value.roleArn;
+            this._service = value.service;
+        }
+    }
+
+    // region - computed: true, optional: true, required: false
+    private _region?: string; 
+    public get region() {
+        return this.getStringAttribute('region');
+    }
+    public set region(value: string) {
+        this._region = value;
+    }
+    public resetRegion() {
+        this._region = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get regionInput() {
+        return this._region;
+    }
+
+    // role_arn - computed: true, optional: true, required: false
+    private _roleArn?: string; 
+    public get roleArn() {
+        return this.getStringAttribute('role_arn');
+    }
+    public set roleArn(value: string) {
+        this._roleArn = value;
+    }
+    public resetRoleArn() {
+        this._roleArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get roleArnInput() {
+        return this._roleArn;
+    }
+
+    // service - computed: true, optional: true, required: false
+    private _service?: string; 
+    public get service() {
+        return this.getStringAttribute('service');
+    }
+    public set service(value: string) {
+        this._service = value;
+    }
+    public resetService() {
+        this._service = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get serviceInput() {
+        return this._service;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty {
+    /**
+    * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    */
+    readonly iamCredentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._iamCredentialProvider?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.iamCredentialProvider = this._iamCredentialProvider?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._iamCredentialProvider.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._iamCredentialProvider.internalValue = value.iamCredentialProvider;
+        }
+    }
+
+    // iam_credential_provider - computed: true, optional: true, required: false
+    private _iamCredentialProvider = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference(this, "iam_credential_provider");
+    public get iamCredentialProvider() {
+        return this._iamCredentialProvider;
+    }
+    public putIamCredentialProvider(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty) {
+        this._iamCredentialProvider.internalValue = value;
+    }
+    public resetIamCredentialProvider() {
+        this._iamCredentialProvider.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get iamCredentialProviderInput() {
+        return this._iamCredentialProvider.internalValue;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty {
+    /**
+    * The credential provider details.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    */
+    readonly credentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
+    /**
+    * The type of the credential provider.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    */
+    readonly credentialProviderType?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProvider?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProvider = this._credentialProvider?.internalValue;
+        }
+        if (this._credentialProviderType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderType = this._credentialProviderType;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProvider.internalValue = undefined;
+            this._credentialProviderType = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProvider.internalValue = value.credentialProvider;
+            this._credentialProviderType = value.credentialProviderType;
+        }
+    }
+
+    // credential_provider - computed: true, optional: true, required: false
+    private _credentialProvider = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference(this, "credential_provider");
+    public get credentialProvider() {
+        return this._credentialProvider;
+    }
+    public putCredentialProvider(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty) {
+        this._credentialProvider.internalValue = value;
+    }
+    public resetCredentialProvider() {
+        this._credentialProvider.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderInput() {
+        return this._credentialProvider.internalValue;
+    }
+
+    // credential_provider_type - computed: true, optional: true, required: false
+    private _credentialProviderType?: string; 
+    public get credentialProviderType() {
+        return this.getStringAttribute('credential_provider_type');
+    }
+    public set credentialProviderType(value: string) {
+        this._credentialProviderType = value;
+    }
+    public resetCredentialProviderType() {
+        this._credentialProviderType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderTypeInput() {
+        return this._credentialProviderType;
+    }
+}
+
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference {
+        return new DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface SkillMdSourceFromUrlProperty {
     /**
-    * URL source for the SkillMd document.
+    * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    */
+    readonly credentialProviderConfigurations?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
+    /**
+    * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -2329,6 +3147,10 @@ export class SkillMdSourceFromUrlPropertyOutputReference extends cdktn.ComplexOb
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._credentialProviderConfigurations?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderConfigurations = this._credentialProviderConfigurations?.internalValue;
+        }
         if (this._url !== undefined) {
             hasAnyValues = true;
             internalValueResult.url = this._url;
@@ -2340,6 +3162,7 @@ export class SkillMdSourceFromUrlPropertyOutputReference extends cdktn.ComplexOb
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._credentialProviderConfigurations.internalValue = undefined;
             this._url = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -2349,8 +3172,25 @@ export class SkillMdSourceFromUrlPropertyOutputReference extends cdktn.ComplexOb
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._credentialProviderConfigurations.internalValue = value.credentialProviderConfigurations;
             this._url = value.url;
         }
+    }
+
+    // credential_provider_configurations - computed: true, optional: true, required: false
+    private _credentialProviderConfigurations = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsPropertyList(this, "credential_provider_configurations", false);
+    public get credentialProviderConfigurations() {
+        return this._credentialProviderConfigurations;
+    }
+    public putCredentialProviderConfigurations(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillMdSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable) {
+        this._credentialProviderConfigurations.internalValue = value;
+    }
+    public resetCredentialProviderConfigurations() {
+        this._credentialProviderConfigurations.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderConfigurationsInput() {
+        return this._credentialProviderConfigurations.internalValue;
     }
 
     // url - computed: true, optional: true, required: false
@@ -2371,9 +3211,9 @@ export class SkillMdSourceFromUrlPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface SkillMdSourceProperty {
     /**
-    * URL-based source for SkillMd content (sync is skipped; content is provided inline via Data).
+    * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: SkillMdSourceFromUrlProperty;
 }
@@ -2439,19 +3279,19 @@ export interface AgentSkillsMdDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
-    * Source configuration for a SkillMd document. Unlike MCP/A2A sources, SkillMd does not support credential providers.
+    * The source that the registry synchronizes agent skills content from: a SKILL.md document in SkillMd.Source, or a skill package in SkillPackage.Source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: SkillMdSourceProperty;
 }
@@ -2557,13 +3397,687 @@ export class AgentSkillsMdDescriptorPropertyOutputReference extends cdktn.Comple
         return this._source.internalValue;
     }
 }
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty {
+    /**
+    * The SigV4 signing region.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    */
+    readonly region?: string;
+    /**
+    * The ARN of the IAM role.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    */
+    readonly roleArn?: string;
+    /**
+    * The SigV4 signing service name.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    */
+    readonly service?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._region !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.region = this._region;
+        }
+        if (this._roleArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.roleArn = this._roleArn;
+        }
+        if (this._service !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.service = this._service;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._region = undefined;
+            this._roleArn = undefined;
+            this._service = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._region = value.region;
+            this._roleArn = value.roleArn;
+            this._service = value.service;
+        }
+    }
+
+    // region - computed: true, optional: true, required: false
+    private _region?: string; 
+    public get region() {
+        return this.getStringAttribute('region');
+    }
+    public set region(value: string) {
+        this._region = value;
+    }
+    public resetRegion() {
+        this._region = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get regionInput() {
+        return this._region;
+    }
+
+    // role_arn - computed: true, optional: true, required: false
+    private _roleArn?: string; 
+    public get roleArn() {
+        return this.getStringAttribute('role_arn');
+    }
+    public set roleArn(value: string) {
+        this._roleArn = value;
+    }
+    public resetRoleArn() {
+        this._roleArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get roleArnInput() {
+        return this._roleArn;
+    }
+
+    // service - computed: true, optional: true, required: false
+    private _service?: string; 
+    public get service() {
+        return this.getStringAttribute('service');
+    }
+    public set service(value: string) {
+        this._service = value;
+    }
+    public resetService() {
+        this._service = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get serviceInput() {
+        return this._service;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty {
+    /**
+    * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    */
+    readonly iamCredentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._iamCredentialProvider?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.iamCredentialProvider = this._iamCredentialProvider?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._iamCredentialProvider.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._iamCredentialProvider.internalValue = value.iamCredentialProvider;
+        }
+    }
+
+    // iam_credential_provider - computed: true, optional: true, required: false
+    private _iamCredentialProvider = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference(this, "iam_credential_provider");
+    public get iamCredentialProvider() {
+        return this._iamCredentialProvider;
+    }
+    public putIamCredentialProvider(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty) {
+        this._iamCredentialProvider.internalValue = value;
+    }
+    public resetIamCredentialProvider() {
+        this._iamCredentialProvider.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get iamCredentialProviderInput() {
+        return this._iamCredentialProvider.internalValue;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty {
+    /**
+    * The credential provider details.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    */
+    readonly credentialProvider?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
+    /**
+    * The type of the credential provider.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    */
+    readonly credentialProviderType?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProvider?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProvider = this._credentialProvider?.internalValue;
+        }
+        if (this._credentialProviderType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderType = this._credentialProviderType;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProvider.internalValue = undefined;
+            this._credentialProviderType = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProvider.internalValue = value.credentialProvider;
+            this._credentialProviderType = value.credentialProviderType;
+        }
+    }
+
+    // credential_provider - computed: true, optional: true, required: false
+    private _credentialProvider = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference(this, "credential_provider");
+    public get credentialProvider() {
+        return this._credentialProvider;
+    }
+    public putCredentialProvider(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty) {
+        this._credentialProvider.internalValue = value;
+    }
+    public resetCredentialProvider() {
+        this._credentialProvider.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderInput() {
+        return this._credentialProvider.internalValue;
+    }
+
+    // credential_provider_type - computed: true, optional: true, required: false
+    private _credentialProviderType?: string; 
+    public get credentialProviderType() {
+        return this.getStringAttribute('credential_provider_type');
+    }
+    public set credentialProviderType(value: string) {
+        this._credentialProviderType = value;
+    }
+    public resetCredentialProviderType() {
+        this._credentialProviderType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderTypeInput() {
+        return this._credentialProviderType;
+    }
+}
+
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference {
+        return new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty {
+    /**
+    * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    */
+    readonly credentialProviderConfigurations?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
+    /**
+    * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    */
+    readonly url?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._credentialProviderConfigurations?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderConfigurations = this._credentialProviderConfigurations?.internalValue;
+        }
+        if (this._url !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.url = this._url;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._credentialProviderConfigurations.internalValue = undefined;
+            this._url = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._credentialProviderConfigurations.internalValue = value.credentialProviderConfigurations;
+            this._url = value.url;
+        }
+    }
+
+    // credential_provider_configurations - computed: true, optional: true, required: false
+    private _credentialProviderConfigurations = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsPropertyList(this, "credential_provider_configurations", false);
+    public get credentialProviderConfigurations() {
+        return this._credentialProviderConfigurations;
+    }
+    public putCredentialProviderConfigurations(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable) {
+        this._credentialProviderConfigurations.internalValue = value;
+    }
+    public resetCredentialProviderConfigurations() {
+        this._credentialProviderConfigurations.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderConfigurationsInput() {
+        return this._credentialProviderConfigurations.internalValue;
+    }
+
+    // url - computed: true, optional: true, required: false
+    private _url?: string; 
+    public get url() {
+        return this.getStringAttribute('url');
+    }
+    public set url(value: string) {
+        this._url = value;
+    }
+    public resetUrl() {
+        this._url = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get urlInput() {
+        return this._url;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty {
+    /**
+    * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    */
+    readonly fromUrl?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._fromUrl?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.fromUrl = this._fromUrl?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._fromUrl.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._fromUrl.internalValue = value.fromUrl;
+        }
+    }
+
+    // from_url - computed: true, optional: true, required: false
+    private _fromUrl = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlPropertyOutputReference(this, "from_url");
+    public get fromUrl() {
+        return this._fromUrl;
+    }
+    public putFromUrl(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceFromUrlProperty) {
+        this._fromUrl.internalValue = value;
+    }
+    public resetFromUrl() {
+        this._fromUrl.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get fromUrlInput() {
+        return this._fromUrl.internalValue;
+    }
+}
+export interface SkillPackageProperty {
+    /**
+    * The source of the skill package, as an s3:// URL of a ZIP object.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    */
+    readonly source?: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty;
+}
+export class SkillPackagePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SkillPackageProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._source?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.source = this._source?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SkillPackageProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._source.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._source.internalValue = value.source;
+        }
+    }
+
+    // source - computed: true, optional: true, required: false
+    private _source = new DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourcePropertyOutputReference(this, "source");
+    public get source() {
+        return this._source;
+    }
+    public putSource(value: DescriptorsAgentSkillsDefinitionAdditionalDataSkillPackageSourceProperty) {
+        this._source.internalValue = value;
+    }
+    public resetSource() {
+        this._source.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sourceInput() {
+        return this._source.internalValue;
+    }
+}
+export interface DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property {
+    /**
+    * The ID of the AWS account that owns the source bucket. The registry checks that the bucket belongs to this account each time it reads the source. If you omit it for a source that uses an IAM role, the registry expects the bucket in the role's account. A source without a credential provider, which the registry reads as a public object, requires it.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#bucket_owner_account_id CcRegistryRecord#bucket_owner_account_id}
+    */
+    readonly bucketOwnerAccountId?: string;
+}
+export class DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._bucketOwnerAccountId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.bucketOwnerAccountId = this._bucketOwnerAccountId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = value.bucketOwnerAccountId;
+        }
+    }
+
+    // bucket_owner_account_id - computed: true, optional: true, required: false
+    private _bucketOwnerAccountId?: string; 
+    public get bucketOwnerAccountId() {
+        return this.getStringAttribute('bucket_owner_account_id');
+    }
+    public set bucketOwnerAccountId(value: string) {
+        this._bucketOwnerAccountId = value;
+    }
+    public resetBucketOwnerAccountId() {
+        this._bucketOwnerAccountId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get bucketOwnerAccountIdInput() {
+        return this._bucketOwnerAccountId;
+    }
+}
+export interface SourceConfigurationProperty {
+    /**
+    * The settings of an Amazon S3 source.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#s3 CcRegistryRecord#s3}
+    */
+    readonly s3?: DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property;
+}
+export class SourceConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SourceConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._s3?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.s3 = this._s3?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SourceConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = value.s3;
+        }
+    }
+
+    // s3 - computed: true, optional: true, required: false
+    private _s3 = new DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3PropertyOutputReference(this, "s3");
+    public get s3() {
+        return this._s3;
+    }
+    public putS3(value: DescriptorsAgentSkillsDefinitionAdditionalDataSourceConfigurationS3Property) {
+        this._s3.internalValue = value;
+    }
+    public resetS3() {
+        this._s3.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get s3Input() {
+        return this._s3.internalValue;
+    }
+}
 export interface AgentSkillsAdditionalDataProperty {
     /**
     * Markdown-format descriptor containing an agent skills document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#skill_md CcRegistryRecord#skill_md}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#skill_md CcRegistryRecord#skill_md}
     */
     readonly skillMd?: AgentSkillsMdDescriptorProperty;
+    /**
+    * The source that the registry synchronizes the full skill package from. You can't set it together with SkillMd.Source or SkillMd Data.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#skill_package CcRegistryRecord#skill_package}
+    */
+    readonly skillPackage?: SkillPackageProperty;
+    /**
+    * The provider-specific settings of the record's skill source.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source_configuration CcRegistryRecord#source_configuration}
+    */
+    readonly sourceConfiguration?: SourceConfigurationProperty;
 }
 export class AgentSkillsAdditionalDataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2587,6 +4101,14 @@ export class AgentSkillsAdditionalDataPropertyOutputReference extends cdktn.Comp
             hasAnyValues = true;
             internalValueResult.skillMd = this._skillMd?.internalValue;
         }
+        if (this._skillPackage?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.skillPackage = this._skillPackage?.internalValue;
+        }
+        if (this._sourceConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.sourceConfiguration = this._sourceConfiguration?.internalValue;
+        }
         return hasAnyValues ? internalValueResult : undefined;
     }
 
@@ -2595,6 +4117,8 @@ export class AgentSkillsAdditionalDataPropertyOutputReference extends cdktn.Comp
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._skillMd.internalValue = undefined;
+            this._skillPackage.internalValue = undefined;
+            this._sourceConfiguration.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -2604,6 +4128,8 @@ export class AgentSkillsAdditionalDataPropertyOutputReference extends cdktn.Comp
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._skillMd.internalValue = value.skillMd;
+            this._skillPackage.internalValue = value.skillPackage;
+            this._sourceConfiguration.internalValue = value.sourceConfiguration;
         }
     }
 
@@ -2622,24 +4148,56 @@ export class AgentSkillsAdditionalDataPropertyOutputReference extends cdktn.Comp
     public get skillMdInput() {
         return this._skillMd.internalValue;
     }
+
+    // skill_package - computed: true, optional: true, required: false
+    private _skillPackage = new SkillPackagePropertyOutputReference(this, "skill_package");
+    public get skillPackage() {
+        return this._skillPackage;
+    }
+    public putSkillPackage(value: SkillPackageProperty) {
+        this._skillPackage.internalValue = value;
+    }
+    public resetSkillPackage() {
+        this._skillPackage.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get skillPackageInput() {
+        return this._skillPackage.internalValue;
+    }
+
+    // source_configuration - computed: true, optional: true, required: false
+    private _sourceConfiguration = new SourceConfigurationPropertyOutputReference(this, "source_configuration");
+    public get sourceConfiguration() {
+        return this._sourceConfiguration;
+    }
+    public putSourceConfiguration(value: SourceConfigurationProperty) {
+        this._sourceConfiguration.internalValue = value;
+    }
+    public resetSourceConfiguration() {
+        this._sourceConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sourceConfigurationInput() {
+        return this._sourceConfiguration.internalValue;
+    }
 }
 export interface AgentSkillsDefinitionDescriptorProperty {
     /**
     * Additional data associated with an agent skills definition descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
     */
     readonly additionalData?: AgentSkillsAdditionalDataProperty;
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
 }
@@ -2749,7 +4307,7 @@ export interface SourceOnlyDescriptorSourceFromUrlProperty {
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -2815,7 +4373,7 @@ export interface SourceOnlyDescriptorSourceProperty {
     /**
     * URL-based source configuration for a source-only descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: SourceOnlyDescriptorSourceFromUrlProperty;
 }
@@ -2881,7 +4439,7 @@ export interface AgUiDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: SourceOnlyDescriptorSourceProperty;
 }
@@ -2947,7 +4505,7 @@ export interface CustomDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
 }
@@ -3013,7 +4571,7 @@ export interface DescriptorsHttpSourceFromUrlProperty {
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -3079,7 +4637,7 @@ export interface DescriptorsHttpSourceProperty {
     /**
     * URL-based source configuration for a source-only descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorsHttpSourceFromUrlProperty;
 }
@@ -3145,7 +4703,7 @@ export interface HttpDescriptorProperty {
     /**
     * Source configuration for a source-only descriptor. Unlike mcpServer/a2aAgentCard sources, source-only descriptors do not support credential providers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorsHttpSourceProperty;
 }
@@ -3211,13 +4769,13 @@ export interface McpToolsDescriptorProperty {
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the tools descriptor schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
 }
@@ -3305,7 +4863,7 @@ export interface McpServerAdditionalDataProperty {
     /**
     * The MCP tools descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#tools CcRegistryRecord#tools}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#tools CcRegistryRecord#tools}
     */
     readonly tools?: McpToolsDescriptorProperty;
 }
@@ -3367,27 +4925,27 @@ export class McpServerAdditionalDataPropertyOutputReference extends cdktn.Comple
         return this._tools.internalValue;
     }
 }
-export interface IamCredentialProviderProperty {
+export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty {
     /**
     * The SigV4 signing region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#region CcRegistryRecord#region}
     */
     readonly region?: string;
     /**
     * The ARN of the IAM role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#role_arn CcRegistryRecord#role_arn}
     */
     readonly roleArn?: string;
     /**
     * The SigV4 signing service name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#service CcRegistryRecord#service}
     */
     readonly service?: string;
 }
-export class IamCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+export class DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3399,7 +4957,7 @@ export class IamCredentialProviderPropertyOutputReference extends cdktn.ComplexO
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): IamCredentialProviderProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3420,7 +4978,7 @@ export class IamCredentialProviderPropertyOutputReference extends cdktn.ComplexO
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: IamCredentialProviderProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3493,23 +5051,23 @@ export interface OauthCredentialProviderProperty {
     /**
     * Additional custom parameters for the OAuth flow.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#custom_parameters CcRegistryRecord#custom_parameters}
     */
     readonly customParameters?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#grant_type CcRegistryRecord#grant_type}
     */
     readonly grantType?: string;
     /**
     * The ARN of the OAuth credential provider.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#provider_arn CcRegistryRecord#provider_arn}
     */
     readonly providerArn?: string;
     /**
     * OAuth scopes to request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#scopes CcRegistryRecord#scopes}
     */
     readonly scopes?: string[];
 }
@@ -3637,21 +5195,21 @@ export class OauthCredentialProviderPropertyOutputReference extends cdktn.Comple
         return this._scopes;
     }
 }
-export interface CredentialProviderProperty {
+export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty {
     /**
     * IAM credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#iam_credential_provider CcRegistryRecord#iam_credential_provider}
     */
-    readonly iamCredentialProvider?: IamCredentialProviderProperty;
+    readonly iamCredentialProvider?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty;
     /**
     * OAuth credential provider configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#oauth_credential_provider CcRegistryRecord#oauth_credential_provider}
     */
     readonly oauthCredentialProvider?: OauthCredentialProviderProperty;
 }
-export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
+export class DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3663,7 +5221,7 @@ export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): CredentialProviderProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3680,7 +5238,7 @@ export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CredentialProviderProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3700,11 +5258,11 @@ export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObje
     }
 
     // iam_credential_provider - computed: true, optional: true, required: false
-    private _iamCredentialProvider = new IamCredentialProviderPropertyOutputReference(this, "iam_credential_provider");
+    private _iamCredentialProvider = new DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderPropertyOutputReference(this, "iam_credential_provider");
     public get iamCredentialProvider() {
         return this._iamCredentialProvider;
     }
-    public putIamCredentialProvider(value: IamCredentialProviderProperty) {
+    public putIamCredentialProvider(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderIamCredentialProviderProperty) {
         this._iamCredentialProvider.internalValue = value;
     }
     public resetIamCredentialProvider() {
@@ -3731,19 +5289,19 @@ export class CredentialProviderPropertyOutputReference extends cdktn.ComplexObje
         return this._oauthCredentialProvider.internalValue;
     }
 }
-export interface CredentialProviderConfigurationsProperty {
+export interface DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty {
     /**
     * The credential provider details. Specify exactly one member.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider CcRegistryRecord#credential_provider}
     */
-    readonly credentialProvider?: CredentialProviderProperty;
+    readonly credentialProvider?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_type CcRegistryRecord#credential_provider_type}
     */
     readonly credentialProviderType?: string;
 }
-export class CredentialProviderConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+export class DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -3757,7 +5315,7 @@ export class CredentialProviderConfigurationsPropertyOutputReference extends cdk
         super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
     }
 
-    public get internalValue(): CredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -3774,7 +5332,7 @@ export class CredentialProviderConfigurationsPropertyOutputReference extends cdk
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: CredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -3794,11 +5352,11 @@ export class CredentialProviderConfigurationsPropertyOutputReference extends cdk
     }
 
     // credential_provider - computed: true, optional: true, required: false
-    private _credentialProvider = new CredentialProviderPropertyOutputReference(this, "credential_provider");
+    private _credentialProvider = new DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderPropertyOutputReference(this, "credential_provider");
     public get credentialProvider() {
         return this._credentialProvider;
     }
-    public putCredentialProvider(value: CredentialProviderProperty) {
+    public putCredentialProvider(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsCredentialProviderProperty) {
         this._credentialProvider.internalValue = value;
     }
     public resetCredentialProvider() {
@@ -3826,8 +5384,8 @@ export class CredentialProviderConfigurationsPropertyOutputReference extends cdk
     }
 }
 
-export class CredentialProviderConfigurationsPropertyList extends cdktn.ComplexList {
-    public internalValue? : CredentialProviderConfigurationsProperty[] | cdktn.IResolvable
+export class DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable
 
     /**
     * @param terraformResource The parent resource
@@ -3841,21 +5399,21 @@ export class CredentialProviderConfigurationsPropertyList extends cdktn.ComplexL
     /**
     * @param index the index of the item to return
     */
-    public get(index: number): CredentialProviderConfigurationsPropertyOutputReference {
-        return new CredentialProviderConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    public get(index: number): DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference {
+        return new DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
 export interface DescriptorsMcpServerSourceFromUrlProperty {
     /**
     * The credential providers used to authenticate when fetching descriptor content from the source URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#credential_provider_configurations CcRegistryRecord#credential_provider_configurations}
     */
-    readonly credentialProviderConfigurations?: CredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
+    readonly credentialProviderConfigurations?: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable;
     /**
     * URL source for descriptor content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#url CcRegistryRecord#url}
     */
     readonly url?: string;
 }
@@ -3908,11 +5466,11 @@ export class DescriptorsMcpServerSourceFromUrlPropertyOutputReference extends cd
     }
 
     // credential_provider_configurations - computed: true, optional: true, required: false
-    private _credentialProviderConfigurations = new CredentialProviderConfigurationsPropertyList(this, "credential_provider_configurations", false);
+    private _credentialProviderConfigurations = new DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsPropertyList(this, "credential_provider_configurations", false);
     public get credentialProviderConfigurations() {
         return this._credentialProviderConfigurations;
     }
-    public putCredentialProviderConfigurations(value: CredentialProviderConfigurationsProperty[] | cdktn.IResolvable) {
+    public putCredentialProviderConfigurations(value: DescriptorsMcpServerSourceFromUrlCredentialProviderConfigurationsProperty[] | cdktn.IResolvable) {
         this._credentialProviderConfigurations.internalValue = value;
     }
     public resetCredentialProviderConfigurations() {
@@ -3943,7 +5501,7 @@ export interface DescriptorsMcpServerSourceProperty {
     /**
     * URL-based descriptor source configuration, with credential provider configurations for authenticated URL retrieval.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#from_url CcRegistryRecord#from_url}
     */
     readonly fromUrl?: DescriptorsMcpServerSourceFromUrlProperty;
 }
@@ -4009,25 +5567,25 @@ export interface McpServerDescriptorProperty {
     /**
     * Additional data associated with an MCP server descriptor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#additional_data CcRegistryRecord#additional_data}
     */
     readonly additionalData?: McpServerAdditionalDataProperty;
     /**
     * Descriptor payload data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data CcRegistryRecord#data}
     */
     readonly data?: string;
     /**
     * Version of the descriptor type schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#data_schema_version CcRegistryRecord#data_schema_version}
     */
     readonly dataSchemaVersion?: string;
     /**
     * The source configuration that defines where descriptor content is retrieved from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#source CcRegistryRecord#source}
     */
     readonly source?: DescriptorsMcpServerSourceProperty;
 }
@@ -4159,37 +5717,37 @@ export interface DescriptorsProperty {
     /**
     * The A2A agent card descriptor, populated when the record type is AGENT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#a2_a_agent_card CcRegistryRecord#a2_a_agent_card}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#a2_a_agent_card CcRegistryRecord#a2_a_agent_card}
     */
     readonly a2AAgentCard?: A2aAgentCardDescriptorProperty;
     /**
     * The agent skills definition descriptor, populated when the record type is SKILL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#agent_skills_definition CcRegistryRecord#agent_skills_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#agent_skills_definition CcRegistryRecord#agent_skills_definition}
     */
     readonly agentSkillsDefinition?: AgentSkillsDefinitionDescriptorProperty;
     /**
     * The AG-UI (Agent-User Interaction) descriptor, populated for records detected from an AG-UI protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#agui CcRegistryRecord#agui}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#agui CcRegistryRecord#agui}
     */
     readonly agui?: AgUiDescriptorProperty;
     /**
     * The custom descriptor, populated when the record type is CUSTOM.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#custom CcRegistryRecord#custom}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#custom CcRegistryRecord#custom}
     */
     readonly custom?: CustomDescriptorProperty;
     /**
     * The HTTP descriptor, populated for records detected from an HTTP protocol source. This descriptor is source-only: its content is synchronized from the configured source URL rather than supplied inline.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#http CcRegistryRecord#http}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#http CcRegistryRecord#http}
     */
     readonly http?: HttpDescriptorProperty;
     /**
     * The MCP server descriptor, populated when the record type is MCP.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#mcp_server CcRegistryRecord#mcp_server}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#mcp_server CcRegistryRecord#mcp_server}
     */
     readonly mcpServer?: McpServerDescriptorProperty;
 }
@@ -4361,17 +5919,94 @@ export class DescriptorsPropertyOutputReference extends cdktn.ComplexObject {
         return this._mcpServer.internalValue;
     }
 }
+export interface SynchronizedSourceS3Property {
+}
+export class SynchronizedSourceS3PropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SynchronizedSourceS3Property | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SynchronizedSourceS3Property | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // e_tag - computed: true, optional: false, required: false
+    public get eTag() {
+        return this.getStringAttribute('e_tag');
+    }
+
+    // synchronized_at - computed: true, optional: false, required: false
+    public get synchronizedAt() {
+        return this.getStringAttribute('synchronized_at');
+    }
+
+    // version_id - computed: true, optional: false, required: false
+    public get versionId() {
+        return this.getStringAttribute('version_id');
+    }
+}
+export interface SynchronizedSourceProperty {
+}
+export class SynchronizedSourcePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SynchronizedSourceProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SynchronizedSourceProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // s3 - computed: true, optional: false, required: false
+    private _s3 = new SynchronizedSourceS3PropertyOutputReference(this, "s3");
+    public get s3() {
+        return this._s3;
+    }
+}
 export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#key CcRegistryRecord#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#key CcRegistryRecord#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/agentregistry_registry_record#value CcRegistryRecord#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/agentregistry_registry_record#value CcRegistryRecord#value}
     */
     readonly value?: string;
 }

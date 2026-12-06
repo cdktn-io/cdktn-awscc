@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,85 @@ export interface CcEndpointConfigProps extends cdktn.TerraformMetaArguments {
     /**
     * Specifies configuration for how an endpoint performs asynchronous inference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#async_inference_config CcEndpointConfig#async_inference_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#async_inference_config CcEndpointConfig#async_inference_config}
     */
     readonly asyncInferenceConfig?: CcEndpointConfig.AsyncInferenceConfigProperty;
     /**
+    * Limits the requests per second that the endpoint accepts from other AWS Regions. The limit is MaxCrossRegionPercentPerEndpoint percent of MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances, shared by all production variants and inference components of the endpoint. Requests from the endpoint's own Region are not counted. Not supported with serverless variants or AsyncInferenceConfig. If you don't specify it, requests from other Regions are not limited.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#cross_region_traffic_config CcEndpointConfig#cross_region_traffic_config}
+    */
+    readonly crossRegionTrafficConfig?: CcEndpointConfig.CrossRegionTrafficConfigProperty;
+    /**
     * Specifies how to capture endpoint data for model monitor. The data capture configuration applies to all production variants hosted at the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#data_capture_config CcEndpointConfig#data_capture_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#data_capture_config CcEndpointConfig#data_capture_config}
     */
     readonly dataCaptureConfig?: CcEndpointConfig.DataCaptureConfigProperty;
     /**
     * Sets whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_network_isolation CcEndpointConfig#enable_network_isolation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_network_isolation CcEndpointConfig#enable_network_isolation}
     */
     readonly enableNetworkIsolation?: boolean | cdktn.IResolvable;
     /**
     * The name of the endpoint configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#endpoint_config_name CcEndpointConfig#endpoint_config_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#endpoint_config_name CcEndpointConfig#endpoint_config_name}
     */
     readonly endpointConfigName?: string;
     /**
     * The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform actions on your behalf.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#execution_role_arn CcEndpointConfig#execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#execution_role_arn CcEndpointConfig#execution_role_arn}
     */
     readonly executionRoleArn?: string;
     /**
     * A parameter to activate explainers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#explainer_config CcEndpointConfig#explainer_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#explainer_config CcEndpointConfig#explainer_config}
     */
     readonly explainerConfig?: CcEndpointConfig.ExplainerConfigProperty;
     /**
     * The Amazon Resource Name (ARN) of an AWS Key Management Service key that Amazon SageMaker uses to encrypt data on the storage volume attached to the ML compute instance that hosts the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * Specifies the metrics that the endpoint publishes to Amazon CloudWatch, the frequency of publication, and whether to enable enhanced or detailed observability metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#metrics_config CcEndpointConfig#metrics_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#metrics_config CcEndpointConfig#metrics_config}
     */
     readonly metricsConfig?: CcEndpointConfig.MetricsConfigProperty;
     /**
     * A list of ProductionVariant objects, one for each model that you want to host at this endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#production_variants CcEndpointConfig#production_variants}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#production_variants CcEndpointConfig#production_variants}
     */
     readonly productionVariants: CcEndpointConfig.ProductionVariantProperty[] | cdktn.IResolvable;
     /**
     * Array of ProductionVariant objects. There is one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on ProductionVariants. If you use this field, you can only specify one variant for ProductionVariants and one variant for ShadowProductionVariants.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#shadow_production_variants CcEndpointConfig#shadow_production_variants}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#shadow_production_variants CcEndpointConfig#shadow_production_variants}
     */
     readonly shadowProductionVariants?: CcEndpointConfig.ShadowProductionVariantsProperty[] | cdktn.IResolvable;
     /**
     * A list of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#tags CcEndpointConfig#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#tags CcEndpointConfig#tags}
     */
     readonly tags?: CcEndpointConfig.TagProperty[] | cdktn.IResolvable;
     /**
     * Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs, hosted models, and compute resources have access to. You can control access to and from your resources by configuring a VPC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#vpc_config CcEndpointConfig#vpc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#vpc_config CcEndpointConfig#vpc_config}
     */
     readonly vpcConfig?: CcEndpointConfig.VpcConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config awscc_sagemaker_endpoint_config}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config awscc_sagemaker_endpoint_config}
 */
 export class CcEndpointConfig extends cdktn.TerraformResource {
 
@@ -98,7 +104,7 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEndpointConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEndpointConfig to import
-    * @param importFromId The id of the existing CcEndpointConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEndpointConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEndpointConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -142,7 +148,7 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config awscc_sagemaker_endpoint_config} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config awscc_sagemaker_endpoint_config} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -153,7 +159,7 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_endpoint_config',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -169,6 +175,7 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
     /** @internal */
     public _hydrate(config: CcEndpointConfigProps) {
         if (config.asyncInferenceConfig !== undefined) { this._asyncInferenceConfig.internalValue = config.asyncInferenceConfig; }
+        if (config.crossRegionTrafficConfig !== undefined) { this._crossRegionTrafficConfig.internalValue = config.crossRegionTrafficConfig; }
         if (config.dataCaptureConfig !== undefined) { this._dataCaptureConfig.internalValue = config.dataCaptureConfig; }
         if (config.enableNetworkIsolation !== undefined) { this._enableNetworkIsolation = config.enableNetworkIsolation; }
         if (config.endpointConfigName !== undefined) { this._endpointConfigName = config.endpointConfigName; }
@@ -203,6 +210,22 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get asyncInferenceConfigInput() {
         return this._asyncInferenceConfig.internalValue;
+    }
+
+    // cross_region_traffic_config - computed: true, optional: true, required: false
+    private _crossRegionTrafficConfig = new CcEndpointConfig.CrossRegionTrafficConfigPropertyOutputReference(this, "cross_region_traffic_config");
+    public get crossRegionTrafficConfig() {
+        return this._crossRegionTrafficConfig;
+    }
+    public putCrossRegionTrafficConfig(value: CcEndpointConfig.CrossRegionTrafficConfigProperty) {
+        this._crossRegionTrafficConfig.internalValue = value;
+    }
+    public resetCrossRegionTrafficConfig() {
+        this._crossRegionTrafficConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get crossRegionTrafficConfigInput() {
+        return this._crossRegionTrafficConfig.internalValue;
     }
 
     // data_capture_config - computed: true, optional: true, required: false
@@ -395,6 +418,7 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             async_inference_config: ccEndpointConfigAsyncInferenceConfigPropertyToTerraform(this._asyncInferenceConfig.internalValue),
+            cross_region_traffic_config: ccEndpointConfigCrossRegionTrafficConfigPropertyToTerraform(this._crossRegionTrafficConfig.internalValue),
             data_capture_config: ccEndpointConfigDataCaptureConfigPropertyToTerraform(this._dataCaptureConfig.internalValue),
             enable_network_isolation: cdktn.booleanToTerraform(this._enableNetworkIsolation),
             endpoint_config_name: cdktn.stringToTerraform(this._endpointConfigName),
@@ -416,6 +440,12 @@ export class CcEndpointConfig extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "struct",
                 storageClassType: "CcEndpointConfig.AsyncInferenceConfigProperty",
+            },
+            cross_region_traffic_config: {
+                value: ccEndpointConfigCrossRegionTrafficConfigPropertyToHclTerraform(this._crossRegionTrafficConfig.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcEndpointConfig.CrossRegionTrafficConfigProperty",
             },
             data_capture_config: {
                 value: ccEndpointConfigDataCaptureConfigPropertyToHclTerraform(this._dataCaptureConfig.internalValue),
@@ -644,6 +674,43 @@ export function ccEndpointConfigAsyncInferenceConfigPropertyToHclTerraform(struc
             isBlock: true,
             type: "struct",
             storageClassType: "AsyncInferenceOutputConfigProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccEndpointConfigCrossRegionTrafficConfigPropertyToTerraform(struct?: CcEndpointConfig.CrossRegionTrafficConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        max_cross_region_percent_per_endpoint: cdktn.numberToTerraform(struct!.maxCrossRegionPercentPerEndpoint),
+        max_invocations_per_second_per_instance: cdktn.numberToTerraform(struct!.maxInvocationsPerSecondPerInstance),
+    }
+}
+
+
+export function ccEndpointConfigCrossRegionTrafficConfigPropertyToHclTerraform(struct?: CcEndpointConfig.CrossRegionTrafficConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        max_cross_region_percent_per_endpoint: {
+            value: cdktn.numberToHclTerraform(struct!.maxCrossRegionPercentPerEndpoint),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        max_invocations_per_second_per_instance: {
+            value: cdktn.numberToHclTerraform(struct!.maxInvocationsPerSecondPerInstance),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
         },
     };
 
@@ -2166,7 +2233,7 @@ export interface AsyncInferenceClientConfigProperty {
     /**
     * The maximum number of concurrent requests sent by the SageMaker client to the model container. If no value is provided, SageMaker will choose an optimal value for you.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_concurrent_invocations_per_instance CcEndpointConfig#max_concurrent_invocations_per_instance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_concurrent_invocations_per_instance CcEndpointConfig#max_concurrent_invocations_per_instance}
     */
     readonly maxConcurrentInvocationsPerInstance?: number;
 }
@@ -2232,19 +2299,19 @@ export interface AsyncInferenceNotificationConfigProperty {
     /**
     * Amazon SNS topic to post a notification to when an inference fails. If no topic is provided, no notification is sent on failure.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#error_topic CcEndpointConfig#error_topic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#error_topic CcEndpointConfig#error_topic}
     */
     readonly errorTopic?: string;
     /**
     * The Amazon SNS topics where you want the inference response to be included.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#include_inference_response_in CcEndpointConfig#include_inference_response_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#include_inference_response_in CcEndpointConfig#include_inference_response_in}
     */
     readonly includeInferenceResponseIn?: string[];
     /**
     * Amazon SNS topic to post a notification to when an inference completes successfully. If no topic is provided, no notification is sent on success.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#success_topic CcEndpointConfig#success_topic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#success_topic CcEndpointConfig#success_topic}
     */
     readonly successTopic?: string;
 }
@@ -2354,25 +2421,25 @@ export interface AsyncInferenceOutputConfigProperty {
     /**
     * The AWS Key Management Service (AWS KMS) key that Amazon SageMaker uses to encrypt the asynchronous inference output in Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * Specifies the configuration for notifications of inference results for asynchronous inference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#notification_config CcEndpointConfig#notification_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#notification_config CcEndpointConfig#notification_config}
     */
     readonly notificationConfig?: AsyncInferenceNotificationConfigProperty;
     /**
     * The Amazon S3 location to upload failure inference responses to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#s3_failure_path CcEndpointConfig#s3_failure_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#s3_failure_path CcEndpointConfig#s3_failure_path}
     */
     readonly s3FailurePath?: string;
     /**
     * The Amazon S3 location to upload inference responses to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#s3_output_path CcEndpointConfig#s3_output_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#s3_output_path CcEndpointConfig#s3_output_path}
     */
     readonly s3OutputPath?: string;
 }
@@ -2504,13 +2571,13 @@ export interface AsyncInferenceConfigProperty {
     /**
     * Configures the behavior of the client used by SageMaker to interact with the model container during asynchronous inference.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#client_config CcEndpointConfig#client_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#client_config CcEndpointConfig#client_config}
     */
     readonly clientConfig?: AsyncInferenceClientConfigProperty;
     /**
     * Specifies the configuration for asynchronous inference invocation outputs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#output_config CcEndpointConfig#output_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#output_config CcEndpointConfig#output_config}
     */
     readonly outputConfig?: AsyncInferenceOutputConfigProperty;
 }
@@ -2594,17 +2661,111 @@ export class AsyncInferenceConfigPropertyOutputReference extends cdktn.ComplexOb
         return this._outputConfig.internalValue;
     }
 }
+export interface CrossRegionTrafficConfigProperty {
+    /**
+    * The percentage of the endpoint's capacity (MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances) that requests from other Regions can use. Valid values are 1 to 100.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_cross_region_percent_per_endpoint CcEndpointConfig#max_cross_region_percent_per_endpoint}
+    */
+    readonly maxCrossRegionPercentPerEndpoint?: number;
+    /**
+    * The number of invocations per second that one InService instance can serve, used to size the limit on requests from other Regions. One value applies to every production variant, whatever its instance type. Valid values are 1 to 10000.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_invocations_per_second_per_instance CcEndpointConfig#max_invocations_per_second_per_instance}
+    */
+    readonly maxInvocationsPerSecondPerInstance?: number;
+}
+export class CrossRegionTrafficConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): CrossRegionTrafficConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._maxCrossRegionPercentPerEndpoint !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.maxCrossRegionPercentPerEndpoint = this._maxCrossRegionPercentPerEndpoint;
+        }
+        if (this._maxInvocationsPerSecondPerInstance !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.maxInvocationsPerSecondPerInstance = this._maxInvocationsPerSecondPerInstance;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CrossRegionTrafficConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._maxCrossRegionPercentPerEndpoint = undefined;
+            this._maxInvocationsPerSecondPerInstance = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._maxCrossRegionPercentPerEndpoint = value.maxCrossRegionPercentPerEndpoint;
+            this._maxInvocationsPerSecondPerInstance = value.maxInvocationsPerSecondPerInstance;
+        }
+    }
+
+    // max_cross_region_percent_per_endpoint - computed: true, optional: true, required: false
+    private _maxCrossRegionPercentPerEndpoint?: number; 
+    public get maxCrossRegionPercentPerEndpoint() {
+        return this.getNumberAttribute('max_cross_region_percent_per_endpoint');
+    }
+    public set maxCrossRegionPercentPerEndpoint(value: number) {
+        this._maxCrossRegionPercentPerEndpoint = value;
+    }
+    public resetMaxCrossRegionPercentPerEndpoint() {
+        this._maxCrossRegionPercentPerEndpoint = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get maxCrossRegionPercentPerEndpointInput() {
+        return this._maxCrossRegionPercentPerEndpoint;
+    }
+
+    // max_invocations_per_second_per_instance - computed: true, optional: true, required: false
+    private _maxInvocationsPerSecondPerInstance?: number; 
+    public get maxInvocationsPerSecondPerInstance() {
+        return this.getNumberAttribute('max_invocations_per_second_per_instance');
+    }
+    public set maxInvocationsPerSecondPerInstance(value: number) {
+        this._maxInvocationsPerSecondPerInstance = value;
+    }
+    public resetMaxInvocationsPerSecondPerInstance() {
+        this._maxInvocationsPerSecondPerInstance = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get maxInvocationsPerSecondPerInstanceInput() {
+        return this._maxInvocationsPerSecondPerInstance;
+    }
+}
 export interface CaptureContentTypeHeaderProperty {
     /**
     * A list of the CSV content types of the data that the endpoint captures. For the endpoint to capture the data, you must also specify the content type when you invoke the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#csv_content_types CcEndpointConfig#csv_content_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#csv_content_types CcEndpointConfig#csv_content_types}
     */
     readonly csvContentTypes?: string[];
     /**
     * A list of the JSON content types of the data that the endpoint captures. For the endpoint to capture the data, you must also specify the content type when you invoke the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#json_content_types CcEndpointConfig#json_content_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#json_content_types CcEndpointConfig#json_content_types}
     */
     readonly jsonContentTypes?: string[];
 }
@@ -2692,7 +2853,7 @@ export interface CaptureOptionProperty {
     /**
     * Specifies whether the endpoint captures input data or output data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capture_mode CcEndpointConfig#capture_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capture_mode CcEndpointConfig#capture_mode}
     */
     readonly captureMode?: string;
 }
@@ -2780,37 +2941,37 @@ export interface DataCaptureConfigProperty {
     /**
     * A list of the JSON and CSV content type that the endpoint captures.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capture_content_type_header CcEndpointConfig#capture_content_type_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capture_content_type_header CcEndpointConfig#capture_content_type_header}
     */
     readonly captureContentTypeHeader?: CaptureContentTypeHeaderProperty;
     /**
     * Specifies whether the endpoint captures input data to your model, output data from your model, or both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capture_options CcEndpointConfig#capture_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capture_options CcEndpointConfig#capture_options}
     */
     readonly captureOptions?: CaptureOptionProperty[] | cdktn.IResolvable;
     /**
     * The S3 bucket where model monitor stores captured data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
     */
     readonly destinationS3Uri?: string;
     /**
     * Set to True to enable data capture.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_capture CcEndpointConfig#enable_capture}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_capture CcEndpointConfig#enable_capture}
     */
     readonly enableCapture?: boolean | cdktn.IResolvable;
     /**
     * The percentage of data to capture.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#initial_sampling_percentage CcEndpointConfig#initial_sampling_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#initial_sampling_percentage CcEndpointConfig#initial_sampling_percentage}
     */
     readonly initialSamplingPercentage?: number;
     /**
     * The AWS Key Management Service (AWS KMS) key that Amazon SageMaker uses to encrypt the captured data at rest using Amazon S3 server-side encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -2986,67 +3147,67 @@ export interface ClarifyInferenceConfigProperty {
     /**
     * A template string used to format a JSON record into an acceptable model container input.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#content_template CcEndpointConfig#content_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#content_template CcEndpointConfig#content_template}
     */
     readonly contentTemplate?: string;
     /**
     * The names of the features. If provided, these are included in the endpoint response payload to help readability of the InvokeEndpoint output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#feature_headers CcEndpointConfig#feature_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#feature_headers CcEndpointConfig#feature_headers}
     */
     readonly featureHeaders?: string[];
     /**
     * A list of data types of the features (optional). Applicable only to NLP explainability. If provided, FeatureTypes must have at least one 'text' string (for example, ['text']). If FeatureTypes is not provided, the explainer infers the feature types based on the baseline data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#feature_types CcEndpointConfig#feature_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#feature_types CcEndpointConfig#feature_types}
     */
     readonly featureTypes?: string[];
     /**
     * Provides the JMESPath expression to extract the features from a model container input in JSON Lines format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#features_attribute CcEndpointConfig#features_attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#features_attribute CcEndpointConfig#features_attribute}
     */
     readonly featuresAttribute?: string;
     /**
     * A JMESPath expression used to locate the list of label headers in the model container output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#label_attribute CcEndpointConfig#label_attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#label_attribute CcEndpointConfig#label_attribute}
     */
     readonly labelAttribute?: string;
     /**
     * For multiclass classification problems, the label headers are the names of the classes. Otherwise, the label header is the name of the predicted label.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#label_headers CcEndpointConfig#label_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#label_headers CcEndpointConfig#label_headers}
     */
     readonly labelHeaders?: string[];
     /**
     * A zero-based index used to extract a label header or list of label headers from model container output in CSV format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#label_index CcEndpointConfig#label_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#label_index CcEndpointConfig#label_index}
     */
     readonly labelIndex?: number;
     /**
     * The maximum payload size (MB) allowed of a request from the explainer to the model container. Defaults to 6 MB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_payload_in_mb CcEndpointConfig#max_payload_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_payload_in_mb CcEndpointConfig#max_payload_in_mb}
     */
     readonly maxPayloadInMb?: number;
     /**
     * The maximum number of records in a request that the model container can process when querying the model container for the predictions of a synthetic dataset. A record is a unit of input data that inference can be made on, for example, a single line in CSV data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_record_count CcEndpointConfig#max_record_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_record_count CcEndpointConfig#max_record_count}
     */
     readonly maxRecordCount?: number;
     /**
     * A JMESPath expression used to extract the probability (or score) from the model container output if the model container is in JSON Lines format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#probability_attribute CcEndpointConfig#probability_attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#probability_attribute CcEndpointConfig#probability_attribute}
     */
     readonly probabilityAttribute?: string;
     /**
     * A zero-based index used to extract a probability value (score) or list from model container output in CSV format. If this value is not provided, the entire model container output will be treated as a probability value (score) or list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#probability_index CcEndpointConfig#probability_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#probability_index CcEndpointConfig#probability_index}
     */
     readonly probabilityIndex?: number;
 }
@@ -3332,19 +3493,19 @@ export interface ClarifyShapBaselineConfigProperty {
     /**
     * The MIME type of the baseline data. Choose from 'text/csv' or 'application/jsonlines'. Defaults to 'text/csv'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#mime_type CcEndpointConfig#mime_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#mime_type CcEndpointConfig#mime_type}
     */
     readonly mimeType?: string;
     /**
     * The inline SHAP baseline data in string format. ShapBaseline can have one or multiple records to be used as the baseline dataset. The format of the SHAP baseline file should be the same format as the training dataset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#shap_baseline CcEndpointConfig#shap_baseline}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#shap_baseline CcEndpointConfig#shap_baseline}
     */
     readonly shapBaseline?: string;
     /**
     * The uniform resource identifier (URI) of the S3 bucket where the SHAP baseline file is stored. The format of the SHAP baseline file should be the same format as the format of the training dataset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#shap_baseline_uri CcEndpointConfig#shap_baseline_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#shap_baseline_uri CcEndpointConfig#shap_baseline_uri}
     */
     readonly shapBaselineUri?: string;
 }
@@ -3454,13 +3615,13 @@ export interface ClarifyTextConfigProperty {
     /**
     * The unit of granularity for the analysis of text features. For example, if the unit is 'token', then each token (like a word in English) of the text is treated as a feature. SHAP values are computed for each unit/feature.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#granularity CcEndpointConfig#granularity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#granularity CcEndpointConfig#granularity}
     */
     readonly granularity?: string;
     /**
     * Specifies the language of the text features in ISO 639-1 or ISO 639-3 code of a supported language.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#language CcEndpointConfig#language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#language CcEndpointConfig#language}
     */
     readonly language?: string;
 }
@@ -3548,31 +3709,31 @@ export interface ClarifyShapConfigProperty {
     /**
     * The number of samples to be used for analysis by the Kernal SHAP algorithm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#number_of_samples CcEndpointConfig#number_of_samples}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#number_of_samples CcEndpointConfig#number_of_samples}
     */
     readonly numberOfSamples?: number;
     /**
     * The starting value used to initialize the random number generator in the explainer. Provide a value for this parameter to obtain a deterministic SHAP result.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#seed CcEndpointConfig#seed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#seed CcEndpointConfig#seed}
     */
     readonly seed?: number;
     /**
     * The configuration for the SHAP baseline of the Kernal SHAP algorithm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#shap_baseline_config CcEndpointConfig#shap_baseline_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#shap_baseline_config CcEndpointConfig#shap_baseline_config}
     */
     readonly shapBaselineConfig?: ClarifyShapBaselineConfigProperty;
     /**
     * A parameter that indicates if text features are treated as text and explanations are provided for individual units of text. Required for natural language processing (NLP) explainability only.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#text_config CcEndpointConfig#text_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#text_config CcEndpointConfig#text_config}
     */
     readonly textConfig?: ClarifyTextConfigProperty;
     /**
     * A Boolean toggle to indicate if you want to use the logit function (true) or log-odds units (false) for model predictions. Defaults to false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#use_logit CcEndpointConfig#use_logit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#use_logit CcEndpointConfig#use_logit}
     */
     readonly useLogit?: boolean | cdktn.IResolvable;
 }
@@ -3726,19 +3887,19 @@ export interface ClarifyExplainerConfigProperty {
     /**
     * A JMESPath boolean expression used to filter which records to explain. Explanations are activated by default.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_explanations CcEndpointConfig#enable_explanations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_explanations CcEndpointConfig#enable_explanations}
     */
     readonly enableExplanations?: string;
     /**
     * The inference configuration parameter for the model container.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#inference_config CcEndpointConfig#inference_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#inference_config CcEndpointConfig#inference_config}
     */
     readonly inferenceConfig?: ClarifyInferenceConfigProperty;
     /**
     * The configuration for SHAP analysis.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#shap_config CcEndpointConfig#shap_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#shap_config CcEndpointConfig#shap_config}
     */
     readonly shapConfig?: ClarifyShapConfigProperty;
 }
@@ -3848,7 +4009,7 @@ export interface ExplainerConfigProperty {
     /**
     * A member of ExplainerConfig that contains configuration parameters for the SageMaker Clarify explainer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#clarify_explainer_config CcEndpointConfig#clarify_explainer_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#clarify_explainer_config CcEndpointConfig#clarify_explainer_config}
     */
     readonly clarifyExplainerConfig?: ClarifyExplainerConfigProperty;
 }
@@ -3914,19 +4075,19 @@ export interface MetricsConfigProperty {
     /**
     * Specifies whether to enable detailed observability for the endpoint. When set to true, the endpoint publishes container-level inference metrics, per-GPU metrics, per-instance host metrics, and inference component placement metrics.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_detailed_observability CcEndpointConfig#enable_detailed_observability}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_detailed_observability CcEndpointConfig#enable_detailed_observability}
     */
     readonly enableDetailedObservability?: boolean | cdktn.IResolvable;
     /**
     * Specifies whether to enable enhanced metrics for the endpoint. Enhanced metrics provide utilization and invocation data at instance and container granularity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_enhanced_metrics CcEndpointConfig#enable_enhanced_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_enhanced_metrics CcEndpointConfig#enable_enhanced_metrics}
     */
     readonly enableEnhancedMetrics?: boolean | cdktn.IResolvable;
     /**
     * The interval, in seconds, at which the endpoint publishes metrics to Amazon CloudWatch. Valid values are 10, 30, 60, 120, 180, 240, and 300. The default is 60.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#metric_publish_frequency_in_seconds CcEndpointConfig#metric_publish_frequency_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#metric_publish_frequency_in_seconds CcEndpointConfig#metric_publish_frequency_in_seconds}
     */
     readonly metricPublishFrequencyInSeconds?: number;
 }
@@ -4036,13 +4197,13 @@ export interface CapacityReservationConfigProperty {
     /**
     * Options that you can choose for the capacity reservation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_preference CcEndpointConfig#capacity_reservation_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_preference CcEndpointConfig#capacity_reservation_preference}
     */
     readonly capacityReservationPreference?: string;
     /**
     * The Amazon Resource Name (ARN) that uniquely identifies the ML capacity reservation that SageMaker AI applies when it deploys the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#ml_reservation_arn CcEndpointConfig#ml_reservation_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#ml_reservation_arn CcEndpointConfig#ml_reservation_arn}
     */
     readonly mlReservationArn?: string;
 }
@@ -4130,13 +4291,13 @@ export interface CoreDumpConfigProperty {
     /**
     * The Amazon S3 bucket to send the core dump to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
     */
     readonly destinationS3Uri?: string;
     /**
     * The AWS Key Management Service (AWS KMS) key that SageMaker uses to encrypt the core dump data at rest using Amazon S3 server-side encryption. If you use a KMS key ID or an alias of your KMS key, the SageMaker execution role must include permissions to call kms:Encrypt.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -4224,19 +4385,19 @@ export interface InstancePoolProperty {
     /**
     * The ML compute instance type for the instance pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
     */
     readonly instanceType?: string;
     /**
     * The name of a SageMaker model to use for this instance pool instead of the model specified for the production variant. Use this to deploy a different model optimized for the instance type in this pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_name_override CcEndpointConfig#model_name_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_name_override CcEndpointConfig#model_name_override}
     */
     readonly modelNameOverride?: string;
     /**
     * The priority for the instance pool. SageMaker attempts to provision instances in order of priority, starting with the lowest value. If instances for a higher-priority pool are unavailable, SageMaker attempts to provision from the next pool. Valid values: 1 to 5, where 1 is the highest priority.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#priority CcEndpointConfig#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#priority CcEndpointConfig#priority}
     */
     readonly priority?: number;
 }
@@ -4368,19 +4529,19 @@ export interface ScaleInPolicyProperty {
     /**
     * The cooldown period, in minutes, after the last endpoint operation before the endpoint evaluates consolidation scale-in opportunities. Valid values are 5 to 1440. The default is 20.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#cooldown_in_minutes CcEndpointConfig#cooldown_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#cooldown_in_minutes CcEndpointConfig#cooldown_in_minutes}
     */
     readonly cooldownInMinutes?: number;
     /**
     * The maximum number of instances that the endpoint can terminate at a time during a consolidation scale-in operation. Valid values are 1 to 100. The default is 1.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#maximum_step_size CcEndpointConfig#maximum_step_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#maximum_step_size CcEndpointConfig#maximum_step_size}
     */
     readonly maximumStepSize?: number;
     /**
     * The strategy for scaling in instances. IDLE_RELEASE releases instances that have no hosted inference component copies. CONSOLIDATION consolidates inference component copies onto fewer instances to release more instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#strategy CcEndpointConfig#strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#strategy CcEndpointConfig#strategy}
     */
     readonly strategy?: string;
 }
@@ -4490,25 +4651,25 @@ export interface ManagedInstanceScalingProperty {
     /**
     * The maximum number of instances that the endpoint can provision when it scales up to accommodate an increase in traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_instance_count CcEndpointConfig#max_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_instance_count CcEndpointConfig#max_instance_count}
     */
     readonly maxInstanceCount?: number;
     /**
     * The minimum number of instances that the endpoint must retain when it scales down to accommodate a decrease in traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#min_instance_count CcEndpointConfig#min_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#min_instance_count CcEndpointConfig#min_instance_count}
     */
     readonly minInstanceCount?: number;
     /**
     * Configures the scale-in behavior for managed instance scaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#scale_in_policy CcEndpointConfig#scale_in_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#scale_in_policy CcEndpointConfig#scale_in_policy}
     */
     readonly scaleInPolicy?: ScaleInPolicyProperty;
     /**
     * Indicates whether managed instance scaling is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#status CcEndpointConfig#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#status CcEndpointConfig#status}
     */
     readonly status?: string;
 }
@@ -4640,13 +4801,13 @@ export interface PrefixAwareRoutingConfigProperty {
     /**
     * The maximum number of in-flight requests on the target instance before the endpoint routes to another instance. Required when RoutingStrategy is PREFIX_AWARE. Valid values are 1 to 1024.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#concurrency_threshold CcEndpointConfig#concurrency_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#concurrency_threshold CcEndpointConfig#concurrency_threshold}
     */
     readonly concurrencyThreshold?: number;
     /**
     * The maximum length of the prefix used for routing decisions. Required when RoutingStrategy is PREFIX_AWARE. Valid values are 1024 to 65536.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#prefix_length CcEndpointConfig#prefix_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#prefix_length CcEndpointConfig#prefix_length}
     */
     readonly prefixLength?: number;
 }
@@ -4734,13 +4895,13 @@ export interface RoutingConfigProperty {
     /**
     * The configuration for prefix-aware routing. Specify this property only when you set RoutingStrategy to PREFIX_AWARE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#prefix_aware_routing_config CcEndpointConfig#prefix_aware_routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#prefix_aware_routing_config CcEndpointConfig#prefix_aware_routing_config}
     */
     readonly prefixAwareRoutingConfig?: PrefixAwareRoutingConfigProperty;
     /**
     * Sets how the endpoint routes incoming traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#routing_strategy CcEndpointConfig#routing_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#routing_strategy CcEndpointConfig#routing_strategy}
     */
     readonly routingStrategy?: string;
 }
@@ -4828,19 +4989,19 @@ export interface ServerlessConfigProperty {
     /**
     * The maximum number of concurrent invocations your serverless endpoint can process.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_concurrency CcEndpointConfig#max_concurrency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_concurrency CcEndpointConfig#max_concurrency}
     */
     readonly maxConcurrency?: number;
     /**
     * The memory size of your serverless endpoint. Valid values are in 1 GB increments: 1024 MB, 2048 MB, 3072 MB, 4096 MB, 5120 MB, or 6144 MB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#memory_size_in_mb CcEndpointConfig#memory_size_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#memory_size_in_mb CcEndpointConfig#memory_size_in_mb}
     */
     readonly memorySizeInMb?: number;
     /**
     * The amount of provisioned concurrency to allocate for the serverless endpoint. Should be less than or equal to MaxConcurrency.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#provisioned_concurrency CcEndpointConfig#provisioned_concurrency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#provisioned_concurrency CcEndpointConfig#provisioned_concurrency}
     */
     readonly provisionedConcurrency?: number;
 }
@@ -4950,103 +5111,103 @@ export interface ProductionVariantProperty {
     /**
     * Settings for the capacity reservation for the compute instances that SageMaker AI reserves for an endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_config CcEndpointConfig#capacity_reservation_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_config CcEndpointConfig#capacity_reservation_config}
     */
     readonly capacityReservationConfig?: CapacityReservationConfigProperty;
     /**
     * The timeout value, in seconds, for your inference container to pass health check by SageMaker Hosting.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#container_startup_health_check_timeout_in_seconds CcEndpointConfig#container_startup_health_check_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#container_startup_health_check_timeout_in_seconds CcEndpointConfig#container_startup_health_check_timeout_in_seconds}
     */
     readonly containerStartupHealthCheckTimeoutInSeconds?: number;
     /**
     * Specifies configuration for a core dump from the model container when the process crashes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#core_dump_config CcEndpointConfig#core_dump_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#core_dump_config CcEndpointConfig#core_dump_config}
     */
     readonly coreDumpConfig?: CoreDumpConfigProperty;
     /**
     * You can use this parameter to turn on native AWS Systems Manager (SSM) access for a production variant behind an endpoint. By default, SSM access is disabled for all production variants behind an endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_ssm_access CcEndpointConfig#enable_ssm_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_ssm_access CcEndpointConfig#enable_ssm_access}
     */
     readonly enableSsmAccess?: boolean | cdktn.IResolvable;
     /**
     * Specifies an option from a collection of preconfigured Amazon Machine Image (AMI) images. Each image is configured by AWS with a set of software and driver versions. AWS optimizes these configurations for different machine learning workloads. By selecting an AMI version, you can ensure that your inference environment is compatible with specific software requirements, such as CUDA driver versions, Linux kernel versions, or AWS Neuron driver versions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#inference_ami_version CcEndpointConfig#inference_ami_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#inference_ami_version CcEndpointConfig#inference_ami_version}
     */
     readonly inferenceAmiVersion?: string;
     /**
     * Number of instances to launch initially.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#initial_instance_count CcEndpointConfig#initial_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#initial_instance_count CcEndpointConfig#initial_instance_count}
     */
     readonly initialInstanceCount?: number;
     /**
     * Determines initial traffic distribution among all of the models that you specify in the endpoint configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#initial_variant_weight CcEndpointConfig#initial_variant_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#initial_variant_weight CcEndpointConfig#initial_variant_weight}
     */
     readonly initialVariantWeight?: number;
     /**
     * A list of instance pools for the production variant. Each instance pool specifies an instance type and its priority for provisioning. Use instance pools to configure heterogeneous endpoints that deploy models across multiple instance types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
     */
     readonly instancePools?: InstancePoolProperty[] | cdktn.IResolvable;
     /**
     * The ML compute instance type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
     */
     readonly instanceType?: string;
     /**
     * Settings that control the range in the number of instances that the endpoint provisions as it scales up or down to accommodate traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#managed_instance_scaling CcEndpointConfig#managed_instance_scaling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#managed_instance_scaling CcEndpointConfig#managed_instance_scaling}
     */
     readonly managedInstanceScaling?: ManagedInstanceScalingProperty;
     /**
     * The timeout value, in seconds, to download and extract the model that you want to host from Amazon S3 to the individual inference instance associated with this production variant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_data_download_timeout_in_seconds CcEndpointConfig#model_data_download_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_data_download_timeout_in_seconds CcEndpointConfig#model_data_download_timeout_in_seconds}
     */
     readonly modelDataDownloadTimeoutInSeconds?: number;
     /**
     * The name of the model that you want to host. This is the name that you specified when creating the model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_name CcEndpointConfig#model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_name CcEndpointConfig#model_name}
     */
     readonly modelName?: string;
     /**
     * Settings that control how the endpoint routes incoming traffic to the instances that the endpoint hosts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#routing_config CcEndpointConfig#routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#routing_config CcEndpointConfig#routing_config}
     */
     readonly routingConfig?: RoutingConfigProperty;
     /**
     * The serverless configuration for an endpoint. Specifies a serverless endpoint configuration instead of an instance-based endpoint configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#serverless_config CcEndpointConfig#serverless_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#serverless_config CcEndpointConfig#serverless_config}
     */
     readonly serverlessConfig?: ServerlessConfigProperty;
     /**
     * The timeout value, in seconds, for provisioning instances for the production variant. When SageMaker encounters an insufficient capacity error while provisioning instances, it retries with the next instance pool (if configured) or waits until the timeout expires. This timeout applies only to capacity provisioning and does not include the time for model download or container startup.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#variant_instance_provision_timeout_in_seconds CcEndpointConfig#variant_instance_provision_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#variant_instance_provision_timeout_in_seconds CcEndpointConfig#variant_instance_provision_timeout_in_seconds}
     */
     readonly variantInstanceProvisionTimeoutInSeconds?: number;
     /**
     * The name of the production variant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#variant_name CcEndpointConfig#variant_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#variant_name CcEndpointConfig#variant_name}
     */
     readonly variantName: string;
     /**
     * The size, in GB, of the ML storage volume attached to individual inference instance associated with the production variant. Currently only Amazon EBS gp2 storage volumes are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#volume_size_in_gb CcEndpointConfig#volume_size_in_gb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#volume_size_in_gb CcEndpointConfig#volume_size_in_gb}
     */
     readonly volumeSizeInGb?: number;
 }
@@ -5483,13 +5644,13 @@ export interface ShadowProductionVariantsCapacityReservationConfigProperty {
     /**
     * Options that you can choose for the capacity reservation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_preference CcEndpointConfig#capacity_reservation_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_preference CcEndpointConfig#capacity_reservation_preference}
     */
     readonly capacityReservationPreference?: string;
     /**
     * The Amazon Resource Name (ARN) that uniquely identifies the ML capacity reservation that SageMaker AI applies when it deploys the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#ml_reservation_arn CcEndpointConfig#ml_reservation_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#ml_reservation_arn CcEndpointConfig#ml_reservation_arn}
     */
     readonly mlReservationArn?: string;
 }
@@ -5577,13 +5738,13 @@ export interface ShadowProductionVariantsCoreDumpConfigProperty {
     /**
     * The Amazon S3 bucket to send the core dump to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#destination_s3_uri CcEndpointConfig#destination_s3_uri}
     */
     readonly destinationS3Uri?: string;
     /**
     * The AWS Key Management Service (AWS KMS) key that SageMaker uses to encrypt the core dump data at rest using Amazon S3 server-side encryption. If you use a KMS key ID or an alias of your KMS key, the SageMaker execution role must include permissions to call kms:Encrypt.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#kms_key_id CcEndpointConfig#kms_key_id}
     */
     readonly kmsKeyId?: string;
 }
@@ -5671,19 +5832,19 @@ export interface InstancePoolsProperty {
     /**
     * The ML compute instance type for the instance pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
     */
     readonly instanceType?: string;
     /**
     * The name of a SageMaker model to use for this instance pool instead of the model specified for the production variant. Use this to deploy a different model optimized for the instance type in this pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_name_override CcEndpointConfig#model_name_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_name_override CcEndpointConfig#model_name_override}
     */
     readonly modelNameOverride?: string;
     /**
     * The priority for the instance pool. SageMaker attempts to provision instances in order of priority, starting with the lowest value. If instances for a higher-priority pool are unavailable, SageMaker attempts to provision from the next pool. Valid values: 1 to 5, where 1 is the highest priority.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#priority CcEndpointConfig#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#priority CcEndpointConfig#priority}
     */
     readonly priority?: number;
 }
@@ -5815,19 +5976,19 @@ export interface ShadowProductionVariantsManagedInstanceScalingScaleInPolicyProp
     /**
     * The cooldown period, in minutes, after the last endpoint operation before the endpoint evaluates consolidation scale-in opportunities. Valid values are 5 to 1440. The default is 20.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#cooldown_in_minutes CcEndpointConfig#cooldown_in_minutes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#cooldown_in_minutes CcEndpointConfig#cooldown_in_minutes}
     */
     readonly cooldownInMinutes?: number;
     /**
     * The maximum number of instances that the endpoint can terminate at a time during a consolidation scale-in operation. Valid values are 1 to 100. The default is 1.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#maximum_step_size CcEndpointConfig#maximum_step_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#maximum_step_size CcEndpointConfig#maximum_step_size}
     */
     readonly maximumStepSize?: number;
     /**
     * The strategy for scaling in instances. IDLE_RELEASE releases instances that have no hosted inference component copies. CONSOLIDATION consolidates inference component copies onto fewer instances to release more instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#strategy CcEndpointConfig#strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#strategy CcEndpointConfig#strategy}
     */
     readonly strategy?: string;
 }
@@ -5937,25 +6098,25 @@ export interface ShadowProductionVariantsManagedInstanceScalingProperty {
     /**
     * The maximum number of instances that the endpoint can provision when it scales up to accommodate an increase in traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_instance_count CcEndpointConfig#max_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_instance_count CcEndpointConfig#max_instance_count}
     */
     readonly maxInstanceCount?: number;
     /**
     * The minimum number of instances that the endpoint must retain when it scales down to accommodate a decrease in traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#min_instance_count CcEndpointConfig#min_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#min_instance_count CcEndpointConfig#min_instance_count}
     */
     readonly minInstanceCount?: number;
     /**
     * Configures the scale-in behavior for managed instance scaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#scale_in_policy CcEndpointConfig#scale_in_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#scale_in_policy CcEndpointConfig#scale_in_policy}
     */
     readonly scaleInPolicy?: ShadowProductionVariantsManagedInstanceScalingScaleInPolicyProperty;
     /**
     * Indicates whether managed instance scaling is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#status CcEndpointConfig#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#status CcEndpointConfig#status}
     */
     readonly status?: string;
 }
@@ -6087,13 +6248,13 @@ export interface ShadowProductionVariantsRoutingConfigPrefixAwareRoutingConfigPr
     /**
     * The maximum number of in-flight requests on the target instance before the endpoint routes to another instance. Required when RoutingStrategy is PREFIX_AWARE. Valid values are 1 to 1024.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#concurrency_threshold CcEndpointConfig#concurrency_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#concurrency_threshold CcEndpointConfig#concurrency_threshold}
     */
     readonly concurrencyThreshold?: number;
     /**
     * The maximum length of the prefix used for routing decisions. Required when RoutingStrategy is PREFIX_AWARE. Valid values are 1024 to 65536.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#prefix_length CcEndpointConfig#prefix_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#prefix_length CcEndpointConfig#prefix_length}
     */
     readonly prefixLength?: number;
 }
@@ -6181,13 +6342,13 @@ export interface ShadowProductionVariantsRoutingConfigProperty {
     /**
     * The configuration for prefix-aware routing. Specify this property only when you set RoutingStrategy to PREFIX_AWARE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#prefix_aware_routing_config CcEndpointConfig#prefix_aware_routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#prefix_aware_routing_config CcEndpointConfig#prefix_aware_routing_config}
     */
     readonly prefixAwareRoutingConfig?: ShadowProductionVariantsRoutingConfigPrefixAwareRoutingConfigProperty;
     /**
     * Sets how the endpoint routes incoming traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#routing_strategy CcEndpointConfig#routing_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#routing_strategy CcEndpointConfig#routing_strategy}
     */
     readonly routingStrategy?: string;
 }
@@ -6275,19 +6436,19 @@ export interface ShadowProductionVariantsServerlessConfigProperty {
     /**
     * The maximum number of concurrent invocations your serverless endpoint can process.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#max_concurrency CcEndpointConfig#max_concurrency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#max_concurrency CcEndpointConfig#max_concurrency}
     */
     readonly maxConcurrency?: number;
     /**
     * The memory size of your serverless endpoint. Valid values are in 1 GB increments: 1024 MB, 2048 MB, 3072 MB, 4096 MB, 5120 MB, or 6144 MB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#memory_size_in_mb CcEndpointConfig#memory_size_in_mb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#memory_size_in_mb CcEndpointConfig#memory_size_in_mb}
     */
     readonly memorySizeInMb?: number;
     /**
     * The amount of provisioned concurrency to allocate for the serverless endpoint. Should be less than or equal to MaxConcurrency.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#provisioned_concurrency CcEndpointConfig#provisioned_concurrency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#provisioned_concurrency CcEndpointConfig#provisioned_concurrency}
     */
     readonly provisionedConcurrency?: number;
 }
@@ -6397,103 +6558,103 @@ export interface ShadowProductionVariantsProperty {
     /**
     * Settings for the capacity reservation for the compute instances that SageMaker AI reserves for an endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_config CcEndpointConfig#capacity_reservation_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#capacity_reservation_config CcEndpointConfig#capacity_reservation_config}
     */
     readonly capacityReservationConfig?: ShadowProductionVariantsCapacityReservationConfigProperty;
     /**
     * The timeout value, in seconds, for your inference container to pass health check by SageMaker Hosting.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#container_startup_health_check_timeout_in_seconds CcEndpointConfig#container_startup_health_check_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#container_startup_health_check_timeout_in_seconds CcEndpointConfig#container_startup_health_check_timeout_in_seconds}
     */
     readonly containerStartupHealthCheckTimeoutInSeconds?: number;
     /**
     * Specifies configuration for a core dump from the model container when the process crashes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#core_dump_config CcEndpointConfig#core_dump_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#core_dump_config CcEndpointConfig#core_dump_config}
     */
     readonly coreDumpConfig?: ShadowProductionVariantsCoreDumpConfigProperty;
     /**
     * You can use this parameter to turn on native AWS Systems Manager (SSM) access for a production variant behind an endpoint. By default, SSM access is disabled for all production variants behind an endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#enable_ssm_access CcEndpointConfig#enable_ssm_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#enable_ssm_access CcEndpointConfig#enable_ssm_access}
     */
     readonly enableSsmAccess?: boolean | cdktn.IResolvable;
     /**
     * Specifies an option from a collection of preconfigured Amazon Machine Image (AMI) images. Each image is configured by AWS with a set of software and driver versions. AWS optimizes these configurations for different machine learning workloads. By selecting an AMI version, you can ensure that your inference environment is compatible with specific software requirements, such as CUDA driver versions, Linux kernel versions, or AWS Neuron driver versions
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#inference_ami_version CcEndpointConfig#inference_ami_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#inference_ami_version CcEndpointConfig#inference_ami_version}
     */
     readonly inferenceAmiVersion?: string;
     /**
     * Number of instances to launch initially.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#initial_instance_count CcEndpointConfig#initial_instance_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#initial_instance_count CcEndpointConfig#initial_instance_count}
     */
     readonly initialInstanceCount?: number;
     /**
     * Determines initial traffic distribution among all of the models that you specify in the endpoint configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#initial_variant_weight CcEndpointConfig#initial_variant_weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#initial_variant_weight CcEndpointConfig#initial_variant_weight}
     */
     readonly initialVariantWeight?: number;
     /**
     * A list of instance pools for the production variant. Each instance pool specifies an instance type and its priority for provisioning. Use instance pools to configure heterogeneous endpoints that deploy models across multiple instance types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_pools CcEndpointConfig#instance_pools}
     */
     readonly instancePools?: InstancePoolsProperty[] | cdktn.IResolvable;
     /**
     * The ML compute instance type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#instance_type CcEndpointConfig#instance_type}
     */
     readonly instanceType?: string;
     /**
     * Settings that control the range in the number of instances that the endpoint provisions as it scales up or down to accommodate traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#managed_instance_scaling CcEndpointConfig#managed_instance_scaling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#managed_instance_scaling CcEndpointConfig#managed_instance_scaling}
     */
     readonly managedInstanceScaling?: ShadowProductionVariantsManagedInstanceScalingProperty;
     /**
     * The timeout value, in seconds, to download and extract the model that you want to host from Amazon S3 to the individual inference instance associated with this production variant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_data_download_timeout_in_seconds CcEndpointConfig#model_data_download_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_data_download_timeout_in_seconds CcEndpointConfig#model_data_download_timeout_in_seconds}
     */
     readonly modelDataDownloadTimeoutInSeconds?: number;
     /**
     * The name of the model that you want to host. This is the name that you specified when creating the model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#model_name CcEndpointConfig#model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#model_name CcEndpointConfig#model_name}
     */
     readonly modelName?: string;
     /**
     * Settings that control how the endpoint routes incoming traffic to the instances that the endpoint hosts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#routing_config CcEndpointConfig#routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#routing_config CcEndpointConfig#routing_config}
     */
     readonly routingConfig?: ShadowProductionVariantsRoutingConfigProperty;
     /**
     * The serverless configuration for an endpoint. Specifies a serverless endpoint configuration instead of an instance-based endpoint configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#serverless_config CcEndpointConfig#serverless_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#serverless_config CcEndpointConfig#serverless_config}
     */
     readonly serverlessConfig?: ShadowProductionVariantsServerlessConfigProperty;
     /**
     * The timeout value, in seconds, for provisioning instances for the production variant. When SageMaker encounters an insufficient capacity error while provisioning instances, it retries with the next instance pool (if configured) or waits until the timeout expires. This timeout applies only to capacity provisioning and does not include the time for model download or container startup.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#variant_instance_provision_timeout_in_seconds CcEndpointConfig#variant_instance_provision_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#variant_instance_provision_timeout_in_seconds CcEndpointConfig#variant_instance_provision_timeout_in_seconds}
     */
     readonly variantInstanceProvisionTimeoutInSeconds?: number;
     /**
     * The name of the production variant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#variant_name CcEndpointConfig#variant_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#variant_name CcEndpointConfig#variant_name}
     */
     readonly variantName?: string;
     /**
     * The size, in GB, of the ML storage volume attached to individual inference instance associated with the production variant. Currently only Amazon EBS gp2 storage volumes are supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#volume_size_in_gb CcEndpointConfig#volume_size_in_gb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#volume_size_in_gb CcEndpointConfig#volume_size_in_gb}
     */
     readonly volumeSizeInGb?: number;
 }
@@ -6933,13 +7094,13 @@ export interface TagProperty {
     /**
     * The tag key. Tag keys must be unique per resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#key CcEndpointConfig#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#key CcEndpointConfig#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#value CcEndpointConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#value CcEndpointConfig#value}
     */
     readonly value?: string;
 }
@@ -7049,13 +7210,13 @@ export interface VpcConfigProperty {
     /**
     * The VPC security group IDs, in the form sg-xxxxxxxx. Specify the security groups for the VPC that is specified in the Subnets field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#security_group_ids CcEndpointConfig#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#security_group_ids CcEndpointConfig#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The ID of the subnets in the VPC to which you want to connect your training job or model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/sagemaker_endpoint_config#subnets CcEndpointConfig#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_endpoint_config#subnets CcEndpointConfig#subnets}
     */
     readonly subnets?: string[];
 }

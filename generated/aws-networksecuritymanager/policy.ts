@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * List of templates and rules associated with this policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#associated_template_and_rule_list CcPolicy#associated_template_and_rule_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#associated_template_and_rule_list CcPolicy#associated_template_and_rule_list}
     */
     readonly associatedTemplateAndRuleList?: CcPolicy.AssociatedTemplateAndRuleProperty[] | cdktn.IResolvable;
     /**
     * The type of firewall.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#firewall_type CcPolicy#firewall_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#firewall_type CcPolicy#firewall_type}
     */
     readonly firewallType: string;
     /**
     * Configuration settings for policy behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#policy_configuration CcPolicy#policy_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#policy_configuration CcPolicy#policy_configuration}
     */
     readonly policyConfiguration: CcPolicy.PolicyConfigurationProperty;
     /**
     * A description of the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#policy_description CcPolicy#policy_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#policy_description CcPolicy#policy_description}
     */
     readonly policyDescription?: string;
     /**
     * The name of the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#policy_name CcPolicy#policy_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#policy_name CcPolicy#policy_name}
     */
     readonly policyName: string;
     /**
     * The priority of the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#priority CcPolicy#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#priority CcPolicy#priority}
     */
     readonly priority: number;
     /**
     * The tags associated with the policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#tags CcPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#tags CcPolicy#tags}
     */
     readonly tags?: CcPolicy.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy awscc_networksecuritymanager_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy awscc_networksecuritymanager_policy}
 */
 export class CcPolicy extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPolicy to import
-    * @param importFromId The id of the existing CcPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -91,7 +91,7 @@ export class CcPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy awscc_networksecuritymanager_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy awscc_networksecuritymanager_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -102,7 +102,7 @@ export class CcPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networksecuritymanager_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -367,6 +367,80 @@ export function ccPolicyAssociatedTemplateAndRulePropertyToHclTerraform(struct?:
 }
 
 
+export function ccPolicySubnetConnectivityOverridesPropertyToTerraform(struct?: CcPolicy.SubnetConnectivityOverridesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        connectivity_type: cdktn.stringToTerraform(struct!.connectivityType),
+        scopes: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.scopes),
+    }
+}
+
+
+export function ccPolicySubnetConnectivityOverridesPropertyToHclTerraform(struct?: CcPolicy.SubnetConnectivityOverridesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        connectivity_type: {
+            value: cdktn.stringToHclTerraform(struct!.connectivityType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        scopes: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.scopes),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPolicyIgwFirewallConfigPropertyToTerraform(struct?: CcPolicy.IgwFirewallConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        default_subnet_connectivity: cdktn.stringToTerraform(struct!.defaultSubnetConnectivity),
+        subnet_connectivity_overrides: cdktn.listMapper(ccPolicySubnetConnectivityOverridesPropertyToTerraform, false)(struct!.subnetConnectivityOverrides),
+    }
+}
+
+
+export function ccPolicyIgwFirewallConfigPropertyToHclTerraform(struct?: CcPolicy.IgwFirewallConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        default_subnet_connectivity: {
+            value: cdktn.stringToHclTerraform(struct!.defaultSubnetConnectivity),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        subnet_connectivity_overrides: {
+            value: cdktn.listMapperHcl(ccPolicySubnetConnectivityOverridesPropertyToHclTerraform, false)(struct!.subnetConnectivityOverrides),
+            isBlock: true,
+            type: "list",
+            storageClassType: "SubnetConnectivityOverridesPropertyList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccPolicyWafConfigPropertyToTerraform(struct?: CcPolicy.WafConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -410,6 +484,7 @@ export function ccPolicyPolicyConfigurationPropertyToTerraform(struct?: CcPolicy
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        igw_firewall_config: ccPolicyIgwFirewallConfigPropertyToTerraform(struct!.igwFirewallConfig),
         remediation_enabled: cdktn.booleanToTerraform(struct!.remediationEnabled),
         resources_clean_up: cdktn.booleanToTerraform(struct!.resourcesCleanUp),
         waf_config: ccPolicyWafConfigPropertyToTerraform(struct!.wafConfig),
@@ -423,6 +498,12 @@ export function ccPolicyPolicyConfigurationPropertyToHclTerraform(struct?: CcPol
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        igw_firewall_config: {
+            value: ccPolicyIgwFirewallConfigPropertyToHclTerraform(struct!.igwFirewallConfig),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "IgwFirewallConfigProperty",
+        },
         remediation_enabled: {
             value: cdktn.booleanToHclTerraform(struct!.remediationEnabled),
             isBlock: false,
@@ -490,13 +571,13 @@ export interface AssociatedTemplateAndRuleProperty {
     /**
     * ARN of the associated rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#rule_arn CcPolicy#rule_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#rule_arn CcPolicy#rule_arn}
     */
     readonly ruleArn?: string;
     /**
     * ARN of the associated template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#template_arn CcPolicy#template_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#template_arn CcPolicy#template_arn}
     */
     readonly templateArn?: string;
 }
@@ -602,17 +683,227 @@ export class AssociatedTemplateAndRulePropertyList extends cdktn.ComplexList {
         return new AssociatedTemplateAndRulePropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
+export interface SubnetConnectivityOverridesProperty {
+    /**
+    * The connectivity treatment applied to the subnets that the referenced scope selects.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#connectivity_type CcPolicy#connectivity_type}
+    */
+    readonly connectivityType?: string;
+    /**
+    * The ARN of the IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE scope whose selected subnets receive ConnectivityType.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#scopes CcPolicy#scopes}
+    */
+    readonly scopes?: string[];
+}
+export class SubnetConnectivityOverridesPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): SubnetConnectivityOverridesProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._connectivityType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.connectivityType = this._connectivityType;
+        }
+        if (this._scopes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopes = this._scopes;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SubnetConnectivityOverridesProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._connectivityType = undefined;
+            this._scopes = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._connectivityType = value.connectivityType;
+            this._scopes = value.scopes;
+        }
+    }
+
+    // connectivity_type - computed: true, optional: true, required: false
+    private _connectivityType?: string; 
+    public get connectivityType() {
+        return this.getStringAttribute('connectivity_type');
+    }
+    public set connectivityType(value: string) {
+        this._connectivityType = value;
+    }
+    public resetConnectivityType() {
+        this._connectivityType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get connectivityTypeInput() {
+        return this._connectivityType;
+    }
+
+    // scopes - computed: true, optional: true, required: false
+    private _scopes?: string[]; 
+    public get scopes() {
+        return this.getListAttribute('scopes');
+    }
+    public set scopes(value: string[]) {
+        this._scopes = value;
+    }
+    public resetScopes() {
+        this._scopes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopesInput() {
+        return this._scopes;
+    }
+}
+
+export class SubnetConnectivityOverridesPropertyList extends cdktn.ComplexList {
+    public internalValue? : SubnetConnectivityOverridesProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): SubnetConnectivityOverridesPropertyOutputReference {
+        return new SubnetConnectivityOverridesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface IgwFirewallConfigProperty {
+    /**
+    * The default internet connectivity treatment applied to subnets in scope unless a subnet connectivity override applies. Required for IGW_FIREWALL policies.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#default_subnet_connectivity CcPolicy#default_subnet_connectivity}
+    */
+    readonly defaultSubnetConnectivity?: string;
+    /**
+    * An ordered list of subnet connectivity overrides. When a subnet matches more than one override, the first match applies. At most one override per connectivity type.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#subnet_connectivity_overrides CcPolicy#subnet_connectivity_overrides}
+    */
+    readonly subnetConnectivityOverrides?: SubnetConnectivityOverridesProperty[] | cdktn.IResolvable;
+}
+export class IgwFirewallConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): IgwFirewallConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._defaultSubnetConnectivity !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.defaultSubnetConnectivity = this._defaultSubnetConnectivity;
+        }
+        if (this._subnetConnectivityOverrides?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.subnetConnectivityOverrides = this._subnetConnectivityOverrides?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: IgwFirewallConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._defaultSubnetConnectivity = undefined;
+            this._subnetConnectivityOverrides.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._defaultSubnetConnectivity = value.defaultSubnetConnectivity;
+            this._subnetConnectivityOverrides.internalValue = value.subnetConnectivityOverrides;
+        }
+    }
+
+    // default_subnet_connectivity - computed: true, optional: true, required: false
+    private _defaultSubnetConnectivity?: string; 
+    public get defaultSubnetConnectivity() {
+        return this.getStringAttribute('default_subnet_connectivity');
+    }
+    public set defaultSubnetConnectivity(value: string) {
+        this._defaultSubnetConnectivity = value;
+    }
+    public resetDefaultSubnetConnectivity() {
+        this._defaultSubnetConnectivity = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get defaultSubnetConnectivityInput() {
+        return this._defaultSubnetConnectivity;
+    }
+
+    // subnet_connectivity_overrides - computed: true, optional: true, required: false
+    private _subnetConnectivityOverrides = new SubnetConnectivityOverridesPropertyList(this, "subnet_connectivity_overrides", false);
+    public get subnetConnectivityOverrides() {
+        return this._subnetConnectivityOverrides;
+    }
+    public putSubnetConnectivityOverrides(value: SubnetConnectivityOverridesProperty[] | cdktn.IResolvable) {
+        this._subnetConnectivityOverrides.internalValue = value;
+    }
+    public resetSubnetConnectivityOverrides() {
+        this._subnetConnectivityOverrides.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get subnetConnectivityOverridesInput() {
+        return this._subnetConnectivityOverrides.internalValue;
+    }
+}
 export interface WafConfigProperty {
     /**
     * Conflict-resolution strategy applied to AWS WAF policies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#conflict_resolution CcPolicy#conflict_resolution}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#conflict_resolution CcPolicy#conflict_resolution}
     */
     readonly conflictResolution?: string;
     /**
     * Controls how Network Security Manager handles remediation when a resource already has a customer-created WebACL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#existing_customer_web_acl_resolution CcPolicy#existing_customer_web_acl_resolution}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#existing_customer_web_acl_resolution CcPolicy#existing_customer_web_acl_resolution}
     */
     readonly existingCustomerWebAclResolution?: string;
 }
@@ -698,21 +989,27 @@ export class WafConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface PolicyConfigurationProperty {
     /**
+    * Internet gateway firewall policy settings. Populated only for IGW_FIREWALL firewall type policies.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#igw_firewall_config CcPolicy#igw_firewall_config}
+    */
+    readonly igwFirewallConfig?: IgwFirewallConfigProperty;
+    /**
     * Controls automatic remediation of non-compliant resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#remediation_enabled CcPolicy#remediation_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#remediation_enabled CcPolicy#remediation_enabled}
     */
     readonly remediationEnabled?: boolean | cdktn.IResolvable;
     /**
     * Controls automatic cleanup of unused resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#resources_clean_up CcPolicy#resources_clean_up}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#resources_clean_up CcPolicy#resources_clean_up}
     */
     readonly resourcesCleanUp?: boolean | cdktn.IResolvable;
     /**
     * WAF-specific policy settings. Populated only for WAF firewall type policies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#waf_config CcPolicy#waf_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#waf_config CcPolicy#waf_config}
     */
     readonly wafConfig?: WafConfigProperty;
 }
@@ -734,6 +1031,10 @@ export class PolicyConfigurationPropertyOutputReference extends cdktn.ComplexObj
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._igwFirewallConfig?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.igwFirewallConfig = this._igwFirewallConfig?.internalValue;
+        }
         if (this._remediationEnabled !== undefined) {
             hasAnyValues = true;
             internalValueResult.remediationEnabled = this._remediationEnabled;
@@ -753,6 +1054,7 @@ export class PolicyConfigurationPropertyOutputReference extends cdktn.ComplexObj
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._igwFirewallConfig.internalValue = undefined;
             this._remediationEnabled = undefined;
             this._resourcesCleanUp = undefined;
             this._wafConfig.internalValue = undefined;
@@ -764,10 +1066,27 @@ export class PolicyConfigurationPropertyOutputReference extends cdktn.ComplexObj
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._igwFirewallConfig.internalValue = value.igwFirewallConfig;
             this._remediationEnabled = value.remediationEnabled;
             this._resourcesCleanUp = value.resourcesCleanUp;
             this._wafConfig.internalValue = value.wafConfig;
         }
+    }
+
+    // igw_firewall_config - computed: true, optional: true, required: false
+    private _igwFirewallConfig = new IgwFirewallConfigPropertyOutputReference(this, "igw_firewall_config");
+    public get igwFirewallConfig() {
+        return this._igwFirewallConfig;
+    }
+    public putIgwFirewallConfig(value: IgwFirewallConfigProperty) {
+        this._igwFirewallConfig.internalValue = value;
+    }
+    public resetIgwFirewallConfig() {
+        this._igwFirewallConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get igwFirewallConfigInput() {
+        return this._igwFirewallConfig.internalValue;
     }
 
     // remediation_enabled - computed: true, optional: true, required: false
@@ -820,11 +1139,11 @@ export class PolicyConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#key CcPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#key CcPolicy#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networksecuritymanager_policy#value CcPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networksecuritymanager_policy#value CcPolicy#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcConnectionTypeProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration that defines the base URL and additional request parameters needed during connection creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#connection_properties CcConnectionType#connection_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#connection_properties CcConnectionType#connection_properties}
     */
     readonly connectionProperties?: CcConnectionType.ConnectionPropertiesConfigurationProperty;
     /**
     * The name of the connection type. Must be prefixed with REST-.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#connection_type CcConnectionType#connection_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#connection_type CcConnectionType#connection_type}
     */
     readonly connectionType: string;
     /**
     * Configuration that defines supported authentication types and required properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#connector_authentication_configuration CcConnectionType#connector_authentication_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#connector_authentication_configuration CcConnectionType#connector_authentication_configuration}
     */
     readonly connectorAuthenticationConfiguration?: CcConnectionType.ConnectorAuthenticationConfigurationProperty;
     /**
     * A description of the connection type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#description CcConnectionType#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#description CcConnectionType#description}
     */
     readonly description?: string;
     /**
     * The integration type for the connection. Currently only REST is supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#integration_type CcConnectionType#integration_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#integration_type CcConnectionType#integration_type}
     */
     readonly integrationType?: string;
     /**
     * Configuration for HTTP request and response handling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#rest_configuration CcConnectionType#rest_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#rest_configuration CcConnectionType#rest_configuration}
     */
     readonly restConfiguration: CcConnectionType.RestConfigurationProperty;
     /**
     * Tags to assign to the connection type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#tags CcConnectionType#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#tags CcConnectionType#tags}
     */
     readonly tags?: CcConnectionType.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type awscc_glue_connection_type}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type awscc_glue_connection_type}
 */
 export class CcConnectionType extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcConnectionType extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnectionType resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnectionType to import
-    * @param importFromId The id of the existing CcConnectionType that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnectionType that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnectionType to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -113,7 +113,7 @@ export class CcConnectionType extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type awscc_glue_connection_type} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type awscc_glue_connection_type} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -124,7 +124,7 @@ export class CcConnectionType extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_connection_type',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -4160,43 +4160,43 @@ export interface ConnectorPropertyProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -4416,43 +4416,43 @@ export interface UrlProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -4650,13 +4650,13 @@ export interface ConnectionPropertiesConfigurationProperty {
     /**
     * Key-value pairs of additional request parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#additional_request_parameters CcConnectionType#additional_request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#additional_request_parameters CcConnectionType#additional_request_parameters}
     */
     readonly additionalRequestParameters?: ConnectorPropertyProperty[] | cdktn.IResolvable;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#url CcConnectionType#url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#url CcConnectionType#url}
     */
     readonly url?: UrlProperty;
 }
@@ -4744,31 +4744,31 @@ export interface SecretConnectorPropertyProperty {
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -4922,31 +4922,31 @@ export interface UsernameProperty {
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -5100,13 +5100,13 @@ export interface BasicAuthenticationPropertiesProperty {
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#password CcConnectionType#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#password CcConnectionType#password}
     */
     readonly password?: SecretConnectorPropertyProperty;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#username CcConnectionType#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#username CcConnectionType#username}
     */
     readonly username?: UsernameProperty;
 }
@@ -5194,31 +5194,31 @@ export interface AuthenticationParametersProperty {
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -5392,7 +5392,7 @@ export class AuthenticationParametersPropertyList extends cdktn.ComplexList {
 }
 export interface CustomAuthenticationPropertiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authentication_parameters CcConnectionType#authentication_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#authentication_parameters CcConnectionType#authentication_parameters}
     */
     readonly authenticationParameters?: AuthenticationParametersProperty[] | cdktn.IResolvable;
 }
@@ -5458,43 +5458,43 @@ export interface AuthorizationCodeProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -5692,43 +5692,43 @@ export interface AuthorizationCodeUrlProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -5926,31 +5926,31 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizati
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -6104,31 +6104,31 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizati
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -6282,43 +6282,43 @@ export interface PromptProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -6516,43 +6516,43 @@ export interface RedirectUriProperty {
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -6750,43 +6750,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizati
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -6984,43 +6984,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizati
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -7218,43 +7218,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizati
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -7474,61 +7474,61 @@ export interface ConnectorAuthorizationCodePropertiesProperty {
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authorization_code CcConnectionType#authorization_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#authorization_code CcConnectionType#authorization_code}
     */
     readonly authorizationCode?: AuthorizationCodeProperty;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authorization_code_url CcConnectionType#authorization_code_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#authorization_code_url CcConnectionType#authorization_code_url}
     */
     readonly authorizationCodeUrl?: AuthorizationCodeUrlProperty;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#client_id CcConnectionType#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#client_id CcConnectionType#client_id}
     */
     readonly clientId?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesClientIdProperty;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#client_secret CcConnectionType#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#client_secret CcConnectionType#client_secret}
     */
     readonly clientSecret?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesClientSecretProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
     */
     readonly contentType?: string;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#prompt CcConnectionType#prompt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#prompt CcConnectionType#prompt}
     */
     readonly prompt?: PromptProperty;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#redirect_uri CcConnectionType#redirect_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#redirect_uri CcConnectionType#redirect_uri}
     */
     readonly redirectUri?: RedirectUriProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#scope CcConnectionType#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#scope CcConnectionType#scope}
     */
     readonly scope?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesScopeProperty;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
     */
     readonly tokenUrl?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesTokenUrlProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
     */
     readonly tokenUrlParameters?: ConnectorAuthenticationConfigurationOAuth2PropertiesAuthorizationCodePropertiesTokenUrlParametersProperty[] | cdktn.IResolvable;
 }
@@ -7814,31 +7814,31 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesClientCrede
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -7992,31 +7992,31 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesClientCrede
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -8170,43 +8170,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesClientCrede
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -8404,43 +8404,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesClientCrede
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -8638,43 +8638,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesClientCrede
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -8894,37 +8894,37 @@ export interface ClientCredentialsPropertiesProperty {
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#client_id CcConnectionType#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#client_id CcConnectionType#client_id}
     */
     readonly clientId?: ConnectorAuthenticationConfigurationOAuth2PropertiesClientCredentialsPropertiesClientIdProperty;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#client_secret CcConnectionType#client_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#client_secret CcConnectionType#client_secret}
     */
     readonly clientSecret?: ConnectorAuthenticationConfigurationOAuth2PropertiesClientCredentialsPropertiesClientSecretProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
     */
     readonly contentType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#scope CcConnectionType#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#scope CcConnectionType#scope}
     */
     readonly scope?: ConnectorAuthenticationConfigurationOAuth2PropertiesClientCredentialsPropertiesScopeProperty;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
     */
     readonly tokenUrl?: ConnectorAuthenticationConfigurationOAuth2PropertiesClientCredentialsPropertiesTokenUrlProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
     */
     readonly tokenUrlParameters?: ConnectorAuthenticationConfigurationOAuth2PropertiesClientCredentialsPropertiesTokenUrlParametersProperty[] | cdktn.IResolvable;
 }
@@ -9122,31 +9122,31 @@ export interface JwtTokenProperty {
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property. Must be SECRET for secret properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -9300,43 +9300,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPr
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -9534,43 +9534,43 @@ export interface ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPr
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -9788,27 +9788,27 @@ export class ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerProper
 }
 export interface JWTBearerPropertiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_type CcConnectionType#content_type}
     */
     readonly contentType?: string;
     /**
     * Defines a secret property configuration. SECRET-type properties cannot have DefaultValue or AllowedValues.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#jwt_token CcConnectionType#jwt_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#jwt_token CcConnectionType#jwt_token}
     */
     readonly jwtToken?: JwtTokenProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * Defines a property configuration for connection types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url CcConnectionType#token_url}
     */
     readonly tokenUrl?: ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPropertiesTokenUrlProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#token_url_parameters CcConnectionType#token_url_parameters}
     */
     readonly tokenUrlParameters?: ConnectorAuthenticationConfigurationOAuth2PropertiesJwtBearerPropertiesTokenUrlParametersProperty[] | cdktn.IResolvable;
 }
@@ -9962,25 +9962,25 @@ export interface ConnectorOAuth2PropertiesProperty {
     /**
     * OAuth2 authorization code configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authorization_code_properties CcConnectionType#authorization_code_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#authorization_code_properties CcConnectionType#authorization_code_properties}
     */
     readonly authorizationCodeProperties?: ConnectorAuthorizationCodePropertiesProperty;
     /**
     * OAuth2 client credentials configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#client_credentials_properties CcConnectionType#client_credentials_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#client_credentials_properties CcConnectionType#client_credentials_properties}
     */
     readonly clientCredentialsProperties?: ClientCredentialsPropertiesProperty;
     /**
     * JWT bearer token configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#jwt_bearer_properties CcConnectionType#jwt_bearer_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#jwt_bearer_properties CcConnectionType#jwt_bearer_properties}
     */
     readonly jwtBearerProperties?: JWTBearerPropertiesProperty;
     /**
     * The OAuth2 grant type to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#o_auth_2_grant_type CcConnectionType#o_auth_2_grant_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#o_auth_2_grant_type CcConnectionType#o_auth_2_grant_type}
     */
     readonly oAuth2GrantType?: string;
 }
@@ -10112,25 +10112,25 @@ export interface ConnectorAuthenticationConfigurationProperty {
     /**
     * A list of authentication types supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#authentication_types CcConnectionType#authentication_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#authentication_types CcConnectionType#authentication_types}
     */
     readonly authenticationTypes?: string[];
     /**
     * Basic authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#basic_authentication_properties CcConnectionType#basic_authentication_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#basic_authentication_properties CcConnectionType#basic_authentication_properties}
     */
     readonly basicAuthenticationProperties?: BasicAuthenticationPropertiesProperty;
     /**
     * Custom authentication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#custom_authentication_properties CcConnectionType#custom_authentication_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#custom_authentication_properties CcConnectionType#custom_authentication_properties}
     */
     readonly customAuthenticationProperties?: CustomAuthenticationPropertiesProperty;
     /**
     * OAuth2 configuration container.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#o_auth_2_properties CcConnectionType#o_auth_2_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#o_auth_2_properties CcConnectionType#o_auth_2_properties}
     */
     readonly oAuth2Properties?: ConnectorOAuth2PropertiesProperty;
 }
@@ -10262,19 +10262,19 @@ export interface BetweenConfigurationProperty {
     /**
     * The parameter name used for the upper bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
     */
     readonly highBoundKey?: string;
     /**
     * The parameter name used for the lower bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
     */
     readonly lowBoundKey?: string;
     /**
     * A template string for constructing the BETWEEN filter expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#template CcConnectionType#template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#template CcConnectionType#template}
     */
     readonly template?: string;
 }
@@ -10384,25 +10384,25 @@ export interface FilterOverridesProperty {
     /**
     * Configuration that defines how BETWEEN range filter operations are translated into REST API request parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
     */
     readonly betweenConfiguration?: BetweenConfigurationProperty;
     /**
     * The date and time format for filter expressions on this field, overriding the global DateTimeFormat.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
     */
     readonly dateTimeFormat?: string;
     /**
     * An override for the field name to use in filter expressions, if different from the schema field name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#field_name CcConnectionType#field_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#field_name CcConnectionType#field_name}
     */
     readonly fieldName?: string;
     /**
     * A map of logical filter operators to their field-specific API representations, overriding the global operator mappings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
     */
     readonly operatorMappings?: { [key: string]: string };
 }
@@ -10534,49 +10534,49 @@ export interface FieldDefinitionProperty {
     /**
     * The data type of the field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#field_data_type CcConnectionType#field_data_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#field_data_type CcConnectionType#field_data_type}
     */
     readonly fieldDataType?: string;
     /**
     * Configuration that defines per-field overrides for filter behavior, allowing individual fields to customize how filter operations are applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_overrides CcConnectionType#filter_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_overrides CcConnectionType#filter_overrides}
     */
     readonly filterOverrides?: FilterOverridesProperty;
     /**
     * Indicates whether this field can contain null values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#is_nullable CcConnectionType#is_nullable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#is_nullable CcConnectionType#is_nullable}
     */
     readonly isNullable?: boolean | cdktn.IResolvable;
     /**
     * Indicates whether this field can be used for ordering results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#is_orderable CcConnectionType#is_orderable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#is_orderable CcConnectionType#is_orderable}
     */
     readonly isOrderable?: boolean | cdktn.IResolvable;
     /**
     * Indicates whether this field can be used for partitioning queries to the data source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#is_partitionable CcConnectionType#is_partitionable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#is_partitionable CcConnectionType#is_partitionable}
     */
     readonly isPartitionable?: boolean | cdktn.IResolvable;
     /**
     * Indicates whether this field can be used in filter predicates when querying data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#is_queryable CcConnectionType#is_queryable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#is_queryable CcConnectionType#is_queryable}
     */
     readonly isQueryable?: boolean | cdktn.IResolvable;
     /**
     * The name of the field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * The format pattern for parsing date values from API responses. Accepts Java DateTimeFormatter patterns, EPOCH_SECONDS, or EPOCH_MILLIS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#response_date_format CcConnectionType#response_date_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#response_date_format CcConnectionType#response_date_format}
     */
     readonly responseDateFormat?: string;
 }
@@ -10816,19 +10816,19 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationFilterC
     /**
     * The parameter name used for the upper bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
     */
     readonly highBoundKey?: string;
     /**
     * The parameter name used for the lower bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
     */
     readonly lowBoundKey?: string;
     /**
     * A template string for constructing the BETWEEN filter expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#template CcConnectionType#template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#template CcConnectionType#template}
     */
     readonly template?: string;
 }
@@ -10938,19 +10938,19 @@ export interface FilterStringConfigurationProperty {
     /**
     * The query parameter name used to send the constructed filter expression string in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#query_parameter_name CcConnectionType#query_parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#query_parameter_name CcConnectionType#query_parameter_name}
     */
     readonly queryParameterName?: string;
     /**
     * The character used to quote values when QuoteStringValues is true. Defaults to double quotes if not specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#quote_character CcConnectionType#quote_character}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#quote_character CcConnectionType#quote_character}
     */
     readonly quoteCharacter?: string;
     /**
     * Indicates whether string and date values should be wrapped with a quote character in the filter expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#quote_string_values CcConnectionType#quote_string_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#quote_string_values CcConnectionType#quote_string_values}
     */
     readonly quoteStringValues?: boolean | cdktn.IResolvable;
 }
@@ -11060,37 +11060,37 @@ export interface FilterConfigurationProperty {
     /**
     * Configuration that defines how BETWEEN range filter operations are translated into REST API request parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
     */
     readonly betweenConfiguration?: RestConfigurationEntityConfigurationsSourceConfigurationFilterConfigurationBetweenConfigurationProperty;
     /**
     * The global date and time format for filter expressions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
     */
     readonly dateTimeFormat?: string;
     /**
     * The strategy for applying filters to requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_mode CcConnectionType#filter_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_mode CcConnectionType#filter_mode}
     */
     readonly filterMode?: string;
     /**
     * Configuration for constructing filter expression strings when using the FILTER_STRING filter mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_string_configuration CcConnectionType#filter_string_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_string_configuration CcConnectionType#filter_string_configuration}
     */
     readonly filterStringConfiguration?: FilterStringConfigurationProperty;
     /**
     * A map of logical filter operators to their API-specific string representations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
     */
     readonly operatorMappings?: { [key: string]: string };
     /**
     * Indicates whether surrounding double quotes should be stripped from filter values before processing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#strip_quotes CcConnectionType#strip_quotes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#strip_quotes CcConnectionType#strip_quotes}
     */
     readonly stripQuotes?: boolean | cdktn.IResolvable;
 }
@@ -11266,13 +11266,13 @@ export interface ResponseExtractionMappingProperty {
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -11360,25 +11360,25 @@ export interface ExtractedParameterProperty {
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: ResponseExtractionMappingProperty;
 }
@@ -11510,13 +11510,13 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -11604,25 +11604,25 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationNextPageValueProperty;
 }
@@ -11754,13 +11754,13 @@ export interface CursorConfigurationProperty {
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
     */
     readonly limitParameter?: ExtractedParameterProperty;
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#next_page CcConnectionType#next_page}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#next_page CcConnectionType#next_page}
     */
     readonly nextPage?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationCursorConfigurationNextPageProperty;
 }
@@ -11848,13 +11848,13 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -11942,25 +11942,25 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationLimitParameterValueProperty;
 }
@@ -12092,13 +12092,13 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -12186,25 +12186,25 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationPaginat
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationOffsetParameterValueProperty;
 }
@@ -12336,13 +12336,13 @@ export interface OffsetConfigurationProperty {
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
     */
     readonly limitParameter?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationLimitParameterProperty;
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#offset_parameter CcConnectionType#offset_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#offset_parameter CcConnectionType#offset_parameter}
     */
     readonly offsetParameter?: RestConfigurationEntityConfigurationsSourceConfigurationPaginationConfigurationOffsetConfigurationOffsetParameterProperty;
 }
@@ -12430,13 +12430,13 @@ export interface PaginationConfigurationProperty {
     /**
     * Cursor-based pagination configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#cursor_configuration CcConnectionType#cursor_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#cursor_configuration CcConnectionType#cursor_configuration}
     */
     readonly cursorConfiguration?: CursorConfigurationProperty;
     /**
     * Offset-based pagination configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#offset_configuration CcConnectionType#offset_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#offset_configuration CcConnectionType#offset_configuration}
     */
     readonly offsetConfiguration?: OffsetConfigurationProperty;
 }
@@ -12524,43 +12524,43 @@ export interface RestConfigurationEntityConfigurationsSourceConfigurationRequest
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -12780,13 +12780,13 @@ export interface ResponseConfigurationProperty {
     /**
     * JSON path expression for error information location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#error_path CcConnectionType#error_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#error_path CcConnectionType#error_path}
     */
     readonly errorPath?: string;
     /**
     * JSON path expression for result data location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#result_path CcConnectionType#result_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#result_path CcConnectionType#result_path}
     */
     readonly resultPath?: string;
 }
@@ -12874,37 +12874,37 @@ export interface SourceConfigurationProperty {
     /**
     * Configuration that defines how filter predicates are applied to REST API requests, supporting both query parameter and filter string strategies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_configuration CcConnectionType#filter_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_configuration CcConnectionType#filter_configuration}
     */
     readonly filterConfiguration?: FilterConfigurationProperty;
     /**
     * Configuration for handling paginated responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#pagination_configuration CcConnectionType#pagination_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#pagination_configuration CcConnectionType#pagination_configuration}
     */
     readonly paginationConfiguration?: PaginationConfigurationProperty;
     /**
     * The HTTP method to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * Request parameters configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_parameters CcConnectionType#request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_parameters CcConnectionType#request_parameters}
     */
     readonly requestParameters?: RestConfigurationEntityConfigurationsSourceConfigurationRequestParametersProperty[] | cdktn.IResolvable;
     /**
     * The URL path for the REST endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
     */
     readonly requestPath?: string;
     /**
     * Configuration for parsing JSON responses from REST API calls.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#response_configuration CcConnectionType#response_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#response_configuration CcConnectionType#response_configuration}
     */
     readonly responseConfiguration?: ResponseConfigurationProperty;
 }
@@ -13080,13 +13080,13 @@ export interface EntityConfigurationProperty {
     /**
     * The schema definition for this entity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#schema CcConnectionType#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#schema CcConnectionType#schema}
     */
     readonly schema?: { [key: string]: FieldDefinitionProperty } | cdktn.IResolvable;
     /**
     * Configuration that defines how to make requests to endpoints.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#source_configuration CcConnectionType#source_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#source_configuration CcConnectionType#source_configuration}
     */
     readonly sourceConfiguration?: SourceConfigurationProperty;
 }
@@ -13194,19 +13194,19 @@ export interface RestConfigurationGlobalSourceConfigurationFilterConfigurationBe
     /**
     * The parameter name used for the upper bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#high_bound_key CcConnectionType#high_bound_key}
     */
     readonly highBoundKey?: string;
     /**
     * The parameter name used for the lower bound value in a BETWEEN filter operation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#low_bound_key CcConnectionType#low_bound_key}
     */
     readonly lowBoundKey?: string;
     /**
     * A template string for constructing the BETWEEN filter expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#template CcConnectionType#template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#template CcConnectionType#template}
     */
     readonly template?: string;
 }
@@ -13316,19 +13316,19 @@ export interface RestConfigurationGlobalSourceConfigurationFilterConfigurationFi
     /**
     * The query parameter name used to send the constructed filter expression string in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#query_parameter_name CcConnectionType#query_parameter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#query_parameter_name CcConnectionType#query_parameter_name}
     */
     readonly queryParameterName?: string;
     /**
     * The character used to quote values when QuoteStringValues is true. Defaults to double quotes if not specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#quote_character CcConnectionType#quote_character}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#quote_character CcConnectionType#quote_character}
     */
     readonly quoteCharacter?: string;
     /**
     * Indicates whether string and date values should be wrapped with a quote character in the filter expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#quote_string_values CcConnectionType#quote_string_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#quote_string_values CcConnectionType#quote_string_values}
     */
     readonly quoteStringValues?: boolean | cdktn.IResolvable;
 }
@@ -13438,37 +13438,37 @@ export interface RestConfigurationGlobalSourceConfigurationFilterConfigurationPr
     /**
     * Configuration that defines how BETWEEN range filter operations are translated into REST API request parameters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#between_configuration CcConnectionType#between_configuration}
     */
     readonly betweenConfiguration?: RestConfigurationGlobalSourceConfigurationFilterConfigurationBetweenConfigurationProperty;
     /**
     * The global date and time format for filter expressions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#date_time_format CcConnectionType#date_time_format}
     */
     readonly dateTimeFormat?: string;
     /**
     * The strategy for applying filters to requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_mode CcConnectionType#filter_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_mode CcConnectionType#filter_mode}
     */
     readonly filterMode?: string;
     /**
     * Configuration for constructing filter expression strings when using the FILTER_STRING filter mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_string_configuration CcConnectionType#filter_string_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_string_configuration CcConnectionType#filter_string_configuration}
     */
     readonly filterStringConfiguration?: RestConfigurationGlobalSourceConfigurationFilterConfigurationFilterStringConfigurationProperty;
     /**
     * A map of logical filter operators to their API-specific string representations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#operator_mappings CcConnectionType#operator_mappings}
     */
     readonly operatorMappings?: { [key: string]: string };
     /**
     * Indicates whether surrounding double quotes should be stripped from filter values before processing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#strip_quotes CcConnectionType#strip_quotes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#strip_quotes CcConnectionType#strip_quotes}
     */
     readonly stripQuotes?: boolean | cdktn.IResolvable;
 }
@@ -13644,13 +13644,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -13738,25 +13738,25 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterValueProperty;
 }
@@ -13888,13 +13888,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -13982,25 +13982,25 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationCursorConfigurationNextPageValueProperty;
 }
@@ -14132,13 +14132,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
     */
     readonly limitParameter?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationCursorConfigurationLimitParameterProperty;
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#next_page CcConnectionType#next_page}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#next_page CcConnectionType#next_page}
     */
     readonly nextPage?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationCursorConfigurationNextPageProperty;
 }
@@ -14226,13 +14226,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -14320,25 +14320,25 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationOffsetConfigurationLimitParameterValueProperty;
 }
@@ -14470,13 +14470,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * A JSON path expression to extract a value from response body.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#content_path CcConnectionType#content_path}
     */
     readonly contentPath?: string;
     /**
     * The name of an HTTP response header from which to extract the value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#header_key CcConnectionType#header_key}
     */
     readonly headerKey?: string;
 }
@@ -14564,25 +14564,25 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * The default value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * The parameter key name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
     * Specifies where to place the parameter in requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * Defines how to extract values from HTTP responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationOffsetConfigurationOffsetParameterValueProperty;
 }
@@ -14714,13 +14714,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#limit_parameter CcConnectionType#limit_parameter}
     */
     readonly limitParameter?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationOffsetConfigurationLimitParameterProperty;
     /**
     * Parameter extraction configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#offset_parameter CcConnectionType#offset_parameter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#offset_parameter CcConnectionType#offset_parameter}
     */
     readonly offsetParameter?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationOffsetConfigurationOffsetParameterProperty;
 }
@@ -14808,13 +14808,13 @@ export interface RestConfigurationGlobalSourceConfigurationPaginationConfigurati
     /**
     * Cursor-based pagination configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#cursor_configuration CcConnectionType#cursor_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#cursor_configuration CcConnectionType#cursor_configuration}
     */
     readonly cursorConfiguration?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationCursorConfigurationProperty;
     /**
     * Offset-based pagination configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#offset_configuration CcConnectionType#offset_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#offset_configuration CcConnectionType#offset_configuration}
     */
     readonly offsetConfiguration?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationOffsetConfigurationProperty;
 }
@@ -14902,43 +14902,43 @@ export interface RestConfigurationGlobalSourceConfigurationRequestParametersProp
     /**
     * A list of allowed values for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#allowed_values CcConnectionType#allowed_values}
     */
     readonly allowedValues?: string[];
     /**
     * The default value for the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#default_value CcConnectionType#default_value}
     */
     readonly defaultValue?: string;
     /**
     * A key name to use when sending this property in API requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key_override CcConnectionType#key_override}
     */
     readonly keyOverride?: string;
     /**
     * The name of the property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#name CcConnectionType#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#name CcConnectionType#name}
     */
     readonly name?: string;
     /**
     * Specifies where this property should be included in REST requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_location CcConnectionType#property_location}
     */
     readonly propertyLocation?: string;
     /**
     * The data type of this property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#property_type CcConnectionType#property_type}
     */
     readonly propertyType?: string;
     /**
     * Indicates whether the property is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#required CcConnectionType#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#required CcConnectionType#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -15158,13 +15158,13 @@ export interface RestConfigurationGlobalSourceConfigurationResponseConfiguration
     /**
     * JSON path expression for error information location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#error_path CcConnectionType#error_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#error_path CcConnectionType#error_path}
     */
     readonly errorPath?: string;
     /**
     * JSON path expression for result data location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#result_path CcConnectionType#result_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#result_path CcConnectionType#result_path}
     */
     readonly resultPath?: string;
 }
@@ -15252,37 +15252,37 @@ export interface GlobalSourceConfigurationProperty {
     /**
     * Configuration that defines how filter predicates are applied to REST API requests, supporting both query parameter and filter string strategies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#filter_configuration CcConnectionType#filter_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#filter_configuration CcConnectionType#filter_configuration}
     */
     readonly filterConfiguration?: RestConfigurationGlobalSourceConfigurationFilterConfigurationProperty;
     /**
     * Configuration for handling paginated responses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#pagination_configuration CcConnectionType#pagination_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#pagination_configuration CcConnectionType#pagination_configuration}
     */
     readonly paginationConfiguration?: RestConfigurationGlobalSourceConfigurationPaginationConfigurationProperty;
     /**
     * The HTTP method to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * Request parameters configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_parameters CcConnectionType#request_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_parameters CcConnectionType#request_parameters}
     */
     readonly requestParameters?: RestConfigurationGlobalSourceConfigurationRequestParametersProperty[] | cdktn.IResolvable;
     /**
     * The URL path for the REST endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
     */
     readonly requestPath?: string;
     /**
     * Configuration for parsing JSON responses from REST API calls.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#response_configuration CcConnectionType#response_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#response_configuration CcConnectionType#response_configuration}
     */
     readonly responseConfiguration?: RestConfigurationGlobalSourceConfigurationResponseConfigurationProperty;
 }
@@ -15458,13 +15458,13 @@ export interface ValidationEndpointConfigurationProperty {
     /**
     * The HTTP method to use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_method CcConnectionType#request_method}
     */
     readonly requestMethod?: string;
     /**
     * The URL path for the REST endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#request_path CcConnectionType#request_path}
     */
     readonly requestPath?: string;
 }
@@ -15552,19 +15552,19 @@ export interface RestConfigurationProperty {
     /**
     * A map of entity configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#entity_configurations CcConnectionType#entity_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#entity_configurations CcConnectionType#entity_configurations}
     */
     readonly entityConfigurations?: { [key: string]: EntityConfigurationProperty } | cdktn.IResolvable;
     /**
     * Configuration that defines how to make requests to endpoints.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#global_source_configuration CcConnectionType#global_source_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#global_source_configuration CcConnectionType#global_source_configuration}
     */
     readonly globalSourceConfiguration?: GlobalSourceConfigurationProperty;
     /**
     * Configuration for the validation endpoint. Only supports RequestMethod and RequestPath.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#validation_endpoint_configuration CcConnectionType#validation_endpoint_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#validation_endpoint_configuration CcConnectionType#validation_endpoint_configuration}
     */
     readonly validationEndpointConfiguration?: ValidationEndpointConfigurationProperty;
 }
@@ -15672,11 +15672,11 @@ export class RestConfigurationPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#key CcConnectionType#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#key CcConnectionType#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_connection_type#value CcConnectionType#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_connection_type#value CcConnectionType#value}
     */
     readonly value?: string;
 }

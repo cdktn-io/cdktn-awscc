@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcEventBusProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the event bus. Control characters and Unicode line separators are not allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#description CcEventBus#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#description CcEventBus#description}
     */
     readonly description?: string;
     /**
     * Encryption configuration for the event bus. The service stores and returns the customer managed key as its key ARN. The key ARN is recommended so that drift detection stays accurate. A key ID is also accepted and is matched to the returned key ARN when CloudFormation checks for drift; a key alias is accepted but can be reported as a value difference, because an alias cannot be matched to the key ARN it points to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#encryption_configuration CcEventBus#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#encryption_configuration CcEventBus#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcEventBus.EncryptionConfigurationProperty;
     /**
     * The name of the event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#name CcEventBus#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#name CcEventBus#name}
     */
     readonly name: string;
     /**
     * The event storage configuration for the event bus, which controls the number of days events are retained on the bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#storage_configuration CcEventBus#storage_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#storage_configuration CcEventBus#storage_configuration}
     */
     readonly storageConfiguration?: CcEventBus.StorageConfigurationProperty;
     /**
     * The tags assigned to the event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#tags CcEventBus#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#tags CcEventBus#tags}
     */
     readonly tags?: CcEventBus.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus awscc_eventsv2_event_bus}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus awscc_eventsv2_event_bus}
 */
 export class CcEventBus extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcEventBus extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventBus resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventBus to import
-    * @param importFromId The id of the existing CcEventBus that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventBus that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventBus to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -78,7 +78,7 @@ export class CcEventBus extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus awscc_eventsv2_event_bus} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus awscc_eventsv2_event_bus} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -89,7 +89,7 @@ export class CcEventBus extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eventsv2_event_bus',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -375,7 +375,7 @@ export interface EncryptionConfigurationProperty {
     /**
     * The identifier of the AWS KMS customer managed key that the event bus uses to encrypt events. You can specify the key ARN, key ID, alias name, or alias ARN. If you do not specify a key, EventBridge uses an AWS owned key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#kms_key_identifier CcEventBus#kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#kms_key_identifier CcEventBus#kms_key_identifier}
     */
     readonly kmsKeyIdentifier?: string;
 }
@@ -441,7 +441,7 @@ export interface StorageConfigurationProperty {
     /**
     * The number of days events are retained on the event bus for replay, 1-365.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#retention_period_in_days CcEventBus#retention_period_in_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#retention_period_in_days CcEventBus#retention_period_in_days}
     */
     readonly retentionPeriodInDays?: number;
 }
@@ -507,13 +507,13 @@ export interface TagProperty {
     /**
     * The tag key. For each resource, each tag key must be unique and each key can have only one value; keys are case sensitive. A key cannot begin or end with a whitespace character; whitespace inside the key is allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#key CcEventBus#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#key CcEventBus#key}
     */
     readonly key?: string;
     /**
     * The tag value. May be empty. A value cannot begin or end with a whitespace character; whitespace inside the value is allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/eventsv2_event_bus#value CcEventBus#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_bus#value CcEventBus#value}
     */
     readonly value?: string;
 }

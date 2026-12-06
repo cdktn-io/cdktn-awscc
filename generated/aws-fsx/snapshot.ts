@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the snapshot.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#name CcSnapshot#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#name CcSnapshot#name}
     */
     readonly name: string;
     /**
     * A list of Tag values, with a maximum of 50 elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#tags CcSnapshot#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#tags CcSnapshot#tags}
     */
     readonly tags?: CcSnapshot.TagProperty[] | cdktn.IResolvable;
     /**
     * The ID of the volume that the snapshot is of.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#volume_id CcSnapshot#volume_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#volume_id CcSnapshot#volume_id}
     */
     readonly volumeId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot awscc_fsx_snapshot}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot awscc_fsx_snapshot}
 */
 export class CcSnapshot extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSnapshot resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSnapshot to import
-    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSnapshot to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot awscc_fsx_snapshot} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot awscc_fsx_snapshot} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_fsx_snapshot',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -240,13 +240,13 @@ export interface TagProperty {
     /**
     * A value that specifies the TagKey, the name of the tag. Tag keys must be unique for the resource to which they are attached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#key CcSnapshot#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#key CcSnapshot#key}
     */
     readonly key?: string;
     /**
     * A value that specifies the TagValue, the value assigned to the corresponding tag key. Tag values can be null and don't have to be unique in a tag set. For example, you can have a key-value pair in a tag set of finances : April and also of payroll : April.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/fsx_snapshot#value CcSnapshot#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fsx_snapshot#value CcSnapshot#value}
     */
     readonly value?: string;
 }

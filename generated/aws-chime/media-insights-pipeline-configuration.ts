@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,35 +10,35 @@ export interface CcMediaInsightsPipelineConfigurationProps extends cdktn.Terrafo
     /**
     * The elements in the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#elements CcMediaInsightsPipelineConfiguration#elements}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#elements CcMediaInsightsPipelineConfiguration#elements}
     */
     readonly elements: CcMediaInsightsPipelineConfiguration.MediaInsightsPipelineConfigurationElementProperty[] | cdktn.IResolvable;
     /**
     * The name of the media insights pipeline configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#media_insights_pipeline_configuration_name CcMediaInsightsPipelineConfiguration#media_insights_pipeline_configuration_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#media_insights_pipeline_configuration_name CcMediaInsightsPipelineConfiguration#media_insights_pipeline_configuration_name}
     */
     readonly mediaInsightsPipelineConfigurationName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#real_time_alert_configuration CcMediaInsightsPipelineConfiguration#real_time_alert_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#real_time_alert_configuration CcMediaInsightsPipelineConfiguration#real_time_alert_configuration}
     */
     readonly realTimeAlertConfiguration?: CcMediaInsightsPipelineConfiguration.RealTimeAlertConfigurationProperty;
     /**
     * The ARN of the role used by the service to access Amazon Web Services resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#resource_access_role_arn CcMediaInsightsPipelineConfiguration#resource_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#resource_access_role_arn CcMediaInsightsPipelineConfiguration#resource_access_role_arn}
     */
     readonly resourceAccessRoleArn: string;
     /**
     * The tags associated with the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#tags CcMediaInsightsPipelineConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#tags CcMediaInsightsPipelineConfiguration#tags}
     */
     readonly tags?: CcMediaInsightsPipelineConfiguration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration awscc_chime_media_insights_pipeline_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration awscc_chime_media_insights_pipeline_configuration}
 */
 export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResource {
 
@@ -54,7 +54,7 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
     * Generates CDKTN code for importing a CcMediaInsightsPipelineConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcMediaInsightsPipelineConfiguration to import
-    * @param importFromId The id of the existing CcMediaInsightsPipelineConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcMediaInsightsPipelineConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcMediaInsightsPipelineConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -85,7 +85,7 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration awscc_chime_media_insights_pipeline_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration awscc_chime_media_insights_pipeline_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +96,7 @@ export class CcMediaInsightsPipelineConfiguration extends cdktn.TerraformResourc
             terraformResourceType: 'awscc_chime_media_insights_pipeline_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -961,25 +961,25 @@ export interface PostCallAnalyticsSettingsProperty {
     /**
     * The content redaction output settings.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_output CcMediaInsightsPipelineConfiguration#content_redaction_output}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_output CcMediaInsightsPipelineConfiguration#content_redaction_output}
     */
     readonly contentRedactionOutput?: string;
     /**
     * The ARN of the role used by Transcribe to upload post-call analysis.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#data_access_role_arn CcMediaInsightsPipelineConfiguration#data_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#data_access_role_arn CcMediaInsightsPipelineConfiguration#data_access_role_arn}
     */
     readonly dataAccessRoleArn?: string;
     /**
     * The ID of the KMS key used to encrypt the output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#output_encryption_kms_key_id CcMediaInsightsPipelineConfiguration#output_encryption_kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#output_encryption_kms_key_id CcMediaInsightsPipelineConfiguration#output_encryption_kms_key_id}
     */
     readonly outputEncryptionKmsKeyId?: string;
     /**
     * The URL of the Amazon S3 bucket for post-call data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#output_location CcMediaInsightsPipelineConfiguration#output_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#output_location CcMediaInsightsPipelineConfiguration#output_location}
     */
     readonly outputLocation?: string;
 }
@@ -1111,77 +1111,77 @@ export interface AmazonTranscribeCallAnalyticsProcessorConfigurationProperty {
     /**
     * The categories to send to the insights target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#call_analytics_stream_categories CcMediaInsightsPipelineConfiguration#call_analytics_stream_categories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#call_analytics_stream_categories CcMediaInsightsPipelineConfiguration#call_analytics_stream_categories}
     */
     readonly callAnalyticsStreamCategories?: string[];
     /**
     * Labels all PII identified in the transcript.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#content_identification_type CcMediaInsightsPipelineConfiguration#content_identification_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#content_identification_type CcMediaInsightsPipelineConfiguration#content_identification_type}
     */
     readonly contentIdentificationType?: string;
     /**
     * Redacts all PII identified in the transcript.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_type CcMediaInsightsPipelineConfiguration#content_redaction_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_type CcMediaInsightsPipelineConfiguration#content_redaction_type}
     */
     readonly contentRedactionType?: string;
     /**
     * Enables partial result stabilization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#enable_partial_results_stabilization CcMediaInsightsPipelineConfiguration#enable_partial_results_stabilization}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#enable_partial_results_stabilization CcMediaInsightsPipelineConfiguration#enable_partial_results_stabilization}
     */
     readonly enablePartialResultsStabilization?: boolean | cdktn.IResolvable;
     /**
     * If true, partial results are filtered out.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#filter_partial_results CcMediaInsightsPipelineConfiguration#filter_partial_results}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#filter_partial_results CcMediaInsightsPipelineConfiguration#filter_partial_results}
     */
     readonly filterPartialResults?: boolean | cdktn.IResolvable;
     /**
     * The language code in the configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#language_code CcMediaInsightsPipelineConfiguration#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#language_code CcMediaInsightsPipelineConfiguration#language_code}
     */
     readonly languageCode?: string;
     /**
     * The name of the custom language model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#language_model_name CcMediaInsightsPipelineConfiguration#language_model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#language_model_name CcMediaInsightsPipelineConfiguration#language_model_name}
     */
     readonly languageModelName?: string;
     /**
     * The level of stability for partial results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#partial_results_stability CcMediaInsightsPipelineConfiguration#partial_results_stability}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#partial_results_stability CcMediaInsightsPipelineConfiguration#partial_results_stability}
     */
     readonly partialResultsStability?: string;
     /**
     * The types of PII to redact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#pii_entity_types CcMediaInsightsPipelineConfiguration#pii_entity_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#pii_entity_types CcMediaInsightsPipelineConfiguration#pii_entity_types}
     */
     readonly piiEntityTypes?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#post_call_analytics_settings CcMediaInsightsPipelineConfiguration#post_call_analytics_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#post_call_analytics_settings CcMediaInsightsPipelineConfiguration#post_call_analytics_settings}
     */
     readonly postCallAnalyticsSettings?: PostCallAnalyticsSettingsProperty;
     /**
     * The vocabulary filtering method.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_method CcMediaInsightsPipelineConfiguration#vocabulary_filter_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_method CcMediaInsightsPipelineConfiguration#vocabulary_filter_method}
     */
     readonly vocabularyFilterMethod?: string;
     /**
     * The name of the custom vocabulary filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_name CcMediaInsightsPipelineConfiguration#vocabulary_filter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_name CcMediaInsightsPipelineConfiguration#vocabulary_filter_name}
     */
     readonly vocabularyFilterName?: string;
     /**
     * The name of the custom vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_name CcMediaInsightsPipelineConfiguration#vocabulary_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_name CcMediaInsightsPipelineConfiguration#vocabulary_name}
     */
     readonly vocabularyName?: string;
 }
@@ -1511,109 +1511,109 @@ export interface AmazonTranscribeProcessorConfigurationProperty {
     /**
     * Labels all PII identified in the transcript.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#content_identification_type CcMediaInsightsPipelineConfiguration#content_identification_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#content_identification_type CcMediaInsightsPipelineConfiguration#content_identification_type}
     */
     readonly contentIdentificationType?: string;
     /**
     * Redacts all PII identified in the transcript.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_type CcMediaInsightsPipelineConfiguration#content_redaction_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#content_redaction_type CcMediaInsightsPipelineConfiguration#content_redaction_type}
     */
     readonly contentRedactionType?: string;
     /**
     * Enables partial result stabilization.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#enable_partial_results_stabilization CcMediaInsightsPipelineConfiguration#enable_partial_results_stabilization}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#enable_partial_results_stabilization CcMediaInsightsPipelineConfiguration#enable_partial_results_stabilization}
     */
     readonly enablePartialResultsStabilization?: boolean | cdktn.IResolvable;
     /**
     * If true, partial results are filtered out.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#filter_partial_results CcMediaInsightsPipelineConfiguration#filter_partial_results}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#filter_partial_results CcMediaInsightsPipelineConfiguration#filter_partial_results}
     */
     readonly filterPartialResults?: boolean | cdktn.IResolvable;
     /**
     * Turns language identification on or off.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#identify_language CcMediaInsightsPipelineConfiguration#identify_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#identify_language CcMediaInsightsPipelineConfiguration#identify_language}
     */
     readonly identifyLanguage?: boolean | cdktn.IResolvable;
     /**
     * Turns multiple language identification on or off.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#identify_multiple_languages CcMediaInsightsPipelineConfiguration#identify_multiple_languages}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#identify_multiple_languages CcMediaInsightsPipelineConfiguration#identify_multiple_languages}
     */
     readonly identifyMultipleLanguages?: boolean | cdktn.IResolvable;
     /**
     * The language code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#language_code CcMediaInsightsPipelineConfiguration#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#language_code CcMediaInsightsPipelineConfiguration#language_code}
     */
     readonly languageCode?: string;
     /**
     * The name of the custom language model.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#language_model_name CcMediaInsightsPipelineConfiguration#language_model_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#language_model_name CcMediaInsightsPipelineConfiguration#language_model_name}
     */
     readonly languageModelName?: string;
     /**
     * The language options for transcription.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#language_options CcMediaInsightsPipelineConfiguration#language_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#language_options CcMediaInsightsPipelineConfiguration#language_options}
     */
     readonly languageOptions?: string;
     /**
     * The level of stability for partial results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#partial_results_stability CcMediaInsightsPipelineConfiguration#partial_results_stability}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#partial_results_stability CcMediaInsightsPipelineConfiguration#partial_results_stability}
     */
     readonly partialResultsStability?: string;
     /**
     * The types of PII to redact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#pii_entity_types CcMediaInsightsPipelineConfiguration#pii_entity_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#pii_entity_types CcMediaInsightsPipelineConfiguration#pii_entity_types}
     */
     readonly piiEntityTypes?: string;
     /**
     * The preferred language for transcription.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#preferred_language CcMediaInsightsPipelineConfiguration#preferred_language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#preferred_language CcMediaInsightsPipelineConfiguration#preferred_language}
     */
     readonly preferredLanguage?: string;
     /**
     * Enables speaker partitioning.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#show_speaker_label CcMediaInsightsPipelineConfiguration#show_speaker_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#show_speaker_label CcMediaInsightsPipelineConfiguration#show_speaker_label}
     */
     readonly showSpeakerLabel?: boolean | cdktn.IResolvable;
     /**
     * The vocabulary filtering method.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_method CcMediaInsightsPipelineConfiguration#vocabulary_filter_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_method CcMediaInsightsPipelineConfiguration#vocabulary_filter_method}
     */
     readonly vocabularyFilterMethod?: string;
     /**
     * The name of the custom vocabulary filter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_name CcMediaInsightsPipelineConfiguration#vocabulary_filter_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_name CcMediaInsightsPipelineConfiguration#vocabulary_filter_name}
     */
     readonly vocabularyFilterName?: string;
     /**
     * The names of the custom vocabulary filters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_names CcMediaInsightsPipelineConfiguration#vocabulary_filter_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_filter_names CcMediaInsightsPipelineConfiguration#vocabulary_filter_names}
     */
     readonly vocabularyFilterNames?: string;
     /**
     * The name of the custom vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_name CcMediaInsightsPipelineConfiguration#vocabulary_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_name CcMediaInsightsPipelineConfiguration#vocabulary_name}
     */
     readonly vocabularyName?: string;
     /**
     * The names of the custom vocabularies.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_names CcMediaInsightsPipelineConfiguration#vocabulary_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#vocabulary_names CcMediaInsightsPipelineConfiguration#vocabulary_names}
     */
     readonly vocabularyNames?: string;
 }
@@ -2053,7 +2053,7 @@ export interface KinesisDataStreamSinkConfigurationProperty {
     /**
     * The ARN of the Kinesis Data Stream sink.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#insights_target CcMediaInsightsPipelineConfiguration#insights_target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#insights_target CcMediaInsightsPipelineConfiguration#insights_target}
     */
     readonly insightsTarget?: string;
 }
@@ -2119,13 +2119,13 @@ export interface S3RecordingSinkConfigurationProperty {
     /**
     * The default URI of the Amazon S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#destination CcMediaInsightsPipelineConfiguration#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#destination CcMediaInsightsPipelineConfiguration#destination}
     */
     readonly destination?: string;
     /**
     * The recording file format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#recording_file_format CcMediaInsightsPipelineConfiguration#recording_file_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#recording_file_format CcMediaInsightsPipelineConfiguration#recording_file_format}
     */
     readonly recordingFileFormat?: string;
 }
@@ -2211,25 +2211,25 @@ export class S3RecordingSinkConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface MediaInsightsPipelineConfigurationElementProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#amazon_transcribe_call_analytics_processor_configuration CcMediaInsightsPipelineConfiguration#amazon_transcribe_call_analytics_processor_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#amazon_transcribe_call_analytics_processor_configuration CcMediaInsightsPipelineConfiguration#amazon_transcribe_call_analytics_processor_configuration}
     */
     readonly amazonTranscribeCallAnalyticsProcessorConfiguration?: AmazonTranscribeCallAnalyticsProcessorConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#amazon_transcribe_processor_configuration CcMediaInsightsPipelineConfiguration#amazon_transcribe_processor_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#amazon_transcribe_processor_configuration CcMediaInsightsPipelineConfiguration#amazon_transcribe_processor_configuration}
     */
     readonly amazonTranscribeProcessorConfiguration?: AmazonTranscribeProcessorConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#kinesis_data_stream_sink_configuration CcMediaInsightsPipelineConfiguration#kinesis_data_stream_sink_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#kinesis_data_stream_sink_configuration CcMediaInsightsPipelineConfiguration#kinesis_data_stream_sink_configuration}
     */
     readonly kinesisDataStreamSinkConfiguration?: KinesisDataStreamSinkConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#s3_recording_sink_configuration CcMediaInsightsPipelineConfiguration#s3_recording_sink_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#s3_recording_sink_configuration CcMediaInsightsPipelineConfiguration#s3_recording_sink_configuration}
     */
     readonly s3RecordingSinkConfiguration?: S3RecordingSinkConfigurationProperty;
     /**
     * The element type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#type CcMediaInsightsPipelineConfiguration#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#type CcMediaInsightsPipelineConfiguration#type}
     */
     readonly type: string;
 }
@@ -2402,7 +2402,7 @@ export interface IssueDetectionConfigurationProperty {
     /**
     * The name of the issue detection rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
     */
     readonly ruleName?: string;
 }
@@ -2468,19 +2468,19 @@ export interface KeywordMatchConfigurationProperty {
     /**
     * The keywords or phrases to match.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#keywords CcMediaInsightsPipelineConfiguration#keywords}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#keywords CcMediaInsightsPipelineConfiguration#keywords}
     */
     readonly keywords?: string[];
     /**
     * Matches keywords on their presence or absence.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#negate CcMediaInsightsPipelineConfiguration#negate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#negate CcMediaInsightsPipelineConfiguration#negate}
     */
     readonly negate?: boolean | cdktn.IResolvable;
     /**
     * The name of the keyword match rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
     */
     readonly ruleName?: string;
 }
@@ -2590,19 +2590,19 @@ export interface SentimentConfigurationProperty {
     /**
     * The name of the sentiment rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#rule_name CcMediaInsightsPipelineConfiguration#rule_name}
     */
     readonly ruleName?: string;
     /**
     * The type of sentiment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#sentiment_type CcMediaInsightsPipelineConfiguration#sentiment_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#sentiment_type CcMediaInsightsPipelineConfiguration#sentiment_type}
     */
     readonly sentimentType?: string;
     /**
     * The analysis interval in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#time_period CcMediaInsightsPipelineConfiguration#time_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#time_period CcMediaInsightsPipelineConfiguration#time_period}
     */
     readonly timePeriod?: number;
 }
@@ -2710,21 +2710,21 @@ export class SentimentConfigurationPropertyOutputReference extends cdktn.Complex
 }
 export interface RealTimeAlertRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#issue_detection_configuration CcMediaInsightsPipelineConfiguration#issue_detection_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#issue_detection_configuration CcMediaInsightsPipelineConfiguration#issue_detection_configuration}
     */
     readonly issueDetectionConfiguration?: IssueDetectionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#keyword_match_configuration CcMediaInsightsPipelineConfiguration#keyword_match_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#keyword_match_configuration CcMediaInsightsPipelineConfiguration#keyword_match_configuration}
     */
     readonly keywordMatchConfiguration?: KeywordMatchConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#sentiment_configuration CcMediaInsightsPipelineConfiguration#sentiment_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#sentiment_configuration CcMediaInsightsPipelineConfiguration#sentiment_configuration}
     */
     readonly sentimentConfiguration?: SentimentConfigurationProperty;
     /**
     * The type of alert rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#type CcMediaInsightsPipelineConfiguration#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#type CcMediaInsightsPipelineConfiguration#type}
     */
     readonly type?: string;
 }
@@ -2878,13 +2878,13 @@ export interface RealTimeAlertConfigurationProperty {
     /**
     * Turns off real-time alerts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#disabled CcMediaInsightsPipelineConfiguration#disabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#disabled CcMediaInsightsPipelineConfiguration#disabled}
     */
     readonly disabled?: boolean | cdktn.IResolvable;
     /**
     * The rules in the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#rules CcMediaInsightsPipelineConfiguration#rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#rules CcMediaInsightsPipelineConfiguration#rules}
     */
     readonly rules?: RealTimeAlertRuleProperty[] | cdktn.IResolvable;
 }
@@ -2970,11 +2970,11 @@ export class RealTimeAlertConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#key CcMediaInsightsPipelineConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#key CcMediaInsightsPipelineConfiguration#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/chime_media_insights_pipeline_configuration#value CcMediaInsightsPipelineConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_media_insights_pipeline_configuration#value CcMediaInsightsPipelineConfiguration#value}
     */
     readonly value?: string;
 }

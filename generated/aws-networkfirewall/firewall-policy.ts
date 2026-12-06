@@ -1,32 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallPolicyProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#description CcFirewallPolicy#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#description CcFirewallPolicy#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#firewall_policy CcFirewallPolicy#firewall_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#firewall_policy CcFirewallPolicy#firewall_policy}
     */
     readonly firewallPolicy: CcFirewallPolicy.FirewallPolicyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#firewall_policy_name CcFirewallPolicy#firewall_policy_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#firewall_policy_name CcFirewallPolicy#firewall_policy_name}
     */
     readonly firewallPolicyName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#tags CcFirewallPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#tags CcFirewallPolicy#tags}
     */
     readonly tags?: CcFirewallPolicy.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy awscc_networkfirewall_firewall_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy awscc_networkfirewall_firewall_policy}
 */
 export class CcFirewallPolicy extends cdktn.TerraformResource {
 
@@ -42,7 +42,7 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFirewallPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFirewallPolicy to import
-    * @param importFromId The id of the existing CcFirewallPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFirewallPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFirewallPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -74,7 +74,7 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy awscc_networkfirewall_firewall_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy awscc_networkfirewall_firewall_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -85,7 +85,7 @@ export class CcFirewallPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkfirewall_firewall_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -284,6 +284,124 @@ export function ccFirewallPolicyPolicyVariablesPropertyToHclTerraform(struct?: C
             isBlock: true,
             type: "map",
             storageClassType: "IPSetPropertyMap",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToTerraform(struct?: CcFirewallPolicy.BypassDestinationValidationIpRangesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        address_definition: cdktn.stringToTerraform(struct!.addressDefinition),
+    }
+}
+
+
+export function ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToHclTerraform(struct?: CcFirewallPolicy.BypassDestinationValidationIpRangesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        address_definition: {
+            value: cdktn.stringToHclTerraform(struct!.addressDefinition),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccFirewallPolicySourceIpRangesPropertyToTerraform(struct?: CcFirewallPolicy.SourceIpRangesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        address_definition: cdktn.stringToTerraform(struct!.addressDefinition),
+    }
+}
+
+
+export function ccFirewallPolicySourceIpRangesPropertyToHclTerraform(struct?: CcFirewallPolicy.SourceIpRangesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        address_definition: {
+            value: cdktn.stringToHclTerraform(struct!.addressDefinition),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToTerraform(struct?: CcFirewallPolicy.Route53ResolvedIpValidationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        action: cdktn.stringToTerraform(struct!.action),
+        bypass_destination_validation_ip_ranges: cdktn.listMapper(ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToTerraform, false)(struct!.bypassDestinationValidationIpRanges),
+        dns_expiry_exception_policy: cdktn.stringToTerraform(struct!.dnsExpiryExceptionPolicy),
+        dns_firewall_rule_group_id: cdktn.stringToTerraform(struct!.dnsFirewallRuleGroupId),
+        source_ip_ranges: cdktn.listMapper(ccFirewallPolicySourceIpRangesPropertyToTerraform, false)(struct!.sourceIpRanges),
+    }
+}
+
+
+export function ccFirewallPolicyRoute53ResolvedIpValidationPropertyToHclTerraform(struct?: CcFirewallPolicy.Route53ResolvedIpValidationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        action: {
+            value: cdktn.stringToHclTerraform(struct!.action),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        bypass_destination_validation_ip_ranges: {
+            value: cdktn.listMapperHcl(ccFirewallPolicyBypassDestinationValidationIpRangesPropertyToHclTerraform, false)(struct!.bypassDestinationValidationIpRanges),
+            isBlock: true,
+            type: "list",
+            storageClassType: "BypassDestinationValidationIpRangesPropertyList",
+        },
+        dns_expiry_exception_policy: {
+            value: cdktn.stringToHclTerraform(struct!.dnsExpiryExceptionPolicy),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        dns_firewall_rule_group_id: {
+            value: cdktn.stringToHclTerraform(struct!.dnsFirewallRuleGroupId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        source_ip_ranges: {
+            value: cdktn.listMapperHcl(ccFirewallPolicySourceIpRangesPropertyToHclTerraform, false)(struct!.sourceIpRanges),
+            isBlock: true,
+            type: "list",
+            storageClassType: "SourceIpRangesPropertyList",
         },
     };
 
@@ -619,6 +737,7 @@ export function ccFirewallPolicyFirewallPolicyPropertyToTerraform(struct?: CcFir
     return {
         enable_tls_session_holding: cdktn.booleanToTerraform(struct!.enableTlsSessionHolding),
         policy_variables: ccFirewallPolicyPolicyVariablesPropertyToTerraform(struct!.policyVariables),
+        route_53_resolved_ip_validation: ccFirewallPolicyRoute53ResolvedIpValidationPropertyToTerraform(struct!.route53ResolvedIpValidation),
         stateful_default_actions: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.statefulDefaultActions),
         stateful_engine_options: ccFirewallPolicyStatefulEngineOptionsPropertyToTerraform(struct!.statefulEngineOptions),
         stateful_rule_group_references: cdktn.listMapper(ccFirewallPolicyStatefulRuleGroupReferencePropertyToTerraform, false)(struct!.statefulRuleGroupReferences),
@@ -648,6 +767,12 @@ export function ccFirewallPolicyFirewallPolicyPropertyToHclTerraform(struct?: Cc
             isBlock: true,
             type: "struct",
             storageClassType: "PolicyVariablesProperty",
+        },
+        route_53_resolved_ip_validation: {
+            value: ccFirewallPolicyRoute53ResolvedIpValidationPropertyToHclTerraform(struct!.route53ResolvedIpValidation),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "Route53ResolvedIpValidationProperty",
         },
         stateful_default_actions: {
             value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.statefulDefaultActions),
@@ -744,7 +869,7 @@ export function ccFirewallPolicyTagPropertyToHclTerraform(struct?: CcFirewallPol
 export namespace CcFirewallPolicy {
 export interface IPSetProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#definition CcFirewallPolicy#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#definition CcFirewallPolicy#definition}
     */
     readonly definition?: string[];
 }
@@ -828,7 +953,7 @@ export class IPSetPropertyMap extends cdktn.ComplexMap {
 }
 export interface PolicyVariablesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#rule_variables CcFirewallPolicy#rule_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#rule_variables CcFirewallPolicy#rule_variables}
     */
     readonly ruleVariables?: { [key: string]: IPSetProperty } | cdktn.IResolvable;
 }
@@ -890,9 +1015,349 @@ export class PolicyVariablesPropertyOutputReference extends cdktn.ComplexObject 
         return this._ruleVariables.internalValue;
     }
 }
+export interface BypassDestinationValidationIpRangesProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#address_definition CcFirewallPolicy#address_definition}
+    */
+    readonly addressDefinition?: string;
+}
+export class BypassDestinationValidationIpRangesPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): BypassDestinationValidationIpRangesProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._addressDefinition !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.addressDefinition = this._addressDefinition;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: BypassDestinationValidationIpRangesProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._addressDefinition = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._addressDefinition = value.addressDefinition;
+        }
+    }
+
+    // address_definition - computed: true, optional: true, required: false
+    private _addressDefinition?: string; 
+    public get addressDefinition() {
+        return this.getStringAttribute('address_definition');
+    }
+    public set addressDefinition(value: string) {
+        this._addressDefinition = value;
+    }
+    public resetAddressDefinition() {
+        this._addressDefinition = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get addressDefinitionInput() {
+        return this._addressDefinition;
+    }
+}
+
+export class BypassDestinationValidationIpRangesPropertyList extends cdktn.ComplexList {
+    public internalValue? : BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): BypassDestinationValidationIpRangesPropertyOutputReference {
+        return new BypassDestinationValidationIpRangesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface SourceIpRangesProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#address_definition CcFirewallPolicy#address_definition}
+    */
+    readonly addressDefinition?: string;
+}
+export class SourceIpRangesPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): SourceIpRangesProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._addressDefinition !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.addressDefinition = this._addressDefinition;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SourceIpRangesProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._addressDefinition = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._addressDefinition = value.addressDefinition;
+        }
+    }
+
+    // address_definition - computed: true, optional: true, required: false
+    private _addressDefinition?: string; 
+    public get addressDefinition() {
+        return this.getStringAttribute('address_definition');
+    }
+    public set addressDefinition(value: string) {
+        this._addressDefinition = value;
+    }
+    public resetAddressDefinition() {
+        this._addressDefinition = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get addressDefinitionInput() {
+        return this._addressDefinition;
+    }
+}
+
+export class SourceIpRangesPropertyList extends cdktn.ComplexList {
+    public internalValue? : SourceIpRangesProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): SourceIpRangesPropertyOutputReference {
+        return new SourceIpRangesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface Route53ResolvedIpValidationProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#action CcFirewallPolicy#action}
+    */
+    readonly action?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#bypass_destination_validation_ip_ranges CcFirewallPolicy#bypass_destination_validation_ip_ranges}
+    */
+    readonly bypassDestinationValidationIpRanges?: BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#dns_expiry_exception_policy CcFirewallPolicy#dns_expiry_exception_policy}
+    */
+    readonly dnsExpiryExceptionPolicy?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#dns_firewall_rule_group_id CcFirewallPolicy#dns_firewall_rule_group_id}
+    */
+    readonly dnsFirewallRuleGroupId?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#source_ip_ranges CcFirewallPolicy#source_ip_ranges}
+    */
+    readonly sourceIpRanges?: SourceIpRangesProperty[] | cdktn.IResolvable;
+}
+export class Route53ResolvedIpValidationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): Route53ResolvedIpValidationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._action !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.action = this._action;
+        }
+        if (this._bypassDestinationValidationIpRanges?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.bypassDestinationValidationIpRanges = this._bypassDestinationValidationIpRanges?.internalValue;
+        }
+        if (this._dnsExpiryExceptionPolicy !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.dnsExpiryExceptionPolicy = this._dnsExpiryExceptionPolicy;
+        }
+        if (this._dnsFirewallRuleGroupId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.dnsFirewallRuleGroupId = this._dnsFirewallRuleGroupId;
+        }
+        if (this._sourceIpRanges?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.sourceIpRanges = this._sourceIpRanges?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: Route53ResolvedIpValidationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._action = undefined;
+            this._bypassDestinationValidationIpRanges.internalValue = undefined;
+            this._dnsExpiryExceptionPolicy = undefined;
+            this._dnsFirewallRuleGroupId = undefined;
+            this._sourceIpRanges.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._action = value.action;
+            this._bypassDestinationValidationIpRanges.internalValue = value.bypassDestinationValidationIpRanges;
+            this._dnsExpiryExceptionPolicy = value.dnsExpiryExceptionPolicy;
+            this._dnsFirewallRuleGroupId = value.dnsFirewallRuleGroupId;
+            this._sourceIpRanges.internalValue = value.sourceIpRanges;
+        }
+    }
+
+    // action - computed: true, optional: true, required: false
+    private _action?: string; 
+    public get action() {
+        return this.getStringAttribute('action');
+    }
+    public set action(value: string) {
+        this._action = value;
+    }
+    public resetAction() {
+        this._action = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get actionInput() {
+        return this._action;
+    }
+
+    // bypass_destination_validation_ip_ranges - computed: true, optional: true, required: false
+    private _bypassDestinationValidationIpRanges = new BypassDestinationValidationIpRangesPropertyList(this, "bypass_destination_validation_ip_ranges", false);
+    public get bypassDestinationValidationIpRanges() {
+        return this._bypassDestinationValidationIpRanges;
+    }
+    public putBypassDestinationValidationIpRanges(value: BypassDestinationValidationIpRangesProperty[] | cdktn.IResolvable) {
+        this._bypassDestinationValidationIpRanges.internalValue = value;
+    }
+    public resetBypassDestinationValidationIpRanges() {
+        this._bypassDestinationValidationIpRanges.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get bypassDestinationValidationIpRangesInput() {
+        return this._bypassDestinationValidationIpRanges.internalValue;
+    }
+
+    // dns_expiry_exception_policy - computed: true, optional: true, required: false
+    private _dnsExpiryExceptionPolicy?: string; 
+    public get dnsExpiryExceptionPolicy() {
+        return this.getStringAttribute('dns_expiry_exception_policy');
+    }
+    public set dnsExpiryExceptionPolicy(value: string) {
+        this._dnsExpiryExceptionPolicy = value;
+    }
+    public resetDnsExpiryExceptionPolicy() {
+        this._dnsExpiryExceptionPolicy = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get dnsExpiryExceptionPolicyInput() {
+        return this._dnsExpiryExceptionPolicy;
+    }
+
+    // dns_firewall_rule_group_id - computed: true, optional: true, required: false
+    private _dnsFirewallRuleGroupId?: string; 
+    public get dnsFirewallRuleGroupId() {
+        return this.getStringAttribute('dns_firewall_rule_group_id');
+    }
+    public set dnsFirewallRuleGroupId(value: string) {
+        this._dnsFirewallRuleGroupId = value;
+    }
+    public resetDnsFirewallRuleGroupId() {
+        this._dnsFirewallRuleGroupId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get dnsFirewallRuleGroupIdInput() {
+        return this._dnsFirewallRuleGroupId;
+    }
+
+    // source_ip_ranges - computed: true, optional: true, required: false
+    private _sourceIpRanges = new SourceIpRangesPropertyList(this, "source_ip_ranges", false);
+    public get sourceIpRanges() {
+        return this._sourceIpRanges;
+    }
+    public putSourceIpRanges(value: SourceIpRangesProperty[] | cdktn.IResolvable) {
+        this._sourceIpRanges.internalValue = value;
+    }
+    public resetSourceIpRanges() {
+        this._sourceIpRanges.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sourceIpRangesInput() {
+        return this._sourceIpRanges.internalValue;
+    }
+}
 export interface FlowTimeoutsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#tcp_idle_timeout_seconds CcFirewallPolicy#tcp_idle_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#tcp_idle_timeout_seconds CcFirewallPolicy#tcp_idle_timeout_seconds}
     */
     readonly tcpIdleTimeoutSeconds?: number;
 }
@@ -956,15 +1421,15 @@ export class FlowTimeoutsPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface StatefulEngineOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#flow_timeouts CcFirewallPolicy#flow_timeouts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#flow_timeouts CcFirewallPolicy#flow_timeouts}
     */
     readonly flowTimeouts?: FlowTimeoutsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#rule_order CcFirewallPolicy#rule_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#rule_order CcFirewallPolicy#rule_order}
     */
     readonly ruleOrder?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stream_exception_policy CcFirewallPolicy#stream_exception_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stream_exception_policy CcFirewallPolicy#stream_exception_policy}
     */
     readonly streamExceptionPolicy?: string;
 }
@@ -1072,7 +1537,7 @@ export class StatefulEngineOptionsPropertyOutputReference extends cdktn.ComplexO
 }
 export interface StatefulRuleGroupOverrideProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#action CcFirewallPolicy#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#action CcFirewallPolicy#action}
     */
     readonly action?: string;
 }
@@ -1136,21 +1601,21 @@ export class StatefulRuleGroupOverridePropertyOutputReference extends cdktn.Comp
 }
 export interface StatefulRuleGroupReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#deep_threat_inspection CcFirewallPolicy#deep_threat_inspection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#deep_threat_inspection CcFirewallPolicy#deep_threat_inspection}
     */
     readonly deepThreatInspection?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#override CcFirewallPolicy#override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#override CcFirewallPolicy#override}
     */
     readonly override?: StatefulRuleGroupOverrideProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#priority CcFirewallPolicy#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#priority CcFirewallPolicy#priority}
     */
     readonly priority?: number;
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#resource_arn CcFirewallPolicy#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#resource_arn CcFirewallPolicy#resource_arn}
     */
     readonly resourceArn?: string;
 }
@@ -1302,7 +1767,7 @@ export class StatefulRuleGroupReferencePropertyList extends cdktn.ComplexList {
 }
 export interface DimensionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#value CcFirewallPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#value CcFirewallPolicy#value}
     */
     readonly value?: string;
 }
@@ -1388,7 +1853,7 @@ export class DimensionPropertyList extends cdktn.ComplexList {
 }
 export interface PublishMetricActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#dimensions CcFirewallPolicy#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#dimensions CcFirewallPolicy#dimensions}
     */
     readonly dimensions?: DimensionProperty[] | cdktn.IResolvable;
 }
@@ -1452,7 +1917,7 @@ export class PublishMetricActionPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface ActionDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#publish_metric_action CcFirewallPolicy#publish_metric_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#publish_metric_action CcFirewallPolicy#publish_metric_action}
     */
     readonly publishMetricAction?: PublishMetricActionProperty;
 }
@@ -1516,11 +1981,11 @@ export class ActionDefinitionPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface CustomActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#action_definition CcFirewallPolicy#action_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#action_definition CcFirewallPolicy#action_definition}
     */
     readonly actionDefinition?: ActionDefinitionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#action_name CcFirewallPolicy#action_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#action_name CcFirewallPolicy#action_name}
     */
     readonly actionName?: string;
 }
@@ -1628,13 +2093,13 @@ export class CustomActionPropertyList extends cdktn.ComplexList {
 }
 export interface StatelessRuleGroupReferenceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#priority CcFirewallPolicy#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#priority CcFirewallPolicy#priority}
     */
     readonly priority?: number;
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#resource_arn CcFirewallPolicy#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#resource_arn CcFirewallPolicy#resource_arn}
     */
     readonly resourceArn?: string;
 }
@@ -1742,45 +2207,49 @@ export class StatelessRuleGroupReferencePropertyList extends cdktn.ComplexList {
 }
 export interface FirewallPolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#enable_tls_session_holding CcFirewallPolicy#enable_tls_session_holding}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#enable_tls_session_holding CcFirewallPolicy#enable_tls_session_holding}
     */
     readonly enableTlsSessionHolding?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#policy_variables CcFirewallPolicy#policy_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#policy_variables CcFirewallPolicy#policy_variables}
     */
     readonly policyVariables?: PolicyVariablesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateful_default_actions CcFirewallPolicy#stateful_default_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#route_53_resolved_ip_validation CcFirewallPolicy#route_53_resolved_ip_validation}
+    */
+    readonly route53ResolvedIpValidation?: Route53ResolvedIpValidationProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateful_default_actions CcFirewallPolicy#stateful_default_actions}
     */
     readonly statefulDefaultActions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateful_engine_options CcFirewallPolicy#stateful_engine_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateful_engine_options CcFirewallPolicy#stateful_engine_options}
     */
     readonly statefulEngineOptions?: StatefulEngineOptionsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateful_rule_group_references CcFirewallPolicy#stateful_rule_group_references}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateful_rule_group_references CcFirewallPolicy#stateful_rule_group_references}
     */
     readonly statefulRuleGroupReferences?: StatefulRuleGroupReferenceProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateless_custom_actions CcFirewallPolicy#stateless_custom_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateless_custom_actions CcFirewallPolicy#stateless_custom_actions}
     */
     readonly statelessCustomActions?: CustomActionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateless_default_actions CcFirewallPolicy#stateless_default_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateless_default_actions CcFirewallPolicy#stateless_default_actions}
     */
     readonly statelessDefaultActions: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateless_fragment_default_actions CcFirewallPolicy#stateless_fragment_default_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateless_fragment_default_actions CcFirewallPolicy#stateless_fragment_default_actions}
     */
     readonly statelessFragmentDefaultActions: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#stateless_rule_group_references CcFirewallPolicy#stateless_rule_group_references}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#stateless_rule_group_references CcFirewallPolicy#stateless_rule_group_references}
     */
     readonly statelessRuleGroupReferences?: StatelessRuleGroupReferenceProperty[] | cdktn.IResolvable;
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#tls_inspection_configuration_arn CcFirewallPolicy#tls_inspection_configuration_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#tls_inspection_configuration_arn CcFirewallPolicy#tls_inspection_configuration_arn}
     */
     readonly tlsInspectionConfigurationArn?: string;
 }
@@ -1809,6 +2278,10 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
         if (this._policyVariables?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.policyVariables = this._policyVariables?.internalValue;
+        }
+        if (this._route53ResolvedIpValidation?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.route53ResolvedIpValidation = this._route53ResolvedIpValidation?.internalValue;
         }
         if (this._statefulDefaultActions !== undefined) {
             hasAnyValues = true;
@@ -1851,6 +2324,7 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
             this.resolvableValue = undefined;
             this._enableTlsSessionHolding = undefined;
             this._policyVariables.internalValue = undefined;
+            this._route53ResolvedIpValidation.internalValue = undefined;
             this._statefulDefaultActions = undefined;
             this._statefulEngineOptions.internalValue = undefined;
             this._statefulRuleGroupReferences.internalValue = undefined;
@@ -1869,6 +2343,7 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
             this.resolvableValue = undefined;
             this._enableTlsSessionHolding = value.enableTlsSessionHolding;
             this._policyVariables.internalValue = value.policyVariables;
+            this._route53ResolvedIpValidation.internalValue = value.route53ResolvedIpValidation;
             this._statefulDefaultActions = value.statefulDefaultActions;
             this._statefulEngineOptions.internalValue = value.statefulEngineOptions;
             this._statefulRuleGroupReferences.internalValue = value.statefulRuleGroupReferences;
@@ -1910,6 +2385,22 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
     // Temporarily expose input value. Use with caution.
     public get policyVariablesInput() {
         return this._policyVariables.internalValue;
+    }
+
+    // route_53_resolved_ip_validation - computed: true, optional: true, required: false
+    private _route53ResolvedIpValidation = new Route53ResolvedIpValidationPropertyOutputReference(this, "route_53_resolved_ip_validation");
+    public get route53ResolvedIpValidation() {
+        return this._route53ResolvedIpValidation;
+    }
+    public putRoute53ResolvedIpValidation(value: Route53ResolvedIpValidationProperty) {
+        this._route53ResolvedIpValidation.internalValue = value;
+    }
+    public resetRoute53ResolvedIpValidation() {
+        this._route53ResolvedIpValidation.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get route53ResolvedIpValidationInput() {
+        return this._route53ResolvedIpValidation.internalValue;
     }
 
     // stateful_default_actions - computed: true, optional: true, required: false
@@ -2036,11 +2527,11 @@ export class FirewallPolicyPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#key CcFirewallPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#key CcFirewallPolicy#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkfirewall_firewall_policy#value CcFirewallPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall_policy#value CcFirewallPolicy#value}
     */
     readonly value?: string;
 }

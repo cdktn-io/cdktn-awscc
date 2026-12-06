@@ -1,144 +1,144 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcUserPoolProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#account_recovery_setting CcUserPool#account_recovery_setting}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#account_recovery_setting CcUserPool#account_recovery_setting}
     */
     readonly accountRecoverySetting?: CcUserPool.AccountRecoverySettingProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#admin_create_user_config CcUserPool#admin_create_user_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#admin_create_user_config CcUserPool#admin_create_user_config}
     */
     readonly adminCreateUserConfig?: CcUserPool.AdminCreateUserConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#alias_attributes CcUserPool#alias_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#alias_attributes CcUserPool#alias_attributes}
     */
     readonly aliasAttributes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#auto_verified_attributes CcUserPool#auto_verified_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#auto_verified_attributes CcUserPool#auto_verified_attributes}
     */
     readonly autoVerifiedAttributes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#deletion_protection CcUserPool#deletion_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#deletion_protection CcUserPool#deletion_protection}
     */
     readonly deletionProtection?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#device_configuration CcUserPool#device_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#device_configuration CcUserPool#device_configuration}
     */
     readonly deviceConfiguration?: CcUserPool.DeviceConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_authentication_message CcUserPool#email_authentication_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_authentication_message CcUserPool#email_authentication_message}
     */
     readonly emailAuthenticationMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_authentication_subject CcUserPool#email_authentication_subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_authentication_subject CcUserPool#email_authentication_subject}
     */
     readonly emailAuthenticationSubject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_configuration CcUserPool#email_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_configuration CcUserPool#email_configuration}
     */
     readonly emailConfiguration?: CcUserPool.EmailConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_verification_message CcUserPool#email_verification_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_verification_message CcUserPool#email_verification_message}
     */
     readonly emailVerificationMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_verification_subject CcUserPool#email_verification_subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_verification_subject CcUserPool#email_verification_subject}
     */
     readonly emailVerificationSubject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#enabled_mfas CcUserPool#enabled_mfas}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#enabled_mfas CcUserPool#enabled_mfas}
     */
     readonly enabledMfas?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#issuer_configuration CcUserPool#issuer_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#issuer_configuration CcUserPool#issuer_configuration}
     */
     readonly issuerConfiguration?: CcUserPool.IssuerConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#key_configuration CcUserPool#key_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#key_configuration CcUserPool#key_configuration}
     */
     readonly keyConfiguration?: CcUserPool.KeyConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_config CcUserPool#lambda_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_config CcUserPool#lambda_config}
     */
     readonly lambdaConfig?: CcUserPool.LambdaConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#mfa_configuration CcUserPool#mfa_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#mfa_configuration CcUserPool#mfa_configuration}
     */
     readonly mfaConfiguration?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#policies CcUserPool#policies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#policies CcUserPool#policies}
     */
     readonly policies?: CcUserPool.PoliciesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#schema CcUserPool#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#schema CcUserPool#schema}
     */
     readonly schema?: CcUserPool.SchemaAttributeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sms_authentication_message CcUserPool#sms_authentication_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sms_authentication_message CcUserPool#sms_authentication_message}
     */
     readonly smsAuthenticationMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sms_configuration CcUserPool#sms_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sms_configuration CcUserPool#sms_configuration}
     */
     readonly smsConfiguration?: CcUserPool.SmsConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sms_verification_message CcUserPool#sms_verification_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sms_verification_message CcUserPool#sms_verification_message}
     */
     readonly smsVerificationMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_attribute_update_settings CcUserPool#user_attribute_update_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_attribute_update_settings CcUserPool#user_attribute_update_settings}
     */
     readonly userAttributeUpdateSettings?: CcUserPool.UserAttributeUpdateSettingsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_pool_add_ons CcUserPool#user_pool_add_ons}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_pool_add_ons CcUserPool#user_pool_add_ons}
     */
     readonly userPoolAddOns?: CcUserPool.UserPoolAddOnsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_pool_name CcUserPool#user_pool_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_pool_name CcUserPool#user_pool_name}
     */
     readonly userPoolName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_pool_tags CcUserPool#user_pool_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_pool_tags CcUserPool#user_pool_tags}
     */
     readonly userPoolTags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_pool_tier CcUserPool#user_pool_tier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_pool_tier CcUserPool#user_pool_tier}
     */
     readonly userPoolTier?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#username_attributes CcUserPool#username_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#username_attributes CcUserPool#username_attributes}
     */
     readonly usernameAttributes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#username_configuration CcUserPool#username_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#username_configuration CcUserPool#username_configuration}
     */
     readonly usernameConfiguration?: CcUserPool.UsernameConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#verification_message_template CcUserPool#verification_message_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#verification_message_template CcUserPool#verification_message_template}
     */
     readonly verificationMessageTemplate?: CcUserPool.VerificationMessageTemplateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#web_authn_factor_configuration CcUserPool#web_authn_factor_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#web_authn_factor_configuration CcUserPool#web_authn_factor_configuration}
     */
     readonly webAuthnFactorConfiguration?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#web_authn_relying_party_id CcUserPool#web_authn_relying_party_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#web_authn_relying_party_id CcUserPool#web_authn_relying_party_id}
     */
     readonly webAuthnRelyingPartyId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#web_authn_user_verification CcUserPool#web_authn_user_verification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#web_authn_user_verification CcUserPool#web_authn_user_verification}
     */
     readonly webAuthnUserVerification?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool awscc_cognito_user_pool}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool awscc_cognito_user_pool}
 */
 export class CcUserPool extends cdktn.TerraformResource {
 
@@ -154,7 +154,7 @@ export class CcUserPool extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUserPool resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUserPool to import
-    * @param importFromId The id of the existing CcUserPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUserPool that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUserPool to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -196,7 +196,7 @@ export class CcUserPool extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool awscc_cognito_user_pool} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool awscc_cognito_user_pool} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -207,7 +207,7 @@ export class CcUserPool extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cognito_user_pool',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -2238,11 +2238,11 @@ export function ccUserPoolVerificationMessageTemplatePropertyToHclTerraform(stru
 export namespace CcUserPool {
 export interface RecoveryOptionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#name CcUserPool#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#name CcUserPool#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#priority CcUserPool#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#priority CcUserPool#priority}
     */
     readonly priority?: number;
 }
@@ -2350,7 +2350,7 @@ export class RecoveryOptionPropertyList extends cdktn.ComplexList {
 }
 export interface AccountRecoverySettingProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#recovery_mechanisms CcUserPool#recovery_mechanisms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#recovery_mechanisms CcUserPool#recovery_mechanisms}
     */
     readonly recoveryMechanisms?: RecoveryOptionProperty[] | cdktn.IResolvable;
 }
@@ -2414,15 +2414,15 @@ export class AccountRecoverySettingPropertyOutputReference extends cdktn.Complex
 }
 export interface InviteMessageTemplateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_message CcUserPool#email_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_message CcUserPool#email_message}
     */
     readonly emailMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_subject CcUserPool#email_subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_subject CcUserPool#email_subject}
     */
     readonly emailSubject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sms_message CcUserPool#sms_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sms_message CcUserPool#sms_message}
     */
     readonly smsMessage?: string;
 }
@@ -2530,15 +2530,15 @@ export class InviteMessageTemplatePropertyOutputReference extends cdktn.ComplexO
 }
 export interface AdminCreateUserConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#allow_admin_create_user_only CcUserPool#allow_admin_create_user_only}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#allow_admin_create_user_only CcUserPool#allow_admin_create_user_only}
     */
     readonly allowAdminCreateUserOnly?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#invite_message_template CcUserPool#invite_message_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#invite_message_template CcUserPool#invite_message_template}
     */
     readonly inviteMessageTemplate?: InviteMessageTemplateProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#unused_account_validity_days CcUserPool#unused_account_validity_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#unused_account_validity_days CcUserPool#unused_account_validity_days}
     */
     readonly unusedAccountValidityDays?: number;
 }
@@ -2646,11 +2646,11 @@ export class AdminCreateUserConfigPropertyOutputReference extends cdktn.ComplexO
 }
 export interface DeviceConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#challenge_required_on_new_device CcUserPool#challenge_required_on_new_device}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#challenge_required_on_new_device CcUserPool#challenge_required_on_new_device}
     */
     readonly challengeRequiredOnNewDevice?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#device_only_remembered_on_user_prompt CcUserPool#device_only_remembered_on_user_prompt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#device_only_remembered_on_user_prompt CcUserPool#device_only_remembered_on_user_prompt}
     */
     readonly deviceOnlyRememberedOnUserPrompt?: boolean | cdktn.IResolvable;
 }
@@ -2736,23 +2736,23 @@ export class DeviceConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface EmailConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#configuration_set CcUserPool#configuration_set}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#configuration_set CcUserPool#configuration_set}
     */
     readonly configurationSet?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_sending_account CcUserPool#email_sending_account}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_sending_account CcUserPool#email_sending_account}
     */
     readonly emailSendingAccount?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#from CcUserPool#from}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#from CcUserPool#from}
     */
     readonly from?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#reply_to_email_address CcUserPool#reply_to_email_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#reply_to_email_address CcUserPool#reply_to_email_address}
     */
     readonly replyToEmailAddress?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#source_arn CcUserPool#source_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#source_arn CcUserPool#source_arn}
     */
     readonly sourceArn?: string;
 }
@@ -2904,7 +2904,7 @@ export class EmailConfigurationPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface IssuerConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#type CcUserPool#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#type CcUserPool#type}
     */
     readonly type?: string;
 }
@@ -2968,11 +2968,11 @@ export class IssuerConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface KeyConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#key_type CcUserPool#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#key_type CcUserPool#key_type}
     */
     readonly keyType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#kms_key_arn CcUserPool#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#kms_key_arn CcUserPool#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
 }
@@ -3058,11 +3058,11 @@ export class KeyConfigurationPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface CustomEmailSenderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
     */
     readonly lambdaArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
     */
     readonly lambdaVersion?: string;
 }
@@ -3148,11 +3148,11 @@ export class CustomEmailSenderPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface CustomSMSSenderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
     */
     readonly lambdaArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
     */
     readonly lambdaVersion?: string;
 }
@@ -3238,11 +3238,11 @@ export class CustomSMSSenderPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface InboundFederationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
     */
     readonly lambdaArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
     */
     readonly lambdaVersion?: string;
 }
@@ -3328,11 +3328,11 @@ export class InboundFederationPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface PreTokenGenerationConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_arn CcUserPool#lambda_arn}
     */
     readonly lambdaArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#lambda_version CcUserPool#lambda_version}
     */
     readonly lambdaVersion?: string;
 }
@@ -3418,63 +3418,63 @@ export class PreTokenGenerationConfigPropertyOutputReference extends cdktn.Compl
 }
 export interface LambdaConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#create_auth_challenge CcUserPool#create_auth_challenge}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#create_auth_challenge CcUserPool#create_auth_challenge}
     */
     readonly createAuthChallenge?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#custom_email_sender CcUserPool#custom_email_sender}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#custom_email_sender CcUserPool#custom_email_sender}
     */
     readonly customEmailSender?: CustomEmailSenderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#custom_message CcUserPool#custom_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#custom_message CcUserPool#custom_message}
     */
     readonly customMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#custom_sms_sender CcUserPool#custom_sms_sender}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#custom_sms_sender CcUserPool#custom_sms_sender}
     */
     readonly customSmsSender?: CustomSMSSenderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#define_auth_challenge CcUserPool#define_auth_challenge}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#define_auth_challenge CcUserPool#define_auth_challenge}
     */
     readonly defineAuthChallenge?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#inbound_federation CcUserPool#inbound_federation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#inbound_federation CcUserPool#inbound_federation}
     */
     readonly inboundFederation?: InboundFederationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#kms_key_id CcUserPool#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#kms_key_id CcUserPool#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#post_authentication CcUserPool#post_authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#post_authentication CcUserPool#post_authentication}
     */
     readonly postAuthentication?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#post_confirmation CcUserPool#post_confirmation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#post_confirmation CcUserPool#post_confirmation}
     */
     readonly postConfirmation?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#pre_authentication CcUserPool#pre_authentication}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#pre_authentication CcUserPool#pre_authentication}
     */
     readonly preAuthentication?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#pre_sign_up CcUserPool#pre_sign_up}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#pre_sign_up CcUserPool#pre_sign_up}
     */
     readonly preSignUp?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#pre_token_generation CcUserPool#pre_token_generation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#pre_token_generation CcUserPool#pre_token_generation}
     */
     readonly preTokenGeneration?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#pre_token_generation_config CcUserPool#pre_token_generation_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#pre_token_generation_config CcUserPool#pre_token_generation_config}
     */
     readonly preTokenGenerationConfig?: PreTokenGenerationConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#user_migration CcUserPool#user_migration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#user_migration CcUserPool#user_migration}
     */
     readonly userMigration?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#verify_auth_challenge_response CcUserPool#verify_auth_challenge_response}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#verify_auth_challenge_response CcUserPool#verify_auth_challenge_response}
     */
     readonly verifyAuthChallengeResponse?: string;
 }
@@ -3846,31 +3846,31 @@ export class LambdaConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface PasswordPolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#minimum_length CcUserPool#minimum_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#minimum_length CcUserPool#minimum_length}
     */
     readonly minimumLength?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#password_history_size CcUserPool#password_history_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#password_history_size CcUserPool#password_history_size}
     */
     readonly passwordHistorySize?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#require_lowercase CcUserPool#require_lowercase}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#require_lowercase CcUserPool#require_lowercase}
     */
     readonly requireLowercase?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#require_numbers CcUserPool#require_numbers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#require_numbers CcUserPool#require_numbers}
     */
     readonly requireNumbers?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#require_symbols CcUserPool#require_symbols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#require_symbols CcUserPool#require_symbols}
     */
     readonly requireSymbols?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#require_uppercase CcUserPool#require_uppercase}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#require_uppercase CcUserPool#require_uppercase}
     */
     readonly requireUppercase?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#temporary_password_validity_days CcUserPool#temporary_password_validity_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#temporary_password_validity_days CcUserPool#temporary_password_validity_days}
     */
     readonly temporaryPasswordValidityDays?: number;
 }
@@ -4066,7 +4066,7 @@ export class PasswordPolicyPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SignInPolicyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#allowed_first_auth_factors CcUserPool#allowed_first_auth_factors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#allowed_first_auth_factors CcUserPool#allowed_first_auth_factors}
     */
     readonly allowedFirstAuthFactors?: string[];
 }
@@ -4130,11 +4130,11 @@ export class SignInPolicyPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface PoliciesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#password_policy CcUserPool#password_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#password_policy CcUserPool#password_policy}
     */
     readonly passwordPolicy?: PasswordPolicyProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sign_in_policy CcUserPool#sign_in_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sign_in_policy CcUserPool#sign_in_policy}
     */
     readonly signInPolicy?: SignInPolicyProperty;
 }
@@ -4220,11 +4220,11 @@ export class PoliciesPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface NumberAttributeConstraintsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#max_value CcUserPool#max_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#max_value CcUserPool#max_value}
     */
     readonly maxValue?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#min_value CcUserPool#min_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#min_value CcUserPool#min_value}
     */
     readonly minValue?: string;
 }
@@ -4310,11 +4310,11 @@ export class NumberAttributeConstraintsPropertyOutputReference extends cdktn.Com
 }
 export interface StringAttributeConstraintsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#max_length CcUserPool#max_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#max_length CcUserPool#max_length}
     */
     readonly maxLength?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#min_length CcUserPool#min_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#min_length CcUserPool#min_length}
     */
     readonly minLength?: string;
 }
@@ -4400,31 +4400,31 @@ export class StringAttributeConstraintsPropertyOutputReference extends cdktn.Com
 }
 export interface SchemaAttributeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#attribute_data_type CcUserPool#attribute_data_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#attribute_data_type CcUserPool#attribute_data_type}
     */
     readonly attributeDataType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#developer_only_attribute CcUserPool#developer_only_attribute}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#developer_only_attribute CcUserPool#developer_only_attribute}
     */
     readonly developerOnlyAttribute?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#mutable CcUserPool#mutable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#mutable CcUserPool#mutable}
     */
     readonly mutable?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#name CcUserPool#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#name CcUserPool#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#number_attribute_constraints CcUserPool#number_attribute_constraints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#number_attribute_constraints CcUserPool#number_attribute_constraints}
     */
     readonly numberAttributeConstraints?: NumberAttributeConstraintsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#required CcUserPool#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#required CcUserPool#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#string_attribute_constraints CcUserPool#string_attribute_constraints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#string_attribute_constraints CcUserPool#string_attribute_constraints}
     */
     readonly stringAttributeConstraints?: StringAttributeConstraintsProperty;
 }
@@ -4642,31 +4642,31 @@ export class SchemaAttributePropertyList extends cdktn.ComplexList {
 }
 export interface EumsSmsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#caller_arn CcUserPool#caller_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#caller_arn CcUserPool#caller_arn}
     */
     readonly callerArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#configuration_set_name CcUserPool#configuration_set_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#configuration_set_name CcUserPool#configuration_set_name}
     */
     readonly configurationSetName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#external_id CcUserPool#external_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#external_id CcUserPool#external_id}
     */
     readonly externalId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#in_entity_id CcUserPool#in_entity_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#in_entity_id CcUserPool#in_entity_id}
     */
     readonly inEntityId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#in_template_id CcUserPool#in_template_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#in_template_id CcUserPool#in_template_id}
     */
     readonly inTemplateId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#origination_identity CcUserPool#origination_identity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#origination_identity CcUserPool#origination_identity}
     */
     readonly originationIdentity?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#region CcUserPool#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#region CcUserPool#region}
     */
     readonly region?: string;
 }
@@ -4862,19 +4862,19 @@ export class EumsSmsConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface SmsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#eums_sms CcUserPool#eums_sms}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#eums_sms CcUserPool#eums_sms}
     */
     readonly eumsSms?: EumsSmsConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#external_id CcUserPool#external_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#external_id CcUserPool#external_id}
     */
     readonly externalId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sns_caller_arn CcUserPool#sns_caller_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sns_caller_arn CcUserPool#sns_caller_arn}
     */
     readonly snsCallerArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sns_region CcUserPool#sns_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sns_region CcUserPool#sns_region}
     */
     readonly snsRegion?: string;
 }
@@ -5004,7 +5004,7 @@ export class SmsConfigurationPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface UserAttributeUpdateSettingsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#attributes_require_verification_before_update CcUserPool#attributes_require_verification_before_update}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#attributes_require_verification_before_update CcUserPool#attributes_require_verification_before_update}
     */
     readonly attributesRequireVerificationBeforeUpdate?: string[];
 }
@@ -5068,7 +5068,7 @@ export class UserAttributeUpdateSettingsPropertyOutputReference extends cdktn.Co
 }
 export interface AdvancedSecurityAdditionalFlowsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#custom_auth_mode CcUserPool#custom_auth_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#custom_auth_mode CcUserPool#custom_auth_mode}
     */
     readonly customAuthMode?: string;
 }
@@ -5132,11 +5132,11 @@ export class AdvancedSecurityAdditionalFlowsPropertyOutputReference extends cdkt
 }
 export interface UserPoolAddOnsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#advanced_security_additional_flows CcUserPool#advanced_security_additional_flows}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#advanced_security_additional_flows CcUserPool#advanced_security_additional_flows}
     */
     readonly advancedSecurityAdditionalFlows?: AdvancedSecurityAdditionalFlowsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#advanced_security_mode CcUserPool#advanced_security_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#advanced_security_mode CcUserPool#advanced_security_mode}
     */
     readonly advancedSecurityMode?: string;
 }
@@ -5222,7 +5222,7 @@ export class UserPoolAddOnsPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface UsernameConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#case_sensitive CcUserPool#case_sensitive}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#case_sensitive CcUserPool#case_sensitive}
     */
     readonly caseSensitive?: boolean | cdktn.IResolvable;
 }
@@ -5286,27 +5286,27 @@ export class UsernameConfigurationPropertyOutputReference extends cdktn.ComplexO
 }
 export interface VerificationMessageTemplateProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#default_email_option CcUserPool#default_email_option}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#default_email_option CcUserPool#default_email_option}
     */
     readonly defaultEmailOption?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_message CcUserPool#email_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_message CcUserPool#email_message}
     */
     readonly emailMessage?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_message_by_link CcUserPool#email_message_by_link}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_message_by_link CcUserPool#email_message_by_link}
     */
     readonly emailMessageByLink?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_subject CcUserPool#email_subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_subject CcUserPool#email_subject}
     */
     readonly emailSubject?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#email_subject_by_link CcUserPool#email_subject_by_link}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#email_subject_by_link CcUserPool#email_subject_by_link}
     */
     readonly emailSubjectByLink?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cognito_user_pool#sms_message CcUserPool#sms_message}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cognito_user_pool#sms_message CcUserPool#sms_message}
     */
     readonly smsMessage?: string;
 }

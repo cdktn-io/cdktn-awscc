@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcPaymentCredentialProviderProps extends cdktn.TerraformMetaArg
     /**
     * Supported vendor types for payment providers
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#credential_provider_vendor CcPaymentCredentialProvider#credential_provider_vendor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#credential_provider_vendor CcPaymentCredentialProvider#credential_provider_vendor}
     */
     readonly credentialProviderVendor: string;
     /**
     * Unique name for the payment credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#name CcPaymentCredentialProvider#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#name CcPaymentCredentialProvider#name}
     */
     readonly name: string;
     /**
     * Provider configuration input containing secrets for creation/update
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#provider_configuration_input CcPaymentCredentialProvider#provider_configuration_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#provider_configuration_input CcPaymentCredentialProvider#provider_configuration_input}
     */
     readonly providerConfigurationInput?: CcPaymentCredentialProvider.PaymentProviderConfigurationInputProperty;
     /**
     * Tags for the payment credential provider
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#tags CcPaymentCredentialProvider#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#tags CcPaymentCredentialProvider#tags}
     */
     readonly tags?: CcPaymentCredentialProvider.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider awscc_bedrockagentcore_payment_credential_provider}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider awscc_bedrockagentcore_payment_credential_provider}
 */
 export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPaymentCredentialProvider resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPaymentCredentialProvider to import
-    * @param importFromId The id of the existing CcPaymentCredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPaymentCredentialProvider that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPaymentCredentialProvider to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -74,7 +74,7 @@ export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider awscc_bedrockagentcore_payment_credential_provider} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider awscc_bedrockagentcore_payment_credential_provider} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -85,7 +85,7 @@ export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_payment_credential_provider',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -243,6 +243,115 @@ export class CcPaymentCredentialProvider extends cdktn.TerraformResource {
     }
 }
 
+export function ccPaymentCredentialProviderAuthorizationTokenConfigPropertyToTerraform(struct?: CcPaymentCredentialProvider.AuthorizationTokenConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        json_key: cdktn.stringToTerraform(struct!.jsonKey),
+        secret_id: cdktn.stringToTerraform(struct!.secretId),
+    }
+}
+
+
+export function ccPaymentCredentialProviderAuthorizationTokenConfigPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.AuthorizationTokenConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        json_key: {
+            value: cdktn.stringToHclTerraform(struct!.jsonKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        secret_id: {
+            value: cdktn.stringToHclTerraform(struct!.secretId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputAmazonPayConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputAmazonPayConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        amazon_pay_region: cdktn.stringToTerraform(struct!.amazonPayRegion),
+        authorization_token: cdktn.stringToTerraform(struct!.authorizationToken),
+        authorization_token_config: ccPaymentCredentialProviderAuthorizationTokenConfigPropertyToTerraform(struct!.authorizationTokenConfig),
+        authorization_token_source: cdktn.stringToTerraform(struct!.authorizationTokenSource),
+        environment: cdktn.stringToTerraform(struct!.environment),
+        merchant_id: cdktn.stringToTerraform(struct!.merchantId),
+        store_id: cdktn.stringToTerraform(struct!.storeId),
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputAmazonPayConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputAmazonPayConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        amazon_pay_region: {
+            value: cdktn.stringToHclTerraform(struct!.amazonPayRegion),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        authorization_token: {
+            value: cdktn.stringToHclTerraform(struct!.authorizationToken),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        authorization_token_config: {
+            value: ccPaymentCredentialProviderAuthorizationTokenConfigPropertyToHclTerraform(struct!.authorizationTokenConfig),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "AuthorizationTokenConfigProperty",
+        },
+        authorization_token_source: {
+            value: cdktn.stringToHclTerraform(struct!.authorizationTokenSource),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        environment: {
+            value: cdktn.stringToHclTerraform(struct!.environment),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        merchant_id: {
+            value: cdktn.stringToHclTerraform(struct!.merchantId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        store_id: {
+            value: cdktn.stringToHclTerraform(struct!.storeId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccPaymentCredentialProviderSecretReferencePropertyToTerraform(struct?: CcPaymentCredentialProvider.SecretReferenceProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -378,6 +487,189 @@ export function ccPaymentCredentialProviderCoinbaseCdpConfigurationInputProperty
         },
         wallet_secret_source: {
             value: cdktn.stringToHclTerraform(struct!.walletSecretSource),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderClientSecretConfigPropertyToTerraform(struct?: CcPaymentCredentialProvider.ClientSecretConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        json_key: cdktn.stringToTerraform(struct!.jsonKey),
+        secret_id: cdktn.stringToTerraform(struct!.secretId),
+    }
+}
+
+
+export function ccPaymentCredentialProviderClientSecretConfigPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ClientSecretConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        json_key: {
+            value: cdktn.stringToHclTerraform(struct!.jsonKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        secret_id: {
+            value: cdktn.stringToHclTerraform(struct!.secretId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputPayPalConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputPayPalConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        client_id: cdktn.stringToTerraform(struct!.clientId),
+        client_secret: cdktn.stringToTerraform(struct!.clientSecret),
+        client_secret_config: ccPaymentCredentialProviderClientSecretConfigPropertyToTerraform(struct!.clientSecretConfig),
+        client_secret_source: cdktn.stringToTerraform(struct!.clientSecretSource),
+        environment: cdktn.stringToTerraform(struct!.environment),
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputPayPalConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputPayPalConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        client_id: {
+            value: cdktn.stringToHclTerraform(struct!.clientId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        client_secret: {
+            value: cdktn.stringToHclTerraform(struct!.clientSecret),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        client_secret_config: {
+            value: ccPaymentCredentialProviderClientSecretConfigPropertyToHclTerraform(struct!.clientSecretConfig),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ClientSecretConfigProperty",
+        },
+        client_secret_source: {
+            value: cdktn.stringToHclTerraform(struct!.clientSecretSource),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        environment: {
+            value: cdktn.stringToHclTerraform(struct!.environment),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderRestrictedKeyConfigPropertyToTerraform(struct?: CcPaymentCredentialProvider.RestrictedKeyConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        json_key: cdktn.stringToTerraform(struct!.jsonKey),
+        secret_id: cdktn.stringToTerraform(struct!.secretId),
+    }
+}
+
+
+export function ccPaymentCredentialProviderRestrictedKeyConfigPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.RestrictedKeyConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        json_key: {
+            value: cdktn.stringToHclTerraform(struct!.jsonKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        secret_id: {
+            value: cdktn.stringToHclTerraform(struct!.secretId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputStripeConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputStripeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        publishable_key: cdktn.stringToTerraform(struct!.publishableKey),
+        restricted_key: cdktn.stringToTerraform(struct!.restrictedKey),
+        restricted_key_config: ccPaymentCredentialProviderRestrictedKeyConfigPropertyToTerraform(struct!.restrictedKeyConfig),
+        restricted_key_source: cdktn.stringToTerraform(struct!.restrictedKeySource),
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationInputStripeConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationInputStripeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        publishable_key: {
+            value: cdktn.stringToHclTerraform(struct!.publishableKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        restricted_key: {
+            value: cdktn.stringToHclTerraform(struct!.restrictedKey),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        restricted_key_config: {
+            value: ccPaymentCredentialProviderRestrictedKeyConfigPropertyToHclTerraform(struct!.restrictedKeyConfig),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "RestrictedKeyConfigProperty",
+        },
+        restricted_key_source: {
+            value: cdktn.stringToHclTerraform(struct!.restrictedKeySource),
             isBlock: false,
             type: "simple",
             storageClassType: "string",
@@ -548,7 +840,10 @@ export function ccPaymentCredentialProviderPaymentProviderConfigurationInputProp
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        amazon_pay_configuration: ccPaymentCredentialProviderProviderConfigurationInputAmazonPayConfigurationPropertyToTerraform(struct!.amazonPayConfiguration),
         coinbase_cdp_configuration: ccPaymentCredentialProviderCoinbaseCdpConfigurationInputPropertyToTerraform(struct!.coinbaseCdpConfiguration),
+        pay_pal_configuration: ccPaymentCredentialProviderProviderConfigurationInputPayPalConfigurationPropertyToTerraform(struct!.payPalConfiguration),
+        stripe_configuration: ccPaymentCredentialProviderProviderConfigurationInputStripeConfigurationPropertyToTerraform(struct!.stripeConfiguration),
         stripe_privy_configuration: ccPaymentCredentialProviderStripePrivyConfigurationInputPropertyToTerraform(struct!.stripePrivyConfiguration),
     }
 }
@@ -560,11 +855,29 @@ export function ccPaymentCredentialProviderPaymentProviderConfigurationInputProp
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        amazon_pay_configuration: {
+            value: ccPaymentCredentialProviderProviderConfigurationInputAmazonPayConfigurationPropertyToHclTerraform(struct!.amazonPayConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationInputAmazonPayConfigurationProperty",
+        },
         coinbase_cdp_configuration: {
             value: ccPaymentCredentialProviderCoinbaseCdpConfigurationInputPropertyToHclTerraform(struct!.coinbaseCdpConfiguration),
             isBlock: true,
             type: "struct",
             storageClassType: "CoinbaseCdpConfigurationInputProperty",
+        },
+        pay_pal_configuration: {
+            value: ccPaymentCredentialProviderProviderConfigurationInputPayPalConfigurationPropertyToHclTerraform(struct!.payPalConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationInputPayPalConfigurationProperty",
+        },
+        stripe_configuration: {
+            value: ccPaymentCredentialProviderProviderConfigurationInputStripeConfigurationPropertyToHclTerraform(struct!.stripeConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderConfigurationInputStripeConfigurationProperty",
         },
         stripe_privy_configuration: {
             value: ccPaymentCredentialProviderStripePrivyConfigurationInputPropertyToHclTerraform(struct!.stripePrivyConfiguration),
@@ -576,6 +889,48 @@ export function ccPaymentCredentialProviderPaymentProviderConfigurationInputProp
 
     // remove undefined attributes
     return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccPaymentCredentialProviderAuthorizationTokenArnPropertyToTerraform(struct?: CcPaymentCredentialProvider.AuthorizationTokenArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderAuthorizationTokenArnPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.AuthorizationTokenArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputAmazonPayConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputAmazonPayConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputAmazonPayConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputAmazonPayConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
 }
 
 
@@ -632,6 +987,90 @@ export function ccPaymentCredentialProviderCoinbaseCdpConfigurationPropertyToTer
 
 
 export function ccPaymentCredentialProviderCoinbaseCdpConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.CoinbaseCdpConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccPaymentCredentialProviderClientSecretArnPropertyToTerraform(struct?: CcPaymentCredentialProvider.ClientSecretArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderClientSecretArnPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ClientSecretArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputPayPalConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputPayPalConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputPayPalConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputPayPalConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccPaymentCredentialProviderRestrictedKeyArnPropertyToTerraform(struct?: CcPaymentCredentialProvider.RestrictedKeyArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderRestrictedKeyArnPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.RestrictedKeyArnProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+    };
+    return attrs;
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputStripeConfigurationPropertyToTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputStripeConfigurationProperty): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+    }
+}
+
+
+export function ccPaymentCredentialProviderProviderConfigurationOutputStripeConfigurationPropertyToHclTerraform(struct?: CcPaymentCredentialProvider.ProviderConfigurationOutputStripeConfigurationProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -764,17 +1203,345 @@ export function ccPaymentCredentialProviderTagPropertyToHclTerraform(struct?: Cc
 
 
 export namespace CcPaymentCredentialProvider {
-export interface SecretReferenceProperty {
+export interface AuthorizationTokenConfigProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    */
+    readonly secretId?: string;
+}
+export class AuthorizationTokenConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AuthorizationTokenConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._jsonKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.jsonKey = this._jsonKey;
+        }
+        if (this._secretId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretId = this._secretId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AuthorizationTokenConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._jsonKey = undefined;
+            this._secretId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._jsonKey = value.jsonKey;
+            this._secretId = value.secretId;
+        }
+    }
+
+    // json_key - computed: true, optional: true, required: false
+    private _jsonKey?: string; 
+    public get jsonKey() {
+        return this.getStringAttribute('json_key');
+    }
+    public set jsonKey(value: string) {
+        this._jsonKey = value;
+    }
+    public resetJsonKey() {
+        this._jsonKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get jsonKeyInput() {
+        return this._jsonKey;
+    }
+
+    // secret_id - computed: true, optional: true, required: false
+    private _secretId?: string; 
+    public get secretId() {
+        return this.getStringAttribute('secret_id');
+    }
+    public set secretId(value: string) {
+        this._secretId = value;
+    }
+    public resetSecretId() {
+        this._secretId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretIdInput() {
+        return this._secretId;
+    }
+}
+export interface ProviderConfigurationInputAmazonPayConfigurationProperty {
+    /**
+    * The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#amazon_pay_region CcPaymentCredentialProvider#amazon_pay_region}
+    */
+    readonly amazonPayRegion?: string;
+    /**
+    * The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_token CcPaymentCredentialProvider#authorization_token}
+    */
+    readonly authorizationToken?: string;
+    /**
+    * A reference to a customer-provided secret stored in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_token_config CcPaymentCredentialProvider#authorization_token_config}
+    */
+    readonly authorizationTokenConfig?: AuthorizationTokenConfigProperty;
+    /**
+    * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_token_source CcPaymentCredentialProvider#authorization_token_source}
+    */
+    readonly authorizationTokenSource?: string;
+    /**
+    * The Amazon Pay API environment
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#environment CcPaymentCredentialProvider#environment}
+    */
+    readonly environment?: string;
+    /**
+    * The Amazon Pay merchant (seller) ID
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#merchant_id CcPaymentCredentialProvider#merchant_id}
+    */
+    readonly merchantId?: string;
+    /**
+    * The Amazon Pay store (client) ID
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#store_id CcPaymentCredentialProvider#store_id}
+    */
+    readonly storeId?: string;
+}
+export class ProviderConfigurationInputAmazonPayConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationInputAmazonPayConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._amazonPayRegion !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.amazonPayRegion = this._amazonPayRegion;
+        }
+        if (this._authorizationToken !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.authorizationToken = this._authorizationToken;
+        }
+        if (this._authorizationTokenConfig?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.authorizationTokenConfig = this._authorizationTokenConfig?.internalValue;
+        }
+        if (this._authorizationTokenSource !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.authorizationTokenSource = this._authorizationTokenSource;
+        }
+        if (this._environment !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.environment = this._environment;
+        }
+        if (this._merchantId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.merchantId = this._merchantId;
+        }
+        if (this._storeId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.storeId = this._storeId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationInputAmazonPayConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._amazonPayRegion = undefined;
+            this._authorizationToken = undefined;
+            this._authorizationTokenConfig.internalValue = undefined;
+            this._authorizationTokenSource = undefined;
+            this._environment = undefined;
+            this._merchantId = undefined;
+            this._storeId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._amazonPayRegion = value.amazonPayRegion;
+            this._authorizationToken = value.authorizationToken;
+            this._authorizationTokenConfig.internalValue = value.authorizationTokenConfig;
+            this._authorizationTokenSource = value.authorizationTokenSource;
+            this._environment = value.environment;
+            this._merchantId = value.merchantId;
+            this._storeId = value.storeId;
+        }
+    }
+
+    // amazon_pay_region - computed: true, optional: true, required: false
+    private _amazonPayRegion?: string; 
+    public get amazonPayRegion() {
+        return this.getStringAttribute('amazon_pay_region');
+    }
+    public set amazonPayRegion(value: string) {
+        this._amazonPayRegion = value;
+    }
+    public resetAmazonPayRegion() {
+        this._amazonPayRegion = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get amazonPayRegionInput() {
+        return this._amazonPayRegion;
+    }
+
+    // authorization_token - computed: true, optional: true, required: false
+    private _authorizationToken?: string; 
+    public get authorizationToken() {
+        return this.getStringAttribute('authorization_token');
+    }
+    public set authorizationToken(value: string) {
+        this._authorizationToken = value;
+    }
+    public resetAuthorizationToken() {
+        this._authorizationToken = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get authorizationTokenInput() {
+        return this._authorizationToken;
+    }
+
+    // authorization_token_config - computed: true, optional: true, required: false
+    private _authorizationTokenConfig = new AuthorizationTokenConfigPropertyOutputReference(this, "authorization_token_config");
+    public get authorizationTokenConfig() {
+        return this._authorizationTokenConfig;
+    }
+    public putAuthorizationTokenConfig(value: AuthorizationTokenConfigProperty) {
+        this._authorizationTokenConfig.internalValue = value;
+    }
+    public resetAuthorizationTokenConfig() {
+        this._authorizationTokenConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get authorizationTokenConfigInput() {
+        return this._authorizationTokenConfig.internalValue;
+    }
+
+    // authorization_token_source - computed: true, optional: true, required: false
+    private _authorizationTokenSource?: string; 
+    public get authorizationTokenSource() {
+        return this.getStringAttribute('authorization_token_source');
+    }
+    public set authorizationTokenSource(value: string) {
+        this._authorizationTokenSource = value;
+    }
+    public resetAuthorizationTokenSource() {
+        this._authorizationTokenSource = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get authorizationTokenSourceInput() {
+        return this._authorizationTokenSource;
+    }
+
+    // environment - computed: true, optional: true, required: false
+    private _environment?: string; 
+    public get environment() {
+        return this.getStringAttribute('environment');
+    }
+    public set environment(value: string) {
+        this._environment = value;
+    }
+    public resetEnvironment() {
+        this._environment = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get environmentInput() {
+        return this._environment;
+    }
+
+    // merchant_id - computed: true, optional: true, required: false
+    private _merchantId?: string; 
+    public get merchantId() {
+        return this.getStringAttribute('merchant_id');
+    }
+    public set merchantId(value: string) {
+        this._merchantId = value;
+    }
+    public resetMerchantId() {
+        this._merchantId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get merchantIdInput() {
+        return this._merchantId;
+    }
+
+    // store_id - computed: true, optional: true, required: false
+    private _storeId?: string; 
+    public get storeId() {
+        return this.getStringAttribute('store_id');
+    }
+    public set storeId(value: string) {
+        this._storeId = value;
+    }
+    public resetStoreId() {
+        this._storeId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get storeIdInput() {
+        return this._storeId;
+    }
+}
+export interface SecretReferenceProperty {
+    /**
+    * The JSON key within the secret that contains the credential value
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    */
+    readonly jsonKey?: string;
+    /**
+    * The ID or ARN of the secret in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -862,13 +1629,13 @@ export interface WalletSecretConfigProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -956,43 +1723,43 @@ export interface CoinbaseCdpConfigurationInputProperty {
     /**
     * The Coinbase CDP API key ID
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_id CcPaymentCredentialProvider#api_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_id CcPaymentCredentialProvider#api_key_id}
     */
     readonly apiKeyId?: string;
     /**
     * The Coinbase CDP API key secret
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret CcPaymentCredentialProvider#api_key_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret CcPaymentCredentialProvider#api_key_secret}
     */
     readonly apiKeySecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret_config CcPaymentCredentialProvider#api_key_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret_config CcPaymentCredentialProvider#api_key_secret_config}
     */
     readonly apiKeySecretConfig?: SecretReferenceProperty;
     /**
     * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret_source CcPaymentCredentialProvider#api_key_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#api_key_secret_source CcPaymentCredentialProvider#api_key_secret_source}
     */
     readonly apiKeySecretSource?: string;
     /**
     * The Coinbase CDP wallet secret
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret CcPaymentCredentialProvider#wallet_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret CcPaymentCredentialProvider#wallet_secret}
     */
     readonly walletSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret_config CcPaymentCredentialProvider#wallet_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret_config CcPaymentCredentialProvider#wallet_secret_config}
     */
     readonly walletSecretConfig?: WalletSecretConfigProperty;
     /**
     * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret_source CcPaymentCredentialProvider#wallet_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#wallet_secret_source CcPaymentCredentialProvider#wallet_secret_source}
     */
     readonly walletSecretSource?: string;
 }
@@ -1186,17 +1953,533 @@ export class CoinbaseCdpConfigurationInputPropertyOutputReference extends cdktn.
         return this._walletSecretSource;
     }
 }
-export interface AppSecretConfigProperty {
+export interface ClientSecretConfigProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    */
+    readonly secretId?: string;
+}
+export class ClientSecretConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ClientSecretConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._jsonKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.jsonKey = this._jsonKey;
+        }
+        if (this._secretId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretId = this._secretId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ClientSecretConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._jsonKey = undefined;
+            this._secretId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._jsonKey = value.jsonKey;
+            this._secretId = value.secretId;
+        }
+    }
+
+    // json_key - computed: true, optional: true, required: false
+    private _jsonKey?: string; 
+    public get jsonKey() {
+        return this.getStringAttribute('json_key');
+    }
+    public set jsonKey(value: string) {
+        this._jsonKey = value;
+    }
+    public resetJsonKey() {
+        this._jsonKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get jsonKeyInput() {
+        return this._jsonKey;
+    }
+
+    // secret_id - computed: true, optional: true, required: false
+    private _secretId?: string; 
+    public get secretId() {
+        return this.getStringAttribute('secret_id');
+    }
+    public set secretId(value: string) {
+        this._secretId = value;
+    }
+    public resetSecretId() {
+        this._secretId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretIdInput() {
+        return this._secretId;
+    }
+}
+export interface ProviderConfigurationInputPayPalConfigurationProperty {
+    /**
+    * The PayPal REST app client ID
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#client_id CcPaymentCredentialProvider#client_id}
+    */
+    readonly clientId?: string;
+    /**
+    * The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#client_secret CcPaymentCredentialProvider#client_secret}
+    */
+    readonly clientSecret?: string;
+    /**
+    * A reference to a customer-provided secret stored in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#client_secret_config CcPaymentCredentialProvider#client_secret_config}
+    */
+    readonly clientSecretConfig?: ClientSecretConfigProperty;
+    /**
+    * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#client_secret_source CcPaymentCredentialProvider#client_secret_source}
+    */
+    readonly clientSecretSource?: string;
+    /**
+    * The PayPal API environment
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#environment CcPaymentCredentialProvider#environment}
+    */
+    readonly environment?: string;
+}
+export class ProviderConfigurationInputPayPalConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationInputPayPalConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._clientId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.clientId = this._clientId;
+        }
+        if (this._clientSecret !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.clientSecret = this._clientSecret;
+        }
+        if (this._clientSecretConfig?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.clientSecretConfig = this._clientSecretConfig?.internalValue;
+        }
+        if (this._clientSecretSource !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.clientSecretSource = this._clientSecretSource;
+        }
+        if (this._environment !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.environment = this._environment;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationInputPayPalConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._clientId = undefined;
+            this._clientSecret = undefined;
+            this._clientSecretConfig.internalValue = undefined;
+            this._clientSecretSource = undefined;
+            this._environment = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._clientId = value.clientId;
+            this._clientSecret = value.clientSecret;
+            this._clientSecretConfig.internalValue = value.clientSecretConfig;
+            this._clientSecretSource = value.clientSecretSource;
+            this._environment = value.environment;
+        }
+    }
+
+    // client_id - computed: true, optional: true, required: false
+    private _clientId?: string; 
+    public get clientId() {
+        return this.getStringAttribute('client_id');
+    }
+    public set clientId(value: string) {
+        this._clientId = value;
+    }
+    public resetClientId() {
+        this._clientId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get clientIdInput() {
+        return this._clientId;
+    }
+
+    // client_secret - computed: true, optional: true, required: false
+    private _clientSecret?: string; 
+    public get clientSecret() {
+        return this.getStringAttribute('client_secret');
+    }
+    public set clientSecret(value: string) {
+        this._clientSecret = value;
+    }
+    public resetClientSecret() {
+        this._clientSecret = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get clientSecretInput() {
+        return this._clientSecret;
+    }
+
+    // client_secret_config - computed: true, optional: true, required: false
+    private _clientSecretConfig = new ClientSecretConfigPropertyOutputReference(this, "client_secret_config");
+    public get clientSecretConfig() {
+        return this._clientSecretConfig;
+    }
+    public putClientSecretConfig(value: ClientSecretConfigProperty) {
+        this._clientSecretConfig.internalValue = value;
+    }
+    public resetClientSecretConfig() {
+        this._clientSecretConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get clientSecretConfigInput() {
+        return this._clientSecretConfig.internalValue;
+    }
+
+    // client_secret_source - computed: true, optional: true, required: false
+    private _clientSecretSource?: string; 
+    public get clientSecretSource() {
+        return this.getStringAttribute('client_secret_source');
+    }
+    public set clientSecretSource(value: string) {
+        this._clientSecretSource = value;
+    }
+    public resetClientSecretSource() {
+        this._clientSecretSource = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get clientSecretSourceInput() {
+        return this._clientSecretSource;
+    }
+
+    // environment - computed: true, optional: true, required: false
+    private _environment?: string; 
+    public get environment() {
+        return this.getStringAttribute('environment');
+    }
+    public set environment(value: string) {
+        this._environment = value;
+    }
+    public resetEnvironment() {
+        this._environment = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get environmentInput() {
+        return this._environment;
+    }
+}
+export interface RestrictedKeyConfigProperty {
+    /**
+    * The JSON key within the secret that contains the credential value
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    */
+    readonly jsonKey?: string;
+    /**
+    * The ID or ARN of the secret in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    */
+    readonly secretId?: string;
+}
+export class RestrictedKeyConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RestrictedKeyConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._jsonKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.jsonKey = this._jsonKey;
+        }
+        if (this._secretId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretId = this._secretId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: RestrictedKeyConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._jsonKey = undefined;
+            this._secretId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._jsonKey = value.jsonKey;
+            this._secretId = value.secretId;
+        }
+    }
+
+    // json_key - computed: true, optional: true, required: false
+    private _jsonKey?: string; 
+    public get jsonKey() {
+        return this.getStringAttribute('json_key');
+    }
+    public set jsonKey(value: string) {
+        this._jsonKey = value;
+    }
+    public resetJsonKey() {
+        this._jsonKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get jsonKeyInput() {
+        return this._jsonKey;
+    }
+
+    // secret_id - computed: true, optional: true, required: false
+    private _secretId?: string; 
+    public get secretId() {
+        return this.getStringAttribute('secret_id');
+    }
+    public set secretId(value: string) {
+        this._secretId = value;
+    }
+    public resetSecretId() {
+        this._secretId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretIdInput() {
+        return this._secretId;
+    }
+}
+export interface ProviderConfigurationInputStripeConfigurationProperty {
+    /**
+    * The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#publishable_key CcPaymentCredentialProvider#publishable_key}
+    */
+    readonly publishableKey?: string;
+    /**
+    * The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#restricted_key CcPaymentCredentialProvider#restricted_key}
+    */
+    readonly restrictedKey?: string;
+    /**
+    * A reference to a customer-provided secret stored in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#restricted_key_config CcPaymentCredentialProvider#restricted_key_config}
+    */
+    readonly restrictedKeyConfig?: RestrictedKeyConfigProperty;
+    /**
+    * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#restricted_key_source CcPaymentCredentialProvider#restricted_key_source}
+    */
+    readonly restrictedKeySource?: string;
+}
+export class ProviderConfigurationInputStripeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationInputStripeConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._publishableKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.publishableKey = this._publishableKey;
+        }
+        if (this._restrictedKey !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.restrictedKey = this._restrictedKey;
+        }
+        if (this._restrictedKeyConfig?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.restrictedKeyConfig = this._restrictedKeyConfig?.internalValue;
+        }
+        if (this._restrictedKeySource !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.restrictedKeySource = this._restrictedKeySource;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationInputStripeConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._publishableKey = undefined;
+            this._restrictedKey = undefined;
+            this._restrictedKeyConfig.internalValue = undefined;
+            this._restrictedKeySource = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._publishableKey = value.publishableKey;
+            this._restrictedKey = value.restrictedKey;
+            this._restrictedKeyConfig.internalValue = value.restrictedKeyConfig;
+            this._restrictedKeySource = value.restrictedKeySource;
+        }
+    }
+
+    // publishable_key - computed: true, optional: true, required: false
+    private _publishableKey?: string; 
+    public get publishableKey() {
+        return this.getStringAttribute('publishable_key');
+    }
+    public set publishableKey(value: string) {
+        this._publishableKey = value;
+    }
+    public resetPublishableKey() {
+        this._publishableKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get publishableKeyInput() {
+        return this._publishableKey;
+    }
+
+    // restricted_key - computed: true, optional: true, required: false
+    private _restrictedKey?: string; 
+    public get restrictedKey() {
+        return this.getStringAttribute('restricted_key');
+    }
+    public set restrictedKey(value: string) {
+        this._restrictedKey = value;
+    }
+    public resetRestrictedKey() {
+        this._restrictedKey = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get restrictedKeyInput() {
+        return this._restrictedKey;
+    }
+
+    // restricted_key_config - computed: true, optional: true, required: false
+    private _restrictedKeyConfig = new RestrictedKeyConfigPropertyOutputReference(this, "restricted_key_config");
+    public get restrictedKeyConfig() {
+        return this._restrictedKeyConfig;
+    }
+    public putRestrictedKeyConfig(value: RestrictedKeyConfigProperty) {
+        this._restrictedKeyConfig.internalValue = value;
+    }
+    public resetRestrictedKeyConfig() {
+        this._restrictedKeyConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get restrictedKeyConfigInput() {
+        return this._restrictedKeyConfig.internalValue;
+    }
+
+    // restricted_key_source - computed: true, optional: true, required: false
+    private _restrictedKeySource?: string; 
+    public get restrictedKeySource() {
+        return this.getStringAttribute('restricted_key_source');
+    }
+    public set restrictedKeySource(value: string) {
+        this._restrictedKeySource = value;
+    }
+    public resetRestrictedKeySource() {
+        this._restrictedKeySource = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get restrictedKeySourceInput() {
+        return this._restrictedKeySource;
+    }
+}
+export interface AppSecretConfigProperty {
+    /**
+    * The JSON key within the secret that contains the credential value
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    */
+    readonly jsonKey?: string;
+    /**
+    * The ID or ARN of the secret in AWS Secrets Manager
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -1284,13 +2567,13 @@ export interface AuthorizationPrivateKeyConfigProperty {
     /**
     * The JSON key within the secret that contains the credential value
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#json_key CcPaymentCredentialProvider#json_key}
     */
     readonly jsonKey?: string;
     /**
     * The ID or ARN of the secret in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#secret_id CcPaymentCredentialProvider#secret_id}
     */
     readonly secretId?: string;
 }
@@ -1378,49 +2661,49 @@ export interface StripePrivyConfigurationInputProperty {
     /**
     * The app ID provided by Privy
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#app_id CcPaymentCredentialProvider#app_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#app_id CcPaymentCredentialProvider#app_id}
     */
     readonly appId?: string;
     /**
     * The app secret provided by Privy
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret CcPaymentCredentialProvider#app_secret}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret CcPaymentCredentialProvider#app_secret}
     */
     readonly appSecret?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret_config CcPaymentCredentialProvider#app_secret_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret_config CcPaymentCredentialProvider#app_secret_config}
     */
     readonly appSecretConfig?: AppSecretConfigProperty;
     /**
     * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret_source CcPaymentCredentialProvider#app_secret_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#app_secret_source CcPaymentCredentialProvider#app_secret_source}
     */
     readonly appSecretSource?: string;
     /**
     * The authorization ID for the Stripe Privy integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_id CcPaymentCredentialProvider#authorization_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_id CcPaymentCredentialProvider#authorization_id}
     */
     readonly authorizationId?: string;
     /**
     * The authorization private key for the Stripe Privy integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key CcPaymentCredentialProvider#authorization_private_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key CcPaymentCredentialProvider#authorization_private_key}
     */
     readonly authorizationPrivateKey?: string;
     /**
     * A reference to a customer-provided secret stored in AWS Secrets Manager
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key_config CcPaymentCredentialProvider#authorization_private_key_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key_config CcPaymentCredentialProvider#authorization_private_key_config}
     */
     readonly authorizationPrivateKeyConfig?: AuthorizationPrivateKeyConfigProperty;
     /**
     * The source of the secret. Use MANAGED for service-managed secrets or EXTERNAL for customer-provided secrets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key_source CcPaymentCredentialProvider#authorization_private_key_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#authorization_private_key_source CcPaymentCredentialProvider#authorization_private_key_source}
     */
     readonly authorizationPrivateKeySource?: string;
 }
@@ -1638,15 +2921,33 @@ export class StripePrivyConfigurationInputPropertyOutputReference extends cdktn.
 }
 export interface PaymentProviderConfigurationInputProperty {
     /**
+    * Amazon Pay configuration with merchant identifiers and a delegated authorization token
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#amazon_pay_configuration CcPaymentCredentialProvider#amazon_pay_configuration}
+    */
+    readonly amazonPayConfiguration?: ProviderConfigurationInputAmazonPayConfigurationProperty;
+    /**
     * Coinbase CDP configuration with API credentials
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#coinbase_cdp_configuration CcPaymentCredentialProvider#coinbase_cdp_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#coinbase_cdp_configuration CcPaymentCredentialProvider#coinbase_cdp_configuration}
     */
     readonly coinbaseCdpConfiguration?: CoinbaseCdpConfigurationInputProperty;
     /**
+    * PayPal configuration with REST app credentials
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#pay_pal_configuration CcPaymentCredentialProvider#pay_pal_configuration}
+    */
+    readonly payPalConfiguration?: ProviderConfigurationInputPayPalConfigurationProperty;
+    /**
+    * Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#stripe_configuration CcPaymentCredentialProvider#stripe_configuration}
+    */
+    readonly stripeConfiguration?: ProviderConfigurationInputStripeConfigurationProperty;
+    /**
     * Stripe Privy configuration with credentials
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#stripe_privy_configuration CcPaymentCredentialProvider#stripe_privy_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#stripe_privy_configuration CcPaymentCredentialProvider#stripe_privy_configuration}
     */
     readonly stripePrivyConfiguration?: StripePrivyConfigurationInputProperty;
 }
@@ -1668,9 +2969,21 @@ export class PaymentProviderConfigurationInputPropertyOutputReference extends cd
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._amazonPayConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.amazonPayConfiguration = this._amazonPayConfiguration?.internalValue;
+        }
         if (this._coinbaseCdpConfiguration?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.coinbaseCdpConfiguration = this._coinbaseCdpConfiguration?.internalValue;
+        }
+        if (this._payPalConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.payPalConfiguration = this._payPalConfiguration?.internalValue;
+        }
+        if (this._stripeConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.stripeConfiguration = this._stripeConfiguration?.internalValue;
         }
         if (this._stripePrivyConfiguration?.internalValue !== undefined) {
             hasAnyValues = true;
@@ -1683,7 +2996,10 @@ export class PaymentProviderConfigurationInputPropertyOutputReference extends cd
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._amazonPayConfiguration.internalValue = undefined;
             this._coinbaseCdpConfiguration.internalValue = undefined;
+            this._payPalConfiguration.internalValue = undefined;
+            this._stripeConfiguration.internalValue = undefined;
             this._stripePrivyConfiguration.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -1693,9 +3009,28 @@ export class PaymentProviderConfigurationInputPropertyOutputReference extends cd
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._amazonPayConfiguration.internalValue = value.amazonPayConfiguration;
             this._coinbaseCdpConfiguration.internalValue = value.coinbaseCdpConfiguration;
+            this._payPalConfiguration.internalValue = value.payPalConfiguration;
+            this._stripeConfiguration.internalValue = value.stripeConfiguration;
             this._stripePrivyConfiguration.internalValue = value.stripePrivyConfiguration;
         }
+    }
+
+    // amazon_pay_configuration - computed: true, optional: true, required: false
+    private _amazonPayConfiguration = new ProviderConfigurationInputAmazonPayConfigurationPropertyOutputReference(this, "amazon_pay_configuration");
+    public get amazonPayConfiguration() {
+        return this._amazonPayConfiguration;
+    }
+    public putAmazonPayConfiguration(value: ProviderConfigurationInputAmazonPayConfigurationProperty) {
+        this._amazonPayConfiguration.internalValue = value;
+    }
+    public resetAmazonPayConfiguration() {
+        this._amazonPayConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get amazonPayConfigurationInput() {
+        return this._amazonPayConfiguration.internalValue;
     }
 
     // coinbase_cdp_configuration - computed: true, optional: true, required: false
@@ -1714,6 +3049,38 @@ export class PaymentProviderConfigurationInputPropertyOutputReference extends cd
         return this._coinbaseCdpConfiguration.internalValue;
     }
 
+    // pay_pal_configuration - computed: true, optional: true, required: false
+    private _payPalConfiguration = new ProviderConfigurationInputPayPalConfigurationPropertyOutputReference(this, "pay_pal_configuration");
+    public get payPalConfiguration() {
+        return this._payPalConfiguration;
+    }
+    public putPayPalConfiguration(value: ProviderConfigurationInputPayPalConfigurationProperty) {
+        this._payPalConfiguration.internalValue = value;
+    }
+    public resetPayPalConfiguration() {
+        this._payPalConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get payPalConfigurationInput() {
+        return this._payPalConfiguration.internalValue;
+    }
+
+    // stripe_configuration - computed: true, optional: true, required: false
+    private _stripeConfiguration = new ProviderConfigurationInputStripeConfigurationPropertyOutputReference(this, "stripe_configuration");
+    public get stripeConfiguration() {
+        return this._stripeConfiguration;
+    }
+    public putStripeConfiguration(value: ProviderConfigurationInputStripeConfigurationProperty) {
+        this._stripeConfiguration.internalValue = value;
+    }
+    public resetStripeConfiguration() {
+        this._stripeConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get stripeConfigurationInput() {
+        return this._stripeConfiguration.internalValue;
+    }
+
     // stripe_privy_configuration - computed: true, optional: true, required: false
     private _stripePrivyConfiguration = new StripePrivyConfigurationInputPropertyOutputReference(this, "stripe_privy_configuration");
     public get stripePrivyConfiguration() {
@@ -1728,6 +3095,103 @@ export class PaymentProviderConfigurationInputPropertyOutputReference extends cd
     // Temporarily expose input value. Use with caution.
     public get stripePrivyConfigurationInput() {
         return this._stripePrivyConfiguration.internalValue;
+    }
+}
+export interface AuthorizationTokenArnProperty {
+}
+export class AuthorizationTokenArnPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AuthorizationTokenArnProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AuthorizationTokenArnProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // secret_arn - computed: true, optional: false, required: false
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+}
+export interface ProviderConfigurationOutputAmazonPayConfigurationProperty {
+}
+export class ProviderConfigurationOutputAmazonPayConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationOutputAmazonPayConfigurationProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationOutputAmazonPayConfigurationProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // amazon_pay_region - computed: true, optional: false, required: false
+    public get amazonPayRegion() {
+        return this.getStringAttribute('amazon_pay_region');
+    }
+
+    // authorization_token_arn - computed: true, optional: false, required: false
+    private _authorizationTokenArn = new AuthorizationTokenArnPropertyOutputReference(this, "authorization_token_arn");
+    public get authorizationTokenArn() {
+        return this._authorizationTokenArn;
+    }
+
+    // authorization_token_json_key - computed: true, optional: false, required: false
+    public get authorizationTokenJsonKey() {
+        return this.getStringAttribute('authorization_token_json_key');
+    }
+
+    // authorization_token_source - computed: true, optional: false, required: false
+    public get authorizationTokenSource() {
+        return this.getStringAttribute('authorization_token_source');
+    }
+
+    // environment - computed: true, optional: false, required: false
+    public get environment() {
+        return this.getStringAttribute('environment');
+    }
+
+    // merchant_id - computed: true, optional: false, required: false
+    public get merchantId() {
+        return this.getStringAttribute('merchant_id');
+    }
+
+    // store_id - computed: true, optional: false, required: false
+    public get storeId() {
+        return this.getStringAttribute('store_id');
     }
 }
 export interface ApiKeySecretArnProperty {
@@ -1859,6 +3323,175 @@ export class CoinbaseCdpConfigurationPropertyOutputReference extends cdktn.Compl
     // wallet_secret_source - computed: true, optional: false, required: false
     public get walletSecretSource() {
         return this.getStringAttribute('wallet_secret_source');
+    }
+}
+export interface ClientSecretArnProperty {
+}
+export class ClientSecretArnPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ClientSecretArnProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ClientSecretArnProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // secret_arn - computed: true, optional: false, required: false
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+}
+export interface ProviderConfigurationOutputPayPalConfigurationProperty {
+}
+export class ProviderConfigurationOutputPayPalConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationOutputPayPalConfigurationProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationOutputPayPalConfigurationProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // client_id - computed: true, optional: false, required: false
+    public get clientId() {
+        return this.getStringAttribute('client_id');
+    }
+
+    // client_secret_arn - computed: true, optional: false, required: false
+    private _clientSecretArn = new ClientSecretArnPropertyOutputReference(this, "client_secret_arn");
+    public get clientSecretArn() {
+        return this._clientSecretArn;
+    }
+
+    // client_secret_json_key - computed: true, optional: false, required: false
+    public get clientSecretJsonKey() {
+        return this.getStringAttribute('client_secret_json_key');
+    }
+
+    // client_secret_source - computed: true, optional: false, required: false
+    public get clientSecretSource() {
+        return this.getStringAttribute('client_secret_source');
+    }
+
+    // environment - computed: true, optional: false, required: false
+    public get environment() {
+        return this.getStringAttribute('environment');
+    }
+}
+export interface RestrictedKeyArnProperty {
+}
+export class RestrictedKeyArnPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RestrictedKeyArnProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: RestrictedKeyArnProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // secret_arn - computed: true, optional: false, required: false
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+}
+export interface ProviderConfigurationOutputStripeConfigurationProperty {
+}
+export class ProviderConfigurationOutputStripeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderConfigurationOutputStripeConfigurationProperty | undefined {
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderConfigurationOutputStripeConfigurationProperty | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+        }
+    }
+
+    // publishable_key - computed: true, optional: false, required: false
+    public get publishableKey() {
+        return this.getStringAttribute('publishable_key');
+    }
+
+    // restricted_key_arn - computed: true, optional: false, required: false
+    private _restrictedKeyArn = new RestrictedKeyArnPropertyOutputReference(this, "restricted_key_arn");
+    public get restrictedKeyArn() {
+        return this._restrictedKeyArn;
+    }
+
+    // restricted_key_json_key - computed: true, optional: false, required: false
+    public get restrictedKeyJsonKey() {
+        return this.getStringAttribute('restricted_key_json_key');
+    }
+
+    // restricted_key_source - computed: true, optional: false, required: false
+    public get restrictedKeySource() {
+        return this.getStringAttribute('restricted_key_source');
     }
 }
 export interface AppSecretArnProperty {
@@ -2025,10 +3658,28 @@ export class ProviderConfigurationOutputPropertyOutputReference extends cdktn.Co
         }
     }
 
+    // amazon_pay_configuration - computed: true, optional: false, required: false
+    private _amazonPayConfiguration = new ProviderConfigurationOutputAmazonPayConfigurationPropertyOutputReference(this, "amazon_pay_configuration");
+    public get amazonPayConfiguration() {
+        return this._amazonPayConfiguration;
+    }
+
     // coinbase_cdp_configuration - computed: true, optional: false, required: false
     private _coinbaseCdpConfiguration = new CoinbaseCdpConfigurationPropertyOutputReference(this, "coinbase_cdp_configuration");
     public get coinbaseCdpConfiguration() {
         return this._coinbaseCdpConfiguration;
+    }
+
+    // pay_pal_configuration - computed: true, optional: false, required: false
+    private _payPalConfiguration = new ProviderConfigurationOutputPayPalConfigurationPropertyOutputReference(this, "pay_pal_configuration");
+    public get payPalConfiguration() {
+        return this._payPalConfiguration;
+    }
+
+    // stripe_configuration - computed: true, optional: false, required: false
+    private _stripeConfiguration = new ProviderConfigurationOutputStripeConfigurationPropertyOutputReference(this, "stripe_configuration");
+    public get stripeConfiguration() {
+        return this._stripeConfiguration;
     }
 
     // stripe_privy_configuration - computed: true, optional: false, required: false
@@ -2039,11 +3690,11 @@ export class ProviderConfigurationOutputPropertyOutputReference extends cdktn.Co
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#key CcPaymentCredentialProvider#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#key CcPaymentCredentialProvider#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_payment_credential_provider#value CcPaymentCredentialProvider#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_payment_credential_provider#value CcPaymentCredentialProvider#value}
     */
     readonly value?: string;
 }

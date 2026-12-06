@@ -1,68 +1,72 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#authorizer_configuration CcGateway#authorizer_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#authorizer_configuration CcGateway#authorizer_configuration}
     */
     readonly authorizerConfiguration?: CcGateway.AuthorizerConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#authorizer_type CcGateway#authorizer_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#authorizer_type CcGateway#authorizer_type}
     */
     readonly authorizerType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#description CcGateway#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#description CcGateway#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#exception_level CcGateway#exception_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#domain_override CcGateway#domain_override}
+    */
+    readonly domainOverride?: CcGateway.DomainOverrideProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#exception_level CcGateway#exception_level}
     */
     readonly exceptionLevel?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#interceptor_configurations CcGateway#interceptor_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#interceptor_configurations CcGateway#interceptor_configurations}
     */
     readonly interceptorConfigurations?: CcGateway.GatewayInterceptorConfigurationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#kms_key_arn CcGateway#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#kms_key_arn CcGateway#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#name CcGateway#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#name CcGateway#name}
     */
     readonly name: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#policy_engine_configuration CcGateway#policy_engine_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#policy_engine_configuration CcGateway#policy_engine_configuration}
     */
     readonly policyEngineConfiguration?: CcGateway.GatewayPolicyEngineConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#protocol_configuration CcGateway#protocol_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#protocol_configuration CcGateway#protocol_configuration}
     */
     readonly protocolConfiguration?: CcGateway.GatewayProtocolConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#protocol_type CcGateway#protocol_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#protocol_type CcGateway#protocol_type}
     */
     readonly protocolType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#role_arn CcGateway#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#role_arn CcGateway#role_arn}
     */
     readonly roleArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#tags CcGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#tags CcGateway#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#waf_configuration CcGateway#waf_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#waf_configuration CcGateway#waf_configuration}
     */
     readonly wafConfiguration?: CcGateway.WafConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway awscc_bedrockagentcore_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway awscc_bedrockagentcore_gateway}
 */
 export class CcGateway extends cdktn.TerraformResource {
 
@@ -78,7 +82,7 @@ export class CcGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGateway to import
-    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -117,7 +121,7 @@ export class CcGateway extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway awscc_bedrockagentcore_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway awscc_bedrockagentcore_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -128,7 +132,7 @@ export class CcGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrockagentcore_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -146,6 +150,7 @@ export class CcGateway extends cdktn.TerraformResource {
         if (config.authorizerConfiguration !== undefined) { this._authorizerConfiguration.internalValue = config.authorizerConfiguration; }
         if (config.authorizerType !== undefined) { this._authorizerType = config.authorizerType; }
         if (config.description !== undefined) { this._description = config.description; }
+        if (config.domainOverride !== undefined) { this._domainOverride.internalValue = config.domainOverride; }
         if (config.exceptionLevel !== undefined) { this._exceptionLevel = config.exceptionLevel; }
         if (config.interceptorConfigurations !== undefined) { this._interceptorConfigurations.internalValue = config.interceptorConfigurations; }
         if (config.kmsKeyArn !== undefined) { this._kmsKeyArn = config.kmsKeyArn; }
@@ -213,6 +218,22 @@ export class CcGateway extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get descriptionInput() {
         return this._description;
+    }
+
+    // domain_override - computed: true, optional: true, required: false
+    private _domainOverride = new CcGateway.DomainOverridePropertyOutputReference(this, "domain_override");
+    public get domainOverride() {
+        return this._domainOverride;
+    }
+    public putDomainOverride(value: CcGateway.DomainOverrideProperty) {
+        this._domainOverride.internalValue = value;
+    }
+    public resetDomainOverride() {
+        this._domainOverride.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get domainOverrideInput() {
+        return this._domainOverride.internalValue;
     }
 
     // exception_level - computed: true, optional: true, required: false
@@ -424,6 +445,7 @@ export class CcGateway extends cdktn.TerraformResource {
             authorizer_configuration: ccGatewayAuthorizerConfigurationPropertyToTerraform(this._authorizerConfiguration.internalValue),
             authorizer_type: cdktn.stringToTerraform(this._authorizerType),
             description: cdktn.stringToTerraform(this._description),
+            domain_override: ccGatewayDomainOverridePropertyToTerraform(this._domainOverride.internalValue),
             exception_level: cdktn.stringToTerraform(this._exceptionLevel),
             interceptor_configurations: cdktn.listMapper(ccGatewayGatewayInterceptorConfigurationPropertyToTerraform, false)(this._interceptorConfigurations.internalValue),
             kms_key_arn: cdktn.stringToTerraform(this._kmsKeyArn),
@@ -456,6 +478,12 @@ export class CcGateway extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            domain_override: {
+                value: ccGatewayDomainOverridePropertyToHclTerraform(this._domainOverride.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcGateway.DomainOverrideProperty",
             },
             exception_level: {
                 value: cdktn.stringToHclTerraform(this._exceptionLevel),
@@ -523,6 +551,110 @@ export class CcGateway extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccGatewayS3PropertyToTerraform(struct?: CcGateway.S3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        bucket_owner_account_id: cdktn.stringToTerraform(struct!.bucketOwnerAccountId),
+        uri: cdktn.stringToTerraform(struct!.uri),
+    }
+}
+
+
+export function ccGatewayS3PropertyToHclTerraform(struct?: CcGateway.S3Property | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        bucket_owner_account_id: {
+            value: cdktn.stringToHclTerraform(struct!.bucketOwnerAccountId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        uri: {
+            value: cdktn.stringToHclTerraform(struct!.uri),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccGatewaySecretsManagerPropertyToTerraform(struct?: CcGateway.SecretsManagerProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        secret_arn: cdktn.stringToTerraform(struct!.secretArn),
+    }
+}
+
+
+export function ccGatewaySecretsManagerPropertyToHclTerraform(struct?: CcGateway.SecretsManagerProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        secret_arn: {
+            value: cdktn.stringToHclTerraform(struct!.secretArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccGatewayCertificateConfigurationsPropertyToTerraform(struct?: CcGateway.CertificateConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        s3: ccGatewayS3PropertyToTerraform(struct!.s3),
+        secrets_manager: ccGatewaySecretsManagerPropertyToTerraform(struct!.secretsManager),
+    }
+}
+
+
+export function ccGatewayCertificateConfigurationsPropertyToHclTerraform(struct?: CcGateway.CertificateConfigurationsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        s3: {
+            value: ccGatewayS3PropertyToHclTerraform(struct!.s3),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "S3Property",
+        },
+        secrets_manager: {
+            value: ccGatewaySecretsManagerPropertyToHclTerraform(struct!.secretsManager),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "SecretsManagerProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
 
 export function ccGatewayClaimMatchValueTypePropertyToTerraform(struct?: CcGateway.ClaimMatchValueTypeProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -784,6 +916,7 @@ export function ccGatewayCustomJWTAuthorizerConfigurationPropertyToTerraform(str
         allowed_audience: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedAudience),
         allowed_clients: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedClients),
         allowed_scopes: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allowedScopes),
+        certificate_configurations: cdktn.listMapper(ccGatewayCertificateConfigurationsPropertyToTerraform, false)(struct!.certificateConfigurations),
         custom_claims: cdktn.listMapper(ccGatewayCustomClaimValidationTypePropertyToTerraform, false)(struct!.customClaims),
         discovery_url: cdktn.stringToTerraform(struct!.discoveryUrl),
         private_endpoint: ccGatewayPrivateEndpointPropertyToTerraform(struct!.privateEndpoint),
@@ -820,6 +953,12 @@ export function ccGatewayCustomJWTAuthorizerConfigurationPropertyToHclTerraform(
             isBlock: false,
             type: "list",
             storageClassType: "stringList",
+        },
+        certificate_configurations: {
+            value: cdktn.listMapperHcl(ccGatewayCertificateConfigurationsPropertyToHclTerraform, false)(struct!.certificateConfigurations),
+            isBlock: true,
+            type: "list",
+            storageClassType: "CertificateConfigurationsPropertyList",
         },
         custom_claims: {
             value: cdktn.listMapperHcl(ccGatewayCustomClaimValidationTypePropertyToHclTerraform, false)(struct!.customClaims),
@@ -868,6 +1007,43 @@ export function ccGatewayAuthorizerConfigurationPropertyToHclTerraform(struct?: 
             isBlock: true,
             type: "struct",
             storageClassType: "CustomJWTAuthorizerConfigurationProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccGatewayDomainOverridePropertyToTerraform(struct?: CcGateway.DomainOverrideProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        alternate_domains: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.alternateDomains),
+        default_domain: cdktn.stringToTerraform(struct!.defaultDomain),
+    }
+}
+
+
+export function ccGatewayDomainOverridePropertyToHclTerraform(struct?: CcGateway.DomainOverrideProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        alternate_domains: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.alternateDomains),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+        default_domain: {
+            value: cdktn.stringToHclTerraform(struct!.defaultDomain),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
         },
     };
 
@@ -1033,6 +1209,36 @@ export function ccGatewayInterceptorConfigurationPropertyToHclTerraform(struct?:
 }
 
 
+export function ccGatewayResponseStreamingConfigurationPropertyToTerraform(struct?: CcGateway.ResponseStreamingConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        max_events_per_invocation: cdktn.numberToTerraform(struct!.maxEventsPerInvocation),
+    }
+}
+
+
+export function ccGatewayResponseStreamingConfigurationPropertyToHclTerraform(struct?: CcGateway.ResponseStreamingConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        max_events_per_invocation: {
+            value: cdktn.numberToHclTerraform(struct!.maxEventsPerInvocation),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccGatewayGatewayInterceptorConfigurationPropertyToTerraform(struct?: CcGateway.GatewayInterceptorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -1042,6 +1248,8 @@ export function ccGatewayGatewayInterceptorConfigurationPropertyToTerraform(stru
         input_configuration: ccGatewayInterceptorInputConfigurationPropertyToTerraform(struct!.inputConfiguration),
         interception_points: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.interceptionPoints),
         interceptor: ccGatewayInterceptorConfigurationPropertyToTerraform(struct!.interceptor),
+        response_interception_mode: cdktn.stringToTerraform(struct!.responseInterceptionMode),
+        response_streaming_configuration: ccGatewayResponseStreamingConfigurationPropertyToTerraform(struct!.responseStreamingConfiguration),
     }
 }
 
@@ -1069,6 +1277,18 @@ export function ccGatewayGatewayInterceptorConfigurationPropertyToHclTerraform(s
             isBlock: true,
             type: "struct",
             storageClassType: "InterceptorConfigurationProperty",
+        },
+        response_interception_mode: {
+            value: cdktn.stringToHclTerraform(struct!.responseInterceptionMode),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        response_streaming_configuration: {
+            value: ccGatewayResponseStreamingConfigurationPropertyToHclTerraform(struct!.responseStreamingConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ResponseStreamingConfigurationProperty",
         },
     };
 
@@ -1321,13 +1541,279 @@ export function ccGatewayWorkloadIdentityDetailsPropertyToHclTerraform(struct?: 
 
 
 export namespace CcGateway {
+export interface S3Property {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#bucket_owner_account_id CcGateway#bucket_owner_account_id}
+    */
+    readonly bucketOwnerAccountId?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#uri CcGateway#uri}
+    */
+    readonly uri?: string;
+}
+export class S3PropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): S3Property | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._bucketOwnerAccountId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.bucketOwnerAccountId = this._bucketOwnerAccountId;
+        }
+        if (this._uri !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.uri = this._uri;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: S3Property | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = undefined;
+            this._uri = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._bucketOwnerAccountId = value.bucketOwnerAccountId;
+            this._uri = value.uri;
+        }
+    }
+
+    // bucket_owner_account_id - computed: true, optional: true, required: false
+    private _bucketOwnerAccountId?: string; 
+    public get bucketOwnerAccountId() {
+        return this.getStringAttribute('bucket_owner_account_id');
+    }
+    public set bucketOwnerAccountId(value: string) {
+        this._bucketOwnerAccountId = value;
+    }
+    public resetBucketOwnerAccountId() {
+        this._bucketOwnerAccountId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get bucketOwnerAccountIdInput() {
+        return this._bucketOwnerAccountId;
+    }
+
+    // uri - computed: true, optional: true, required: false
+    private _uri?: string; 
+    public get uri() {
+        return this.getStringAttribute('uri');
+    }
+    public set uri(value: string) {
+        this._uri = value;
+    }
+    public resetUri() {
+        this._uri = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get uriInput() {
+        return this._uri;
+    }
+}
+export interface SecretsManagerProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#secret_arn CcGateway#secret_arn}
+    */
+    readonly secretArn?: string;
+}
+export class SecretsManagerPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SecretsManagerProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._secretArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretArn = this._secretArn;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SecretsManagerProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._secretArn = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._secretArn = value.secretArn;
+        }
+    }
+
+    // secret_arn - computed: true, optional: true, required: false
+    private _secretArn?: string; 
+    public get secretArn() {
+        return this.getStringAttribute('secret_arn');
+    }
+    public set secretArn(value: string) {
+        this._secretArn = value;
+    }
+    public resetSecretArn() {
+        this._secretArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretArnInput() {
+        return this._secretArn;
+    }
+}
+export interface CertificateConfigurationsProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#s3 CcGateway#s3}
+    */
+    readonly s3?: S3Property;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#secrets_manager CcGateway#secrets_manager}
+    */
+    readonly secretsManager?: SecretsManagerProperty;
+}
+export class CertificateConfigurationsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): CertificateConfigurationsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._s3?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.s3 = this._s3?.internalValue;
+        }
+        if (this._secretsManager?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.secretsManager = this._secretsManager?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CertificateConfigurationsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = undefined;
+            this._secretsManager.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._s3.internalValue = value.s3;
+            this._secretsManager.internalValue = value.secretsManager;
+        }
+    }
+
+    // s3 - computed: true, optional: true, required: false
+    private _s3 = new S3PropertyOutputReference(this, "s3");
+    public get s3() {
+        return this._s3;
+    }
+    public putS3(value: S3Property) {
+        this._s3.internalValue = value;
+    }
+    public resetS3() {
+        this._s3.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get s3Input() {
+        return this._s3.internalValue;
+    }
+
+    // secrets_manager - computed: true, optional: true, required: false
+    private _secretsManager = new SecretsManagerPropertyOutputReference(this, "secrets_manager");
+    public get secretsManager() {
+        return this._secretsManager;
+    }
+    public putSecretsManager(value: SecretsManagerProperty) {
+        this._secretsManager.internalValue = value;
+    }
+    public resetSecretsManager() {
+        this._secretsManager.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get secretsManagerInput() {
+        return this._secretsManager.internalValue;
+    }
+}
+
+export class CertificateConfigurationsPropertyList extends cdktn.ComplexList {
+    public internalValue? : CertificateConfigurationsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): CertificateConfigurationsPropertyOutputReference {
+        return new CertificateConfigurationsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface ClaimMatchValueTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#match_value_string CcGateway#match_value_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#match_value_string CcGateway#match_value_string}
     */
     readonly matchValueString?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#match_value_string_list CcGateway#match_value_string_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#match_value_string_list CcGateway#match_value_string_list}
     */
     readonly matchValueStringList?: string[];
 }
@@ -1413,11 +1899,11 @@ export class ClaimMatchValueTypePropertyOutputReference extends cdktn.ComplexObj
 }
 export interface AuthorizingClaimMatchValueTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#claim_match_operator CcGateway#claim_match_operator}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#claim_match_operator CcGateway#claim_match_operator}
     */
     readonly claimMatchOperator?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#claim_match_value CcGateway#claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#claim_match_value CcGateway#claim_match_value}
     */
     readonly claimMatchValue?: ClaimMatchValueTypeProperty;
 }
@@ -1503,15 +1989,15 @@ export class AuthorizingClaimMatchValueTypePropertyOutputReference extends cdktn
 }
 export interface CustomClaimValidationTypeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#authorizing_claim_match_value CcGateway#authorizing_claim_match_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#authorizing_claim_match_value CcGateway#authorizing_claim_match_value}
     */
     readonly authorizingClaimMatchValue?: AuthorizingClaimMatchValueTypeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#inbound_token_claim_name CcGateway#inbound_token_claim_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#inbound_token_claim_name CcGateway#inbound_token_claim_name}
     */
     readonly inboundTokenClaimName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#inbound_token_claim_value_type CcGateway#inbound_token_claim_value_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#inbound_token_claim_value_type CcGateway#inbound_token_claim_value_type}
     */
     readonly inboundTokenClaimValueType?: string;
 }
@@ -1641,27 +2127,27 @@ export class CustomClaimValidationTypePropertyList extends cdktn.ComplexList {
 }
 export interface ManagedVpcResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#endpoint_ip_address_type CcGateway#endpoint_ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#endpoint_ip_address_type CcGateway#endpoint_ip_address_type}
     */
     readonly endpointIpAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#routing_domain CcGateway#routing_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#routing_domain CcGateway#routing_domain}
     */
     readonly routingDomain?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#security_group_ids CcGateway#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#security_group_ids CcGateway#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#subnet_ids CcGateway#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#subnet_ids CcGateway#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#tags CcGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#tags CcGateway#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#vpc_identifier CcGateway#vpc_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#vpc_identifier CcGateway#vpc_identifier}
     */
     readonly vpcIdentifier?: string;
 }
@@ -1835,7 +2321,7 @@ export class ManagedVpcResourcePropertyOutputReference extends cdktn.ComplexObje
 }
 export interface SelfManagedLatticeResourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#resource_configuration_identifier CcGateway#resource_configuration_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#resource_configuration_identifier CcGateway#resource_configuration_identifier}
     */
     readonly resourceConfigurationIdentifier?: string;
 }
@@ -1899,11 +2385,11 @@ export class SelfManagedLatticeResourcePropertyOutputReference extends cdktn.Com
 }
 export interface PrivateEndpointProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#managed_vpc_resource CcGateway#managed_vpc_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#managed_vpc_resource CcGateway#managed_vpc_resource}
     */
     readonly managedVpcResource?: ManagedVpcResourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#self_managed_lattice_resource CcGateway#self_managed_lattice_resource}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#self_managed_lattice_resource CcGateway#self_managed_lattice_resource}
     */
     readonly selfManagedLatticeResource?: SelfManagedLatticeResourceProperty;
 }
@@ -1992,31 +2478,35 @@ export interface CustomJWTAuthorizerConfigurationProperty {
     * Maps an originalScope (from allowedScopes) to an advertisedScope
     * exposed in WWW-Authenticate / Protected Resource Metadata.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#advertised_scope_mapping CcGateway#advertised_scope_mapping}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#advertised_scope_mapping CcGateway#advertised_scope_mapping}
     */
     readonly advertisedScopeMapping?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#allowed_audience CcGateway#allowed_audience}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#allowed_audience CcGateway#allowed_audience}
     */
     readonly allowedAudience?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#allowed_clients CcGateway#allowed_clients}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#allowed_clients CcGateway#allowed_clients}
     */
     readonly allowedClients?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#allowed_scopes CcGateway#allowed_scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#allowed_scopes CcGateway#allowed_scopes}
     */
     readonly allowedScopes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#custom_claims CcGateway#custom_claims}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#certificate_configurations CcGateway#certificate_configurations}
+    */
+    readonly certificateConfigurations?: CertificateConfigurationsProperty[] | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#custom_claims CcGateway#custom_claims}
     */
     readonly customClaims?: CustomClaimValidationTypeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#discovery_url CcGateway#discovery_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#discovery_url CcGateway#discovery_url}
     */
     readonly discoveryUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#private_endpoint CcGateway#private_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#private_endpoint CcGateway#private_endpoint}
     */
     readonly privateEndpoint?: PrivateEndpointProperty;
 }
@@ -2054,6 +2544,10 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
             hasAnyValues = true;
             internalValueResult.allowedScopes = this._allowedScopes;
         }
+        if (this._certificateConfigurations?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.certificateConfigurations = this._certificateConfigurations?.internalValue;
+        }
         if (this._customClaims?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.customClaims = this._customClaims?.internalValue;
@@ -2077,6 +2571,7 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
             this._allowedAudience = undefined;
             this._allowedClients = undefined;
             this._allowedScopes = undefined;
+            this._certificateConfigurations.internalValue = undefined;
             this._customClaims.internalValue = undefined;
             this._discoveryUrl = undefined;
             this._privateEndpoint.internalValue = undefined;
@@ -2092,6 +2587,7 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
             this._allowedAudience = value.allowedAudience;
             this._allowedClients = value.allowedClients;
             this._allowedScopes = value.allowedScopes;
+            this._certificateConfigurations.internalValue = value.certificateConfigurations;
             this._customClaims.internalValue = value.customClaims;
             this._discoveryUrl = value.discoveryUrl;
             this._privateEndpoint.internalValue = value.privateEndpoint;
@@ -2162,6 +2658,22 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
         return this._allowedScopes;
     }
 
+    // certificate_configurations - computed: true, optional: true, required: false
+    private _certificateConfigurations = new CertificateConfigurationsPropertyList(this, "certificate_configurations", false);
+    public get certificateConfigurations() {
+        return this._certificateConfigurations;
+    }
+    public putCertificateConfigurations(value: CertificateConfigurationsProperty[] | cdktn.IResolvable) {
+        this._certificateConfigurations.internalValue = value;
+    }
+    public resetCertificateConfigurations() {
+        this._certificateConfigurations.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get certificateConfigurationsInput() {
+        return this._certificateConfigurations.internalValue;
+    }
+
     // custom_claims - computed: true, optional: true, required: false
     private _customClaims = new CustomClaimValidationTypePropertyList(this, "custom_claims", false);
     public get customClaims() {
@@ -2212,7 +2724,7 @@ export class CustomJWTAuthorizerConfigurationPropertyOutputReference extends cdk
 }
 export interface AuthorizerConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#custom_jwt_authorizer CcGateway#custom_jwt_authorizer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#custom_jwt_authorizer CcGateway#custom_jwt_authorizer}
     */
     readonly customJwtAuthorizer?: CustomJWTAuthorizerConfigurationProperty;
 }
@@ -2274,9 +2786,99 @@ export class AuthorizerConfigurationPropertyOutputReference extends cdktn.Comple
         return this._customJwtAuthorizer.internalValue;
     }
 }
+export interface DomainOverrideProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#alternate_domains CcGateway#alternate_domains}
+    */
+    readonly alternateDomains?: string[];
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#default_domain CcGateway#default_domain}
+    */
+    readonly defaultDomain?: string;
+}
+export class DomainOverridePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DomainOverrideProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._alternateDomains !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.alternateDomains = this._alternateDomains;
+        }
+        if (this._defaultDomain !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.defaultDomain = this._defaultDomain;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DomainOverrideProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._alternateDomains = undefined;
+            this._defaultDomain = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._alternateDomains = value.alternateDomains;
+            this._defaultDomain = value.defaultDomain;
+        }
+    }
+
+    // alternate_domains - computed: true, optional: true, required: false
+    private _alternateDomains?: string[]; 
+    public get alternateDomains() {
+        return this.getListAttribute('alternate_domains');
+    }
+    public set alternateDomains(value: string[]) {
+        this._alternateDomains = value;
+    }
+    public resetAlternateDomains() {
+        this._alternateDomains = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get alternateDomainsInput() {
+        return this._alternateDomains;
+    }
+
+    // default_domain - computed: true, optional: true, required: false
+    private _defaultDomain?: string; 
+    public get defaultDomain() {
+        return this.getStringAttribute('default_domain');
+    }
+    public set defaultDomain(value: string) {
+        this._defaultDomain = value;
+    }
+    public resetDefaultDomain() {
+        this._defaultDomain = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get defaultDomainInput() {
+        return this._defaultDomain;
+    }
+}
 export interface InterceptorPayloadExclusionSelectorProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#field CcGateway#field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#field CcGateway#field}
     */
     readonly field?: string;
 }
@@ -2362,7 +2964,7 @@ export class InterceptorPayloadExclusionSelectorPropertyList extends cdktn.Compl
 }
 export interface InterceptorPayloadFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#exclude CcGateway#exclude}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#exclude CcGateway#exclude}
     */
     readonly exclude?: InterceptorPayloadExclusionSelectorProperty[] | cdktn.IResolvable;
 }
@@ -2426,11 +3028,11 @@ export class InterceptorPayloadFilterPropertyOutputReference extends cdktn.Compl
 }
 export interface InterceptorInputConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#pass_request_headers CcGateway#pass_request_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#pass_request_headers CcGateway#pass_request_headers}
     */
     readonly passRequestHeaders?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#payload_filter CcGateway#payload_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#payload_filter CcGateway#payload_filter}
     */
     readonly payloadFilter?: InterceptorPayloadFilterProperty;
 }
@@ -2516,7 +3118,7 @@ export class InterceptorInputConfigurationPropertyOutputReference extends cdktn.
 }
 export interface LambdaInterceptorConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#arn CcGateway#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#arn CcGateway#arn}
     */
     readonly arn?: string;
 }
@@ -2580,7 +3182,7 @@ export class LambdaInterceptorConfigurationPropertyOutputReference extends cdktn
 }
 export interface InterceptorConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#lambda CcGateway#lambda}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#lambda CcGateway#lambda}
     */
     readonly lambda?: LambdaInterceptorConfigurationProperty;
 }
@@ -2642,19 +3244,91 @@ export class InterceptorConfigurationPropertyOutputReference extends cdktn.Compl
         return this._lambda.internalValue;
     }
 }
+export interface ResponseStreamingConfigurationProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#max_events_per_invocation CcGateway#max_events_per_invocation}
+    */
+    readonly maxEventsPerInvocation?: number;
+}
+export class ResponseStreamingConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ResponseStreamingConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._maxEventsPerInvocation !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.maxEventsPerInvocation = this._maxEventsPerInvocation;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ResponseStreamingConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._maxEventsPerInvocation = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._maxEventsPerInvocation = value.maxEventsPerInvocation;
+        }
+    }
+
+    // max_events_per_invocation - computed: true, optional: true, required: false
+    private _maxEventsPerInvocation?: number; 
+    public get maxEventsPerInvocation() {
+        return this.getNumberAttribute('max_events_per_invocation');
+    }
+    public set maxEventsPerInvocation(value: number) {
+        this._maxEventsPerInvocation = value;
+    }
+    public resetMaxEventsPerInvocation() {
+        this._maxEventsPerInvocation = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get maxEventsPerInvocationInput() {
+        return this._maxEventsPerInvocation;
+    }
+}
 export interface GatewayInterceptorConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#input_configuration CcGateway#input_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#input_configuration CcGateway#input_configuration}
     */
     readonly inputConfiguration?: InterceptorInputConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#interception_points CcGateway#interception_points}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#interception_points CcGateway#interception_points}
     */
     readonly interceptionPoints?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#interceptor CcGateway#interceptor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#interceptor CcGateway#interceptor}
     */
     readonly interceptor?: InterceptorConfigurationProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#response_interception_mode CcGateway#response_interception_mode}
+    */
+    readonly responseInterceptionMode?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#response_streaming_configuration CcGateway#response_streaming_configuration}
+    */
+    readonly responseStreamingConfiguration?: ResponseStreamingConfigurationProperty;
 }
 export class GatewayInterceptorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -2688,6 +3362,14 @@ export class GatewayInterceptorConfigurationPropertyOutputReference extends cdkt
             hasAnyValues = true;
             internalValueResult.interceptor = this._interceptor?.internalValue;
         }
+        if (this._responseInterceptionMode !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.responseInterceptionMode = this._responseInterceptionMode;
+        }
+        if (this._responseStreamingConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.responseStreamingConfiguration = this._responseStreamingConfiguration?.internalValue;
+        }
         return hasAnyValues ? internalValueResult : undefined;
     }
 
@@ -2698,6 +3380,8 @@ export class GatewayInterceptorConfigurationPropertyOutputReference extends cdkt
             this._inputConfiguration.internalValue = undefined;
             this._interceptionPoints = undefined;
             this._interceptor.internalValue = undefined;
+            this._responseInterceptionMode = undefined;
+            this._responseStreamingConfiguration.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -2709,6 +3393,8 @@ export class GatewayInterceptorConfigurationPropertyOutputReference extends cdkt
             this._inputConfiguration.internalValue = value.inputConfiguration;
             this._interceptionPoints = value.interceptionPoints;
             this._interceptor.internalValue = value.interceptor;
+            this._responseInterceptionMode = value.responseInterceptionMode;
+            this._responseStreamingConfiguration.internalValue = value.responseStreamingConfiguration;
         }
     }
 
@@ -2759,6 +3445,38 @@ export class GatewayInterceptorConfigurationPropertyOutputReference extends cdkt
     public get interceptorInput() {
         return this._interceptor.internalValue;
     }
+
+    // response_interception_mode - computed: true, optional: true, required: false
+    private _responseInterceptionMode?: string; 
+    public get responseInterceptionMode() {
+        return this.getStringAttribute('response_interception_mode');
+    }
+    public set responseInterceptionMode(value: string) {
+        this._responseInterceptionMode = value;
+    }
+    public resetResponseInterceptionMode() {
+        this._responseInterceptionMode = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get responseInterceptionModeInput() {
+        return this._responseInterceptionMode;
+    }
+
+    // response_streaming_configuration - computed: true, optional: true, required: false
+    private _responseStreamingConfiguration = new ResponseStreamingConfigurationPropertyOutputReference(this, "response_streaming_configuration");
+    public get responseStreamingConfiguration() {
+        return this._responseStreamingConfiguration;
+    }
+    public putResponseStreamingConfiguration(value: ResponseStreamingConfigurationProperty) {
+        this._responseStreamingConfiguration.internalValue = value;
+    }
+    public resetResponseStreamingConfiguration() {
+        this._responseStreamingConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get responseStreamingConfigurationInput() {
+        return this._responseStreamingConfiguration.internalValue;
+    }
 }
 
 export class GatewayInterceptorConfigurationPropertyList extends cdktn.ComplexList {
@@ -2782,11 +3500,11 @@ export class GatewayInterceptorConfigurationPropertyList extends cdktn.ComplexLi
 }
 export interface GatewayPolicyEngineConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#arn CcGateway#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#arn CcGateway#arn}
     */
     readonly arn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#mode CcGateway#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#mode CcGateway#mode}
     */
     readonly mode?: string;
 }
@@ -2872,7 +3590,7 @@ export class GatewayPolicyEngineConfigurationPropertyOutputReference extends cdk
 }
 export interface SessionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#session_timeout_in_seconds CcGateway#session_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#session_timeout_in_seconds CcGateway#session_timeout_in_seconds}
     */
     readonly sessionTimeoutInSeconds?: number;
 }
@@ -2936,7 +3654,7 @@ export class SessionConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface StreamingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#enable_response_streaming CcGateway#enable_response_streaming}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#enable_response_streaming CcGateway#enable_response_streaming}
     */
     readonly enableResponseStreaming?: boolean | cdktn.IResolvable;
 }
@@ -3000,27 +3718,27 @@ export class StreamingConfigurationPropertyOutputReference extends cdktn.Complex
 }
 export interface MCPGatewayConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#disable_mcp_list_tools_pagination CcGateway#disable_mcp_list_tools_pagination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#disable_mcp_list_tools_pagination CcGateway#disable_mcp_list_tools_pagination}
     */
     readonly disableMcpListToolsPagination?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#instructions CcGateway#instructions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#instructions CcGateway#instructions}
     */
     readonly instructions?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#search_type CcGateway#search_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#search_type CcGateway#search_type}
     */
     readonly searchType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#session_configuration CcGateway#session_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#session_configuration CcGateway#session_configuration}
     */
     readonly sessionConfiguration?: SessionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#streaming_configuration CcGateway#streaming_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#streaming_configuration CcGateway#streaming_configuration}
     */
     readonly streamingConfiguration?: StreamingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#supported_versions CcGateway#supported_versions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#supported_versions CcGateway#supported_versions}
     */
     readonly supportedVersions?: string[];
 }
@@ -3194,7 +3912,7 @@ export class MCPGatewayConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface GatewayProtocolConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#mcp CcGateway#mcp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#mcp CcGateway#mcp}
     */
     readonly mcp?: MCPGatewayConfigurationProperty;
 }
@@ -3258,7 +3976,7 @@ export class GatewayProtocolConfigurationPropertyOutputReference extends cdktn.C
 }
 export interface WafConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bedrockagentcore_gateway#failure_mode CcGateway#failure_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrockagentcore_gateway#failure_mode CcGateway#failure_mode}
     */
     readonly failureMode?: string;
 }

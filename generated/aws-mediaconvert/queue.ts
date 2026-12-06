@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcQueueProps extends cdktn.TerraformMetaArguments {
     /**
     * Specify the maximum number of jobs your queue can process concurrently. For on-demand queues, the value you enter is constrained by your service quotas for Maximum concurrent jobs, per on-demand queue and Maximum concurrent jobs, per account. For reserved queues, specify the number of jobs you can process concurrently in your reservation plan instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#concurrent_jobs CcQueue#concurrent_jobs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#concurrent_jobs CcQueue#concurrent_jobs}
     */
     readonly concurrentJobs?: number;
     /**
     * A description of the queue that you are creating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#description CcQueue#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#description CcQueue#description}
     */
     readonly description?: string;
     /**
     * Specify the maximum number of Elemental Inference feeds MediaConvert can process concurrently.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#maximum_concurrent_feeds CcQueue#maximum_concurrent_feeds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#maximum_concurrent_feeds CcQueue#maximum_concurrent_feeds}
     */
     readonly maximumConcurrentFeeds?: number;
     /**
     * The name of the queue that you are creating.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#name CcQueue#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#name CcQueue#name}
     */
     readonly name?: string;
     /**
     * When you use CloudFormation, you can create only on-demand queues. Therefore, always set PricingPlan to the value ON_DEMAND when declaring an AWS::MediaConvert::Queue in your CloudFormation template. To create a reserved queue, use the AWS Elemental MediaConvert console at https://console.aws.amazon.com/mediaconvert to set up a contract. For more information, see Working with AWS Elemental MediaConvert Queues in the AWS Elemental MediaConvert User Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#pricing_plan CcQueue#pricing_plan}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#pricing_plan CcQueue#pricing_plan}
     */
     readonly pricingPlan?: string;
     /**
     * Initial state of the queue. Queues can be either ACTIVE or PAUSED. If you create a paused queue, then jobs that you send to that queue won't begin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#status CcQueue#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#status CcQueue#status}
     */
     readonly status?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#tags CcQueue#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#tags CcQueue#tags}
     */
     readonly tags?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue awscc_mediaconvert_queue}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue awscc_mediaconvert_queue}
 */
 export class CcQueue extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcQueue extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcQueue resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcQueue to import
-    * @param importFromId The id of the existing CcQueue that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcQueue that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcQueue to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcQueue extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mediaconvert_queue awscc_mediaconvert_queue} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mediaconvert_queue awscc_mediaconvert_queue} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcQueue extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mediaconvert_queue',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

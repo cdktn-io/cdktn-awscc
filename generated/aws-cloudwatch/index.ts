@@ -3,6 +3,7 @@
 export * from './access-profile';
 export * from './alarm';
 export * from './alarm-mute-rule';
+export * from './alert';
 export * from './anomaly-detector';
 export * from './composite-alarm';
 export * from './dashboard';
@@ -12,6 +13,7 @@ export * from './domain-for-organization';
 export * from './insight-rule';
 export * from './integration';
 export * from './log-alarm';
+export * from './metric-data-query-definition';
 export * from './metric-stream';
 export * from './o-tel-enrichment';
 export * from './omni-dashboard';

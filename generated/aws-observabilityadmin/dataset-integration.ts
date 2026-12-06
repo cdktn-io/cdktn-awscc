@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcDatasetIntegrationProps extends cdktn.TerraformMetaArguments 
     /**
     * The ARN of the IAM role that the service assumes to forward telemetry to the customer's CloudWatch dataset. The role must live in the caller's account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#role_arn CcDatasetIntegration#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration#role_arn CcDatasetIntegration#role_arn}
     */
     readonly roleArn: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#tags CcDatasetIntegration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration#tags CcDatasetIntegration#tags}
     */
     readonly tags?: CcDatasetIntegration.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration awscc_observabilityadmin_dataset_integration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration awscc_observabilityadmin_dataset_integration}
 */
 export class CcDatasetIntegration extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDatasetIntegration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDatasetIntegration to import
-    * @param importFromId The id of the existing CcDatasetIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDatasetIntegration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDatasetIntegration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration awscc_observabilityadmin_dataset_integration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration awscc_observabilityadmin_dataset_integration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcDatasetIntegration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_observabilityadmin_dataset_integration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -218,13 +218,13 @@ export interface TagProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#key CcDatasetIntegration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration#key CcDatasetIntegration#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/observabilityadmin_dataset_integration#value CcDatasetIntegration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/observabilityadmin_dataset_integration#value CcDatasetIntegration#value}
     */
     readonly value?: string;
 }

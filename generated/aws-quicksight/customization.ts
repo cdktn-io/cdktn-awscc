@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcCustomizationProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the theme applied by default in the QuickSight console for this namespace. May be an AWS-managed starter theme such as arn:{Partition}:quicksight::aws:theme/MIDNIGHT or a theme owned by this account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#default_theme CcCustomization#default_theme}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#default_theme CcCustomization#default_theme}
     */
     readonly defaultTheme: string;
     /**
     * The QuickSight namespace the customization applies to. One customization exists per (account, region, namespace), so this is create-only: changing it addresses a different resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#namespace CcCustomization#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#namespace CcCustomization#namespace}
     */
     readonly namespace: string;
     /**
     * Tags applied to the customization. QuickSight rejects any key prefixed aws: or quicksight:, so CloudFormation system tags are not propagated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#tags CcCustomization#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#tags CcCustomization#tags}
     */
     readonly tags?: CcCustomization.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization awscc_quicksight_customization}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization awscc_quicksight_customization}
 */
 export class CcCustomization extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcCustomization extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCustomization resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCustomization to import
-    * @param importFromId The id of the existing CcCustomization that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCustomization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCustomization to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcCustomization extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization awscc_quicksight_customization} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization awscc_quicksight_customization} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcCustomization extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_customization',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -240,13 +240,13 @@ export interface TagProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#key CcCustomization#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#key CcCustomization#key}
     */
     readonly key?: string;
     /**
     * Tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_customization#value CcCustomization#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_customization#value CcCustomization#value}
     */
     readonly value?: string;
 }

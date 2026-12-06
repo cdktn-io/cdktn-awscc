@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcRegistrationAttachmentProps extends cdktn.TerraformMetaArgume
     /**
     * The registration file to upload. The maximum file size is 1500KB and valid file extensions are PDF, JPEG and PNG.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#attachment_body CcRegistrationAttachment#attachment_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#attachment_body CcRegistrationAttachment#attachment_body}
     */
     readonly attachmentBody?: string;
     /**
     * A URL to the required registration file. For example, the URL to an MMS/shortcode form.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#attachment_url CcRegistrationAttachment#attachment_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#attachment_url CcRegistrationAttachment#attachment_url}
     */
     readonly attachmentUrl?: string;
     /**
     * An array of tags (key and value pairs) to associate with the registration attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#tags CcRegistrationAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#tags CcRegistrationAttachment#tags}
     */
     readonly tags?: CcRegistrationAttachment.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment awscc_smsvoice_registration_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment awscc_smsvoice_registration_attachment}
 */
 export class CcRegistrationAttachment extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcRegistrationAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRegistrationAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRegistrationAttachment to import
-    * @param importFromId The id of the existing CcRegistrationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRegistrationAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRegistrationAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcRegistrationAttachment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment awscc_smsvoice_registration_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment awscc_smsvoice_registration_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcRegistrationAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_smsvoice_registration_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -261,13 +261,13 @@ export interface TagProperty {
     /**
     * The key identifier, or name, of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#key CcRegistrationAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#key CcRegistrationAttachment#key}
     */
     readonly key?: string;
     /**
     * The string value associated with the key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_registration_attachment#value CcRegistrationAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_registration_attachment#value CcRegistrationAttachment#value}
     */
     readonly value?: string;
 }

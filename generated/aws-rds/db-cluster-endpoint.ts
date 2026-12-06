@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcDBClusterEndpointProps extends cdktn.TerraformMetaArguments {
     /**
     * The type of the custom endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#custom_endpoint_type CcDBClusterEndpoint#custom_endpoint_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#custom_endpoint_type CcDBClusterEndpoint#custom_endpoint_type}
     */
     readonly customEndpointType: string;
     /**
     * The identifier to use for the new endpoint. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_endpoint_identifier CcDBClusterEndpoint#db_cluster_endpoint_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#db_cluster_endpoint_identifier CcDBClusterEndpoint#db_cluster_endpoint_identifier}
     */
     readonly dbClusterEndpointIdentifier: string;
     /**
     * The DB cluster identifier of the DB cluster associated with the endpoint. This parameter is stored as a lowercase string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#db_cluster_identifier CcDBClusterEndpoint#db_cluster_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#db_cluster_identifier CcDBClusterEndpoint#db_cluster_identifier}
     */
     readonly dbClusterIdentifier: string;
     /**
     * List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty. Once either member list is set, it can be changed or replaced by the other list, but both lists cannot be removed in place; removing them requires replacing the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#excluded_members CcDBClusterEndpoint#excluded_members}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#excluded_members CcDBClusterEndpoint#excluded_members}
     */
     readonly excludedMembers?: string[];
     /**
     * List of DB instance identifiers that are part of the custom endpoint group. Once either member list is set, it can be changed or replaced by the other list, but both lists cannot be removed in place; removing them requires replacing the endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#static_members CcDBClusterEndpoint#static_members}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#static_members CcDBClusterEndpoint#static_members}
     */
     readonly staticMembers?: string[];
     /**
     * The tags to be assigned to the DB cluster endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#tags CcDBClusterEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#tags CcDBClusterEndpoint#tags}
     */
     readonly tags?: CcDBClusterEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint awscc_rds_db_cluster_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint awscc_rds_db_cluster_endpoint}
 */
 export class CcDBClusterEndpoint extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDBClusterEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDBClusterEndpoint to import
-    * @param importFromId The id of the existing CcDBClusterEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDBClusterEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDBClusterEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint awscc_rds_db_cluster_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint awscc_rds_db_cluster_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcDBClusterEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_rds_db_cluster_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -342,13 +342,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#key CcDBClusterEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#key CcDBClusterEndpoint#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/rds_db_cluster_endpoint#value CcDBClusterEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/rds_db_cluster_endpoint#value CcDBClusterEndpoint#value}
     */
     readonly value?: string;
 }

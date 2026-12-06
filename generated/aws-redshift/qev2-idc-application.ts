@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcQEV2IdcApplicationProps extends cdktn.TerraformMetaArguments 
     /**
     * The display name for the Amazon Redshift Query Editor (QEV2) IAM Identity Center application. It appears in the console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#idc_display_name CcQEV2IdcApplication#idc_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#idc_display_name CcQEV2IdcApplication#idc_display_name}
     */
     readonly idcDisplayName: string;
     /**
     * The Amazon Resource Name (ARN) of the IAM Identity Center instance used to create the Amazon Redshift Query Editor (QEV2) managed application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#idc_instance_arn CcQEV2IdcApplication#idc_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#idc_instance_arn CcQEV2IdcApplication#idc_instance_arn}
     */
     readonly idcInstanceArn: string;
     /**
     * The name of the Amazon Redshift Query Editor (QEV2) application in IAM Identity Center.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#qev_2_idc_application_name CcQEV2IdcApplication#qev_2_idc_application_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#qev_2_idc_application_name CcQEV2IdcApplication#qev_2_idc_application_name}
     */
     readonly qev2IdcApplicationName: string;
     /**
     * A list of tags associated with the application. Tags are key-value pairs that you can use to organize and identify your resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#tags CcQEV2IdcApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#tags CcQEV2IdcApplication#tags}
     */
     readonly tags?: CcQEV2IdcApplication.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application awscc_redshift_qev2_idc_application}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application awscc_redshift_qev2_idc_application}
 */
 export class CcQEV2IdcApplication extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcQEV2IdcApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcQEV2IdcApplication to import
-    * @param importFromId The id of the existing CcQEV2IdcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcQEV2IdcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcQEV2IdcApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application awscc_redshift_qev2_idc_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application awscc_redshift_qev2_idc_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcQEV2IdcApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_redshift_qev2_idc_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -272,13 +272,13 @@ export interface TagProperty {
     /**
     * The key, or name, for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#key CcQEV2IdcApplication#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#key CcQEV2IdcApplication#key}
     */
     readonly key?: string;
     /**
     * The value for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_qev2_idc_application#value CcQEV2IdcApplication#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_qev2_idc_application#value CcQEV2IdcApplication#value}
     */
     readonly value?: string;
 }

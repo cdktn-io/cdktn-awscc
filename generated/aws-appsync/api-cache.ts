@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcApiCacheProps extends cdktn.TerraformMetaArguments {
     /**
     * Caching behavior, such as FULL_REQUEST_CACHING, PER_RESOLVER_CACHING, or OPERATION_LEVEL_CACHING
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#api_caching_behavior CcApiCache#api_caching_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#api_caching_behavior CcApiCache#api_caching_behavior}
     */
     readonly apiCachingBehavior: string;
     /**
     * Unique AWS AppSync GraphQL API identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#api_id CcApiCache#api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#api_id CcApiCache#api_id}
     */
     readonly apiId: string;
     /**
     * At-rest encryption flag for cache. You cannot update this setting after creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#at_rest_encryption_enabled CcApiCache#at_rest_encryption_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#at_rest_encryption_enabled CcApiCache#at_rest_encryption_enabled}
     */
     readonly atRestEncryptionEnabled?: boolean | cdktn.IResolvable;
     /**
     * Controls how cache health metrics will be emitted to CloudWatch. Cache health metrics include NetworkBandwidthOutAllowanceExceeded and EngineCPUUtilization
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#health_metrics_config CcApiCache#health_metrics_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#health_metrics_config CcApiCache#health_metrics_config}
     */
     readonly healthMetricsConfig?: string;
     /**
     * Transit encryption flag when connecting to cache. You cannot update this setting after creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#transit_encryption_enabled CcApiCache#transit_encryption_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#transit_encryption_enabled CcApiCache#transit_encryption_enabled}
     */
     readonly transitEncryptionEnabled?: boolean | cdktn.IResolvable;
     /**
     * TTL in seconds for cache entries. Valid values are 1-3600.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#ttl CcApiCache#ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#ttl CcApiCache#ttl}
     */
     readonly ttl: number;
     /**
     * The cache instance type, such as SMALL, LARGE and LARGE_4X
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#type CcApiCache#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#type CcApiCache#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache awscc_appsync_api_cache}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache awscc_appsync_api_cache}
 */
 export class CcApiCache extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcApiCache extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApiCache resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApiCache to import
-    * @param importFromId The id of the existing CcApiCache that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApiCache that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApiCache to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcApiCache extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/appsync_api_cache awscc_appsync_api_cache} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_cache awscc_appsync_api_cache} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcApiCache extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appsync_api_cache',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

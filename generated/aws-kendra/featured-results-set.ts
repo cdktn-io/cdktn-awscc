@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcFeaturedResultsSetProps extends cdktn.TerraformMetaArguments 
     /**
     * A description for the set of featured results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#description CcFeaturedResultsSet#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#description CcFeaturedResultsSet#description}
     */
     readonly description?: string;
     /**
     * A list of document IDs for the documents you want to feature at the top of the search results page.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#featured_documents CcFeaturedResultsSet#featured_documents}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#featured_documents CcFeaturedResultsSet#featured_documents}
     */
     readonly featuredDocuments?: CcFeaturedResultsSet.FeaturedDocumentProperty[] | cdktn.IResolvable;
     /**
     * A name for the set of featured results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#featured_results_set_name CcFeaturedResultsSet#featured_results_set_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#featured_results_set_name CcFeaturedResultsSet#featured_results_set_name}
     */
     readonly featuredResultsSetName: string;
     /**
     * The identifier of the index that you want to use for featuring results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#index_id CcFeaturedResultsSet#index_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#index_id CcFeaturedResultsSet#index_id}
     */
     readonly indexId: string;
     /**
     * A list of queries for featuring results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#query_texts CcFeaturedResultsSet#query_texts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#query_texts CcFeaturedResultsSet#query_texts}
     */
     readonly queryTexts?: string[];
     /**
     * The current status of the set of featured results. When the value is ACTIVE, featured results are ready for use.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#status CcFeaturedResultsSet#status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#status CcFeaturedResultsSet#status}
     */
     readonly status?: string;
     /**
     * A list of key-value pairs that identify or categorize the featured results set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#tags CcFeaturedResultsSet#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#tags CcFeaturedResultsSet#tags}
     */
     readonly tags?: CcFeaturedResultsSet.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set awscc_kendra_featured_results_set}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set awscc_kendra_featured_results_set}
 */
 export class CcFeaturedResultsSet extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcFeaturedResultsSet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFeaturedResultsSet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFeaturedResultsSet to import
-    * @param importFromId The id of the existing CcFeaturedResultsSet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFeaturedResultsSet that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFeaturedResultsSet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -89,7 +89,7 @@ export class CcFeaturedResultsSet extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set awscc_kendra_featured_results_set} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set awscc_kendra_featured_results_set} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -100,7 +100,7 @@ export class CcFeaturedResultsSet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kendra_featured_results_set',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -391,7 +391,7 @@ export interface FeaturedDocumentProperty {
     /**
     * The identifier of the document to feature in the search results.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#id CcFeaturedResultsSet#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#id CcFeaturedResultsSet#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -482,13 +482,13 @@ export interface TagProperty {
     /**
     * The key for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#key CcFeaturedResultsSet#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#key CcFeaturedResultsSet#key}
     */
     readonly key?: string;
     /**
     * The value associated with the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/kendra_featured_results_set#value CcFeaturedResultsSet#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kendra_featured_results_set#value CcFeaturedResultsSet#value}
     */
     readonly value?: string;
 }

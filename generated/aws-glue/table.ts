@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcTableProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Data Catalog in which to create the Table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#catalog_id CcTable#catalog_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#catalog_id CcTable#catalog_id}
     */
     readonly catalogId: string;
     /**
     * The name of the database where the table metadata resides. For Hive compatibility, this must be all lowercase.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#database_name CcTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#database_name CcTable#database_name}
     */
     readonly databaseName: string;
     /**
     * The table name. For Hive compatibility, this is folded to lowercase when it is stored.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * Specifies an OpenTableFormatInput structure when creating an open format table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#open_table_format_input CcTable#open_table_format_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#open_table_format_input CcTable#open_table_format_input}
     */
     readonly openTableFormatInput?: CcTable.OpenTableFormatInputProperty;
     /**
     * A structure used to define a table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#table_input CcTable#table_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#table_input CcTable#table_input}
     */
     readonly tableInput?: CcTable.TableInputProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table awscc_glue_table}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table awscc_glue_table}
 */
 export class CcTable extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcTable extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTable resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTable to import
-    * @param importFromId The id of the existing CcTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTable that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTable to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -95,7 +95,7 @@ export class CcTable extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table awscc_glue_table} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table awscc_glue_table} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -106,7 +106,7 @@ export class CcTable extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_glue_table',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1371,25 +1371,25 @@ export interface IcebergPartitionFieldProperty {
     /**
     * The partition field ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#field_id CcTable#field_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#field_id CcTable#field_id}
     */
     readonly fieldId?: number;
     /**
     * The partition field name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * The source field ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#source_id CcTable#source_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#source_id CcTable#source_id}
     */
     readonly sourceId?: number;
     /**
     * The transform to apply.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#transform CcTable#transform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#transform CcTable#transform}
     */
     readonly transform?: string;
 }
@@ -1543,13 +1543,13 @@ export interface IcebergPartitionSpecProperty {
     /**
     * The partition fields.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#fields CcTable#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#fields CcTable#fields}
     */
     readonly fields?: IcebergPartitionFieldProperty[] | cdktn.IResolvable;
     /**
     * The spec ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#spec_id CcTable#spec_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#spec_id CcTable#spec_id}
     */
     readonly specId?: number;
 }
@@ -1637,13 +1637,13 @@ export interface IcebergStructFieldProperty {
     /**
     * Documentation for the field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#doc CcTable#doc}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#doc CcTable#doc}
     */
     readonly doc?: string;
     /**
     * The field ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#id CcTable#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#id CcTable#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -1652,19 +1652,19 @@ export interface IcebergStructFieldProperty {
     /**
     * The field name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * Whether the field is required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#required CcTable#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#required CcTable#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
     /**
     * The field type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#type CcTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#type CcTable#type}
     */
     readonly type?: string;
 }
@@ -1840,25 +1840,25 @@ export interface IcebergSchemaProperty {
     /**
     * The fields in the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#fields CcTable#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#fields CcTable#fields}
     */
     readonly fields?: IcebergStructFieldProperty[] | cdktn.IResolvable;
     /**
     * The identifier field IDs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#identifier_field_ids CcTable#identifier_field_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#identifier_field_ids CcTable#identifier_field_ids}
     */
     readonly identifierFieldIds?: number[];
     /**
     * The schema ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_id CcTable#schema_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_id CcTable#schema_id}
     */
     readonly schemaId?: number;
     /**
     * The type of the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#type CcTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#type CcTable#type}
     */
     readonly type?: string;
 }
@@ -1990,25 +1990,25 @@ export interface IcebergSortFieldProperty {
     /**
     * The sort direction.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#direction CcTable#direction}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#direction CcTable#direction}
     */
     readonly direction?: string;
     /**
     * The null ordering.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#null_order CcTable#null_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#null_order CcTable#null_order}
     */
     readonly nullOrder?: string;
     /**
     * The source field ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#source_id CcTable#source_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#source_id CcTable#source_id}
     */
     readonly sourceId?: number;
     /**
     * The transform to apply.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#transform CcTable#transform}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#transform CcTable#transform}
     */
     readonly transform?: string;
 }
@@ -2162,13 +2162,13 @@ export interface IcebergSortOrderProperty {
     /**
     * The sort fields.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#fields CcTable#fields}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#fields CcTable#fields}
     */
     readonly fields?: IcebergSortFieldProperty[] | cdktn.IResolvable;
     /**
     * The order ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#order_id CcTable#order_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#order_id CcTable#order_id}
     */
     readonly orderId?: number;
 }
@@ -2256,31 +2256,31 @@ export interface IcebergTableInputProperty {
     /**
     * The location of the Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#location CcTable#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#location CcTable#location}
     */
     readonly location?: string;
     /**
     * The partition spec for the Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#partition_spec CcTable#partition_spec}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#partition_spec CcTable#partition_spec}
     */
     readonly partitionSpec?: IcebergPartitionSpecProperty;
     /**
     * The properties for the Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#properties CcTable#properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#properties CcTable#properties}
     */
     readonly properties?: { [key: string]: string };
     /**
     * The schema for the Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema CcTable#schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema CcTable#schema}
     */
     readonly schema?: IcebergSchemaProperty;
     /**
     * The write order for the Iceberg table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#write_order CcTable#write_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#write_order CcTable#write_order}
     */
     readonly writeOrder?: IcebergSortOrderProperty;
 }
@@ -2434,19 +2434,19 @@ export interface IcebergInputProperty {
     /**
     * Specifies the Iceberg table configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#iceberg_table_input CcTable#iceberg_table_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#iceberg_table_input CcTable#iceberg_table_input}
     */
     readonly icebergTableInput?: IcebergTableInputProperty;
     /**
     * A required metadata operation. Can only be set to CREATE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#metadata_operation CcTable#metadata_operation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#metadata_operation CcTable#metadata_operation}
     */
     readonly metadataOperation?: string;
     /**
     * The table version of the Iceberg table. Defaults to 2.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#version CcTable#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#version CcTable#version}
     */
     readonly version?: string;
 }
@@ -2556,7 +2556,7 @@ export interface OpenTableFormatInputProperty {
     /**
     * Specifies an IcebergInput structure that defines an Apache Iceberg metadata table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#iceberg_input CcTable#iceberg_input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#iceberg_input CcTable#iceberg_input}
     */
     readonly icebergInput?: IcebergInputProperty;
 }
@@ -2622,19 +2622,19 @@ export interface ColumnProperty {
     /**
     * A free-form text comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#comment CcTable#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#comment CcTable#comment}
     */
     readonly comment?: string;
     /**
     * The name of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * The data type of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#type CcTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#type CcTable#type}
     */
     readonly type?: string;
 }
@@ -2766,19 +2766,19 @@ export interface ColumnsProperty {
     /**
     * A free-form text comment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#comment CcTable#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#comment CcTable#comment}
     */
     readonly comment?: string;
     /**
     * The name of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * The data type of the Column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#type CcTable#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#type CcTable#type}
     */
     readonly type?: string;
 }
@@ -2910,19 +2910,19 @@ export interface SchemaIdProperty {
     /**
     * The name of the schema registry that contains the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#registry_name CcTable#registry_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#registry_name CcTable#registry_name}
     */
     readonly registryName?: string;
     /**
     * The Amazon Resource Name (ARN) of the schema. One of SchemaArn or SchemaName has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_arn CcTable#schema_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_arn CcTable#schema_arn}
     */
     readonly schemaArn?: string;
     /**
     * The name of the schema. One of SchemaArn or SchemaName has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_name CcTable#schema_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_name CcTable#schema_name}
     */
     readonly schemaName?: string;
 }
@@ -3032,19 +3032,19 @@ export interface SchemaReferenceProperty {
     /**
     * A structure that contains schema identity fields. Either this or the SchemaVersionId has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_id CcTable#schema_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_id CcTable#schema_id}
     */
     readonly schemaId?: SchemaIdProperty;
     /**
     * The unique ID assigned to a version of the schema. Either this or the SchemaId has to be provided.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_version_id CcTable#schema_version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_version_id CcTable#schema_version_id}
     */
     readonly schemaVersionId?: string;
     /**
     * The version number of the schema.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_version_number CcTable#schema_version_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_version_number CcTable#schema_version_number}
     */
     readonly schemaVersionNumber?: number;
 }
@@ -3154,19 +3154,19 @@ export interface SerdeInfoProperty {
     /**
     * Name of the SerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * These key-value pairs define initialization parameters for the SerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#parameters CcTable#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#parameters CcTable#parameters}
     */
     readonly parameters?: string;
     /**
     * Usually the class that implements the SerDe. An example is org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#serialization_library CcTable#serialization_library}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#serialization_library CcTable#serialization_library}
     */
     readonly serializationLibrary?: string;
 }
@@ -3276,19 +3276,19 @@ export interface SkewedInfoProperty {
     /**
     * A list of names of columns that contain skewed values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#skewed_column_names CcTable#skewed_column_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#skewed_column_names CcTable#skewed_column_names}
     */
     readonly skewedColumnNames?: string[];
     /**
     * A mapping of skewed values to the columns that contain them.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#skewed_column_value_location_maps CcTable#skewed_column_value_location_maps}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#skewed_column_value_location_maps CcTable#skewed_column_value_location_maps}
     */
     readonly skewedColumnValueLocationMaps?: string;
     /**
     * A list of names of columns that contain skewed values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#skewed_column_values CcTable#skewed_column_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#skewed_column_values CcTable#skewed_column_values}
     */
     readonly skewedColumnValues?: string[];
 }
@@ -3398,13 +3398,13 @@ export interface OrderProperty {
     /**
     * The name of the column.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#column CcTable#column}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#column CcTable#column}
     */
     readonly column?: string;
     /**
     * Indicates that the column is sorted in ascending order (==1), or in descending order (==0).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#sort_order CcTable#sort_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#sort_order CcTable#sort_order}
     */
     readonly sortOrder?: number;
 }
@@ -3514,79 +3514,79 @@ export interface StorageDescriptorProperty {
     /**
     * A list of reducer grouping columns, clustering columns, and bucketing columns in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#bucket_columns CcTable#bucket_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#bucket_columns CcTable#bucket_columns}
     */
     readonly bucketColumns?: string[];
     /**
     * A list of the Columns in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#columns CcTable#columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#columns CcTable#columns}
     */
     readonly columns?: ColumnsProperty[] | cdktn.IResolvable;
     /**
     * True if the data in the table is compressed, or False if not.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#compressed CcTable#compressed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#compressed CcTable#compressed}
     */
     readonly compressed?: boolean | cdktn.IResolvable;
     /**
     * The input format: SequenceFileInputFormat (binary), or TextInputFormat, or a custom format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#input_format CcTable#input_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#input_format CcTable#input_format}
     */
     readonly inputFormat?: string;
     /**
     * The physical location of the table. By default, this takes the form of the warehouse location, followed by the database location in the warehouse, followed by the table name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#location CcTable#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#location CcTable#location}
     */
     readonly location?: string;
     /**
     * Must be specified if the table contains any dimension columns.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#number_of_buckets CcTable#number_of_buckets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#number_of_buckets CcTable#number_of_buckets}
     */
     readonly numberOfBuckets?: number;
     /**
     * The output format: SequenceFileOutputFormat (binary), or IgnoreKeyTextOutputFormat, or a custom format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#output_format CcTable#output_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#output_format CcTable#output_format}
     */
     readonly outputFormat?: string;
     /**
     * The user-supplied properties in key-value form.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#parameters CcTable#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#parameters CcTable#parameters}
     */
     readonly parameters?: string;
     /**
     * An object that references a schema stored in the AWS Glue Schema Registry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#schema_reference CcTable#schema_reference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#schema_reference CcTable#schema_reference}
     */
     readonly schemaReference?: SchemaReferenceProperty;
     /**
     * The serialization/deserialization (SerDe) information.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#serde_info CcTable#serde_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#serde_info CcTable#serde_info}
     */
     readonly serdeInfo?: SerdeInfoProperty;
     /**
     * The information about values that appear frequently in a column (skewed values).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#skewed_info CcTable#skewed_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#skewed_info CcTable#skewed_info}
     */
     readonly skewedInfo?: SkewedInfoProperty;
     /**
     * A list specifying the sort order of each bucket in the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#sort_columns CcTable#sort_columns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#sort_columns CcTable#sort_columns}
     */
     readonly sortColumns?: OrderProperty[] | cdktn.IResolvable;
     /**
     * True if the table data is stored in subdirectories, or False if not.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#stored_as_sub_directories CcTable#stored_as_sub_directories}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#stored_as_sub_directories CcTable#stored_as_sub_directories}
     */
     readonly storedAsSubDirectories?: boolean | cdktn.IResolvable;
 }
@@ -3916,25 +3916,25 @@ export interface TableIdentifierProperty {
     /**
     * The ID of the Data Catalog in which the table resides.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#catalog_id CcTable#catalog_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#catalog_id CcTable#catalog_id}
     */
     readonly catalogId?: string;
     /**
     * The name of the catalog database that contains the target table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#database_name CcTable#database_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#database_name CcTable#database_name}
     */
     readonly databaseName?: string;
     /**
     * The name of the target table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * The Region of the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#region CcTable#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#region CcTable#region}
     */
     readonly region?: string;
 }
@@ -4066,31 +4066,31 @@ export interface ViewRepresentationProperty {
     /**
     * The dialect of the view representation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#dialect CcTable#dialect}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#dialect CcTable#dialect}
     */
     readonly dialect?: string;
     /**
     * The version of the dialect.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#dialect_version CcTable#dialect_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#dialect_version CcTable#dialect_version}
     */
     readonly dialectVersion?: string;
     /**
     * The connection used for validation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#validation_connection CcTable#validation_connection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#validation_connection CcTable#validation_connection}
     */
     readonly validationConnection?: string;
     /**
     * The expanded text of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#view_expanded_text CcTable#view_expanded_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#view_expanded_text CcTable#view_expanded_text}
     */
     readonly viewExpandedText?: string;
     /**
     * The original text of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#view_original_text CcTable#view_original_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#view_original_text CcTable#view_original_text}
     */
     readonly viewOriginalText?: string;
 }
@@ -4266,25 +4266,25 @@ export interface ViewDefinitionProperty {
     /**
     * The definer of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#definer CcTable#definer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#definer CcTable#definer}
     */
     readonly definer?: string;
     /**
     * Indicates whether the view is protected.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#is_protected CcTable#is_protected}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#is_protected CcTable#is_protected}
     */
     readonly isProtected?: boolean | cdktn.IResolvable;
     /**
     * The representations of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#representations CcTable#representations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#representations CcTable#representations}
     */
     readonly representations?: ViewRepresentationProperty[] | cdktn.IResolvable;
     /**
     * The sub-objects of the view.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#sub_objects CcTable#sub_objects}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#sub_objects CcTable#sub_objects}
     */
     readonly subObjects?: string[];
 }
@@ -4416,73 +4416,73 @@ export interface TableInputProperty {
     /**
     * A description of the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#description CcTable#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#description CcTable#description}
     */
     readonly description?: string;
     /**
     * The table name. For Hive compatibility, this is folded to lowercase when it is stored.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#name CcTable#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#name CcTable#name}
     */
     readonly name?: string;
     /**
     * The table owner. Included for Apache Hive compatibility. Not used in the normal course of AWS Glue operations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#owner CcTable#owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#owner CcTable#owner}
     */
     readonly owner?: string;
     /**
     * These key-value pairs define properties associated with the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#parameters CcTable#parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#parameters CcTable#parameters}
     */
     readonly parameters?: string;
     /**
     * A list of columns by which the table is partitioned. Only primitive types are supported as partition keys.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#partition_keys CcTable#partition_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#partition_keys CcTable#partition_keys}
     */
     readonly partitionKeys?: ColumnProperty[] | cdktn.IResolvable;
     /**
     * The retention time for this table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#retention CcTable#retention}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#retention CcTable#retention}
     */
     readonly retention?: number;
     /**
     * A storage descriptor containing information about the physical storage of this table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#storage_descriptor CcTable#storage_descriptor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#storage_descriptor CcTable#storage_descriptor}
     */
     readonly storageDescriptor?: StorageDescriptorProperty;
     /**
     * The type of this table. AWS Glue will create tables with the EXTERNAL_TABLE type. Other services, such as Athena, may create tables with additional table types.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#table_type CcTable#table_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#table_type CcTable#table_type}
     */
     readonly tableType?: string;
     /**
     * A TableIdentifier structure that describes a target table for resource linking.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#target_table CcTable#target_table}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#target_table CcTable#target_table}
     */
     readonly targetTable?: TableIdentifierProperty;
     /**
     * The view definition for the table.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#view_definition CcTable#view_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#view_definition CcTable#view_definition}
     */
     readonly viewDefinition?: ViewDefinitionProperty;
     /**
     * Included for Apache Hive compatibility. Not used in the normal course of AWS Glue operations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#view_expanded_text CcTable#view_expanded_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#view_expanded_text CcTable#view_expanded_text}
     */
     readonly viewExpandedText?: string;
     /**
     * Included for Apache Hive compatibility. Not used in the normal course of AWS Glue operations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/glue_table#view_original_text CcTable#view_original_text}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/glue_table#view_original_text CcTable#view_original_text}
     */
     readonly viewOriginalText?: string;
 }

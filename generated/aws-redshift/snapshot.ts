@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The cluster identifier for which you want a snapshot.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#cluster_identifier CcSnapshot#cluster_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#cluster_identifier CcSnapshot#cluster_identifier}
     */
     readonly clusterIdentifier: string;
     /**
     * The number of days that a manual snapshot is retained. If the value is -1, the manual snapshot is retained indefinitely. The value must be either -1 or an integer between 1 and 3653.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#manual_snapshot_retention_period CcSnapshot#manual_snapshot_retention_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#manual_snapshot_retention_period CcSnapshot#manual_snapshot_retention_period}
     */
     readonly manualSnapshotRetentionPeriod?: number;
     /**
     * A unique identifier for the snapshot that you are requesting. This identifier must be unique for all snapshots within the Amazon Web Services account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#snapshot_identifier CcSnapshot#snapshot_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#snapshot_identifier CcSnapshot#snapshot_identifier}
     */
     readonly snapshotIdentifier: string;
     /**
     * A list of tag instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#tags CcSnapshot#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#tags CcSnapshot#tags}
     */
     readonly tags?: CcSnapshot.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot awscc_redshift_snapshot}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot awscc_redshift_snapshot}
 */
 export class CcSnapshot extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSnapshot resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSnapshot to import
-    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSnapshot to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot awscc_redshift_snapshot} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot awscc_redshift_snapshot} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_redshift_snapshot',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -360,13 +360,13 @@ export interface TagProperty {
     /**
     * The key, or name, for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#key CcSnapshot#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#key CcSnapshot#key}
     */
     readonly key?: string;
     /**
     * The value for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot#value CcSnapshot#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot#value CcSnapshot#value}
     */
     readonly value?: string;
 }

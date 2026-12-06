@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcProbeProps extends cdktn.TerraformMetaArguments {
     /**
     * The literal IPv4 or IPv6 address the probe sends traffic to. The service rejects a domain name and a CIDR block.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#destination CcProbe#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#destination CcProbe#destination}
     */
     readonly destination: string;
     /**
     * The port the probe sends traffic to. Applies to the TCP protocol only.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#destination_port CcProbe#destination_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#destination_port CcProbe#destination_port}
     */
     readonly destinationPort?: number;
     /**
     * The name of the monitor the probe belongs to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#monitor_name CcProbe#monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#monitor_name CcProbe#monitor_name}
     */
     readonly monitorName: string;
     /**
     * The size, in bytes, of the packets the probe sends.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#packet_size CcProbe#packet_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#packet_size CcProbe#packet_size}
     */
     readonly packetSize?: number;
     /**
     * The protocol the probe uses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#protocol CcProbe#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#protocol CcProbe#protocol}
     */
     readonly protocol: string;
     /**
     * The ARN of the subnet the probe sends traffic from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#source_arn CcProbe#source_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#source_arn CcProbe#source_arn}
     */
     readonly sourceArn: string;
     /**
     * The tags for the probe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#tags CcProbe#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#tags CcProbe#tags}
     */
     readonly tags?: CcProbe.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe awscc_networkmonitor_probe}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe awscc_networkmonitor_probe}
 */
 export class CcProbe extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcProbe extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProbe resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProbe to import
-    * @param importFromId The id of the existing CcProbe that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProbe that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProbe to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcProbe extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe awscc_networkmonitor_probe} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe awscc_networkmonitor_probe} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcProbe extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmonitor_probe',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -376,11 +376,11 @@ export function ccProbeTagsPropertyToHclTerraform(struct?: CcProbe.TagsProperty 
 export namespace CcProbe {
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#key CcProbe#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#key CcProbe#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmonitor_probe#value CcProbe#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmonitor_probe#value CcProbe#value}
     */
     readonly value?: string;
 }

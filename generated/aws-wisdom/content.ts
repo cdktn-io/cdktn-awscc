@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcContentProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the knowledge base.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#knowledge_base_id CcContent#knowledge_base_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#knowledge_base_id CcContent#knowledge_base_id}
     */
     readonly knowledgeBaseId: string;
     /**
     * A key/value map to store attributes without affecting tagging or recommendations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#metadata CcContent#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#metadata CcContent#metadata}
     */
     readonly metadata?: { [key: string]: string };
     /**
     * The name of the content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#name CcContent#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#name CcContent#name}
     */
     readonly name: string;
     /**
     * The URI you want to use for the article.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#override_link_out_uri CcContent#override_link_out_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#override_link_out_uri CcContent#override_link_out_uri}
     */
     readonly overrideLinkOutUri?: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#tags CcContent#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#tags CcContent#tags}
     */
     readonly tags?: CcContent.TagProperty[] | cdktn.IResolvable;
     /**
     * The title of the content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#title CcContent#title}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#title CcContent#title}
     */
     readonly title?: string;
     /**
     * A pointer to the uploaded asset. This value is returned by StartContentUpload.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#upload_id CcContent#upload_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#upload_id CcContent#upload_id}
     */
     readonly uploadId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content awscc_wisdom_content}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content awscc_wisdom_content}
 */
 export class CcContent extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcContent extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContent resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContent to import
-    * @param importFromId The id of the existing CcContent that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContent that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContent to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -88,7 +88,7 @@ export class CcContent extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content awscc_wisdom_content} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content awscc_wisdom_content} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -99,7 +99,7 @@ export class CcContent extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wisdom_content',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -383,11 +383,11 @@ export function ccContentTagPropertyToHclTerraform(struct?: CcContent.TagPropert
 export namespace CcContent {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#key CcContent#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#key CcContent#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/wisdom_content#value CcContent#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wisdom_content#value CcContent#value}
     */
     readonly value?: string;
 }

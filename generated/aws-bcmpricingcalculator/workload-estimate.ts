@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcWorkloadEstimateProps extends cdktn.TerraformMetaArguments {
     /**
     * The timestamp when the workload estimate will expire.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#expires_at CcWorkloadEstimate#expires_at}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#expires_at CcWorkloadEstimate#expires_at}
     */
     readonly expiresAt?: string;
     /**
     * The name of the workload estimate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#name CcWorkloadEstimate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#name CcWorkloadEstimate#name}
     */
     readonly name: string;
     /**
     * The type of pricing rates used for the estimate.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#rate_type CcWorkloadEstimate#rate_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#rate_type CcWorkloadEstimate#rate_type}
     */
     readonly rateType?: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#tags CcWorkloadEstimate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#tags CcWorkloadEstimate#tags}
     */
     readonly tags?: CcWorkloadEstimate.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate awscc_bcmpricingcalculator_workload_estimate}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate awscc_bcmpricingcalculator_workload_estimate}
 */
 export class CcWorkloadEstimate extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcWorkloadEstimate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkloadEstimate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkloadEstimate to import
-    * @param importFromId The id of the existing CcWorkloadEstimate that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkloadEstimate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkloadEstimate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcWorkloadEstimate extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate awscc_bcmpricingcalculator_workload_estimate} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate awscc_bcmpricingcalculator_workload_estimate} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcWorkloadEstimate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bcmpricingcalculator_workload_estimate',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -301,11 +301,11 @@ export function ccWorkloadEstimateTagPropertyToHclTerraform(struct?: CcWorkloadE
 export namespace CcWorkloadEstimate {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#key CcWorkloadEstimate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#key CcWorkloadEstimate#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/bcmpricingcalculator_workload_estimate#value CcWorkloadEstimate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_workload_estimate#value CcWorkloadEstimate#value}
     */
     readonly value?: string;
 }

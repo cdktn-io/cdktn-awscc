@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,55 @@ export interface CcSiteToSiteVpnAttachmentProps extends cdktn.TerraformMetaArgum
     /**
     * The ID of a core network where you're creating a site-to-site VPN attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#core_network_id CcSiteToSiteVpnAttachment#core_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#core_network_id CcSiteToSiteVpnAttachment#core_network_id}
     */
     readonly coreNetworkId: string;
     /**
+    * The complete set of NAT gateway rules on the attachment. Updating this property replaces the entire rule set, and rules left out of the new value are removed. To remove all rules, specify an empty list or remove this property. NAT gateway support can't be enabled without rules, so it is then disabled unless NatGatewaySupport is specified. Only the core network owner can configure NAT gateway rules. The rules aren't returned when the attachment is read, so drift detection doesn't check them. Not available in AWS GovCloud (US).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_rules CcSiteToSiteVpnAttachment#nat_gateway_rules}
+    */
+    readonly natGatewayRules?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
+    /**
+    * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_support CcSiteToSiteVpnAttachment#nat_gateway_support}
+    */
+    readonly natGatewaySupport?: string;
+    /**
+    * Whether system routes are installed for the NAT CIDRs of the attachment's NAT gateway rules. Configurable on BGP Site-to-Site VPN attachments. Always false and not configurable for static VPN attachments. If omitted, a new NAT gateway configuration uses the service default for the attachment and an existing configuration keeps its current value, so removing this property from a template doesn't reset the setting. Only the core network owner can configure this setting. Not available in AWS GovCloud (US).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_system_route_support CcSiteToSiteVpnAttachment#nat_system_route_support}
+    */
+    readonly natSystemRouteSupport?: boolean | cdktn.IResolvable;
+    /**
     * The name of the network function group attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#network_function_group_name CcSiteToSiteVpnAttachment#network_function_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#network_function_group_name CcSiteToSiteVpnAttachment#network_function_group_name}
     */
     readonly networkFunctionGroupName?: string;
     /**
     * Routing policy label
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#routing_policy_label CcSiteToSiteVpnAttachment#routing_policy_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#routing_policy_label CcSiteToSiteVpnAttachment#routing_policy_label}
     */
     readonly routingPolicyLabel?: string;
     /**
     * Tags for the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#tags CcSiteToSiteVpnAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#tags CcSiteToSiteVpnAttachment#tags}
     */
     readonly tags?: CcSiteToSiteVpnAttachment.TagsProperty[] | cdktn.IResolvable;
     /**
     * The ARN of the site-to-site VPN attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#vpn_connection_arn CcSiteToSiteVpnAttachment#vpn_connection_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#vpn_connection_arn CcSiteToSiteVpnAttachment#vpn_connection_arn}
     */
     readonly vpnConnectionArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment}
 */
 export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
 
@@ -56,7 +74,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSiteToSiteVpnAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSiteToSiteVpnAttachment to import
-    * @param importFromId The id of the existing CcSiteToSiteVpnAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSiteToSiteVpnAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSiteToSiteVpnAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +94,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +105,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_site_to_site_vpn_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -103,6 +121,9 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     /** @internal */
     public _hydrate(config: CcSiteToSiteVpnAttachmentProps) {
         if (config.coreNetworkId !== undefined) { this._coreNetworkId = config.coreNetworkId; }
+        if (config.natGatewayRules !== undefined) { this._natGatewayRules.internalValue = config.natGatewayRules; }
+        if (config.natGatewaySupport !== undefined) { this._natGatewaySupport = config.natGatewaySupport; }
+        if (config.natSystemRouteSupport !== undefined) { this._natSystemRouteSupport = config.natSystemRouteSupport; }
         if (config.networkFunctionGroupName !== undefined) { this._networkFunctionGroupName = config.networkFunctionGroupName; }
         if (config.routingPolicyLabel !== undefined) { this._routingPolicyLabel = config.routingPolicyLabel; }
         if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
@@ -167,6 +188,54 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     // last_modification_errors - computed: true, optional: false, required: false
     public get lastModificationErrors() {
         return this.getListAttribute('last_modification_errors');
+    }
+
+    // nat_gateway_rules - computed: true, optional: true, required: false
+    private _natGatewayRules = new CcSiteToSiteVpnAttachment.NatGatewayRulesPropertyList(this, "nat_gateway_rules", true);
+    public get natGatewayRules() {
+        return this._natGatewayRules;
+    }
+    public putNatGatewayRules(value: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable) {
+        this._natGatewayRules.internalValue = value;
+    }
+    public resetNatGatewayRules() {
+        this._natGatewayRules.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natGatewayRulesInput() {
+        return this._natGatewayRules.internalValue;
+    }
+
+    // nat_gateway_support - computed: true, optional: true, required: false
+    private _natGatewaySupport?: string; 
+    public get natGatewaySupport() {
+        return this.getStringAttribute('nat_gateway_support');
+    }
+    public set natGatewaySupport(value: string) {
+        this._natGatewaySupport = value;
+    }
+    public resetNatGatewaySupport() {
+        this._natGatewaySupport = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natGatewaySupportInput() {
+        return this._natGatewaySupport;
+    }
+
+    // nat_system_route_support - computed: true, optional: true, required: false
+    private _natSystemRouteSupport?: boolean | cdktn.IResolvable; 
+    public get natSystemRouteSupport() {
+        return this.getBooleanAttribute('nat_system_route_support');
+    }
+    public set natSystemRouteSupport(value: boolean | cdktn.IResolvable) {
+        this._natSystemRouteSupport = value;
+    }
+    public resetNatSystemRouteSupport() {
+        this._natSystemRouteSupport = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natSystemRouteSupportInput() {
+        return this._natSystemRouteSupport;
     }
 
     // network_function_group_name - computed: true, optional: true, required: false
@@ -274,6 +343,9 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             core_network_id: cdktn.stringToTerraform(this._coreNetworkId),
+            nat_gateway_rules: cdktn.listMapper(ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToTerraform, false)(this._natGatewayRules.internalValue),
+            nat_gateway_support: cdktn.stringToTerraform(this._natGatewaySupport),
+            nat_system_route_support: cdktn.booleanToTerraform(this._natSystemRouteSupport),
             network_function_group_name: cdktn.stringToTerraform(this._networkFunctionGroupName),
             routing_policy_label: cdktn.stringToTerraform(this._routingPolicyLabel),
             tags: cdktn.listMapper(ccSiteToSiteVpnAttachmentTagsPropertyToTerraform, false)(this._tags.internalValue),
@@ -288,6 +360,24 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            nat_gateway_rules: {
+                value: cdktn.listMapperHcl(ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToHclTerraform, false)(this._natGatewayRules.internalValue),
+                isBlock: true,
+                type: "set",
+                storageClassType: "CcSiteToSiteVpnAttachment.NatGatewayRulesPropertyList",
+            },
+            nat_gateway_support: {
+                value: cdktn.stringToHclTerraform(this._natGatewaySupport),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
+            nat_system_route_support: {
+                value: cdktn.booleanToHclTerraform(this._natSystemRouteSupport),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "boolean",
             },
             network_function_group_name: {
                 value: cdktn.stringToHclTerraform(this._networkFunctionGroupName),
@@ -319,6 +409,50 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToTerraform(struct?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        match_source_cidr: cdktn.stringToTerraform(struct!.matchSourceCidr),
+        nat_cidr: cdktn.stringToTerraform(struct!.natCidr),
+        rule_number: cdktn.numberToTerraform(struct!.ruleNumber),
+    }
+}
+
+
+export function ccSiteToSiteVpnAttachmentNatGatewayRulesPropertyToHclTerraform(struct?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        match_source_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.matchSourceCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        nat_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.natCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        rule_number: {
+            value: cdktn.numberToHclTerraform(struct!.ruleNumber),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
 
 export function ccSiteToSiteVpnAttachmentProposedNetworkFunctionGroupChangeTagsPropertyToTerraform(struct?: CcSiteToSiteVpnAttachment.ProposedNetworkFunctionGroupChangeTagsProperty): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -442,6 +576,150 @@ export function ccSiteToSiteVpnAttachmentTagsPropertyToHclTerraform(struct?: CcS
 
 
 export namespace CcSiteToSiteVpnAttachment {
+export interface NatGatewayRulesProperty {
+    /**
+    * The IPv4 CIDR that source traffic is matched against for translation.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#match_source_cidr CcSiteToSiteVpnAttachment#match_source_cidr}
+    */
+    readonly matchSourceCidr?: string;
+    /**
+    * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_cidr CcSiteToSiteVpnAttachment#nat_cidr}
+    */
+    readonly natCidr?: string;
+    /**
+    * The rule number that uniquely identifies the NAT rule on the attachment.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#rule_number CcSiteToSiteVpnAttachment#rule_number}
+    */
+    readonly ruleNumber?: number;
+}
+export class NatGatewayRulesPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): NatGatewayRulesProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._matchSourceCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.matchSourceCidr = this._matchSourceCidr;
+        }
+        if (this._natCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.natCidr = this._natCidr;
+        }
+        if (this._ruleNumber !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.ruleNumber = this._ruleNumber;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: NatGatewayRulesProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._matchSourceCidr = undefined;
+            this._natCidr = undefined;
+            this._ruleNumber = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._matchSourceCidr = value.matchSourceCidr;
+            this._natCidr = value.natCidr;
+            this._ruleNumber = value.ruleNumber;
+        }
+    }
+
+    // match_source_cidr - computed: true, optional: true, required: false
+    private _matchSourceCidr?: string; 
+    public get matchSourceCidr() {
+        return this.getStringAttribute('match_source_cidr');
+    }
+    public set matchSourceCidr(value: string) {
+        this._matchSourceCidr = value;
+    }
+    public resetMatchSourceCidr() {
+        this._matchSourceCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get matchSourceCidrInput() {
+        return this._matchSourceCidr;
+    }
+
+    // nat_cidr - computed: true, optional: true, required: false
+    private _natCidr?: string; 
+    public get natCidr() {
+        return this.getStringAttribute('nat_cidr');
+    }
+    public set natCidr(value: string) {
+        this._natCidr = value;
+    }
+    public resetNatCidr() {
+        this._natCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natCidrInput() {
+        return this._natCidr;
+    }
+
+    // rule_number - computed: true, optional: true, required: false
+    private _ruleNumber?: number; 
+    public get ruleNumber() {
+        return this.getNumberAttribute('rule_number');
+    }
+    public set ruleNumber(value: number) {
+        this._ruleNumber = value;
+    }
+    public resetRuleNumber() {
+        this._ruleNumber = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get ruleNumberInput() {
+        return this._ruleNumber;
+    }
+}
+
+export class NatGatewayRulesPropertyList extends cdktn.ComplexList {
+    public internalValue? : NatGatewayRulesProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): NatGatewayRulesPropertyOutputReference {
+        return new NatGatewayRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface ProposedNetworkFunctionGroupChangeTagsProperty {
 }
 export class ProposedNetworkFunctionGroupChangeTagsPropertyOutputReference extends cdktn.ComplexObject {
@@ -652,13 +930,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#key CcSiteToSiteVpnAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#key CcSiteToSiteVpnAttachment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/networkmanager_site_to_site_vpn_attachment#value CcSiteToSiteVpnAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#value CcSiteToSiteVpnAttachment#value}
     */
     readonly value?: string;
 }

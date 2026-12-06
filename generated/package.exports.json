@@ -39,6 +39,10 @@
     "types": "./generated/aws-apigatewayv2/index.d.ts",
     "default": "./generated/aws-apigatewayv2/index.js"
   },
+  "./aws-apiportal": {
+    "types": "./generated/aws-apiportal/index.d.ts",
+    "default": "./generated/aws-apiportal/index.js"
+  },
   "./aws-appconfig": {
     "types": "./generated/aws-appconfig/index.d.ts",
     "default": "./generated/aws-appconfig/index.js"
@@ -615,6 +619,10 @@
     "types": "./generated/aws-kinesisanalytics/index.d.ts",
     "default": "./generated/aws-kinesisanalytics/index.js"
   },
+  "./aws-kinesisanalyticsv2": {
+    "types": "./generated/aws-kinesisanalyticsv2/index.d.ts",
+    "default": "./generated/aws-kinesisanalyticsv2/index.js"
+  },
   "./aws-kinesisfirehose": {
     "types": "./generated/aws-kinesisfirehose/index.d.ts",
     "default": "./generated/aws-kinesisfirehose/index.js"
@@ -798,6 +806,10 @@
   "./aws-opensearch": {
     "types": "./generated/aws-opensearch/index.d.ts",
     "default": "./generated/aws-opensearch/index.js"
+  },
+  "./aws-opensearchmemory": {
+    "types": "./generated/aws-opensearchmemory/index.d.ts",
+    "default": "./generated/aws-opensearchmemory/index.js"
   },
   "./aws-opensearchserverless": {
     "types": "./generated/aws-opensearchserverless/index.d.ts",

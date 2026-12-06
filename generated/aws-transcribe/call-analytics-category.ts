@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcCallAnalyticsCategoryProps extends cdktn.TerraformMetaArgumen
     /**
     * A unique name, chosen by you, for your Call Analytics category.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#category_name CcCallAnalyticsCategory#category_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#category_name CcCallAnalyticsCategory#category_name}
     */
     readonly categoryName: string;
     /**
     * The input type associated with the specified category.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#input_type CcCallAnalyticsCategory#input_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#input_type CcCallAnalyticsCategory#input_type}
     */
     readonly inputType?: string;
     /**
     * Rules define a Call Analytics category.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#rules CcCallAnalyticsCategory#rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#rules CcCallAnalyticsCategory#rules}
     */
     readonly rules: CcCallAnalyticsCategory.RuleProperty[] | cdktn.IResolvable;
     /**
     * Tags associated with the Call Analytics category.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#tags CcCallAnalyticsCategory#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#tags CcCallAnalyticsCategory#tags}
     */
     readonly tags?: CcCallAnalyticsCategory.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category awscc_transcribe_call_analytics_category}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category awscc_transcribe_call_analytics_category}
 */
 export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCallAnalyticsCategory resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCallAnalyticsCategory to import
-    * @param importFromId The id of the existing CcCallAnalyticsCategory that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCallAnalyticsCategory that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCallAnalyticsCategory to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -77,7 +77,7 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category awscc_transcribe_call_analytics_category} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category awscc_transcribe_call_analytics_category} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +88,7 @@ export class CcCallAnalyticsCategory extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_transcribe_call_analytics_category',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -971,19 +971,19 @@ export function ccCallAnalyticsCategoryTagPropertyToHclTerraform(struct?: CcCall
 export namespace CcCallAnalyticsCategory {
 export interface AbsoluteTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
     */
     readonly endTime?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
     */
     readonly startTime?: number;
 }
@@ -1113,19 +1113,19 @@ export class AbsoluteTimeRangePropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface RelativeTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
     */
     readonly endPercentage?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
     */
     readonly startPercentage?: number;
 }
@@ -1255,23 +1255,23 @@ export class RelativeTimeRangePropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface InterruptionFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
     */
     readonly absoluteTimeRange?: AbsoluteTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
     */
     readonly negate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
     */
     readonly participantRole?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
     */
     readonly relativeTimeRange?: RelativeTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#threshold CcCallAnalyticsCategory#threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#threshold CcCallAnalyticsCategory#threshold}
     */
     readonly threshold?: number;
 }
@@ -1423,19 +1423,19 @@ export class InterruptionFilterPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface RulesNonTalkTimeFilterAbsoluteTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
     */
     readonly endTime?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
     */
     readonly startTime?: number;
 }
@@ -1565,19 +1565,19 @@ export class RulesNonTalkTimeFilterAbsoluteTimeRangePropertyOutputReference exte
 }
 export interface RulesNonTalkTimeFilterRelativeTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
     */
     readonly endPercentage?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
     */
     readonly startPercentage?: number;
 }
@@ -1707,19 +1707,19 @@ export class RulesNonTalkTimeFilterRelativeTimeRangePropertyOutputReference exte
 }
 export interface NonTalkTimeFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
     */
     readonly absoluteTimeRange?: RulesNonTalkTimeFilterAbsoluteTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
     */
     readonly negate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
     */
     readonly relativeTimeRange?: RulesNonTalkTimeFilterRelativeTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#threshold CcCallAnalyticsCategory#threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#threshold CcCallAnalyticsCategory#threshold}
     */
     readonly threshold?: number;
 }
@@ -1849,19 +1849,19 @@ export class NonTalkTimeFilterPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface RulesSentimentFilterAbsoluteTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
     */
     readonly endTime?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
     */
     readonly startTime?: number;
 }
@@ -1991,19 +1991,19 @@ export class RulesSentimentFilterAbsoluteTimeRangePropertyOutputReference extend
 }
 export interface RulesSentimentFilterRelativeTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
     */
     readonly endPercentage?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
     */
     readonly startPercentage?: number;
 }
@@ -2133,23 +2133,23 @@ export class RulesSentimentFilterRelativeTimeRangePropertyOutputReference extend
 }
 export interface SentimentFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
     */
     readonly absoluteTimeRange?: RulesSentimentFilterAbsoluteTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
     */
     readonly negate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
     */
     readonly participantRole?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
     */
     readonly relativeTimeRange?: RulesSentimentFilterRelativeTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#sentiments CcCallAnalyticsCategory#sentiments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#sentiments CcCallAnalyticsCategory#sentiments}
     */
     readonly sentiments?: string[];
 }
@@ -2301,19 +2301,19 @@ export class SentimentFilterPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface RulesTranscriptFilterAbsoluteTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_time CcCallAnalyticsCategory#end_time}
     */
     readonly endTime?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_time CcCallAnalyticsCategory#start_time}
     */
     readonly startTime?: number;
 }
@@ -2443,19 +2443,19 @@ export class RulesTranscriptFilterAbsoluteTimeRangePropertyOutputReference exten
 }
 export interface RulesTranscriptFilterRelativeTimeRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#end_percentage CcCallAnalyticsCategory#end_percentage}
     */
     readonly endPercentage?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#first CcCallAnalyticsCategory#first}
     */
     readonly first?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#last CcCallAnalyticsCategory#last}
     */
     readonly last?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#start_percentage CcCallAnalyticsCategory#start_percentage}
     */
     readonly startPercentage?: number;
 }
@@ -2585,27 +2585,27 @@ export class RulesTranscriptFilterRelativeTimeRangePropertyOutputReference exten
 }
 export interface TranscriptFilterProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#absolute_time_range CcCallAnalyticsCategory#absolute_time_range}
     */
     readonly absoluteTimeRange?: RulesTranscriptFilterAbsoluteTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#negate CcCallAnalyticsCategory#negate}
     */
     readonly negate?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#participant_role CcCallAnalyticsCategory#participant_role}
     */
     readonly participantRole?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#relative_time_range CcCallAnalyticsCategory#relative_time_range}
     */
     readonly relativeTimeRange?: RulesTranscriptFilterRelativeTimeRangeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#targets CcCallAnalyticsCategory#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#targets CcCallAnalyticsCategory#targets}
     */
     readonly targets?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#transcript_filter_type CcCallAnalyticsCategory#transcript_filter_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#transcript_filter_type CcCallAnalyticsCategory#transcript_filter_type}
     */
     readonly transcriptFilterType?: string;
 }
@@ -2779,19 +2779,19 @@ export class TranscriptFilterPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface RuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#interruption_filter CcCallAnalyticsCategory#interruption_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#interruption_filter CcCallAnalyticsCategory#interruption_filter}
     */
     readonly interruptionFilter?: InterruptionFilterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#non_talk_time_filter CcCallAnalyticsCategory#non_talk_time_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#non_talk_time_filter CcCallAnalyticsCategory#non_talk_time_filter}
     */
     readonly nonTalkTimeFilter?: NonTalkTimeFilterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#sentiment_filter CcCallAnalyticsCategory#sentiment_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#sentiment_filter CcCallAnalyticsCategory#sentiment_filter}
     */
     readonly sentimentFilter?: SentimentFilterProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#transcript_filter CcCallAnalyticsCategory#transcript_filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#transcript_filter CcCallAnalyticsCategory#transcript_filter}
     */
     readonly transcriptFilter?: TranscriptFilterProperty;
 }
@@ -2943,11 +2943,11 @@ export class RulePropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#key CcCallAnalyticsCategory#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#key CcCallAnalyticsCategory#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_call_analytics_category#value CcCallAnalyticsCategory#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_call_analytics_category#value CcCallAnalyticsCategory#value}
     */
     readonly value?: string;
 }

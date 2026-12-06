@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcVocabularyProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of an IAM role that has permissions to access the Amazon S3 bucket that contains your input file.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#data_access_role_arn CcVocabulary#data_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#data_access_role_arn CcVocabulary#data_access_role_arn}
     */
     readonly dataAccessRoleArn?: string;
     /**
     * The language code that represents the language of the entries in your custom vocabulary. Each custom vocabulary must contain terms in only one language.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#language_code CcVocabulary#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#language_code CcVocabulary#language_code}
     */
     readonly languageCode: string;
     /**
     * Use this parameter if you want to create your custom vocabulary by including all desired terms, as comma-separated values, within your request. You cannot use this parameter together with VocabularyFileUri.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#phrases CcVocabulary#phrases}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#phrases CcVocabulary#phrases}
     */
     readonly phrases?: string[];
     /**
     * Adds one or more custom tags, each in the form of a key:value pair, to the custom vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#tags CcVocabulary#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#tags CcVocabulary#tags}
     */
     readonly tags?: CcVocabulary.TagProperty[] | cdktn.IResolvable;
     /**
     * The Amazon S3 location of the text file that contains your custom vocabulary. You cannot use this parameter together with Phrases.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#vocabulary_file_uri CcVocabulary#vocabulary_file_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#vocabulary_file_uri CcVocabulary#vocabulary_file_uri}
     */
     readonly vocabularyFileUri?: string;
     /**
     * A unique name, chosen by you, for your custom vocabulary. This name is case sensitive, cannot contain spaces, and must be unique within an AWS account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#vocabulary_name CcVocabulary#vocabulary_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#vocabulary_name CcVocabulary#vocabulary_name}
     */
     readonly vocabularyName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary awscc_transcribe_vocabulary}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary awscc_transcribe_vocabulary}
 */
 export class CcVocabulary extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVocabulary resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVocabulary to import
-    * @param importFromId The id of the existing CcVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVocabulary to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary awscc_transcribe_vocabulary} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary awscc_transcribe_vocabulary} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_transcribe_vocabulary',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -335,13 +335,13 @@ export interface TagProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#key CcVocabulary#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#key CcVocabulary#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/transcribe_vocabulary#value CcVocabulary#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/transcribe_vocabulary#value CcVocabulary#value}
     */
     readonly value?: string;
 }

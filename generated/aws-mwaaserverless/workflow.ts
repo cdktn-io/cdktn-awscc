@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,51 +10,57 @@ export interface CcWorkflowProps extends cdktn.TerraformMetaArguments {
     /**
     * The location of code artifacts in Amazon S3 for the workflow. Modeled as a single-member container so it stays extensible to future artifact types (e.g. OCI images).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#code CcWorkflow#code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#code CcWorkflow#code}
     */
     readonly code?: CcWorkflow.CodeProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#definition_s3_location CcWorkflow#definition_s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#definition_s3_location CcWorkflow#definition_s3_location}
     */
     readonly definitionS3Location: CcWorkflow.S3LocationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#description CcWorkflow#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#description CcWorkflow#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#encryption_configuration CcWorkflow#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#encryption_configuration CcWorkflow#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcWorkflow.EncryptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#logging_configuration CcWorkflow#logging_configuration}
+    * Contains the environment variables that tasks in a workflow use during execution.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#environment CcWorkflow#environment}
+    */
+    readonly environment?: CcWorkflow.EnvironmentProperty;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#logging_configuration CcWorkflow#logging_configuration}
     */
     readonly loggingConfiguration?: CcWorkflow.LoggingConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#name CcWorkflow#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#name CcWorkflow#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#network_configuration CcWorkflow#network_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#network_configuration CcWorkflow#network_configuration}
     */
     readonly networkConfiguration?: CcWorkflow.NetworkConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#role_arn CcWorkflow#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#role_arn CcWorkflow#role_arn}
     */
     readonly roleArn: string;
     /**
     * A map of key-value pairs to be applied as tags
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#tags CcWorkflow#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#tags CcWorkflow#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#trigger_mode CcWorkflow#trigger_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#trigger_mode CcWorkflow#trigger_mode}
     */
     readonly triggerMode?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow awscc_mwaaserverless_workflow}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow awscc_mwaaserverless_workflow}
 */
 export class CcWorkflow extends cdktn.TerraformResource {
 
@@ -70,7 +76,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWorkflow resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWorkflow to import
-    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWorkflow that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWorkflow to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -94,7 +100,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow awscc_mwaaserverless_workflow} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow awscc_mwaaserverless_workflow} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -105,7 +111,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mwaaserverless_workflow',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -124,6 +130,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
         if (config.definitionS3Location !== undefined) { this._definitionS3Location.internalValue = config.definitionS3Location; }
         if (config.description !== undefined) { this._description = config.description; }
         if (config.encryptionConfiguration !== undefined) { this._encryptionConfiguration.internalValue = config.encryptionConfiguration; }
+        if (config.environment !== undefined) { this._environment.internalValue = config.environment; }
         if (config.loggingConfiguration !== undefined) { this._loggingConfiguration.internalValue = config.loggingConfiguration; }
         if (config.name !== undefined) { this._name = config.name; }
         if (config.networkConfiguration !== undefined) { this._networkConfiguration.internalValue = config.networkConfiguration; }
@@ -208,6 +215,22 @@ export class CcWorkflow extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get encryptionConfigurationInput() {
         return this._encryptionConfiguration.internalValue;
+    }
+
+    // environment - computed: true, optional: true, required: false
+    private _environment = new CcWorkflow.EnvironmentPropertyOutputReference(this, "environment");
+    public get environment() {
+        return this._environment;
+    }
+    public putEnvironment(value: CcWorkflow.EnvironmentProperty) {
+        this._environment.internalValue = value;
+    }
+    public resetEnvironment() {
+        this._environment.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get environmentInput() {
+        return this._environment.internalValue;
     }
 
     // id - computed: true, optional: false, required: false
@@ -344,6 +367,7 @@ export class CcWorkflow extends cdktn.TerraformResource {
             definition_s3_location: ccWorkflowS3LocationPropertyToTerraform(this._definitionS3Location.internalValue),
             description: cdktn.stringToTerraform(this._description),
             encryption_configuration: ccWorkflowEncryptionConfigurationPropertyToTerraform(this._encryptionConfiguration.internalValue),
+            environment: ccWorkflowEnvironmentPropertyToTerraform(this._environment.internalValue),
             logging_configuration: ccWorkflowLoggingConfigurationPropertyToTerraform(this._loggingConfiguration.internalValue),
             name: cdktn.stringToTerraform(this._name),
             network_configuration: ccWorkflowNetworkConfigurationPropertyToTerraform(this._networkConfiguration.internalValue),
@@ -378,6 +402,12 @@ export class CcWorkflow extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "struct",
                 storageClassType: "CcWorkflow.EncryptionConfigurationProperty",
+            },
+            environment: {
+                value: ccWorkflowEnvironmentPropertyToHclTerraform(this._environment.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcWorkflow.EnvironmentProperty",
             },
             logging_configuration: {
                 value: ccWorkflowLoggingConfigurationPropertyToHclTerraform(this._loggingConfiguration.internalValue),
@@ -577,6 +607,36 @@ export function ccWorkflowEncryptionConfigurationPropertyToHclTerraform(struct?:
 }
 
 
+export function ccWorkflowEnvironmentPropertyToTerraform(struct?: CcWorkflow.EnvironmentProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        variables: cdktn.hashMapper(cdktn.stringToTerraform)(struct!.variables),
+    }
+}
+
+
+export function ccWorkflowEnvironmentPropertyToHclTerraform(struct?: CcWorkflow.EnvironmentProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        variables: {
+            value: cdktn.hashMapperHcl(cdktn.stringToHclTerraform)(struct!.variables),
+            isBlock: false,
+            type: "map",
+            storageClassType: "stringMap",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccWorkflowLoggingConfigurationPropertyToTerraform(struct?: CcWorkflow.LoggingConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -668,15 +728,15 @@ export function ccWorkflowScheduleConfigurationPropertyToHclTerraform(struct?: C
 export namespace CcWorkflow {
 export interface CodeS3LocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#object_key CcWorkflow#object_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#object_key CcWorkflow#object_key}
     */
     readonly objectKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#version_id CcWorkflow#version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#version_id CcWorkflow#version_id}
     */
     readonly versionId?: string;
 }
@@ -784,7 +844,7 @@ export class CodeS3LocationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface CodeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#s3_location CcWorkflow#s3_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#s3_location CcWorkflow#s3_location}
     */
     readonly s3Location?: CodeS3LocationProperty;
 }
@@ -848,15 +908,15 @@ export class CodePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface S3LocationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#bucket CcWorkflow#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#bucket CcWorkflow#bucket}
     */
     readonly bucket: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#object_key CcWorkflow#object_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#object_key CcWorkflow#object_key}
     */
     readonly objectKey: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#version_id CcWorkflow#version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#version_id CcWorkflow#version_id}
     */
     readonly versionId?: string;
 }
@@ -958,11 +1018,11 @@ export class S3LocationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface EncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#kms_key_id CcWorkflow#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#kms_key_id CcWorkflow#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#type CcWorkflow#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#type CcWorkflow#type}
     */
     readonly type?: string;
 }
@@ -1046,9 +1106,75 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
         return this._type;
     }
 }
+export interface EnvironmentProperty {
+    /**
+    * A map of environment variable names to values. Up to 50 variables. Names must start with a letter and contain only letters, numbers, and underscores. Names starting with AWS_ or AIRFLOW__ are reserved, except AIRFLOW__WORKERS__SECRETS_BACKEND, AIRFLOW__WORKERS__SECRETS_BACKEND_KWARGS, and names prefixed with AIRFLOW__WORKERS__SECRETS_BACKEND_KWARG__.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#variables CcWorkflow#variables}
+    */
+    readonly variables?: { [key: string]: string };
+}
+export class EnvironmentPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): EnvironmentProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._variables !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.variables = this._variables;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: EnvironmentProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._variables = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._variables = value.variables;
+        }
+    }
+
+    // variables - computed: true, optional: true, required: false
+    private _variables?: { [key: string]: string }; 
+    public get variables() {
+        return this.getStringMapAttribute('variables');
+    }
+    public set variables(value: { [key: string]: string }) {
+        this._variables = value;
+    }
+    public resetVariables() {
+        this._variables = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get variablesInput() {
+        return this._variables;
+    }
+}
 export interface LoggingConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#log_group_name CcWorkflow#log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#log_group_name CcWorkflow#log_group_name}
     */
     readonly logGroupName?: string;
 }
@@ -1112,11 +1238,11 @@ export class LoggingConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface NetworkConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#security_group_ids CcWorkflow#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#security_group_ids CcWorkflow#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/mwaaserverless_workflow#subnet_ids CcWorkflow#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mwaaserverless_workflow#subnet_ids CcWorkflow#subnet_ids}
     */
     readonly subnetIds?: string[];
 }

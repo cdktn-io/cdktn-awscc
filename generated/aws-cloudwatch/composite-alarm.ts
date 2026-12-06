@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcCompositeAlarmProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration that applies to the notifications this alarm sends when it performs its actions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#action_configuration CcCompositeAlarm#action_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#action_configuration CcCompositeAlarm#action_configuration}
     */
     readonly actionConfiguration?: CcCompositeAlarm.ActionConfigurationProperty;
     /**
     * Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#actions_enabled CcCompositeAlarm#actions_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#actions_enabled CcCompositeAlarm#actions_enabled}
     */
     readonly actionsEnabled?: boolean | cdktn.IResolvable;
     /**
     * Actions will be suppressed if the suppressor alarm is in the ALARM state. ActionsSuppressor can be an AlarmName or an Amazon Resource Name (ARN) from an existing alarm. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor CcCompositeAlarm#actions_suppressor}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor CcCompositeAlarm#actions_suppressor}
     */
     readonly actionsSuppressor?: string;
     /**
     * Actions will be suppressed if WaitPeriod is active. The length of time that actions are suppressed is in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor_extension_period CcCompositeAlarm#actions_suppressor_extension_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor_extension_period CcCompositeAlarm#actions_suppressor_extension_period}
     */
     readonly actionsSuppressorExtensionPeriod?: number;
     /**
     * Actions will be suppressed if ExtensionPeriod is active. The length of time that actions are suppressed is in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor_wait_period CcCompositeAlarm#actions_suppressor_wait_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#actions_suppressor_wait_period CcCompositeAlarm#actions_suppressor_wait_period}
     */
     readonly actionsSuppressorWaitPeriod?: number;
     /**
     * The list of actions to execute when this alarm transitions into an ALARM state from any other state. Specify each action as an Amazon Resource Name (ARN).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#alarm_actions CcCompositeAlarm#alarm_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#alarm_actions CcCompositeAlarm#alarm_actions}
     */
     readonly alarmActions?: string[];
     /**
     * The description of the alarm
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#alarm_description CcCompositeAlarm#alarm_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#alarm_description CcCompositeAlarm#alarm_description}
     */
     readonly alarmDescription?: string;
     /**
     * The name of the Composite Alarm
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#alarm_name CcCompositeAlarm#alarm_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#alarm_name CcCompositeAlarm#alarm_name}
     */
     readonly alarmName?: string;
     /**
     * Expression which aggregates the state of other Alarms (Metric or Composite Alarms)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#alarm_rule CcCompositeAlarm#alarm_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#alarm_rule CcCompositeAlarm#alarm_rule}
     */
     readonly alarmRule: string;
     /**
     * The actions to execute when this alarm transitions to the INSUFFICIENT_DATA state from any other state. Each action is specified as an Amazon Resource Name (ARN).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#insufficient_data_actions CcCompositeAlarm#insufficient_data_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#insufficient_data_actions CcCompositeAlarm#insufficient_data_actions}
     */
     readonly insufficientDataActions?: string[];
     /**
     * The actions to execute when this alarm transitions to the OK state from any other state. Each action is specified as an Amazon Resource Name (ARN).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#ok_actions CcCompositeAlarm#ok_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#ok_actions CcCompositeAlarm#ok_actions}
     */
     readonly okActions?: string[];
     /**
     * A list of key-value pairs to associate with the composite alarm. You can associate as many as 50 tags with an alarm.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#tags CcCompositeAlarm#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#tags CcCompositeAlarm#tags}
     */
     readonly tags?: CcCompositeAlarm.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm awscc_cloudwatch_composite_alarm}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm awscc_cloudwatch_composite_alarm}
 */
 export class CcCompositeAlarm extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCompositeAlarm resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCompositeAlarm to import
-    * @param importFromId The id of the existing CcCompositeAlarm that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCompositeAlarm that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCompositeAlarm to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -120,7 +120,7 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm awscc_cloudwatch_composite_alarm} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm awscc_cloudwatch_composite_alarm} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -131,7 +131,7 @@ export class CcCompositeAlarm extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_composite_alarm',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -584,19 +584,19 @@ export interface AlarmTagsPropagationProperty {
     /**
     * Whether the alarm's tags are included in its action notifications and state-change events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#enabled CcCompositeAlarm#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#enabled CcCompositeAlarm#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#excluded_tag_keys CcCompositeAlarm#excluded_tag_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#excluded_tag_keys CcCompositeAlarm#excluded_tag_keys}
     */
     readonly excludedTagKeys?: string[];
     /**
     * The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#included_tag_keys CcCompositeAlarm#included_tag_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#included_tag_keys CcCompositeAlarm#included_tag_keys}
     */
     readonly includedTagKeys?: string[];
 }
@@ -706,7 +706,7 @@ export interface ActionConfigurationProperty {
     /**
     * Whether the alarm's tags are included in its action notifications and state-change events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#alarm_tags_propagation CcCompositeAlarm#alarm_tags_propagation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#alarm_tags_propagation CcCompositeAlarm#alarm_tags_propagation}
     */
     readonly alarmTagsPropagation?: AlarmTagsPropagationProperty;
 }
@@ -772,13 +772,13 @@ export interface TagProperty {
     /**
     * A unique identifier for the tag. The combination of tag keys and values can help you organize and categorize your resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#key CcCompositeAlarm#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#key CcCompositeAlarm#key}
     */
     readonly key?: string;
     /**
     * The value for the specified tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudwatch_composite_alarm#value CcCompositeAlarm#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_composite_alarm#value CcCompositeAlarm#value}
     */
     readonly value?: string;
 }

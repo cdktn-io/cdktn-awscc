@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcSnapshotCopyGrantProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the encrypted symmetric key to which to grant Amazon Redshift permission. If no key is specified, the default key is used. Marked writeOnly because Create accepts aliases/key-ids but Describe returns the resolved key ARN, which would fail drift detection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#kms_key_id CcSnapshotCopyGrant#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#kms_key_id CcSnapshotCopyGrant#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The name of the snapshot copy grant. This name must be unique in the region for the AWS account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#snapshot_copy_grant_name CcSnapshotCopyGrant#snapshot_copy_grant_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#snapshot_copy_grant_name CcSnapshotCopyGrant#snapshot_copy_grant_name}
     */
     readonly snapshotCopyGrantName: string;
     /**
     * A list of tag instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#tags CcSnapshotCopyGrant#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#tags CcSnapshotCopyGrant#tags}
     */
     readonly tags?: CcSnapshotCopyGrant.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant awscc_redshift_snapshot_copy_grant}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant awscc_redshift_snapshot_copy_grant}
 */
 export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSnapshotCopyGrant resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSnapshotCopyGrant to import
-    * @param importFromId The id of the existing CcSnapshotCopyGrant that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSnapshotCopyGrant that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSnapshotCopyGrant to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant awscc_redshift_snapshot_copy_grant} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant awscc_redshift_snapshot_copy_grant} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcSnapshotCopyGrant extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_redshift_snapshot_copy_grant',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -238,13 +238,13 @@ export interface TagProperty {
     /**
     * The key, or name, for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#key CcSnapshotCopyGrant#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#key CcSnapshotCopyGrant#key}
     */
     readonly key?: string;
     /**
     * The value for the resource tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/redshift_snapshot_copy_grant#value CcSnapshotCopyGrant#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/redshift_snapshot_copy_grant#value CcSnapshotCopyGrant#value}
     */
     readonly value?: string;
 }

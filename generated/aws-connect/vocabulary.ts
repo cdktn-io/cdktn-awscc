@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcVocabularyProps extends cdktn.TerraformMetaArguments {
     /**
     * The content of the custom vocabulary in plain-text format with a table of values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#content CcVocabulary#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#content CcVocabulary#content}
     */
     readonly content: string;
     /**
     * The identifier of the Amazon Connect instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#instance_id CcVocabulary#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#instance_id CcVocabulary#instance_id}
     */
     readonly instanceId: string;
     /**
     * The language code of the vocabulary entries.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#language_code CcVocabulary#language_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#language_code CcVocabulary#language_code}
     */
     readonly languageCode: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#tags CcVocabulary#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#tags CcVocabulary#tags}
     */
     readonly tags?: CcVocabulary.TagProperty[] | cdktn.IResolvable;
     /**
     * A unique name of the custom vocabulary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#vocabulary_name CcVocabulary#vocabulary_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#vocabulary_name CcVocabulary#vocabulary_name}
     */
     readonly vocabularyName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary awscc_connect_vocabulary}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary awscc_connect_vocabulary}
 */
 export class CcVocabulary extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVocabulary resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVocabulary to import
-    * @param importFromId The id of the existing CcVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVocabulary that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVocabulary to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +76,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary awscc_connect_vocabulary} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary awscc_connect_vocabulary} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +87,7 @@ export class CcVocabulary extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_vocabulary',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -304,13 +304,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#key CcVocabulary#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#key CcVocabulary#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/connect_vocabulary#value CcVocabulary#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_vocabulary#value CcVocabulary#value}
     */
     readonly value?: string;
 }

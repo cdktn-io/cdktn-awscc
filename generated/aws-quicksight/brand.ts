@@ -1,32 +1,32 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcBrandProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_definition CcBrand#brand_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#brand_definition CcBrand#brand_definition}
     */
     readonly brandDefinition?: CcBrand.BrandDefinitionProperty;
     /**
     * The ID of the QuickSight brand.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_id CcBrand#brand_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#brand_id CcBrand#brand_id}
     */
     readonly brandId: string;
     /**
     * The tags for the brand.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#tags CcBrand#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#tags CcBrand#tags}
     */
     readonly tags?: CcBrand.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand awscc_quicksight_brand}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand awscc_quicksight_brand}
 */
 export class CcBrand extends cdktn.TerraformResource {
 
@@ -42,7 +42,7 @@ export class CcBrand extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcBrand resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcBrand to import
-    * @param importFromId The id of the existing CcBrand that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcBrand that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcBrand to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -68,7 +68,7 @@ export class CcBrand extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand awscc_quicksight_brand} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand awscc_quicksight_brand} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -79,7 +79,7 @@ export class CcBrand extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_quicksight_brand',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -913,13 +913,13 @@ export interface PaletteProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1007,13 +1007,13 @@ export interface DangerProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1101,13 +1101,13 @@ export interface DimensionProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1195,13 +1195,13 @@ export interface InfoProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1289,13 +1289,13 @@ export interface MeasureProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1383,13 +1383,13 @@ export interface PrimaryProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1477,13 +1477,13 @@ export interface SecondaryProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1571,13 +1571,13 @@ export interface SuccessProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1665,13 +1665,13 @@ export interface WarningProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -1759,55 +1759,55 @@ export interface BrandColorPaletteProperty {
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#accent CcBrand#accent}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#accent CcBrand#accent}
     */
     readonly accent?: PaletteProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#danger CcBrand#danger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#danger CcBrand#danger}
     */
     readonly danger?: DangerProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#dimension CcBrand#dimension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#dimension CcBrand#dimension}
     */
     readonly dimension?: DimensionProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#info CcBrand#info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#info CcBrand#info}
     */
     readonly info?: InfoProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#measure CcBrand#measure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#measure CcBrand#measure}
     */
     readonly measure?: MeasureProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#primary CcBrand#primary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#primary CcBrand#primary}
     */
     readonly primary?: PrimaryProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#secondary CcBrand#secondary}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#secondary CcBrand#secondary}
     */
     readonly secondary?: SecondaryProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#success CcBrand#success}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#success CcBrand#success}
     */
     readonly success?: SuccessProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#warning CcBrand#warning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#warning CcBrand#warning}
     */
     readonly warning?: WarningProperty;
 }
@@ -2049,13 +2049,13 @@ export interface ContextualNavbarProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -2143,13 +2143,13 @@ export interface GlobalNavbarProperty {
     /**
     * The background color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#background CcBrand#background}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#background CcBrand#background}
     */
     readonly background?: string;
     /**
     * The foreground color.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#foreground CcBrand#foreground}
     */
     readonly foreground?: string;
 }
@@ -2237,13 +2237,13 @@ export interface NavbarStyleProperty {
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#contextual_navbar CcBrand#contextual_navbar}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#contextual_navbar CcBrand#contextual_navbar}
     */
     readonly contextualNavbar?: ContextualNavbarProperty;
     /**
     * The palette colors.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#global_navbar CcBrand#global_navbar}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#global_navbar CcBrand#global_navbar}
     */
     readonly globalNavbar?: GlobalNavbarProperty;
 }
@@ -2331,7 +2331,7 @@ export interface BrandElementStyleProperty {
     /**
     * The navigation bar style.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#navbar_style CcBrand#navbar_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#navbar_style CcBrand#navbar_style}
     */
     readonly navbarStyle?: NavbarStyleProperty;
 }
@@ -2397,13 +2397,13 @@ export interface ApplicationThemeProperty {
     /**
     * The color palette.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_color_palette CcBrand#brand_color_palette}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#brand_color_palette CcBrand#brand_color_palette}
     */
     readonly brandColorPalette?: BrandColorPaletteProperty;
     /**
     * The element style.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_element_style CcBrand#brand_element_style}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#brand_element_style CcBrand#brand_element_style}
     */
     readonly brandElementStyle?: BrandElementStyleProperty;
 }
@@ -2491,19 +2491,19 @@ export interface BrandDefinitionProperty {
     /**
     * The application theme.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#application_theme CcBrand#application_theme}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#application_theme CcBrand#application_theme}
     */
     readonly applicationTheme?: ApplicationThemeProperty;
     /**
     * The name of the brand.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#brand_name CcBrand#brand_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#brand_name CcBrand#brand_name}
     */
     readonly brandName?: string;
     /**
     * The description of the brand.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#description CcBrand#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#description CcBrand#description}
     */
     readonly description?: string;
 }
@@ -2613,13 +2613,13 @@ export interface TagProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#key CcBrand#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#key CcBrand#key}
     */
     readonly key?: string;
     /**
     * Tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/quicksight_brand#value CcBrand#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/quicksight_brand#value CcBrand#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcNotifyConfigurationProps extends cdktn.TerraformMetaArguments
     /**
     * The default template identifier to associate with the notify configuration. If specified, this template is used when sending messages without an explicit template identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#default_template_id CcNotifyConfiguration#default_template_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#default_template_id CcNotifyConfiguration#default_template_id}
     */
     readonly defaultTemplateId?: string;
     /**
     * By default this is set to false. When set to true the notify configuration can't be deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#deletion_protection_enabled CcNotifyConfiguration#deletion_protection_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#deletion_protection_enabled CcNotifyConfiguration#deletion_protection_enabled}
     */
     readonly deletionProtectionEnabled?: boolean | cdktn.IResolvable;
     /**
     * The display name to associate with the notify configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#display_name CcNotifyConfiguration#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#display_name CcNotifyConfiguration#display_name}
     */
     readonly displayName: string;
     /**
     * An array of channels to enable for the notify configuration. Supported values include SMS and VOICE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#enabled_channels CcNotifyConfiguration#enabled_channels}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#enabled_channels CcNotifyConfiguration#enabled_channels}
     */
     readonly enabledChannels: string[];
     /**
     * An array of two-character ISO country codes, in ISO 3166-1 alpha-2 format, that are enabled for the notify configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#enabled_countries CcNotifyConfiguration#enabled_countries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#enabled_countries CcNotifyConfiguration#enabled_countries}
     */
     readonly enabledCountries?: string[];
     /**
     * The identifier of the pool to associate with the notify configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#pool_id CcNotifyConfiguration#pool_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#pool_id CcNotifyConfiguration#pool_id}
     */
     readonly poolId?: string;
     /**
     * An array of tags (key and value pairs) associated with the notify configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#tags CcNotifyConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#tags CcNotifyConfiguration#tags}
     */
     readonly tags?: CcNotifyConfiguration.TagProperty[] | cdktn.IResolvable;
     /**
     * The use case for the notify configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#use_case CcNotifyConfiguration#use_case}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#use_case CcNotifyConfiguration#use_case}
     */
     readonly useCase: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration awscc_smsvoice_notify_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration awscc_smsvoice_notify_configuration}
 */
 export class CcNotifyConfiguration extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNotifyConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNotifyConfiguration to import
-    * @param importFromId The id of the existing CcNotifyConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNotifyConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNotifyConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -94,7 +94,7 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration awscc_smsvoice_notify_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration awscc_smsvoice_notify_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -105,7 +105,7 @@ export class CcNotifyConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_smsvoice_notify_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -407,13 +407,13 @@ export interface TagProperty {
     /**
     * The key identifier, or name, of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#key CcNotifyConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#key CcNotifyConfiguration#key}
     */
     readonly key?: string;
     /**
     * The string value associated with the key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/smsvoice_notify_configuration#value CcNotifyConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/smsvoice_notify_configuration#value CcNotifyConfiguration#value}
     */
     readonly value?: string;
 }

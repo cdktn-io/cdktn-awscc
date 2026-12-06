@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcSecondaryNetworkProps extends cdktn.TerraformMetaArguments {
     /**
     * The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#ipv_4_cidr_block CcSecondaryNetwork#ipv_4_cidr_block}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#ipv_4_cidr_block CcSecondaryNetwork#ipv_4_cidr_block}
     */
     readonly ipv4CidrBlock: string;
     /**
     * The type of secondary network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#network_type CcSecondaryNetwork#network_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#network_type CcSecondaryNetwork#network_type}
     */
     readonly networkType: string;
     /**
     * The tags for the secondary network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#tags CcSecondaryNetwork#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#tags CcSecondaryNetwork#tags}
     */
     readonly tags?: CcSecondaryNetwork.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network awscc_ec2_secondary_network}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network awscc_ec2_secondary_network}
 */
 export class CcSecondaryNetwork extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSecondaryNetwork resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSecondaryNetwork to import
-    * @param importFromId The id of the existing CcSecondaryNetwork that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSecondaryNetwork that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSecondaryNetwork to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network awscc_ec2_secondary_network} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network awscc_ec2_secondary_network} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcSecondaryNetwork extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_secondary_network',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -336,13 +336,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#key CcSecondaryNetwork#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#key CcSecondaryNetwork#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/ec2_secondary_network#value CcSecondaryNetwork#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_secondary_network#value CcSecondaryNetwork#value}
     */
     readonly value?: string;
 }

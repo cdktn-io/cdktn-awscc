@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,41 @@ export interface CcConnectionGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID of the Anycast static IP list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#anycast_ip_list_id CcConnectionGroup#anycast_ip_list_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#anycast_ip_list_id CcConnectionGroup#anycast_ip_list_id}
     */
     readonly anycastIpListId?: string;
     /**
     * Whether the connection group is enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#enabled CcConnectionGroup#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#enabled CcConnectionGroup#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * IPv6 is enabled for the connection group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#ipv_6_enabled CcConnectionGroup#ipv_6_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#ipv_6_enabled CcConnectionGroup#ipv_6_enabled}
     */
     readonly ipv6Enabled?: boolean | cdktn.IResolvable;
     /**
     * The name of the connection group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#name CcConnectionGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#name CcConnectionGroup#name}
     */
     readonly name: string;
     /**
     * A complex type that contains zero or more ``Tag`` elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#tags CcConnectionGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#tags CcConnectionGroup#tags}
     */
     readonly tags?: CcConnectionGroup.TagProperty[] | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#viewer_fallback CcConnectionGroup#viewer_fallback}
+    */
+    readonly viewerFallback?: CcConnectionGroup.ViewerFallbackProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group awscc_cloudfront_connection_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group awscc_cloudfront_connection_group}
 */
 export class CcConnectionGroup extends cdktn.TerraformResource {
 
@@ -56,7 +60,7 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnectionGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnectionGroup to import
-    * @param importFromId The id of the existing CcConnectionGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnectionGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnectionGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +80,7 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group awscc_cloudfront_connection_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group awscc_cloudfront_connection_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +91,7 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudfront_connection_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -107,6 +111,7 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
         if (config.ipv6Enabled !== undefined) { this._ipv6Enabled = config.ipv6Enabled; }
         if (config.name !== undefined) { this._name = config.name; }
         if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
+        if (config.viewerFallback !== undefined) { this._viewerFallback.internalValue = config.viewerFallback; }
     }
 
     /** @internal */
@@ -238,6 +243,22 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
         return this._tags.internalValue;
     }
 
+    // viewer_fallback - computed: true, optional: true, required: false
+    private _viewerFallback = new CcConnectionGroup.ViewerFallbackPropertyOutputReference(this, "viewer_fallback");
+    public get viewerFallback() {
+        return this._viewerFallback;
+    }
+    public putViewerFallback(value: CcConnectionGroup.ViewerFallbackProperty) {
+        this._viewerFallback.internalValue = value;
+    }
+    public resetViewerFallback() {
+        this._viewerFallback.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get viewerFallbackInput() {
+        return this._viewerFallback.internalValue;
+    }
+
     // =========
     // SYNTHESIS
     // =========
@@ -249,6 +270,7 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
             ipv_6_enabled: cdktn.booleanToTerraform(this._ipv6Enabled),
             name: cdktn.stringToTerraform(this._name),
             tags: cdktn.listMapper(ccConnectionGroupTagPropertyToTerraform, false)(this._tags.internalValue),
+            viewer_fallback: ccConnectionGroupViewerFallbackPropertyToTerraform(this._viewerFallback.internalValue),
         };
     }
 
@@ -283,6 +305,12 @@ export class CcConnectionGroup extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "list",
                 storageClassType: "CcConnectionGroup.TagPropertyList",
+            },
+            viewer_fallback: {
+                value: ccConnectionGroupViewerFallbackPropertyToHclTerraform(this._viewerFallback.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcConnectionGroup.ViewerFallbackProperty",
             },
         };
 
@@ -328,20 +356,50 @@ export function ccConnectionGroupTagPropertyToHclTerraform(struct?: CcConnection
 }
 
 
+export function ccConnectionGroupViewerFallbackPropertyToTerraform(struct?: CcConnectionGroup.ViewerFallbackProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        distribution_id: cdktn.stringToTerraform(struct!.distributionId),
+    }
+}
+
+
+export function ccConnectionGroupViewerFallbackPropertyToHclTerraform(struct?: CcConnectionGroup.ViewerFallbackProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        distribution_id: {
+            value: cdktn.stringToHclTerraform(struct!.distributionId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export namespace CcConnectionGroup {
 export interface TagProperty {
     /**
     * A string that contains ``Tag`` key.
     *  The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#key CcConnectionGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#key CcConnectionGroup#key}
     */
     readonly key?: string;
     /**
     * A string that contains an optional ``Tag`` value.
     *  The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/cloudfront_connection_group#value CcConnectionGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#value CcConnectionGroup#value}
     */
     readonly value?: string;
 }
@@ -445,6 +503,70 @@ export class TagPropertyList extends cdktn.ComplexList {
     */
     public get(index: number): TagPropertyOutputReference {
         return new TagPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface ViewerFallbackProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_connection_group#distribution_id CcConnectionGroup#distribution_id}
+    */
+    readonly distributionId?: string;
+}
+export class ViewerFallbackPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ViewerFallbackProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._distributionId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.distributionId = this._distributionId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ViewerFallbackProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._distributionId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._distributionId = value.distributionId;
+        }
+    }
+
+    // distribution_id - computed: true, optional: true, required: false
+    private _distributionId?: string; 
+    public get distributionId() {
+        return this.getStringAttribute('distribution_id');
+    }
+    public set distributionId(value: string) {
+        this._distributionId = value;
+    }
+    public resetDistributionId() {
+        this._distributionId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get distributionIdInput() {
+        return this._distributionId;
     }
 }
 }

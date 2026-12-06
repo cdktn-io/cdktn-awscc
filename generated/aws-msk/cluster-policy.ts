@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcClusterPolicyProps extends cdktn.TerraformMetaArguments {
     /**
     * The arn of the cluster for the resource policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy#cluster_arn CcClusterPolicy#cluster_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy#cluster_arn CcClusterPolicy#cluster_arn}
     */
     readonly clusterArn: string;
     /**
     * A policy document containing permissions to add to the specified cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy#policy CcClusterPolicy#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy#policy CcClusterPolicy#policy}
     */
     readonly policy: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy awscc_msk_cluster_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy awscc_msk_cluster_policy}
 */
 export class CcClusterPolicy extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcClusterPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcClusterPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcClusterPolicy to import
-    * @param importFromId The id of the existing CcClusterPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcClusterPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcClusterPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcClusterPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/msk_cluster_policy awscc_msk_cluster_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/msk_cluster_policy awscc_msk_cluster_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcClusterPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_msk_cluster_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

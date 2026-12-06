@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MPL-2.0
 export * from './association';
 export * from './cloud-connector';
+export * from './default-host-management-configuration';
 export * from './document';
 export * from './maintenance-window';
 export * from './maintenance-window-target';

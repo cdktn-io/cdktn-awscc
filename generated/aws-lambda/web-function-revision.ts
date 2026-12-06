@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcWebFunctionRevisionProps extends cdktn.TerraformMetaArguments
     /**
     * The build configuration for the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#build_config CcWebFunctionRevision#build_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#build_config CcWebFunctionRevision#build_config}
     */
     readonly buildConfig: CcWebFunctionRevision.BuildConfigProperty;
     /**
     * A description of the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#description CcWebFunctionRevision#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#description CcWebFunctionRevision#description}
     */
     readonly description?: string;
     /**
     * The name of the web function this revision belongs to. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#function_name CcWebFunctionRevision#function_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#function_name CcWebFunctionRevision#function_name}
     */
     readonly functionName: string;
     /**
     * The ARN of the KMS key used to encrypt the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#kms_key_arn CcWebFunctionRevision#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#kms_key_arn CcWebFunctionRevision#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The service configuration for the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#service_config CcWebFunctionRevision#service_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#service_config CcWebFunctionRevision#service_config}
     */
     readonly serviceConfig: CcWebFunctionRevision.ServiceConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision awscc_lambda_web_function_revision}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision awscc_lambda_web_function_revision}
 */
 export class CcWebFunctionRevision extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcWebFunctionRevision resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcWebFunctionRevision to import
-    * @param importFromId The id of the existing CcWebFunctionRevision that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcWebFunctionRevision that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcWebFunctionRevision to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -82,7 +82,7 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision awscc_lambda_web_function_revision} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision awscc_lambda_web_function_revision} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -93,7 +93,7 @@ export class CcWebFunctionRevision extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lambda_web_function_revision',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.109.0'
+                providerVersion: '1.111.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -566,19 +566,19 @@ export interface S3ObjectProperty {
     /**
     * The S3 bucket name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#bucket CcWebFunctionRevision#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#bucket CcWebFunctionRevision#bucket}
     */
     readonly bucket: string;
     /**
     * The S3 object key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#key CcWebFunctionRevision#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#key CcWebFunctionRevision#key}
     */
     readonly key: string;
     /**
     * The S3 object version ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#version_id CcWebFunctionRevision#version_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#version_id CcWebFunctionRevision#version_id}
     */
     readonly versionId?: string;
 }
@@ -682,7 +682,7 @@ export interface CodeConfigProperty {
     /**
     * The Amazon S3 location of the deployment artifact.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#s3_object CcWebFunctionRevision#s3_object}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#s3_object CcWebFunctionRevision#s3_object}
     */
     readonly s3Object: S3ObjectProperty;
 }
@@ -743,9 +743,9 @@ export class CodeConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RuntimeConfigProperty {
     /**
-    * The runtime identifier.
+    * The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#runtime CcWebFunctionRevision#runtime}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#runtime CcWebFunctionRevision#runtime}
     */
     readonly runtime: string;
 }
@@ -808,13 +808,13 @@ export interface BuildConfigProperty {
     /**
     * The code configuration for the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#code_config CcWebFunctionRevision#code_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#code_config CcWebFunctionRevision#code_config}
     */
     readonly codeConfig: CodeConfigProperty;
     /**
     * The runtime configuration for the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#runtime_config CcWebFunctionRevision#runtime_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#runtime_config CcWebFunctionRevision#runtime_config}
     */
     readonly runtimeConfig: RuntimeConfigProperty;
 }
@@ -896,19 +896,19 @@ export interface LoggingConfigProperty {
     /**
     * The application log level.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#application_log_level CcWebFunctionRevision#application_log_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#application_log_level CcWebFunctionRevision#application_log_level}
     */
     readonly applicationLogLevel?: string;
     /**
     * The CloudWatch log group name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#log_group CcWebFunctionRevision#log_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#log_group CcWebFunctionRevision#log_group}
     */
     readonly logGroup?: string;
     /**
     * The system log level.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#system_log_level CcWebFunctionRevision#system_log_level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#system_log_level CcWebFunctionRevision#system_log_level}
     */
     readonly systemLogLevel?: string;
 }
@@ -1018,7 +1018,7 @@ export interface TelemetryConfigProperty {
     /**
     * The logging configuration for the web function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#logging_config CcWebFunctionRevision#logging_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#logging_config CcWebFunctionRevision#logging_config}
     */
     readonly loggingConfig?: LoggingConfigProperty;
 }
@@ -1084,37 +1084,37 @@ export interface ServiceConfigProperty {
     /**
     * The versioned ARN of the network connector used for outbound network access from the revision.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#egress_network_connector_arn CcWebFunctionRevision#egress_network_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#egress_network_connector_arn CcWebFunctionRevision#egress_network_connector_arn}
     */
     readonly egressNetworkConnectorArn?: string;
     /**
     * Environment variables for the function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#environment_variables CcWebFunctionRevision#environment_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#environment_variables CcWebFunctionRevision#environment_variables}
     */
     readonly environmentVariables?: { [key: string]: string };
     /**
     * The ARN of the execution role.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#execution_role_arn CcWebFunctionRevision#execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#execution_role_arn CcWebFunctionRevision#execution_role_arn}
     */
     readonly executionRoleArn: string;
     /**
     * The maximum concurrency per environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#max_concurrency_per_environment CcWebFunctionRevision#max_concurrency_per_environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#max_concurrency_per_environment CcWebFunctionRevision#max_concurrency_per_environment}
     */
     readonly maxConcurrencyPerEnvironment?: number;
     /**
     * The telemetry configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#telemetry_config CcWebFunctionRevision#telemetry_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#telemetry_config CcWebFunctionRevision#telemetry_config}
     */
     readonly telemetryConfig?: TelemetryConfigProperty;
     /**
     * The function timeout in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.109.0/docs/resources/lambda_web_function_revision#timeout_seconds CcWebFunctionRevision#timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_web_function_revision#timeout_seconds CcWebFunctionRevision#timeout_seconds}
     */
     readonly timeoutSeconds?: number;
 }
