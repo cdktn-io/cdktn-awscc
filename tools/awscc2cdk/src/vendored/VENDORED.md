@@ -59,6 +59,11 @@ requires a copy without a modification note to stay byte-identical). The spec2cd
 name `a9e6639d`; their bytes, apart from the cdktn-io headers and the documented `util/jsii.ts`
 import, are identical to aws-cdk v2.275.0 (`de532360` in `~/cdktn/aws-cdk-seam`).
 
+**cdktn v0.25.2 check** (2026-12-07, dependency bump to cdktn 0.25.2): no re-copy. None of the
+`src/vendored/cdktn/**` origin files changed between `v0.25.1` and `v0.25.2` (`ce916bfce02a612b222a79253b7e26ce05f31b20`);
+the provider-generator delta is only `package.json` (glob 14) and `tsconfig.json` (`tsBuildInfoFile`).
+The rows keep `v0.25.1`, whose bytes are the same at `v0.25.2`.
+
 Not vendored from the plan's spec2cdk list: `packages/aws-cdk-lib/scripts/scope-map.json` is
 present (as `src/vendored/scope-map.json`, unmodified) but its loader in this iteration is the
 new `src/scope-map.ts`, not spec2cdk's `module-topology.ts` `readModuleMap` (that reads/writes the
