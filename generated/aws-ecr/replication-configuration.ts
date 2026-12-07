@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,13 +9,13 @@ export interface CcReplicationConfigurationProps extends cdktn.TerraformMetaArgu
     /**
     * The replication configuration for a registry.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#replication_configuration CcReplicationConfiguration#replication_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#replication_configuration CcReplicationConfiguration#replication_configuration}
     */
     readonly replicationConfiguration: CcReplicationConfiguration.ReplicationConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration awscc_ecr_replication_configuration}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration awscc_ecr_replication_configuration}
 */
 export class CcReplicationConfiguration extends cdktn.TerraformResource {
 
@@ -31,7 +31,7 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReplicationConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReplicationConfiguration to import
-    * @param importFromId The id of the existing CcReplicationConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReplicationConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReplicationConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -43,7 +43,7 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration awscc_ecr_replication_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration awscc_ecr_replication_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -54,7 +54,7 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecr_replication_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -118,6 +118,36 @@ export class CcReplicationConfiguration extends cdktn.TerraformResource {
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccReplicationConfigurationDeleteReplicationPropertyToTerraform(struct?: CcReplicationConfiguration.DeleteReplicationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        enabled: cdktn.booleanToTerraform(struct!.enabled),
+    }
+}
+
+
+export function ccReplicationConfigurationDeleteReplicationPropertyToHclTerraform(struct?: CcReplicationConfiguration.DeleteReplicationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        enabled: {
+            value: cdktn.booleanToHclTerraform(struct!.enabled),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "boolean",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
 
 export function ccReplicationConfigurationReplicationDestinationPropertyToTerraform(struct?: CcReplicationConfiguration.ReplicationDestinationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -199,6 +229,7 @@ export function ccReplicationConfigurationReplicationRulePropertyToTerraform(str
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        delete_replication: ccReplicationConfigurationDeleteReplicationPropertyToTerraform(struct!.deleteReplication),
         destinations: cdktn.listMapper(ccReplicationConfigurationReplicationDestinationPropertyToTerraform, false)(struct!.destinations),
         repository_filters: cdktn.listMapper(ccReplicationConfigurationRepositoryFilterPropertyToTerraform, false)(struct!.repositoryFilters),
     }
@@ -211,6 +242,12 @@ export function ccReplicationConfigurationReplicationRulePropertyToHclTerraform(
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        delete_replication: {
+            value: ccReplicationConfigurationDeleteReplicationPropertyToHclTerraform(struct!.deleteReplication),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "DeleteReplicationProperty",
+        },
         destinations: {
             value: cdktn.listMapperHcl(ccReplicationConfigurationReplicationDestinationPropertyToHclTerraform, false)(struct!.destinations),
             isBlock: true,
@@ -261,17 +298,83 @@ export function ccReplicationConfigurationReplicationConfigurationPropertyToHclT
 
 
 export namespace CcReplicationConfiguration {
+export interface DeleteReplicationProperty {
+    /**
+    * Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#enabled CcReplicationConfiguration#enabled}
+    */
+    readonly enabled?: boolean | cdktn.IResolvable;
+}
+export class DeleteReplicationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): DeleteReplicationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._enabled !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.enabled = this._enabled;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: DeleteReplicationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._enabled = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._enabled = value.enabled;
+        }
+    }
+
+    // enabled - computed: true, optional: true, required: false
+    private _enabled?: boolean | cdktn.IResolvable; 
+    public get enabled() {
+        return this.getBooleanAttribute('enabled');
+    }
+    public set enabled(value: boolean | cdktn.IResolvable) {
+        this._enabled = value;
+    }
+    public resetEnabled() {
+        this._enabled = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get enabledInput() {
+        return this._enabled;
+    }
+}
 export interface ReplicationDestinationProperty {
     /**
     * The Region to replicate to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#region CcReplicationConfiguration#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#region CcReplicationConfiguration#region}
     */
     readonly region: string;
     /**
     * The AWS account ID of the Amazon ECR private registry to replicate to. When configuring cross-Region replication within your own registry, specify your own account ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#registry_id CcReplicationConfiguration#registry_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#registry_id CcReplicationConfiguration#registry_id}
     */
     readonly registryId: string;
 }
@@ -375,13 +478,13 @@ export interface RepositoryFilterProperty {
     /**
     * The repository filter details. When the ``PREFIX_MATCH`` filter type is specified, this value is required and should be the repository name prefix to configure replication for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#filter CcReplicationConfiguration#filter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#filter CcReplicationConfiguration#filter}
     */
     readonly filter?: string;
     /**
     * The repository filter type. The only supported value is ``PREFIX_MATCH``, which is a repository name prefix specified with the ``filter`` parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#filter_type CcReplicationConfiguration#filter_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#filter_type CcReplicationConfiguration#filter_type}
     */
     readonly filterType?: string;
 }
@@ -489,15 +592,19 @@ export class RepositoryFilterPropertyList extends cdktn.ComplexList {
 }
 export interface ReplicationRuleProperty {
     /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#delete_replication CcReplicationConfiguration#delete_replication}
+    */
+    readonly deleteReplication?: DeleteReplicationProperty;
+    /**
     * An array of objects representing the destination for a replication rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#destinations CcReplicationConfiguration#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#destinations CcReplicationConfiguration#destinations}
     */
     readonly destinations: ReplicationDestinationProperty[] | cdktn.IResolvable;
     /**
     * An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#repository_filters CcReplicationConfiguration#repository_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#repository_filters CcReplicationConfiguration#repository_filters}
     */
     readonly repositoryFilters?: RepositoryFilterProperty[] | cdktn.IResolvable;
 }
@@ -521,6 +628,10 @@ export class ReplicationRulePropertyOutputReference extends cdktn.ComplexObject 
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._deleteReplication?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.deleteReplication = this._deleteReplication?.internalValue;
+        }
         if (this._destinations?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.destinations = this._destinations?.internalValue;
@@ -536,6 +647,7 @@ export class ReplicationRulePropertyOutputReference extends cdktn.ComplexObject 
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._deleteReplication.internalValue = undefined;
             this._destinations.internalValue = undefined;
             this._repositoryFilters.internalValue = undefined;
         }
@@ -546,9 +658,26 @@ export class ReplicationRulePropertyOutputReference extends cdktn.ComplexObject 
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._deleteReplication.internalValue = value.deleteReplication;
             this._destinations.internalValue = value.destinations;
             this._repositoryFilters.internalValue = value.repositoryFilters;
         }
+    }
+
+    // delete_replication - computed: true, optional: true, required: false
+    private _deleteReplication = new DeleteReplicationPropertyOutputReference(this, "delete_replication");
+    public get deleteReplication() {
+        return this._deleteReplication;
+    }
+    public putDeleteReplication(value: DeleteReplicationProperty) {
+        this._deleteReplication.internalValue = value;
+    }
+    public resetDeleteReplication() {
+        this._deleteReplication.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get deleteReplicationInput() {
+        return this._deleteReplication.internalValue;
     }
 
     // destinations - computed: false, optional: false, required: true
@@ -604,7 +733,7 @@ export interface ReplicationConfigurationProperty {
     /**
     * An array of objects representing the replication destinations and repository filters for a replication configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ecr_replication_configuration#rules CcReplicationConfiguration#rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ecr_replication_configuration#rules CcReplicationConfiguration#rules}
     */
     readonly rules: ReplicationRuleProperty[] | cdktn.IResolvable;
 }

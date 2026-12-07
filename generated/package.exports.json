@@ -31,6 +31,10 @@
     "types": "./generated/aws-amplify/index.d.ts",
     "default": "./generated/aws-amplify/index.js"
   },
+  "./aws-amplifygen3": {
+    "types": "./generated/aws-amplifygen3/index.d.ts",
+    "default": "./generated/aws-amplifygen3/index.js"
+  },
   "./aws-apigateway": {
     "types": "./generated/aws-apigateway/index.d.ts",
     "default": "./generated/aws-apigateway/index.js"
@@ -39,9 +43,17 @@
     "types": "./generated/aws-apigatewayv2/index.d.ts",
     "default": "./generated/aws-apigatewayv2/index.js"
   },
+  "./aws-apiportal": {
+    "types": "./generated/aws-apiportal/index.d.ts",
+    "default": "./generated/aws-apiportal/index.js"
+  },
   "./aws-appconfig": {
     "types": "./generated/aws-appconfig/index.d.ts",
     "default": "./generated/aws-appconfig/index.js"
+  },
+  "./aws-appfabric": {
+    "types": "./generated/aws-appfabric/index.d.ts",
+    "default": "./generated/aws-appfabric/index.js"
   },
   "./aws-appflow": {
     "types": "./generated/aws-appflow/index.d.ts",
@@ -87,6 +99,10 @@
     "types": "./generated/aws-arczonalshift/index.d.ts",
     "default": "./generated/aws-arczonalshift/index.js"
   },
+  "./aws-assurance": {
+    "types": "./generated/aws-assurance/index.d.ts",
+    "default": "./generated/aws-assurance/index.js"
+  },
   "./aws-athena": {
     "types": "./generated/aws-athena/index.d.ts",
     "default": "./generated/aws-athena/index.js"
@@ -98,6 +114,10 @@
   "./aws-autoscaling": {
     "types": "./generated/aws-autoscaling/index.d.ts",
     "default": "./generated/aws-autoscaling/index.js"
+  },
+  "./aws-autoscalingplans": {
+    "types": "./generated/aws-autoscalingplans/index.d.ts",
+    "default": "./generated/aws-autoscalingplans/index.js"
   },
   "./aws-awsexternalanthropic": {
     "types": "./generated/aws-awsexternalanthropic/index.d.ts",
@@ -118,6 +138,10 @@
   "./aws-batch": {
     "types": "./generated/aws-batch/index.d.ts",
     "default": "./generated/aws-batch/index.js"
+  },
+  "./aws-bcm": {
+    "types": "./generated/aws-bcm/index.d.ts",
+    "default": "./generated/aws-bcm/index.js"
   },
   "./aws-bcmdataexports": {
     "types": "./generated/aws-bcmdataexports/index.d.ts",
@@ -186,6 +210,14 @@
   "./aws-cleanroomsml": {
     "types": "./generated/aws-cleanroomsml/index.d.ts",
     "default": "./generated/aws-cleanroomsml/index.js"
+  },
+  "./aws-cloud9": {
+    "types": "./generated/aws-cloud9/index.d.ts",
+    "default": "./generated/aws-cloud9/index.js"
+  },
+  "./aws-cloudextensions": {
+    "types": "./generated/aws-cloudextensions/index.d.ts",
+    "default": "./generated/aws-cloudextensions/index.js"
   },
   "./aws-cloudformation": {
     "types": "./generated/aws-cloudformation/index.d.ts",
@@ -279,6 +311,10 @@
     "types": "./generated/aws-controltower/index.d.ts",
     "default": "./generated/aws-controltower/index.js"
   },
+  "./aws-credentialbroker": {
+    "types": "./generated/aws-credentialbroker/index.d.ts",
+    "default": "./generated/aws-credentialbroker/index.js"
+  },
   "./aws-cur": {
     "types": "./generated/aws-cur/index.d.ts",
     "default": "./generated/aws-cur/index.js"
@@ -334,6 +370,10 @@
   "./aws-directoryservice": {
     "types": "./generated/aws-directoryservice/index.d.ts",
     "default": "./generated/aws-directoryservice/index.js"
+  },
+  "./aws-dlm": {
+    "types": "./generated/aws-dlm/index.d.ts",
+    "default": "./generated/aws-dlm/index.js"
   },
   "./aws-dms": {
     "types": "./generated/aws-dms/index.d.ts",
@@ -391,6 +431,10 @@
     "types": "./generated/aws-elasticloadbalancing/index.d.ts",
     "default": "./generated/aws-elasticloadbalancing/index.js"
   },
+  "./aws-elasticloadbalancingproxy": {
+    "types": "./generated/aws-elasticloadbalancingproxy/index.d.ts",
+    "default": "./generated/aws-elasticloadbalancingproxy/index.js"
+  },
   "./aws-elasticloadbalancingv2": {
     "types": "./generated/aws-elasticloadbalancingv2/index.d.ts",
     "default": "./generated/aws-elasticloadbalancingv2/index.js"
@@ -418,6 +462,10 @@
   "./aws-eventschemas": {
     "types": "./generated/aws-eventschemas/index.d.ts",
     "default": "./generated/aws-eventschemas/index.js"
+  },
+  "./aws-eventsv2": {
+    "types": "./generated/aws-eventsv2/index.d.ts",
+    "default": "./generated/aws-eventsv2/index.js"
   },
   "./aws-evidently": {
     "types": "./generated/aws-evidently/index.d.ts",
@@ -478,6 +526,10 @@
   "./aws-guardduty": {
     "types": "./generated/aws-guardduty/index.d.ts",
     "default": "./generated/aws-guardduty/index.js"
+  },
+  "./aws-healthagent": {
+    "types": "./generated/aws-healthagent/index.d.ts",
+    "default": "./generated/aws-healthagent/index.js"
   },
   "./aws-healthimaging": {
     "types": "./generated/aws-healthimaging/index.d.ts",
@@ -587,6 +639,10 @@
     "types": "./generated/aws-kinesisanalytics/index.d.ts",
     "default": "./generated/aws-kinesisanalytics/index.js"
   },
+  "./aws-kinesisanalyticsv2": {
+    "types": "./generated/aws-kinesisanalyticsv2/index.d.ts",
+    "default": "./generated/aws-kinesisanalyticsv2/index.js"
+  },
   "./aws-kinesisfirehose": {
     "types": "./generated/aws-kinesisfirehose/index.d.ts",
     "default": "./generated/aws-kinesisfirehose/index.js"
@@ -618,6 +674,14 @@
   "./aws-licensemanager": {
     "types": "./generated/aws-licensemanager/index.d.ts",
     "default": "./generated/aws-licensemanager/index.js"
+  },
+  "./aws-licensemanagerlinuxsubscriptions": {
+    "types": "./generated/aws-licensemanagerlinuxsubscriptions/index.d.ts",
+    "default": "./generated/aws-licensemanagerlinuxsubscriptions/index.js"
+  },
+  "./aws-licensemanagerusersubscriptions": {
+    "types": "./generated/aws-licensemanagerusersubscriptions/index.d.ts",
+    "default": "./generated/aws-licensemanagerusersubscriptions/index.js"
   },
   "./aws-lightsail": {
     "types": "./generated/aws-lightsail/index.d.ts",
@@ -723,6 +787,14 @@
     "types": "./generated/aws-networkmanager/index.d.ts",
     "default": "./generated/aws-networkmanager/index.js"
   },
+  "./aws-networkmonitor": {
+    "types": "./generated/aws-networkmonitor/index.d.ts",
+    "default": "./generated/aws-networkmonitor/index.js"
+  },
+  "./aws-networksecuritymanager": {
+    "types": "./generated/aws-networksecuritymanager/index.d.ts",
+    "default": "./generated/aws-networksecuritymanager/index.js"
+  },
   "./aws-nimblestudio": {
     "types": "./generated/aws-nimblestudio/index.d.ts",
     "default": "./generated/aws-nimblestudio/index.js"
@@ -754,6 +826,10 @@
   "./aws-opensearch": {
     "types": "./generated/aws-opensearch/index.d.ts",
     "default": "./generated/aws-opensearch/index.js"
+  },
+  "./aws-opensearchmemory": {
+    "types": "./generated/aws-opensearchmemory/index.d.ts",
+    "default": "./generated/aws-opensearchmemory/index.js"
   },
   "./aws-opensearchserverless": {
     "types": "./generated/aws-opensearchserverless/index.d.ts",
@@ -803,6 +879,10 @@
     "types": "./generated/aws-personalize/index.d.ts",
     "default": "./generated/aws-personalize/index.js"
   },
+  "./aws-pi": {
+    "types": "./generated/aws-pi/index.d.ts",
+    "default": "./generated/aws-pi/index.js"
+  },
   "./aws-pinpoint": {
     "types": "./generated/aws-pinpoint/index.d.ts",
     "default": "./generated/aws-pinpoint/index.js"
@@ -810,6 +890,14 @@
   "./aws-pipes": {
     "types": "./generated/aws-pipes/index.d.ts",
     "default": "./generated/aws-pipes/index.js"
+  },
+  "./aws-polly": {
+    "types": "./generated/aws-polly/index.d.ts",
+    "default": "./generated/aws-polly/index.js"
+  },
+  "./aws-pricingplanmanager": {
+    "types": "./generated/aws-pricingplanmanager/index.d.ts",
+    "default": "./generated/aws-pricingplanmanager/index.js"
   },
   "./aws-proton": {
     "types": "./generated/aws-proton/index.d.ts",

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,73 +9,79 @@ export interface CcApplicationProps extends cdktn.TerraformMetaArguments {
     /**
     * The application configuration. Cannot be used when IsService is true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#application_config CcApplication#application_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#application_config CcApplication#application_config}
     */
     readonly applicationConfig?: CcApplication.ApplicationConfigProperty;
     /**
     * Application source config
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#application_source_config CcApplication#application_source_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#application_source_config CcApplication#application_source_config}
     */
     readonly applicationSourceConfig: CcApplication.ApplicationSourceConfigProperty;
     /**
     * The type of application
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#application_type CcApplication#application_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#application_type CcApplication#application_type}
     */
     readonly applicationType?: string;
     /**
+    * The authentication configuration. Required when ApplicationType is A2A_SERVER.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#auth_config CcApplication#auth_config}
+    */
+    readonly authConfig?: CcApplication.AuthConfigProperty;
+    /**
     * The application description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#description CcApplication#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#description CcApplication#description}
     */
     readonly description?: string;
     /**
     * The iframe configuration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#iframe_config CcApplication#iframe_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#iframe_config CcApplication#iframe_config}
     */
     readonly iframeConfig?: CcApplication.IframeConfigProperty;
     /**
     * The initialization timeout in milliseconds. Required when IsService is true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#initialization_timeout CcApplication#initialization_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#initialization_timeout CcApplication#initialization_timeout}
     */
     readonly initializationTimeout?: number;
     /**
     * Indicates if the application is a service
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#is_service CcApplication#is_service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#is_service CcApplication#is_service}
     */
     readonly isService?: boolean | cdktn.IResolvable;
     /**
     * The name of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#name CcApplication#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#name CcApplication#name}
     */
     readonly name: string;
     /**
     * The namespace of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#namespace CcApplication#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#namespace CcApplication#namespace}
     */
     readonly namespace: string;
     /**
     * The configuration of events or requests that the application has access to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#permissions CcApplication#permissions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#permissions CcApplication#permissions}
     */
     readonly permissions?: string[];
     /**
     * The tags (keys and values) associated with the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#tags CcApplication#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#tags CcApplication#tags}
     */
     readonly tags?: CcApplication.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application awscc_appintegrations_application}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application awscc_appintegrations_application}
 */
 export class CcApplication extends cdktn.TerraformResource {
 
@@ -91,7 +97,7 @@ export class CcApplication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplication to import
-    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplication that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -103,7 +109,7 @@ export class CcApplication extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application awscc_appintegrations_application} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application awscc_appintegrations_application} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -114,7 +120,7 @@ export class CcApplication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appintegrations_application',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -127,6 +133,7 @@ export class CcApplication extends cdktn.TerraformResource {
         this._applicationConfig.internalValue = config.applicationConfig;
         this._applicationSourceConfig.internalValue = config.applicationSourceConfig;
         this._applicationType = config.applicationType;
+        this._authConfig.internalValue = config.authConfig;
         this._description = config.description;
         this._iframeConfig.internalValue = config.iframeConfig;
         this._initializationTimeout = config.initializationTimeout;
@@ -194,6 +201,22 @@ export class CcApplication extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get applicationTypeInput() {
         return this._applicationType;
+    }
+
+    // auth_config - computed: true, optional: true, required: false
+    private _authConfig = new CcApplication.AuthConfigPropertyOutputReference(this, "auth_config");
+    public get authConfig() {
+        return this._authConfig;
+    }
+    public putAuthConfig(value: CcApplication.AuthConfigProperty) {
+        this._authConfig.internalValue = value;
+    }
+    public resetAuthConfig() {
+        this._authConfig.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get authConfigInput() {
+        return this._authConfig.internalValue;
     }
 
     // description - computed: true, optional: true, required: false
@@ -265,6 +288,16 @@ export class CcApplication extends cdktn.TerraformResource {
         return this._isService;
     }
 
+    // last_modified_region - computed: true, optional: false, required: false
+    public get lastModifiedRegion() {
+        return this.getStringAttribute('last_modified_region');
+    }
+
+    // last_modified_time - computed: true, optional: false, required: false
+    public get lastModifiedTime() {
+        return this.getStringAttribute('last_modified_time');
+    }
+
     // name - computed: false, optional: false, required: true
     private _name?: string; 
     public get name() {
@@ -332,6 +365,7 @@ export class CcApplication extends cdktn.TerraformResource {
             application_config: ccApplicationApplicationConfigPropertyToTerraform(this._applicationConfig.internalValue),
             application_source_config: ccApplicationApplicationSourceConfigPropertyToTerraform(this._applicationSourceConfig.internalValue),
             application_type: cdktn.stringToTerraform(this._applicationType),
+            auth_config: ccApplicationAuthConfigPropertyToTerraform(this._authConfig.internalValue),
             description: cdktn.stringToTerraform(this._description),
             iframe_config: ccApplicationIframeConfigPropertyToTerraform(this._iframeConfig.internalValue),
             initialization_timeout: cdktn.numberToTerraform(this._initializationTimeout),
@@ -362,6 +396,12 @@ export class CcApplication extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "string",
+            },
+            auth_config: {
+                value: ccApplicationAuthConfigPropertyToHclTerraform(this._authConfig.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcApplication.AuthConfigProperty",
             },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
@@ -545,6 +585,50 @@ export function ccApplicationApplicationSourceConfigPropertyToHclTerraform(struc
 }
 
 
+export function ccApplicationAuthConfigPropertyToTerraform(struct?: CcApplication.AuthConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        audience_override: cdktn.stringToTerraform(struct!.audienceOverride),
+        auth_type: cdktn.stringToTerraform(struct!.authType),
+        credential_provider_identifier: cdktn.stringToTerraform(struct!.credentialProviderIdentifier),
+    }
+}
+
+
+export function ccApplicationAuthConfigPropertyToHclTerraform(struct?: CcApplication.AuthConfigProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        audience_override: {
+            value: cdktn.stringToHclTerraform(struct!.audienceOverride),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        auth_type: {
+            value: cdktn.stringToHclTerraform(struct!.authType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        credential_provider_identifier: {
+            value: cdktn.stringToHclTerraform(struct!.credentialProviderIdentifier),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccApplicationIframeConfigPropertyToTerraform(struct?: CcApplication.IframeConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -622,7 +706,7 @@ export function ccApplicationTagPropertyToHclTerraform(struct?: CcApplication.Ta
 export namespace CcApplication {
 export interface ContactHandlingProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#scope CcApplication#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#scope CcApplication#scope}
     */
     readonly scope?: string;
 }
@@ -686,7 +770,7 @@ export class ContactHandlingPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface ApplicationConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#contact_handling CcApplication#contact_handling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#contact_handling CcApplication#contact_handling}
     */
     readonly contactHandling?: ContactHandlingProperty;
 }
@@ -750,11 +834,11 @@ export class ApplicationConfigPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface ExternalUrlConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#access_url CcApplication#access_url}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#access_url CcApplication#access_url}
     */
-    readonly accessUrl: string;
+    readonly accessUrl?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#approved_origins CcApplication#approved_origins}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#approved_origins CcApplication#approved_origins}
     */
     readonly approvedOrigins?: string[];
 }
@@ -806,13 +890,16 @@ export class ExternalUrlConfigPropertyOutputReference extends cdktn.ComplexObjec
         }
     }
 
-    // access_url - computed: false, optional: false, required: true
+    // access_url - computed: true, optional: true, required: false
     private _accessUrl?: string; 
     public get accessUrl() {
         return this.getStringAttribute('access_url');
     }
     public set accessUrl(value: string) {
         this._accessUrl = value;
+    }
+    public resetAccessUrl() {
+        this._accessUrl = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get accessUrlInput() {
@@ -837,9 +924,9 @@ export class ExternalUrlConfigPropertyOutputReference extends cdktn.ComplexObjec
 }
 export interface ApplicationSourceConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#external_url_config CcApplication#external_url_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#external_url_config CcApplication#external_url_config}
     */
-    readonly externalUrlConfig: ExternalUrlConfigProperty;
+    readonly externalUrlConfig?: ExternalUrlConfigProperty;
 }
 export class ApplicationSourceConfigPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -883,7 +970,7 @@ export class ApplicationSourceConfigPropertyOutputReference extends cdktn.Comple
         }
     }
 
-    // external_url_config - computed: false, optional: false, required: true
+    // external_url_config - computed: true, optional: true, required: false
     private _externalUrlConfig = new ExternalUrlConfigPropertyOutputReference(this, "external_url_config");
     public get externalUrlConfig() {
         return this._externalUrlConfig;
@@ -891,18 +978,137 @@ export class ApplicationSourceConfigPropertyOutputReference extends cdktn.Comple
     public putExternalUrlConfig(value: ExternalUrlConfigProperty) {
         this._externalUrlConfig.internalValue = value;
     }
+    public resetExternalUrlConfig() {
+        this._externalUrlConfig.internalValue = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get externalUrlConfigInput() {
         return this._externalUrlConfig.internalValue;
     }
 }
+export interface AuthConfigProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#audience_override CcApplication#audience_override}
+    */
+    readonly audienceOverride?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#auth_type CcApplication#auth_type}
+    */
+    readonly authType?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#credential_provider_identifier CcApplication#credential_provider_identifier}
+    */
+    readonly credentialProviderIdentifier?: string;
+}
+export class AuthConfigPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AuthConfigProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._audienceOverride !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.audienceOverride = this._audienceOverride;
+        }
+        if (this._authType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.authType = this._authType;
+        }
+        if (this._credentialProviderIdentifier !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.credentialProviderIdentifier = this._credentialProviderIdentifier;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AuthConfigProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._audienceOverride = undefined;
+            this._authType = undefined;
+            this._credentialProviderIdentifier = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._audienceOverride = value.audienceOverride;
+            this._authType = value.authType;
+            this._credentialProviderIdentifier = value.credentialProviderIdentifier;
+        }
+    }
+
+    // audience_override - computed: true, optional: true, required: false
+    private _audienceOverride?: string; 
+    public get audienceOverride() {
+        return this.getStringAttribute('audience_override');
+    }
+    public set audienceOverride(value: string) {
+        this._audienceOverride = value;
+    }
+    public resetAudienceOverride() {
+        this._audienceOverride = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get audienceOverrideInput() {
+        return this._audienceOverride;
+    }
+
+    // auth_type - computed: true, optional: true, required: false
+    private _authType?: string; 
+    public get authType() {
+        return this.getStringAttribute('auth_type');
+    }
+    public set authType(value: string) {
+        this._authType = value;
+    }
+    public resetAuthType() {
+        this._authType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get authTypeInput() {
+        return this._authType;
+    }
+
+    // credential_provider_identifier - computed: true, optional: true, required: false
+    private _credentialProviderIdentifier?: string; 
+    public get credentialProviderIdentifier() {
+        return this.getStringAttribute('credential_provider_identifier');
+    }
+    public set credentialProviderIdentifier(value: string) {
+        this._credentialProviderIdentifier = value;
+    }
+    public resetCredentialProviderIdentifier() {
+        this._credentialProviderIdentifier = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get credentialProviderIdentifierInput() {
+        return this._credentialProviderIdentifier;
+    }
+}
 export interface IframeConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#allow CcApplication#allow}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#allow CcApplication#allow}
     */
     readonly allow?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#sandbox CcApplication#sandbox}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#sandbox CcApplication#sandbox}
     */
     readonly sandbox?: string[];
 }
@@ -990,13 +1196,13 @@ export interface TagProperty {
     /**
     * A key to identify the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#key CcApplication#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#key CcApplication#key}
     */
     readonly key?: string;
     /**
     * Corresponding tag value for the key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/appintegrations_application#value CcApplication#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/appintegrations_application#value CcApplication#value}
     */
     readonly value?: string;
 }

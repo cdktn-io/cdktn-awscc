@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,43 +9,43 @@ export interface CcCloudConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the AWS Config connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#config_connector_arn CcCloudConnector#config_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#config_connector_arn CcCloudConnector#config_connector_arn}
     */
     readonly configConnectorArn: string;
     /**
     * The configuration for the cloud connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#configuration CcCloudConnector#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#configuration CcCloudConnector#configuration}
     */
     readonly configuration: CcCloudConnector.CloudConnectorConfigurationProperty;
     /**
     * The description of the cloud connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#description CcCloudConnector#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#description CcCloudConnector#description}
     */
     readonly description?: string;
     /**
     * The display name of the cloud connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#display_name CcCloudConnector#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#display_name CcCloudConnector#display_name}
     */
     readonly displayName: string;
     /**
     * The IAM role ARN used by the cloud connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#role_arn CcCloudConnector#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#role_arn CcCloudConnector#role_arn}
     */
     readonly roleArn: string;
     /**
     * Tags to apply to the cloud connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#tags CcCloudConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#tags CcCloudConnector#tags}
     */
     readonly tags?: CcCloudConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector awscc_ssm_cloud_connector}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector awscc_ssm_cloud_connector}
 */
 export class CcCloudConnector extends cdktn.TerraformResource {
 
@@ -61,7 +61,7 @@ export class CcCloudConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCloudConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCloudConnector to import
-    * @param importFromId The id of the existing CcCloudConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCloudConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCloudConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -73,7 +73,7 @@ export class CcCloudConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector awscc_ssm_cloud_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector awscc_ssm_cloud_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -84,7 +84,7 @@ export class CcCloudConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ssm_cloud_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -400,6 +400,124 @@ export function ccCloudConnectorAzureConfigurationPropertyToHclTerraform(struct?
 }
 
 
+export function ccCloudConnectorProjectsPropertyToTerraform(struct?: CcCloudConnector.ProjectsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        project_display_name: cdktn.stringToTerraform(struct!.projectDisplayName),
+        project_id: cdktn.stringToTerraform(struct!.projectId),
+    }
+}
+
+
+export function ccCloudConnectorProjectsPropertyToHclTerraform(struct?: CcCloudConnector.ProjectsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        project_display_name: {
+            value: cdktn.stringToHclTerraform(struct!.projectDisplayName),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        project_id: {
+            value: cdktn.stringToHclTerraform(struct!.projectId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccCloudConnectorTargetsPropertyToTerraform(struct?: CcCloudConnector.TargetsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        projects: cdktn.listMapper(ccCloudConnectorProjectsPropertyToTerraform, false)(struct!.projects),
+    }
+}
+
+
+export function ccCloudConnectorTargetsPropertyToHclTerraform(struct?: CcCloudConnector.TargetsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        projects: {
+            value: cdktn.listMapperHcl(ccCloudConnectorProjectsPropertyToHclTerraform, false)(struct!.projects),
+            isBlock: true,
+            type: "list",
+            storageClassType: "ProjectsPropertyList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccCloudConnectorGcpConfigurationPropertyToTerraform(struct?: CcCloudConnector.GcpConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        organization_id: cdktn.stringToTerraform(struct!.organizationId),
+        service_account_email: cdktn.stringToTerraform(struct!.serviceAccountEmail),
+        targets: ccCloudConnectorTargetsPropertyToTerraform(struct!.targets),
+        workload_identity_pool_provider: cdktn.stringToTerraform(struct!.workloadIdentityPoolProvider),
+    }
+}
+
+
+export function ccCloudConnectorGcpConfigurationPropertyToHclTerraform(struct?: CcCloudConnector.GcpConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        organization_id: {
+            value: cdktn.stringToHclTerraform(struct!.organizationId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        service_account_email: {
+            value: cdktn.stringToHclTerraform(struct!.serviceAccountEmail),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        targets: {
+            value: ccCloudConnectorTargetsPropertyToHclTerraform(struct!.targets),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "TargetsProperty",
+        },
+        workload_identity_pool_provider: {
+            value: cdktn.stringToHclTerraform(struct!.workloadIdentityPoolProvider),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccCloudConnectorCloudConnectorConfigurationPropertyToTerraform(struct?: CcCloudConnector.CloudConnectorConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -407,6 +525,7 @@ export function ccCloudConnectorCloudConnectorConfigurationPropertyToTerraform(s
     }
     return {
         azure_configuration: ccCloudConnectorAzureConfigurationPropertyToTerraform(struct!.azureConfiguration),
+        gcp_configuration: ccCloudConnectorGcpConfigurationPropertyToTerraform(struct!.gcpConfiguration),
     }
 }
 
@@ -422,6 +541,12 @@ export function ccCloudConnectorCloudConnectorConfigurationPropertyToHclTerrafor
             isBlock: true,
             type: "struct",
             storageClassType: "AzureConfigurationProperty",
+        },
+        gcp_configuration: {
+            value: ccCloudConnectorGcpConfigurationPropertyToHclTerraform(struct!.gcpConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "GcpConfigurationProperty",
         },
     };
 
@@ -472,13 +597,13 @@ export interface AzureSubscriptionProperty {
     /**
     * The display name of the Azure subscription.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#display_name CcCloudConnector#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#display_name CcCloudConnector#display_name}
     */
     readonly displayName?: string;
     /**
     * The Azure subscription ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#id CcCloudConnector#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#id CcCloudConnector#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -591,7 +716,7 @@ export interface ConfigurationTargetsProperty {
     /**
     * List of Azure subscriptions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#subscriptions CcCloudConnector#subscriptions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#subscriptions CcCloudConnector#subscriptions}
     */
     readonly subscriptions?: AzureSubscriptionProperty[] | cdktn.IResolvable;
 }
@@ -657,33 +782,33 @@ export interface AzureConfigurationProperty {
     /**
     * The display name of the Azure AD application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#application_display_name CcCloudConnector#application_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#application_display_name CcCloudConnector#application_display_name}
     */
     readonly applicationDisplayName?: string;
     /**
     * The Azure AD application ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#application_id CcCloudConnector#application_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#application_id CcCloudConnector#application_id}
     */
-    readonly applicationId: string;
+    readonly applicationId?: string;
     /**
     * The targets for the cloud connector. If omitted, the entire tenant is targeted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#targets CcCloudConnector#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#targets CcCloudConnector#targets}
     */
     readonly targets?: ConfigurationTargetsProperty;
     /**
     * The display name of the Azure AD tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#tenant_display_name CcCloudConnector#tenant_display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#tenant_display_name CcCloudConnector#tenant_display_name}
     */
     readonly tenantDisplayName?: string;
     /**
     * The Azure AD tenant ID. Cannot be changed after creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#tenant_id CcCloudConnector#tenant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#tenant_id CcCloudConnector#tenant_id}
     */
-    readonly tenantId: string;
+    readonly tenantId?: string;
 }
 export class AzureConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -767,13 +892,16 @@ export class AzureConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this._applicationDisplayName;
     }
 
-    // application_id - computed: false, optional: false, required: true
+    // application_id - computed: true, optional: true, required: false
     private _applicationId?: string; 
     public get applicationId() {
         return this.getStringAttribute('application_id');
     }
     public set applicationId(value: string) {
         this._applicationId = value;
+    }
+    public resetApplicationId() {
+        this._applicationId = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get applicationIdInput() {
@@ -812,7 +940,7 @@ export class AzureConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return this._tenantDisplayName;
     }
 
-    // tenant_id - computed: false, optional: false, required: true
+    // tenant_id - computed: true, optional: true, required: false
     private _tenantId?: string; 
     public get tenantId() {
         return this.getStringAttribute('tenant_id');
@@ -820,18 +948,359 @@ export class AzureConfigurationPropertyOutputReference extends cdktn.ComplexObje
     public set tenantId(value: string) {
         this._tenantId = value;
     }
+    public resetTenantId() {
+        this._tenantId = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get tenantIdInput() {
         return this._tenantId;
+    }
+}
+export interface ProjectsProperty {
+    /**
+    * The display name of the GCP project.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#project_display_name CcCloudConnector#project_display_name}
+    */
+    readonly projectDisplayName?: string;
+    /**
+    * The GCP project ID.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#project_id CcCloudConnector#project_id}
+    */
+    readonly projectId?: string;
+}
+export class ProjectsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): ProjectsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._projectDisplayName !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.projectDisplayName = this._projectDisplayName;
+        }
+        if (this._projectId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.projectId = this._projectId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProjectsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._projectDisplayName = undefined;
+            this._projectId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._projectDisplayName = value.projectDisplayName;
+            this._projectId = value.projectId;
+        }
+    }
+
+    // project_display_name - computed: true, optional: true, required: false
+    private _projectDisplayName?: string; 
+    public get projectDisplayName() {
+        return this.getStringAttribute('project_display_name');
+    }
+    public set projectDisplayName(value: string) {
+        this._projectDisplayName = value;
+    }
+    public resetProjectDisplayName() {
+        this._projectDisplayName = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get projectDisplayNameInput() {
+        return this._projectDisplayName;
+    }
+
+    // project_id - computed: true, optional: true, required: false
+    private _projectId?: string; 
+    public get projectId() {
+        return this.getStringAttribute('project_id');
+    }
+    public set projectId(value: string) {
+        this._projectId = value;
+    }
+    public resetProjectId() {
+        this._projectId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get projectIdInput() {
+        return this._projectId;
+    }
+}
+
+export class ProjectsPropertyList extends cdktn.ComplexList {
+    public internalValue? : ProjectsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): ProjectsPropertyOutputReference {
+        return new ProjectsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
+export interface TargetsProperty {
+    /**
+    * List of GCP projects.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#projects CcCloudConnector#projects}
+    */
+    readonly projects?: ProjectsProperty[] | cdktn.IResolvable;
+}
+export class TargetsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): TargetsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._projects?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.projects = this._projects?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: TargetsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._projects.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._projects.internalValue = value.projects;
+        }
+    }
+
+    // projects - computed: true, optional: true, required: false
+    private _projects = new ProjectsPropertyList(this, "projects", false);
+    public get projects() {
+        return this._projects;
+    }
+    public putProjects(value: ProjectsProperty[] | cdktn.IResolvable) {
+        this._projects.internalValue = value;
+    }
+    public resetProjects() {
+        this._projects.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get projectsInput() {
+        return this._projects.internalValue;
+    }
+}
+export interface GcpConfigurationProperty {
+    /**
+    * The GCP organization ID. Required when Targets is omitted, which targets the entire organization. Cannot be changed after creation.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#organization_id CcCloudConnector#organization_id}
+    */
+    readonly organizationId?: string;
+    /**
+    * The GCP service account the connector impersonates. Its project is the connector's management project. Cannot be changed after creation.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#service_account_email CcCloudConnector#service_account_email}
+    */
+    readonly serviceAccountEmail?: string;
+    /**
+    * The targets for the cloud connector. If omitted, the entire organization is targeted.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#targets CcCloudConnector#targets}
+    */
+    readonly targets?: TargetsProperty;
+    /**
+    * The resource name of the workload identity pool provider that trusts the connector's IAM role.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#workload_identity_pool_provider CcCloudConnector#workload_identity_pool_provider}
+    */
+    readonly workloadIdentityPoolProvider?: string;
+}
+export class GcpConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): GcpConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._organizationId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.organizationId = this._organizationId;
+        }
+        if (this._serviceAccountEmail !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.serviceAccountEmail = this._serviceAccountEmail;
+        }
+        if (this._targets?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.targets = this._targets?.internalValue;
+        }
+        if (this._workloadIdentityPoolProvider !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.workloadIdentityPoolProvider = this._workloadIdentityPoolProvider;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: GcpConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._organizationId = undefined;
+            this._serviceAccountEmail = undefined;
+            this._targets.internalValue = undefined;
+            this._workloadIdentityPoolProvider = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._organizationId = value.organizationId;
+            this._serviceAccountEmail = value.serviceAccountEmail;
+            this._targets.internalValue = value.targets;
+            this._workloadIdentityPoolProvider = value.workloadIdentityPoolProvider;
+        }
+    }
+
+    // organization_id - computed: true, optional: true, required: false
+    private _organizationId?: string; 
+    public get organizationId() {
+        return this.getStringAttribute('organization_id');
+    }
+    public set organizationId(value: string) {
+        this._organizationId = value;
+    }
+    public resetOrganizationId() {
+        this._organizationId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get organizationIdInput() {
+        return this._organizationId;
+    }
+
+    // service_account_email - computed: true, optional: true, required: false
+    private _serviceAccountEmail?: string; 
+    public get serviceAccountEmail() {
+        return this.getStringAttribute('service_account_email');
+    }
+    public set serviceAccountEmail(value: string) {
+        this._serviceAccountEmail = value;
+    }
+    public resetServiceAccountEmail() {
+        this._serviceAccountEmail = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get serviceAccountEmailInput() {
+        return this._serviceAccountEmail;
+    }
+
+    // targets - computed: true, optional: true, required: false
+    private _targets = new TargetsPropertyOutputReference(this, "targets");
+    public get targets() {
+        return this._targets;
+    }
+    public putTargets(value: TargetsProperty) {
+        this._targets.internalValue = value;
+    }
+    public resetTargets() {
+        this._targets.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get targetsInput() {
+        return this._targets.internalValue;
+    }
+
+    // workload_identity_pool_provider - computed: true, optional: true, required: false
+    private _workloadIdentityPoolProvider?: string; 
+    public get workloadIdentityPoolProvider() {
+        return this.getStringAttribute('workload_identity_pool_provider');
+    }
+    public set workloadIdentityPoolProvider(value: string) {
+        this._workloadIdentityPoolProvider = value;
+    }
+    public resetWorkloadIdentityPoolProvider() {
+        this._workloadIdentityPoolProvider = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get workloadIdentityPoolProviderInput() {
+        return this._workloadIdentityPoolProvider;
     }
 }
 export interface CloudConnectorConfigurationProperty {
     /**
     * Configuration for connecting to Azure.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#azure_configuration CcCloudConnector#azure_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#azure_configuration CcCloudConnector#azure_configuration}
     */
-    readonly azureConfiguration: AzureConfigurationProperty;
+    readonly azureConfiguration?: AzureConfigurationProperty;
+    /**
+    * Configuration for connecting to Google Cloud.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#gcp_configuration CcCloudConnector#gcp_configuration}
+    */
+    readonly gcpConfiguration?: GcpConfigurationProperty;
 }
 export class CloudConnectorConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -855,6 +1324,10 @@ export class CloudConnectorConfigurationPropertyOutputReference extends cdktn.Co
             hasAnyValues = true;
             internalValueResult.azureConfiguration = this._azureConfiguration?.internalValue;
         }
+        if (this._gcpConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.gcpConfiguration = this._gcpConfiguration?.internalValue;
+        }
         return hasAnyValues ? internalValueResult : undefined;
     }
 
@@ -863,6 +1336,7 @@ export class CloudConnectorConfigurationPropertyOutputReference extends cdktn.Co
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._azureConfiguration.internalValue = undefined;
+            this._gcpConfiguration.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
             this.isEmptyObject = false;
@@ -872,10 +1346,11 @@ export class CloudConnectorConfigurationPropertyOutputReference extends cdktn.Co
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._azureConfiguration.internalValue = value.azureConfiguration;
+            this._gcpConfiguration.internalValue = value.gcpConfiguration;
         }
     }
 
-    // azure_configuration - computed: false, optional: false, required: true
+    // azure_configuration - computed: true, optional: true, required: false
     private _azureConfiguration = new AzureConfigurationPropertyOutputReference(this, "azure_configuration");
     public get azureConfiguration() {
         return this._azureConfiguration;
@@ -883,18 +1358,37 @@ export class CloudConnectorConfigurationPropertyOutputReference extends cdktn.Co
     public putAzureConfiguration(value: AzureConfigurationProperty) {
         this._azureConfiguration.internalValue = value;
     }
+    public resetAzureConfiguration() {
+        this._azureConfiguration.internalValue = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get azureConfigurationInput() {
         return this._azureConfiguration.internalValue;
     }
+
+    // gcp_configuration - computed: true, optional: true, required: false
+    private _gcpConfiguration = new GcpConfigurationPropertyOutputReference(this, "gcp_configuration");
+    public get gcpConfiguration() {
+        return this._gcpConfiguration;
+    }
+    public putGcpConfiguration(value: GcpConfigurationProperty) {
+        this._gcpConfiguration.internalValue = value;
+    }
+    public resetGcpConfiguration() {
+        this._gcpConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get gcpConfigurationInput() {
+        return this._gcpConfiguration.internalValue;
+    }
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#key CcCloudConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#key CcCloudConnector#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/ssm_cloud_connector#value CcCloudConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/ssm_cloud_connector#value CcCloudConnector#value}
     */
     readonly value?: string;
 }

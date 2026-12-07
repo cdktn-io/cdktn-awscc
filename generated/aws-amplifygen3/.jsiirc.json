@@ -1,0 +1,13 @@
+{
+  "targets": {
+    "python": {
+      "module": "cdktn_awscc.aws_amplifygen3"
+    },
+    "dotnet": {
+      "namespace": "Io.Cdktn.AwsCc.Amplifygen3"
+    },
+    "java": {
+      "package": "io.cdktn.awscc.services.amplifygen3"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,103 +9,109 @@ export interface CcRecordSetProps extends cdktn.TerraformMetaArguments {
     /**
     * Alias resource record sets only: Information about the AWS resource, such as a CloudFront distribution or an Amazon S3 bucket, that you want to route traffic to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#alias_target CcRecordSet#alias_target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#alias_target CcRecordSet#alias_target}
     */
     readonly aliasTarget?: CcRecordSet.AliasTargetProperty;
     /**
+    * AZ affinity resource record sets only: the source location (Availability Zone, Availability Zone group, Region, partition, or global) of the DNS queries that this record set's answers apply to.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#az_affinity CcRecordSet#az_affinity}
+    */
+    readonly azAffinity?: CcRecordSet.AzAffinityProperty;
+    /**
     * The object that is specified in resource record set object when you are linking a resource record set to a CIDR location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#cidr_routing_config CcRecordSet#cidr_routing_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#cidr_routing_config CcRecordSet#cidr_routing_config}
     */
     readonly cidrRoutingConfig?: CcRecordSet.CidrRoutingConfigProperty;
     /**
     * Optional: Any comments you want to include about a change batch request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#comment CcRecordSet#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#comment CcRecordSet#comment}
     */
     readonly comment?: string;
     /**
     * To configure failover, you add the Failover element to two resource record sets. For one resource record set, you specify PRIMARY as the value for Failover; for the other resource record set, you specify SECONDARY. In addition, you include the HealthCheckId element and specify the health check that you want Amazon Route 53 to perform for each resource record set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#failover CcRecordSet#failover}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#failover CcRecordSet#failover}
     */
     readonly failover?: string;
     /**
     * A complex type that lets you control how Amazon Route 53 responds to DNS queries based on the geographic origin of the query.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#geo_location CcRecordSet#geo_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#geo_location CcRecordSet#geo_location}
     */
     readonly geoLocation?: CcRecordSet.GeoLocationProperty;
     /**
     * If you want Amazon Route 53 to return this resource record set in response to a DNS query only when the status of a health check is healthy, include the HealthCheckId element and specify the ID of the applicable health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#health_check_id CcRecordSet#health_check_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#health_check_id CcRecordSet#health_check_id}
     */
     readonly healthCheckId?: string;
     /**
     * The ID of the hosted zone that you want to create records in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#hosted_zone_id CcRecordSet#hosted_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#hosted_zone_id CcRecordSet#hosted_zone_id}
     */
     readonly hostedZoneId?: string;
     /**
     * The name of the hosted zone that you want to create records in. You must include a trailing dot (for example, www.example.com.) as part of the HostedZoneName.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#hosted_zone_name CcRecordSet#hosted_zone_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#hosted_zone_name CcRecordSet#hosted_zone_name}
     */
     readonly hostedZoneName?: string;
     /**
     * To route traffic approximately randomly to multiple resources, such as web servers, create one multivalue answer record for each resource and specify true for MultiValueAnswer.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#multi_value_answer CcRecordSet#multi_value_answer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#multi_value_answer CcRecordSet#multi_value_answer}
     */
     readonly multiValueAnswer?: boolean | cdktn.IResolvable;
     /**
     * The name of the record that you want to create, update, or delete.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#name CcRecordSet#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#name CcRecordSet#name}
     */
     readonly name: string;
     /**
     * The Amazon EC2 Region where you created the resource that this resource record set refers to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#region CcRecordSet#region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#region CcRecordSet#region}
     */
     readonly region?: string;
     /**
     * One or more values that correspond with the value that you specified for the Type property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#resource_records CcRecordSet#resource_records}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#resource_records CcRecordSet#resource_records}
     */
     readonly resourceRecords?: string[];
     /**
     * An identifier that differentiates among multiple resource record sets that have the same combination of name and type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#set_identifier CcRecordSet#set_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#set_identifier CcRecordSet#set_identifier}
     */
     readonly setIdentifier?: string;
     /**
     * The resource record cache time to live (TTL), in seconds.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#ttl CcRecordSet#ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#ttl CcRecordSet#ttl}
     */
     readonly ttl?: string;
     /**
     * The DNS record type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#type CcRecordSet#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#type CcRecordSet#type}
     */
     readonly type: string;
     /**
     * Among resource record sets that have the same combination of DNS name and type, a value that determines the proportion of DNS queries that Amazon Route 53 responds to using the current resource record set. Route 53 calculates the sum of the weights for the resource record sets that have the same combination of DNS name and type. Route 53 then responds to queries based on the ratio of a resource's weight to the total.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#weight CcRecordSet#weight}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#weight CcRecordSet#weight}
     */
     readonly weight?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set awscc_route53_record_set}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set awscc_route53_record_set}
 */
 export class CcRecordSet extends cdktn.TerraformResource {
 
@@ -121,7 +127,7 @@ export class CcRecordSet extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRecordSet resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRecordSet to import
-    * @param importFromId The id of the existing CcRecordSet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRecordSet that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRecordSet to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -133,7 +139,7 @@ export class CcRecordSet extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set awscc_route53_record_set} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set awscc_route53_record_set} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -144,7 +150,7 @@ export class CcRecordSet extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53_record_set',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -155,6 +161,7 @@ export class CcRecordSet extends cdktn.TerraformResource {
             forEach: config.forEach
         });
         this._aliasTarget.internalValue = config.aliasTarget;
+        this._azAffinity.internalValue = config.azAffinity;
         this._cidrRoutingConfig.internalValue = config.cidrRoutingConfig;
         this._comment = config.comment;
         this._failover = config.failover;
@@ -190,6 +197,22 @@ export class CcRecordSet extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get aliasTargetInput() {
         return this._aliasTarget.internalValue;
+    }
+
+    // az_affinity - computed: true, optional: true, required: false
+    private _azAffinity = new CcRecordSet.AzAffinityPropertyOutputReference(this, "az_affinity");
+    public get azAffinity() {
+        return this._azAffinity;
+    }
+    public putAzAffinity(value: CcRecordSet.AzAffinityProperty) {
+        this._azAffinity.internalValue = value;
+    }
+    public resetAzAffinity() {
+        this._azAffinity.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get azAffinityInput() {
+        return this._azAffinity.internalValue;
     }
 
     // cidr_routing_config - computed: true, optional: true, required: false
@@ -438,6 +461,7 @@ export class CcRecordSet extends cdktn.TerraformResource {
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
             alias_target: ccRecordSetAliasTargetPropertyToTerraform(this._aliasTarget.internalValue),
+            az_affinity: ccRecordSetAzAffinityPropertyToTerraform(this._azAffinity.internalValue),
             cidr_routing_config: ccRecordSetCidrRoutingConfigPropertyToTerraform(this._cidrRoutingConfig.internalValue),
             comment: cdktn.stringToTerraform(this._comment),
             failover: cdktn.stringToTerraform(this._failover),
@@ -463,6 +487,12 @@ export class CcRecordSet extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "struct",
                 storageClassType: "CcRecordSet.AliasTargetProperty",
+            },
+            az_affinity: {
+                value: ccRecordSetAzAffinityPropertyToHclTerraform(this._azAffinity.internalValue),
+                isBlock: true,
+                type: "struct",
+                storageClassType: "CcRecordSet.AzAffinityProperty",
             },
             cidr_routing_config: {
                 value: ccRecordSetCidrRoutingConfigPropertyToHclTerraform(this._cidrRoutingConfig.internalValue),
@@ -605,6 +635,43 @@ export function ccRecordSetAliasTargetPropertyToHclTerraform(struct?: CcRecordSe
 }
 
 
+export function ccRecordSetAzAffinityPropertyToTerraform(struct?: CcRecordSet.AzAffinityProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        location_id: cdktn.stringToTerraform(struct!.locationId),
+        location_type: cdktn.stringToTerraform(struct!.locationType),
+    }
+}
+
+
+export function ccRecordSetAzAffinityPropertyToHclTerraform(struct?: CcRecordSet.AzAffinityProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        location_id: {
+            value: cdktn.stringToHclTerraform(struct!.locationId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        location_type: {
+            value: cdktn.stringToHclTerraform(struct!.locationType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRecordSetCidrRoutingConfigPropertyToTerraform(struct?: CcRecordSet.CidrRoutingConfigProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -691,19 +758,19 @@ export interface AliasTargetProperty {
     /**
     * The value that you specify depends on where you want to route queries.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#dns_name CcRecordSet#dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#dns_name CcRecordSet#dns_name}
     */
     readonly dnsName?: string;
     /**
     * When EvaluateTargetHealth is true, an alias resource record set inherits the health of the referenced AWS resource, such as an ELB load balancer or another resource record set in the hosted zone.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#evaluate_target_health CcRecordSet#evaluate_target_health}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#evaluate_target_health CcRecordSet#evaluate_target_health}
     */
     readonly evaluateTargetHealth?: boolean | cdktn.IResolvable;
     /**
     * The value used depends on where you want to route traffic.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#hosted_zone_id CcRecordSet#hosted_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#hosted_zone_id CcRecordSet#hosted_zone_id}
     */
     readonly hostedZoneId?: string;
 }
@@ -809,17 +876,111 @@ export class AliasTargetPropertyOutputReference extends cdktn.ComplexObject {
         return this._hostedZoneId;
     }
 }
+export interface AzAffinityProperty {
+    /**
+    * The ID of the location, for example an Availability Zone ID such as use1-az1, or a Region such as us-east-1.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#location_id CcRecordSet#location_id}
+    */
+    readonly locationId?: string;
+    /**
+    * The type of the source location that the record set's answers apply to.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#location_type CcRecordSet#location_type}
+    */
+    readonly locationType?: string;
+}
+export class AzAffinityPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): AzAffinityProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._locationId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.locationId = this._locationId;
+        }
+        if (this._locationType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.locationType = this._locationType;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: AzAffinityProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._locationId = undefined;
+            this._locationType = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._locationId = value.locationId;
+            this._locationType = value.locationType;
+        }
+    }
+
+    // location_id - computed: true, optional: true, required: false
+    private _locationId?: string; 
+    public get locationId() {
+        return this.getStringAttribute('location_id');
+    }
+    public set locationId(value: string) {
+        this._locationId = value;
+    }
+    public resetLocationId() {
+        this._locationId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get locationIdInput() {
+        return this._locationId;
+    }
+
+    // location_type - computed: true, optional: true, required: false
+    private _locationType?: string; 
+    public get locationType() {
+        return this.getStringAttribute('location_type');
+    }
+    public set locationType(value: string) {
+        this._locationType = value;
+    }
+    public resetLocationType() {
+        this._locationType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get locationTypeInput() {
+        return this._locationType;
+    }
+}
 export interface CidrRoutingConfigProperty {
     /**
     * The CIDR collection ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#collection_id CcRecordSet#collection_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#collection_id CcRecordSet#collection_id}
     */
     readonly collectionId?: string;
     /**
     * The CIDR collection location name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#location_name CcRecordSet#location_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#location_name CcRecordSet#location_name}
     */
     readonly locationName?: string;
 }
@@ -907,19 +1068,19 @@ export interface GeoLocationProperty {
     /**
     * For geolocation resource record sets, a two-letter abbreviation that identifies a continent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#continent_code CcRecordSet#continent_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#continent_code CcRecordSet#continent_code}
     */
     readonly continentCode?: string;
     /**
     * For geolocation resource record sets, the two-letter code for a country.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#country_code CcRecordSet#country_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#country_code CcRecordSet#country_code}
     */
     readonly countryCode?: string;
     /**
     * For geolocation resource record sets, the two-letter code for a state of the United States.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/route53_record_set#subdivision_code CcRecordSet#subdivision_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/route53_record_set#subdivision_code CcRecordSet#subdivision_code}
     */
     readonly subdivisionCode?: string;
 }

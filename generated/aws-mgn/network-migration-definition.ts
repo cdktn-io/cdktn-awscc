@@ -1,63 +1,75 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 export interface CcNetworkMigrationDefinitionProps extends cdktn.TerraformMetaArguments {
     /**
+    * A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#cidr_mappings CcNetworkMigrationDefinition#cidr_mappings}
+    */
+    readonly cidrMappings?: CcNetworkMigrationDefinition.CidrMappingsProperty[] | cdktn.IResolvable;
+    /**
     * A description of the network migration definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#description CcNetworkMigrationDefinition#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#description CcNetworkMigrationDefinition#description}
     */
     readonly description?: string;
     /**
     * The name of the network migration definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#name CcNetworkMigrationDefinition#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#name CcNetworkMigrationDefinition#name}
     */
     readonly name: string;
     /**
     * Scope tags for the network migration definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#scope_tags CcNetworkMigrationDefinition#scope_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#scope_tags CcNetworkMigrationDefinition#scope_tags}
     */
     readonly scopeTags?: { [key: string]: string };
     /**
     * A list of source configurations for the network migration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#source_configurations CcNetworkMigrationDefinition#source_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#source_configurations CcNetworkMigrationDefinition#source_configurations}
     */
     readonly sourceConfigurations: CcNetworkMigrationDefinition.SourceConfigurationProperty[] | cdktn.IResolvable;
     /**
     * Tags to assign to the network migration definition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#tags CcNetworkMigrationDefinition#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#tags CcNetworkMigrationDefinition#tags}
     */
     readonly tags?: CcNetworkMigrationDefinition.TagProperty[] | cdktn.IResolvable;
     /**
     * The target deployment configuration for the migrated network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#target_deployment CcNetworkMigrationDefinition#target_deployment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#target_deployment CcNetworkMigrationDefinition#target_deployment}
     */
     readonly targetDeployment?: string;
     /**
     * The target network configuration including topology and CIDR ranges.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#target_network CcNetworkMigrationDefinition#target_network}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#target_network CcNetworkMigrationDefinition#target_network}
     */
     readonly targetNetwork: CcNetworkMigrationDefinition.TargetNetworkProperty;
     /**
     * The S3 configuration for storing the target network artifacts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#target_s3_configuration CcNetworkMigrationDefinition#target_s3_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#target_s3_configuration CcNetworkMigrationDefinition#target_s3_configuration}
     */
     readonly targetS3Configuration: CcNetworkMigrationDefinition.TargetS3ConfigurationProperty;
+    /**
+    * Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#vpc_provisioning_strategy CcNetworkMigrationDefinition#vpc_provisioning_strategy}
+    */
+    readonly vpcProvisioningStrategy?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition awscc_mgn_network_migration_definition}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition awscc_mgn_network_migration_definition}
 */
 export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
 
@@ -73,7 +85,7 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNetworkMigrationDefinition resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNetworkMigrationDefinition to import
-    * @param importFromId The id of the existing CcNetworkMigrationDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNetworkMigrationDefinition that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNetworkMigrationDefinition to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -85,7 +97,7 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition awscc_mgn_network_migration_definition} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition awscc_mgn_network_migration_definition} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -96,7 +108,7 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mgn_network_migration_definition',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -106,6 +118,7 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
             connection: config.connection,
             forEach: config.forEach
         });
+        this._cidrMappings.internalValue = config.cidrMappings;
         this._description = config.description;
         this._name = config.name;
         this._scopeTags = config.scopeTags;
@@ -114,6 +127,7 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
         this._targetDeployment = config.targetDeployment;
         this._targetNetwork.internalValue = config.targetNetwork;
         this._targetS3Configuration.internalValue = config.targetS3Configuration;
+        this._vpcProvisioningStrategy = config.vpcProvisioningStrategy;
     }
 
     // ==========
@@ -123,6 +137,22 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
     // arn - computed: true, optional: false, required: false
     public get arn() {
         return this.getStringAttribute('arn');
+    }
+
+    // cidr_mappings - computed: true, optional: true, required: false
+    private _cidrMappings = new CcNetworkMigrationDefinition.CidrMappingsPropertyList(this, "cidr_mappings", false);
+    public get cidrMappings() {
+        return this._cidrMappings;
+    }
+    public putCidrMappings(value: CcNetworkMigrationDefinition.CidrMappingsProperty[] | cdktn.IResolvable) {
+        this._cidrMappings.internalValue = value;
+    }
+    public resetCidrMappings() {
+        this._cidrMappings.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get cidrMappingsInput() {
+        return this._cidrMappings.internalValue;
     }
 
     // created_at - computed: true, optional: false, required: false
@@ -261,12 +291,29 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
         return this.getStringAttribute('updated_at');
     }
 
+    // vpc_provisioning_strategy - computed: true, optional: true, required: false
+    private _vpcProvisioningStrategy?: string; 
+    public get vpcProvisioningStrategy() {
+        return this.getStringAttribute('vpc_provisioning_strategy');
+    }
+    public set vpcProvisioningStrategy(value: string) {
+        this._vpcProvisioningStrategy = value;
+    }
+    public resetVpcProvisioningStrategy() {
+        this._vpcProvisioningStrategy = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get vpcProvisioningStrategyInput() {
+        return this._vpcProvisioningStrategy;
+    }
+
     // =========
     // SYNTHESIS
     // =========
 
     protected synthesizeAttributes(): { [name: string]: any } {
         return {
+            cidr_mappings: cdktn.listMapper(ccNetworkMigrationDefinitionCidrMappingsPropertyToTerraform, false)(this._cidrMappings.internalValue),
             description: cdktn.stringToTerraform(this._description),
             name: cdktn.stringToTerraform(this._name),
             scope_tags: cdktn.hashMapper(cdktn.stringToTerraform)(this._scopeTags),
@@ -275,11 +322,18 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
             target_deployment: cdktn.stringToTerraform(this._targetDeployment),
             target_network: ccNetworkMigrationDefinitionTargetNetworkPropertyToTerraform(this._targetNetwork.internalValue),
             target_s3_configuration: ccNetworkMigrationDefinitionTargetS3ConfigurationPropertyToTerraform(this._targetS3Configuration.internalValue),
+            vpc_provisioning_strategy: cdktn.stringToTerraform(this._vpcProvisioningStrategy),
         };
     }
 
     protected synthesizeHclAttributes(): { [name: string]: any } {
         const attrs = {
+            cidr_mappings: {
+                value: cdktn.listMapperHcl(ccNetworkMigrationDefinitionCidrMappingsPropertyToHclTerraform, false)(this._cidrMappings.internalValue),
+                isBlock: true,
+                type: "list",
+                storageClassType: "CcNetworkMigrationDefinition.CidrMappingsPropertyList",
+            },
             description: {
                 value: cdktn.stringToHclTerraform(this._description),
                 isBlock: false,
@@ -328,12 +382,55 @@ export class CcNetworkMigrationDefinition extends cdktn.TerraformResource {
                 type: "struct",
                 storageClassType: "CcNetworkMigrationDefinition.TargetS3ConfigurationProperty",
             },
+            vpc_provisioning_strategy: {
+                value: cdktn.stringToHclTerraform(this._vpcProvisioningStrategy),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
         };
 
         // remove undefined attributes
         return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined ))
     }
 }
+
+export function ccNetworkMigrationDefinitionCidrMappingsPropertyToTerraform(struct?: CcNetworkMigrationDefinition.CidrMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        original_cidr: cdktn.stringToTerraform(struct!.originalCidr),
+        updated_cidr: cdktn.stringToTerraform(struct!.updatedCidr),
+    }
+}
+
+
+export function ccNetworkMigrationDefinitionCidrMappingsPropertyToHclTerraform(struct?: CcNetworkMigrationDefinition.CidrMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        original_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.originalCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        updated_cidr: {
+            value: cdktn.stringToHclTerraform(struct!.updatedCidr),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
 
 export function ccNetworkMigrationDefinitionSourceS3ConfigurationPropertyToTerraform(struct?: CcNetworkMigrationDefinition.SourceS3ConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
@@ -542,23 +639,139 @@ export function ccNetworkMigrationDefinitionTargetS3ConfigurationPropertyToHclTe
 
 
 export namespace CcNetworkMigrationDefinition {
+export interface CidrMappingsProperty {
+    /**
+    * The original CIDR range in the source network.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#original_cidr CcNetworkMigrationDefinition#original_cidr}
+    */
+    readonly originalCidr?: string;
+    /**
+    * The updated CIDR range to use in the target network.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#updated_cidr CcNetworkMigrationDefinition#updated_cidr}
+    */
+    readonly updatedCidr?: string;
+}
+export class CidrMappingsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): CidrMappingsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._originalCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.originalCidr = this._originalCidr;
+        }
+        if (this._updatedCidr !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.updatedCidr = this._updatedCidr;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: CidrMappingsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._originalCidr = undefined;
+            this._updatedCidr = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._originalCidr = value.originalCidr;
+            this._updatedCidr = value.updatedCidr;
+        }
+    }
+
+    // original_cidr - computed: true, optional: true, required: false
+    private _originalCidr?: string; 
+    public get originalCidr() {
+        return this.getStringAttribute('original_cidr');
+    }
+    public set originalCidr(value: string) {
+        this._originalCidr = value;
+    }
+    public resetOriginalCidr() {
+        this._originalCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get originalCidrInput() {
+        return this._originalCidr;
+    }
+
+    // updated_cidr - computed: true, optional: true, required: false
+    private _updatedCidr?: string; 
+    public get updatedCidr() {
+        return this.getStringAttribute('updated_cidr');
+    }
+    public set updatedCidr(value: string) {
+        this._updatedCidr = value;
+    }
+    public resetUpdatedCidr() {
+        this._updatedCidr = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get updatedCidrInput() {
+        return this._updatedCidr;
+    }
+}
+
+export class CidrMappingsPropertyList extends cdktn.ComplexList {
+    public internalValue? : CidrMappingsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): CidrMappingsPropertyOutputReference {
+        return new CidrMappingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface SourceS3ConfigurationProperty {
     /**
     * The name of the S3 bucket containing source data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#s3_bucket CcNetworkMigrationDefinition#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#s3_bucket CcNetworkMigrationDefinition#s3_bucket}
     */
     readonly s3Bucket: string;
     /**
     * The AWS account ID of the S3 bucket owner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#s3_bucket_owner CcNetworkMigrationDefinition#s3_bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#s3_bucket_owner CcNetworkMigrationDefinition#s3_bucket_owner}
     */
     readonly s3BucketOwner: string;
     /**
     * The S3 key (path) for the source data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#s3_key CcNetworkMigrationDefinition#s3_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#s3_key CcNetworkMigrationDefinition#s3_key}
     */
     readonly s3Key: string;
 }
@@ -659,13 +872,13 @@ export interface SourceConfigurationProperty {
     /**
     * The source environment type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#source_environment CcNetworkMigrationDefinition#source_environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#source_environment CcNetworkMigrationDefinition#source_environment}
     */
     readonly sourceEnvironment: string;
     /**
     * S3 configuration for source network data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#source_s3_configuration CcNetworkMigrationDefinition#source_s3_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#source_s3_configuration CcNetworkMigrationDefinition#source_s3_configuration}
     */
     readonly sourceS3Configuration: SourceS3ConfigurationProperty;
 }
@@ -769,13 +982,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#key CcNetworkMigrationDefinition#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#key CcNetworkMigrationDefinition#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#value CcNetworkMigrationDefinition#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#value CcNetworkMigrationDefinition#value}
     */
     readonly value?: string;
 }
@@ -885,25 +1098,25 @@ export interface TargetNetworkProperty {
     /**
     * The CIDR block for inbound traffic in the target network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#inbound_cidr CcNetworkMigrationDefinition#inbound_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#inbound_cidr CcNetworkMigrationDefinition#inbound_cidr}
     */
     readonly inboundCidr?: string;
     /**
     * The CIDR block for inspection traffic in the target network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#inspection_cidr CcNetworkMigrationDefinition#inspection_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#inspection_cidr CcNetworkMigrationDefinition#inspection_cidr}
     */
     readonly inspectionCidr?: string;
     /**
     * The CIDR block for outbound traffic in the target network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#outbound_cidr CcNetworkMigrationDefinition#outbound_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#outbound_cidr CcNetworkMigrationDefinition#outbound_cidr}
     */
     readonly outboundCidr?: string;
     /**
     * The network topology type for the target environment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#topology CcNetworkMigrationDefinition#topology}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#topology CcNetworkMigrationDefinition#topology}
     */
     readonly topology: string;
 }
@@ -1032,13 +1245,13 @@ export interface TargetS3ConfigurationProperty {
     /**
     * The name of the S3 bucket for target artifacts.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#s3_bucket CcNetworkMigrationDefinition#s3_bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#s3_bucket CcNetworkMigrationDefinition#s3_bucket}
     */
     readonly s3Bucket: string;
     /**
     * The AWS account ID of the S3 bucket owner.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/mgn_network_migration_definition#s3_bucket_owner CcNetworkMigrationDefinition#s3_bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/mgn_network_migration_definition#s3_bucket_owner CcNetworkMigrationDefinition#s3_bucket_owner}
     */
     readonly s3BucketOwner: string;
 }

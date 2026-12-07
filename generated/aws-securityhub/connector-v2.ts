@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -9,37 +9,37 @@ export interface CcConnectorV2Props extends cdktn.TerraformMetaArguments {
     /**
     * A description of the connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#description CcConnectorV2#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#description CcConnectorV2#description}
     */
     readonly description?: string;
     /**
     * The ARN of KMS key used for the connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#kms_key_arn CcConnectorV2#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#kms_key_arn CcConnectorV2#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
     /**
     * The name of the connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#name CcConnectorV2#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#name CcConnectorV2#name}
     */
     readonly name: string;
     /**
     * The third-party provider configuration for the connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#provider_name CcConnectorV2#provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#provider_name CcConnectorV2#provider_name}
     */
     readonly providerName: CcConnectorV2.ProviderNameProperty;
     /**
     * A key-value pair to associate with a resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#tags CcConnectorV2#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#tags CcConnectorV2#tags}
     */
     readonly tags?: { [key: string]: string };
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2 awscc_securityhub_connector_v2}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2 awscc_securityhub_connector_v2}
 */
 export class CcConnectorV2 extends cdktn.TerraformResource {
 
@@ -55,7 +55,7 @@ export class CcConnectorV2 extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnectorV2 resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnectorV2 to import
-    * @param importFromId The id of the existing CcConnectorV2 that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnectorV2 that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnectorV2 to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -67,7 +67,7 @@ export class CcConnectorV2 extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2 awscc_securityhub_connector_v2} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2 awscc_securityhub_connector_v2} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -78,7 +78,7 @@ export class CcConnectorV2 extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_securityhub_connector_v2',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -303,7 +303,7 @@ export function ccConnectorV2IssuesPropertyToHclTerraform(struct?: CcConnectorV2
 }
 
 
-export function ccConnectorV2ScopeConfigurationPropertyToTerraform(struct?: CcConnectorV2.ScopeConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectorV2ProviderNameAzureScopeConfigurationPropertyToTerraform(struct?: CcConnectorV2.ProviderNameAzureScopeConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -315,7 +315,7 @@ export function ccConnectorV2ScopeConfigurationPropertyToTerraform(struct?: CcCo
 }
 
 
-export function ccConnectorV2ScopeConfigurationPropertyToHclTerraform(struct?: CcConnectorV2.ScopeConfigurationProperty | cdktn.IResolvable): any {
+export function ccConnectorV2ProviderNameAzureScopeConfigurationPropertyToHclTerraform(struct?: CcConnectorV2.ProviderNameAzureScopeConfigurationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -348,7 +348,7 @@ export function ccConnectorV2AzurePropertyToTerraform(struct?: CcConnectorV2.Azu
     return {
         aws_config_connector_arn: cdktn.stringToTerraform(struct!.awsConfigConnectorArn),
         azure_regions: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.azureRegions),
-        scope_configuration: ccConnectorV2ScopeConfigurationPropertyToTerraform(struct!.scopeConfiguration),
+        scope_configuration: ccConnectorV2ProviderNameAzureScopeConfigurationPropertyToTerraform(struct!.scopeConfiguration),
     }
 }
 
@@ -372,10 +372,91 @@ export function ccConnectorV2AzurePropertyToHclTerraform(struct?: CcConnectorV2.
             storageClassType: "stringList",
         },
         scope_configuration: {
-            value: ccConnectorV2ScopeConfigurationPropertyToHclTerraform(struct!.scopeConfiguration),
+            value: ccConnectorV2ProviderNameAzureScopeConfigurationPropertyToHclTerraform(struct!.scopeConfiguration),
             isBlock: true,
             type: "struct",
-            storageClassType: "ScopeConfigurationProperty",
+            storageClassType: "ProviderNameAzureScopeConfigurationProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorV2ProviderNameGcpScopeConfigurationPropertyToTerraform(struct?: CcConnectorV2.ProviderNameGcpScopeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        scope_type: cdktn.stringToTerraform(struct!.scopeType),
+        scope_values: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.scopeValues),
+    }
+}
+
+
+export function ccConnectorV2ProviderNameGcpScopeConfigurationPropertyToHclTerraform(struct?: CcConnectorV2.ProviderNameGcpScopeConfigurationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        scope_type: {
+            value: cdktn.stringToHclTerraform(struct!.scopeType),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        scope_values: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.scopeValues),
+            isBlock: false,
+            type: "set",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccConnectorV2GcpPropertyToTerraform(struct?: CcConnectorV2.GcpProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        aws_config_connector_arn: cdktn.stringToTerraform(struct!.awsConfigConnectorArn),
+        gcp_regions: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.gcpRegions),
+        scope_configuration: ccConnectorV2ProviderNameGcpScopeConfigurationPropertyToTerraform(struct!.scopeConfiguration),
+    }
+}
+
+
+export function ccConnectorV2GcpPropertyToHclTerraform(struct?: CcConnectorV2.GcpProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        aws_config_connector_arn: {
+            value: cdktn.stringToHclTerraform(struct!.awsConfigConnectorArn),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+        gcp_regions: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.gcpRegions),
+            isBlock: false,
+            type: "set",
+            storageClassType: "stringList",
+        },
+        scope_configuration: {
+            value: ccConnectorV2ProviderNameGcpScopeConfigurationPropertyToHclTerraform(struct!.scopeConfiguration),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ProviderNameGcpScopeConfigurationProperty",
         },
     };
 
@@ -458,6 +539,7 @@ export function ccConnectorV2ProviderNamePropertyToTerraform(struct?: CcConnecto
     }
     return {
         azure: ccConnectorV2AzurePropertyToTerraform(struct!.azure),
+        gcp: ccConnectorV2GcpPropertyToTerraform(struct!.gcp),
         jira_cloud: ccConnectorV2JiraCloudPropertyToTerraform(struct!.jiraCloud),
         service_now: ccConnectorV2ServiceNowPropertyToTerraform(struct!.serviceNow),
     }
@@ -475,6 +557,12 @@ export function ccConnectorV2ProviderNamePropertyToHclTerraform(struct?: CcConne
             isBlock: true,
             type: "struct",
             storageClassType: "AzureProperty",
+        },
+        gcp: {
+            value: ccConnectorV2GcpPropertyToHclTerraform(struct!.gcp),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "GcpProperty",
         },
         jira_cloud: {
             value: ccConnectorV2JiraCloudPropertyToHclTerraform(struct!.jiraCloud),
@@ -555,21 +643,21 @@ export class IssuesPropertyList extends cdktn.ComplexList {
         return new IssuesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ScopeConfigurationProperty {
+export interface ProviderNameAzureScopeConfigurationProperty {
     /**
     * The scope type for the Azure connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#scope_type CcConnectorV2#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_type CcConnectorV2#scope_type}
     */
     readonly scopeType?: string;
     /**
     * The list of scope values for the Azure connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#scope_values CcConnectorV2#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_values CcConnectorV2#scope_values}
     */
     readonly scopeValues?: string[];
 }
-export class ScopeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+export class ProviderNameAzureScopeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -581,7 +669,7 @@ export class ScopeConfigurationPropertyOutputReference extends cdktn.ComplexObje
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ScopeConfigurationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): ProviderNameAzureScopeConfigurationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -598,7 +686,7 @@ export class ScopeConfigurationPropertyOutputReference extends cdktn.ComplexObje
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ScopeConfigurationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: ProviderNameAzureScopeConfigurationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -653,21 +741,21 @@ export interface AzureProperty {
     /**
     * The ARN of the AWS Config connector used for the Azure integration
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#aws_config_connector_arn CcConnectorV2#aws_config_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#aws_config_connector_arn CcConnectorV2#aws_config_connector_arn}
     */
     readonly awsConfigConnectorArn?: string;
     /**
     * The list of Azure regions to include in the connector scope
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#azure_regions CcConnectorV2#azure_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#azure_regions CcConnectorV2#azure_regions}
     */
     readonly azureRegions?: string[];
     /**
     * The scope configuration for an Azure connector
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#scope_configuration CcConnectorV2#scope_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_configuration CcConnectorV2#scope_configuration}
     */
-    readonly scopeConfiguration?: ScopeConfigurationProperty;
+    readonly scopeConfiguration?: ProviderNameAzureScopeConfigurationProperty;
 }
 export class AzurePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -756,11 +844,227 @@ export class AzurePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // scope_configuration - computed: true, optional: true, required: false
-    private _scopeConfiguration = new ScopeConfigurationPropertyOutputReference(this, "scope_configuration");
+    private _scopeConfiguration = new ProviderNameAzureScopeConfigurationPropertyOutputReference(this, "scope_configuration");
     public get scopeConfiguration() {
         return this._scopeConfiguration;
     }
-    public putScopeConfiguration(value: ScopeConfigurationProperty) {
+    public putScopeConfiguration(value: ProviderNameAzureScopeConfigurationProperty) {
+        this._scopeConfiguration.internalValue = value;
+    }
+    public resetScopeConfiguration() {
+        this._scopeConfiguration.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeConfigurationInput() {
+        return this._scopeConfiguration.internalValue;
+    }
+}
+export interface ProviderNameGcpScopeConfigurationProperty {
+    /**
+    * The scope type for the GCP connector
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_type CcConnectorV2#scope_type}
+    */
+    readonly scopeType?: string;
+    /**
+    * The list of scope values for the GCP connector
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_values CcConnectorV2#scope_values}
+    */
+    readonly scopeValues?: string[];
+}
+export class ProviderNameGcpScopeConfigurationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ProviderNameGcpScopeConfigurationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._scopeType !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeType = this._scopeType;
+        }
+        if (this._scopeValues !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeValues = this._scopeValues;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ProviderNameGcpScopeConfigurationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._scopeType = undefined;
+            this._scopeValues = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._scopeType = value.scopeType;
+            this._scopeValues = value.scopeValues;
+        }
+    }
+
+    // scope_type - computed: true, optional: true, required: false
+    private _scopeType?: string; 
+    public get scopeType() {
+        return this.getStringAttribute('scope_type');
+    }
+    public set scopeType(value: string) {
+        this._scopeType = value;
+    }
+    public resetScopeType() {
+        this._scopeType = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeTypeInput() {
+        return this._scopeType;
+    }
+
+    // scope_values - computed: true, optional: true, required: false
+    private _scopeValues?: string[]; 
+    public get scopeValues() {
+        return cdktn.Fn.tolist(this.getListAttribute('scope_values'));
+    }
+    public set scopeValues(value: string[]) {
+        this._scopeValues = value;
+    }
+    public resetScopeValues() {
+        this._scopeValues = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get scopeValuesInput() {
+        return this._scopeValues;
+    }
+}
+export interface GcpProperty {
+    /**
+    * The ARN of the AWS Config connector used for the GCP integration
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#aws_config_connector_arn CcConnectorV2#aws_config_connector_arn}
+    */
+    readonly awsConfigConnectorArn?: string;
+    /**
+    * The list of GCP regions to include in the connector scope
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#gcp_regions CcConnectorV2#gcp_regions}
+    */
+    readonly gcpRegions?: string[];
+    /**
+    * The scope configuration for a GCP connector
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#scope_configuration CcConnectorV2#scope_configuration}
+    */
+    readonly scopeConfiguration?: ProviderNameGcpScopeConfigurationProperty;
+}
+export class GcpPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): GcpProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._awsConfigConnectorArn !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.awsConfigConnectorArn = this._awsConfigConnectorArn;
+        }
+        if (this._gcpRegions !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.gcpRegions = this._gcpRegions;
+        }
+        if (this._scopeConfiguration?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.scopeConfiguration = this._scopeConfiguration?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: GcpProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._awsConfigConnectorArn = undefined;
+            this._gcpRegions = undefined;
+            this._scopeConfiguration.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._awsConfigConnectorArn = value.awsConfigConnectorArn;
+            this._gcpRegions = value.gcpRegions;
+            this._scopeConfiguration.internalValue = value.scopeConfiguration;
+        }
+    }
+
+    // aws_config_connector_arn - computed: true, optional: true, required: false
+    private _awsConfigConnectorArn?: string; 
+    public get awsConfigConnectorArn() {
+        return this.getStringAttribute('aws_config_connector_arn');
+    }
+    public set awsConfigConnectorArn(value: string) {
+        this._awsConfigConnectorArn = value;
+    }
+    public resetAwsConfigConnectorArn() {
+        this._awsConfigConnectorArn = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get awsConfigConnectorArnInput() {
+        return this._awsConfigConnectorArn;
+    }
+
+    // gcp_regions - computed: true, optional: true, required: false
+    private _gcpRegions?: string[]; 
+    public get gcpRegions() {
+        return cdktn.Fn.tolist(this.getListAttribute('gcp_regions'));
+    }
+    public set gcpRegions(value: string[]) {
+        this._gcpRegions = value;
+    }
+    public resetGcpRegions() {
+        this._gcpRegions = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get gcpRegionsInput() {
+        return this._gcpRegions;
+    }
+
+    // scope_configuration - computed: true, optional: true, required: false
+    private _scopeConfiguration = new ProviderNameGcpScopeConfigurationPropertyOutputReference(this, "scope_configuration");
+    public get scopeConfiguration() {
+        return this._scopeConfiguration;
+    }
+    public putScopeConfiguration(value: ProviderNameGcpScopeConfigurationProperty) {
         this._scopeConfiguration.internalValue = value;
     }
     public resetScopeConfiguration() {
@@ -775,7 +1079,7 @@ export interface JiraCloudProperty {
     /**
     * The project key for a Jira Cloud instance
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#project_key CcConnectorV2#project_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#project_key CcConnectorV2#project_key}
     */
     readonly projectKey?: string;
 }
@@ -841,13 +1145,13 @@ export interface ServiceNowProperty {
     /**
     * The instance name of ServiceNow ITSM
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#instance_name CcConnectorV2#instance_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#instance_name CcConnectorV2#instance_name}
     */
     readonly instanceName?: string;
     /**
     * The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that contains the ServiceNow credentials
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#secret_arn CcConnectorV2#secret_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#secret_arn CcConnectorV2#secret_arn}
     */
     readonly secretArn?: string;
 }
@@ -935,19 +1239,25 @@ export interface ProviderNameProperty {
     /**
     * The configuration settings required to establish an integration between AWS Security Hub and Azure
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#azure CcConnectorV2#azure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#azure CcConnectorV2#azure}
     */
     readonly azure?: AzureProperty;
     /**
+    * The configuration settings required to establish an integration between AWS Security Hub and GCP
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#gcp CcConnectorV2#gcp}
+    */
+    readonly gcp?: GcpProperty;
+    /**
     * The initial configuration settings required to establish an integration between Security Hub and Jira Cloud
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#jira_cloud CcConnectorV2#jira_cloud}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#jira_cloud CcConnectorV2#jira_cloud}
     */
     readonly jiraCloud?: JiraCloudProperty;
     /**
     * The initial configuration settings required to establish an integration between Security Hub and ServiceNow ITSM
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/securityhub_connector_v2#service_now CcConnectorV2#service_now}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/securityhub_connector_v2#service_now CcConnectorV2#service_now}
     */
     readonly serviceNow?: ServiceNowProperty;
 }
@@ -973,6 +1283,10 @@ export class ProviderNamePropertyOutputReference extends cdktn.ComplexObject {
             hasAnyValues = true;
             internalValueResult.azure = this._azure?.internalValue;
         }
+        if (this._gcp?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.gcp = this._gcp?.internalValue;
+        }
         if (this._jiraCloud?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.jiraCloud = this._jiraCloud?.internalValue;
@@ -989,6 +1303,7 @@ export class ProviderNamePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
             this._azure.internalValue = undefined;
+            this._gcp.internalValue = undefined;
             this._jiraCloud.internalValue = undefined;
             this._serviceNow.internalValue = undefined;
         }
@@ -1000,6 +1315,7 @@ export class ProviderNamePropertyOutputReference extends cdktn.ComplexObject {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
             this._azure.internalValue = value.azure;
+            this._gcp.internalValue = value.gcp;
             this._jiraCloud.internalValue = value.jiraCloud;
             this._serviceNow.internalValue = value.serviceNow;
         }
@@ -1019,6 +1335,22 @@ export class ProviderNamePropertyOutputReference extends cdktn.ComplexObject {
     // Temporarily expose input value. Use with caution.
     public get azureInput() {
         return this._azure.internalValue;
+    }
+
+    // gcp - computed: true, optional: true, required: false
+    private _gcp = new GcpPropertyOutputReference(this, "gcp");
+    public get gcp() {
+        return this._gcp;
+    }
+    public putGcp(value: GcpProperty) {
+        this._gcp.internalValue = value;
+    }
+    public resetGcp() {
+        this._gcp.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get gcpInput() {
+        return this._gcp.internalValue;
     }
 
     // jira_cloud - computed: true, optional: true, required: false

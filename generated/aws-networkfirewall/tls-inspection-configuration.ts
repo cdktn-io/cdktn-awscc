@@ -1,31 +1,31 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration
+// https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 export interface CcTLSInspectionConfigurationProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#description CcTLSInspectionConfiguration#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#description CcTLSInspectionConfiguration#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#tags CcTLSInspectionConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#tags CcTLSInspectionConfiguration#tags}
     */
     readonly tags?: CcTLSInspectionConfiguration.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#tls_inspection_configuration CcTLSInspectionConfiguration#tls_inspection_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#tls_inspection_configuration CcTLSInspectionConfiguration#tls_inspection_configuration}
     */
     readonly tlsInspectionConfiguration: CcTLSInspectionConfiguration.TLSInspectionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#tls_inspection_configuration_name CcTLSInspectionConfiguration#tls_inspection_configuration_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#tls_inspection_configuration_name CcTLSInspectionConfiguration#tls_inspection_configuration_name}
     */
     readonly tlsInspectionConfigurationName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration awscc_networkfirewall_tls_inspection_configuration}
+* Represents a {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration awscc_networkfirewall_tls_inspection_configuration}
 */
 export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
 
@@ -41,7 +41,7 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTLSInspectionConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTLSInspectionConfiguration to import
-    * @param importFromId The id of the existing CcTLSInspectionConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTLSInspectionConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTLSInspectionConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -53,7 +53,7 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration awscc_networkfirewall_tls_inspection_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration awscc_networkfirewall_tls_inspection_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -64,7 +64,7 @@ export class CcTLSInspectionConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkfirewall_tls_inspection_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.99.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -417,6 +417,7 @@ export function ccTLSInspectionConfigurationServerCertificateScopePropertyToTerr
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        deployment_mode: cdktn.stringToTerraform(struct!.deploymentMode),
         destination_ports: cdktn.listMapper(ccTLSInspectionConfigurationPortRangePropertyToTerraform, false)(struct!.destinationPorts),
         destinations: cdktn.listMapper(ccTLSInspectionConfigurationAddressPropertyToTerraform, false)(struct!.destinations),
         protocols: cdktn.listMapper(cdktn.numberToTerraform, false)(struct!.protocols),
@@ -432,6 +433,12 @@ export function ccTLSInspectionConfigurationServerCertificateScopePropertyToHclT
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        deployment_mode: {
+            value: cdktn.stringToHclTerraform(struct!.deploymentMode),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
         destination_ports: {
             value: cdktn.listMapperHcl(ccTLSInspectionConfigurationPortRangePropertyToHclTerraform, false)(struct!.destinationPorts),
             isBlock: true,
@@ -583,11 +590,11 @@ export function ccTLSInspectionConfigurationTLSInspectionConfigurationPropertyTo
 export namespace CcTLSInspectionConfiguration {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#key CcTLSInspectionConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#key CcTLSInspectionConfiguration#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#value CcTLSInspectionConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#value CcTLSInspectionConfiguration#value}
     */
     readonly value?: string;
 }
@@ -695,11 +702,11 @@ export class TagPropertyList extends cdktn.ComplexList {
 }
 export interface CheckCertificateRevocationStatusProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#revoked_status_action CcTLSInspectionConfiguration#revoked_status_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#revoked_status_action CcTLSInspectionConfiguration#revoked_status_action}
     */
     readonly revokedStatusAction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#unknown_status_action CcTLSInspectionConfiguration#unknown_status_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#unknown_status_action CcTLSInspectionConfiguration#unknown_status_action}
     */
     readonly unknownStatusAction?: string;
 }
@@ -785,11 +792,11 @@ export class CheckCertificateRevocationStatusPropertyOutputReference extends cdk
 }
 export interface PortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#from_port CcTLSInspectionConfiguration#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#from_port CcTLSInspectionConfiguration#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#to_port CcTLSInspectionConfiguration#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#to_port CcTLSInspectionConfiguration#to_port}
     */
     readonly toPort?: number;
 }
@@ -897,7 +904,7 @@ export class PortRangePropertyList extends cdktn.ComplexList {
 }
 export interface AddressProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#address_definition CcTLSInspectionConfiguration#address_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#address_definition CcTLSInspectionConfiguration#address_definition}
     */
     readonly addressDefinition?: string;
 }
@@ -983,11 +990,11 @@ export class AddressPropertyList extends cdktn.ComplexList {
 }
 export interface SourcePortsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#from_port CcTLSInspectionConfiguration#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#from_port CcTLSInspectionConfiguration#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#to_port CcTLSInspectionConfiguration#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#to_port CcTLSInspectionConfiguration#to_port}
     */
     readonly toPort?: number;
 }
@@ -1095,7 +1102,7 @@ export class SourcePortsPropertyList extends cdktn.ComplexList {
 }
 export interface SourcesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#address_definition CcTLSInspectionConfiguration#address_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#address_definition CcTLSInspectionConfiguration#address_definition}
     */
     readonly addressDefinition?: string;
 }
@@ -1181,23 +1188,29 @@ export class SourcesPropertyList extends cdktn.ComplexList {
 }
 export interface ServerCertificateScopeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#destination_ports CcTLSInspectionConfiguration#destination_ports}
+    * Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#deployment_mode CcTLSInspectionConfiguration#deployment_mode}
+    */
+    readonly deploymentMode?: string;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#destination_ports CcTLSInspectionConfiguration#destination_ports}
     */
     readonly destinationPorts?: PortRangeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#destinations CcTLSInspectionConfiguration#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#destinations CcTLSInspectionConfiguration#destinations}
     */
     readonly destinations?: AddressProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#protocols CcTLSInspectionConfiguration#protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#protocols CcTLSInspectionConfiguration#protocols}
     */
     readonly protocols?: number[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#source_ports CcTLSInspectionConfiguration#source_ports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#source_ports CcTLSInspectionConfiguration#source_ports}
     */
     readonly sourcePorts?: SourcePortsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#sources CcTLSInspectionConfiguration#sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#sources CcTLSInspectionConfiguration#sources}
     */
     readonly sources?: SourcesProperty[] | cdktn.IResolvable;
 }
@@ -1221,6 +1234,10 @@ export class ServerCertificateScopePropertyOutputReference extends cdktn.Complex
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._deploymentMode !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.deploymentMode = this._deploymentMode;
+        }
         if (this._destinationPorts?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.destinationPorts = this._destinationPorts?.internalValue;
@@ -1248,6 +1265,7 @@ export class ServerCertificateScopePropertyOutputReference extends cdktn.Complex
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._deploymentMode = undefined;
             this._destinationPorts.internalValue = undefined;
             this._destinations.internalValue = undefined;
             this._protocols = undefined;
@@ -1261,12 +1279,29 @@ export class ServerCertificateScopePropertyOutputReference extends cdktn.Complex
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._deploymentMode = value.deploymentMode;
             this._destinationPorts.internalValue = value.destinationPorts;
             this._destinations.internalValue = value.destinations;
             this._protocols = value.protocols;
             this._sourcePorts.internalValue = value.sourcePorts;
             this._sources.internalValue = value.sources;
         }
+    }
+
+    // deployment_mode - computed: true, optional: true, required: false
+    private _deploymentMode?: string; 
+    public get deploymentMode() {
+        return this.getStringAttribute('deployment_mode');
+    }
+    public set deploymentMode(value: string) {
+        this._deploymentMode = value;
+    }
+    public resetDeploymentMode() {
+        this._deploymentMode = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get deploymentModeInput() {
+        return this._deploymentMode;
     }
 
     // destination_ports - computed: true, optional: true, required: false
@@ -1373,7 +1408,7 @@ export interface ServerCertificateProperty {
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#resource_arn CcTLSInspectionConfiguration#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#resource_arn CcTLSInspectionConfiguration#resource_arn}
     */
     readonly resourceArn?: string;
 }
@@ -1461,19 +1496,19 @@ export interface ServerCertificateConfigurationProperty {
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#certificate_authority_arn CcTLSInspectionConfiguration#certificate_authority_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#certificate_authority_arn CcTLSInspectionConfiguration#certificate_authority_arn}
     */
     readonly certificateAuthorityArn?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#check_certificate_revocation_status CcTLSInspectionConfiguration#check_certificate_revocation_status}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#check_certificate_revocation_status CcTLSInspectionConfiguration#check_certificate_revocation_status}
     */
     readonly checkCertificateRevocationStatus?: CheckCertificateRevocationStatusProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#scopes CcTLSInspectionConfiguration#scopes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#scopes CcTLSInspectionConfiguration#scopes}
     */
     readonly scopes?: ServerCertificateScopeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#server_certificates CcTLSInspectionConfiguration#server_certificates}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#server_certificates CcTLSInspectionConfiguration#server_certificates}
     */
     readonly serverCertificates?: ServerCertificateProperty[] | cdktn.IResolvable;
 }
@@ -1625,7 +1660,7 @@ export class ServerCertificateConfigurationPropertyList extends cdktn.ComplexLis
 }
 export interface TLSInspectionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.99.0/docs/resources/networkfirewall_tls_inspection_configuration#server_certificate_configurations CcTLSInspectionConfiguration#server_certificate_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/hashicorp/awscc/1.112.0/docs/resources/networkfirewall_tls_inspection_configuration#server_certificate_configurations CcTLSInspectionConfiguration#server_certificate_configurations}
     */
     readonly serverCertificateConfigurations?: ServerCertificateConfigurationProperty[] | cdktn.IResolvable;
 }
