@@ -31,10 +31,10 @@
   "dependencies": {
     "@aws-cdk/aws-service-spec": "0.1.222",
     "@aws-cdk/service-spec-types": "0.0.288",
-    "@cdktn/commons": "0.25.1",
-    "@cdktn/provider-schema": "0.25.1",
+    "@cdktn/commons": "0.25.2",
+    "@cdktn/provider-schema": "0.25.2",
     "camelcase": "^6.3.0",
-    "cdktn": "0.25.1",
+    "cdktn": "0.25.2",
     "codemaker": "^1.117.0",
     "constructs": "^10.7.0",
     "fs-extra": "^11.4.0"

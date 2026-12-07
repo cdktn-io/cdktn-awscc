@@ -74,7 +74,8 @@ describe("tools/awscc2cdk/jsii/package.json — the published @cdktn/awscc manif
     expect(pkg.peerDependencies).toEqual({ cdktn: "^0.25.1", constructs: "^10.7.0" });
     // constructs stays pinned to 10.7.0 although cdktn 0.25 widened its peer range (CONTRACT.md)
     expect(pkg.devDependencies.constructs).toBe("10.7.0");
-    expect(pkg.devDependencies.cdktn).toBe("0.25.1");
+    // the peer floor stays ^0.25.1 (no 0.25.2-only API is used); the build pins the release (CONTRACT.md)
+    expect(pkg.devDependencies.cdktn).toBe("0.25.2");
   });
 
   it("carries no hand-written exports map — the generator writes it", () => {

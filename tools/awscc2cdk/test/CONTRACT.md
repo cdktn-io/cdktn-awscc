@@ -986,8 +986,9 @@ Asserted in the default suite (cheap, and it is what has to be right before the 
   `dotnet {namespace: 'Io.Cdktn.AwsCc', packageId: 'Io.Cdktn.AwsCc'}`,
   `go {moduleName: 'github.com/cdktn-io/cdktn-awscc-go'}`;
 * `peerDependencies` exactly `{cdktn: '^0.25.1', constructs: '^10.7.0'}`, with `devDependencies`
-  pinning `cdktn 0.25.1` / `constructs 10.7.0` (the range jsii accepts, iteration-2 finding;
-  cdktn moved from 0.24.0 to 0.25.1 on 2026-12-06);
+  pinning `cdktn 0.25.2` / `constructs 10.7.0` (the range jsii accepts, iteration-2 finding;
+  cdktn moved from 0.24.0 to 0.25.1 on 2026-12-06, and the devDependency to 0.25.2 on 2026-12-07;
+  the peer floor stays `^0.25.1` because 0.25.2 adds no API the generated code uses);
 * no hand-written `exports` map — the generator owns it.
 
 Gated on `RUN_FULL_JSII=1`:
