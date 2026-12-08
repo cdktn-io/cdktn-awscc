@@ -31,6 +31,10 @@
     "types": "./generated/aws-amplify/index.d.ts",
     "default": "./generated/aws-amplify/index.js"
   },
+  "./aws-amplifygen3": {
+    "types": "./generated/aws-amplifygen3/index.d.ts",
+    "default": "./generated/aws-amplifygen3/index.js"
+  },
   "./aws-apigateway": {
     "types": "./generated/aws-apigateway/index.d.ts",
     "default": "./generated/aws-apigateway/index.js"
@@ -94,6 +98,10 @@
   "./aws-arczonalshift": {
     "types": "./generated/aws-arczonalshift/index.d.ts",
     "default": "./generated/aws-arczonalshift/index.js"
+  },
+  "./aws-assurance": {
+    "types": "./generated/aws-assurance/index.d.ts",
+    "default": "./generated/aws-assurance/index.js"
   },
   "./aws-athena": {
     "types": "./generated/aws-athena/index.d.ts",
@@ -207,6 +215,10 @@
     "types": "./generated/aws-cloud9/index.d.ts",
     "default": "./generated/aws-cloud9/index.js"
   },
+  "./aws-cloudextensions": {
+    "types": "./generated/aws-cloudextensions/index.d.ts",
+    "default": "./generated/aws-cloudextensions/index.js"
+  },
   "./aws-cloudformation": {
     "types": "./generated/aws-cloudformation/index.d.ts",
     "default": "./generated/aws-cloudformation/index.js"
@@ -298,6 +310,10 @@
   "./aws-controltower": {
     "types": "./generated/aws-controltower/index.d.ts",
     "default": "./generated/aws-controltower/index.js"
+  },
+  "./aws-credentialbroker": {
+    "types": "./generated/aws-credentialbroker/index.d.ts",
+    "default": "./generated/aws-credentialbroker/index.js"
   },
   "./aws-cur": {
     "types": "./generated/aws-cur/index.d.ts",
@@ -414,6 +430,10 @@
   "./aws-elasticloadbalancing": {
     "types": "./generated/aws-elasticloadbalancing/index.d.ts",
     "default": "./generated/aws-elasticloadbalancing/index.js"
+  },
+  "./aws-elasticloadbalancingproxy": {
+    "types": "./generated/aws-elasticloadbalancingproxy/index.d.ts",
+    "default": "./generated/aws-elasticloadbalancingproxy/index.js"
   },
   "./aws-elasticloadbalancingv2": {
     "types": "./generated/aws-elasticloadbalancingv2/index.d.ts",

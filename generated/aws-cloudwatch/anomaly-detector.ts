@@ -1,48 +1,48 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcAnomalyDetectorProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#configuration CcAnomalyDetector#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#configuration CcAnomalyDetector#configuration}
     */
     readonly configuration?: CcAnomalyDetector.MetricConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
     */
     readonly dimensions?: CcAnomalyDetector.DimensionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_characteristics CcAnomalyDetector#metric_characteristics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_characteristics CcAnomalyDetector#metric_characteristics}
     */
     readonly metricCharacteristics?: CcAnomalyDetector.MetricCharacteristicsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_math_anomaly_detector CcAnomalyDetector#metric_math_anomaly_detector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_math_anomaly_detector CcAnomalyDetector#metric_math_anomaly_detector}
     */
     readonly metricMathAnomalyDetector?: CcAnomalyDetector.MetricMathAnomalyDetectorProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
     */
     readonly namespace?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#single_metric_anomaly_detector CcAnomalyDetector#single_metric_anomaly_detector}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#single_metric_anomaly_detector CcAnomalyDetector#single_metric_anomaly_detector}
     */
     readonly singleMetricAnomalyDetector?: CcAnomalyDetector.SingleMetricAnomalyDetectorProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
     */
     readonly stat?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector awscc_cloudwatch_anomaly_detector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector awscc_cloudwatch_anomaly_detector}
 */
 export class CcAnomalyDetector extends cdktn.TerraformResource {
 
@@ -58,7 +58,7 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAnomalyDetector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAnomalyDetector to import
-    * @param importFromId The id of the existing CcAnomalyDetector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAnomalyDetector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAnomalyDetector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -86,7 +86,7 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector awscc_cloudwatch_anomaly_detector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector awscc_cloudwatch_anomaly_detector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -97,7 +97,7 @@ export class CcAnomalyDetector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_anomaly_detector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -814,11 +814,11 @@ export function ccAnomalyDetectorSingleMetricAnomalyDetectorPropertyToHclTerrafo
 export namespace CcAnomalyDetector {
 export interface RangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#end_time CcAnomalyDetector#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#end_time CcAnomalyDetector#end_time}
     */
     readonly endTime?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#start_time CcAnomalyDetector#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#start_time CcAnomalyDetector#start_time}
     */
     readonly startTime?: string;
 }
@@ -926,11 +926,11 @@ export class RangePropertyList extends cdktn.ComplexList {
 }
 export interface MetricConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#excluded_time_ranges CcAnomalyDetector#excluded_time_ranges}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#excluded_time_ranges CcAnomalyDetector#excluded_time_ranges}
     */
     readonly excludedTimeRanges?: RangeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_time_zone CcAnomalyDetector#metric_time_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_time_zone CcAnomalyDetector#metric_time_zone}
     */
     readonly metricTimeZone?: string;
 }
@@ -1016,11 +1016,11 @@ export class MetricConfigurationPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface DimensionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
     */
     readonly value?: string;
 }
@@ -1128,7 +1128,7 @@ export class DimensionPropertyList extends cdktn.ComplexList {
 }
 export interface MetricCharacteristicsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#periodic_spikes CcAnomalyDetector#periodic_spikes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#periodic_spikes CcAnomalyDetector#periodic_spikes}
     */
     readonly periodicSpikes?: boolean | cdktn.IResolvable;
 }
@@ -1192,11 +1192,11 @@ export class MetricCharacteristicsPropertyOutputReference extends cdktn.ComplexO
 }
 export interface MetricMathAnomalyDetectorMetricDataQueriesMetricStatMetricDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
     */
     readonly value?: string;
 }
@@ -1304,15 +1304,15 @@ export class MetricMathAnomalyDetectorMetricDataQueriesMetricStatMetricDimension
 }
 export interface MetricProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
     */
     readonly dimensions?: MetricMathAnomalyDetectorMetricDataQueriesMetricStatMetricDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
     */
     readonly namespace?: string;
 }
@@ -1420,19 +1420,19 @@ export class MetricPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MetricStatProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric CcAnomalyDetector#metric}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric CcAnomalyDetector#metric}
     */
     readonly metric?: MetricProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#period CcAnomalyDetector#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#period CcAnomalyDetector#period}
     */
     readonly period?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
     */
     readonly stat?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#unit CcAnomalyDetector#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#unit CcAnomalyDetector#unit}
     */
     readonly unit?: string;
 }
@@ -1562,34 +1562,34 @@ export class MetricStatPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MetricDataQueryProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#account_id CcAnomalyDetector#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#account_id CcAnomalyDetector#account_id}
     */
     readonly accountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#expression CcAnomalyDetector#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#expression CcAnomalyDetector#expression}
     */
     readonly expression?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#id CcAnomalyDetector#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#id CcAnomalyDetector#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#label CcAnomalyDetector#label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#label CcAnomalyDetector#label}
     */
     readonly label?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_stat CcAnomalyDetector#metric_stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_stat CcAnomalyDetector#metric_stat}
     */
     readonly metricStat?: MetricStatProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#period CcAnomalyDetector#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#period CcAnomalyDetector#period}
     */
     readonly period?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#return_data CcAnomalyDetector#return_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#return_data CcAnomalyDetector#return_data}
     */
     readonly returnData?: boolean | cdktn.IResolvable;
 }
@@ -1807,7 +1807,7 @@ export class MetricDataQueryPropertyList extends cdktn.ComplexList {
 }
 export interface MetricMathAnomalyDetectorProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_data_queries CcAnomalyDetector#metric_data_queries}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_data_queries CcAnomalyDetector#metric_data_queries}
     */
     readonly metricDataQueries?: MetricDataQueryProperty[] | cdktn.IResolvable;
 }
@@ -1871,11 +1871,11 @@ export class MetricMathAnomalyDetectorPropertyOutputReference extends cdktn.Comp
 }
 export interface SingleMetricAnomalyDetectorDimensionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#name CcAnomalyDetector#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#value CcAnomalyDetector#value}
     */
     readonly value?: string;
 }
@@ -1983,23 +1983,23 @@ export class SingleMetricAnomalyDetectorDimensionsPropertyList extends cdktn.Com
 }
 export interface SingleMetricAnomalyDetectorProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#account_id CcAnomalyDetector#account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#account_id CcAnomalyDetector#account_id}
     */
     readonly accountId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#dimensions CcAnomalyDetector#dimensions}
     */
     readonly dimensions?: SingleMetricAnomalyDetectorDimensionsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#metric_name CcAnomalyDetector#metric_name}
     */
     readonly metricName?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#namespace CcAnomalyDetector#namespace}
     */
     readonly namespace?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_anomaly_detector#stat CcAnomalyDetector#stat}
     */
     readonly stat?: string;
 }

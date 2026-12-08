@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcDomainAccessGrantForOrganizationProps extends cdktn.Terraform
     /**
     * The ID of the organization domain the grant belongs to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#domain_id CcDomainAccessGrantForOrganization#domain_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#domain_id CcDomainAccessGrantForOrganization#domain_id}
     */
     readonly domainId: string;
     /**
     * A name that identifies the access grant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#name CcDomainAccessGrantForOrganization#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#name CcDomainAccessGrantForOrganization#name}
     */
     readonly name: string;
     /**
     * The permission granted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#permission CcDomainAccessGrantForOrganization#permission}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#permission CcDomainAccessGrantForOrganization#permission}
     */
     readonly permission: string;
     /**
     * The principal receiving the grant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal CcDomainAccessGrantForOrganization#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal CcDomainAccessGrantForOrganization#principal}
     */
     readonly principal: CcDomainAccessGrantForOrganization.PrincipalProperty;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#tags CcDomainAccessGrantForOrganization#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#tags CcDomainAccessGrantForOrganization#tags}
     */
     readonly tags?: CcDomainAccessGrantForOrganization.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization awscc_cloudwatch_domain_access_grant_for_organization}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization awscc_cloudwatch_domain_access_grant_for_organization}
 */
 export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
     * Generates CDKTN code for importing a CcDomainAccessGrantForOrganization resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomainAccessGrantForOrganization to import
-    * @param importFromId The id of the existing CcDomainAccessGrantForOrganization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomainAccessGrantForOrganization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomainAccessGrantForOrganization to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization awscc_cloudwatch_domain_access_grant_for_organization} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization awscc_cloudwatch_domain_access_grant_for_organization} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcDomainAccessGrantForOrganization extends cdktn.TerraformResource 
             terraformResourceType: 'awscc_cloudwatch_domain_access_grant_for_organization',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -394,13 +394,13 @@ export interface PrincipalAttributesProperty {
     /**
     * The attribute name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#key CcDomainAccessGrantForOrganization#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#key CcDomainAccessGrantForOrganization#key}
     */
     readonly key?: string;
     /**
     * The attribute value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#value CcDomainAccessGrantForOrganization#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#value CcDomainAccessGrantForOrganization#value}
     */
     readonly value?: string;
 }
@@ -510,19 +510,19 @@ export interface PrincipalProperty {
     /**
     * Attribute key-value pairs that select the principals the grant applies to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_attributes CcDomainAccessGrantForOrganization#principal_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_attributes CcDomainAccessGrantForOrganization#principal_attributes}
     */
     readonly principalAttributes?: PrincipalAttributesProperty[] | cdktn.IResolvable;
     /**
     * The identifier of the principal, such as an IAM role ARN or an Identity Center user ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_id CcDomainAccessGrantForOrganization#principal_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_id CcDomainAccessGrantForOrganization#principal_id}
     */
     readonly principalId?: string;
     /**
     * The type of principal the grant is issued to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_type CcDomainAccessGrantForOrganization#principal_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#principal_type CcDomainAccessGrantForOrganization#principal_type}
     */
     readonly principalType: string;
 }
@@ -629,13 +629,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#key CcDomainAccessGrantForOrganization#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#key CcDomainAccessGrantForOrganization#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_access_grant_for_organization#value CcDomainAccessGrantForOrganization#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_access_grant_for_organization#value CcDomainAccessGrantForOrganization#value}
     */
     readonly value?: string;
 }

@@ -10,6 +10,7 @@ export * from './dashboard';
 export * from './domain';
 export * from './domain-access-grant-for-organization';
 export * from './domain-for-organization';
+export * from './experiment';
 export * from './insight-rule';
 export * from './integration';
 export * from './log-alarm';

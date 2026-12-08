@@ -1,96 +1,114 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcFirewallProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#availability_zone_change_protection CcFirewall#availability_zone_change_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#availability_zone_change_protection CcFirewall#availability_zone_change_protection}
     */
     readonly availabilityZoneChangeProtection?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#availability_zone_mappings CcFirewall#availability_zone_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#availability_zone_mappings CcFirewall#availability_zone_mappings}
     */
     readonly availabilityZoneMappings?: CcFirewall.AvailabilityZoneMappingProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#delete_protection CcFirewall#delete_protection}
+    * Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#delete_associated_nat_gateways CcFirewall#delete_associated_nat_gateways}
+    */
+    readonly deleteAssociatedNatGateways?: boolean | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#delete_protection CcFirewall#delete_protection}
     */
     readonly deleteProtection?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#description CcFirewall#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#description CcFirewall#description}
     */
     readonly description?: string;
     /**
     * The types of analysis to enable for the firewall. Can be TLS_SNI, HTTP_HOST, or both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#enabled_analysis_types CcFirewall#enabled_analysis_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#enabled_analysis_types CcFirewall#enabled_analysis_types}
     */
     readonly enabledAnalysisTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#firewall_name CcFirewall#firewall_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#firewall_name CcFirewall#firewall_name}
     */
     readonly firewallName: string;
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#firewall_policy_arn CcFirewall#firewall_policy_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#firewall_policy_arn CcFirewall#firewall_policy_arn}
     */
     readonly firewallPolicyArn: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#firewall_policy_change_protection CcFirewall#firewall_policy_change_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#firewall_policy_change_protection CcFirewall#firewall_policy_change_protection}
     */
     readonly firewallPolicyChangeProtection?: boolean | cdktn.IResolvable;
     /**
-    * The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+    * NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#nat_gateway_mappings CcFirewall#nat_gateway_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#nat_gateway_create_mappings CcFirewall#nat_gateway_create_mappings}
+    */
+    readonly natGatewayCreateMappings?: CcFirewall.NatGatewayCreateMappingsProperty[] | cdktn.IResolvable;
+    /**
+    * Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#nat_gateway_mappings CcFirewall#nat_gateway_mappings}
     */
     readonly natGatewayMappings?: CcFirewall.NatGatewayMappingProperty[] | cdktn.IResolvable;
     /**
-    * Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+    * Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#no_source_preservation CcFirewall#no_source_preservation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#no_source_preservation CcFirewall#no_source_preservation}
     */
     readonly noSourcePreservation?: boolean | cdktn.IResolvable;
     /**
     * The proxy listener configuration for a proxy-mode (no source preservation) firewall.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#proxy_settings CcFirewall#proxy_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#proxy_settings CcFirewall#proxy_settings}
     */
     readonly proxySettings?: CcFirewall.ProxySettingsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#subnet_change_protection CcFirewall#subnet_change_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_change_protection CcFirewall#subnet_change_protection}
     */
     readonly subnetChangeProtection?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#subnet_mappings CcFirewall#subnet_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_mappings CcFirewall#subnet_mappings}
     */
     readonly subnetMappings?: CcFirewall.SubnetMappingProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#tags CcFirewall#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#tags CcFirewall#tags}
     */
     readonly tags?: CcFirewall.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#transit_gateway_id CcFirewall#transit_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#transit_gateway_id CcFirewall#transit_gateway_id}
     */
     readonly transitGatewayId?: string;
     /**
-    * The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+    * For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#vpc_endpoint CcFirewall#vpc_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#transparent_filtering_nat_scope CcFirewall#transparent_filtering_nat_scope}
+    */
+    readonly transparentFilteringNatScope?: string;
+    /**
+    * The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#vpc_endpoint CcFirewall#vpc_endpoint}
     */
     readonly vpcEndpoint?: CcFirewall.VpcEndpointProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#vpc_id CcFirewall#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#vpc_id CcFirewall#vpc_id}
     */
     readonly vpcId?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall awscc_networkfirewall_firewall}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall awscc_networkfirewall_firewall}
 */
 export class CcFirewall extends cdktn.TerraformResource {
 
@@ -106,7 +124,7 @@ export class CcFirewall extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcFirewall resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcFirewall to import
-    * @param importFromId The id of the existing CcFirewall that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcFirewall that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcFirewall to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -132,7 +150,7 @@ export class CcFirewall extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall awscc_networkfirewall_firewall} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall awscc_networkfirewall_firewall} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -143,7 +161,7 @@ export class CcFirewall extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkfirewall_firewall',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -160,12 +178,14 @@ export class CcFirewall extends cdktn.TerraformResource {
     public _hydrate(config: CcFirewallProps) {
         if (config.availabilityZoneChangeProtection !== undefined) { this._availabilityZoneChangeProtection = config.availabilityZoneChangeProtection; }
         if (config.availabilityZoneMappings !== undefined) { this._availabilityZoneMappings.internalValue = config.availabilityZoneMappings; }
+        if (config.deleteAssociatedNatGateways !== undefined) { this._deleteAssociatedNatGateways = config.deleteAssociatedNatGateways; }
         if (config.deleteProtection !== undefined) { this._deleteProtection = config.deleteProtection; }
         if (config.description !== undefined) { this._description = config.description; }
         if (config.enabledAnalysisTypes !== undefined) { this._enabledAnalysisTypes = config.enabledAnalysisTypes; }
         if (config.firewallName !== undefined) { this._firewallName = config.firewallName; }
         if (config.firewallPolicyArn !== undefined) { this._firewallPolicyArn = config.firewallPolicyArn; }
         if (config.firewallPolicyChangeProtection !== undefined) { this._firewallPolicyChangeProtection = config.firewallPolicyChangeProtection; }
+        if (config.natGatewayCreateMappings !== undefined) { this._natGatewayCreateMappings.internalValue = config.natGatewayCreateMappings; }
         if (config.natGatewayMappings !== undefined) { this._natGatewayMappings.internalValue = config.natGatewayMappings; }
         if (config.noSourcePreservation !== undefined) { this._noSourcePreservation = config.noSourcePreservation; }
         if (config.proxySettings !== undefined) { this._proxySettings.internalValue = config.proxySettings; }
@@ -173,6 +193,7 @@ export class CcFirewall extends cdktn.TerraformResource {
         if (config.subnetMappings !== undefined) { this._subnetMappings.internalValue = config.subnetMappings; }
         if (config.tags !== undefined) { this._tags.internalValue = config.tags; }
         if (config.transitGatewayId !== undefined) { this._transitGatewayId = config.transitGatewayId; }
+        if (config.transparentFilteringNatScope !== undefined) { this._transparentFilteringNatScope = config.transparentFilteringNatScope; }
         if (config.vpcEndpoint !== undefined) { this._vpcEndpoint.internalValue = config.vpcEndpoint; }
         if (config.vpcId !== undefined) { this._vpcId = config.vpcId; }
     }
@@ -214,6 +235,22 @@ export class CcFirewall extends cdktn.TerraformResource {
     // Temporarily expose input value. Use with caution.
     public get availabilityZoneMappingsInput() {
         return this._availabilityZoneMappings.internalValue;
+    }
+
+    // delete_associated_nat_gateways - computed: true, optional: true, required: false
+    private _deleteAssociatedNatGateways?: boolean | cdktn.IResolvable; 
+    public get deleteAssociatedNatGateways() {
+        return this.getBooleanAttribute('delete_associated_nat_gateways');
+    }
+    public set deleteAssociatedNatGateways(value: boolean | cdktn.IResolvable) {
+        this._deleteAssociatedNatGateways = value;
+    }
+    public resetDeleteAssociatedNatGateways() {
+        this._deleteAssociatedNatGateways = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get deleteAssociatedNatGatewaysInput() {
+        return this._deleteAssociatedNatGateways;
     }
 
     // delete_protection - computed: true, optional: true, required: false
@@ -324,6 +361,22 @@ export class CcFirewall extends cdktn.TerraformResource {
     // id - computed: true, optional: false, required: false
     public get id() {
         return this.getStringAttribute('id');
+    }
+
+    // nat_gateway_create_mappings - computed: true, optional: true, required: false
+    private _natGatewayCreateMappings = new CcFirewall.NatGatewayCreateMappingsPropertyList(this, "nat_gateway_create_mappings", true);
+    public get natGatewayCreateMappings() {
+        return this._natGatewayCreateMappings;
+    }
+    public putNatGatewayCreateMappings(value: CcFirewall.NatGatewayCreateMappingsProperty[] | cdktn.IResolvable) {
+        this._natGatewayCreateMappings.internalValue = value;
+    }
+    public resetNatGatewayCreateMappings() {
+        this._natGatewayCreateMappings.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get natGatewayCreateMappingsInput() {
+        return this._natGatewayCreateMappings.internalValue;
     }
 
     // nat_gateway_mappings - computed: true, optional: true, required: false
@@ -448,6 +501,22 @@ export class CcFirewall extends cdktn.TerraformResource {
         return this._transitGatewayId;
     }
 
+    // transparent_filtering_nat_scope - computed: true, optional: true, required: false
+    private _transparentFilteringNatScope?: string; 
+    public get transparentFilteringNatScope() {
+        return this.getStringAttribute('transparent_filtering_nat_scope');
+    }
+    public set transparentFilteringNatScope(value: string) {
+        this._transparentFilteringNatScope = value;
+    }
+    public resetTransparentFilteringNatScope() {
+        this._transparentFilteringNatScope = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get transparentFilteringNatScopeInput() {
+        return this._transparentFilteringNatScope;
+    }
+
     // vpc_endpoint - computed: true, optional: true, required: false
     private _vpcEndpoint = new CcFirewall.VpcEndpointPropertyOutputReference(this, "vpc_endpoint");
     public get vpcEndpoint() {
@@ -488,12 +557,14 @@ export class CcFirewall extends cdktn.TerraformResource {
         return {
             availability_zone_change_protection: cdktn.booleanToTerraform(this._availabilityZoneChangeProtection),
             availability_zone_mappings: cdktn.listMapper(ccFirewallAvailabilityZoneMappingPropertyToTerraform, false)(this._availabilityZoneMappings.internalValue),
+            delete_associated_nat_gateways: cdktn.booleanToTerraform(this._deleteAssociatedNatGateways),
             delete_protection: cdktn.booleanToTerraform(this._deleteProtection),
             description: cdktn.stringToTerraform(this._description),
             enabled_analysis_types: cdktn.listMapper(cdktn.stringToTerraform, false)(this._enabledAnalysisTypes),
             firewall_name: cdktn.stringToTerraform(this._firewallName),
             firewall_policy_arn: cdktn.stringToTerraform(this._firewallPolicyArn),
             firewall_policy_change_protection: cdktn.booleanToTerraform(this._firewallPolicyChangeProtection),
+            nat_gateway_create_mappings: cdktn.listMapper(ccFirewallNatGatewayCreateMappingsPropertyToTerraform, false)(this._natGatewayCreateMappings.internalValue),
             nat_gateway_mappings: cdktn.listMapper(ccFirewallNatGatewayMappingPropertyToTerraform, false)(this._natGatewayMappings.internalValue),
             no_source_preservation: cdktn.booleanToTerraform(this._noSourcePreservation),
             proxy_settings: ccFirewallProxySettingsPropertyToTerraform(this._proxySettings.internalValue),
@@ -501,6 +572,7 @@ export class CcFirewall extends cdktn.TerraformResource {
             subnet_mappings: cdktn.listMapper(ccFirewallSubnetMappingPropertyToTerraform, false)(this._subnetMappings.internalValue),
             tags: cdktn.listMapper(ccFirewallTagPropertyToTerraform, false)(this._tags.internalValue),
             transit_gateway_id: cdktn.stringToTerraform(this._transitGatewayId),
+            transparent_filtering_nat_scope: cdktn.stringToTerraform(this._transparentFilteringNatScope),
             vpc_endpoint: ccFirewallVpcEndpointPropertyToTerraform(this._vpcEndpoint.internalValue),
             vpc_id: cdktn.stringToTerraform(this._vpcId),
         };
@@ -519,6 +591,12 @@ export class CcFirewall extends cdktn.TerraformResource {
                 isBlock: true,
                 type: "set",
                 storageClassType: "CcFirewall.AvailabilityZoneMappingPropertyList",
+            },
+            delete_associated_nat_gateways: {
+                value: cdktn.booleanToHclTerraform(this._deleteAssociatedNatGateways),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "boolean",
             },
             delete_protection: {
                 value: cdktn.booleanToHclTerraform(this._deleteProtection),
@@ -555,6 +633,12 @@ export class CcFirewall extends cdktn.TerraformResource {
                 isBlock: false,
                 type: "simple",
                 storageClassType: "boolean",
+            },
+            nat_gateway_create_mappings: {
+                value: cdktn.listMapperHcl(ccFirewallNatGatewayCreateMappingsPropertyToHclTerraform, false)(this._natGatewayCreateMappings.internalValue),
+                isBlock: true,
+                type: "set",
+                storageClassType: "CcFirewall.NatGatewayCreateMappingsPropertyList",
             },
             nat_gateway_mappings: {
                 value: cdktn.listMapperHcl(ccFirewallNatGatewayMappingPropertyToHclTerraform, false)(this._natGatewayMappings.internalValue),
@@ -598,6 +682,12 @@ export class CcFirewall extends cdktn.TerraformResource {
                 type: "simple",
                 storageClassType: "string",
             },
+            transparent_filtering_nat_scope: {
+                value: cdktn.stringToHclTerraform(this._transparentFilteringNatScope),
+                isBlock: false,
+                type: "simple",
+                storageClassType: "string",
+            },
             vpc_endpoint: {
                 value: ccFirewallVpcEndpointPropertyToHclTerraform(this._vpcEndpoint.internalValue),
                 isBlock: true,
@@ -636,6 +726,50 @@ export function ccFirewallAvailabilityZoneMappingPropertyToHclTerraform(struct?:
     const attrs = {
         availability_zone: {
             value: cdktn.stringToHclTerraform(struct!.availabilityZone),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccFirewallNatGatewayCreateMappingsPropertyToTerraform(struct?: CcFirewall.NatGatewayCreateMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        allocation_ids: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.allocationIds),
+        private_ips: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.privateIps),
+        subnet_id: cdktn.stringToTerraform(struct!.subnetId),
+    }
+}
+
+
+export function ccFirewallNatGatewayCreateMappingsPropertyToHclTerraform(struct?: CcFirewall.NatGatewayCreateMappingsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        allocation_ids: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.allocationIds),
+            isBlock: false,
+            type: "set",
+            storageClassType: "stringList",
+        },
+        private_ips: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.privateIps),
+            isBlock: false,
+            type: "set",
+            storageClassType: "stringList",
+        },
+        subnet_id: {
+            value: cdktn.stringToHclTerraform(struct!.subnetId),
             isBlock: false,
             type: "simple",
             storageClassType: "string",
@@ -897,7 +1031,7 @@ export interface AvailabilityZoneMappingProperty {
     /**
     * A AvailabilityZone
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#availability_zone CcFirewall#availability_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#availability_zone CcFirewall#availability_zone}
     */
     readonly availabilityZone?: string;
 }
@@ -981,11 +1115,155 @@ export class AvailabilityZoneMappingPropertyList extends cdktn.ComplexList {
         return new AvailabilityZoneMappingPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
+export interface NatGatewayCreateMappingsProperty {
+    /**
+    * The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#allocation_ids CcFirewall#allocation_ids}
+    */
+    readonly allocationIds?: string[];
+    /**
+    * The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#private_ips CcFirewall#private_ips}
+    */
+    readonly privateIps?: string[];
+    /**
+    * The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_id CcFirewall#subnet_id}
+    */
+    readonly subnetId?: string;
+}
+export class NatGatewayCreateMappingsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectIndex the index of this item in the list
+    * @param complexObjectIsFromSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectIndex: number, complexObjectIsFromSet: boolean) {
+        super(terraformResource, terraformAttribute, complexObjectIsFromSet, complexObjectIndex);
+    }
+
+    public get internalValue(): NatGatewayCreateMappingsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._allocationIds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.allocationIds = this._allocationIds;
+        }
+        if (this._privateIps !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.privateIps = this._privateIps;
+        }
+        if (this._subnetId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.subnetId = this._subnetId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: NatGatewayCreateMappingsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._allocationIds = undefined;
+            this._privateIps = undefined;
+            this._subnetId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._allocationIds = value.allocationIds;
+            this._privateIps = value.privateIps;
+            this._subnetId = value.subnetId;
+        }
+    }
+
+    // allocation_ids - computed: true, optional: true, required: false
+    private _allocationIds?: string[]; 
+    public get allocationIds() {
+        return cdktn.Fn.tolist(this.getListAttribute('allocation_ids'));
+    }
+    public set allocationIds(value: string[]) {
+        this._allocationIds = value;
+    }
+    public resetAllocationIds() {
+        this._allocationIds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get allocationIdsInput() {
+        return this._allocationIds;
+    }
+
+    // private_ips - computed: true, optional: true, required: false
+    private _privateIps?: string[]; 
+    public get privateIps() {
+        return cdktn.Fn.tolist(this.getListAttribute('private_ips'));
+    }
+    public set privateIps(value: string[]) {
+        this._privateIps = value;
+    }
+    public resetPrivateIps() {
+        this._privateIps = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get privateIpsInput() {
+        return this._privateIps;
+    }
+
+    // subnet_id - computed: true, optional: true, required: false
+    private _subnetId?: string; 
+    public get subnetId() {
+        return this.getStringAttribute('subnet_id');
+    }
+    public set subnetId(value: string) {
+        this._subnetId = value;
+    }
+    public resetSubnetId() {
+        this._subnetId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get subnetIdInput() {
+        return this._subnetId;
+    }
+}
+
+export class NatGatewayCreateMappingsPropertyList extends cdktn.ComplexList {
+    public internalValue? : NatGatewayCreateMappingsProperty[] | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param wrapsSet whether the list is wrapping a set (will add tolist() to be able to access an item via an index)
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, wrapsSet: boolean) {
+        super(terraformResource, terraformAttribute, wrapsSet);
+    }
+
+    /**
+    * @param index the index of the item to return
+    */
+    public get(index: number): NatGatewayCreateMappingsPropertyOutputReference {
+        return new NatGatewayCreateMappingsPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
+    }
+}
 export interface NatGatewayMappingProperty {
     /**
     * The unique identifier of a NAT gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#nat_gateway_id CcFirewall#nat_gateway_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#nat_gateway_id CcFirewall#nat_gateway_id}
     */
     readonly natGatewayId?: string;
 }
@@ -1073,13 +1351,13 @@ export interface ListenerPropertyProperty {
     /**
     * The port the proxy listener accepts traffic on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#port CcFirewall#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#port CcFirewall#port}
     */
     readonly port?: number;
     /**
     * The protocol the proxy listener uses.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#type CcFirewall#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#type CcFirewall#type}
     */
     readonly type?: string;
 }
@@ -1187,7 +1465,7 @@ export class ListenerPropertyPropertyList extends cdktn.ComplexList {
 }
 export interface ProxySettingsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#listener_properties CcFirewall#listener_properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#listener_properties CcFirewall#listener_properties}
     */
     readonly listenerProperties?: ListenerPropertyProperty[] | cdktn.IResolvable;
 }
@@ -1253,13 +1531,13 @@ export interface SubnetMappingProperty {
     /**
     * A IPAddressType
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#ip_address_type CcFirewall#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#ip_address_type CcFirewall#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * A SubnetId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#subnet_id CcFirewall#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_id CcFirewall#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -1367,11 +1645,11 @@ export class SubnetMappingPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#key CcFirewall#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#key CcFirewall#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#value CcFirewall#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#value CcFirewall#value}
     */
     readonly value?: string;
 }
@@ -1481,13 +1759,13 @@ export interface SubnetMappingsProperty {
     /**
     * A IPAddressType
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#ip_address_type CcFirewall#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#ip_address_type CcFirewall#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * A SubnetId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#subnet_id CcFirewall#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_id CcFirewall#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -1595,13 +1873,13 @@ export class SubnetMappingsPropertyList extends cdktn.ComplexList {
 }
 export interface VpcEndpointProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#subnet_mappings CcFirewall#subnet_mappings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#subnet_mappings CcFirewall#subnet_mappings}
     */
     readonly subnetMappings?: SubnetMappingsProperty[] | cdktn.IResolvable;
     /**
     * The unique identifier of the VPC for the firewall endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_firewall#vpc_id CcFirewall#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_firewall#vpc_id CcFirewall#vpc_id}
     */
     readonly vpcId?: string;
 }

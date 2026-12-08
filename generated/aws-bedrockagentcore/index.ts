@@ -11,6 +11,7 @@ export * from './evaluator';
 export * from './gateway';
 export * from './gateway-rate-limit';
 export * from './gateway-rule';
+export * from './gateway-target';
 export * from './harness';
 export * from './harness-endpoint';
 export * from './memory';

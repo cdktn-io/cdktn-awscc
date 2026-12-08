@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcApplicationsListProps extends cdktn.TerraformMetaArguments {
     /**
     * An array of applications in the Firewall Manager applications list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#apps_list CcApplicationsList#apps_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#apps_list CcApplicationsList#apps_list}
     */
     readonly appsList: CcApplicationsList.AppProperty[] | cdktn.IResolvable;
     /**
     * The name of the Firewall Manager applications list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#list_name CcApplicationsList#list_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#list_name CcApplicationsList#list_name}
     */
     readonly listName: string;
     /**
     * An array of key-value pairs to apply to the applications list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#tags CcApplicationsList#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#tags CcApplicationsList#tags}
     */
     readonly tags?: CcApplicationsList.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list awscc_fms_applications_list}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list awscc_fms_applications_list}
 */
 export class CcApplicationsList extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcApplicationsList extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplicationsList resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplicationsList to import
-    * @param importFromId The id of the existing CcApplicationsList that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplicationsList that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplicationsList to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -65,7 +65,7 @@ export class CcApplicationsList extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list awscc_fms_applications_list} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list awscc_fms_applications_list} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +76,7 @@ export class CcApplicationsList extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_fms_applications_list',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -295,19 +295,19 @@ export interface AppProperty {
     /**
     * The application's name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#app_name CcApplicationsList#app_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#app_name CcApplicationsList#app_name}
     */
     readonly appName: string;
     /**
     * The application's port number, for example 80.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#port CcApplicationsList#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#port CcApplicationsList#port}
     */
     readonly port: number;
     /**
     * The IP protocol name or number. The name can be one of tcp, udp, or icmp. For information on possible numbers, see Protocol Numbers (https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#protocol CcApplicationsList#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#protocol CcApplicationsList#protocol}
     */
     readonly protocol: string;
 }
@@ -430,13 +430,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#key CcApplicationsList#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#key CcApplicationsList#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/fms_applications_list#value CcApplicationsList#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/fms_applications_list#value CcApplicationsList#value}
     */
     readonly value?: string;
 }

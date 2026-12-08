@@ -1,36 +1,36 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcReportGroupProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#delete_reports CcReportGroup#delete_reports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#delete_reports CcReportGroup#delete_reports}
     */
     readonly deleteReports?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#export_config CcReportGroup#export_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#export_config CcReportGroup#export_config}
     */
     readonly exportConfig: CcReportGroup.ReportExportConfigProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#name CcReportGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#name CcReportGroup#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#tags CcReportGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#tags CcReportGroup#tags}
     */
     readonly tags?: CcReportGroup.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#type CcReportGroup#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#type CcReportGroup#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group awscc_codebuild_report_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group awscc_codebuild_report_group}
 */
 export class CcReportGroup extends cdktn.TerraformResource {
 
@@ -46,7 +46,7 @@ export class CcReportGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReportGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReportGroup to import
-    * @param importFromId The id of the existing CcReportGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReportGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReportGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -68,7 +68,7 @@ export class CcReportGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group awscc_codebuild_report_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group awscc_codebuild_report_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -79,7 +79,7 @@ export class CcReportGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_codebuild_report_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -387,27 +387,27 @@ export function ccReportGroupTagPropertyToHclTerraform(struct?: CcReportGroup.Ta
 export namespace CcReportGroup {
 export interface S3ReportExportConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#bucket CcReportGroup#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#bucket CcReportGroup#bucket}
     */
     readonly bucket?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#bucket_owner CcReportGroup#bucket_owner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#bucket_owner CcReportGroup#bucket_owner}
     */
     readonly bucketOwner?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#encryption_disabled CcReportGroup#encryption_disabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#encryption_disabled CcReportGroup#encryption_disabled}
     */
     readonly encryptionDisabled?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#encryption_key CcReportGroup#encryption_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#encryption_key CcReportGroup#encryption_key}
     */
     readonly encryptionKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#packaging CcReportGroup#packaging}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#packaging CcReportGroup#packaging}
     */
     readonly packaging?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#path CcReportGroup#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#path CcReportGroup#path}
     */
     readonly path?: string;
 }
@@ -581,11 +581,11 @@ export class S3ReportExportConfigPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface ReportExportConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#export_config_type CcReportGroup#export_config_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#export_config_type CcReportGroup#export_config_type}
     */
     readonly exportConfigType: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#s3_destination CcReportGroup#s3_destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#s3_destination CcReportGroup#s3_destination}
     */
     readonly s3Destination?: S3ReportExportConfigProperty;
 }
@@ -668,11 +668,11 @@ export class ReportExportConfigPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#key CcReportGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#key CcReportGroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/codebuild_report_group#value CcReportGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/codebuild_report_group#value CcReportGroup#value}
     */
     readonly value?: string;
 }

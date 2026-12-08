@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,67 +10,67 @@ export interface CcInstrumentationConfigProps extends cdktn.TerraformMetaArgumen
     /**
     * Client-side filters that target specific instances. Each object is AND-matched on keys, multiple objects are OR-matched.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#attribute_filters CcInstrumentationConfig#attribute_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#attribute_filters CcInstrumentationConfig#attribute_filters}
     */
     readonly attributeFilters?: { [key: string]: string }[] | cdktn.IResolvable;
     /**
     * Specifies what to capture when the instrumentation point is hit.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_configuration CcInstrumentationConfig#capture_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_configuration CcInstrumentationConfig#capture_configuration}
     */
     readonly captureConfiguration: CcInstrumentationConfig.CaptureConfigurationProperty;
     /**
     * An optional short description that explains the purpose of this instrumentation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#description CcInstrumentationConfig#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#description CcInstrumentationConfig#description}
     */
     readonly description?: string;
     /**
     * The environment that the service is running in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#environment CcInstrumentationConfig#environment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#environment CcInstrumentationConfig#environment}
     */
     readonly environment: string;
     /**
     * The timestamp after which this configuration is no longer served. For BREAKPOINT only; defaults to 24 hours.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#expires_at CcInstrumentationConfig#expires_at}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#expires_at CcInstrumentationConfig#expires_at}
     */
     readonly expiresAt?: string;
     /**
     * Type of instrumentation: BREAKPOINT (temporary, expires after 24 hours) or PROBE (permanent, persists until deleted).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#instrumentation_type CcInstrumentationConfig#instrumentation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#instrumentation_type CcInstrumentationConfig#instrumentation_type}
     */
     readonly instrumentationType: string;
     /**
     * The location where instrumentation should be applied.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#location CcInstrumentationConfig#location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#location CcInstrumentationConfig#location}
     */
     readonly location: CcInstrumentationConfig.LocationProperty;
     /**
     * The name of the service to instrument. This should match the service.name resource attribute reported by the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#service CcInstrumentationConfig#service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#service CcInstrumentationConfig#service}
     */
     readonly service: string;
     /**
     * The telemetry signal type to emit for this instrumentation. The supported value is SNAPSHOT.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#signal_type CcInstrumentationConfig#signal_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#signal_type CcInstrumentationConfig#signal_type}
     */
     readonly signalType: string;
     /**
     * An optional list of key-value pairs to associate with the instrumentation configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#tags CcInstrumentationConfig#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#tags CcInstrumentationConfig#tags}
     */
     readonly tags?: CcInstrumentationConfig.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config awscc_applicationsignals_instrumentation_config}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config awscc_applicationsignals_instrumentation_config}
 */
 export class CcInstrumentationConfig extends cdktn.TerraformResource {
 
@@ -86,7 +86,7 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInstrumentationConfig resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInstrumentationConfig to import
-    * @param importFromId The id of the existing CcInstrumentationConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInstrumentationConfig that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInstrumentationConfig to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -111,7 +111,7 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config awscc_applicationsignals_instrumentation_config} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config awscc_applicationsignals_instrumentation_config} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -122,7 +122,7 @@ export class CcInstrumentationConfig extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_applicationsignals_instrumentation_config',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -710,49 +710,49 @@ export interface CaptureLimitsConfigProperty {
     /**
     * Maximum nesting depth to traverse inside collections.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_collection_depth CcInstrumentationConfig#max_collection_depth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_collection_depth CcInstrumentationConfig#max_collection_depth}
     */
     readonly maxCollectionDepth?: number;
     /**
     * Maximum number of items to capture from any collection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_collection_width CcInstrumentationConfig#max_collection_width}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_collection_width CcInstrumentationConfig#max_collection_width}
     */
     readonly maxCollectionWidth?: number;
     /**
     * Maximum number of fields to capture for any object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_fields_per_object CcInstrumentationConfig#max_fields_per_object}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_fields_per_object CcInstrumentationConfig#max_fields_per_object}
     */
     readonly maxFieldsPerObject?: number;
     /**
     * Maximum number of times the instrumentation point can be hit before disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_hits CcInstrumentationConfig#max_hits}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_hits CcInstrumentationConfig#max_hits}
     */
     readonly maxHits?: number;
     /**
     * Maximum depth for nested object traversal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_object_depth CcInstrumentationConfig#max_object_depth}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_object_depth CcInstrumentationConfig#max_object_depth}
     */
     readonly maxObjectDepth?: number;
     /**
     * Maximum number of stack frames to capture.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_stack_frames CcInstrumentationConfig#max_stack_frames}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_stack_frames CcInstrumentationConfig#max_stack_frames}
     */
     readonly maxStackFrames?: number;
     /**
     * Maximum total size in bytes of a captured stack trace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_stack_trace_size CcInstrumentationConfig#max_stack_trace_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_stack_trace_size CcInstrumentationConfig#max_stack_trace_size}
     */
     readonly maxStackTraceSize?: number;
     /**
     * Maximum length of captured string values in characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#max_string_length CcInstrumentationConfig#max_string_length}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#max_string_length CcInstrumentationConfig#max_string_length}
     */
     readonly maxStringLength?: number;
 }
@@ -972,31 +972,31 @@ export interface CodeCaptureConfigurationProperty {
     /**
     * The function arguments to capture.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_arguments CcInstrumentationConfig#capture_arguments}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_arguments CcInstrumentationConfig#capture_arguments}
     */
     readonly captureArguments?: string[];
     /**
     * Safety limits that bound what is captured.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_limits CcInstrumentationConfig#capture_limits}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_limits CcInstrumentationConfig#capture_limits}
     */
     readonly captureLimits: CaptureLimitsConfigProperty;
     /**
     * The local variables to capture by name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_locals CcInstrumentationConfig#capture_locals}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_locals CcInstrumentationConfig#capture_locals}
     */
     readonly captureLocals?: string[];
     /**
     * Whether to capture the return value. Defaults to false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_return CcInstrumentationConfig#capture_return}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_return CcInstrumentationConfig#capture_return}
     */
     readonly captureReturn?: boolean | cdktn.IResolvable;
     /**
     * Whether to capture a stack trace. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#capture_stack_trace CcInstrumentationConfig#capture_stack_trace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#capture_stack_trace CcInstrumentationConfig#capture_stack_trace}
     */
     readonly captureStackTrace?: boolean | cdktn.IResolvable;
 }
@@ -1147,7 +1147,7 @@ export interface CaptureConfigurationProperty {
     /**
     * Defines what data to capture for code-level instrumentation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#code_capture CcInstrumentationConfig#code_capture}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#code_capture CcInstrumentationConfig#code_capture}
     */
     readonly codeCapture: CodeCaptureConfigurationProperty;
 }
@@ -1210,37 +1210,37 @@ export interface CodeLocationProperty {
     /**
     * The class or type name that contains the method.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#class_name CcInstrumentationConfig#class_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#class_name CcInstrumentationConfig#class_name}
     */
     readonly className?: string;
     /**
     * The package, module, or namespace that contains the target code.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#code_unit CcInstrumentationConfig#code_unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#code_unit CcInstrumentationConfig#code_unit}
     */
     readonly codeUnit?: string;
     /**
     * The source file path relative to the project or source root.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#file_path CcInstrumentationConfig#file_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#file_path CcInstrumentationConfig#file_path}
     */
     readonly filePath: string;
     /**
     * The programming language for this instrumentation point.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#language CcInstrumentationConfig#language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#language CcInstrumentationConfig#language}
     */
     readonly language: string;
     /**
     * The line number to instrument.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#line_number CcInstrumentationConfig#line_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#line_number CcInstrumentationConfig#line_number}
     */
     readonly lineNumber?: number;
     /**
     * The method or function name to instrument.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#method_name CcInstrumentationConfig#method_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#method_name CcInstrumentationConfig#method_name}
     */
     readonly methodName?: string;
 }
@@ -1410,7 +1410,7 @@ export interface LocationProperty {
     /**
     * Identifies a code location to instrument.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#code_location CcInstrumentationConfig#code_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#code_location CcInstrumentationConfig#code_location}
     */
     readonly codeLocation: CodeLocationProperty;
 }
@@ -1473,13 +1473,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#key CcInstrumentationConfig#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#key CcInstrumentationConfig#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/applicationsignals_instrumentation_config#value CcInstrumentationConfig#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/applicationsignals_instrumentation_config#value CcInstrumentationConfig#value}
     */
     readonly value?: string;
 }

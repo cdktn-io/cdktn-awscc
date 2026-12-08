@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcSiteToSiteVpnAttachmentProps extends cdktn.TerraformMetaArgum
     /**
     * The ID of a core network where you're creating a site-to-site VPN attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#core_network_id CcSiteToSiteVpnAttachment#core_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#core_network_id CcSiteToSiteVpnAttachment#core_network_id}
     */
     readonly coreNetworkId: string;
     /**
     * The complete set of NAT gateway rules on the attachment. Updating this property replaces the entire rule set, and rules left out of the new value are removed. To remove all rules, specify an empty list or remove this property. NAT gateway support can't be enabled without rules, so it is then disabled unless NatGatewaySupport is specified. Only the core network owner can configure NAT gateway rules. The rules aren't returned when the attachment is read, so drift detection doesn't check them. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_rules CcSiteToSiteVpnAttachment#nat_gateway_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_rules CcSiteToSiteVpnAttachment#nat_gateway_rules}
     */
     readonly natGatewayRules?: CcSiteToSiteVpnAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
     /**
     * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_support CcSiteToSiteVpnAttachment#nat_gateway_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_gateway_support CcSiteToSiteVpnAttachment#nat_gateway_support}
     */
     readonly natGatewaySupport?: string;
     /**
     * Whether system routes are installed for the NAT CIDRs of the attachment's NAT gateway rules. Configurable on BGP Site-to-Site VPN attachments. Always false and not configurable for static VPN attachments. If omitted, a new NAT gateway configuration uses the service default for the attachment and an existing configuration keeps its current value, so removing this property from a template doesn't reset the setting. Only the core network owner can configure this setting. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_system_route_support CcSiteToSiteVpnAttachment#nat_system_route_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_system_route_support CcSiteToSiteVpnAttachment#nat_system_route_support}
     */
     readonly natSystemRouteSupport?: boolean | cdktn.IResolvable;
     /**
     * The name of the network function group attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#network_function_group_name CcSiteToSiteVpnAttachment#network_function_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#network_function_group_name CcSiteToSiteVpnAttachment#network_function_group_name}
     */
     readonly networkFunctionGroupName?: string;
     /**
     * Routing policy label
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#routing_policy_label CcSiteToSiteVpnAttachment#routing_policy_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#routing_policy_label CcSiteToSiteVpnAttachment#routing_policy_label}
     */
     readonly routingPolicyLabel?: string;
     /**
     * Tags for the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#tags CcSiteToSiteVpnAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#tags CcSiteToSiteVpnAttachment#tags}
     */
     readonly tags?: CcSiteToSiteVpnAttachment.TagsProperty[] | cdktn.IResolvable;
     /**
     * The ARN of the site-to-site VPN attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#vpn_connection_arn CcSiteToSiteVpnAttachment#vpn_connection_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#vpn_connection_arn CcSiteToSiteVpnAttachment#vpn_connection_arn}
     */
     readonly vpnConnectionArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment}
 */
 export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSiteToSiteVpnAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSiteToSiteVpnAttachment to import
-    * @param importFromId The id of the existing CcSiteToSiteVpnAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSiteToSiteVpnAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSiteToSiteVpnAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -94,7 +94,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment awscc_networkmanager_site_to_site_vpn_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -105,7 +105,7 @@ export class CcSiteToSiteVpnAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_site_to_site_vpn_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -580,19 +580,19 @@ export interface NatGatewayRulesProperty {
     /**
     * The IPv4 CIDR that source traffic is matched against for translation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#match_source_cidr CcSiteToSiteVpnAttachment#match_source_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#match_source_cidr CcSiteToSiteVpnAttachment#match_source_cidr}
     */
     readonly matchSourceCidr?: string;
     /**
     * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_cidr CcSiteToSiteVpnAttachment#nat_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#nat_cidr CcSiteToSiteVpnAttachment#nat_cidr}
     */
     readonly natCidr?: string;
     /**
     * The rule number that uniquely identifies the NAT rule on the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#rule_number CcSiteToSiteVpnAttachment#rule_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#rule_number CcSiteToSiteVpnAttachment#rule_number}
     */
     readonly ruleNumber?: number;
 }
@@ -930,13 +930,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#key CcSiteToSiteVpnAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#key CcSiteToSiteVpnAttachment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_site_to_site_vpn_attachment#value CcSiteToSiteVpnAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_site_to_site_vpn_attachment#value CcSiteToSiteVpnAttachment#value}
     */
     readonly value?: string;
 }

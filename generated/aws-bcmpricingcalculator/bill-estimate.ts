@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcBillEstimateProps extends cdktn.TerraformMetaArguments {
     /**
     * The unique identifier of the bill scenario this estimate is based on
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#bill_scenario_id CcBillEstimate#bill_scenario_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#bill_scenario_id CcBillEstimate#bill_scenario_id}
     */
     readonly billScenarioId?: string;
     /**
     * The timestamp when the bill estimate expires
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#expires_at CcBillEstimate#expires_at}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#expires_at CcBillEstimate#expires_at}
     */
     readonly expiresAt?: string;
     /**
     * The name of the bill estimate
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#name CcBillEstimate#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#name CcBillEstimate#name}
     */
     readonly name: string;
     /**
     * An array of key-value pairs to apply to this resource
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#tags CcBillEstimate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#tags CcBillEstimate#tags}
     */
     readonly tags?: CcBillEstimate.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate awscc_bcmpricingcalculator_bill_estimate}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate awscc_bcmpricingcalculator_bill_estimate}
 */
 export class CcBillEstimate extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcBillEstimate extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcBillEstimate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcBillEstimate to import
-    * @param importFromId The id of the existing CcBillEstimate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcBillEstimate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcBillEstimate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcBillEstimate extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate awscc_bcmpricingcalculator_bill_estimate} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate awscc_bcmpricingcalculator_bill_estimate} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcBillEstimate extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bcmpricingcalculator_bill_estimate',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -360,11 +360,11 @@ export class BillIntervalPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#key CcBillEstimate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#key CcBillEstimate#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcmpricingcalculator_bill_estimate#value CcBillEstimate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcmpricingcalculator_bill_estimate#value CcBillEstimate#value}
     */
     readonly value?: string;
 }

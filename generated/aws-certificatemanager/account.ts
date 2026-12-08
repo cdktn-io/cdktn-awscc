@@ -1,20 +1,20 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcAccountProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account#expiry_events_configuration CcAccount#expiry_events_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account#expiry_events_configuration CcAccount#expiry_events_configuration}
     */
     readonly expiryEventsConfiguration: CcAccount.ExpiryEventsConfigurationProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account awscc_certificatemanager_account}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account awscc_certificatemanager_account}
 */
 export class CcAccount extends cdktn.TerraformResource {
 
@@ -30,7 +30,7 @@ export class CcAccount extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAccount resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAccount to import
-    * @param importFromId The id of the existing CcAccount that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAccount that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAccount to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -50,7 +50,7 @@ export class CcAccount extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account awscc_certificatemanager_account} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account awscc_certificatemanager_account} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -61,7 +61,7 @@ export class CcAccount extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_certificatemanager_account',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -167,7 +167,7 @@ export function ccAccountExpiryEventsConfigurationPropertyToHclTerraform(struct?
 export namespace CcAccount {
 export interface ExpiryEventsConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/certificatemanager_account#days_before_expiry CcAccount#days_before_expiry}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/certificatemanager_account#days_before_expiry CcAccount#days_before_expiry}
     */
     readonly daysBeforeExpiry?: number;
 }

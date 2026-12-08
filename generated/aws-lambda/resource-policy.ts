@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -11,17 +11,17 @@ export interface CcResourcePolicyProps extends cdktn.TerraformMetaArguments {
     * The policy document you want to add to your LAM resource. This is formatted as a JSON string.
     *  For more information, see [Working with resource-based policies in](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) in the *Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy#policy_document CcResourcePolicy#policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy#policy_document CcResourcePolicy#policy_document}
     */
     readonly policyDocument: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy#resource_arn CcResourcePolicy#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy#resource_arn CcResourcePolicy#resource_arn}
     */
     readonly resourceArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy awscc_lambda_resource_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy awscc_lambda_resource_policy}
 */
 export class CcResourcePolicy extends cdktn.TerraformResource {
 
@@ -37,7 +37,7 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcResourcePolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcResourcePolicy to import
-    * @param importFromId The id of the existing CcResourcePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcResourcePolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcResourcePolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -56,7 +56,7 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_resource_policy awscc_lambda_resource_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_resource_policy awscc_lambda_resource_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -67,7 +67,7 @@ export class CcResourcePolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lambda_resource_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

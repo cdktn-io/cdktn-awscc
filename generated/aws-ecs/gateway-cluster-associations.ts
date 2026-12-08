@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcGatewayClusterAssociationsProps extends cdktn.TerraformMetaAr
     /**
     * The name or full Amazon Resource Name (ARN) of the cluster to associate the gateway with.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations#cluster CcGatewayClusterAssociations#cluster}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations#cluster CcGatewayClusterAssociations#cluster}
     */
     readonly cluster: string;
     /**
     * The name or full Amazon Resource Name (ARN) of the gateway to associate with the cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations#gateway CcGatewayClusterAssociations#gateway}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations#gateway CcGatewayClusterAssociations#gateway}
     */
     readonly gateway: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations awscc_ecs_gateway_cluster_associations}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations awscc_ecs_gateway_cluster_associations}
 */
 export class CcGatewayClusterAssociations extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcGatewayClusterAssociations extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGatewayClusterAssociations resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGatewayClusterAssociations to import
-    * @param importFromId The id of the existing CcGatewayClusterAssociations that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGatewayClusterAssociations that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGatewayClusterAssociations to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcGatewayClusterAssociations extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway_cluster_associations awscc_ecs_gateway_cluster_associations} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway_cluster_associations awscc_ecs_gateway_cluster_associations} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcGatewayClusterAssociations extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecs_gateway_cluster_associations',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

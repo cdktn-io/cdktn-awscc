@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcSnapshotProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Managed Service for Apache Flink application to snapshot. Used only at create time to select the source application; immutable after create. Specify either ApplicationName or ImportSourceConfiguration, not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#application_name CcSnapshot#application_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#application_name CcSnapshot#application_name}
     */
     readonly applicationName?: string;
     /**
     * The Amazon S3 location and role to import the snapshot from, with ImportSnapshot. Used only at create time; immutable after create. Specify either ApplicationName or ImportSourceConfiguration, not both.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#import_source_configuration CcSnapshot#import_source_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_source_configuration CcSnapshot#import_source_configuration}
     */
     readonly importSourceConfiguration?: CcSnapshot.ImportSourceConfigurationProperty;
     /**
     * Optional customer-supplied description of the snapshot. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_description CcSnapshot#snapshot_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_description CcSnapshot#snapshot_description}
     */
     readonly snapshotDescription?: string;
     /**
     * The encryption of the snapshot. Can be set only with ImportSourceConfiguration (sent as the ImportSnapshot DestinationEncryptionConfiguration; the AWS owned key when omitted). A snapshot taken from ApplicationName uses the application's encryption: DescribeSnapshot returns it for such snapshots, but it must not be set with ApplicationName. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_encryption_configuration_description CcSnapshot#snapshot_encryption_configuration_description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_encryption_configuration_description CcSnapshot#snapshot_encryption_configuration_description}
     */
     readonly snapshotEncryptionConfigurationDescription?: CcSnapshot.SnapshotEncryptionConfigurationDescriptionProperty;
     /**
     * The format of the snapshot (CANONICAL). Sent to ImportSnapshot with ImportSourceConfiguration; with ApplicationName it may only be CANONICAL, the format CreateSnapshot produces. Returned by DescribeSnapshot. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_format CcSnapshot#snapshot_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_format CcSnapshot#snapshot_format}
     */
     readonly snapshotFormat?: string;
     /**
     * The customer-chosen name of the snapshot, unique within the account. Immutable after create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_name CcSnapshot#snapshot_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#snapshot_name CcSnapshot#snapshot_name}
     */
     readonly snapshotName: string;
     /**
     * Tags to apply to the snapshot. Applied at create time (with CreateSnapshot, or with TagResource right after ImportSnapshot) and updated in place with TagResource and UntagResource. Tag keys must not start with aws:.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#tags CcSnapshot#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#tags CcSnapshot#tags}
     */
     readonly tags?: CcSnapshot.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot awscc_kinesisanalyticsv2_snapshot}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot awscc_kinesisanalyticsv2_snapshot}
 */
 export class CcSnapshot extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSnapshot resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSnapshot to import
-    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSnapshot that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSnapshot to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot awscc_kinesisanalyticsv2_snapshot} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot awscc_kinesisanalyticsv2_snapshot} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcSnapshot extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_kinesisanalyticsv2_snapshot',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -618,13 +618,13 @@ export interface SourceEncryptionConfigurationProperty {
     /**
     * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
     */
     readonly keyId?: string;
     /**
     * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
     */
     readonly keyType?: string;
 }
@@ -712,13 +712,13 @@ export interface SourceS3PrefixLocationProperty {
     /**
     * The ARN of the S3 bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#bucket_arn CcSnapshot#bucket_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#bucket_arn CcSnapshot#bucket_arn}
     */
     readonly bucketArn?: string;
     /**
     * The S3 key prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key_prefix CcSnapshot#key_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_prefix CcSnapshot#key_prefix}
     */
     readonly keyPrefix?: string;
 }
@@ -806,25 +806,25 @@ export interface ImportSourceConfigurationProperty {
     /**
     * The ARN of the IAM role that the service assumes to read the snapshot files from Amazon S3 (and to decrypt them, if they are encrypted with a customer managed key).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#import_role_arn CcSnapshot#import_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#import_role_arn CcSnapshot#import_role_arn}
     */
     readonly importRoleArn?: string;
     /**
     * The encryption of the snapshot files in Amazon S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#source_encryption_configuration CcSnapshot#source_encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_encryption_configuration CcSnapshot#source_encryption_configuration}
     */
     readonly sourceEncryptionConfiguration?: SourceEncryptionConfigurationProperty;
     /**
     * The Amazon S3 bucket and key prefix that hold the snapshot files, for example the prefix an ExportSnapshot operation wrote them to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#source_s3_prefix_location CcSnapshot#source_s3_prefix_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_s3_prefix_location CcSnapshot#source_s3_prefix_location}
     */
     readonly sourceS3PrefixLocation?: SourceS3PrefixLocationProperty;
     /**
     * The type of storage the snapshot is imported from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#source_type CcSnapshot#source_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#source_type CcSnapshot#source_type}
     */
     readonly sourceType?: string;
 }
@@ -956,13 +956,13 @@ export interface SnapshotEncryptionConfigurationDescriptionProperty {
     /**
     * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_id CcSnapshot#key_id}
     */
     readonly keyId?: string;
     /**
     * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key_type CcSnapshot#key_type}
     */
     readonly keyType?: string;
 }
@@ -1171,13 +1171,13 @@ export interface TagsProperty {
     /**
     * The key of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#key CcSnapshot#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#key CcSnapshot#key}
     */
     readonly key?: string;
     /**
     * The value of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/kinesisanalyticsv2_snapshot#value CcSnapshot#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/kinesisanalyticsv2_snapshot#value CcSnapshot#value}
     */
     readonly value?: string;
 }

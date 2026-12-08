@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,97 +10,97 @@ export interface CcApplicationStatusCheckProps extends cdktn.TerraformMetaArgume
     /**
     * Whether this check is included in the rolled-up application status.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#aggregation CcApplicationStatusCheck#aggregation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#aggregation CcApplicationStatusCheck#aggregation}
     */
     readonly aggregation?: string;
     /**
     * The network interface device index used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#device_index CcApplicationStatusCheck#device_index}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#device_index CcApplicationStatusCheck#device_index}
     */
     readonly deviceIndex?: number;
     /**
     * The number of consecutive failed probes required to mark the instance unhealthy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#failure_threshold CcApplicationStatusCheck#failure_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#failure_threshold CcApplicationStatusCheck#failure_threshold}
     */
     readonly failureThreshold?: number;
     /**
     * The source/destination network paths used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#health_check_paths CcApplicationStatusCheck#health_check_paths}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#health_check_paths CcApplicationStatusCheck#health_check_paths}
     */
     readonly healthCheckPaths?: CcApplicationStatusCheck.HealthCheckPathProperty[] | cdktn.IResolvable;
     /**
     * Seconds to wait after instance launch before beginning health checks.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#initialization_grace_period_seconds CcApplicationStatusCheck#initialization_grace_period_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#initialization_grace_period_seconds CcApplicationStatusCheck#initialization_grace_period_seconds}
     */
     readonly initializationGracePeriodSeconds?: number;
     /**
     * The interval, in seconds, between health check probes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#interval CcApplicationStatusCheck#interval}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#interval CcApplicationStatusCheck#interval}
     */
     readonly interval?: number;
     /**
     * The IP scope used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#ip_scope CcApplicationStatusCheck#ip_scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#ip_scope CcApplicationStatusCheck#ip_scope}
     */
     readonly ipScope?: string;
     /**
     * The IP version used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#ip_version CcApplicationStatusCheck#ip_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#ip_version CcApplicationStatusCheck#ip_version}
     */
     readonly ipVersion?: string;
     /**
     * The HTTP path used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#path CcApplicationStatusCheck#path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#path CcApplicationStatusCheck#path}
     */
     readonly path?: string;
     /**
     * The port used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#port CcApplicationStatusCheck#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#port CcApplicationStatusCheck#port}
     */
     readonly port: number;
     /**
     * The network protocol used for the health check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#protocol CcApplicationStatusCheck#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#protocol CcApplicationStatusCheck#protocol}
     */
     readonly protocol: string;
     /**
     * The HTTP status codes considered successful (e.g., "200-299").
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#status_code_matcher CcApplicationStatusCheck#status_code_matcher}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#status_code_matcher CcApplicationStatusCheck#status_code_matcher}
     */
     readonly statusCodeMatcher?: string;
     /**
     * The number of consecutive successful probes required to mark the instance healthy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#success_threshold CcApplicationStatusCheck#success_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#success_threshold CcApplicationStatusCheck#success_threshold}
     */
     readonly successThreshold?: number;
     /**
     * Tags to apply to the application status check.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#tags CcApplicationStatusCheck#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#tags CcApplicationStatusCheck#tags}
     */
     readonly tags?: CcApplicationStatusCheck.TagProperty[] | cdktn.IResolvable;
     /**
     * The timeout, in seconds, for each health check probe.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#timeout CcApplicationStatusCheck#timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#timeout CcApplicationStatusCheck#timeout}
     */
     readonly timeout?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check awscc_ec2_application_status_check}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check awscc_ec2_application_status_check}
 */
 export class CcApplicationStatusCheck extends cdktn.TerraformResource {
 
@@ -116,7 +116,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApplicationStatusCheck resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApplicationStatusCheck to import
-    * @param importFromId The id of the existing CcApplicationStatusCheck that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApplicationStatusCheck that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApplicationStatusCheck to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -138,7 +138,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check awscc_ec2_application_status_check} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check awscc_ec2_application_status_check} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -149,7 +149,7 @@ export class CcApplicationStatusCheck extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ec2_application_status_check',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -716,11 +716,11 @@ export function ccApplicationStatusCheckTagPropertyToHclTerraform(struct?: CcApp
 export namespace CcApplicationStatusCheck {
 export interface HealthCheckPathDestinationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
     */
     readonly securityGroupId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#subnet_id CcApplicationStatusCheck#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#subnet_id CcApplicationStatusCheck#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -828,11 +828,11 @@ export class HealthCheckPathDestinationPropertyList extends cdktn.ComplexList {
 }
 export interface HealthCheckPathSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#security_group_id CcApplicationStatusCheck#security_group_id}
     */
     readonly securityGroupId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#subnet_id CcApplicationStatusCheck#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#subnet_id CcApplicationStatusCheck#subnet_id}
     */
     readonly subnetId?: string;
 }
@@ -918,11 +918,11 @@ export class HealthCheckPathSourcePropertyOutputReference extends cdktn.ComplexO
 }
 export interface HealthCheckPathProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#destinations CcApplicationStatusCheck#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#destinations CcApplicationStatusCheck#destinations}
     */
     readonly destinations?: HealthCheckPathDestinationProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#source CcApplicationStatusCheck#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#source CcApplicationStatusCheck#source}
     */
     readonly source?: HealthCheckPathSourceProperty;
 }
@@ -1030,11 +1030,11 @@ export class HealthCheckPathPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#key CcApplicationStatusCheck#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#key CcApplicationStatusCheck#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_application_status_check#value CcApplicationStatusCheck#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_application_status_check#value CcApplicationStatusCheck#value}
     */
     readonly value?: string;
 }

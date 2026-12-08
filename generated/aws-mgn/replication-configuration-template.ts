@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,103 +10,103 @@ export interface CcReplicationConfigurationTemplateProps extends cdktn.Terraform
     /**
     * Whether to associate the default Application Migration Service Security Group with the Replication Configuration Template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#associate_default_security_group CcReplicationConfigurationTemplate#associate_default_security_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#associate_default_security_group CcReplicationConfigurationTemplate#associate_default_security_group}
     */
     readonly associateDefaultSecurityGroup: boolean | cdktn.IResolvable;
     /**
     * Configure bandwidth throttling for the outbound data transfer rate of the Source Server in Mbps.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#bandwidth_throttling CcReplicationConfigurationTemplate#bandwidth_throttling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#bandwidth_throttling CcReplicationConfigurationTemplate#bandwidth_throttling}
     */
     readonly bandwidthThrottling: number;
     /**
     * Whether to create a Public IP for the Recovery Instance by default.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#create_public_ip CcReplicationConfigurationTemplate#create_public_ip}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#create_public_ip CcReplicationConfigurationTemplate#create_public_ip}
     */
     readonly createPublicIp: boolean | cdktn.IResolvable;
     /**
     * The data plane routing mechanism that will be used for replication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#data_plane_routing CcReplicationConfigurationTemplate#data_plane_routing}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#data_plane_routing CcReplicationConfigurationTemplate#data_plane_routing}
     */
     readonly dataPlaneRouting: string;
     /**
     * The Staging Disk EBS volume type to be used during replication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#default_large_staging_disk_type CcReplicationConfigurationTemplate#default_large_staging_disk_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#default_large_staging_disk_type CcReplicationConfigurationTemplate#default_large_staging_disk_type}
     */
     readonly defaultLargeStagingDiskType: string;
     /**
     * The type of EBS encryption to be used during replication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#ebs_encryption CcReplicationConfigurationTemplate#ebs_encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#ebs_encryption CcReplicationConfigurationTemplate#ebs_encryption}
     */
     readonly ebsEncryption: string;
     /**
     * The ARN of the EBS encryption key to be used during replication.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#ebs_encryption_key_arn CcReplicationConfigurationTemplate#ebs_encryption_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#ebs_encryption_key_arn CcReplicationConfigurationTemplate#ebs_encryption_key_arn}
     */
     readonly ebsEncryptionKeyArn?: string;
     /**
     * Which internet protocol to use for replication of data.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#internet_protocol CcReplicationConfigurationTemplate#internet_protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#internet_protocol CcReplicationConfigurationTemplate#internet_protocol}
     */
     readonly internetProtocol?: string;
     /**
     * The instance type to be used for the replication server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#replication_server_instance_type CcReplicationConfigurationTemplate#replication_server_instance_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#replication_server_instance_type CcReplicationConfigurationTemplate#replication_server_instance_type}
     */
     readonly replicationServerInstanceType: string;
     /**
     * The security group IDs that will be used by the replication server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#replication_servers_security_groups_i_ds CcReplicationConfigurationTemplate#replication_servers_security_groups_i_ds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#replication_servers_security_groups_i_ds CcReplicationConfigurationTemplate#replication_servers_security_groups_i_ds}
     */
     readonly replicationServersSecurityGroupsIDs: string[];
     /**
     * The subnet to be used by the replication staging area.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#staging_area_subnet_id CcReplicationConfigurationTemplate#staging_area_subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#staging_area_subnet_id CcReplicationConfigurationTemplate#staging_area_subnet_id}
     */
     readonly stagingAreaSubnetId: string;
     /**
     * A set of tags to be associated with all resources created in the replication staging area: EC2 replication server, EBS volumes, EBS snapshots, etc.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#staging_area_tags CcReplicationConfigurationTemplate#staging_area_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#staging_area_tags CcReplicationConfigurationTemplate#staging_area_tags}
     */
     readonly stagingAreaTags: { [key: string]: string };
     /**
     * Whether to store the Snapshot in the Local Zone of the replication staging area subnet.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#store_snapshot_on_local_zone CcReplicationConfigurationTemplate#store_snapshot_on_local_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#store_snapshot_on_local_zone CcReplicationConfigurationTemplate#store_snapshot_on_local_zone}
     */
     readonly storeSnapshotOnLocalZone?: boolean | cdktn.IResolvable;
     /**
     * A set of tags to be associated with the Replication Configuration Template resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#tags CcReplicationConfigurationTemplate#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#tags CcReplicationConfigurationTemplate#tags}
     */
     readonly tags?: CcReplicationConfigurationTemplate.TagsProperty[] | cdktn.IResolvable;
     /**
     * Whether to use a dedicated Replication Server in the replication staging area.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#use_dedicated_replication_server CcReplicationConfigurationTemplate#use_dedicated_replication_server}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#use_dedicated_replication_server CcReplicationConfigurationTemplate#use_dedicated_replication_server}
     */
     readonly useDedicatedReplicationServer: boolean | cdktn.IResolvable;
     /**
     * Whether to use a FIPS endpoint when initiating the agent connection to the Application Migration Service service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#use_fips_endpoint CcReplicationConfigurationTemplate#use_fips_endpoint}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#use_fips_endpoint CcReplicationConfigurationTemplate#use_fips_endpoint}
     */
     readonly useFipsEndpoint?: boolean | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template awscc_mgn_replication_configuration_template}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template awscc_mgn_replication_configuration_template}
 */
 export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource {
 
@@ -122,7 +122,7 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
     * Generates CDKTN code for importing a CcReplicationConfigurationTemplate resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReplicationConfigurationTemplate to import
-    * @param importFromId The id of the existing CcReplicationConfigurationTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReplicationConfigurationTemplate that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReplicationConfigurationTemplate to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -141,7 +141,7 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template awscc_mgn_replication_configuration_template} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template awscc_mgn_replication_configuration_template} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -152,7 +152,7 @@ export class CcReplicationConfigurationTemplate extends cdktn.TerraformResource 
             terraformResourceType: 'awscc_mgn_replication_configuration_template',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -602,13 +602,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#key CcReplicationConfigurationTemplate#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#key CcReplicationConfigurationTemplate#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_replication_configuration_template#value CcReplicationConfigurationTemplate#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_replication_configuration_template#value CcReplicationConfigurationTemplate#value}
     */
     readonly value?: string;
 }

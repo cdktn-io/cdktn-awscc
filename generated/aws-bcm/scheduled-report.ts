@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcScheduledReportProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the dashboard associated with the scheduled report. Managed dashboards cannot be used.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#dashboard_arn CcScheduledReport#dashboard_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#dashboard_arn CcScheduledReport#dashboard_arn}
     */
     readonly dashboardArn: string;
     /**
     * A description of the scheduled report's purpose or contents.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#description CcScheduledReport#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#description CcScheduledReport#description}
     */
     readonly description?: string;
     /**
     * The name of the scheduled report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#name CcScheduledReport#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#name CcScheduledReport#name}
     */
     readonly name: string;
     /**
     * The schedule configuration that defines when and how often the report is generated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#schedule_config CcScheduledReport#schedule_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#schedule_config CcScheduledReport#schedule_config}
     */
     readonly scheduleConfig: CcScheduledReport.ScheduleConfigProperty;
     /**
     * The ARN of the IAM role that the scheduled report uses to execute. AWS Billing and Cost Management Dashboards assumes this IAM role while executing the scheduled report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#scheduled_report_execution_role_arn CcScheduledReport#scheduled_report_execution_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#scheduled_report_execution_role_arn CcScheduledReport#scheduled_report_execution_role_arn}
     */
     readonly scheduledReportExecutionRoleArn: string;
     /**
     * The tags applied to the scheduled report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#tags CcScheduledReport#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#tags CcScheduledReport#tags}
     */
     readonly tags?: CcScheduledReport.TagProperty[] | cdktn.IResolvable;
     /**
     * The date range override applied to widgets in the scheduled report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#widget_date_range_override CcScheduledReport#widget_date_range_override}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#widget_date_range_override CcScheduledReport#widget_date_range_override}
     */
     readonly widgetDateRangeOverride?: CcScheduledReport.DateTimeRangeProperty;
     /**
     * The list of widget identifiers included in the scheduled report. If not specified, all widgets in the dashboard are included.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#widget_ids CcScheduledReport#widget_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#widget_ids CcScheduledReport#widget_ids}
     */
     readonly widgetIds?: string[];
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report awscc_bcm_scheduled_report}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report awscc_bcm_scheduled_report}
 */
 export class CcScheduledReport extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcScheduledReport extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcScheduledReport resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcScheduledReport to import
-    * @param importFromId The id of the existing CcScheduledReport that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcScheduledReport that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcScheduledReport to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -98,7 +98,7 @@ export class CcScheduledReport extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report awscc_bcm_scheduled_report} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report awscc_bcm_scheduled_report} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -109,7 +109,7 @@ export class CcScheduledReport extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bcm_scheduled_report',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -657,13 +657,13 @@ export interface SchedulePeriodProperty {
     /**
     * The time at which the schedule stops being active.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#end_time CcScheduledReport#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#end_time CcScheduledReport#end_time}
     */
     readonly endTime?: string;
     /**
     * The time at which the schedule becomes active.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#start_time CcScheduledReport#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#start_time CcScheduledReport#start_time}
     */
     readonly startTime?: string;
 }
@@ -751,25 +751,25 @@ export interface ScheduleConfigProperty {
     /**
     * The schedule expression that specifies when to trigger the scheduled report run. This value must be a cron expression consisting of six fields separated by white spaces: cron(minutes hours day_of_month month day_of_week year).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#schedule_expression CcScheduledReport#schedule_expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#schedule_expression CcScheduledReport#schedule_expression}
     */
     readonly scheduleExpression?: string;
     /**
     * The time zone for the schedule expression, for example, UTC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#schedule_expression_time_zone CcScheduledReport#schedule_expression_time_zone}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#schedule_expression_time_zone CcScheduledReport#schedule_expression_time_zone}
     */
     readonly scheduleExpressionTimeZone?: string;
     /**
     * The time period during which the schedule is active.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#schedule_period CcScheduledReport#schedule_period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#schedule_period CcScheduledReport#schedule_period}
     */
     readonly schedulePeriod?: SchedulePeriodProperty;
     /**
     * The state of the schedule. ENABLED means the scheduled report runs according to its schedule expression. DISABLED means the scheduled report is paused and will not run until re-enabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#state CcScheduledReport#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#state CcScheduledReport#state}
     */
     readonly state?: string;
 }
@@ -901,13 +901,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#key CcScheduledReport#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#key CcScheduledReport#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
     */
     readonly value?: string;
 }
@@ -1017,13 +1017,13 @@ export interface DateTimeValueProperty {
     /**
     * Whether Value is an absolute date or a duration relative to now.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#type CcScheduledReport#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#type CcScheduledReport#type}
     */
     readonly type?: string;
     /**
     * The date, or an ISO 8601 duration when Type is RELATIVE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
     */
     readonly value?: string;
 }
@@ -1111,13 +1111,13 @@ export interface StartTimeProperty {
     /**
     * Whether Value is an absolute date or a duration relative to now.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#type CcScheduledReport#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#type CcScheduledReport#type}
     */
     readonly type?: string;
     /**
     * The date, or an ISO 8601 duration when Type is RELATIVE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#value CcScheduledReport#value}
     */
     readonly value?: string;
 }
@@ -1205,13 +1205,13 @@ export interface DateTimeRangeProperty {
     /**
     * The end of the range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#end_time CcScheduledReport#end_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#end_time CcScheduledReport#end_time}
     */
     readonly endTime?: DateTimeValueProperty;
     /**
     * The start of the range.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bcm_scheduled_report#start_time CcScheduledReport#start_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bcm_scheduled_report#start_time CcScheduledReport#start_time}
     */
     readonly startTime?: StartTimeProperty;
 }

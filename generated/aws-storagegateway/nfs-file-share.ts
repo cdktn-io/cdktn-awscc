@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,133 +10,133 @@ export interface CcNFSFileShareProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the CloudWatch log group that receives the share's audit logs. Removing this property from a template detaches audit logging: the update sends the empty string, which the service treats as the reset.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#audit_destination_arn CcNFSFileShare#audit_destination_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#audit_destination_arn CcNFSFileShare#audit_destination_arn}
     */
     readonly auditDestinationArn?: string;
     /**
     * The Region of the S3 bucket, required when the bucket is reached through a VPC endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#bucket_region CcNFSFileShare#bucket_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#bucket_region CcNFSFileShare#bucket_region}
     */
     readonly bucketRegion?: string;
     /**
     * Refresh cache information for the file share. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#cache_attributes CcNFSFileShare#cache_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#cache_attributes CcNFSFileShare#cache_attributes}
     */
     readonly cacheAttributes?: CcNFSFileShare.CacheAttributesProperty;
     /**
     * The IPv4 or IPv6 addresses and CIDR blocks permitted to mount the NFS share. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#client_list CcNFSFileShare#client_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#client_list CcNFSFileShare#client_list}
     */
     readonly clientList?: string[];
     /**
     * The S3 storage class for new objects. The service accepts S3_STANDARD, S3_INTELLIGENT_TIERING, S3_STANDARD_IA and S3_ONEZONE_IA; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#default_storage_class CcNFSFileShare#default_storage_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#default_storage_class CcNFSFileShare#default_storage_class}
     */
     readonly defaultStorageClass?: string;
     /**
     * The server-side encryption the gateway applies to objects it writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#encryption_type CcNFSFileShare#encryption_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#encryption_type CcNFSFileShare#encryption_type}
     */
     readonly encryptionType?: string;
     /**
     * The name of the file share, which defaults to the bucket name when omitted. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#file_share_name CcNFSFileShare#file_share_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#file_share_name CcNFSFileShare#file_share_name}
     */
     readonly fileShareName?: string;
     /**
     * The ARN of the S3 File Gateway that hosts the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#gateway_arn CcNFSFileShare#gateway_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#gateway_arn CcNFSFileShare#gateway_arn}
     */
     readonly gatewayArn: string;
     /**
     * Whether the gateway infers the MIME type of uploaded objects from their extension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#guess_mime_type_enabled CcNFSFileShare#guess_mime_type_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#guess_mime_type_enabled CcNFSFileShare#guess_mime_type_enabled}
     */
     readonly guessMimeTypeEnabled?: boolean | cdktn.IResolvable;
     /**
     * Deprecated by the service in favour of EncryptionType; true selects KMS encryption. Retained because it remains readable and settable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#kms_encrypted CcNFSFileShare#kms_encrypted}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#kms_encrypted CcNFSFileShare#kms_encrypted}
     */
     readonly kmsEncrypted?: boolean | cdktn.IResolvable;
     /**
     * The KMS key used for encryption, when EncryptionType selects KMS. Removing this property from a template leaves the share's current value: the service documents no value that resets it.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#kms_key CcNFSFileShare#kms_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#kms_key CcNFSFileShare#kms_key}
     */
     readonly kmsKey?: string;
     /**
     * The ARN of the S3 bucket, or bucket prefix, the share exposes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#location_arn CcNFSFileShare#location_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#location_arn CcNFSFileShare#location_arn}
     */
     readonly locationArn: string;
     /**
     * Default values for the file and directory permissions of an NFS share. Removing this property from a template leaves the live values unchanged rather than clearing them, because the service has no reset for it: a create that omits the object leaves it absent, but the update path merges member by member keyed on the same internal sentinel that reports absence, so no request can restore that state. Set the members you want rather than relying on removal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#nfs_file_share_defaults CcNFSFileShare#nfs_file_share_defaults}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#nfs_file_share_defaults CcNFSFileShare#nfs_file_share_defaults}
     */
     readonly nfsFileShareDefaults?: CcNFSFileShare.NFSFileShareDefaultsProperty;
     /**
     * The upload-notification settling period, as a JSON document.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#notification_policy CcNFSFileShare#notification_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#notification_policy CcNFSFileShare#notification_policy}
     */
     readonly notificationPolicy?: string;
     /**
     * The canned S3 ACL applied to objects the gateway writes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#object_acl CcNFSFileShare#object_acl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#object_acl CcNFSFileShare#object_acl}
     */
     readonly objectAcl?: string;
     /**
     * Whether clients may write to the share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#read_only CcNFSFileShare#read_only}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#read_only CcNFSFileShare#read_only}
     */
     readonly readOnly?: boolean | cdktn.IResolvable;
     /**
     * Whether the bucket is a Requester Pays bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#requester_pays CcNFSFileShare#requester_pays}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#requester_pays CcNFSFileShare#requester_pays}
     */
     readonly requesterPays?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the IAM role the gateway assumes when it accesses the S3 location.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#role CcNFSFileShare#role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#role CcNFSFileShare#role}
     */
     readonly role: string;
     /**
     * How the NFS share maps client user IDs. The service accepts RootSquash, NoSquash and AllSquash; it is a length-bounded string in the API model rather than an enumeration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#squash CcNFSFileShare#squash}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#squash CcNFSFileShare#squash}
     */
     readonly squash?: string;
     /**
     * Tags assigned to the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#tags CcNFSFileShare#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#tags CcNFSFileShare#tags}
     */
     readonly tags?: CcNFSFileShare.TagProperty[] | cdktn.IResolvable;
     /**
     * The DNS name of the S3 VPC endpoint the gateway uses to reach the bucket.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#vpc_endpoint_dns_name CcNFSFileShare#vpc_endpoint_dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#vpc_endpoint_dns_name CcNFSFileShare#vpc_endpoint_dns_name}
     */
     readonly vpcEndpointDnsName?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share awscc_storagegateway_nfs_file_share}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share awscc_storagegateway_nfs_file_share}
 */
 export class CcNFSFileShare extends cdktn.TerraformResource {
 
@@ -152,7 +152,7 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNFSFileShare resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNFSFileShare to import
-    * @param importFromId The id of the existing CcNFSFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNFSFileShare that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNFSFileShare to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -174,7 +174,7 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share awscc_storagegateway_nfs_file_share} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share awscc_storagegateway_nfs_file_share} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -185,7 +185,7 @@ export class CcNFSFileShare extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_storagegateway_nfs_file_share',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -870,7 +870,7 @@ export interface CacheAttributesProperty {
     /**
     * How long the directory contents cached by the gateway are considered valid.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#cache_stale_timeout_in_seconds CcNFSFileShare#cache_stale_timeout_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#cache_stale_timeout_in_seconds CcNFSFileShare#cache_stale_timeout_in_seconds}
     */
     readonly cacheStaleTimeoutInSeconds?: number;
 }
@@ -936,25 +936,25 @@ export interface NFSFileShareDefaultsProperty {
     /**
     * The Unix directory mode in the form nnnn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#directory_mode CcNFSFileShare#directory_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#directory_mode CcNFSFileShare#directory_mode}
     */
     readonly directoryMode?: string;
     /**
     * The Unix file mode in the form nnnn.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#file_mode CcNFSFileShare#file_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#file_mode CcNFSFileShare#file_mode}
     */
     readonly fileMode?: string;
     /**
     * The default group ID for files in the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#group_id CcNFSFileShare#group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#group_id CcNFSFileShare#group_id}
     */
     readonly groupId?: number;
     /**
     * The default owner ID for files in the file share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#owner_id CcNFSFileShare#owner_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#owner_id CcNFSFileShare#owner_id}
     */
     readonly ownerId?: number;
 }
@@ -1084,11 +1084,11 @@ export class NFSFileShareDefaultsPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#key CcNFSFileShare#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#key CcNFSFileShare#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/storagegateway_nfs_file_share#value CcNFSFileShare#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/storagegateway_nfs_file_share#value CcNFSFileShare#value}
     */
     readonly value?: string;
 }

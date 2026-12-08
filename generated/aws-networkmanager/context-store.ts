@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,23 +10,23 @@ export interface CcContextStoreProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the context store.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#description CcContextStore#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#description CcContextStore#description}
     */
     readonly description?: string;
     /**
     * The ID of the global network.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#global_network_id CcContextStore#global_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#global_network_id CcContextStore#global_network_id}
     */
     readonly globalNetworkId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#tags CcContextStore#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#tags CcContextStore#tags}
     */
     readonly tags?: CcContextStore.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store awscc_networkmanager_context_store}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store awscc_networkmanager_context_store}
 */
 export class CcContextStore extends cdktn.TerraformResource {
 
@@ -42,7 +42,7 @@ export class CcContextStore extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcContextStore resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcContextStore to import
-    * @param importFromId The id of the existing CcContextStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcContextStore that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcContextStore to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -61,7 +61,7 @@ export class CcContextStore extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store awscc_networkmanager_context_store} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store awscc_networkmanager_context_store} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -72,7 +72,7 @@ export class CcContextStore extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_context_store',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -251,11 +251,11 @@ export function ccContextStoreTagsPropertyToHclTerraform(struct?: CcContextStore
 export namespace CcContextStore {
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#key CcContextStore#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#key CcContextStore#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_context_store#value CcContextStore#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_context_store#value CcContextStore#value}
     */
     readonly value?: string;
 }

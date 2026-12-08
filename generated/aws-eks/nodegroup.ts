@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,127 +10,127 @@ export interface CcNodegroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The AMI type for your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#ami_type CcNodegroup#ami_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#ami_type CcNodegroup#ami_type}
     */
     readonly amiType?: string;
     /**
     * The capacity type of your managed node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#capacity_type CcNodegroup#capacity_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#capacity_type CcNodegroup#capacity_type}
     */
     readonly capacityType?: string;
     /**
     * Name of the cluster to create the node group in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#cluster_name CcNodegroup#cluster_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#cluster_name CcNodegroup#cluster_name}
     */
     readonly clusterName: string;
     /**
     * The root device disk size (in GiB) for your node group instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#disk_size CcNodegroup#disk_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#disk_size CcNodegroup#disk_size}
     */
     readonly diskSize?: number;
     /**
     * Force the update if the existing node group's pods are unable to be drained due to a pod disruption budget issue.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#force_update_enabled CcNodegroup#force_update_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#force_update_enabled CcNodegroup#force_update_enabled}
     */
     readonly forceUpdateEnabled?: boolean | cdktn.IResolvable;
     /**
     * Specify the instance types for a node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#instance_types CcNodegroup#instance_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#instance_types CcNodegroup#instance_types}
     */
     readonly instanceTypes?: string[];
     /**
     * The Kubernetes labels to be applied to the nodes in the node group when they are created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#labels CcNodegroup#labels}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#labels CcNodegroup#labels}
     */
     readonly labels?: { [key: string]: string };
     /**
     * An object representing a node group's launch template specification.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#launch_template CcNodegroup#launch_template}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#launch_template CcNodegroup#launch_template}
     */
     readonly launchTemplate?: CcNodegroup.LaunchTemplateSpecificationProperty;
     /**
     * The node auto repair configuration for node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#node_repair_config CcNodegroup#node_repair_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#node_repair_config CcNodegroup#node_repair_config}
     */
     readonly nodeRepairConfig?: CcNodegroup.NodeRepairConfigProperty;
     /**
     * The Amazon Resource Name (ARN) of the IAM role to associate with your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#node_role CcNodegroup#node_role}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#node_role CcNodegroup#node_role}
     */
     readonly nodeRole: string;
     /**
     * The unique name to give your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#nodegroup_name CcNodegroup#nodegroup_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#nodegroup_name CcNodegroup#nodegroup_name}
     */
     readonly nodegroupName?: string;
     /**
     * The AMI version of the Amazon EKS-optimized AMI to use with your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#release_version CcNodegroup#release_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#release_version CcNodegroup#release_version}
     */
     readonly releaseVersion?: string;
     /**
     * The remote access (SSH) configuration to use with your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#remote_access CcNodegroup#remote_access}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#remote_access CcNodegroup#remote_access}
     */
     readonly remoteAccess?: CcNodegroup.RemoteAccessProperty;
     /**
     * The scaling configuration details for the Auto Scaling group that is created for your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#scaling_config CcNodegroup#scaling_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#scaling_config CcNodegroup#scaling_config}
     */
     readonly scalingConfig?: CcNodegroup.ScalingConfigProperty;
     /**
     * The subnets to use for the Auto Scaling group that is created for your node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#subnets CcNodegroup#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#subnets CcNodegroup#subnets}
     */
     readonly subnets: string[];
     /**
     * The metadata, as key-value pairs, to apply to the node group to assist with categorization and organization. Follows same schema as Labels for consistency.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#tags CcNodegroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#tags CcNodegroup#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * The Kubernetes taints to be applied to the nodes in the node group when they are created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#taints CcNodegroup#taints}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#taints CcNodegroup#taints}
     */
     readonly taints?: CcNodegroup.TaintProperty[] | cdktn.IResolvable;
     /**
     * The node group update configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#update_config CcNodegroup#update_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#update_config CcNodegroup#update_config}
     */
     readonly updateConfig?: CcNodegroup.UpdateConfigProperty;
     /**
     * The Kubernetes version to use for your managed nodes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#version CcNodegroup#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#version CcNodegroup#version}
     */
     readonly version?: string;
     /**
     * The warm pool configuration details for the Auto Scaling group that is created for the node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#warm_pool_config CcNodegroup#warm_pool_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#warm_pool_config CcNodegroup#warm_pool_config}
     */
     readonly warmPoolConfig?: CcNodegroup.WarmPoolConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup awscc_eks_nodegroup}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup awscc_eks_nodegroup}
 */
 export class CcNodegroup extends cdktn.TerraformResource {
 
@@ -146,7 +146,7 @@ export class CcNodegroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcNodegroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcNodegroup to import
-    * @param importFromId The id of the existing CcNodegroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcNodegroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcNodegroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -173,7 +173,7 @@ export class CcNodegroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup awscc_eks_nodegroup} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup awscc_eks_nodegroup} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -184,7 +184,7 @@ export class CcNodegroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eks_nodegroup',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1102,18 +1102,18 @@ export function ccNodegroupWarmPoolConfigPropertyToHclTerraform(struct?: CcNodeg
 export namespace CcNodegroup {
 export interface LaunchTemplateSpecificationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#id CcNodegroup#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#id CcNodegroup#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
     */
     readonly id?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#name CcNodegroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#name CcNodegroup#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#version CcNodegroup#version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#version CcNodegroup#version}
     */
     readonly version?: string;
 }
@@ -1223,25 +1223,25 @@ export interface NodeRepairConfigOverridesProperty {
     /**
     * Specify the minimum time in minutes to wait before attempting to repair a node with this specific NodeMonitoringCondition and NodeUnhealthyReason.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#min_repair_wait_time_mins CcNodegroup#min_repair_wait_time_mins}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#min_repair_wait_time_mins CcNodegroup#min_repair_wait_time_mins}
     */
     readonly minRepairWaitTimeMins?: number;
     /**
     * Specify an unhealthy condition reported by the node monitoring agent that this override would apply to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#node_monitoring_condition CcNodegroup#node_monitoring_condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#node_monitoring_condition CcNodegroup#node_monitoring_condition}
     */
     readonly nodeMonitoringCondition?: string;
     /**
     * Specify a reason reported by the node monitoring agent that this override would apply to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#node_unhealthy_reason CcNodegroup#node_unhealthy_reason}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#node_unhealthy_reason CcNodegroup#node_unhealthy_reason}
     */
     readonly nodeUnhealthyReason?: string;
     /**
     * Specify the repair action to take for nodes when all of the specified conditions are met.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#repair_action CcNodegroup#repair_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#repair_action CcNodegroup#repair_action}
     */
     readonly repairAction?: string;
 }
@@ -1395,37 +1395,37 @@ export interface NodeRepairConfigProperty {
     /**
     * Set this value to true to enable node auto repair for the node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#enabled CcNodegroup#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#enabled CcNodegroup#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * Specify the maximum number of nodes that can be repaired concurrently or in parallel, expressed as a count of unhealthy nodes. This gives you finer-grained control over the pace of node replacements. When using this, you cannot also set MaxParallelNodesRepairedPercentage at the same time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_parallel_nodes_repaired_count CcNodegroup#max_parallel_nodes_repaired_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_parallel_nodes_repaired_count CcNodegroup#max_parallel_nodes_repaired_count}
     */
     readonly maxParallelNodesRepairedCount?: number;
     /**
     * Specify the maximum number of nodes that can be repaired concurrently or in parallel, expressed as a percentage of unhealthy nodes. This gives you finer-grained control over the pace of node replacements. When using this, you cannot also set MaxParallelNodesRepairedCount at the same time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_parallel_nodes_repaired_percentage CcNodegroup#max_parallel_nodes_repaired_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_parallel_nodes_repaired_percentage CcNodegroup#max_parallel_nodes_repaired_percentage}
     */
     readonly maxParallelNodesRepairedPercentage?: number;
     /**
     * Specify a count threshold of unhealthy nodes, above which node auto repair actions will stop. When using this, you cannot also set MaxUnhealthyNodeThresholdPercentage at the same time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_unhealthy_node_threshold_count CcNodegroup#max_unhealthy_node_threshold_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_unhealthy_node_threshold_count CcNodegroup#max_unhealthy_node_threshold_count}
     */
     readonly maxUnhealthyNodeThresholdCount?: number;
     /**
     * Specify a percentage threshold of unhealthy nodes, above which node auto repair actions will stop. When using this, you cannot also set MaxUnhealthyNodeThresholdCount at the same time.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_unhealthy_node_threshold_percentage CcNodegroup#max_unhealthy_node_threshold_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_unhealthy_node_threshold_percentage CcNodegroup#max_unhealthy_node_threshold_percentage}
     */
     readonly maxUnhealthyNodeThresholdPercentage?: number;
     /**
     * Specify granular overrides for specific repair actions. These overrides control the repair action and the repair delay time before a node is considered eligible for repair. If you use this, you must specify all the values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#node_repair_config_overrides CcNodegroup#node_repair_config_overrides}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#node_repair_config_overrides CcNodegroup#node_repair_config_overrides}
     */
     readonly nodeRepairConfigOverrides?: NodeRepairConfigOverridesProperty[] | cdktn.IResolvable;
 }
@@ -1599,11 +1599,11 @@ export class NodeRepairConfigPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface RemoteAccessProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#ec_2_ssh_key CcNodegroup#ec_2_ssh_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#ec_2_ssh_key CcNodegroup#ec_2_ssh_key}
     */
     readonly ec2SshKey?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#source_security_groups CcNodegroup#source_security_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#source_security_groups CcNodegroup#source_security_groups}
     */
     readonly sourceSecurityGroups?: string[];
 }
@@ -1689,15 +1689,15 @@ export class RemoteAccessPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ScalingConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#desired_size CcNodegroup#desired_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#desired_size CcNodegroup#desired_size}
     */
     readonly desiredSize?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_size CcNodegroup#max_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_size CcNodegroup#max_size}
     */
     readonly maxSize?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#min_size CcNodegroup#min_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#min_size CcNodegroup#min_size}
     */
     readonly minSize?: number;
 }
@@ -1805,15 +1805,15 @@ export class ScalingConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TaintProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#effect CcNodegroup#effect}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#effect CcNodegroup#effect}
     */
     readonly effect?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#key CcNodegroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#key CcNodegroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#value CcNodegroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#value CcNodegroup#value}
     */
     readonly value?: string;
 }
@@ -1945,19 +1945,19 @@ export interface UpdateConfigProperty {
     /**
     * The maximum number of nodes unavailable at once during a version update. Nodes will be updated in parallel. This value or maxUnavailablePercentage is required to have a value.The maximum number is 100. 
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_unavailable CcNodegroup#max_unavailable}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_unavailable CcNodegroup#max_unavailable}
     */
     readonly maxUnavailable?: number;
     /**
     * The maximum percentage of nodes unavailable during a version update. This percentage of nodes will be updated in parallel, up to 100 nodes at once. This value or maxUnavailable is required to have a value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_unavailable_percentage CcNodegroup#max_unavailable_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_unavailable_percentage CcNodegroup#max_unavailable_percentage}
     */
     readonly maxUnavailablePercentage?: number;
     /**
     * The configuration for the behavior to follow during an node group version update of this managed node group. You choose between two possible strategies for replacing nodes during an UpdateNodegroupVersion action.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#update_strategy CcNodegroup#update_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#update_strategy CcNodegroup#update_strategy}
     */
     readonly updateStrategy?: string;
 }
@@ -2067,31 +2067,31 @@ export interface WarmPoolConfigProperty {
     /**
     * Enable or disable warm pool for the node group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#enabled CcNodegroup#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#enabled CcNodegroup#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
     * The maximum number of instances that are allowed to be in the warm pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#max_group_prepared_capacity CcNodegroup#max_group_prepared_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#max_group_prepared_capacity CcNodegroup#max_group_prepared_capacity}
     */
     readonly maxGroupPreparedCapacity?: number;
     /**
     * The minimum number of instances to maintain in the warm pool.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#min_size CcNodegroup#min_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#min_size CcNodegroup#min_size}
     */
     readonly minSize?: number;
     /**
     * The desired state of warm pool instances.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#pool_state CcNodegroup#pool_state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#pool_state CcNodegroup#pool_state}
     */
     readonly poolState?: string;
     /**
     * Whether to return instances to the warm pool during scale-in instead of terminating them.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eks_nodegroup#reuse_on_scale_in CcNodegroup#reuse_on_scale_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eks_nodegroup#reuse_on_scale_in CcNodegroup#reuse_on_scale_in}
     */
     readonly reuseOnScaleIn?: boolean | cdktn.IResolvable;
 }

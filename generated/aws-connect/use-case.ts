@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcUseCaseProps extends cdktn.TerraformMetaArguments {
     /**
     * The identifier of the Amazon Connect instance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#instance_id CcUseCase#instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#instance_id CcUseCase#instance_id}
     */
     readonly instanceId: string;
     /**
     * The identifier for the integration association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#integration_association_id CcUseCase#integration_association_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#integration_association_id CcUseCase#integration_association_id}
     */
     readonly integrationAssociationId: string;
     /**
     * The tags used to organize, track, or control access for this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#tags CcUseCase#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#tags CcUseCase#tags}
     */
     readonly tags?: CcUseCase.TagProperty[] | cdktn.IResolvable;
     /**
     * The type of use case to associate to the integration association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#use_case_type CcUseCase#use_case_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#use_case_type CcUseCase#use_case_type}
     */
     readonly useCaseType: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case awscc_connect_use_case}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case awscc_connect_use_case}
 */
 export class CcUseCase extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcUseCase extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcUseCase resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcUseCase to import
-    * @param importFromId The id of the existing CcUseCase that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcUseCase that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcUseCase to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcUseCase extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case awscc_connect_use_case} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case awscc_connect_use_case} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcUseCase extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_connect_use_case',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -267,13 +267,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#key CcUseCase#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#key CcUseCase#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/connect_use_case#value CcUseCase#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/connect_use_case#value CcUseCase#value}
     */
     readonly value?: string;
 }

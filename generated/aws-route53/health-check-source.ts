@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcHealthCheckSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * <p>The VPC, subnets, and security groups for the health check source.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#health_check_source_config CcHealthCheckSource#health_check_source_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#health_check_source_config CcHealthCheckSource#health_check_source_config}
     */
     readonly healthCheckSourceConfig: CcHealthCheckSource.HealthCheckSourceConfigProperty;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#tags CcHealthCheckSource#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#tags CcHealthCheckSource#tags}
     */
     readonly tags?: CcHealthCheckSource.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source awscc_route53_health_check_source}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source awscc_route53_health_check_source}
 */
 export class CcHealthCheckSource extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcHealthCheckSource resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcHealthCheckSource to import
-    * @param importFromId The id of the existing CcHealthCheckSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcHealthCheckSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcHealthCheckSource to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source awscc_route53_health_check_source} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source awscc_route53_health_check_source} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcHealthCheckSource extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53_health_check_source',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -298,19 +298,19 @@ export interface SubnetConfigurationListProperty {
     /**
     * <p>The ID of the Availability Zone that contains the subnet, for example <code>use1-az1</code>. Specify the Availability Zone ID, not the Availability Zone name. Each subnet in a health check source must be in a different Availability Zone.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#availability_zone_id CcHealthCheckSource#availability_zone_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#availability_zone_id CcHealthCheckSource#availability_zone_id}
     */
     readonly availabilityZoneId: string;
     /**
     * <p>The IDs of one to ten security groups in the same VPC to associate with the network interfaces that Route 53 creates in this subnet. The security groups must allow outbound traffic to the endpoints that the health checks monitor.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#security_group_id_list CcHealthCheckSource#security_group_id_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#security_group_id_list CcHealthCheckSource#security_group_id_list}
     */
     readonly securityGroupIdList: string[];
     /**
     * <p>The ID of the subnet. The subnet must have free IP addresses for the network interfaces that Route 53 creates.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#subnet_id CcHealthCheckSource#subnet_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#subnet_id CcHealthCheckSource#subnet_id}
     */
     readonly subnetId: string;
 }
@@ -433,13 +433,13 @@ export interface HealthCheckSourceConfigProperty {
     /**
     * <p>A complex type that contains one <code>SubnetConfiguration</code> element for each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region. Each element must be in a different Availability Zone. Most Regions require three elements. Regions that have only two such Availability Zones, such as US West (N. California), require two elements. Route 53 creates network interfaces in each subnet and sends health check requests from all of them.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#subnet_configuration_list CcHealthCheckSource#subnet_configuration_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#subnet_configuration_list CcHealthCheckSource#subnet_configuration_list}
     */
     readonly subnetConfigurationList: SubnetConfigurationListProperty[] | cdktn.IResolvable;
     /**
     * <p>The ID of the VPC that contains the subnets for the health check source. All subnets in <code>SubnetConfigurationList</code> must belong to this VPC.</p>
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#vpc_id CcHealthCheckSource#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#vpc_id CcHealthCheckSource#vpc_id}
     */
     readonly vpcId: string;
 }
@@ -521,13 +521,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#key CcHealthCheckSource#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#key CcHealthCheckSource#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53_health_check_source#value CcHealthCheckSource#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53_health_check_source#value CcHealthCheckSource#value}
     */
     readonly value?: string;
 }

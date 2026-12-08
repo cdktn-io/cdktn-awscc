@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcRetrievalInstructionProps extends cdktn.TerraformMetaArgument
     /**
     * The ARN of the customer managed KMS key protecting this content, when one was supplied at create.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#customer_encryption_key_arn CcRetrievalInstruction#customer_encryption_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#customer_encryption_key_arn CcRetrievalInstruction#customer_encryption_key_arn}
     */
     readonly customerEncryptionKeyArn?: string;
     /**
     * A description of the retrieval instruction. On a numbered version, the description of that version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#description CcRetrievalInstruction#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#description CcRetrievalInstruction#description}
     */
     readonly description?: string;
     /**
     * The reviewed content this instruction serves ? what AgenticRetrieveStream resolves while status is ACTIVE. Absent until the first create review passes. Always present on a numbered version.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#instruction CcRetrievalInstruction#instruction}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#instruction CcRetrievalInstruction#instruction}
     */
     readonly instruction: CcRetrievalInstruction.InstructionProperty;
     /**
     * The name of the retrieval instruction.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#name CcRetrievalInstruction#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#name CcRetrievalInstruction#name}
     */
     readonly name: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#tags CcRetrievalInstruction#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#tags CcRetrievalInstruction#tags}
     */
     readonly tags?: CcRetrievalInstruction.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction awscc_bedrock_retrieval_instruction}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction awscc_bedrock_retrieval_instruction}
 */
 export class CcRetrievalInstruction extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcRetrievalInstruction extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRetrievalInstruction resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRetrievalInstruction to import
-    * @param importFromId The id of the existing CcRetrievalInstruction that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRetrievalInstruction that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRetrievalInstruction to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcRetrievalInstruction extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction awscc_bedrock_retrieval_instruction} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction awscc_bedrock_retrieval_instruction} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcRetrievalInstruction extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_bedrock_retrieval_instruction',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -370,25 +370,25 @@ export interface InstructionProperty {
     /**
     * How the answer is structured, including how sources are cited.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#answer_format CcRetrievalInstruction#answer_format}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#answer_format CcRetrievalInstruction#answer_format}
     */
     readonly answerFormat?: string;
     /**
     * Whether and how to answer: how strongly an answer must be supported, and what to do with questions outside scope.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#answer_policy CcRetrievalInstruction#answer_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#answer_policy CcRetrievalInstruction#answer_policy}
     */
     readonly answerPolicy?: string;
     /**
     * Who the assistant is: identity, tone and language.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#persona CcRetrievalInstruction#persona}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#persona CcRetrievalInstruction#persona}
     */
     readonly persona?: string;
     /**
     * How to interpret and decompose the question, and what to prioritise when searching.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#retrieval_guidance CcRetrievalInstruction#retrieval_guidance}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#retrieval_guidance CcRetrievalInstruction#retrieval_guidance}
     */
     readonly retrievalGuidance?: string;
 }
@@ -520,13 +520,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#key CcRetrievalInstruction#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#key CcRetrievalInstruction#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/bedrock_retrieval_instruction#value CcRetrievalInstruction#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/bedrock_retrieval_instruction#value CcRetrievalInstruction#value}
     */
     readonly value?: string;
 }

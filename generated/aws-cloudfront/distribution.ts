@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcDistributionProps extends cdktn.TerraformMetaArguments {
     /**
     * The distribution's configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#distribution_config CcDistribution#distribution_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#distribution_config CcDistribution#distribution_config}
     */
     readonly distributionConfig: CcDistribution.DistributionConfigProperty;
     /**
     * A complex type that contains zero or more ``Tag`` elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#tags CcDistribution#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#tags CcDistribution#tags}
     */
     readonly tags?: CcDistribution.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution awscc_cloudfront_distribution}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution awscc_cloudfront_distribution}
 */
 export class CcDistribution extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcDistribution extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDistribution resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDistribution to import
-    * @param importFromId The id of the existing CcDistribution that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDistribution that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDistribution to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -94,7 +94,7 @@ export class CcDistribution extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution awscc_cloudfront_distribution} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution awscc_cloudfront_distribution} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -105,7 +105,7 @@ export class CcDistribution extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudfront_distribution',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -2407,7 +2407,7 @@ export interface CookiesProperty {
     *  Specifies which cookies to forward to the origin for this cache behavior: all, none, or the list of cookies specified in the ``WhitelistedNames`` complex type.
     *  Amazon S3 doesn't process cookies. When the cache behavior is forwarding requests to an Amazon S3 origin, specify none for the ``Forward`` element.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#forward CcDistribution#forward}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#forward CcDistribution#forward}
     */
     readonly forward?: string;
     /**
@@ -2418,7 +2418,7 @@ export interface CookiesProperty {
     *  If you specify ``all`` or ``none`` for the value of ``Forward``, omit ``WhitelistedNames``. If you change the value of ``Forward`` from ``whitelist`` to ``all`` or ``none`` and you don't delete the ``WhitelistedNames`` element and its child elements, CloudFront deletes them automatically.
     *  For the current limit on the number of cookie names that you can whitelist for each cache behavior, see [CloudFront Limits](https://docs.aws.amazon.com/general/latest/gr/xrefaws_service_limits.html#limits_cloudfront) in the *General Reference*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#whitelisted_names CcDistribution#whitelisted_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#whitelisted_names CcDistribution#whitelisted_names}
     */
     readonly whitelistedNames?: string[];
 }
@@ -2509,7 +2509,7 @@ export interface ForwardedValuesProperty {
     *  If you want to send cookies to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.
     *  A complex type that specifies whether you want CloudFront to forward cookies to the origin and, if so, which ones. For more information about forwarding cookies to the origin, see [How CloudFront Forwards, Caches, and Logs Cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Cookies.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cookies CcDistribution#cookies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cookies CcDistribution#cookies}
     */
     readonly cookies?: CookiesProperty;
     /**
@@ -2519,7 +2519,7 @@ export interface ForwardedValuesProperty {
     *  A complex type that specifies the ``Headers``, if any, that you want CloudFront to forward to the origin for this cache behavior (whitelisted headers). For the headers that you specify, CloudFront also caches separate versions of a specified object that is based on the header values in viewer requests.
     *  For more information, see [Caching Content Based on Request Headers](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#headers CcDistribution#headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#headers CcDistribution#headers}
     */
     readonly headers?: string[];
     /**
@@ -2532,7 +2532,7 @@ export interface ForwardedValuesProperty {
     *  If you specify false for ``QueryString``, CloudFront doesn't forward any query string parameters to the origin, and doesn't cache based on query string parameters.
     *  For more information, see [Configuring CloudFront to Cache Based on Query String Parameters](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#query_string CcDistribution#query_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#query_string CcDistribution#query_string}
     */
     readonly queryString?: boolean | cdktn.IResolvable;
     /**
@@ -2541,7 +2541,7 @@ export interface ForwardedValuesProperty {
     *  If you want to send query strings to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.
     *  A complex type that contains information about the query string parameters that you want CloudFront to use for caching for this cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#query_string_cache_keys CcDistribution#query_string_cache_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#query_string_cache_keys CcDistribution#query_string_cache_keys}
     */
     readonly queryStringCacheKeys?: string[];
 }
@@ -2673,13 +2673,13 @@ export interface FunctionAssociationProperty {
     /**
     * The event type of the function, either ``viewer-request`` or ``viewer-response``. You cannot use origin-facing event types (``origin-request`` and ``origin-response``) with a CloudFront function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
     */
     readonly eventType?: string;
     /**
     * The Amazon Resource Name (ARN) of the function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#function_arn CcDistribution#function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#function_arn CcDistribution#function_arn}
     */
     readonly functionArn?: string;
 }
@@ -2789,7 +2789,7 @@ export interface GrpcConfigProperty {
     /**
     * Enables your CloudFront distribution to receive gRPC requests and to proxy them directly to your origins.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }
@@ -2860,19 +2860,19 @@ export interface LambdaFunctionAssociationProperty {
     *   +  ``viewer-response``: The function executes before CloudFront returns the requested object to the viewer. The function executes regardless of whether the object was already in the edge cache.
     *  If the origin returns an HTTP status code other than HTTP 200 (OK), the function doesn't execute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
     */
     readonly eventType?: string;
     /**
     * A flag that allows a Lambda@Edge function to have read access to the body content. For more information, see [Accessing the Request Body by Choosing the Include Body Option](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-include-body-access.html) in the Amazon CloudFront Developer Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#include_body CcDistribution#include_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#include_body CcDistribution#include_body}
     */
     readonly includeBody?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the Lambda@Edge function. You must specify the ARN of a function version; you can't specify an alias or $LATEST.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#lambda_function_arn CcDistribution#lambda_function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#lambda_function_arn CcDistribution#lambda_function_arn}
     */
     readonly lambdaFunctionArn?: string;
 }
@@ -3009,14 +3009,14 @@ export interface CacheBehaviorProperty {
     *   
     *  If you pick the third choice, you may need to restrict access to your Amazon S3 bucket or to your custom origin so users can't perform operations that you don't want them to. For example, you might not want users to have permissions to delete objects from your origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#allowed_methods CcDistribution#allowed_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#allowed_methods CcDistribution#allowed_methods}
     */
     readonly allowedMethods?: string[];
     /**
     * The unique identifier of the cache policy that is attached to this cache behavior. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  A ``CacheBehavior`` must include either a ``CachePolicyId`` or ``ForwardedValues``. We recommend that you use a ``CachePolicyId``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cache_policy_id CcDistribution#cache_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cache_policy_id CcDistribution#cache_policy_id}
     */
     readonly cachePolicyId?: string;
     /**
@@ -3026,13 +3026,13 @@ export interface CacheBehaviorProperty {
     *   
     *  If you pick the second choice for your Amazon S3 Origin, you may need to forward Access-Control-Request-Method, Access-Control-Request-Headers, and Origin headers for the responses to be cached correctly.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cached_methods CcDistribution#cached_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cached_methods CcDistribution#cached_methods}
     */
     readonly cachedMethods?: string[];
     /**
     * Whether you want CloudFront to automatically compress certain files for this cache behavior. If so, specify true; if not, specify false. For more information, see [Serving Compressed Files](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ServingCompressedFiles.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#compress CcDistribution#compress}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#compress CcDistribution#compress}
     */
     readonly compress?: boolean | cdktn.IResolvable;
     /**
@@ -3040,13 +3040,13 @@ export interface CacheBehaviorProperty {
     *   This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#default_ttl CcDistribution#default_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#default_ttl CcDistribution#default_ttl}
     */
     readonly defaultTtl?: number;
     /**
     * The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for this cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#field_level_encryption_id CcDistribution#field_level_encryption_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#field_level_encryption_id CcDistribution#field_level_encryption_id}
     */
     readonly fieldLevelEncryptionId?: string;
     /**
@@ -3056,25 +3056,25 @@ export interface CacheBehaviorProperty {
     *  A ``CacheBehavior`` must include either a ``CachePolicyId`` or ``ForwardedValues``. We recommend that you use a ``CachePolicyId``.
     *  A complex type that specifies how CloudFront handles query strings, cookies, and HTTP headers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#forwarded_values CcDistribution#forwarded_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#forwarded_values CcDistribution#forwarded_values}
     */
     readonly forwardedValues?: ForwardedValuesProperty;
     /**
     * A list of CloudFront functions that are associated with this cache behavior. CloudFront functions must be published to the ``LIVE`` stage to associate them with a cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#function_associations CcDistribution#function_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#function_associations CcDistribution#function_associations}
     */
     readonly functionAssociations?: FunctionAssociationProperty[] | cdktn.IResolvable;
     /**
     * The gRPC configuration for your cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#grpc_config CcDistribution#grpc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#grpc_config CcDistribution#grpc_config}
     */
     readonly grpcConfig?: GrpcConfigProperty;
     /**
     * A complex type that contains zero or more Lambda@Edge function associations for a cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#lambda_function_associations CcDistribution#lambda_function_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#lambda_function_associations CcDistribution#lambda_function_associations}
     */
     readonly lambdaFunctionAssociations?: LambdaFunctionAssociationProperty[] | cdktn.IResolvable;
     /**
@@ -3082,7 +3082,7 @@ export interface CacheBehaviorProperty {
     *   This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#max_ttl CcDistribution#max_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#max_ttl CcDistribution#max_ttl}
     */
     readonly maxTtl?: number;
     /**
@@ -3091,13 +3091,13 @@ export interface CacheBehaviorProperty {
     *  The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *  You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#min_ttl CcDistribution#min_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#min_ttl CcDistribution#min_ttl}
     */
     readonly minTtl?: number;
     /**
     * The unique identifier of the origin request policy that is attached to this cache behavior. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) or [Using the managed origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_request_policy_id CcDistribution#origin_request_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_request_policy_id CcDistribution#origin_request_policy_id}
     */
     readonly originRequestPolicyId?: string;
     /**
@@ -3106,39 +3106,39 @@ export interface CacheBehaviorProperty {
     *   The path pattern for the default cache behavior is ``*`` and cannot be changed. If the request for an object does not match the path pattern for any cache behaviors, CloudFront applies the behavior in the default cache behavior.
     *  For more information, see [Path Pattern](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesPathPattern) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#path_pattern CcDistribution#path_pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#path_pattern CcDistribution#path_pattern}
     */
     readonly pathPattern?: string;
     /**
     * The Amazon Resource Name (ARN) of the real-time log configuration that is attached to this cache behavior. For more information, see [Real-time logs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#realtime_log_config_arn CcDistribution#realtime_log_config_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#realtime_log_config_arn CcDistribution#realtime_log_config_arn}
     */
     readonly realtimeLogConfigArn?: string;
     /**
     * The identifier for a response headers policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#response_headers_policy_id CcDistribution#response_headers_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#response_headers_policy_id CcDistribution#response_headers_policy_id}
     */
     readonly responseHeadersPolicyId?: string;
     /**
     * This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   Indicates whether you want to distribute media files in the Microsoft Smooth Streaming format using the origin that is associated with this cache behavior. If so, specify ``true``; if not, specify ``false``. If you specify ``true`` for ``SmoothStreaming``, you can still distribute other content using this cache behavior if the content matches the value of ``PathPattern``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#smooth_streaming CcDistribution#smooth_streaming}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#smooth_streaming CcDistribution#smooth_streaming}
     */
     readonly smoothStreaming?: boolean | cdktn.IResolvable;
     /**
     * The value of ``ID`` for the origin that you want CloudFront to route requests to when they match this cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#target_origin_id CcDistribution#target_origin_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#target_origin_id CcDistribution#target_origin_id}
     */
     readonly targetOriginId?: string;
     /**
     * A list of key groups that CloudFront can use to validate signed URLs or signed cookies.
     *  When a cache behavior contains trusted key groups, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with a private key whose corresponding public key is in the key group. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trusted_key_groups CcDistribution#trusted_key_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trusted_key_groups CcDistribution#trusted_key_groups}
     */
     readonly trustedKeyGroups?: string[];
     /**
@@ -3147,7 +3147,7 @@ export interface CacheBehaviorProperty {
     *   A list of AWS-account IDs whose public keys CloudFront can use to validate signed URLs or signed cookies.
     *  When a cache behavior contains trusted signers, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with the private key of a CloudFront key pair in the trusted signer's AWS-account. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trusted_signers CcDistribution#trusted_signers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trusted_signers CcDistribution#trusted_signers}
     */
     readonly trustedSigners?: string[];
     /**
@@ -3159,7 +3159,7 @@ export interface CacheBehaviorProperty {
     *  For more information about requiring the HTTPS protocol, see [Requiring HTTPS Between Viewers and CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html) in the *Amazon CloudFront Developer Guide*.
     *   The only way to guarantee that viewers retrieve an object that was fetched from the origin using HTTPS is never to use any other protocol to fetch the object. If you have recently changed from HTTP to HTTPS, we recommend that you clear your objects' cache because cached objects are protocol agnostic. That means that an edge location will return an object from the cache regardless of whether the current request protocol matches the protocol used previously. For more information, see [Managing Cache Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#viewer_protocol_policy CcDistribution#viewer_protocol_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#viewer_protocol_policy CcDistribution#viewer_protocol_policy}
     */
     readonly viewerProtocolPolicy?: string;
 }
@@ -3687,7 +3687,7 @@ export interface CacheTagConfigProperty {
     /**
     * The name of the HTTP header that your origin includes in responses. CloudFront uses this header to extract cache tags. The header value must contain comma-separated tag values (for example, ``product:electronics, category:tv, brand:example``).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#header_name CcDistribution#header_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#header_name CcDistribution#header_name}
     */
     readonly headerName?: string;
 }
@@ -3753,7 +3753,7 @@ export interface ConnectionFunctionAssociationProperty {
     /**
     * The association's ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -3823,13 +3823,13 @@ export interface CustomErrorResponseProperty {
     * The minimum amount of time, in seconds, that you want CloudFront to cache the HTTP status code specified in ``ErrorCode``. When this time period has elapsed, CloudFront queries your origin to see whether the problem that caused the error has been resolved and the requested object is now available.
     *  For more information, see [Customizing Error Responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#error_caching_min_ttl CcDistribution#error_caching_min_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#error_caching_min_ttl CcDistribution#error_caching_min_ttl}
     */
     readonly errorCachingMinTtl?: number;
     /**
     * The HTTP status code for which you want to specify a custom error page and/or a caching duration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#error_code CcDistribution#error_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#error_code CcDistribution#error_code}
     */
     readonly errorCode?: number;
     /**
@@ -3840,7 +3840,7 @@ export interface CustomErrorResponseProperty {
     *   
     *  If you specify a value for ``ResponseCode``, you must also specify a value for ``ResponsePagePath``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#response_code CcDistribution#response_code}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#response_code CcDistribution#response_code}
     */
     readonly responseCode?: number;
     /**
@@ -3851,7 +3851,7 @@ export interface CustomErrorResponseProperty {
     *  If you specify a value for ``ResponsePagePath``, you must also specify a value for ``ResponseCode``.
     *  We recommend that you store custom error pages in an Amazon S3 bucket. If you store custom error pages on an HTTP server and the server starts to return 5xx errors, CloudFront can't get the files that you want to return to viewers because the origin server is unavailable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#response_page_path CcDistribution#response_page_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#response_page_path CcDistribution#response_page_path}
     */
     readonly responsePagePath?: string;
 }
@@ -4005,32 +4005,32 @@ export interface LegacyCustomOriginProperty {
     /**
     * The domain name assigned to your CF distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#dns_name CcDistribution#dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#dns_name CcDistribution#dns_name}
     */
     readonly dnsName?: string;
     /**
     * The HTTP port that CF uses to connect to the origin. Specify the HTTP port that the origin listens on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#http_port CcDistribution#http_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#http_port CcDistribution#http_port}
     */
     readonly httpPort?: number;
     /**
     * The HTTPS port that CF uses to connect to the origin. Specify the HTTPS port that the origin listens on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#https_port CcDistribution#https_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#https_port CcDistribution#https_port}
     */
     readonly httpsPort?: number;
     /**
     * Specifies the protocol (HTTP or HTTPS) that CF uses to connect to the origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_protocol_policy CcDistribution#origin_protocol_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_protocol_policy CcDistribution#origin_protocol_policy}
     */
     readonly originProtocolPolicy?: string;
     /**
     * The minimum SSL/TLS protocol version that CF uses when communicating with your origin server over HTTPs.
     *  For more information, see [Minimum Origin SSL Protocol](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesOriginSSLProtocols) in the *Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_ssl_protocols CcDistribution#origin_ssl_protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_ssl_protocols CcDistribution#origin_ssl_protocols}
     */
     readonly originSslProtocols?: string[];
 }
@@ -4188,7 +4188,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesCookiesPro
     *  Specifies which cookies to forward to the origin for this cache behavior: all, none, or the list of cookies specified in the ``WhitelistedNames`` complex type.
     *  Amazon S3 doesn't process cookies. When the cache behavior is forwarding requests to an Amazon S3 origin, specify none for the ``Forward`` element.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#forward CcDistribution#forward}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#forward CcDistribution#forward}
     */
     readonly forward?: string;
     /**
@@ -4199,7 +4199,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesCookiesPro
     *  If you specify ``all`` or ``none`` for the value of ``Forward``, omit ``WhitelistedNames``. If you change the value of ``Forward`` from ``whitelist`` to ``all`` or ``none`` and you don't delete the ``WhitelistedNames`` element and its child elements, CloudFront deletes them automatically.
     *  For the current limit on the number of cookie names that you can whitelist for each cache behavior, see [CloudFront Limits](https://docs.aws.amazon.com/general/latest/gr/xrefaws_service_limits.html#limits_cloudfront) in the *General Reference*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#whitelisted_names CcDistribution#whitelisted_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#whitelisted_names CcDistribution#whitelisted_names}
     */
     readonly whitelistedNames?: string[];
 }
@@ -4290,7 +4290,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesProperty {
     *  If you want to send cookies to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.
     *  A complex type that specifies whether you want CloudFront to forward cookies to the origin and, if so, which ones. For more information about forwarding cookies to the origin, see [How CloudFront Forwards, Caches, and Logs Cookies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Cookies.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cookies CcDistribution#cookies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cookies CcDistribution#cookies}
     */
     readonly cookies?: DistributionConfigDefaultCacheBehaviorForwardedValuesCookiesProperty;
     /**
@@ -4300,7 +4300,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesProperty {
     *  A complex type that specifies the ``Headers``, if any, that you want CloudFront to forward to the origin for this cache behavior (whitelisted headers). For the headers that you specify, CloudFront also caches separate versions of a specified object that is based on the header values in viewer requests.
     *  For more information, see [Caching Content Based on Request Headers](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/header-caching.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#headers CcDistribution#headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#headers CcDistribution#headers}
     */
     readonly headers?: string[];
     /**
@@ -4313,7 +4313,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesProperty {
     *  If you specify false for ``QueryString``, CloudFront doesn't forward any query string parameters to the origin, and doesn't cache based on query string parameters.
     *  For more information, see [Configuring CloudFront to Cache Based on Query String Parameters](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/QueryStringParameters.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#query_string CcDistribution#query_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#query_string CcDistribution#query_string}
     */
     readonly queryString?: boolean | cdktn.IResolvable;
     /**
@@ -4322,7 +4322,7 @@ export interface DistributionConfigDefaultCacheBehaviorForwardedValuesProperty {
     *  If you want to send query strings to the origin but not include them in the cache key, use an origin request policy. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) in the *Amazon CloudFront Developer Guide*.
     *  A complex type that contains information about the query string parameters that you want CloudFront to use for caching for this cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#query_string_cache_keys CcDistribution#query_string_cache_keys}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#query_string_cache_keys CcDistribution#query_string_cache_keys}
     */
     readonly queryStringCacheKeys?: string[];
 }
@@ -4454,13 +4454,13 @@ export interface FunctionAssociationsProperty {
     /**
     * The event type of the function, either ``viewer-request`` or ``viewer-response``. You cannot use origin-facing event types (``origin-request`` and ``origin-response``) with a CloudFront function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
     */
     readonly eventType?: string;
     /**
     * The Amazon Resource Name (ARN) of the function.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#function_arn CcDistribution#function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#function_arn CcDistribution#function_arn}
     */
     readonly functionArn?: string;
 }
@@ -4570,7 +4570,7 @@ export interface DistributionConfigDefaultCacheBehaviorGrpcConfigProperty {
     /**
     * Enables your CloudFront distribution to receive gRPC requests and to proxy them directly to your origins.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
 }
@@ -4641,19 +4641,19 @@ export interface LambdaFunctionAssociationsProperty {
     *   +  ``viewer-response``: The function executes before CloudFront returns the requested object to the viewer. The function executes regardless of whether the object was already in the edge cache.
     *  If the origin returns an HTTP status code other than HTTP 200 (OK), the function doesn't execute.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#event_type CcDistribution#event_type}
     */
     readonly eventType?: string;
     /**
     * A flag that allows a Lambda@Edge function to have read access to the body content. For more information, see [Accessing the Request Body by Choosing the Include Body Option](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-include-body-access.html) in the Amazon CloudFront Developer Guide.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#include_body CcDistribution#include_body}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#include_body CcDistribution#include_body}
     */
     readonly includeBody?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the Lambda@Edge function. You must specify the ARN of a function version; you can't specify an alias or $LATEST.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#lambda_function_arn CcDistribution#lambda_function_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#lambda_function_arn CcDistribution#lambda_function_arn}
     */
     readonly lambdaFunctionArn?: string;
 }
@@ -4790,14 +4790,14 @@ export interface DefaultCacheBehaviorProperty {
     *   
     *  If you pick the third choice, you may need to restrict access to your Amazon S3 bucket or to your custom origin so users can't perform operations that you don't want them to. For example, you might not want users to have permissions to delete objects from your origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#allowed_methods CcDistribution#allowed_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#allowed_methods CcDistribution#allowed_methods}
     */
     readonly allowedMethods?: string[];
     /**
     * The unique identifier of the cache policy that is attached to the default cache behavior. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  A ``DefaultCacheBehavior`` must include either a ``CachePolicyId`` or ``ForwardedValues``. We recommend that you use a ``CachePolicyId``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cache_policy_id CcDistribution#cache_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cache_policy_id CcDistribution#cache_policy_id}
     */
     readonly cachePolicyId?: string;
     /**
@@ -4807,13 +4807,13 @@ export interface DefaultCacheBehaviorProperty {
     *   
     *  If you pick the second choice for your Amazon S3 Origin, you may need to forward Access-Control-Request-Method, Access-Control-Request-Headers, and Origin headers for the responses to be cached correctly.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cached_methods CcDistribution#cached_methods}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cached_methods CcDistribution#cached_methods}
     */
     readonly cachedMethods?: string[];
     /**
     * Whether you want CloudFront to automatically compress certain files for this cache behavior. If so, specify ``true``; if not, specify ``false``. For more information, see [Serving Compressed Files](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ServingCompressedFiles.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#compress CcDistribution#compress}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#compress CcDistribution#compress}
     */
     readonly compress?: boolean | cdktn.IResolvable;
     /**
@@ -4821,13 +4821,13 @@ export interface DefaultCacheBehaviorProperty {
     *   This field is deprecated. We recommend that you use the ``DefaultTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  The default amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin does not add HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#default_ttl CcDistribution#default_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#default_ttl CcDistribution#default_ttl}
     */
     readonly defaultTtl?: number;
     /**
     * The value of ``ID`` for the field-level encryption configuration that you want CloudFront to use for encrypting specific fields of data for the default cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#field_level_encryption_id CcDistribution#field_level_encryption_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#field_level_encryption_id CcDistribution#field_level_encryption_id}
     */
     readonly fieldLevelEncryptionId?: string;
     /**
@@ -4837,25 +4837,25 @@ export interface DefaultCacheBehaviorProperty {
     *  A ``DefaultCacheBehavior`` must include either a ``CachePolicyId`` or ``ForwardedValues``. We recommend that you use a ``CachePolicyId``.
     *  A complex type that specifies how CloudFront handles query strings, cookies, and HTTP headers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#forwarded_values CcDistribution#forwarded_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#forwarded_values CcDistribution#forwarded_values}
     */
     readonly forwardedValues?: DistributionConfigDefaultCacheBehaviorForwardedValuesProperty;
     /**
     * A list of CloudFront functions that are associated with this cache behavior. Your functions must be published to the ``LIVE`` stage to associate them with a cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#function_associations CcDistribution#function_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#function_associations CcDistribution#function_associations}
     */
     readonly functionAssociations?: FunctionAssociationsProperty[] | cdktn.IResolvable;
     /**
     * The gRPC configuration for your cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#grpc_config CcDistribution#grpc_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#grpc_config CcDistribution#grpc_config}
     */
     readonly grpcConfig?: DistributionConfigDefaultCacheBehaviorGrpcConfigProperty;
     /**
     * A complex type that contains zero or more Lambda@Edge function associations for a cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#lambda_function_associations CcDistribution#lambda_function_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#lambda_function_associations CcDistribution#lambda_function_associations}
     */
     readonly lambdaFunctionAssociations?: LambdaFunctionAssociationsProperty[] | cdktn.IResolvable;
     /**
@@ -4863,7 +4863,7 @@ export interface DefaultCacheBehaviorProperty {
     *   This field is deprecated. We recommend that you use the ``MaxTTL`` field in a cache policy instead of this field. For more information, see [Creating cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html#cache-key-create-cache-policy) or [Using the managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html) in the *Amazon CloudFront Developer Guide*.
     *  The maximum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. The value that you specify applies only when your origin adds HTTP headers such as ``Cache-Control max-age``, ``Cache-Control s-maxage``, and ``Expires`` to objects. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#max_ttl CcDistribution#max_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#max_ttl CcDistribution#max_ttl}
     */
     readonly maxTtl?: number;
     /**
@@ -4872,45 +4872,45 @@ export interface DefaultCacheBehaviorProperty {
     *  The minimum amount of time that you want objects to stay in CloudFront caches before CloudFront forwards another request to your origin to determine whether the object has been updated. For more information, see [Managing How Long Content Stays in an Edge Cache (Expiration)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *  You must specify ``0`` for ``MinTTL`` if you configure CloudFront to forward all headers to your origin (under ``Headers``, if you specify ``1`` for ``Quantity`` and ``*`` for ``Name``).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#min_ttl CcDistribution#min_ttl}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#min_ttl CcDistribution#min_ttl}
     */
     readonly minTtl?: number;
     /**
     * The unique identifier of the origin request policy that is attached to the default cache behavior. For more information, see [Creating origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-origin-requests.html#origin-request-create-origin-request-policy) or [Using the managed origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_request_policy_id CcDistribution#origin_request_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_request_policy_id CcDistribution#origin_request_policy_id}
     */
     readonly originRequestPolicyId?: string;
     /**
     * The Amazon Resource Name (ARN) of the real-time log configuration that is attached to this cache behavior. For more information, see [Real-time logs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/real-time-logs.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#realtime_log_config_arn CcDistribution#realtime_log_config_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#realtime_log_config_arn CcDistribution#realtime_log_config_arn}
     */
     readonly realtimeLogConfigArn?: string;
     /**
     * The identifier for a response headers policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#response_headers_policy_id CcDistribution#response_headers_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#response_headers_policy_id CcDistribution#response_headers_policy_id}
     */
     readonly responseHeadersPolicyId?: string;
     /**
     * This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   Indicates whether you want to distribute media files in the Microsoft Smooth Streaming format using the origin that is associated with this cache behavior. If so, specify ``true``; if not, specify ``false``. If you specify ``true`` for ``SmoothStreaming``, you can still distribute other content using this cache behavior if the content matches the value of ``PathPattern``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#smooth_streaming CcDistribution#smooth_streaming}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#smooth_streaming CcDistribution#smooth_streaming}
     */
     readonly smoothStreaming?: boolean | cdktn.IResolvable;
     /**
     * The value of ``ID`` for the origin that you want CloudFront to route requests to when they use the default cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#target_origin_id CcDistribution#target_origin_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#target_origin_id CcDistribution#target_origin_id}
     */
     readonly targetOriginId: string;
     /**
     * A list of key groups that CloudFront can use to validate signed URLs or signed cookies.
     *  When a cache behavior contains trusted key groups, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with a private key whose corresponding public key is in the key group. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trusted_key_groups CcDistribution#trusted_key_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trusted_key_groups CcDistribution#trusted_key_groups}
     */
     readonly trustedKeyGroups?: string[];
     /**
@@ -4919,7 +4919,7 @@ export interface DefaultCacheBehaviorProperty {
     *   A list of AWS-account IDs whose public keys CloudFront can use to validate signed URLs or signed cookies.
     *  When a cache behavior contains trusted signers, CloudFront requires signed URLs or signed cookies for all requests that match the cache behavior. The URLs or cookies must be signed with the private key of a CloudFront key pair in a trusted signer's AWS-account. The signed URL or cookie contains information about which public key CloudFront should use to verify the signature. For more information, see [Serving private content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trusted_signers CcDistribution#trusted_signers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trusted_signers CcDistribution#trusted_signers}
     */
     readonly trustedSigners?: string[];
     /**
@@ -4931,7 +4931,7 @@ export interface DefaultCacheBehaviorProperty {
     *  For more information about requiring the HTTPS protocol, see [Requiring HTTPS Between Viewers and CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-viewers-to-cloudfront.html) in the *Amazon CloudFront Developer Guide*.
     *   The only way to guarantee that viewers retrieve an object that was fetched from the origin using HTTPS is never to use any other protocol to fetch the object. If you have recently changed from HTTP to HTTPS, we recommend that you clear your objects' cache because cached objects are protocol agnostic. That means that an edge location will return an object from the cache regardless of whether the current request protocol matches the protocol used previously. For more information, see [Managing Cache Expiration](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#viewer_protocol_policy CcDistribution#viewer_protocol_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#viewer_protocol_policy CcDistribution#viewer_protocol_policy}
     */
     readonly viewerProtocolPolicy: string;
 }
@@ -5409,19 +5409,19 @@ export interface LoggingProperty {
     /**
     * The Amazon S3 bucket to store the access logs in, for example, ``amzn-s3-demo-bucket.s3.amazonaws.com``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#bucket CcDistribution#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#bucket CcDistribution#bucket}
     */
     readonly bucket?: string;
     /**
     * Specifies whether you want CloudFront to include cookies in access logs, specify ``true`` for ``IncludeCookies``. If you choose to include cookies in logs, CloudFront logs all cookies regardless of how you configure the cache behaviors for this distribution. If you don't want to include cookies when you create a distribution or if you want to disable include cookies for an existing distribution, specify ``false`` for ``IncludeCookies``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#include_cookies CcDistribution#include_cookies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#include_cookies CcDistribution#include_cookies}
     */
     readonly includeCookies?: boolean | cdktn.IResolvable;
     /**
     * An optional string that you want CloudFront to prefix to the access log ``filenames`` for this distribution, for example, ``myprefix/``. If you want to enable logging, but you don't want to specify a prefix, you still must include an empty ``Prefix`` element in the ``Logging`` element.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#prefix CcDistribution#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#prefix CcDistribution#prefix}
     */
     readonly prefix?: string;
 }
@@ -5531,13 +5531,13 @@ export interface StatusCodesProperty {
     /**
     * The items (status codes) for an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
     */
     readonly items?: number[];
     /**
     * The number of status codes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
     */
     readonly quantity?: number;
 }
@@ -5625,7 +5625,7 @@ export interface OriginGroupFailoverCriteriaProperty {
     /**
     * The status codes that, when returned from the primary origin, will trigger CloudFront to failover to the second origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#status_codes CcDistribution#status_codes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#status_codes CcDistribution#status_codes}
     */
     readonly statusCodes?: StatusCodesProperty;
 }
@@ -5691,7 +5691,7 @@ export interface OriginGroupMemberProperty {
     /**
     * The ID for an origin in an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_id CcDistribution#origin_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_id CcDistribution#origin_id}
     */
     readonly originId?: string;
 }
@@ -5779,13 +5779,13 @@ export interface OriginGroupMembersProperty {
     /**
     * Items (origins) in an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
     */
     readonly items?: OriginGroupMemberProperty[] | cdktn.IResolvable;
     /**
     * The number of origins in an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
     */
     readonly quantity?: number;
 }
@@ -5873,13 +5873,13 @@ export interface OriginGroupProperty {
     /**
     * A complex type that contains information about the failover criteria for an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#failover_criteria CcDistribution#failover_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#failover_criteria CcDistribution#failover_criteria}
     */
     readonly failoverCriteria?: OriginGroupFailoverCriteriaProperty;
     /**
     * The origin group's ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -5888,13 +5888,13 @@ export interface OriginGroupProperty {
     /**
     * A complex type that contains information about the origins in an origin group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#members CcDistribution#members}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#members CcDistribution#members}
     */
     readonly members?: OriginGroupMembersProperty;
     /**
     * The selection criteria for the origin group. For more information, see [Create an origin group](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html#concept_origin_groups.creating) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#selection_criteria CcDistribution#selection_criteria}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#selection_criteria CcDistribution#selection_criteria}
     */
     readonly selectionCriteria?: string;
 }
@@ -6048,13 +6048,13 @@ export interface OriginGroupsProperty {
     /**
     * The items (origin groups) in a distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#items CcDistribution#items}
     */
     readonly items?: OriginGroupProperty[] | cdktn.IResolvable;
     /**
     * The number of origin groups.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#quantity CcDistribution#quantity}
     */
     readonly quantity?: number;
 }
@@ -6142,7 +6142,7 @@ export interface OriginMtlsConfigProperty {
     /**
     * The Amazon Resource Name (ARN) of the client certificate stored in AWS Certificate Manager (ACM) that CloudFront uses to authenticate with your origin using Mutual TLS.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#client_certificate_arn CcDistribution#client_certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#client_certificate_arn CcDistribution#client_certificate_arn}
     */
     readonly clientCertificateArn?: string;
 }
@@ -6208,36 +6208,36 @@ export interface CustomOriginConfigProperty {
     /**
     * The HTTP port that CloudFront uses to connect to the origin. Specify the HTTP port that the origin listens on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#http_port CcDistribution#http_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#http_port CcDistribution#http_port}
     */
     readonly httpPort?: number;
     /**
     * The HTTPS port that CloudFront uses to connect to the origin. Specify the HTTPS port that the origin listens on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#https_port CcDistribution#https_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#https_port CcDistribution#https_port}
     */
     readonly httpsPort?: number;
     /**
     * Specifies which IP protocol CloudFront uses when connecting to your origin. If your origin uses both IPv4 and IPv6 protocols, you can choose ``dualstack`` to help optimize reliability.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#ip_address_type CcDistribution#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#ip_address_type CcDistribution#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_http_version CcDistribution#origin_http_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_http_version CcDistribution#origin_http_version}
     */
     readonly originHttpVersion?: string;
     /**
     * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
     *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_keepalive_timeout CcDistribution#origin_keepalive_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_keepalive_timeout CcDistribution#origin_keepalive_timeout}
     */
     readonly originKeepaliveTimeout?: number;
     /**
     * Configures mutual TLS authentication between CloudFront and your origin server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_mtls_config CcDistribution#origin_mtls_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_mtls_config CcDistribution#origin_mtls_config}
     */
     readonly originMtlsConfig?: OriginMtlsConfigProperty;
     /**
@@ -6246,21 +6246,21 @@ export interface CustomOriginConfigProperty {
     *   +  ``match-viewer`` – CloudFront connects to the origin using the same protocol that the viewer used to connect to CloudFront.
     *   +  ``https-only`` – CloudFront always uses HTTPS to connect to the origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_protocol_policy CcDistribution#origin_protocol_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_protocol_policy CcDistribution#origin_protocol_policy}
     */
     readonly originProtocolPolicy?: string;
     /**
     * Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.
     *  For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
     */
     readonly originReadTimeout?: number;
     /**
     * Specifies the minimum SSL/TLS protocol that CloudFront uses when connecting to your origin over HTTPS. Valid values include ``SSLv3``, ``TLSv1``, ``TLSv1.1``, and ``TLSv1.2``.
     *  For more information, see [Minimum Origin SSL Protocol](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginSSLProtocols) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_ssl_protocols CcDistribution#origin_ssl_protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_ssl_protocols CcDistribution#origin_ssl_protocols}
     */
     readonly originSslProtocols?: string[];
 }
@@ -6502,13 +6502,13 @@ export interface OriginCustomHeaderProperty {
     /**
     * The name of a header that you want CloudFront to send to your origin. For more information, see [Adding Custom Headers to Origin Requests](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/forward-custom-headers.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#header_name CcDistribution#header_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#header_name CcDistribution#header_name}
     */
     readonly headerName?: string;
     /**
     * The value for the header that you specified in the ``HeaderName`` field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#header_value CcDistribution#header_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#header_value CcDistribution#header_value}
     */
     readonly headerValue?: string;
 }
@@ -6619,7 +6619,7 @@ export interface OriginShieldProperty {
     * A flag that specifies whether Origin Shield is enabled.
     *  When it's enabled, CloudFront routes all requests through Origin Shield, which can help protect your origin. When it's disabled, CloudFront might send requests directly to your origin from multiple edge locations or regional edge caches.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
     */
     readonly enabled?: boolean | cdktn.IResolvable;
     /**
@@ -6627,7 +6627,7 @@ export interface OriginShieldProperty {
     *  Specify the AWS-Region that has the lowest latency to your origin. To specify a region, use the region code, not the region name. For example, specify the US East (Ohio) region as ``us-east-2``.
     *  When you enable CloudFront Origin Shield, you must specify the AWS-Region for Origin Shield. For the list of AWS-Regions that you can specify, and for help choosing the best Region for your origin, see [Choosing the for Origin Shield](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html#choose-origin-shield-region) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_shield_region CcDistribution#origin_shield_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_shield_region CcDistribution#origin_shield_region}
     */
     readonly originShieldRegion?: string;
 }
@@ -6722,14 +6722,14 @@ export interface S3OriginConfigProperty {
     *  To replace the origin access identity, update the distribution configuration and specify the new origin access identity.
     *  For more information about the origin access identity, see [Serving Private Content through CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_access_identity CcDistribution#origin_access_identity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_access_identity CcDistribution#origin_access_identity}
     */
     readonly originAccessIdentity?: string;
     /**
     * Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.
     *  For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
     */
     readonly originReadTimeout?: number;
 }
@@ -6815,33 +6815,33 @@ export class S3OriginConfigPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface VpcOriginConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_http_version CcDistribution#origin_http_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_http_version CcDistribution#origin_http_version}
     */
     readonly originHttpVersion?: string;
     /**
     * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
     *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_keepalive_timeout CcDistribution#origin_keepalive_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_keepalive_timeout CcDistribution#origin_keepalive_timeout}
     */
     readonly originKeepaliveTimeout?: number;
     /**
     * Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the *origin response timeout*. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds.
     *  For more information, see [Response timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginResponseTimeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_read_timeout CcDistribution#origin_read_timeout}
     */
     readonly originReadTimeout?: number;
     /**
     * The account ID of the AWS-account that owns the VPC origin.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#owner_account_id CcDistribution#owner_account_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#owner_account_id CcDistribution#owner_account_id}
     */
     readonly ownerAccountId?: string;
     /**
     * The VPC origin ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#vpc_origin_id CcDistribution#vpc_origin_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#vpc_origin_id CcDistribution#vpc_origin_id}
     */
     readonly vpcOriginId?: string;
 }
@@ -6997,34 +6997,34 @@ export interface OriginProperty {
     *  For a custom origin (including an Amazon S3 bucket that's configured with static website hosting), this value also specifies the number of times that CloudFront attempts to get a response from the origin, in the case of an [Origin Response Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesOriginResponseTimeout).
     *  For more information, see [Origin Connection Attempts](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-attempts) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#connection_attempts CcDistribution#connection_attempts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#connection_attempts CcDistribution#connection_attempts}
     */
     readonly connectionAttempts?: number;
     /**
     * The number of seconds that CloudFront waits when trying to establish a connection to the origin. The minimum timeout is 1 second, the maximum is 10 seconds, and the default (if you don't specify otherwise) is 10 seconds.
     *  For more information, see [Origin Connection Timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#origin-connection-timeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#connection_timeout CcDistribution#connection_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#connection_timeout CcDistribution#connection_timeout}
     */
     readonly connectionTimeout?: number;
     /**
     * Use this type to specify an origin that is not an Amazon S3 bucket, with one exception. If the Amazon S3 bucket is configured with static website hosting, use this type. If the Amazon S3 bucket is not configured with static website hosting, use the ``S3OriginConfig`` type instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#custom_origin_config CcDistribution#custom_origin_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#custom_origin_config CcDistribution#custom_origin_config}
     */
     readonly customOriginConfig?: CustomOriginConfigProperty;
     /**
     * The domain name for the origin.
     *  For more information, see [Origin Domain Name](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesDomainName) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#domain_name CcDistribution#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#domain_name CcDistribution#domain_name}
     */
     readonly domainName?: string;
     /**
     * A unique identifier for the origin. This value must be unique within the distribution.
     *  Use this value to specify the ``TargetOriginId`` in a ``CacheBehavior`` or ``DefaultCacheBehavior``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#id CcDistribution#id}
     *
     * Please be aware that the id field is automatically added to all resources in Terraform providers using a Terraform provider SDK version below 2.
     * If you experience problems setting this value it might not be settable. Please take a look at the provider documentation to ensure it should be settable.
@@ -7034,28 +7034,28 @@ export interface OriginProperty {
     * The unique identifier of an origin access control for this origin.
     *  For more information, see [Restricting access to an Amazon S3 origin](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_access_control_id CcDistribution#origin_access_control_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_access_control_id CcDistribution#origin_access_control_id}
     */
     readonly originAccessControlId?: string;
     /**
     * A list of HTTP header names and values that CloudFront adds to the requests that it sends to the origin.
     *  For more information, see [Adding Custom Headers to Origin Requests](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/add-origin-custom-headers.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_custom_headers CcDistribution#origin_custom_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_custom_headers CcDistribution#origin_custom_headers}
     */
     readonly originCustomHeaders?: OriginCustomHeaderProperty[] | cdktn.IResolvable;
     /**
     * An optional path that CloudFront appends to the origin domain name when CloudFront requests content from the origin.
     *  For more information, see [Origin Path](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesOriginPath) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_path CcDistribution#origin_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_path CcDistribution#origin_path}
     */
     readonly originPath?: string;
     /**
     * CloudFront Origin Shield. Using Origin Shield can help reduce the load on your origin.
     *  For more information, see [Using Origin Shield](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_shield CcDistribution#origin_shield}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_shield CcDistribution#origin_shield}
     */
     readonly originShield?: OriginShieldProperty;
     /**
@@ -7063,19 +7063,19 @@ export interface OriginProperty {
     *  The value for ``ResponseCompletionTimeout`` must be equal to or greater than the value for ``OriginReadTimeout``. If you don't set a value for ``ResponseCompletionTimeout``, CloudFront doesn't enforce a maximum value.
     *  For more information, see [Response completion timeout](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#response-completion-timeout) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#response_completion_timeout CcDistribution#response_completion_timeout}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#response_completion_timeout CcDistribution#response_completion_timeout}
     */
     readonly responseCompletionTimeout?: number;
     /**
     * Use this type to specify an origin that is an Amazon S3 bucket that is not configured with static website hosting. To specify any other type of origin, including an Amazon S3 bucket that is configured with static website hosting, use the ``CustomOriginConfig`` type instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#s3_origin_config CcDistribution#s3_origin_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#s3_origin_config CcDistribution#s3_origin_config}
     */
     readonly s3OriginConfig?: S3OriginConfigProperty;
     /**
     * The VPC origin configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#vpc_origin_config CcDistribution#vpc_origin_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#vpc_origin_config CcDistribution#vpc_origin_config}
     */
     readonly vpcOriginConfig?: VpcOriginConfigProperty;
 }
@@ -7407,7 +7407,7 @@ export interface GeoRestrictionProperty {
     *  The ``Location`` element is a two-letter, uppercase country code for a country that you want to include in your ``blacklist`` or ``whitelist``. Include one ``Location`` element for each country.
     *  CloudFront and ``MaxMind`` both use ``ISO 3166`` country codes. For the current list of countries and the corresponding codes, see ``ISO 3166-1-alpha-2`` code on the *International Organization for Standardization* website. You can also refer to the country list on the CloudFront console, which includes both country names and codes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#locations CcDistribution#locations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#locations CcDistribution#locations}
     */
     readonly locations?: string[];
     /**
@@ -7416,7 +7416,7 @@ export interface GeoRestrictionProperty {
     *   +  ``blacklist``: The ``Location`` elements specify the countries in which you don't want CloudFront to distribute your content.
     *   +  ``whitelist``: The ``Location`` elements specify the countries in which you want CloudFront to distribute your content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#restriction_type CcDistribution#restriction_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#restriction_type CcDistribution#restriction_type}
     */
     readonly restrictionType?: string;
 }
@@ -7504,7 +7504,7 @@ export interface RestrictionsProperty {
     /**
     * A complex type that controls the countries in which your content is distributed. CF determines the location of your users using ``MaxMind`` GeoIP databases. To disable geo restriction, remove the [Restrictions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-distributionconfig.html#cfn-cloudfront-distribution-distributionconfig-restrictions) property from your stack template.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#geo_restriction CcDistribution#geo_restriction}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#geo_restriction CcDistribution#geo_restriction}
     */
     readonly geoRestriction?: GeoRestrictionProperty;
 }
@@ -7570,14 +7570,14 @@ export interface LegacyS3OriginProperty {
     /**
     * The domain name assigned to your CF distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#dns_name CcDistribution#dns_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#dns_name CcDistribution#dns_name}
     */
     readonly dnsName?: string;
     /**
     * The CF origin access identity to associate with the distribution. Use an origin access identity to configure the distribution so that end users can only access objects in an S3 through CF.
     *   This property is legacy. We recommend that you use [OriginAccessControl](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudfront-originaccesscontrol.html) instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_access_identity CcDistribution#origin_access_identity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_access_identity CcDistribution#origin_access_identity}
     */
     readonly originAccessIdentity?: string;
 }
@@ -7663,15 +7663,15 @@ export class LegacyS3OriginPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface StringSchemaProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#comment CcDistribution#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#comment CcDistribution#comment}
     */
     readonly comment?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#default_value CcDistribution#default_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#default_value CcDistribution#default_value}
     */
     readonly defaultValue?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#required CcDistribution#required}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#required CcDistribution#required}
     */
     readonly required?: boolean | cdktn.IResolvable;
 }
@@ -7779,7 +7779,7 @@ export class StringSchemaPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface DefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#string_schema CcDistribution#string_schema}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#string_schema CcDistribution#string_schema}
     */
     readonly stringSchema?: StringSchemaProperty;
 }
@@ -7845,13 +7845,13 @@ export interface ParameterDefinitionProperty {
     /**
     * The value that you assigned to the parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#definition CcDistribution#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#definition CcDistribution#definition}
     */
     readonly definition?: DefinitionProperty;
     /**
     * The name of the parameter.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#name CcDistribution#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#name CcDistribution#name}
     */
     readonly name?: string;
 }
@@ -7959,7 +7959,7 @@ export class ParameterDefinitionPropertyList extends cdktn.ComplexList {
 }
 export interface TenantConfigProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#parameter_definitions CcDistribution#parameter_definitions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#parameter_definitions CcDistribution#parameter_definitions}
     */
     readonly parameterDefinitions?: ParameterDefinitionProperty[] | cdktn.IResolvable;
 }
@@ -8027,7 +8027,7 @@ export interface ViewerCertificateProperty {
     *   If the distribution uses ``Aliases`` (alternate domain names or CNAMEs) and the SSL/TLS certificate is stored in [(ACM)](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html), provide the Amazon Resource Name (ARN) of the ACM certificate. CloudFront only supports ACM certificates in the US East (N. Virginia) Region (``us-east-1``).
     *  If you specify an ACM certificate ARN, you must also specify values for ``MinimumProtocolVersion`` and ``SSLSupportMethod``. (In CloudFormation, the field name is ``SslSupportMethod``. Note the different capitalization.)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#acm_certificate_arn CcDistribution#acm_certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#acm_certificate_arn CcDistribution#acm_certificate_arn}
     */
     readonly acmCertificateArn?: string;
     /**
@@ -8037,7 +8037,7 @@ export interface ViewerCertificateProperty {
     *   +   ``MinimumProtocolVersion`` 
     *   +   ``SslSupportMethod``
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cloudfront_default_certificate CcDistribution#cloudfront_default_certificate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cloudfront_default_certificate CcDistribution#cloudfront_default_certificate}
     */
     readonly cloudfrontDefaultCertificate?: boolean | cdktn.IResolvable;
     /**
@@ -8046,7 +8046,7 @@ export interface ViewerCertificateProperty {
     *   If the distribution uses ``Aliases`` (alternate domain names or CNAMEs) and the SSL/TLS certificate is stored in [(IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_server-certs.html), provide the ID of the IAM certificate.
     *  If you specify an IAM certificate ID, you must also specify values for ``MinimumProtocolVersion`` and ``SSLSupportMethod``. (In CloudFormation, the field name is ``SslSupportMethod``. Note the different capitalization.)
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#iam_certificate_id CcDistribution#iam_certificate_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#iam_certificate_id CcDistribution#iam_certificate_id}
     */
     readonly iamCertificateId?: string;
     /**
@@ -8059,7 +8059,7 @@ export interface ViewerCertificateProperty {
     *   When you're using SNI only (you set ``SSLSupportMethod`` to ``sni-only``), you must specify ``TLSv1`` or higher. (In CloudFormation, the field name is ``SslSupportMethod``. Note the different capitalization.)
     *  If the distribution uses the CloudFront domain name such as ``d111111abcdef8.cloudfront.net`` (you set ``CloudFrontDefaultCertificate`` to ``true``), CloudFront automatically sets the security policy to ``TLSv1`` regardless of the value that you set here.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#minimum_protocol_version CcDistribution#minimum_protocol_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#minimum_protocol_version CcDistribution#minimum_protocol_version}
     */
     readonly minimumProtocolVersion?: string;
     /**
@@ -8071,7 +8071,7 @@ export interface ViewerCertificateProperty {
     *   
     *  If the distribution uses the CloudFront domain name such as ``d111111abcdef8.cloudfront.net``, don't set a value for this field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#ssl_support_method CcDistribution#ssl_support_method}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#ssl_support_method CcDistribution#ssl_support_method}
     */
     readonly sslSupportMethod?: string;
 }
@@ -8225,19 +8225,19 @@ export interface TrustStoreConfigProperty {
     /**
     * The configuration to use to advertise trust store CA names.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#advertise_trust_store_ca_names CcDistribution#advertise_trust_store_ca_names}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#advertise_trust_store_ca_names CcDistribution#advertise_trust_store_ca_names}
     */
     readonly advertiseTrustStoreCaNames?: boolean | cdktn.IResolvable;
     /**
     * The configuration to use to ignore certificate expiration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#ignore_certificate_expiry CcDistribution#ignore_certificate_expiry}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#ignore_certificate_expiry CcDistribution#ignore_certificate_expiry}
     */
     readonly ignoreCertificateExpiry?: boolean | cdktn.IResolvable;
     /**
     * The trust store ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trust_store_id CcDistribution#trust_store_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trust_store_id CcDistribution#trust_store_id}
     */
     readonly trustStoreId?: string;
 }
@@ -8347,13 +8347,13 @@ export interface ViewerMtlsConfigProperty {
     /**
     * The viewer mTLS mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#mode CcDistribution#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#mode CcDistribution#mode}
     */
     readonly mode?: string;
     /**
     * The trust store configuration associated with the viewer mTLS configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#trust_store_config CcDistribution#trust_store_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#trust_store_config CcDistribution#trust_store_config}
     */
     readonly trustStoreConfig?: TrustStoreConfigProperty;
 }
@@ -8442,20 +8442,20 @@ export interface DistributionConfigProperty {
     * This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   A complex type that contains information about CNAMEs (alternate domain names), if any, for this distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#aliases CcDistribution#aliases}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#aliases CcDistribution#aliases}
     */
     readonly aliases?: string[];
     /**
     * To use this field for a multi-tenant distribution, use a connection group instead. For more information, see [ConnectionGroup](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ConnectionGroup.html).
     *   ID of the Anycast static IP list that is associated with the distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#anycast_ip_list_id CcDistribution#anycast_ip_list_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#anycast_ip_list_id CcDistribution#anycast_ip_list_id}
     */
     readonly anycastIpListId?: string;
     /**
     * A complex type that contains zero or more ``CacheBehavior`` elements.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cache_behaviors CcDistribution#cache_behaviors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cache_behaviors CcDistribution#cache_behaviors}
     */
     readonly cacheBehaviors?: CacheBehaviorProperty[] | cdktn.IResolvable;
     /**
@@ -8463,39 +8463,39 @@ export interface DistributionConfigProperty {
     *  Distributions without ``CacheTagConfig`` do not extract tags. When ``CacheTagConfig`` is removed from a distribution via ``UpdateDistribution``, CloudFront stops extracting tags from origin responses.
     *   Changing the ``HeaderName`` on an existing distribution does not retroactively affect previously cached objects. Tag-based invalidations will not apply to objects already cached using a previous header. To ensure tag invalidations function after updating the header name, use path-based invalidations to recache all objects that use cache tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cache_tag_config CcDistribution#cache_tag_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cache_tag_config CcDistribution#cache_tag_config}
     */
     readonly cacheTagConfig?: CacheTagConfigProperty;
     /**
     * An alias for the CF distribution's domain name.
     *   This property is legacy. We recommend that you use [Aliases](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-distributionconfig.html#cfn-cloudfront-distribution-distributionconfig-aliases) instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#cnames CcDistribution#cnames}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#cnames CcDistribution#cnames}
     */
     readonly cnames?: string[];
     /**
     * A comment to describe the distribution. The comment cannot be longer than 128 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#comment CcDistribution#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#comment CcDistribution#comment}
     */
     readonly comment?: string;
     /**
     * The distribution's connection function association.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#connection_function_association CcDistribution#connection_function_association}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#connection_function_association CcDistribution#connection_function_association}
     */
     readonly connectionFunctionAssociation?: ConnectionFunctionAssociationProperty;
     /**
     * This field specifies whether the connection mode is through a standard distribution (direct) or a multi-tenant distribution with distribution tenants (tenant-only).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#connection_mode CcDistribution#connection_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#connection_mode CcDistribution#connection_mode}
     */
     readonly connectionMode?: string;
     /**
     * This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   The identifier of a continuous deployment policy. For more information, see ``CreateContinuousDeploymentPolicy``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#continuous_deployment_policy_id CcDistribution#continuous_deployment_policy_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#continuous_deployment_policy_id CcDistribution#continuous_deployment_policy_id}
     */
     readonly continuousDeploymentPolicyId?: string;
     /**
@@ -8505,20 +8505,20 @@ export interface DistributionConfigProperty {
     *   
     *  For more information about custom error pages, see [Customizing Error Responses](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/custom-error-pages.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#custom_error_responses CcDistribution#custom_error_responses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#custom_error_responses CcDistribution#custom_error_responses}
     */
     readonly customErrorResponses?: CustomErrorResponseProperty[] | cdktn.IResolvable;
     /**
     * The user-defined HTTP server that serves as the origin for content that CF distributes.
     *   This property is legacy. We recommend that you use [Origin](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-origin.html) instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#custom_origin CcDistribution#custom_origin}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#custom_origin CcDistribution#custom_origin}
     */
     readonly customOrigin?: LegacyCustomOriginProperty;
     /**
     * A complex type that describes the default cache behavior if you don't specify a ``CacheBehavior`` element or if files don't match any of the values of ``PathPattern`` in ``CacheBehavior`` elements. You must create exactly one default cache behavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#default_cache_behavior CcDistribution#default_cache_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#default_cache_behavior CcDistribution#default_cache_behavior}
     */
     readonly defaultCacheBehavior: DefaultCacheBehaviorProperty;
     /**
@@ -8529,13 +8529,13 @@ export interface DistributionConfigProperty {
     *  To replace the default root object, update the distribution configuration and specify the new object.
     *  For more information about the default root object, see [Specify a default root object](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#default_root_object CcDistribution#default_root_object}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#default_root_object CcDistribution#default_root_object}
     */
     readonly defaultRootObject?: string;
     /**
     * From this field, you can enable or disable the selected distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#enabled CcDistribution#enabled}
     */
     readonly enabled: boolean | cdktn.IResolvable;
     /**
@@ -8543,7 +8543,7 @@ export interface DistributionConfigProperty {
     *  For viewers and CF to use HTTP/2, viewers must support TLSv1.2 or later, and must support Server Name Indication (SNI).
     *  For viewers and CF to use HTTP/3, viewers must support TLSv1.3 and Server Name Indication (SNI). CF supports HTTP/3 connection migration to allow the viewer to switch networks without losing connection. For more information about connection migration, see [Connection Migration](https://docs.aws.amazon.com/https://www.rfc-editor.org/rfc/rfc9000.html#name-connection-migration) at RFC 9000. For more information about supported TLSv1.3 ciphers, see [Supported protocols and ciphers between viewers and CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#http_version CcDistribution#http_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#http_version CcDistribution#http_version}
     */
     readonly httpVersion?: string;
     /**
@@ -8557,28 +8557,28 @@ export interface DistributionConfigProperty {
     *  For more information, see [Routing Traffic to an Amazon CloudFront Web Distribution by Using Your Domain Name](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html) in the *Developer Guide*.
     *  If you created a CNAME resource record set, either with R53AWSIntlong or with another DNS service, you don't need to make any changes. A CNAME record will route traffic to your distribution regardless of the IP address format of the viewer request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#ipv6_enabled CcDistribution#ipv6_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#ipv6_enabled CcDistribution#ipv6_enabled}
     */
     readonly ipv6Enabled?: boolean | cdktn.IResolvable;
     /**
     * A complex type that controls whether access logs are written for the distribution.
     *  For more information about logging, see [Access Logs](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html) in the *Amazon CloudFront Developer Guide*.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#logging CcDistribution#logging}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#logging CcDistribution#logging}
     */
     readonly logging?: LoggingProperty;
     /**
     * A complex type that contains information about origin groups for this distribution.
     *  Specify a value for either the ``Origins`` or ``OriginGroups`` property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origin_groups CcDistribution#origin_groups}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origin_groups CcDistribution#origin_groups}
     */
     readonly originGroups?: OriginGroupsProperty;
     /**
     * A complex type that contains information about origins for this distribution.
     *  Specify a value for either the ``Origins`` or ``OriginGroups`` property.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#origins CcDistribution#origins}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#origins CcDistribution#origins}
     */
     readonly origins?: OriginProperty[] | cdktn.IResolvable;
     /**
@@ -8587,46 +8587,46 @@ export interface DistributionConfigProperty {
     *  If you specify a price class other than ``PriceClass_All``, CloudFront serves your objects from the CloudFront edge location that has the lowest latency among the edge locations in your price class. Viewers who are in or near regions that are excluded from your specified price class may encounter slower performance.
     *  For more information about price classes, see [Choosing the Price Class for a CloudFront Distribution](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PriceClass.html) in the *Amazon CloudFront Developer Guide*. For information about CloudFront pricing, including how price classes (such as Price Class 100) map to CloudFront regions, see [Amazon CloudFront Pricing](https://docs.aws.amazon.com/cloudfront/pricing/).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#price_class CcDistribution#price_class}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#price_class CcDistribution#price_class}
     */
     readonly priceClass?: string;
     /**
     * A complex type that identifies ways in which you want to restrict distribution of your content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#restrictions CcDistribution#restrictions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#restrictions CcDistribution#restrictions}
     */
     readonly restrictions?: RestrictionsProperty;
     /**
     * The origin as an S3 bucket.
     *   This property is legacy. We recommend that you use [Origin](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-cloudfront-distribution-origin.html) instead.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#s3_origin CcDistribution#s3_origin}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#s3_origin CcDistribution#s3_origin}
     */
     readonly s3Origin?: LegacyS3OriginProperty;
     /**
     * This field only supports standard distributions. You can't specify this field for multi-tenant distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   A Boolean that indicates whether this is a staging distribution. When this value is ``true``, this is a staging distribution. When this value is ``false``, this is not a staging distribution.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#staging CcDistribution#staging}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#staging CcDistribution#staging}
     */
     readonly staging?: boolean | cdktn.IResolvable;
     /**
     * This field only supports multi-tenant distributions. You can't specify this field for standard distributions. For more information, see [Unsupported features for SaaS Manager for Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-config-options.html#unsupported-saas) in the *Amazon CloudFront Developer Guide*.
     *   A distribution tenant configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#tenant_config CcDistribution#tenant_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#tenant_config CcDistribution#tenant_config}
     */
     readonly tenantConfig?: TenantConfigProperty;
     /**
     * A complex type that determines the distribution's SSL/TLS configuration for communicating with viewers.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#viewer_certificate CcDistribution#viewer_certificate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#viewer_certificate CcDistribution#viewer_certificate}
     */
     readonly viewerCertificate?: ViewerCertificateProperty;
     /**
     * The distribution's viewer mTLS configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#viewer_mtls_config CcDistribution#viewer_mtls_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#viewer_mtls_config CcDistribution#viewer_mtls_config}
     */
     readonly viewerMtlsConfig?: ViewerMtlsConfigProperty;
     /**
@@ -8634,7 +8634,7 @@ export interface DistributionConfigProperty {
     *   A unique identifier that specifies the WAF web ACL, if any, to associate with this distribution. To specify a web ACL created using the latest version of WAF, use the ACL ARN, for example ``arn:aws:wafv2:us-east-1:123456789012:global/webacl/ExampleWebACL/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111``. To specify a web ACL created using WAF Classic, use the ACL ID, for example ``a1b2c3d4-5678-90ab-cdef-EXAMPLE11111``.
     *  WAF is a web application firewall that lets you monitor the HTTP and HTTPS requests that are forwarded to CloudFront, and lets you control access to your content. Based on conditions that you specify, such as the IP addresses that requests originate from or the values of query strings, CloudFront responds to requests either with the requested content or with an HTTP 403 status code (Forbidden). You can also configure CloudFront to return a custom error page when a request is blocked. For more information about WAF, see the [Developer Guide](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#web_acl_id CcDistribution#web_acl_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#web_acl_id CcDistribution#web_acl_id}
     */
     readonly webAclId?: string;
 }
@@ -9267,14 +9267,14 @@ export interface TagProperty {
     * A string that contains ``Tag`` key.
     *  The string length should be between 1 and 128 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#key CcDistribution#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#key CcDistribution#key}
     */
     readonly key?: string;
     /**
     * A string that contains an optional ``Tag`` value.
     *  The string length should be between 0 and 256 characters. Valid characters include ``a-z``, ``A-Z``, ``0-9``, space, and the special characters ``_ - . : / = + @``.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_distribution#value CcDistribution#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_distribution#value CcDistribution#value}
     */
     readonly value?: string;
 }

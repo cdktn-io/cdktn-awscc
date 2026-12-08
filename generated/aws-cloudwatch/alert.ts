@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,55 +10,55 @@ export interface CcAlertProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#description CcAlert#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#description CcAlert#description}
     */
     readonly description?: string;
     /**
     * The display name of the alert. Names don't need to be unique within a space; the alert is identified by AlertId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#name CcAlert#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#name CcAlert#name}
     */
     readonly name: string;
     /**
     * The notification rules that determine when and where notifications are sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#notification_rules CcAlert#notification_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#notification_rules CcAlert#notification_rules}
     */
     readonly notificationRules?: CcAlert.NotificationRulesProperty[] | cdktn.IResolvable;
     /**
     * Whether the alert sends notifications. When false, the alert is still evaluated and records its state, but sends nothing. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#notifications_enabled CcAlert#notifications_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#notifications_enabled CcAlert#notifications_enabled}
     */
     readonly notificationsEnabled?: boolean | cdktn.IResolvable;
     /**
     * The ID of the access profile the alert uses to run its query and send notifications.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#profile_id CcAlert#profile_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#profile_id CcAlert#profile_id}
     */
     readonly profileId: string;
     /**
-    * The rule that defines how the alert is evaluated.
+    * The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#rule CcAlert#rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#rule CcAlert#rule}
     */
     readonly rule: CcAlert.RuleProperty;
     /**
     * The ID of the space to create the alert in. Changing this value replaces the alert.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#space_id CcAlert#space_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#space_id CcAlert#space_id}
     */
     readonly spaceId: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#tags CcAlert#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#tags CcAlert#tags}
     */
     readonly tags?: CcAlert.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert}
 */
 export class CcAlert extends cdktn.TerraformResource {
 
@@ -74,7 +74,7 @@ export class CcAlert extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAlert resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAlert to import
-    * @param importFromId The id of the existing CcAlert that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAlert that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAlert to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -93,7 +93,7 @@ export class CcAlert extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert awscc_cloudwatch_alert} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -104,7 +104,7 @@ export class CcAlert extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_alert',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -467,7 +467,257 @@ export function ccAlertNotificationRulesPropertyToHclTerraform(struct?: CcAlert.
 }
 
 
-export function ccAlertConditionPropertyToTerraform(struct?: CcAlert.ConditionProperty | cdktn.IResolvable): any {
+export function ccAlertBurnRatePropertyToTerraform(struct?: CcAlert.BurnRateProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        critical_threshold: cdktn.numberToTerraform(struct!.criticalThreshold),
+        short_window_minutes: cdktn.numberToTerraform(struct!.shortWindowMinutes),
+        warning_threshold: cdktn.numberToTerraform(struct!.warningThreshold),
+        window_minutes: cdktn.numberToTerraform(struct!.windowMinutes),
+    }
+}
+
+
+export function ccAlertBurnRatePropertyToHclTerraform(struct?: CcAlert.BurnRateProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        critical_threshold: {
+            value: cdktn.numberToHclTerraform(struct!.criticalThreshold),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        short_window_minutes: {
+            value: cdktn.numberToHclTerraform(struct!.shortWindowMinutes),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        warning_threshold: {
+            value: cdktn.numberToHclTerraform(struct!.warningThreshold),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        window_minutes: {
+            value: cdktn.numberToHclTerraform(struct!.windowMinutes),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertErrorBudgetPropertyToTerraform(struct?: CcAlert.ErrorBudgetProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        critical_threshold: cdktn.numberToTerraform(struct!.criticalThreshold),
+        warning_threshold: cdktn.numberToTerraform(struct!.warningThreshold),
+    }
+}
+
+
+export function ccAlertErrorBudgetPropertyToHclTerraform(struct?: CcAlert.ErrorBudgetProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        critical_threshold: {
+            value: cdktn.numberToHclTerraform(struct!.criticalThreshold),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        warning_threshold: {
+            value: cdktn.numberToHclTerraform(struct!.warningThreshold),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertRuleSloRuleConditionPropertyToTerraform(struct?: CcAlert.RuleSloRuleConditionProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        burn_rate: ccAlertBurnRatePropertyToTerraform(struct!.burnRate),
+        error_budget: ccAlertErrorBudgetPropertyToTerraform(struct!.errorBudget),
+    }
+}
+
+
+export function ccAlertRuleSloRuleConditionPropertyToHclTerraform(struct?: CcAlert.RuleSloRuleConditionProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        burn_rate: {
+            value: ccAlertBurnRatePropertyToHclTerraform(struct!.burnRate),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "BurnRateProperty",
+        },
+        error_budget: {
+            value: ccAlertErrorBudgetPropertyToHclTerraform(struct!.errorBudget),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "ErrorBudgetProperty",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertRuleSloRuleEvaluationPropertyToTerraform(struct?: CcAlert.RuleSloRuleEvaluationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        interval_seconds: cdktn.numberToTerraform(struct!.intervalSeconds),
+        pending_duration_seconds: cdktn.numberToTerraform(struct!.pendingDurationSeconds),
+        recovery_duration_seconds: cdktn.numberToTerraform(struct!.recoveryDurationSeconds),
+    }
+}
+
+
+export function ccAlertRuleSloRuleEvaluationPropertyToHclTerraform(struct?: CcAlert.RuleSloRuleEvaluationProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        interval_seconds: {
+            value: cdktn.numberToHclTerraform(struct!.intervalSeconds),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        pending_duration_seconds: {
+            value: cdktn.numberToHclTerraform(struct!.pendingDurationSeconds),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+        recovery_duration_seconds: {
+            value: cdktn.numberToHclTerraform(struct!.recoveryDurationSeconds),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "number",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertRuleSloRuleNoDataPropertyToTerraform(struct?: CcAlert.RuleSloRuleNoDataProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        treat_as: cdktn.stringToTerraform(struct!.treatAs),
+    }
+}
+
+
+export function ccAlertRuleSloRuleNoDataPropertyToHclTerraform(struct?: CcAlert.RuleSloRuleNoDataProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        treat_as: {
+            value: cdktn.stringToHclTerraform(struct!.treatAs),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertSloRulePropertyToTerraform(struct?: CcAlert.SloRuleProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        condition: ccAlertRuleSloRuleConditionPropertyToTerraform(struct!.condition),
+        evaluation: ccAlertRuleSloRuleEvaluationPropertyToTerraform(struct!.evaluation),
+        no_data: ccAlertRuleSloRuleNoDataPropertyToTerraform(struct!.noData),
+        slo_id: cdktn.stringToTerraform(struct!.sloId),
+    }
+}
+
+
+export function ccAlertSloRulePropertyToHclTerraform(struct?: CcAlert.SloRuleProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        condition: {
+            value: ccAlertRuleSloRuleConditionPropertyToHclTerraform(struct!.condition),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "RuleSloRuleConditionProperty",
+        },
+        evaluation: {
+            value: ccAlertRuleSloRuleEvaluationPropertyToHclTerraform(struct!.evaluation),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "RuleSloRuleEvaluationProperty",
+        },
+        no_data: {
+            value: ccAlertRuleSloRuleNoDataPropertyToHclTerraform(struct!.noData),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "RuleSloRuleNoDataProperty",
+        },
+        slo_id: {
+            value: cdktn.stringToHclTerraform(struct!.sloId),
+            isBlock: false,
+            type: "simple",
+            storageClassType: "string",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
+export function ccAlertRuleTelemetryRuleConditionPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -482,7 +732,7 @@ export function ccAlertConditionPropertyToTerraform(struct?: CcAlert.ConditionPr
 }
 
 
-export function ccAlertConditionPropertyToHclTerraform(struct?: CcAlert.ConditionProperty | cdktn.IResolvable): any {
+export function ccAlertRuleTelemetryRuleConditionPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleConditionProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -525,7 +775,7 @@ export function ccAlertConditionPropertyToHclTerraform(struct?: CcAlert.Conditio
 }
 
 
-export function ccAlertEvaluationPropertyToTerraform(struct?: CcAlert.EvaluationProperty | cdktn.IResolvable): any {
+export function ccAlertRuleTelemetryRuleEvaluationPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -538,7 +788,7 @@ export function ccAlertEvaluationPropertyToTerraform(struct?: CcAlert.Evaluation
 }
 
 
-export function ccAlertEvaluationPropertyToHclTerraform(struct?: CcAlert.EvaluationProperty | cdktn.IResolvable): any {
+export function ccAlertRuleTelemetryRuleEvaluationPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -569,7 +819,7 @@ export function ccAlertEvaluationPropertyToHclTerraform(struct?: CcAlert.Evaluat
 }
 
 
-export function ccAlertNoDataPropertyToTerraform(struct?: CcAlert.NoDataProperty | cdktn.IResolvable): any {
+export function ccAlertRuleTelemetryRuleNoDataPropertyToTerraform(struct?: CcAlert.RuleTelemetryRuleNoDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -580,7 +830,7 @@ export function ccAlertNoDataPropertyToTerraform(struct?: CcAlert.NoDataProperty
 }
 
 
-export function ccAlertNoDataPropertyToHclTerraform(struct?: CcAlert.NoDataProperty | cdktn.IResolvable): any {
+export function ccAlertRuleTelemetryRuleNoDataPropertyToHclTerraform(struct?: CcAlert.RuleTelemetryRuleNoDataProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
@@ -642,9 +892,9 @@ export function ccAlertTelemetryRulePropertyToTerraform(struct?: CcAlert.Telemet
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
-        condition: ccAlertConditionPropertyToTerraform(struct!.condition),
-        evaluation: ccAlertEvaluationPropertyToTerraform(struct!.evaluation),
-        no_data: ccAlertNoDataPropertyToTerraform(struct!.noData),
+        condition: ccAlertRuleTelemetryRuleConditionPropertyToTerraform(struct!.condition),
+        evaluation: ccAlertRuleTelemetryRuleEvaluationPropertyToTerraform(struct!.evaluation),
+        no_data: ccAlertRuleTelemetryRuleNoDataPropertyToTerraform(struct!.noData),
         query: ccAlertQueryPropertyToTerraform(struct!.query),
     }
 }
@@ -657,22 +907,22 @@ export function ccAlertTelemetryRulePropertyToHclTerraform(struct?: CcAlert.Tele
     }
     const attrs = {
         condition: {
-            value: ccAlertConditionPropertyToHclTerraform(struct!.condition),
+            value: ccAlertRuleTelemetryRuleConditionPropertyToHclTerraform(struct!.condition),
             isBlock: true,
             type: "struct",
-            storageClassType: "ConditionProperty",
+            storageClassType: "RuleTelemetryRuleConditionProperty",
         },
         evaluation: {
-            value: ccAlertEvaluationPropertyToHclTerraform(struct!.evaluation),
+            value: ccAlertRuleTelemetryRuleEvaluationPropertyToHclTerraform(struct!.evaluation),
             isBlock: true,
             type: "struct",
-            storageClassType: "EvaluationProperty",
+            storageClassType: "RuleTelemetryRuleEvaluationProperty",
         },
         no_data: {
-            value: ccAlertNoDataPropertyToHclTerraform(struct!.noData),
+            value: ccAlertRuleTelemetryRuleNoDataPropertyToHclTerraform(struct!.noData),
             isBlock: true,
             type: "struct",
-            storageClassType: "NoDataProperty",
+            storageClassType: "RuleTelemetryRuleNoDataProperty",
         },
         query: {
             value: ccAlertQueryPropertyToHclTerraform(struct!.query),
@@ -693,6 +943,7 @@ export function ccAlertRulePropertyToTerraform(struct?: CcAlert.RuleProperty | c
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        slo_rule: ccAlertSloRulePropertyToTerraform(struct!.sloRule),
         telemetry_rule: ccAlertTelemetryRulePropertyToTerraform(struct!.telemetryRule),
     }
 }
@@ -704,6 +955,12 @@ export function ccAlertRulePropertyToHclTerraform(struct?: CcAlert.RuleProperty 
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        slo_rule: {
+            value: ccAlertSloRulePropertyToHclTerraform(struct!.sloRule),
+            isBlock: true,
+            type: "struct",
+            storageClassType: "SloRuleProperty",
+        },
         telemetry_rule: {
             value: ccAlertTelemetryRulePropertyToHclTerraform(struct!.telemetryRule),
             isBlock: true,
@@ -757,21 +1014,21 @@ export function ccAlertTagsPropertyToHclTerraform(struct?: CcAlert.TagsProperty 
 export namespace CcAlert {
 export interface TargetProperty {
     /**
-    * The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+    * The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#arn CcAlert#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#arn CcAlert#arn}
     */
     readonly arn?: string;
     /**
-    * Settings specific to the target, as key-value pairs (up to 20). The keys depend on the integration type. Not used for sns targets.
+    * Settings specific to the target, as key-value pairs (up to 20). The keys depend on the integration type. Not used for sns and investigation targets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#metadata CcAlert#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#metadata CcAlert#metadata}
     */
     readonly metadata?: { [key: string]: string };
     /**
-    * The target type. Valid values: sns, slack, pagerduty.
+    * The target type. Valid values: sns, slack, pagerduty, investigation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#type CcAlert#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#type CcAlert#type}
     */
     readonly type?: string;
 }
@@ -881,7 +1138,7 @@ export interface TriggerProperty {
     /**
     * The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#state_values CcAlert#state_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#state_values CcAlert#state_values}
     */
     readonly stateValues?: string[];
 }
@@ -947,13 +1204,13 @@ export interface NotificationRulesProperty {
     /**
     * Where the notification is sent.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#target CcAlert#target}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#target CcAlert#target}
     */
     readonly target?: TargetProperty;
     /**
     * The alert states that trigger the notification rule.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#trigger CcAlert#trigger}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#trigger CcAlert#trigger}
     */
     readonly trigger?: TriggerProperty;
 }
@@ -1059,39 +1316,33 @@ export class NotificationRulesPropertyList extends cdktn.ComplexList {
         return new NotificationRulesPropertyOutputReference(this.terraformResource, this.terraformAttribute, index, this.wrapsSet);
     }
 }
-export interface ConditionProperty {
+export interface BurnRateProperty {
     /**
-    * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+    * The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#comparator CcAlert#comparator}
-    */
-    readonly comparator?: string;
-    /**
-    * The value at which the alert enters the CRITICAL state.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
     */
     readonly criticalThreshold?: number;
     /**
-    * The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+    * The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#threshold_field CcAlert#threshold_field}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#short_window_minutes CcAlert#short_window_minutes}
     */
-    readonly thresholdField?: string;
+    readonly shortWindowMinutes?: number;
     /**
-    * How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+    * The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#threshold_mode CcAlert#threshold_mode}
-    */
-    readonly thresholdMode?: string;
-    /**
-    * The value at which the alert enters the WARNING state.
-    *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
     */
     readonly warningThreshold?: number;
+    /**
+    * The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#window_minutes CcAlert#window_minutes}
+    */
+    readonly windowMinutes?: number;
 }
-export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
+export class BurnRatePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1103,7 +1354,689 @@ export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): ConditionProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): BurnRateProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._criticalThreshold !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.criticalThreshold = this._criticalThreshold;
+        }
+        if (this._shortWindowMinutes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.shortWindowMinutes = this._shortWindowMinutes;
+        }
+        if (this._warningThreshold !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.warningThreshold = this._warningThreshold;
+        }
+        if (this._windowMinutes !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.windowMinutes = this._windowMinutes;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: BurnRateProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._criticalThreshold = undefined;
+            this._shortWindowMinutes = undefined;
+            this._warningThreshold = undefined;
+            this._windowMinutes = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._criticalThreshold = value.criticalThreshold;
+            this._shortWindowMinutes = value.shortWindowMinutes;
+            this._warningThreshold = value.warningThreshold;
+            this._windowMinutes = value.windowMinutes;
+        }
+    }
+
+    // critical_threshold - computed: true, optional: true, required: false
+    private _criticalThreshold?: number; 
+    public get criticalThreshold() {
+        return this.getNumberAttribute('critical_threshold');
+    }
+    public set criticalThreshold(value: number) {
+        this._criticalThreshold = value;
+    }
+    public resetCriticalThreshold() {
+        this._criticalThreshold = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get criticalThresholdInput() {
+        return this._criticalThreshold;
+    }
+
+    // short_window_minutes - computed: true, optional: true, required: false
+    private _shortWindowMinutes?: number; 
+    public get shortWindowMinutes() {
+        return this.getNumberAttribute('short_window_minutes');
+    }
+    public set shortWindowMinutes(value: number) {
+        this._shortWindowMinutes = value;
+    }
+    public resetShortWindowMinutes() {
+        this._shortWindowMinutes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get shortWindowMinutesInput() {
+        return this._shortWindowMinutes;
+    }
+
+    // warning_threshold - computed: true, optional: true, required: false
+    private _warningThreshold?: number; 
+    public get warningThreshold() {
+        return this.getNumberAttribute('warning_threshold');
+    }
+    public set warningThreshold(value: number) {
+        this._warningThreshold = value;
+    }
+    public resetWarningThreshold() {
+        this._warningThreshold = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get warningThresholdInput() {
+        return this._warningThreshold;
+    }
+
+    // window_minutes - computed: true, optional: true, required: false
+    private _windowMinutes?: number; 
+    public get windowMinutes() {
+        return this.getNumberAttribute('window_minutes');
+    }
+    public set windowMinutes(value: number) {
+        this._windowMinutes = value;
+    }
+    public resetWindowMinutes() {
+        this._windowMinutes = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get windowMinutesInput() {
+        return this._windowMinutes;
+    }
+}
+export interface ErrorBudgetProperty {
+    /**
+    * The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    */
+    readonly criticalThreshold?: number;
+    /**
+    * The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    */
+    readonly warningThreshold?: number;
+}
+export class ErrorBudgetPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): ErrorBudgetProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._criticalThreshold !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.criticalThreshold = this._criticalThreshold;
+        }
+        if (this._warningThreshold !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.warningThreshold = this._warningThreshold;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ErrorBudgetProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._criticalThreshold = undefined;
+            this._warningThreshold = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._criticalThreshold = value.criticalThreshold;
+            this._warningThreshold = value.warningThreshold;
+        }
+    }
+
+    // critical_threshold - computed: true, optional: true, required: false
+    private _criticalThreshold?: number; 
+    public get criticalThreshold() {
+        return this.getNumberAttribute('critical_threshold');
+    }
+    public set criticalThreshold(value: number) {
+        this._criticalThreshold = value;
+    }
+    public resetCriticalThreshold() {
+        this._criticalThreshold = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get criticalThresholdInput() {
+        return this._criticalThreshold;
+    }
+
+    // warning_threshold - computed: true, optional: true, required: false
+    private _warningThreshold?: number; 
+    public get warningThreshold() {
+        return this.getNumberAttribute('warning_threshold');
+    }
+    public set warningThreshold(value: number) {
+        this._warningThreshold = value;
+    }
+    public resetWarningThreshold() {
+        this._warningThreshold = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get warningThresholdInput() {
+        return this._warningThreshold;
+    }
+}
+export interface RuleSloRuleConditionProperty {
+    /**
+    * A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#burn_rate CcAlert#burn_rate}
+    */
+    readonly burnRate?: BurnRateProperty;
+    /**
+    * An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#error_budget CcAlert#error_budget}
+    */
+    readonly errorBudget?: ErrorBudgetProperty;
+}
+export class RuleSloRuleConditionPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RuleSloRuleConditionProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._burnRate?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.burnRate = this._burnRate?.internalValue;
+        }
+        if (this._errorBudget?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.errorBudget = this._errorBudget?.internalValue;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: RuleSloRuleConditionProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._burnRate.internalValue = undefined;
+            this._errorBudget.internalValue = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._burnRate.internalValue = value.burnRate;
+            this._errorBudget.internalValue = value.errorBudget;
+        }
+    }
+
+    // burn_rate - computed: true, optional: true, required: false
+    private _burnRate = new BurnRatePropertyOutputReference(this, "burn_rate");
+    public get burnRate() {
+        return this._burnRate;
+    }
+    public putBurnRate(value: BurnRateProperty) {
+        this._burnRate.internalValue = value;
+    }
+    public resetBurnRate() {
+        this._burnRate.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get burnRateInput() {
+        return this._burnRate.internalValue;
+    }
+
+    // error_budget - computed: true, optional: true, required: false
+    private _errorBudget = new ErrorBudgetPropertyOutputReference(this, "error_budget");
+    public get errorBudget() {
+        return this._errorBudget;
+    }
+    public putErrorBudget(value: ErrorBudgetProperty) {
+        this._errorBudget.internalValue = value;
+    }
+    public resetErrorBudget() {
+        this._errorBudget.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get errorBudgetInput() {
+        return this._errorBudget.internalValue;
+    }
+}
+export interface RuleSloRuleEvaluationProperty {
+    /**
+    * The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
+    */
+    readonly intervalSeconds?: number;
+    /**
+    * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
+    */
+    readonly pendingDurationSeconds?: number;
+    /**
+    * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
+    */
+    readonly recoveryDurationSeconds?: number;
+}
+export class RuleSloRuleEvaluationPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RuleSloRuleEvaluationProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._intervalSeconds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.intervalSeconds = this._intervalSeconds;
+        }
+        if (this._pendingDurationSeconds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.pendingDurationSeconds = this._pendingDurationSeconds;
+        }
+        if (this._recoveryDurationSeconds !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.recoveryDurationSeconds = this._recoveryDurationSeconds;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: RuleSloRuleEvaluationProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._intervalSeconds = undefined;
+            this._pendingDurationSeconds = undefined;
+            this._recoveryDurationSeconds = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._intervalSeconds = value.intervalSeconds;
+            this._pendingDurationSeconds = value.pendingDurationSeconds;
+            this._recoveryDurationSeconds = value.recoveryDurationSeconds;
+        }
+    }
+
+    // interval_seconds - computed: true, optional: true, required: false
+    private _intervalSeconds?: number; 
+    public get intervalSeconds() {
+        return this.getNumberAttribute('interval_seconds');
+    }
+    public set intervalSeconds(value: number) {
+        this._intervalSeconds = value;
+    }
+    public resetIntervalSeconds() {
+        this._intervalSeconds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get intervalSecondsInput() {
+        return this._intervalSeconds;
+    }
+
+    // pending_duration_seconds - computed: true, optional: true, required: false
+    private _pendingDurationSeconds?: number; 
+    public get pendingDurationSeconds() {
+        return this.getNumberAttribute('pending_duration_seconds');
+    }
+    public set pendingDurationSeconds(value: number) {
+        this._pendingDurationSeconds = value;
+    }
+    public resetPendingDurationSeconds() {
+        this._pendingDurationSeconds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get pendingDurationSecondsInput() {
+        return this._pendingDurationSeconds;
+    }
+
+    // recovery_duration_seconds - computed: true, optional: true, required: false
+    private _recoveryDurationSeconds?: number; 
+    public get recoveryDurationSeconds() {
+        return this.getNumberAttribute('recovery_duration_seconds');
+    }
+    public set recoveryDurationSeconds(value: number) {
+        this._recoveryDurationSeconds = value;
+    }
+    public resetRecoveryDurationSeconds() {
+        this._recoveryDurationSeconds = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get recoveryDurationSecondsInput() {
+        return this._recoveryDurationSeconds;
+    }
+}
+export interface RuleSloRuleNoDataProperty {
+    /**
+    * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
+    */
+    readonly treatAs?: string;
+}
+export class RuleSloRuleNoDataPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RuleSloRuleNoDataProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._treatAs !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.treatAs = this._treatAs;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: RuleSloRuleNoDataProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._treatAs = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._treatAs = value.treatAs;
+        }
+    }
+
+    // treat_as - computed: true, optional: true, required: false
+    private _treatAs?: string; 
+    public get treatAs() {
+        return this.getStringAttribute('treat_as');
+    }
+    public set treatAs(value: string) {
+        this._treatAs = value;
+    }
+    public resetTreatAs() {
+        this._treatAs = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get treatAsInput() {
+        return this._treatAs;
+    }
+}
+export interface SloRuleProperty {
+    /**
+    * What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
+    */
+    readonly condition?: RuleSloRuleConditionProperty;
+    /**
+    * How often the alert is evaluated, and how long a change must last before the state changes.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
+    */
+    readonly evaluation?: RuleSloRuleEvaluationProperty;
+    /**
+    * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
+    */
+    readonly noData?: RuleSloRuleNoDataProperty;
+    /**
+    * The ID of the SLO. It must be in the same space as the alert.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#slo_id CcAlert#slo_id}
+    */
+    readonly sloId?: string;
+}
+export class SloRulePropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): SloRuleProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._condition?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.condition = this._condition?.internalValue;
+        }
+        if (this._evaluation?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.evaluation = this._evaluation?.internalValue;
+        }
+        if (this._noData?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.noData = this._noData?.internalValue;
+        }
+        if (this._sloId !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.sloId = this._sloId;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: SloRuleProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._condition.internalValue = undefined;
+            this._evaluation.internalValue = undefined;
+            this._noData.internalValue = undefined;
+            this._sloId = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._condition.internalValue = value.condition;
+            this._evaluation.internalValue = value.evaluation;
+            this._noData.internalValue = value.noData;
+            this._sloId = value.sloId;
+        }
+    }
+
+    // condition - computed: true, optional: true, required: false
+    private _condition = new RuleSloRuleConditionPropertyOutputReference(this, "condition");
+    public get condition() {
+        return this._condition;
+    }
+    public putCondition(value: RuleSloRuleConditionProperty) {
+        this._condition.internalValue = value;
+    }
+    public resetCondition() {
+        this._condition.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get conditionInput() {
+        return this._condition.internalValue;
+    }
+
+    // evaluation - computed: true, optional: true, required: false
+    private _evaluation = new RuleSloRuleEvaluationPropertyOutputReference(this, "evaluation");
+    public get evaluation() {
+        return this._evaluation;
+    }
+    public putEvaluation(value: RuleSloRuleEvaluationProperty) {
+        this._evaluation.internalValue = value;
+    }
+    public resetEvaluation() {
+        this._evaluation.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get evaluationInput() {
+        return this._evaluation.internalValue;
+    }
+
+    // no_data - computed: true, optional: true, required: false
+    private _noData = new RuleSloRuleNoDataPropertyOutputReference(this, "no_data");
+    public get noData() {
+        return this._noData;
+    }
+    public putNoData(value: RuleSloRuleNoDataProperty) {
+        this._noData.internalValue = value;
+    }
+    public resetNoData() {
+        this._noData.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get noDataInput() {
+        return this._noData.internalValue;
+    }
+
+    // slo_id - computed: true, optional: true, required: false
+    private _sloId?: string; 
+    public get sloId() {
+        return this.getStringAttribute('slo_id');
+    }
+    public set sloId(value: string) {
+        this._sloId = value;
+    }
+    public resetSloId() {
+        this._sloId = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sloIdInput() {
+        return this._sloId;
+    }
+}
+export interface RuleTelemetryRuleConditionProperty {
+    /**
+    * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#comparator CcAlert#comparator}
+    */
+    readonly comparator?: string;
+    /**
+    * The value at which the alert enters the CRITICAL state.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#critical_threshold CcAlert#critical_threshold}
+    */
+    readonly criticalThreshold?: number;
+    /**
+    * The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#threshold_field CcAlert#threshold_field}
+    */
+    readonly thresholdField?: string;
+    /**
+    * How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#threshold_mode CcAlert#threshold_mode}
+    */
+    readonly thresholdMode?: string;
+    /**
+    * The value at which the alert enters the WARNING state.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#warning_threshold CcAlert#warning_threshold}
+    */
+    readonly warningThreshold?: number;
+}
+export class RuleTelemetryRuleConditionPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute, false);
+    }
+
+    public get internalValue(): RuleTelemetryRuleConditionProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1132,7 +2065,7 @@ export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: ConditionProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RuleTelemetryRuleConditionProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1237,27 +2170,27 @@ export class ConditionPropertyOutputReference extends cdktn.ComplexObject {
         return this._warningThreshold;
     }
 }
-export interface EvaluationProperty {
+export interface RuleTelemetryRuleEvaluationProperty {
     /**
     * The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#interval_seconds CcAlert#interval_seconds}
     */
-    readonly intervalSeconds: number;
+    readonly intervalSeconds?: number;
     /**
     * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#pending_duration_seconds CcAlert#pending_duration_seconds}
     */
     readonly pendingDurationSeconds?: number;
     /**
     * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#recovery_duration_seconds CcAlert#recovery_duration_seconds}
     */
     readonly recoveryDurationSeconds?: number;
 }
-export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
+export class RuleTelemetryRuleEvaluationPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1269,7 +2202,7 @@ export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): EvaluationProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1290,7 +2223,7 @@ export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: EvaluationProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RuleTelemetryRuleEvaluationProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1311,13 +2244,16 @@ export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
         }
     }
 
-    // interval_seconds - computed: false, optional: false, required: true
+    // interval_seconds - computed: true, optional: true, required: false
     private _intervalSeconds?: number; 
     public get intervalSeconds() {
         return this.getNumberAttribute('interval_seconds');
     }
     public set intervalSeconds(value: number) {
         this._intervalSeconds = value;
+    }
+    public resetIntervalSeconds() {
+        this._intervalSeconds = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get intervalSecondsInput() {
@@ -1356,15 +2292,15 @@ export class EvaluationPropertyOutputReference extends cdktn.ComplexObject {
         return this._recoveryDurationSeconds;
     }
 }
-export interface NoDataProperty {
+export interface RuleTelemetryRuleNoDataProperty {
     /**
     * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#treat_as CcAlert#treat_as}
     */
     readonly treatAs?: string;
 }
-export class NoDataPropertyOutputReference extends cdktn.ComplexObject {
+export class RuleTelemetryRuleNoDataPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
     private resolvableValue?: cdktn.IResolvable;
 
@@ -1376,7 +2312,7 @@ export class NoDataPropertyOutputReference extends cdktn.ComplexObject {
         super(terraformResource, terraformAttribute, false);
     }
 
-    public get internalValue(): NoDataProperty | cdktn.IResolvable | undefined {
+    public get internalValue(): RuleTelemetryRuleNoDataProperty | cdktn.IResolvable | undefined {
         if (this.resolvableValue) {
             return this.resolvableValue;
         }
@@ -1389,7 +2325,7 @@ export class NoDataPropertyOutputReference extends cdktn.ComplexObject {
         return hasAnyValues ? internalValueResult : undefined;
     }
 
-    public set internalValue(value: NoDataProperty | cdktn.IResolvable | undefined) {
+    public set internalValue(value: RuleTelemetryRuleNoDataProperty | cdktn.IResolvable | undefined) {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
@@ -1426,15 +2362,15 @@ export interface QueryProperty {
     /**
     * The query expression. For PromQL, the series value is returned in a field named value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#expression CcAlert#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#expression CcAlert#expression}
     */
-    readonly expression: string;
+    readonly expression?: string;
     /**
     * The query language. Valid values: SQL, PROMQL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#language CcAlert#language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#language CcAlert#language}
     */
-    readonly language: string;
+    readonly language?: string;
 }
 export class QueryPropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1484,7 +2420,7 @@ export class QueryPropertyOutputReference extends cdktn.ComplexObject {
         }
     }
 
-    // expression - computed: false, optional: false, required: true
+    // expression - computed: true, optional: true, required: false
     private _expression?: string; 
     public get expression() {
         return this.getStringAttribute('expression');
@@ -1492,18 +2428,24 @@ export class QueryPropertyOutputReference extends cdktn.ComplexObject {
     public set expression(value: string) {
         this._expression = value;
     }
+    public resetExpression() {
+        this._expression = undefined;
+    }
     // Temporarily expose input value. Use with caution.
     public get expressionInput() {
         return this._expression;
     }
 
-    // language - computed: false, optional: false, required: true
+    // language - computed: true, optional: true, required: false
     private _language?: string; 
     public get language() {
         return this.getStringAttribute('language');
     }
     public set language(value: string) {
         this._language = value;
+    }
+    public resetLanguage() {
+        this._language = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get languageInput() {
@@ -1514,27 +2456,27 @@ export interface TelemetryRuleProperty {
     /**
     * The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#condition CcAlert#condition}
     */
-    readonly condition: ConditionProperty;
+    readonly condition?: RuleTelemetryRuleConditionProperty;
     /**
     * How often the alert is evaluated, and how long a change must last before the state changes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#evaluation CcAlert#evaluation}
     */
-    readonly evaluation: EvaluationProperty;
+    readonly evaluation?: RuleTelemetryRuleEvaluationProperty;
     /**
     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#no_data CcAlert#no_data}
     */
-    readonly noData?: NoDataProperty;
+    readonly noData?: RuleTelemetryRuleNoDataProperty;
     /**
     * The query the alert runs, and the language it is written in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#query CcAlert#query}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#query CcAlert#query}
     */
-    readonly query: QueryProperty;
+    readonly query?: QueryProperty;
 }
 export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1596,26 +2538,32 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
         }
     }
 
-    // condition - computed: false, optional: false, required: true
-    private _condition = new ConditionPropertyOutputReference(this, "condition");
+    // condition - computed: true, optional: true, required: false
+    private _condition = new RuleTelemetryRuleConditionPropertyOutputReference(this, "condition");
     public get condition() {
         return this._condition;
     }
-    public putCondition(value: ConditionProperty) {
+    public putCondition(value: RuleTelemetryRuleConditionProperty) {
         this._condition.internalValue = value;
+    }
+    public resetCondition() {
+        this._condition.internalValue = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get conditionInput() {
         return this._condition.internalValue;
     }
 
-    // evaluation - computed: false, optional: false, required: true
-    private _evaluation = new EvaluationPropertyOutputReference(this, "evaluation");
+    // evaluation - computed: true, optional: true, required: false
+    private _evaluation = new RuleTelemetryRuleEvaluationPropertyOutputReference(this, "evaluation");
     public get evaluation() {
         return this._evaluation;
     }
-    public putEvaluation(value: EvaluationProperty) {
+    public putEvaluation(value: RuleTelemetryRuleEvaluationProperty) {
         this._evaluation.internalValue = value;
+    }
+    public resetEvaluation() {
+        this._evaluation.internalValue = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get evaluationInput() {
@@ -1623,11 +2571,11 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
     }
 
     // no_data - computed: true, optional: true, required: false
-    private _noData = new NoDataPropertyOutputReference(this, "no_data");
+    private _noData = new RuleTelemetryRuleNoDataPropertyOutputReference(this, "no_data");
     public get noData() {
         return this._noData;
     }
-    public putNoData(value: NoDataProperty) {
+    public putNoData(value: RuleTelemetryRuleNoDataProperty) {
         this._noData.internalValue = value;
     }
     public resetNoData() {
@@ -1638,13 +2586,16 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
         return this._noData.internalValue;
     }
 
-    // query - computed: false, optional: false, required: true
+    // query - computed: true, optional: true, required: false
     private _query = new QueryPropertyOutputReference(this, "query");
     public get query() {
         return this._query;
     }
     public putQuery(value: QueryProperty) {
         this._query.internalValue = value;
+    }
+    public resetQuery() {
+        this._query.internalValue = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get queryInput() {
@@ -1653,11 +2604,17 @@ export class TelemetryRulePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RuleProperty {
     /**
+    * A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+    *
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#slo_rule CcAlert#slo_rule}
+    */
+    readonly sloRule?: SloRuleProperty;
+    /**
     * A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#telemetry_rule CcAlert#telemetry_rule}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#telemetry_rule CcAlert#telemetry_rule}
     */
-    readonly telemetryRule: TelemetryRuleProperty;
+    readonly telemetryRule?: TelemetryRuleProperty;
 }
 export class RulePropertyOutputReference extends cdktn.ComplexObject {
     private isEmptyObject = false;
@@ -1677,6 +2634,10 @@ export class RulePropertyOutputReference extends cdktn.ComplexObject {
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._sloRule?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.sloRule = this._sloRule?.internalValue;
+        }
         if (this._telemetryRule?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.telemetryRule = this._telemetryRule?.internalValue;
@@ -1688,6 +2649,7 @@ export class RulePropertyOutputReference extends cdktn.ComplexObject {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._sloRule.internalValue = undefined;
             this._telemetryRule.internalValue = undefined;
         }
         else if (cdktn.Tokenization.isResolvable(value)) {
@@ -1697,17 +2659,37 @@ export class RulePropertyOutputReference extends cdktn.ComplexObject {
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._sloRule.internalValue = value.sloRule;
             this._telemetryRule.internalValue = value.telemetryRule;
         }
     }
 
-    // telemetry_rule - computed: false, optional: false, required: true
+    // slo_rule - computed: true, optional: true, required: false
+    private _sloRule = new SloRulePropertyOutputReference(this, "slo_rule");
+    public get sloRule() {
+        return this._sloRule;
+    }
+    public putSloRule(value: SloRuleProperty) {
+        this._sloRule.internalValue = value;
+    }
+    public resetSloRule() {
+        this._sloRule.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get sloRuleInput() {
+        return this._sloRule.internalValue;
+    }
+
+    // telemetry_rule - computed: true, optional: true, required: false
     private _telemetryRule = new TelemetryRulePropertyOutputReference(this, "telemetry_rule");
     public get telemetryRule() {
         return this._telemetryRule;
     }
     public putTelemetryRule(value: TelemetryRuleProperty) {
         this._telemetryRule.internalValue = value;
+    }
+    public resetTelemetryRule() {
+        this._telemetryRule.internalValue = undefined;
     }
     // Temporarily expose input value. Use with caution.
     public get telemetryRuleInput() {
@@ -1718,13 +2700,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#key CcAlert#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#key CcAlert#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_alert#value CcAlert#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_alert#value CcAlert#value}
     */
     readonly value?: string;
 }

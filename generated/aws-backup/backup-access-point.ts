@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcBackupAccessPointProps extends cdktn.TerraformMetaArguments {
     /**
     * For continuous (point-in-time) recovery points, the timestamp in ISO 8601 format (for example 2021-11-27T03:30:27Z) that determines the point-in-time view of the backup data. The timestamp must be within the continuous backup's retention period at the time the access point is created. Do not specify this for snapshot recovery points. The service reports it back under AccessPointMetadata.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#access_point_in_time CcBackupAccessPoint#access_point_in_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#access_point_in_time CcBackupAccessPoint#access_point_in_time}
     */
     readonly accessPointInTime?: string;
     /**
     * An optional resource-based policy document, in JSON, to apply to the underlying Amazon S3 access point. The policy controls how backup data can be accessed through the access point. If you do not specify a policy, access is governed by the caller's IAM permissions. The serialized policy may not exceed 200000 characters. This value is not returned by the service and cannot be updated in place.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#access_point_policy CcBackupAccessPoint#access_point_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#access_point_policy CcBackupAccessPoint#access_point_policy}
     */
     readonly accessPointPolicy?: string;
     /**
     * The name of the backup access point. This name is shared with the Amazon S3 access point namespace. It must be unique within your account and Region and cannot conflict with an existing Amazon S3 access point. If omitted, a name is generated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#name CcBackupAccessPoint#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#name CcBackupAccessPoint#name}
     */
     readonly name?: string;
     /**
     * The Amazon Resource Name (ARN) of the recovery point for which to create the backup access point. The recovery point must be an Amazon S3 recovery point in the AVAILABLE, STOPPED, or COMPLETED state.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#recovery_point_arn CcBackupAccessPoint#recovery_point_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#recovery_point_arn CcBackupAccessPoint#recovery_point_arn}
     */
     readonly recoveryPointArn: string;
     /**
     * The tags to assign to the backup access point.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#tags CcBackupAccessPoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#tags CcBackupAccessPoint#tags}
     */
     readonly tags?: CcBackupAccessPoint.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point awscc_backup_backup_access_point}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point awscc_backup_backup_access_point}
 */
 export class CcBackupAccessPoint extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcBackupAccessPoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcBackupAccessPoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcBackupAccessPoint to import
-    * @param importFromId The id of the existing CcBackupAccessPoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcBackupAccessPoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcBackupAccessPoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcBackupAccessPoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point awscc_backup_backup_access_point} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point awscc_backup_backup_access_point} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcBackupAccessPoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_backup_backup_access_point',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -397,13 +397,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#key CcBackupAccessPoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#key CcBackupAccessPoint#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/backup_backup_access_point#value CcBackupAccessPoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/backup_backup_access_point#value CcBackupAccessPoint#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcPortalProps extends cdktn.TerraformMetaArguments {
     /**
     * Represents an authorization configuration for a portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#authorization CcPortal#authorization}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#authorization CcPortal#authorization}
     */
     readonly authorization: CcPortal.AuthorizationProperty;
     /**
     * Represents an endpoint configuration for a portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#endpoint_configuration CcPortal#endpoint_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#endpoint_configuration CcPortal#endpoint_configuration}
     */
     readonly endpointConfiguration: CcPortal.EndpointConfigurationProperty;
     /**
     * The ARNs of the products included in the portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#included_product_arns CcPortal#included_product_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#included_product_arns CcPortal#included_product_arns}
     */
     readonly includedProductArns?: string[];
     /**
     * The logo URI
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#logo_uri CcPortal#logo_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#logo_uri CcPortal#logo_uri}
     */
     readonly logoUri?: string;
     /**
     * Contains the content that is visible to portal consumers including the themes, display names, and description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#portal_content CcPortal#portal_content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#portal_content CcPortal#portal_content}
     */
     readonly portalContent: CcPortal.PortalContentProperty;
     /**
     * The name of the Amazon CloudWatch RUM app monitor.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#rum_app_monitor_name CcPortal#rum_app_monitor_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#rum_app_monitor_name CcPortal#rum_app_monitor_name}
     */
     readonly rumAppMonitorName?: string;
     /**
     * The tags associated with a portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#tags CcPortal#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#tags CcPortal#tags}
     */
     readonly tags?: CcPortal.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal awscc_apiportal_portal}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal awscc_apiportal_portal}
 */
 export class CcPortal extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcPortal extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPortal resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPortal to import
-    * @param importFromId The id of the existing CcPortal that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPortal that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPortal to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcPortal extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal awscc_apiportal_portal} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal awscc_apiportal_portal} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcPortal extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_portal',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -734,19 +734,19 @@ export interface CognitoConfigProperty {
     /**
     * The app client ID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#app_client_id CcPortal#app_client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#app_client_id CcPortal#app_client_id}
     */
     readonly appClientId?: string;
     /**
     * The user pool ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#user_pool_arn CcPortal#user_pool_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#user_pool_arn CcPortal#user_pool_arn}
     */
     readonly userPoolArn?: string;
     /**
     * The user pool domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#user_pool_domain CcPortal#user_pool_domain}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#user_pool_domain CcPortal#user_pool_domain}
     */
     readonly userPoolDomain?: string;
 }
@@ -856,13 +856,13 @@ export interface AuthorizationConfigProperty {
     /**
     * The configuration for using Amazon Cognito user pools to control access to your portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#cognito_config CcPortal#cognito_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#cognito_config CcPortal#cognito_config}
     */
     readonly cognitoConfig?: CognitoConfigProperty;
     /**
     * Provide no authorization for your portal. This makes your portal publicly accessible on the web.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#none CcPortal#none}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#none CcPortal#none}
     */
     readonly none?: string;
 }
@@ -950,13 +950,13 @@ export interface AuthorizationProperty {
     /**
     * Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#authorization_config CcPortal#authorization_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#authorization_config CcPortal#authorization_config}
     */
     readonly authorizationConfig: AuthorizationConfigProperty;
     /**
     * Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#fine_grained_access_control CcPortal#fine_grained_access_control}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#fine_grained_access_control CcPortal#fine_grained_access_control}
     */
     readonly fineGrainedAccessControl: string;
 }
@@ -1038,13 +1038,13 @@ export interface AcmManagedProperty {
     /**
     * The certificate ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#certificate_arn CcPortal#certificate_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#certificate_arn CcPortal#certificate_arn}
     */
     readonly certificateArn?: string;
     /**
     * The domain name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#domain_name CcPortal#domain_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#domain_name CcPortal#domain_name}
     */
     readonly domainName?: string;
 }
@@ -1132,13 +1132,13 @@ export interface EndpointConfigurationProperty {
     /**
     * Represents a domain name and certificate for a portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#acm_managed CcPortal#acm_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#acm_managed CcPortal#acm_managed}
     */
     readonly acmManaged?: AcmManagedProperty;
     /**
     * Provide no authorization for your portal. This makes your portal publicly accessible on the web.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#none CcPortal#none}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#none CcPortal#none}
     */
     readonly none?: string;
 }
@@ -1244,27 +1244,27 @@ export class EndpointConfigurationPropertyOutputReference extends cdktn.ComplexO
 }
 export interface CustomColorsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#accent_color CcPortal#accent_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#accent_color CcPortal#accent_color}
     */
     readonly accentColor: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#background_color CcPortal#background_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#background_color CcPortal#background_color}
     */
     readonly backgroundColor: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#error_validation_color CcPortal#error_validation_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#error_validation_color CcPortal#error_validation_color}
     */
     readonly errorValidationColor: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#header_color CcPortal#header_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#header_color CcPortal#header_color}
     */
     readonly headerColor: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#navigation_color CcPortal#navigation_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#navigation_color CcPortal#navigation_color}
     */
     readonly navigationColor: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#text_color CcPortal#text_color}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#text_color CcPortal#text_color}
     */
     readonly textColor: string;
 }
@@ -1422,7 +1422,7 @@ export interface ThemeProperty {
     /**
     * Represents custom colors for a published portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#custom_colors CcPortal#custom_colors}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#custom_colors CcPortal#custom_colors}
     */
     readonly customColors: CustomColorsProperty;
 }
@@ -1490,19 +1490,19 @@ export interface PortalContentProperty {
     /**
     * A description of the portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#description CcPortal#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#description CcPortal#description}
     */
     readonly description?: string;
     /**
     * The display name for the portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#display_name CcPortal#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#display_name CcPortal#display_name}
     */
     readonly displayName: string;
     /**
     * Defines the theme for a portal.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#theme CcPortal#theme}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#theme CcPortal#theme}
     */
     readonly theme: ThemeProperty;
 }
@@ -1642,11 +1642,11 @@ export class StatusExceptionPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#key CcPortal#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#key CcPortal#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal#value CcPortal#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal#value CcPortal#value}
     */
     readonly value?: string;
 }

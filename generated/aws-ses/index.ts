@@ -17,6 +17,7 @@ export * from './mail-manager-rule-set';
 export * from './mail-manager-traffic-policy';
 export * from './multi-region-endpoint';
 export * from './receipt-filter';
+export * from './receipt-rule';
 export * from './receipt-rule-set';
 export * from './template';
 export * from './tenant';

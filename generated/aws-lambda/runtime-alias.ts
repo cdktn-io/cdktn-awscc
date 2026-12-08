@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcRuntimeAliasProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the runtime alias.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#description CcRuntimeAlias#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#description CcRuntimeAlias#description}
     */
     readonly description?: string;
     /**
     * The alias name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#name CcRuntimeAlias#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#name CcRuntimeAlias#name}
     */
     readonly name: string;
     /**
     * The publisher's lifecycle declaration for the alias. Omitting it removes any stored declaration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#release_lifecycle CcRuntimeAlias#release_lifecycle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#release_lifecycle CcRuntimeAlias#release_lifecycle}
     */
     readonly releaseLifecycle?: CcRuntimeAlias.ReleaseLifecycleProperty;
     /**
     * The name of the parent runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#runtime_name CcRuntimeAlias#runtime_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#runtime_name CcRuntimeAlias#runtime_name}
     */
     readonly runtimeName: string;
     /**
     * The runtime version this alias points to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#runtime_version CcRuntimeAlias#runtime_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#runtime_version CcRuntimeAlias#runtime_version}
     */
     readonly runtimeVersion: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias awscc_lambda_runtime_alias}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias awscc_lambda_runtime_alias}
 */
 export class CcRuntimeAlias extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcRuntimeAlias extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRuntimeAlias resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRuntimeAlias to import
-    * @param importFromId The id of the existing CcRuntimeAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRuntimeAlias that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRuntimeAlias to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcRuntimeAlias extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias awscc_lambda_runtime_alias} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias awscc_lambda_runtime_alias} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcRuntimeAlias extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lambda_runtime_alias',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -395,25 +395,25 @@ export interface ReleaseLifecycleProperty {
     /**
     * The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#deprecation_date CcRuntimeAlias#deprecation_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#deprecation_date CcRuntimeAlias#deprecation_date}
     */
     readonly deprecationDate?: string;
     /**
     * The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#function_create_block_date CcRuntimeAlias#function_create_block_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#function_create_block_date CcRuntimeAlias#function_create_block_date}
     */
     readonly functionCreateBlockDate?: string;
     /**
     * The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#function_update_block_date CcRuntimeAlias#function_update_block_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#function_update_block_date CcRuntimeAlias#function_update_block_date}
     */
     readonly functionUpdateBlockDate?: string;
     /**
     * The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_alias#release_state CcRuntimeAlias#release_state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_alias#release_state CcRuntimeAlias#release_state}
     */
     readonly releaseState?: string;
 }

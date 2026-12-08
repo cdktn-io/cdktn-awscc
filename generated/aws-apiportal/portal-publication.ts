@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcPortalPublicationProps extends cdktn.TerraformMetaArguments {
     /**
     * Customer-supplied change-trigger string. Any change forces a republish on UpdateHandler. Customers may set this to a literal token, a CFN parameter, or a Fn::Sub-composed string (for example, a concatenation of dependent resources' UpdatedAt attributes) to chain republish through CFN's dependency graph.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication#change_token CcPortalPublication#change_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication#change_token CcPortalPublication#change_token}
     */
     readonly changeToken: string;
     /**
     * A description of the changes made in this published version. Forwarded to PublishPortal.description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication#description CcPortalPublication#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication#description CcPortalPublication#description}
     */
     readonly description?: string;
     /**
     * The ARN of the parent portal that this PortalPublication targets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication#portal_arn CcPortalPublication#portal_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication#portal_arn CcPortalPublication#portal_arn}
     */
     readonly portalArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication awscc_apiportal_portal_publication}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication awscc_apiportal_portal_publication}
 */
 export class CcPortalPublication extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcPortalPublication extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPortalPublication resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPortalPublication to import
-    * @param importFromId The id of the existing CcPortalPublication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPortalPublication that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPortalPublication to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcPortalPublication extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_portal_publication awscc_apiportal_portal_publication} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_portal_publication awscc_apiportal_portal_publication} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcPortalPublication extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_portal_publication',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

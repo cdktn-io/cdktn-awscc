@@ -1,44 +1,44 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcRuleGroupProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#capacity CcRuleGroup#capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#capacity CcRuleGroup#capacity}
     */
     readonly capacity: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#description CcRuleGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#description CcRuleGroup#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_group CcRuleGroup#rule_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_group CcRuleGroup#rule_group}
     */
     readonly ruleGroup?: CcRuleGroup.RuleGroupProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_group_name CcRuleGroup#rule_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_group_name CcRuleGroup#rule_group_name}
     */
     readonly ruleGroupName: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#summary_configuration CcRuleGroup#summary_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#summary_configuration CcRuleGroup#summary_configuration}
     */
     readonly summaryConfiguration?: CcRuleGroup.SummaryConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#tags CcRuleGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#tags CcRuleGroup#tags}
     */
     readonly tags?: CcRuleGroup.TagProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#type CcRuleGroup#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#type CcRuleGroup#type}
     */
     readonly type: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group awscc_networkfirewall_rule_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group awscc_networkfirewall_rule_group}
 */
 export class CcRuleGroup extends cdktn.TerraformResource {
 
@@ -54,7 +54,7 @@ export class CcRuleGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRuleGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRuleGroup to import
-    * @param importFromId The id of the existing CcRuleGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRuleGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRuleGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -97,7 +97,7 @@ export class CcRuleGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group awscc_networkfirewall_rule_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group awscc_networkfirewall_rule_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -108,7 +108,7 @@ export class CcRuleGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkfirewall_rule_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -384,6 +384,36 @@ export function ccRuleGroupReferenceSetsPropertyToHclTerraform(struct?: CcRuleGr
 }
 
 
+export function ccRuleGroupContextSetsPropertyToTerraform(struct?: CcRuleGroup.ContextSetsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    return {
+        definition: cdktn.listMapper(cdktn.stringToTerraform, false)(struct!.definition),
+    }
+}
+
+
+export function ccRuleGroupContextSetsPropertyToHclTerraform(struct?: CcRuleGroup.ContextSetsProperty | cdktn.IResolvable): any {
+    if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
+    if (cdktn.isComplexElement(struct)) {
+        throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
+    }
+    const attrs = {
+        definition: {
+            value: cdktn.listMapperHcl(cdktn.stringToHclTerraform, false)(struct!.definition),
+            isBlock: false,
+            type: "list",
+            storageClassType: "stringList",
+        },
+    };
+
+    // remove undefined attributes
+    return Object.fromEntries(Object.entries(attrs).filter(([_, value]) => value !== undefined && value.value !== undefined));
+}
+
+
 export function ccRuleGroupIPSetPropertyToTerraform(struct?: CcRuleGroup.IPSetProperty | cdktn.IResolvable): any {
     if (!cdktn.canInspect(struct) || cdktn.Tokenization.isResolvable(struct)) { return struct; }
     if (cdktn.isComplexElement(struct)) {
@@ -450,6 +480,7 @@ export function ccRuleGroupRuleVariablesPropertyToTerraform(struct?: CcRuleGroup
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     return {
+        context_sets: cdktn.hashMapper(ccRuleGroupContextSetsPropertyToTerraform)(struct!.contextSets),
         ip_sets: cdktn.hashMapper(ccRuleGroupIPSetPropertyToTerraform)(struct!.ipSets),
         port_sets: cdktn.hashMapper(ccRuleGroupPortSetPropertyToTerraform)(struct!.portSets),
     }
@@ -462,6 +493,12 @@ export function ccRuleGroupRuleVariablesPropertyToHclTerraform(struct?: CcRuleGr
         throw new Error("A complex element was used as configuration, this is not supported: https://cdktn.io/docs/concepts/resources#references");
     }
     const attrs = {
+        context_sets: {
+            value: cdktn.hashMapperHcl(ccRuleGroupContextSetsPropertyToHclTerraform)(struct!.contextSets),
+            isBlock: true,
+            type: "map",
+            storageClassType: "ContextSetsPropertyMap",
+        },
         ip_sets: {
             value: cdktn.hashMapperHcl(ccRuleGroupIPSetPropertyToHclTerraform)(struct!.ipSets),
             isBlock: true,
@@ -1349,7 +1386,7 @@ export interface IPSetReferenceProperty {
     /**
     * A resource ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#reference_arn CcRuleGroup#reference_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#reference_arn CcRuleGroup#reference_arn}
     */
     readonly referenceArn?: string;
 }
@@ -1433,7 +1470,7 @@ export class IPSetReferencePropertyMap extends cdktn.ComplexMap {
 }
 export interface ReferenceSetsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#ip_set_references CcRuleGroup#ip_set_references}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#ip_set_references CcRuleGroup#ip_set_references}
     */
     readonly ipSetReferences?: { [key: string]: IPSetReferenceProperty } | cdktn.IResolvable;
 }
@@ -1495,9 +1532,93 @@ export class ReferenceSetsPropertyOutputReference extends cdktn.ComplexObject {
         return this._ipSetReferences.internalValue;
     }
 }
+export interface ContextSetsProperty {
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#definition CcRuleGroup#definition}
+    */
+    readonly definition?: string[];
+}
+export class ContextSetsPropertyOutputReference extends cdktn.ComplexObject {
+    private isEmptyObject = false;
+    private resolvableValue?: cdktn.IResolvable;
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    * @param complexObjectKey the key of this item in the map
+    */
+    public constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string, complexObjectKey: string) {
+        super(terraformResource, terraformAttribute, false, complexObjectKey);
+    }
+
+    public get internalValue(): ContextSetsProperty | cdktn.IResolvable | undefined {
+        if (this.resolvableValue) {
+            return this.resolvableValue;
+        }
+        let hasAnyValues = this.isEmptyObject;
+        const internalValueResult: any = {};
+        if (this._definition !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.definition = this._definition;
+        }
+        return hasAnyValues ? internalValueResult : undefined;
+    }
+
+    public set internalValue(value: ContextSetsProperty | cdktn.IResolvable | undefined) {
+        if (value === undefined) {
+            this.isEmptyObject = false;
+            this.resolvableValue = undefined;
+            this._definition = undefined;
+        }
+        else if (cdktn.Tokenization.isResolvable(value)) {
+            this.isEmptyObject = false;
+            this.resolvableValue = value;
+        }
+        else {
+            this.isEmptyObject = Object.keys(value).length === 0;
+            this.resolvableValue = undefined;
+            this._definition = value.definition;
+        }
+    }
+
+    // definition - computed: true, optional: true, required: false
+    private _definition?: string[]; 
+    public get definition() {
+        return this.getListAttribute('definition');
+    }
+    public set definition(value: string[]) {
+        this._definition = value;
+    }
+    public resetDefinition() {
+        this._definition = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get definitionInput() {
+        return this._definition;
+    }
+}
+
+export class ContextSetsPropertyMap extends cdktn.ComplexMap {
+    public internalValue? : { [key: string]: ContextSetsProperty } | cdktn.IResolvable
+
+    /**
+    * @param terraformResource The parent resource
+    * @param terraformAttribute The attribute on the parent resource this class is referencing
+    */
+    constructor(terraformResource: cdktn.IInterpolatingParent, terraformAttribute: string) {
+        super(terraformResource, terraformAttribute);
+    }
+
+    /**
+    * @param key the key of the item to return
+    */
+    public get(key: string): ContextSetsPropertyOutputReference {
+        return new ContextSetsPropertyOutputReference(this.terraformResource, this.terraformAttribute, key);
+    }
+}
 export interface IPSetProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#definition CcRuleGroup#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#definition CcRuleGroup#definition}
     */
     readonly definition?: string[];
 }
@@ -1581,7 +1702,7 @@ export class IPSetPropertyMap extends cdktn.ComplexMap {
 }
 export interface PortSetProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#definition CcRuleGroup#definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#definition CcRuleGroup#definition}
     */
     readonly definition?: string[];
 }
@@ -1665,11 +1786,15 @@ export class PortSetPropertyMap extends cdktn.ComplexMap {
 }
 export interface RuleVariablesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#ip_sets CcRuleGroup#ip_sets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#context_sets CcRuleGroup#context_sets}
+    */
+    readonly contextSets?: { [key: string]: ContextSetsProperty } | cdktn.IResolvable;
+    /**
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#ip_sets CcRuleGroup#ip_sets}
     */
     readonly ipSets?: { [key: string]: IPSetProperty } | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#port_sets CcRuleGroup#port_sets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#port_sets CcRuleGroup#port_sets}
     */
     readonly portSets?: { [key: string]: PortSetProperty } | cdktn.IResolvable;
 }
@@ -1691,6 +1816,10 @@ export class RuleVariablesPropertyOutputReference extends cdktn.ComplexObject {
         }
         let hasAnyValues = this.isEmptyObject;
         const internalValueResult: any = {};
+        if (this._contextSets?.internalValue !== undefined) {
+            hasAnyValues = true;
+            internalValueResult.contextSets = this._contextSets?.internalValue;
+        }
         if (this._ipSets?.internalValue !== undefined) {
             hasAnyValues = true;
             internalValueResult.ipSets = this._ipSets?.internalValue;
@@ -1706,6 +1835,7 @@ export class RuleVariablesPropertyOutputReference extends cdktn.ComplexObject {
         if (value === undefined) {
             this.isEmptyObject = false;
             this.resolvableValue = undefined;
+            this._contextSets.internalValue = undefined;
             this._ipSets.internalValue = undefined;
             this._portSets.internalValue = undefined;
         }
@@ -1716,9 +1846,26 @@ export class RuleVariablesPropertyOutputReference extends cdktn.ComplexObject {
         else {
             this.isEmptyObject = Object.keys(value).length === 0;
             this.resolvableValue = undefined;
+            this._contextSets.internalValue = value.contextSets;
             this._ipSets.internalValue = value.ipSets;
             this._portSets.internalValue = value.portSets;
         }
+    }
+
+    // context_sets - computed: true, optional: true, required: false
+    private _contextSets = new ContextSetsPropertyMap(this, "context_sets");
+    public get contextSets() {
+        return this._contextSets;
+    }
+    public putContextSets(value: { [key: string]: ContextSetsProperty } | cdktn.IResolvable) {
+        this._contextSets.internalValue = value;
+    }
+    public resetContextSets() {
+        this._contextSets.internalValue = undefined;
+    }
+    // Temporarily expose input value. Use with caution.
+    public get contextSetsInput() {
+        return this._contextSets.internalValue;
     }
 
     // ip_sets - computed: true, optional: true, required: false
@@ -1755,15 +1902,15 @@ export class RuleVariablesPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RulesSourceListProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#generated_rules_type CcRuleGroup#generated_rules_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#generated_rules_type CcRuleGroup#generated_rules_type}
     */
     readonly generatedRulesType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#target_types CcRuleGroup#target_types}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#target_types CcRuleGroup#target_types}
     */
     readonly targetTypes?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#targets CcRuleGroup#targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#targets CcRuleGroup#targets}
     */
     readonly targets?: string[];
 }
@@ -1871,27 +2018,27 @@ export class RulesSourceListPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface HeaderProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#destination CcRuleGroup#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#destination CcRuleGroup#destination}
     */
     readonly destination?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#destination_port CcRuleGroup#destination_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#destination_port CcRuleGroup#destination_port}
     */
     readonly destinationPort?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#direction CcRuleGroup#direction}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#direction CcRuleGroup#direction}
     */
     readonly direction?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#protocol CcRuleGroup#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#protocol CcRuleGroup#protocol}
     */
     readonly protocol?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#source CcRuleGroup#source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#source CcRuleGroup#source}
     */
     readonly source?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#source_port CcRuleGroup#source_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#source_port CcRuleGroup#source_port}
     */
     readonly sourcePort?: string;
 }
@@ -2065,11 +2212,11 @@ export class HeaderPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface RuleOptionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#keyword CcRuleGroup#keyword}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#keyword CcRuleGroup#keyword}
     */
     readonly keyword?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#settings CcRuleGroup#settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#settings CcRuleGroup#settings}
     */
     readonly settings?: string[];
 }
@@ -2177,15 +2324,15 @@ export class RuleOptionPropertyList extends cdktn.ComplexList {
 }
 export interface StatefulRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#action CcRuleGroup#action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#action CcRuleGroup#action}
     */
     readonly action?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#header CcRuleGroup#header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#header CcRuleGroup#header}
     */
     readonly header?: HeaderProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_options CcRuleGroup#rule_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_options CcRuleGroup#rule_options}
     */
     readonly ruleOptions?: RuleOptionProperty[] | cdktn.IResolvable;
 }
@@ -2315,7 +2462,7 @@ export class StatefulRulePropertyList extends cdktn.ComplexList {
 }
 export interface DimensionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#value CcRuleGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#value CcRuleGroup#value}
     */
     readonly value?: string;
 }
@@ -2401,7 +2548,7 @@ export class DimensionPropertyList extends cdktn.ComplexList {
 }
 export interface PublishMetricActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#dimensions CcRuleGroup#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#dimensions CcRuleGroup#dimensions}
     */
     readonly dimensions?: DimensionProperty[] | cdktn.IResolvable;
 }
@@ -2465,7 +2612,7 @@ export class PublishMetricActionPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface ActionDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#publish_metric_action CcRuleGroup#publish_metric_action}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#publish_metric_action CcRuleGroup#publish_metric_action}
     */
     readonly publishMetricAction?: PublishMetricActionProperty;
 }
@@ -2529,11 +2676,11 @@ export class ActionDefinitionPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface CustomActionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#action_definition CcRuleGroup#action_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#action_definition CcRuleGroup#action_definition}
     */
     readonly actionDefinition?: ActionDefinitionProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#action_name CcRuleGroup#action_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#action_name CcRuleGroup#action_name}
     */
     readonly actionName?: string;
 }
@@ -2641,11 +2788,11 @@ export class CustomActionPropertyList extends cdktn.ComplexList {
 }
 export interface PortRangeProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#from_port CcRuleGroup#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#from_port CcRuleGroup#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#to_port CcRuleGroup#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#to_port CcRuleGroup#to_port}
     */
     readonly toPort?: number;
 }
@@ -2753,7 +2900,7 @@ export class PortRangePropertyList extends cdktn.ComplexList {
 }
 export interface AddressProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#address_definition CcRuleGroup#address_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#address_definition CcRuleGroup#address_definition}
     */
     readonly addressDefinition?: string;
 }
@@ -2839,11 +2986,11 @@ export class AddressPropertyList extends cdktn.ComplexList {
 }
 export interface SourcePortsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#from_port CcRuleGroup#from_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#from_port CcRuleGroup#from_port}
     */
     readonly fromPort?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#to_port CcRuleGroup#to_port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#to_port CcRuleGroup#to_port}
     */
     readonly toPort?: number;
 }
@@ -2951,7 +3098,7 @@ export class SourcePortsPropertyList extends cdktn.ComplexList {
 }
 export interface SourcesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#address_definition CcRuleGroup#address_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#address_definition CcRuleGroup#address_definition}
     */
     readonly addressDefinition?: string;
 }
@@ -3037,11 +3184,11 @@ export class SourcesPropertyList extends cdktn.ComplexList {
 }
 export interface TCPFlagFieldProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#flags CcRuleGroup#flags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#flags CcRuleGroup#flags}
     */
     readonly flags?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#masks CcRuleGroup#masks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#masks CcRuleGroup#masks}
     */
     readonly masks?: string[];
 }
@@ -3149,27 +3296,27 @@ export class TCPFlagFieldPropertyList extends cdktn.ComplexList {
 }
 export interface MatchAttributesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#destination_ports CcRuleGroup#destination_ports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#destination_ports CcRuleGroup#destination_ports}
     */
     readonly destinationPorts?: PortRangeProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#destinations CcRuleGroup#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#destinations CcRuleGroup#destinations}
     */
     readonly destinations?: AddressProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#protocols CcRuleGroup#protocols}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#protocols CcRuleGroup#protocols}
     */
     readonly protocols?: number[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#source_ports CcRuleGroup#source_ports}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#source_ports CcRuleGroup#source_ports}
     */
     readonly sourcePorts?: SourcePortsProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#sources CcRuleGroup#sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#sources CcRuleGroup#sources}
     */
     readonly sources?: SourcesProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#tcp_flags CcRuleGroup#tcp_flags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#tcp_flags CcRuleGroup#tcp_flags}
     */
     readonly tcpFlags?: TCPFlagFieldProperty[] | cdktn.IResolvable;
 }
@@ -3343,11 +3490,11 @@ export class MatchAttributesPropertyOutputReference extends cdktn.ComplexObject 
 }
 export interface RuleDefinitionProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#actions CcRuleGroup#actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#actions CcRuleGroup#actions}
     */
     readonly actions?: string[];
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#match_attributes CcRuleGroup#match_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#match_attributes CcRuleGroup#match_attributes}
     */
     readonly matchAttributes?: MatchAttributesProperty;
 }
@@ -3433,11 +3580,11 @@ export class RuleDefinitionPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface StatelessRuleProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#priority CcRuleGroup#priority}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#priority CcRuleGroup#priority}
     */
     readonly priority?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_definition CcRuleGroup#rule_definition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_definition CcRuleGroup#rule_definition}
     */
     readonly ruleDefinition?: RuleDefinitionProperty;
 }
@@ -3545,11 +3692,11 @@ export class StatelessRulePropertyList extends cdktn.ComplexList {
 }
 export interface StatelessRulesAndCustomActionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#custom_actions CcRuleGroup#custom_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#custom_actions CcRuleGroup#custom_actions}
     */
     readonly customActions?: CustomActionProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#stateless_rules CcRuleGroup#stateless_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#stateless_rules CcRuleGroup#stateless_rules}
     */
     readonly statelessRules?: StatelessRuleProperty[] | cdktn.IResolvable;
 }
@@ -3635,19 +3782,19 @@ export class StatelessRulesAndCustomActionsPropertyOutputReference extends cdktn
 }
 export interface RulesSourceProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rules_source_list CcRuleGroup#rules_source_list}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rules_source_list CcRuleGroup#rules_source_list}
     */
     readonly rulesSourceList?: RulesSourceListProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rules_string CcRuleGroup#rules_string}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rules_string CcRuleGroup#rules_string}
     */
     readonly rulesString?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#stateful_rules CcRuleGroup#stateful_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#stateful_rules CcRuleGroup#stateful_rules}
     */
     readonly statefulRules?: StatefulRuleProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#stateless_rules_and_custom_actions CcRuleGroup#stateless_rules_and_custom_actions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#stateless_rules_and_custom_actions CcRuleGroup#stateless_rules_and_custom_actions}
     */
     readonly statelessRulesAndCustomActions?: StatelessRulesAndCustomActionsProperty;
 }
@@ -3777,7 +3924,7 @@ export class RulesSourcePropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface StatefulRuleOptionsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_order CcRuleGroup#rule_order}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_order CcRuleGroup#rule_order}
     */
     readonly ruleOrder?: string;
 }
@@ -3841,19 +3988,19 @@ export class StatefulRuleOptionsPropertyOutputReference extends cdktn.ComplexObj
 }
 export interface RuleGroupProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#reference_sets CcRuleGroup#reference_sets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#reference_sets CcRuleGroup#reference_sets}
     */
     readonly referenceSets?: ReferenceSetsProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_variables CcRuleGroup#rule_variables}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_variables CcRuleGroup#rule_variables}
     */
     readonly ruleVariables?: RuleVariablesProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rules_source CcRuleGroup#rules_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rules_source CcRuleGroup#rules_source}
     */
     readonly rulesSource?: RulesSourceProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#stateful_rule_options CcRuleGroup#stateful_rule_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#stateful_rule_options CcRuleGroup#stateful_rule_options}
     */
     readonly statefulRuleOptions?: StatefulRuleOptionsProperty;
 }
@@ -3983,7 +4130,7 @@ export class RuleGroupPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface SummaryConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#rule_options CcRuleGroup#rule_options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#rule_options CcRuleGroup#rule_options}
     */
     readonly ruleOptions?: string[];
 }
@@ -4047,11 +4194,11 @@ export class SummaryConfigurationPropertyOutputReference extends cdktn.ComplexOb
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#key CcRuleGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#key CcRuleGroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkfirewall_rule_group#value CcRuleGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkfirewall_rule_group#value CcRuleGroup#value}
     */
     readonly value?: string;
 }

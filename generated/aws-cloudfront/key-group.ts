@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,13 +10,13 @@ export interface CcKeyGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * The key group configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group#key_group_config CcKeyGroup#key_group_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group#key_group_config CcKeyGroup#key_group_config}
     */
     readonly keyGroupConfig: CcKeyGroup.KeyGroupConfigProperty;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group awscc_cloudfront_key_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group awscc_cloudfront_key_group}
 */
 export class CcKeyGroup extends cdktn.TerraformResource {
 
@@ -32,7 +32,7 @@ export class CcKeyGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcKeyGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcKeyGroup to import
-    * @param importFromId The id of the existing CcKeyGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcKeyGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcKeyGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -52,7 +52,7 @@ export class CcKeyGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group awscc_cloudfront_key_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group awscc_cloudfront_key_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -63,7 +63,7 @@ export class CcKeyGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudfront_key_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -190,19 +190,19 @@ export interface KeyGroupConfigProperty {
     /**
     * A comment to describe the key group. The comment cannot be longer than 128 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group#comment CcKeyGroup#comment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group#comment CcKeyGroup#comment}
     */
     readonly comment?: string;
     /**
     * A list of the identifiers of the public keys in the key group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group#items CcKeyGroup#items}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group#items CcKeyGroup#items}
     */
     readonly items: string[];
     /**
     * A name to identify the key group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudfront_key_group#name CcKeyGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudfront_key_group#name CcKeyGroup#name}
     */
     readonly name: string;
 }

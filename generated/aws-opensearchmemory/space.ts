@@ -1,46 +1,46 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcSpaceProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#encryption_configuration CcSpace#encryption_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#encryption_configuration CcSpace#encryption_configuration}
     */
     readonly encryptionConfiguration?: CcSpace.EncryptionConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#event_expiry_days CcSpace#event_expiry_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#event_expiry_days CcSpace#event_expiry_days}
     */
     readonly eventExpiryDays?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extraction_model_id CcSpace#extraction_model_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extraction_model_id CcSpace#extraction_model_id}
     */
     readonly extractionModelId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#memory_expiry_days CcSpace#memory_expiry_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#memory_expiry_days CcSpace#memory_expiry_days}
     */
     readonly memoryExpiryDays?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#memory_strategies CcSpace#memory_strategies}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#memory_strategies CcSpace#memory_strategies}
     */
     readonly memoryStrategies?: CcSpace.MemoryStrategiesProperty[] | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#name CcSpace#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#name CcSpace#name}
     */
     readonly name: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#tags CcSpace#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#tags CcSpace#tags}
     */
     readonly tags?: CcSpace.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space awscc_opensearchmemory_space}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space awscc_opensearchmemory_space}
 */
 export class CcSpace extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcSpace extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSpace resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSpace to import
-    * @param importFromId The id of the existing CcSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSpace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSpace to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcSpace extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space awscc_opensearchmemory_space} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space awscc_opensearchmemory_space} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcSpace extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_opensearchmemory_space',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -511,7 +511,7 @@ export function ccSpaceTagsPropertyToHclTerraform(struct?: CcSpace.TagsProperty 
 export namespace CcSpace {
 export interface EncryptionConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#kms_key_arn CcSpace#kms_key_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#kms_key_arn CcSpace#kms_key_arn}
     */
     readonly kmsKeyArn?: string;
 }
@@ -575,31 +575,31 @@ export class EncryptionConfigurationPropertyOutputReference extends cdktn.Comple
 }
 export interface ConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#consolidation_enabled CcSpace#consolidation_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#consolidation_enabled CcSpace#consolidation_enabled}
     */
     readonly consolidationEnabled?: boolean | cdktn.IResolvable;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extract_every_n_messages CcSpace#extract_every_n_messages}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extract_every_n_messages CcSpace#extract_every_n_messages}
     */
     readonly extractEveryNMessages?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extract_every_n_tokens CcSpace#extract_every_n_tokens}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extract_every_n_tokens CcSpace#extract_every_n_tokens}
     */
     readonly extractEveryNTokens?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extraction_prompt CcSpace#extraction_prompt}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extraction_prompt CcSpace#extraction_prompt}
     */
     readonly extractionPrompt?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extraction_seed_recent_n CcSpace#extraction_seed_recent_n}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extraction_seed_recent_n CcSpace#extraction_seed_recent_n}
     */
     readonly extractionSeedRecentN?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#extraction_seed_top_k CcSpace#extraction_seed_top_k}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#extraction_seed_top_k CcSpace#extraction_seed_top_k}
     */
     readonly extractionSeedTopK?: number;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#idle_timeout_seconds CcSpace#idle_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#idle_timeout_seconds CcSpace#idle_timeout_seconds}
     */
     readonly idleTimeoutSeconds?: number;
 }
@@ -795,19 +795,19 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface MemoryStrategiesProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#configuration CcSpace#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#configuration CcSpace#configuration}
     */
     readonly configuration?: ConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#description CcSpace#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#description CcSpace#description}
     */
     readonly description?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#name CcSpace#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#name CcSpace#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#type CcSpace#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#type CcSpace#type}
     */
     readonly type?: string;
 }
@@ -961,13 +961,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#key CcSpace#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#key CcSpace#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/opensearchmemory_space#value CcSpace#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/opensearchmemory_space#value CcSpace#value}
     */
     readonly value?: string;
 }
