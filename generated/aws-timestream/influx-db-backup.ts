@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcInfluxDBBackupProps extends cdktn.TerraformMetaArguments {
     /**
     * The id of the DB instance or DB cluster to back up.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#db_resource_id CcInfluxDBBackup#db_resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#db_resource_id CcInfluxDBBackup#db_resource_id}
     */
     readonly dbResourceId: string;
     /**
     * The name of the backup. Must be unique within the account and region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#name CcInfluxDBBackup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#name CcInfluxDBBackup#name}
     */
     readonly name: string;
     /**
     * The number of days to retain the backup. Valid values are 1 to 3650.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#retention_days CcInfluxDBBackup#retention_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#retention_days CcInfluxDBBackup#retention_days}
     */
     readonly retentionDays?: number;
     /**
     * A list of key-value pairs to associate with the backup.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#tags CcInfluxDBBackup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#tags CcInfluxDBBackup#tags}
     */
     readonly tags?: CcInfluxDBBackup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup awscc_timestream_influx_db_backup}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup awscc_timestream_influx_db_backup}
 */
 export class CcInfluxDBBackup extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcInfluxDBBackup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInfluxDBBackup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInfluxDBBackup to import
-    * @param importFromId The id of the existing CcInfluxDBBackup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInfluxDBBackup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInfluxDBBackup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -70,7 +70,7 @@ export class CcInfluxDBBackup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup awscc_timestream_influx_db_backup} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup awscc_timestream_influx_db_backup} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -81,7 +81,7 @@ export class CcInfluxDBBackup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_timestream_influx_db_backup',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -615,13 +615,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#key CcInfluxDBBackup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#key CcInfluxDBBackup#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/timestream_influx_db_backup#value CcInfluxDBBackup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/timestream_influx_db_backup#value CcInfluxDBBackup#value}
     */
     readonly value?: string;
 }

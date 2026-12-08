@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcVoiceConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The AWS Region in which the Voice Connector is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#aws_region CcVoiceConnector#aws_region}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#aws_region CcVoiceConnector#aws_region}
     */
     readonly awsRegion?: string;
     /**
     * The name of the Voice Connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#name CcVoiceConnector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#name CcVoiceConnector#name}
     */
     readonly name: string;
     /**
     * The type of network for the Voice Connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#network_type CcVoiceConnector#network_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#network_type CcVoiceConnector#network_type}
     */
     readonly networkType?: string;
     /**
     * Enables or disables encryption for the Voice Connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#require_encryption CcVoiceConnector#require_encryption}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#require_encryption CcVoiceConnector#require_encryption}
     */
     readonly requireEncryption: boolean | cdktn.IResolvable;
     /**
     * The tags assigned to the Voice Connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#tags CcVoiceConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#tags CcVoiceConnector#tags}
     */
     readonly tags?: CcVoiceConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector awscc_chime_voice_connector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector awscc_chime_voice_connector}
 */
 export class CcVoiceConnector extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcVoiceConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcVoiceConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcVoiceConnector to import
-    * @param importFromId The id of the existing CcVoiceConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcVoiceConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcVoiceConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -76,7 +76,7 @@ export class CcVoiceConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector awscc_chime_voice_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector awscc_chime_voice_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -87,7 +87,7 @@ export class CcVoiceConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_chime_voice_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -315,13 +315,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#key CcVoiceConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#key CcVoiceConnector#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_voice_connector#value CcVoiceConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_voice_connector#value CcVoiceConnector#value}
     */
     readonly value?: string;
 }

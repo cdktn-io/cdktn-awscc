@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcOrganizationDiscoveryConfigurationProps extends cdktn.Terrafo
     /**
     * Optional discovery capabilities to enable.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#discovery_features CcOrganizationDiscoveryConfiguration#discovery_features}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#discovery_features CcOrganizationDiscoveryConfiguration#discovery_features}
     */
     readonly discoveryFeatures?: string[];
     /**
     * Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#discovery_filters CcOrganizationDiscoveryConfiguration#discovery_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#discovery_filters CcOrganizationDiscoveryConfiguration#discovery_filters}
     */
     readonly discoveryFilters?: CcOrganizationDiscoveryConfiguration.DiscoveryFiltersProperty;
     /**
     * The AWS services whose resources are scanned to discover APIs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#discovery_sources CcOrganizationDiscoveryConfiguration#discovery_sources}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#discovery_sources CcOrganizationDiscoveryConfiguration#discovery_sources}
     */
     readonly discoverySources: string[];
     /**
     * The tags associated with the organization discovery configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#tags CcOrganizationDiscoveryConfiguration#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#tags CcOrganizationDiscoveryConfiguration#tags}
     */
     readonly tags?: CcOrganizationDiscoveryConfiguration.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration awscc_apiportal_organization_discovery_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration awscc_apiportal_organization_discovery_configuration}
 */
 export class CcOrganizationDiscoveryConfiguration extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcOrganizationDiscoveryConfiguration extends cdktn.TerraformResourc
     * Generates CDKTN code for importing a CcOrganizationDiscoveryConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcOrganizationDiscoveryConfiguration to import
-    * @param importFromId The id of the existing CcOrganizationDiscoveryConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcOrganizationDiscoveryConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcOrganizationDiscoveryConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcOrganizationDiscoveryConfiguration extends cdktn.TerraformResourc
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration awscc_apiportal_organization_discovery_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration awscc_apiportal_organization_discovery_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcOrganizationDiscoveryConfiguration extends cdktn.TerraformResourc
             terraformResourceType: 'awscc_apiportal_organization_discovery_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -400,19 +400,19 @@ export interface ExclusionFiltersProperty {
     /**
     * AWS account IDs to exclude from discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#account_ids CcOrganizationDiscoveryConfiguration#account_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#account_ids CcOrganizationDiscoveryConfiguration#account_ids}
     */
     readonly accountIds?: string[];
     /**
     * Organizational unit IDs to exclude from discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#organizational_unit_ids CcOrganizationDiscoveryConfiguration#organizational_unit_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#organizational_unit_ids CcOrganizationDiscoveryConfiguration#organizational_unit_ids}
     */
     readonly organizationalUnitIds?: string[];
     /**
     * Resource ARNs to exclude from discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#resource_arns CcOrganizationDiscoveryConfiguration#resource_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#resource_arns CcOrganizationDiscoveryConfiguration#resource_arns}
     */
     readonly resourceArns?: string[];
 }
@@ -522,13 +522,13 @@ export interface InclusionFiltersProperty {
     /**
     * AWS account IDs to include in discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#account_ids CcOrganizationDiscoveryConfiguration#account_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#account_ids CcOrganizationDiscoveryConfiguration#account_ids}
     */
     readonly accountIds?: string[];
     /**
     * Organizational unit IDs to include in discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#organizational_unit_ids CcOrganizationDiscoveryConfiguration#organizational_unit_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#organizational_unit_ids CcOrganizationDiscoveryConfiguration#organizational_unit_ids}
     */
     readonly organizationalUnitIds?: string[];
 }
@@ -616,13 +616,13 @@ export interface DiscoveryFiltersProperty {
     /**
     * Resources matching any of these filters are excluded from discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#exclusion_filters CcOrganizationDiscoveryConfiguration#exclusion_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#exclusion_filters CcOrganizationDiscoveryConfiguration#exclusion_filters}
     */
     readonly exclusionFilters?: ExclusionFiltersProperty;
     /**
     * Only resources matching any of these filters are included in discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#inclusion_filters CcOrganizationDiscoveryConfiguration#inclusion_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#inclusion_filters CcOrganizationDiscoveryConfiguration#inclusion_filters}
     */
     readonly inclusionFilters?: InclusionFiltersProperty;
 }
@@ -708,11 +708,11 @@ export class DiscoveryFiltersPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#key CcOrganizationDiscoveryConfiguration#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#key CcOrganizationDiscoveryConfiguration#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_organization_discovery_configuration#value CcOrganizationDiscoveryConfiguration#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_organization_discovery_configuration#value CcOrganizationDiscoveryConfiguration#value}
     */
     readonly value?: string;
 }

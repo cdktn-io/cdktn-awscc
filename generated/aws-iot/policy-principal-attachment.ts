@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcPolicyPrincipalAttachmentProps extends cdktn.TerraformMetaArg
     /**
     * The name of the AWS IoT policy
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment#policy_name CcPolicyPrincipalAttachment#policy_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment#policy_name CcPolicyPrincipalAttachment#policy_name}
     */
     readonly policyName: string;
     /**
     * The principal, which can be a certificate ARN (as returned from the CreateCertificate operation) or an Amazon Cognito ID
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment#principal CcPolicyPrincipalAttachment#principal}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment#principal CcPolicyPrincipalAttachment#principal}
     */
     readonly principal: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment awscc_iot_policy_principal_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment awscc_iot_policy_principal_attachment}
 */
 export class CcPolicyPrincipalAttachment extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcPolicyPrincipalAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPolicyPrincipalAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPolicyPrincipalAttachment to import
-    * @param importFromId The id of the existing CcPolicyPrincipalAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPolicyPrincipalAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPolicyPrincipalAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcPolicyPrincipalAttachment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/iot_policy_principal_attachment awscc_iot_policy_principal_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/iot_policy_principal_attachment awscc_iot_policy_principal_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcPolicyPrincipalAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_iot_policy_principal_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

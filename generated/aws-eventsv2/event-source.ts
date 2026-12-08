@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcEventSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The event source configuration. Specify exactly one of AwsServiceEventsConfiguration, PartnerEventsConfiguration or WebhookEventsConfiguration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#configuration CcEventSource#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#configuration CcEventSource#configuration}
     */
     readonly configuration: CcEventSource.EventSourceConfigurationProperty;
     /**
     * A description of the event source. Control characters and Unicode line separators are not allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#description CcEventSource#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#description CcEventSource#description}
     */
     readonly description?: string;
     /**
     * Values EventBridge generated for the event source, such as a webhook's URL and the ARN of its secret. Absent for event source types that have no generated values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#details CcEventSource#details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#details CcEventSource#details}
     */
     readonly details?: CcEventSource.DetailsProperty;
     /**
     * The ARN of the custom event bus the event source forwards onto.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#event_bus_arn CcEventSource#event_bus_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#event_bus_arn CcEventSource#event_bus_arn}
     */
     readonly eventBusArn: string;
     /**
     * The name of the event source. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. Names cannot begin with the reserved aws. prefix.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#name CcEventSource#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#name CcEventSource#name}
     */
     readonly name: string;
     /**
     * The tags assigned to the event source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#tags CcEventSource#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#tags CcEventSource#tags}
     */
     readonly tags?: CcEventSource.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source awscc_eventsv2_event_source}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source awscc_eventsv2_event_source}
 */
 export class CcEventSource extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcEventSource extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcEventSource resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcEventSource to import
-    * @param importFromId The id of the existing CcEventSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcEventSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcEventSource to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -86,7 +86,7 @@ export class CcEventSource extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source awscc_eventsv2_event_source} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source awscc_eventsv2_event_source} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -97,7 +97,7 @@ export class CcEventSource extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eventsv2_event_source',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -953,7 +953,7 @@ export interface OnFailureConfigurationProperty {
     /**
     * The ARN of the Amazon SQS standard queue that receives events that could not be forwarded. FIFO queues are not supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#arn CcEventSource#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#arn CcEventSource#arn}
     */
     readonly arn?: string;
 }
@@ -1019,19 +1019,19 @@ export interface AwsServiceEventsConfigurationProperty {
     /**
     * A single AWS service source identifier, for example aws.s3. Wildcards and lists are not allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#aws_service CcEventSource#aws_service}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#aws_service CcEventSource#aws_service}
     */
     readonly awsService?: string;
     /**
     * The destination for events that could not be forwarded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#on_failure_configuration CcEventSource#on_failure_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#on_failure_configuration CcEventSource#on_failure_configuration}
     */
     readonly onFailureConfiguration?: OnFailureConfigurationProperty;
     /**
     * A filter pattern, as a JSON string, that defines which events from the specified AWS service are forwarded to the event bus. Do not include source, account, or region as top-level fields. If you do not specify a pattern, all events from the service are forwarded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#pattern CcEventSource#pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#pattern CcEventSource#pattern}
     */
     readonly pattern?: string;
 }
@@ -1141,7 +1141,7 @@ export interface ConfigurationPartnerEventsConfigurationOnFailureConfigurationPr
     /**
     * The ARN of the Amazon SQS standard queue that receives events that could not be forwarded. FIFO queues are not supported.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#arn CcEventSource#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#arn CcEventSource#arn}
     */
     readonly arn?: string;
 }
@@ -1207,25 +1207,25 @@ export interface PartnerEventsConfigurationProperty {
     /**
     * The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#on_failure_configuration CcEventSource#on_failure_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#on_failure_configuration CcEventSource#on_failure_configuration}
     */
     readonly onFailureConfiguration?: ConfigurationPartnerEventsConfigurationOnFailureConfigurationProperty;
     /**
     * The identifier of the AWS KMS customer managed key for EventBridge to use, if you choose to use a customer managed key to encrypt events on the managed partner event bus. The identifier can be the key Amazon Resource Name (ARN), KeyId, key alias, or key alias ARN. If you do not specify a customer managed key identifier, EventBridge uses an AWS owned key to encrypt events on the event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#partner_bus_kms_key_identifier CcEventSource#partner_bus_kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#partner_bus_kms_key_identifier CcEventSource#partner_bus_kms_key_identifier}
     */
     readonly partnerBusKmsKeyIdentifier?: string;
     /**
     * The ARN of the partner event source to forward. The partner owns the event source, so the ARN's account segment is empty. Changing this property replaces the event source. Because Name and EventBusArn together identify an event source, and the replacement is created before the old resource is deleted, change Name in the same update.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#partner_event_source_arn CcEventSource#partner_event_source_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#partner_event_source_arn CcEventSource#partner_event_source_arn}
     */
     readonly partnerEventSourceArn?: string;
     /**
     * A filter pattern, as a JSON string, that defines which events from the specified partner event source are forwarded to the event bus. If you do not specify a pattern, all events from the partner event source are forwarded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#pattern CcEventSource#pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#pattern CcEventSource#pattern}
     */
     readonly pattern?: string;
 }
@@ -1357,13 +1357,13 @@ export interface BasicHttpAuthConfigurationProperty {
     /**
     * The password. Set on create only: changing this value in a template has no effect. To change the password, call RotateWebhookCredentials. The username and the webhook URL do not change.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#password CcEventSource#password}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#password CcEventSource#password}
     */
     readonly password?: string;
     /**
     * The username. Cannot contain a colon or whitespace. Changing the username requires replacing the event source, which also requires a new Name and gives the event source a new webhook URL. RotateWebhookCredentials cannot change the username.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#username CcEventSource#username}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#username CcEventSource#username}
     */
     readonly username?: string;
 }
@@ -1455,13 +1455,13 @@ export interface HmacAuthConfigurationProperty {
     * - SHA256 - SHA-256.
     * - SHA1 - SHA-1. Not recommended. Use SHA1 only for interoperability with a provider that cannot sign with SHA-256.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#algorithm CcEventSource#algorithm}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#algorithm CcEventSource#algorithm}
     */
     readonly algorithm?: string;
     /**
     * The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=<signature>, or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#delimiter CcEventSource#delimiter}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#delimiter CcEventSource#delimiter}
     */
     readonly delimiter?: string;
     /**
@@ -1471,37 +1471,37 @@ export interface HmacAuthConfigurationProperty {
     * - HEX - Hexadecimal.
     * - BASE64 - Base64.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#encoding CcEventSource#encoding}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#encoding CcEventSource#encoding}
     */
     readonly encoding?: string;
     /**
     * The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#message_id_http_header CcEventSource#message_id_http_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#message_id_http_header CcEventSource#message_id_http_header}
     */
     readonly messageIdHttpHeader?: string;
     /**
     * How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as required by providers that issue Base64-encoded signing keys, such as those following the Standard Webhooks specification. If you do not specify an encoding, EventBridge uses RAW. Changing the encoding replaces the event source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#secret_encoding CcEventSource#secret_encoding}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#secret_encoding CcEventSource#secret_encoding}
     */
     readonly secretEncoding?: string;
     /**
     * The signing key shared with the provider. If you do not specify a key, EventBridge generates one. EventBridge stores the key only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the key, call RotateWebhookCredentials. The webhook URL does not change.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#secret_value CcEventSource#secret_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#secret_value CcEventSource#secret_value}
     */
     readonly secretValue?: string;
     /**
     * The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header, Delimiter, SignaturePrefix and TimestampPrefix are all required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#signature_http_header CcEventSource#signature_http_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#signature_http_header CcEventSource#signature_http_header}
     */
     readonly signatureHttpHeader?: string;
     /**
     * The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#signature_prefix CcEventSource#signature_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#signature_prefix CcEventSource#signature_prefix}
     */
     readonly signaturePrefix?: string;
     /**
@@ -1512,25 +1512,25 @@ export interface HmacAuthConfigurationProperty {
     * - TIMESTAMP_DOT_BODY - <timestamp>.<body>. Requires TimestampHttpHeader.
     * - MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - <messageId>.<timestamp>.<body>, as in the Standard Webhooks specification. Requires TimestampHttpHeader and MessageIdHttpHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#signed_message_composition CcEventSource#signed_message_composition}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#signed_message_composition CcEventSource#signed_message_composition}
     */
     readonly signedMessageComposition?: string;
     /**
     * The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. When it names the same header as SignatureHttpHeader, Delimiter, SignaturePrefix and TimestampPrefix are all required.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#timestamp_http_header CcEventSource#timestamp_http_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#timestamp_http_header CcEventSource#timestamp_http_header}
     */
     readonly timestampHttpHeader?: string;
     /**
     * The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#timestamp_prefix CcEventSource#timestamp_prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#timestamp_prefix CcEventSource#timestamp_prefix}
     */
     readonly timestampPrefix?: string;
     /**
     * The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests outside this window are rejected. If you do not specify a tolerance, EventBridge uses 300 seconds. Requires TimestampHttpHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#timestamp_tolerance_in_seconds CcEventSource#timestamp_tolerance_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#timestamp_tolerance_in_seconds CcEventSource#timestamp_tolerance_in_seconds}
     */
     readonly timestampToleranceInSeconds?: number;
 }
@@ -1838,13 +1838,13 @@ export interface StaticTokenAuthConfigurationProperty {
     /**
     * The token the provider sends in the header. If you do not specify a token, Amazon EventBridge generates one. EventBridge stores the token only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the token, call RotateWebhookCredentials. The webhook URL does not change.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#secret_value CcEventSource#secret_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#secret_value CcEventSource#secret_value}
     */
     readonly secretValue?: string;
     /**
     * The name of the header that carries the secret, for example X-Webhook-Secret. Must be a valid header name as defined in RFC 7230.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#token_http_header CcEventSource#token_http_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#token_http_header CcEventSource#token_http_header}
     */
     readonly tokenHttpHeader?: string;
 }
@@ -1932,19 +1932,19 @@ export interface AuthConfigurationProperty {
     /**
     * The provider sends HTTP Basic authentication credentials.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#basic_http_auth_configuration CcEventSource#basic_http_auth_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#basic_http_auth_configuration CcEventSource#basic_http_auth_configuration}
     */
     readonly basicHttpAuthConfiguration?: BasicHttpAuthConfigurationProperty;
     /**
     * The provider signs each request with a hash-based message authentication code (HMAC) of the secret.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#hmac_auth_configuration CcEventSource#hmac_auth_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#hmac_auth_configuration CcEventSource#hmac_auth_configuration}
     */
     readonly hmacAuthConfiguration?: HmacAuthConfigurationProperty;
     /**
     * The provider sends the secret as the value of an HTTP header.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#static_token_auth_configuration CcEventSource#static_token_auth_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#static_token_auth_configuration CcEventSource#static_token_auth_configuration}
     */
     readonly staticTokenAuthConfiguration?: StaticTokenAuthConfigurationProperty;
 }
@@ -2057,7 +2057,7 @@ export interface DeduplicationConfigurationProperty {
     * Valid values:
     * - CONTENT_BASED - Detects duplicates by a hash of the event content.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#deduplication_type CcEventSource#deduplication_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#deduplication_type CcEventSource#deduplication_type}
     */
     readonly deduplicationType?: string;
 }
@@ -2123,13 +2123,13 @@ export interface LogConfigurationProperty {
     /**
     * Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#include_payload CcEventSource#include_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#include_payload CcEventSource#include_payload}
     */
     readonly includePayload?: string;
     /**
     * The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#level CcEventSource#level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#level CcEventSource#level}
     */
     readonly level?: string;
 }
@@ -2217,37 +2217,37 @@ export interface WebhookEventsConfigurationProperty {
     /**
     * How the provider authenticates its requests. Set exactly one authentication type. You can't change the type after you create the event source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#auth_configuration CcEventSource#auth_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#auth_configuration CcEventSource#auth_configuration}
     */
     readonly authConfiguration?: AuthConfigurationProperty;
     /**
     * Deduplicates the event source's events on the event bus. If you do not specify a configuration, EventBridge does not deduplicate events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#deduplication_configuration CcEventSource#deduplication_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#deduplication_configuration CcEventSource#deduplication_configuration}
     */
     readonly deduplicationConfiguration?: DeduplicationConfigurationProperty;
     /**
     * The AWS KMS key that encrypts the event source's secret in AWS Secrets Manager. If you do not specify a key, the secret is encrypted with the AWS managed key aws/secretsmanager. A key you specify must be an enabled customer managed key in your account and Region. Changing the key re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#kms_key_identifier CcEventSource#kms_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#kms_key_identifier CcEventSource#kms_key_identifier}
     */
     readonly kmsKeyIdentifier?: string;
     /**
     * The log records Amazon EventBridge delivers for the webhook requests this event source receives. If you do not specify a configuration, EventBridge delivers no logs. Logs are delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#log_configuration CcEventSource#log_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#log_configuration CcEventSource#log_configuration}
     */
     readonly logConfiguration?: LogConfigurationProperty;
     /**
     * The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and cannot repeat. Amazon EventBridge adds each header under its lowercase name. If you do not specify headers, EventBridge adds none. You cannot list headers that carry credentials or describe the network path, or the header that carries the static token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#metadata_http_headers CcEventSource#metadata_http_headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#metadata_http_headers CcEventSource#metadata_http_headers}
     */
     readonly metadataHttpHeaders?: string[];
     /**
     * The ARN of the IAM role that Amazon EventBridge assumes to put the webhook's events on the event bus. The role must belong to the calling account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#role_arn CcEventSource#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#role_arn CcEventSource#role_arn}
     */
     readonly roleArn?: string;
 }
@@ -2423,19 +2423,19 @@ export interface EventSourceConfigurationProperty {
     /**
     * Configuration for forwarding a single AWS service's events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#aws_service_events_configuration CcEventSource#aws_service_events_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#aws_service_events_configuration CcEventSource#aws_service_events_configuration}
     */
     readonly awsServiceEventsConfiguration?: AwsServiceEventsConfigurationProperty;
     /**
     * Configuration for forwarding a partner event source's events.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#partner_events_configuration CcEventSource#partner_events_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#partner_events_configuration CcEventSource#partner_events_configuration}
     */
     readonly partnerEventsConfiguration?: PartnerEventsConfigurationProperty;
     /**
     * Configuration for receiving events that an external provider sends to a webhook URL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#webhook_events_configuration CcEventSource#webhook_events_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#webhook_events_configuration CcEventSource#webhook_events_configuration}
     */
     readonly webhookEventsConfiguration?: WebhookEventsConfigurationProperty;
 }
@@ -2593,7 +2593,7 @@ export interface DetailsProperty {
     /**
     * Values generated for a webhook event source.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#webhook_details CcEventSource#webhook_details}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#webhook_details CcEventSource#webhook_details}
     */
     readonly webhookDetails?: WebhookDetailsProperty;
 }
@@ -2659,13 +2659,13 @@ export interface TagProperty {
     /**
     * The tag key. Unique per resource; keys are case sensitive. No leading or trailing whitespace (interior whitespace is allowed).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#key CcEventSource#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#key CcEventSource#key}
     */
     readonly key?: string;
     /**
     * The tag value. May be empty. No leading or trailing whitespace (interior whitespace is allowed).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_event_source#value CcEventSource#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_event_source#value CcEventSource#value}
     */
     readonly value?: string;
 }

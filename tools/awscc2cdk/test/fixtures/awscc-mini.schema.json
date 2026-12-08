@@ -11842,6 +11842,12 @@
                 },
                 "optional": true
               },
+              "default_storage_class": {
+                "computed": true,
+                "description_kind": "plain",
+                "optional": true,
+                "type": "string"
+              },
               "domain_name": {
                 "computed": true,
                 "description_kind": "plain",
@@ -13667,6 +13673,6 @@
     }
   },
   "provider_versions": {
-    "registry.terraform.io/cdktn-io/awscc": "1.111.0"
+    "registry.terraform.io/cdktn-io/awscc": "1.112.0"
   }
 }

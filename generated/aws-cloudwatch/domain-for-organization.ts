@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcDomainForOrganizationProps extends cdktn.TerraformMetaArgumen
     /**
     * The ARN of the customer-provided IAM role in the management account used for domain access.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#domain_access_role_arn CcDomainForOrganization#domain_access_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#domain_access_role_arn CcDomainForOrganization#domain_access_role_arn}
     */
     readonly domainAccessRoleArn: string;
     /**
     * Identity provider configuration for the organization domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#identity_provider_configuration CcDomainForOrganization#identity_provider_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#identity_provider_configuration CcDomainForOrganization#identity_provider_configuration}
     */
     readonly identityProviderConfiguration?: CcDomainForOrganization.IdentityProviderConfigurationProperty;
     /**
     * The identity providers configured for the organization domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#identity_providers CcDomainForOrganization#identity_providers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#identity_providers CcDomainForOrganization#identity_providers}
     */
     readonly identityProviders: string[];
     /**
     * A name that identifies the organization domain.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#name CcDomainForOrganization#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#name CcDomainForOrganization#name}
     */
     readonly name: string;
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#tags CcDomainForOrganization#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#tags CcDomainForOrganization#tags}
     */
     readonly tags?: CcDomainForOrganization.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization awscc_cloudwatch_domain_for_organization}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization awscc_cloudwatch_domain_for_organization}
 */
 export class CcDomainForOrganization extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcDomainForOrganization extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcDomainForOrganization resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcDomainForOrganization to import
-    * @param importFromId The id of the existing CcDomainForOrganization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcDomainForOrganization that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcDomainForOrganization to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcDomainForOrganization extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization awscc_cloudwatch_domain_for_organization} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization awscc_cloudwatch_domain_for_organization} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcDomainForOrganization extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_domain_for_organization',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -401,7 +401,7 @@ export interface IdentityCenterConfigurationProperty {
     /**
     * Identity Center instance ARN
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#identity_center_instance_arn CcDomainForOrganization#identity_center_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#identity_center_instance_arn CcDomainForOrganization#identity_center_instance_arn}
     */
     readonly identityCenterInstanceArn?: string;
 }
@@ -467,7 +467,7 @@ export interface IdentityProviderConfigurationProperty {
     /**
     * Identity Center configuration. Required when identityProviders includes IDC.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#identity_center_configuration CcDomainForOrganization#identity_center_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#identity_center_configuration CcDomainForOrganization#identity_center_configuration}
     */
     readonly identityCenterConfiguration?: IdentityCenterConfigurationProperty;
 }
@@ -533,13 +533,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#key CcDomainForOrganization#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#key CcDomainForOrganization#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_domain_for_organization#value CcDomainForOrganization#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_domain_for_organization#value CcDomainForOrganization#value}
     */
     readonly value?: string;
 }

@@ -15,3 +15,4 @@ export * from './resource-policy';
 export * from './scheduled-query';
 export * from './storage-tier-policy';
 export * from './subscription-filter';
+export * from './transformer';

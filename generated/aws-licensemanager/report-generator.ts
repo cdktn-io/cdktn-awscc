@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcReportGeneratorProps extends cdktn.TerraformMetaArguments {
     /**
     * Description of the report generator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#description CcReportGenerator#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#description CcReportGenerator#description}
     */
     readonly description?: string;
     /**
     * Details of the license configurations and asset groups that this generator reports on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_context CcReportGenerator#report_context}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_context CcReportGenerator#report_context}
     */
     readonly reportContext: CcReportGenerator.ReportContextProperty;
     /**
     * Details about how frequently reports are generated.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_frequency CcReportGenerator#report_frequency}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_frequency CcReportGenerator#report_frequency}
     */
     readonly reportFrequency: CcReportGenerator.ReportFrequencyProperty;
     /**
     * Name of the report generator.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_generator_name CcReportGenerator#report_generator_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_generator_name CcReportGenerator#report_generator_name}
     */
     readonly reportGeneratorName: string;
     /**
     * Type of reports to generate. The report type determines the data reported on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_type CcReportGenerator#report_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_type CcReportGenerator#report_type}
     */
     readonly reportType: string[];
     /**
     * An array of key-value pairs to apply to this resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#tags CcReportGenerator#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#tags CcReportGenerator#tags}
     */
     readonly tags?: CcReportGenerator.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator awscc_licensemanager_report_generator}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator awscc_licensemanager_report_generator}
 */
 export class CcReportGenerator extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcReportGenerator extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcReportGenerator resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcReportGenerator to import
-    * @param importFromId The id of the existing CcReportGenerator that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcReportGenerator that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcReportGenerator to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -84,7 +84,7 @@ export class CcReportGenerator extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator awscc_licensemanager_report_generator} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator awscc_licensemanager_report_generator} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -95,7 +95,7 @@ export class CcReportGenerator extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_licensemanager_report_generator',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -446,25 +446,25 @@ export interface ReportContextProperty {
     /**
     * Amazon Resource Names (ARNs) of the license asset groups to include in the report.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#license_asset_group_arns CcReportGenerator#license_asset_group_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#license_asset_group_arns CcReportGenerator#license_asset_group_arns}
     */
     readonly licenseAssetGroupArns?: string[];
     /**
     * Amazon Resource Names (ARNs) of the license configurations that this generator reports on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#license_configuration_arns CcReportGenerator#license_configuration_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#license_configuration_arns CcReportGenerator#license_configuration_arns}
     */
     readonly licenseConfigurationArns?: string[];
     /**
     * End date for the report data collection period.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_end_date CcReportGenerator#report_end_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_end_date CcReportGenerator#report_end_date}
     */
     readonly reportEndDate?: string;
     /**
     * Start date for the report data collection period.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#report_start_date CcReportGenerator#report_start_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#report_start_date CcReportGenerator#report_start_date}
     */
     readonly reportStartDate?: string;
 }
@@ -596,13 +596,13 @@ export interface ReportFrequencyProperty {
     /**
     * Time period between each report. The period can be daily, weekly, or monthly.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#period CcReportGenerator#period}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#period CcReportGenerator#period}
     */
     readonly period?: string;
     /**
     * Number of times within the frequency period that a report is generated. The only supported value is 1.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#value CcReportGenerator#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#value CcReportGenerator#value}
     */
     readonly value?: number;
 }
@@ -728,13 +728,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#key CcReportGenerator#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#key CcReportGenerator#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_report_generator#value CcReportGenerator#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_report_generator#value CcReportGenerator#value}
     */
     readonly value?: string;
 }

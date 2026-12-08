@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,61 +10,61 @@ export interface CcConnectAttachmentProps extends cdktn.TerraformMetaArguments {
     /**
     * ID of the CoreNetwork that the attachment will be attached to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#core_network_id CcConnectAttachment#core_network_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#core_network_id CcConnectAttachment#core_network_id}
     */
     readonly coreNetworkId: string;
     /**
     * Edge location of the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#edge_location CcConnectAttachment#edge_location}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#edge_location CcConnectAttachment#edge_location}
     */
     readonly edgeLocation: string;
     /**
     * The complete set of NAT gateway rules on the attachment. Updating this property replaces the entire rule set, and rules left out of the new value are removed. To remove all rules, specify an empty list or remove this property. NAT gateway support can't be enabled without rules, so it is then disabled unless NatGatewaySupport is specified. Only the core network owner can configure NAT gateway rules. The rules aren't returned when the attachment is read, so drift detection doesn't check them. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#nat_gateway_rules CcConnectAttachment#nat_gateway_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#nat_gateway_rules CcConnectAttachment#nat_gateway_rules}
     */
     readonly natGatewayRules?: CcConnectAttachment.NatGatewayRulesProperty[] | cdktn.IResolvable;
     /**
     * Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#nat_gateway_support CcConnectAttachment#nat_gateway_support}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#nat_gateway_support CcConnectAttachment#nat_gateway_support}
     */
     readonly natGatewaySupport?: string;
     /**
     * The name of the network function group attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#network_function_group_name CcConnectAttachment#network_function_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#network_function_group_name CcConnectAttachment#network_function_group_name}
     */
     readonly networkFunctionGroupName?: string;
     /**
     * Protocol options for connect attachment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#options CcConnectAttachment#options}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#options CcConnectAttachment#options}
     */
     readonly options: CcConnectAttachment.ConnectAttachmentOptionsProperty;
     /**
     * Routing policy label
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#routing_policy_label CcConnectAttachment#routing_policy_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#routing_policy_label CcConnectAttachment#routing_policy_label}
     */
     readonly routingPolicyLabel?: string;
     /**
     * Tags for the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#tags CcConnectAttachment#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#tags CcConnectAttachment#tags}
     */
     readonly tags?: CcConnectAttachment.TagsProperty[] | cdktn.IResolvable;
     /**
     * Id of transport attachment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#transport_attachment_id CcConnectAttachment#transport_attachment_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#transport_attachment_id CcConnectAttachment#transport_attachment_id}
     */
     readonly transportAttachmentId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment awscc_networkmanager_connect_attachment}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment awscc_networkmanager_connect_attachment}
 */
 export class CcConnectAttachment extends cdktn.TerraformResource {
 
@@ -80,7 +80,7 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnectAttachment resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnectAttachment to import
-    * @param importFromId The id of the existing CcConnectAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnectAttachment that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnectAttachment to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -101,7 +101,7 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment awscc_networkmanager_connect_attachment} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment awscc_networkmanager_connect_attachment} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -112,7 +112,7 @@ export class CcConnectAttachment extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_networkmanager_connect_attachment',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -635,19 +635,19 @@ export interface NatGatewayRulesProperty {
     /**
     * The IPv4 CIDR that source traffic is matched against for translation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#match_source_cidr CcConnectAttachment#match_source_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#match_source_cidr CcConnectAttachment#match_source_cidr}
     */
     readonly matchSourceCidr?: string;
     /**
     * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#nat_cidr CcConnectAttachment#nat_cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#nat_cidr CcConnectAttachment#nat_cidr}
     */
     readonly natCidr?: string;
     /**
     * The rule number that uniquely identifies the NAT rule on the attachment.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#rule_number CcConnectAttachment#rule_number}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#rule_number CcConnectAttachment#rule_number}
     */
     readonly ruleNumber?: number;
 }
@@ -779,7 +779,7 @@ export interface ConnectAttachmentOptionsProperty {
     /**
     * Tunnel protocol for connect attachment
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#protocol CcConnectAttachment#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#protocol CcConnectAttachment#protocol}
     */
     readonly protocol?: string;
 }
@@ -1051,13 +1051,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#key CcConnectAttachment#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#key CcConnectAttachment#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/networkmanager_connect_attachment#value CcConnectAttachment#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/networkmanager_connect_attachment#value CcConnectAttachment#value}
     */
     readonly value?: string;
 }

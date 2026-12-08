@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcScalingPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * A CloudFormation stack or a set of tags. You can create one scaling plan per application source. The ApplicationSource property must be present to ensure interoperability with the AWS Auto Scaling console.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#application_source CcScalingPlan#application_source}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#application_source CcScalingPlan#application_source}
     */
     readonly applicationSource: CcScalingPlan.ApplicationSourceProperty;
     /**
     * The scaling instructions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scaling_instructions CcScalingPlan#scaling_instructions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scaling_instructions CcScalingPlan#scaling_instructions}
     */
     readonly scalingInstructions: CcScalingPlan.ScalingInstructionProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan awscc_autoscalingplans_scaling_plan}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan awscc_autoscalingplans_scaling_plan}
 */
 export class CcScalingPlan extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcScalingPlan extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcScalingPlan resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcScalingPlan to import
-    * @param importFromId The id of the existing CcScalingPlan that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcScalingPlan that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcScalingPlan to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -65,7 +65,7 @@ export class CcScalingPlan extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan awscc_autoscalingplans_scaling_plan} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan awscc_autoscalingplans_scaling_plan} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -76,7 +76,7 @@ export class CcScalingPlan extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_autoscalingplans_scaling_plan',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -716,13 +716,13 @@ export interface TagFilterProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#key CcScalingPlan#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#key CcScalingPlan#key}
     */
     readonly key?: string;
     /**
     * The tag values (0 to 20).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#values CcScalingPlan#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#values CcScalingPlan#values}
     */
     readonly values?: string[];
 }
@@ -832,13 +832,13 @@ export interface ApplicationSourceProperty {
     /**
     * The Amazon Resource Name (ARN) of a CloudFormation stack. The stack must contain at least one scalable resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#cloudformation_stack_arn CcScalingPlan#cloudformation_stack_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#cloudformation_stack_arn CcScalingPlan#cloudformation_stack_arn}
     */
     readonly cloudformationStackArn?: string;
     /**
     * A set of tag filters (keys and values). Each tag filter specified must contain a key with values as optional. Each scaling plan can include up to 50 keys, and each key can include up to 20 values.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#tag_filters CcScalingPlan#tag_filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#tag_filters CcScalingPlan#tag_filters}
     */
     readonly tagFilters?: TagFilterProperty[] | cdktn.IResolvable;
 }
@@ -926,13 +926,13 @@ export interface MetricDimensionProperty {
     /**
     * The name of the dimension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#name CcScalingPlan#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#name CcScalingPlan#name}
     */
     readonly name?: string;
     /**
     * The value of the dimension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#value CcScalingPlan#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#value CcScalingPlan#value}
     */
     readonly value?: string;
 }
@@ -1042,31 +1042,31 @@ export interface CustomizedLoadMetricSpecificationProperty {
     /**
     * The dimensions of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#dimensions CcScalingPlan#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#dimensions CcScalingPlan#dimensions}
     */
     readonly dimensions?: MetricDimensionProperty[] | cdktn.IResolvable;
     /**
     * The name of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#metric_name CcScalingPlan#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#metric_name CcScalingPlan#metric_name}
     */
     readonly metricName?: string;
     /**
     * The namespace of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#namespace CcScalingPlan#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#namespace CcScalingPlan#namespace}
     */
     readonly namespace?: string;
     /**
     * The statistic of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#statistic CcScalingPlan#statistic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#statistic CcScalingPlan#statistic}
     */
     readonly statistic?: string;
     /**
     * The unit of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#unit CcScalingPlan#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#unit CcScalingPlan#unit}
     */
     readonly unit?: string;
 }
@@ -1220,13 +1220,13 @@ export interface PredefinedLoadMetricSpecificationProperty {
     /**
     * The metric type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predefined_load_metric_type CcScalingPlan#predefined_load_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predefined_load_metric_type CcScalingPlan#predefined_load_metric_type}
     */
     readonly predefinedLoadMetricType?: string;
     /**
     * Identifies the resource associated with the metric type. You can't specify a resource label unless the metric type is ALBTargetGroupRequestCount and there is a target group for an Application Load Balancer attached to the Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#resource_label CcScalingPlan#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#resource_label CcScalingPlan#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -1314,13 +1314,13 @@ export interface DimensionsProperty {
     /**
     * The name of the dimension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#name CcScalingPlan#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#name CcScalingPlan#name}
     */
     readonly name?: string;
     /**
     * The value of the dimension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#value CcScalingPlan#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#value CcScalingPlan#value}
     */
     readonly value?: string;
 }
@@ -1430,31 +1430,31 @@ export interface CustomizedScalingMetricSpecificationProperty {
     /**
     * The dimensions of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#dimensions CcScalingPlan#dimensions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#dimensions CcScalingPlan#dimensions}
     */
     readonly dimensions?: DimensionsProperty[] | cdktn.IResolvable;
     /**
     * The name of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#metric_name CcScalingPlan#metric_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#metric_name CcScalingPlan#metric_name}
     */
     readonly metricName?: string;
     /**
     * The namespace of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#namespace CcScalingPlan#namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#namespace CcScalingPlan#namespace}
     */
     readonly namespace?: string;
     /**
     * The statistic of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#statistic CcScalingPlan#statistic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#statistic CcScalingPlan#statistic}
     */
     readonly statistic?: string;
     /**
     * The unit of the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#unit CcScalingPlan#unit}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#unit CcScalingPlan#unit}
     */
     readonly unit?: string;
 }
@@ -1608,13 +1608,13 @@ export interface PredefinedScalingMetricSpecificationProperty {
     /**
     * The metric type. The ALBRequestCountPerTarget metric type applies only to Auto Scaling groups, Spot Fleet requests, and ECS services.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predefined_scaling_metric_type CcScalingPlan#predefined_scaling_metric_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predefined_scaling_metric_type CcScalingPlan#predefined_scaling_metric_type}
     */
     readonly predefinedScalingMetricType?: string;
     /**
     * Identifies the resource associated with the metric type. You can't specify a resource label unless the metric type is ALBRequestCountPerTarget and there is a target group for an Application Load Balancer attached to the Auto Scaling group, Spot Fleet request, or ECS service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#resource_label CcScalingPlan#resource_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#resource_label CcScalingPlan#resource_label}
     */
     readonly resourceLabel?: string;
 }
@@ -1702,43 +1702,43 @@ export interface TargetTrackingConfigurationProperty {
     /**
     * A customized metric. You can specify either a predefined metric or a customized metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#customized_scaling_metric_specification CcScalingPlan#customized_scaling_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#customized_scaling_metric_specification CcScalingPlan#customized_scaling_metric_specification}
     */
     readonly customizedScalingMetricSpecification?: CustomizedScalingMetricSpecificationProperty;
     /**
     * Indicates whether scale in by the target tracking scaling policy is disabled. If the value is true, scale in is disabled and the target tracking scaling policy doesn't remove capacity from the scalable resource. Otherwise, scale in is enabled and the target tracking scaling policy can remove capacity from the scalable resource. The default value is false.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#disable_scale_in CcScalingPlan#disable_scale_in}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#disable_scale_in CcScalingPlan#disable_scale_in}
     */
     readonly disableScaleIn?: boolean | cdktn.IResolvable;
     /**
     * The estimated time, in seconds, until a newly launched instance can contribute to the CloudWatch metrics. This value is used only if the resource is an Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#estimated_instance_warmup CcScalingPlan#estimated_instance_warmup}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#estimated_instance_warmup CcScalingPlan#estimated_instance_warmup}
     */
     readonly estimatedInstanceWarmup?: number;
     /**
     * A predefined metric. You can specify either a predefined metric or a customized metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predefined_scaling_metric_specification CcScalingPlan#predefined_scaling_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predefined_scaling_metric_specification CcScalingPlan#predefined_scaling_metric_specification}
     */
     readonly predefinedScalingMetricSpecification?: PredefinedScalingMetricSpecificationProperty;
     /**
     * The amount of time, in seconds, after a scale-in activity completes before another scale in activity can start. This value is not used if the scalable resource is an Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scale_in_cooldown CcScalingPlan#scale_in_cooldown}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scale_in_cooldown CcScalingPlan#scale_in_cooldown}
     */
     readonly scaleInCooldown?: number;
     /**
     * The amount of time, in seconds, after a scale-out activity completes before another scale-out activity can start. This value is not used if the scalable resource is an Auto Scaling group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scale_out_cooldown CcScalingPlan#scale_out_cooldown}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scale_out_cooldown CcScalingPlan#scale_out_cooldown}
     */
     readonly scaleOutCooldown?: number;
     /**
     * The target value for the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#target_value CcScalingPlan#target_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#target_value CcScalingPlan#target_value}
     */
     readonly targetValue: number;
 }
@@ -1955,85 +1955,85 @@ export interface ScalingInstructionProperty {
     /**
     * The customized load metric to use for predictive scaling. This property or a PredefinedLoadMetricSpecification is required when configuring predictive scaling, and cannot be used otherwise.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#customized_load_metric_specification CcScalingPlan#customized_load_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#customized_load_metric_specification CcScalingPlan#customized_load_metric_specification}
     */
     readonly customizedLoadMetricSpecification?: CustomizedLoadMetricSpecificationProperty;
     /**
     * Controls whether dynamic scaling is disabled. When dynamic scaling is enabled, AWS Auto Scaling creates target tracking scaling policies based on the specified target tracking configurations. The default is enabled (false).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#disable_dynamic_scaling CcScalingPlan#disable_dynamic_scaling}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#disable_dynamic_scaling CcScalingPlan#disable_dynamic_scaling}
     */
     readonly disableDynamicScaling?: boolean | cdktn.IResolvable;
     /**
     * The maximum capacity of the resource. The exception to this upper limit is if you specify a non-default setting for PredictiveScalingMaxCapacityBehavior.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#max_capacity CcScalingPlan#max_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#max_capacity CcScalingPlan#max_capacity}
     */
     readonly maxCapacity: number;
     /**
     * The minimum capacity of the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#min_capacity CcScalingPlan#min_capacity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#min_capacity CcScalingPlan#min_capacity}
     */
     readonly minCapacity: number;
     /**
     * The predefined load metric to use for predictive scaling. This property or a CustomizedLoadMetricSpecification is required when configuring predictive scaling, and cannot be used otherwise.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predefined_load_metric_specification CcScalingPlan#predefined_load_metric_specification}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predefined_load_metric_specification CcScalingPlan#predefined_load_metric_specification}
     */
     readonly predefinedLoadMetricSpecification?: PredefinedLoadMetricSpecificationProperty;
     /**
     * Defines the behavior that should be applied if the forecast capacity approaches or exceeds the maximum capacity specified for the resource. The default value is SetForecastCapacityToMaxCapacity.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_max_capacity_behavior CcScalingPlan#predictive_scaling_max_capacity_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_max_capacity_behavior CcScalingPlan#predictive_scaling_max_capacity_behavior}
     */
     readonly predictiveScalingMaxCapacityBehavior?: string;
     /**
     * The size of the capacity buffer to use when the forecast capacity is close to or exceeds the maximum capacity. The value is specified as a percentage relative to the forecast capacity. For example, if the buffer is 10, this means a 10 percent buffer. The range is 1-100. Required if PredictiveScalingMaxCapacityBehavior is set to SetMaxCapacityAboveForecastCapacity, and cannot be used otherwise.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_max_capacity_buffer CcScalingPlan#predictive_scaling_max_capacity_buffer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_max_capacity_buffer CcScalingPlan#predictive_scaling_max_capacity_buffer}
     */
     readonly predictiveScalingMaxCapacityBuffer?: number;
     /**
     * The predictive scaling mode. The default value is ForecastAndScale. Otherwise, AWS Auto Scaling forecasts capacity but does not apply any scheduled scaling actions based on the capacity forecast.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_mode CcScalingPlan#predictive_scaling_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#predictive_scaling_mode CcScalingPlan#predictive_scaling_mode}
     */
     readonly predictiveScalingMode?: string;
     /**
     * The ID of the resource. This string consists of the resource type and unique identifier.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#resource_id CcScalingPlan#resource_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#resource_id CcScalingPlan#resource_id}
     */
     readonly resourceId: string;
     /**
     * The scalable dimension associated with the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scalable_dimension CcScalingPlan#scalable_dimension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scalable_dimension CcScalingPlan#scalable_dimension}
     */
     readonly scalableDimension: string;
     /**
     * Controls whether a resource's externally created scaling policies are deleted and new target tracking scaling policies created. The default value is KeepExternalPolicies. Valid only when configuring dynamic scaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scaling_policy_update_behavior CcScalingPlan#scaling_policy_update_behavior}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scaling_policy_update_behavior CcScalingPlan#scaling_policy_update_behavior}
     */
     readonly scalingPolicyUpdateBehavior?: string;
     /**
     * The amount of time, in seconds, to buffer the run time of scheduled scaling actions when scaling out. The value must be less than the forecast interval duration of 3600 seconds (60 minutes). The default is 300 seconds. Valid only when configuring predictive scaling.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#scheduled_action_buffer_time CcScalingPlan#scheduled_action_buffer_time}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#scheduled_action_buffer_time CcScalingPlan#scheduled_action_buffer_time}
     */
     readonly scheduledActionBufferTime?: number;
     /**
     * The namespace of the AWS service.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#service_namespace CcScalingPlan#service_namespace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#service_namespace CcScalingPlan#service_namespace}
     */
     readonly serviceNamespace: string;
     /**
     * The target tracking configurations (up to 10). Each of these structures must specify a unique scaling metric and a target value for the metric.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/autoscalingplans_scaling_plan#target_tracking_configurations CcScalingPlan#target_tracking_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/autoscalingplans_scaling_plan#target_tracking_configurations CcScalingPlan#target_tracking_configurations}
     */
     readonly targetTrackingConfigurations: TargetTrackingConfigurationProperty[] | cdktn.IResolvable;
 }

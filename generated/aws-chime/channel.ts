@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,79 +10,79 @@ export interface CcChannelProps extends cdktn.TerraformMetaArguments {
     /**
     * The ARN of the AppInstance that contains the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#app_instance_arn CcChannel#app_instance_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#app_instance_arn CcChannel#app_instance_arn}
     */
     readonly appInstanceArn: string;
     /**
     * The ID of the channel. When omitted, the service generates a UUID.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#channel_id CcChannel#channel_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#channel_id CcChannel#channel_id}
     */
     readonly channelId?: string;
     /**
     * The ARN of the AppInstanceUser or AppInstanceBot that performs every operation on this channel. Whichever of the two creates a channel automatically becomes one of its moderators, so the same ARN can subsequently read, update and delete the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#chime_bearer CcChannel#chime_bearer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#chime_bearer CcChannel#chime_bearer}
     */
     readonly chimeBearer: string;
     /**
     * The attributes required to configure and create an elastic channel. An elastic channel must use RESTRICTED mode, cannot be created with MemberArns, and is available only in some regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#elastic_channel_configuration CcChannel#elastic_channel_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#elastic_channel_configuration CcChannel#elastic_channel_configuration}
     */
     readonly elasticChannelConfiguration?: CcChannel.ElasticChannelConfigurationProperty;
     /**
     * Settings that control the interval after which the channel is automatically deleted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#expiration_settings CcChannel#expiration_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#expiration_settings CcChannel#expiration_settings}
     */
     readonly expirationSettings?: CcChannel.ExpirationSettingsProperty;
     /**
     * The ARNs of the AppInstanceUsers to add to the channel as members when it is created. Cannot be combined with ElasticChannelConfiguration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#member_arns CcChannel#member_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#member_arns CcChannel#member_arns}
     */
     readonly memberArns?: string[];
     /**
     * The metadata of the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#metadata CcChannel#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#metadata CcChannel#metadata}
     */
     readonly metadata?: string;
     /**
     * The channel mode. In an UNRESTRICTED channel, members can add themselves and other members; in a RESTRICTED channel, only administrators and moderators can add members. An elastic channel must be RESTRICTED.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#mode CcChannel#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#mode CcChannel#mode}
     */
     readonly mode?: string;
     /**
     * The ARNs of the AppInstanceUsers to add to the channel as moderators when it is created.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#moderator_arns CcChannel#moderator_arns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#moderator_arns CcChannel#moderator_arns}
     */
     readonly moderatorArns?: string[];
     /**
     * The name of the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#name CcChannel#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#name CcChannel#name}
     */
     readonly name: string;
     /**
     * The channel's privacy level. A PUBLIC channel is discoverable by anyone in the AppInstance; a PRIVATE channel is not. Privacy cannot be changed after creation.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#privacy CcChannel#privacy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#privacy CcChannel#privacy}
     */
     readonly privacy?: string;
     /**
     * The tags for the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#tags CcChannel#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#tags CcChannel#tags}
     */
     readonly tags?: CcChannel.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel awscc_chime_channel}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel awscc_chime_channel}
 */
 export class CcChannel extends cdktn.TerraformResource {
 
@@ -98,7 +98,7 @@ export class CcChannel extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcChannel resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcChannel to import
-    * @param importFromId The id of the existing CcChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcChannel that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcChannel to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -120,7 +120,7 @@ export class CcChannel extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel awscc_chime_channel} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel awscc_chime_channel} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -131,7 +131,7 @@ export class CcChannel extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_chime_channel',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -670,19 +670,19 @@ export interface ElasticChannelConfigurationProperty {
     /**
     * The maximum number of SubChannels allowed in the elastic channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#maximum_sub_channels CcChannel#maximum_sub_channels}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#maximum_sub_channels CcChannel#maximum_sub_channels}
     */
     readonly maximumSubChannels?: number;
     /**
     * The minimum allowed percentage of TargetMembershipsPerSubChannel users, used to balance members across SubChannels.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#minimum_membership_percentage CcChannel#minimum_membership_percentage}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#minimum_membership_percentage CcChannel#minimum_membership_percentage}
     */
     readonly minimumMembershipPercentage?: number;
     /**
     * The maximum number of members allowed in a SubChannel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#target_memberships_per_sub_channel CcChannel#target_memberships_per_sub_channel}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#target_memberships_per_sub_channel CcChannel#target_memberships_per_sub_channel}
     */
     readonly targetMembershipsPerSubChannel?: number;
 }
@@ -792,13 +792,13 @@ export interface ExpirationSettingsProperty {
     /**
     * The condition the expiration period is measured from.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#expiration_criterion CcChannel#expiration_criterion}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#expiration_criterion CcChannel#expiration_criterion}
     */
     readonly expirationCriterion?: string;
     /**
     * The period in days after which the system automatically deletes the channel.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#expiration_days CcChannel#expiration_days}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#expiration_days CcChannel#expiration_days}
     */
     readonly expirationDays?: number;
 }
@@ -886,13 +886,13 @@ export interface TagProperty {
     /**
     * The key in a tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#key CcChannel#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#key CcChannel#key}
     */
     readonly key?: string;
     /**
     * The value in a tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/chime_channel#value CcChannel#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/chime_channel#value CcChannel#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcResourceMetricsConfigurationProps extends cdktn.TerraformMeta
     /**
     * The metric selections that define which metrics are enabled for detailed monitoring on the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration#metric_selections CcResourceMetricsConfiguration#metric_selections}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration#metric_selections CcResourceMetricsConfiguration#metric_selections}
     */
     readonly metricSelections?: CcResourceMetricsConfiguration.ResourceMetricSelectionProperty[] | cdktn.IResolvable;
     /**
     * The Amazon Resource Name (ARN) of the resource for which the detailed monitoring metrics configuration is managed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration#resource_arn CcResourceMetricsConfiguration#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration#resource_arn CcResourceMetricsConfiguration#resource_arn}
     */
     readonly resourceArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration awscc_cloudwatch_resource_metrics_configuration}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration awscc_cloudwatch_resource_metrics_configuration}
 */
 export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcResourceMetricsConfiguration resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcResourceMetricsConfiguration to import
-    * @param importFromId The id of the existing CcResourceMetricsConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcResourceMetricsConfiguration that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcResourceMetricsConfiguration to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration awscc_cloudwatch_resource_metrics_configuration} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration awscc_cloudwatch_resource_metrics_configuration} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcResourceMetricsConfiguration extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_cloudwatch_resource_metrics_configuration',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -206,7 +206,7 @@ export interface ResourceMetricSelectionProperty {
     /**
     * The list of metric names to include in detailed monitoring for the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/cloudwatch_resource_metrics_configuration#include_metrics CcResourceMetricsConfiguration#include_metrics}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/cloudwatch_resource_metrics_configuration#include_metrics CcResourceMetricsConfiguration#include_metrics}
     */
     readonly includeMetrics?: string[];
 }

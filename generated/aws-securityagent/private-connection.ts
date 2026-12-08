@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcPrivateConnectionProps extends cdktn.TerraformMetaArguments {
     /**
     * The PEM-encoded certificate chain for the private connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#certificate CcPrivateConnection#certificate}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#certificate CcPrivateConnection#certificate}
     */
     readonly certificate?: string;
     /**
     * The configuration for the private connection. Specify either a service-managed or a self-managed mode.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#mode CcPrivateConnection#mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#mode CcPrivateConnection#mode}
     */
     readonly mode?: CcPrivateConnection.ModeProperty;
     /**
     * A unique name for the private connection within your account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#private_connection_name CcPrivateConnection#private_connection_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#private_connection_name CcPrivateConnection#private_connection_name}
     */
     readonly privateConnectionName: string;
     /**
     * The tags attached to the private connection.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#tags CcPrivateConnection#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#tags CcPrivateConnection#tags}
     */
     readonly tags?: CcPrivateConnection.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection awscc_securityagent_private_connection}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection awscc_securityagent_private_connection}
 */
 export class CcPrivateConnection extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPrivateConnection resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPrivateConnection to import
-    * @param importFromId The id of the existing CcPrivateConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPrivateConnection that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPrivateConnection to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection awscc_securityagent_private_connection} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection awscc_securityagent_private_connection} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcPrivateConnection extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_securityagent_private_connection',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -453,7 +453,7 @@ export interface SelfManagedProperty {
     /**
     * The identifier or ARN of the resource configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#resource_configuration_id CcPrivateConnection#resource_configuration_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#resource_configuration_id CcPrivateConnection#resource_configuration_id}
     */
     readonly resourceConfigurationId?: string;
 }
@@ -519,49 +519,49 @@ export interface ServiceManagedProperty {
     /**
     * The DNS resolution mode for the resource gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#dns_resolution CcPrivateConnection#dns_resolution}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#dns_resolution CcPrivateConnection#dns_resolution}
     */
     readonly dnsResolution?: string;
     /**
     * The IP address or DNS name of the target resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#host_address CcPrivateConnection#host_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#host_address CcPrivateConnection#host_address}
     */
     readonly hostAddress?: string;
     /**
     * The IP address type of the service-managed resource gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#ip_address_type CcPrivateConnection#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#ip_address_type CcPrivateConnection#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * The number of IPv4 addresses in each elastic network interface for the service-managed resource gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#ipv_4_addresses_per_eni CcPrivateConnection#ipv_4_addresses_per_eni}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#ipv_4_addresses_per_eni CcPrivateConnection#ipv_4_addresses_per_eni}
     */
     readonly ipv4AddressesPerEni?: number;
     /**
     * The TCP port ranges that a consumer can use to access the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#port_ranges CcPrivateConnection#port_ranges}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#port_ranges CcPrivateConnection#port_ranges}
     */
     readonly portRanges?: string[];
     /**
     * The security groups to attach to the service-managed resource gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#security_group_ids CcPrivateConnection#security_group_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#security_group_ids CcPrivateConnection#security_group_ids}
     */
     readonly securityGroupIds?: string[];
     /**
     * The subnets that the service-managed resource gateway spans.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#subnet_ids CcPrivateConnection#subnet_ids}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#subnet_ids CcPrivateConnection#subnet_ids}
     */
     readonly subnetIds?: string[];
     /**
     * The VPC to create the service-managed resource gateway in.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#vpc_id CcPrivateConnection#vpc_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#vpc_id CcPrivateConnection#vpc_id}
     */
     readonly vpcId?: string;
 }
@@ -781,13 +781,13 @@ export interface ModeProperty {
     /**
     * The configuration for a self-managed private connection, where you manage your own resource configuration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#self_managed CcPrivateConnection#self_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#self_managed CcPrivateConnection#self_managed}
     */
     readonly selfManaged?: SelfManagedProperty;
     /**
     * The configuration for a service-managed private connection, where the service manages the resource gateway lifecycle.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#service_managed CcPrivateConnection#service_managed}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#service_managed CcPrivateConnection#service_managed}
     */
     readonly serviceManaged?: ServiceManagedProperty;
 }
@@ -875,13 +875,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#key CcPrivateConnection#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#key CcPrivateConnection#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityagent_private_connection#value CcPrivateConnection#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityagent_private_connection#value CcPrivateConnection#value}
     */
     readonly value?: string;
 }

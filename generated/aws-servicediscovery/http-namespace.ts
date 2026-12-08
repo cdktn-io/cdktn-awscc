@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcHttpNamespaceProps extends cdktn.TerraformMetaArguments {
     /**
     * A description for the namespace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#description CcHttpNamespace#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#description CcHttpNamespace#description}
     */
     readonly description?: string;
     /**
     * The name that you want to assign to this namespace.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#name CcHttpNamespace#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#name CcHttpNamespace#name}
     */
     readonly name: string;
     /**
     * The tags for the namespace. Each tag consists of a key and an optional value, both of which you define. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#tags CcHttpNamespace#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#tags CcHttpNamespace#tags}
     */
     readonly tags?: CcHttpNamespace.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace awscc_servicediscovery_http_namespace}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace awscc_servicediscovery_http_namespace}
 */
 export class CcHttpNamespace extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcHttpNamespace extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcHttpNamespace resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcHttpNamespace to import
-    * @param importFromId The id of the existing CcHttpNamespace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcHttpNamespace that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcHttpNamespace to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcHttpNamespace extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace awscc_servicediscovery_http_namespace} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace awscc_servicediscovery_http_namespace} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcHttpNamespace extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_servicediscovery_http_namespace',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -241,11 +241,11 @@ export function ccHttpNamespaceTagPropertyToHclTerraform(struct?: CcHttpNamespac
 export namespace CcHttpNamespace {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#key CcHttpNamespace#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#key CcHttpNamespace#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/servicediscovery_http_namespace#value CcHttpNamespace#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/servicediscovery_http_namespace#value CcHttpNamespace#value}
     */
     readonly value?: string;
 }

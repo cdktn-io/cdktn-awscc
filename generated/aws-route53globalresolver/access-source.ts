@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcAccessSourceProps extends cdktn.TerraformMetaArguments {
     /**
     * The IP address range (CIDR) whose traffic this access source admits. Required unless the access source uses a core network endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#cidr CcAccessSource#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#cidr CcAccessSource#cidr}
     */
     readonly cidr?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#client_token CcAccessSource#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#client_token CcAccessSource#client_token}
     */
     readonly clientToken?: string;
     /**
     * The ID of the core network endpoint whose Cloud WAN segment traffic this access source admits. Use together with Segment instead of Cidr. The core network endpoint must be OPERATIONAL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#core_network_endpoint_id CcAccessSource#core_network_endpoint_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#core_network_endpoint_id CcAccessSource#core_network_endpoint_id}
     */
     readonly coreNetworkEndpointId?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#dns_view_id CcAccessSource#dns_view_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#dns_view_id CcAccessSource#dns_view_id}
     */
     readonly dnsViewId: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#ip_address_type CcAccessSource#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#ip_address_type CcAccessSource#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#name CcAccessSource#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#name CcAccessSource#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#protocol CcAccessSource#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#protocol CcAccessSource#protocol}
     */
     readonly protocol: string;
     /**
     * The name of the Cloud WAN segment of the core network endpoint, or * for all of its segments. Requires CoreNetworkEndpointId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#segment CcAccessSource#segment}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#segment CcAccessSource#segment}
     */
     readonly segment?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#tags CcAccessSource#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#tags CcAccessSource#tags}
     */
     readonly tags?: CcAccessSource.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source awscc_route53globalresolver_access_source}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source awscc_route53globalresolver_access_source}
 */
 export class CcAccessSource extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcAccessSource extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAccessSource resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAccessSource to import
-    * @param importFromId The id of the existing CcAccessSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAccessSource that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAccessSource to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -88,7 +88,7 @@ export class CcAccessSource extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source awscc_route53globalresolver_access_source} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source awscc_route53globalresolver_access_source} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -99,7 +99,7 @@ export class CcAccessSource extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53globalresolver_access_source',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -421,11 +421,11 @@ export function ccAccessSourceTagPropertyToHclTerraform(struct?: CcAccessSource.
 export namespace CcAccessSource {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#key CcAccessSource#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#key CcAccessSource#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_access_source#value CcAccessSource#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_access_source#value CcAccessSource#value}
     */
     readonly value?: string;
 }

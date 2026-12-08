@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcExtensionProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the Amazon SageMaker HyperPod cluster to install the extension on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#cluster_arn CcExtension#cluster_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#cluster_arn CcExtension#cluster_arn}
     */
     readonly clusterArn: string;
     /**
     * The configuration settings for the extension, as a JSON string. The settings must match the configuration schema for the extension version. For each setting that you don't specify, SageMaker HyperPod uses its default value. When you update the stack, SageMaker HyperPod applies the settings in the string to the current configuration. Settings that you leave out keep their current values. To restore the default value of a setting, set it to null. To write the settings as YAML or JSON in your template, use the Fn::ToJsonString intrinsic function with the AWS::LanguageExtensions transform. The JSON string can be up to 10,240 characters long.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#configuration_values CcExtension#configuration_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#configuration_values CcExtension#configuration_values}
     */
     readonly configurationValues?: string;
     /**
     * The name of the extension to install, such as sagemaker-observability. You can't install the same extension twice on a cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#extension_name CcExtension#extension_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#extension_name CcExtension#extension_name}
     */
     readonly extensionName: string;
     /**
     * The version of the extension to install, such as 1.0.0. When you create the extension without a version, SageMaker HyperPod installs the latest generally available version. If the extension doesn't have a generally available version, you must specify one. If you remove this property from your template during a stack update, the installed version doesn't change. You can't downgrade an extension. To install an earlier version, delete the extension and create it again.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#extension_version CcExtension#extension_version}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#extension_version CcExtension#extension_version}
     */
     readonly extensionVersion?: string;
     /**
     * The tags to add to the extension. You can add up to 50 tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#tags CcExtension#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#tags CcExtension#tags}
     */
     readonly tags?: CcExtension.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension awscc_sagemaker_extension}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension awscc_sagemaker_extension}
 */
 export class CcExtension extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcExtension extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcExtension resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcExtension to import
-    * @param importFromId The id of the existing CcExtension that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcExtension that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcExtension to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcExtension extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension awscc_sagemaker_extension} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension awscc_sagemaker_extension} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcExtension extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_extension',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -374,13 +374,13 @@ export interface TagsProperty {
     /**
     * The tag key. Each key must be unique for the extension.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#key CcExtension#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#key CcExtension#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_extension#value CcExtension#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_extension#value CcExtension#value}
     */
     readonly value?: string;
 }

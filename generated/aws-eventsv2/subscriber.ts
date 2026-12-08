@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,103 +10,103 @@ export interface CcSubscriberProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration for batching events into a single delivery to the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#batch_configuration CcSubscriber#batch_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#batch_configuration CcSubscriber#batch_configuration}
     */
     readonly batchConfiguration?: CcSubscriber.BatchConfigurationProperty;
     /**
     * A description of the subscriber. Control characters and Unicode line separators are not allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#description CcSubscriber#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#description CcSubscriber#description}
     */
     readonly description?: string;
     /**
     * The ARN of the event bus this subscriber belongs to.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#event_bus_arn CcSubscriber#event_bus_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#event_bus_arn CcSubscriber#event_bus_arn}
     */
     readonly eventBusArn: string;
     /**
     * Configuration for filtering which events are delivered to the target. An event must match every filter to be delivered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#filter_configuration CcSubscriber#filter_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#filter_configuration CcSubscriber#filter_configuration}
     */
     readonly filterConfiguration?: CcSubscriber.FilterConfigurationProperty;
     /**
     * Configuration for how the subscriber invokes its target, including the target ARN, the IAM role used to invoke it, and, optionally, the target-specific parameters object that matches the target type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invoke_configuration CcSubscriber#invoke_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invoke_configuration CcSubscriber#invoke_configuration}
     */
     readonly invokeConfiguration: CcSubscriber.InvokeConfigurationProperty;
     /**
     * Delivery logging configuration for the subscriber.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#log_configuration CcSubscriber#log_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#log_configuration CcSubscriber#log_configuration}
     */
     readonly logConfiguration?: CcSubscriber.LogConfigurationProperty;
     /**
     * The name of the subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#name CcSubscriber#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#name CcSubscriber#name}
     */
     readonly name: string;
     /**
     * The destination for events that could not be delivered to the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#on_failure_configuration CcSubscriber#on_failure_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#on_failure_configuration CcSubscriber#on_failure_configuration}
     */
     readonly onFailureConfiguration?: CcSubscriber.OnFailureConfigurationProperty;
     /**
     * The point in time to start delivering events from. Used when StartingPosition is POINT_IN_TIME.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#point_in_time_configuration CcSubscriber#point_in_time_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#point_in_time_configuration CcSubscriber#point_in_time_configuration}
     */
     readonly pointInTimeConfiguration?: CcSubscriber.PointInTimeConfigurationProperty;
     /**
     * Resume-time control, never returned by the service. Applied only when an update transitions State from STOPPED to RUNNING: LAST_PROCESSED (default) resumes from the last processed event, LATEST skips to the newest. Ignored on create and on any update that does not perform that transition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#resume_position CcSubscriber#resume_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#resume_position CcSubscriber#resume_position}
     */
     readonly resumePosition?: string;
     /**
     * The retry policy for failed deliveries to the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#retry_policy CcSubscriber#retry_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#retry_policy CcSubscriber#retry_policy}
     */
     readonly retryPolicy?: CcSubscriber.RetryPolicyProperty;
     /**
     * Where the subscriber starts reading events: LATEST starts from the newest events; POINT_IN_TIME starts from the point specified in PointInTimeConfiguration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#starting_position CcSubscriber#starting_position}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#starting_position CcSubscriber#starting_position}
     */
     readonly startingPosition?: string;
     /**
     * The run state of the subscriber. Events are delivered only while the state is RUNNING. Setting the state to STOPPED pauses delivery. When an update sets a stopped subscriber back to RUNNING, ResumePosition controls where delivery resumes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#state CcSubscriber#state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#state CcSubscriber#state}
     */
     readonly state?: string;
     /**
     * The tags assigned to the subscriber.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#tags CcSubscriber#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#tags CcSubscriber#tags}
     */
     readonly tags?: CcSubscriber.TagProperty[] | cdktn.IResolvable;
     /**
     * Configuration for transforming events before delivery to the target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#transformer CcSubscriber#transformer}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#transformer CcSubscriber#transformer}
     */
     readonly transformer?: CcSubscriber.TransformerProperty;
     /**
     * The delivery ordering mode of the subscriber. FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#type CcSubscriber#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#type CcSubscriber#type}
     */
     readonly type?: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber awscc_eventsv2_subscriber}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber awscc_eventsv2_subscriber}
 */
 export class CcSubscriber extends cdktn.TerraformResource {
 
@@ -122,7 +122,7 @@ export class CcSubscriber extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcSubscriber resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcSubscriber to import
-    * @param importFromId The id of the existing CcSubscriber that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcSubscriber that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcSubscriber to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -163,7 +163,7 @@ export class CcSubscriber extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber awscc_eventsv2_subscriber} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber awscc_eventsv2_subscriber} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -174,7 +174,7 @@ export class CcSubscriber extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_eventsv2_subscriber',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -1793,13 +1793,13 @@ export interface BatchConfigurationProperty {
     /**
     * The maximum number of events in a single batch delivered to the target. The maximum depends on the target: 500 for Kinesis Data Streams and Amazon Data Firehose, 100 for Lambda, Step Functions, and AWS::EventsV2::EventBus targets, 10 for Amazon SQS, Amazon SNS, and AWS::Events::EventBus targets, and 1 for API Gateway, API destinations, and universal service integration targets. The service rejects a value above the target's maximum. Fewer events may be delivered when the batch window elapses. When omitted, the default is 10 for Lambda and Step Functions targets and the target's maximum for other targets. The resolved value applied by the service is returned on read.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#max_batch_size CcSubscriber#max_batch_size}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#max_batch_size CcSubscriber#max_batch_size}
     */
     readonly maxBatchSize?: number;
     /**
     * The maximum time in seconds to wait for a batch to fill before delivering it, 0-300. The default is 0 (no wait). The resolved value applied by the service is returned on read.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#max_batch_window_in_seconds CcSubscriber#max_batch_window_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#max_batch_window_in_seconds CcSubscriber#max_batch_window_in_seconds}
     */
     readonly maxBatchWindowInSeconds?: number;
 }
@@ -1887,13 +1887,13 @@ export interface FilterProperty {
     /**
     * The event pattern, as a JSON string.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#pattern CcSubscriber#pattern}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#pattern CcSubscriber#pattern}
     */
     readonly pattern?: string;
     /**
     * Which part of the event the pattern is evaluated against: DATA (the event payload), METADATA (event metadata), or SYSTEM_METADATA (service-generated metadata).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#scope CcSubscriber#scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#scope CcSubscriber#scope}
     */
     readonly scope?: string;
 }
@@ -2003,13 +2003,13 @@ export interface FilterConfigurationProperty {
     /**
     * The list of filters, 1-50 entries. An event must match every filter to be delivered.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#filters CcSubscriber#filters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#filters CcSubscriber#filters}
     */
     readonly filters?: FilterProperty[] | cdktn.IResolvable;
     /**
     * The filter language. The default is EVENT_BRIDGE_PATTERN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#language CcSubscriber#language}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#language CcSubscriber#language}
     */
     readonly language?: string;
 }
@@ -2097,7 +2097,7 @@ export interface DeduplicationConfigurationProperty {
     /**
     * How duplicate events are detected: CONTENT_BASED deduplicates by a hash of the event content. To deduplicate by a caller-supplied token instead, omit DeduplicationConfiguration and set SystemMetadata.DeduplicationId.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#deduplication_type CcSubscriber#deduplication_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#deduplication_type CcSubscriber#deduplication_type}
     */
     readonly deduplicationType?: string;
 }
@@ -2163,13 +2163,13 @@ export interface EventBusV2SystemMetadataProperty {
     /**
     * The deduplication ID for FIFO deduplication on the downstream event bus. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#deduplication_id CcSubscriber#deduplication_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#deduplication_id CcSubscriber#deduplication_id}
     */
     readonly deduplicationId?: string;
     /**
     * The event group ID for FIFO ordering on the downstream event bus. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#event_group_id CcSubscriber#event_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#event_group_id CcSubscriber#event_group_id}
     */
     readonly eventGroupId?: string;
 }
@@ -2257,19 +2257,19 @@ export interface EventBusV2ParametersProperty {
     /**
     * Deduplication settings applied to the forwarded events on the downstream event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#deduplication_configuration CcSubscriber#deduplication_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#deduplication_configuration CcSubscriber#deduplication_configuration}
     */
     readonly deduplicationConfiguration?: DeduplicationConfigurationProperty;
     /**
     * Metadata forwarded with each event, as key-value string pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#metadata CcSubscriber#metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#metadata CcSubscriber#metadata}
     */
     readonly metadata?: { [key: string]: string };
     /**
     * System metadata attached to each forwarded event, controlling FIFO ordering and deduplication on the downstream event bus.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#system_metadata CcSubscriber#system_metadata}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#system_metadata CcSubscriber#system_metadata}
     */
     readonly systemMetadata?: EventBusV2SystemMetadataProperty;
 }
@@ -2379,25 +2379,25 @@ export interface HttpParametersProperty {
     /**
     * HTTP headers to add to the request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#header_parameters CcSubscriber#header_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#header_parameters CcSubscriber#header_parameters}
     */
     readonly headerParameters?: { [key: string]: string };
     /**
     * The timeout in seconds for each invocation of the target, written as a string. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
     */
     readonly invocationTimeoutSeconds?: string;
     /**
     * Values for the path parameters (wildcards) in the target URL, in order.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#path_parameter_values CcSubscriber#path_parameter_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#path_parameter_values CcSubscriber#path_parameter_values}
     */
     readonly pathParameterValues?: string[];
     /**
     * Query string parameters to add to the request.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#query_string_parameters CcSubscriber#query_string_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#query_string_parameters CcSubscriber#query_string_parameters}
     */
     readonly queryStringParameters?: { [key: string]: string };
 }
@@ -2529,13 +2529,13 @@ export interface KinesisParametersProperty {
     /**
     * An explicit hash key that overrides the partition key's shard assignment. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#explicit_hash_key CcSubscriber#explicit_hash_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#explicit_hash_key CcSubscriber#explicit_hash_key}
     */
     readonly explicitHashKey?: string;
     /**
     * The partition key that determines which shard each record is written to. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#partition_key CcSubscriber#partition_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#partition_key CcSubscriber#partition_key}
     */
     readonly partitionKey?: string;
 }
@@ -2623,31 +2623,31 @@ export interface LambdaParametersProperty {
     /**
     * A unique name for a durable function execution. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#durable_execution_name CcSubscriber#durable_execution_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#durable_execution_name CcSubscriber#durable_execution_name}
     */
     readonly durableExecutionName?: string;
     /**
     * The timeout in seconds for each invocation of the target, written as a string. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
     */
     readonly invocationTimeoutSeconds?: string;
     /**
     * How the function is invoked: EVENT (asynchronous) or REQUEST_RESPONSE (synchronous).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_type CcSubscriber#invocation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_type CcSubscriber#invocation_type}
     */
     readonly invocationType?: string;
     /**
     * The version or alias of the Lambda function to invoke. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#qualifier CcSubscriber#qualifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#qualifier CcSubscriber#qualifier}
     */
     readonly qualifier?: string;
     /**
     * The tenant identifier for multi-tenant Lambda functions. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#tenant_id CcSubscriber#tenant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#tenant_id CcSubscriber#tenant_id}
     */
     readonly tenantId?: string;
 }
@@ -2799,11 +2799,11 @@ export class LambdaParametersPropertyOutputReference extends cdktn.ComplexObject
 }
 export interface HeadersProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#key CcSubscriber#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#key CcSubscriber#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#value CcSubscriber#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#value CcSubscriber#value}
     */
     readonly value?: string;
 }
@@ -2913,43 +2913,43 @@ export interface MskParametersProperty {
     /**
     * Producer acknowledgement mode. ALL waits for all in-sync replicas. LEADER waits for the partition leader only. Defaults to ALL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#acks CcSubscriber#acks}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#acks CcSubscriber#acks}
     */
     readonly acks?: string;
     /**
     * Producer client.id passed to the Kafka broker. A literal, not a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#client_id CcSubscriber#client_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#client_id CcSubscriber#client_id}
     */
     readonly clientId?: string;
     /**
     * Producer compression codec applied to the record batch. Defaults to NONE.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#compression CcSubscriber#compression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#compression CcSubscriber#compression}
     */
     readonly compression?: string;
     /**
     * Specifies how the service connects to the Amazon MSK cluster. PUBLIC connects through the cluster's public access. PRIVATE connects through the cluster's multi-VPC private connectivity. You must turn on the chosen connectivity path, with IAM access control, on the cluster.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#connectivity CcSubscriber#connectivity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#connectivity CcSubscriber#connectivity}
     */
     readonly connectivity?: string;
     /**
     * Kafka record headers attached to each produced record.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#headers CcSubscriber#headers}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#headers CcSubscriber#headers}
     */
     readonly headers?: HeadersProperty[] | cdktn.IResolvable;
     /**
     * Kafka record key. Accepts a literal or a JSONata expression; the resolved value selects the destination partition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#partition_key CcSubscriber#partition_key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#partition_key CcSubscriber#partition_key}
     */
     readonly partitionKey?: string;
     /**
     * Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#topic_name CcSubscriber#topic_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#topic_name CcSubscriber#topic_name}
     */
     readonly topicName?: string;
 }
@@ -3147,19 +3147,19 @@ export interface MessageAttributeValueProperty {
     /**
     * The attribute value for the Binary data type, Base64-encoded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
     */
     readonly binaryValue?: string;
     /**
     * The attribute data type. For Amazon SQS targets, specify String, Number, or Binary, optionally with a custom label suffix such as Number.float. For Amazon SNS targets, specify String, String.Array, Number, or Binary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
     */
     readonly dataType?: string;
     /**
     * The attribute value for the String and Number data types (and String.Array for Amazon SNS targets).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
     */
     readonly stringValue?: string;
 }
@@ -3289,31 +3289,31 @@ export interface SnsParametersProperty {
     /**
     * Custom message attributes to attach to each message; Amazon SNS subscription filter policies can match on them.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
     */
     readonly messageAttributes?: { [key: string]: MessageAttributeValueProperty } | cdktn.IResolvable;
     /**
     * The message deduplication ID to use when the target is a FIFO topic. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_deduplication_id CcSubscriber#message_deduplication_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_deduplication_id CcSubscriber#message_deduplication_id}
     */
     readonly messageDeduplicationId?: string;
     /**
     * The message group ID to use when the target is a FIFO topic. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_group_id CcSubscriber#message_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_group_id CcSubscriber#message_group_id}
     */
     readonly messageGroupId?: string;
     /**
     * Set to json to send a different message per delivery protocol. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_structure CcSubscriber#message_structure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_structure CcSubscriber#message_structure}
     */
     readonly messageStructure?: string;
     /**
     * The subject line to use for email-protocol subscriptions. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#subject CcSubscriber#subject}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#subject CcSubscriber#subject}
     */
     readonly subject?: string;
 }
@@ -3467,19 +3467,19 @@ export interface MessageAttributesProperty {
     /**
     * The attribute value for the Binary data type, Base64-encoded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
     */
     readonly binaryValue?: string;
     /**
     * The attribute data type. For Amazon SQS targets, specify String, Number, or Binary, optionally with a custom label suffix such as Number.float. For Amazon SNS targets, specify String, String.Array, Number, or Binary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
     */
     readonly dataType?: string;
     /**
     * The attribute value for the String and Number data types (and String.Array for Amazon SNS targets).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
     */
     readonly stringValue?: string;
 }
@@ -3609,19 +3609,19 @@ export interface MessageSystemAttributesProperty {
     /**
     * The attribute value for the Binary data type, Base64-encoded.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#binary_value CcSubscriber#binary_value}
     */
     readonly binaryValue?: string;
     /**
     * The attribute data type. For Amazon SQS targets, specify String, Number, or Binary, optionally with a custom label suffix such as Number.float. For Amazon SNS targets, specify String, String.Array, Number, or Binary.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#data_type CcSubscriber#data_type}
     */
     readonly dataType?: string;
     /**
     * The attribute value for the String and Number data types (and String.Array for Amazon SNS targets).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#string_value CcSubscriber#string_value}
     */
     readonly stringValue?: string;
 }
@@ -3751,31 +3751,31 @@ export interface SqsParametersProperty {
     /**
     * The delay in seconds for the message, written as a string. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#delay_seconds CcSubscriber#delay_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#delay_seconds CcSubscriber#delay_seconds}
     */
     readonly delaySeconds?: string;
     /**
     * Custom message attributes to attach to each message.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_attributes CcSubscriber#message_attributes}
     */
     readonly messageAttributes?: { [key: string]: MessageAttributesProperty } | cdktn.IResolvable;
     /**
     * The message deduplication ID to use when the target is a FIFO queue. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_deduplication_id CcSubscriber#message_deduplication_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_deduplication_id CcSubscriber#message_deduplication_id}
     */
     readonly messageDeduplicationId?: string;
     /**
     * The message group ID to use when the target is a FIFO queue. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_group_id CcSubscriber#message_group_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_group_id CcSubscriber#message_group_id}
     */
     readonly messageGroupId?: string;
     /**
     * Message system attributes to attach to each message, such as AWSTraceHeader.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#message_system_attributes CcSubscriber#message_system_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#message_system_attributes CcSubscriber#message_system_attributes}
     */
     readonly messageSystemAttributes?: { [key: string]: MessageSystemAttributesProperty } | cdktn.IResolvable;
 }
@@ -3929,25 +3929,25 @@ export interface StepFunctionsParametersProperty {
     /**
     * The timeout in seconds for each invocation of the target, written as a string. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
     */
     readonly invocationTimeoutSeconds?: string;
     /**
     * How the execution is started: EVENT (StartExecution, asynchronous) or REQUEST_RESPONSE (StartSyncExecution, synchronous).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_type CcSubscriber#invocation_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_type CcSubscriber#invocation_type}
     */
     readonly invocationType?: string;
     /**
     * A name for the execution. Must be unique for the account, Region, and state machine. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#name CcSubscriber#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#name CcSubscriber#name}
     */
     readonly name?: string;
     /**
     * The AWS X-Ray trace header for distributed tracing. Accepts a literal value or a JSONata expression.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#trace_header CcSubscriber#trace_header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#trace_header CcSubscriber#trace_header}
     */
     readonly traceHeader?: string;
 }
@@ -4079,13 +4079,13 @@ export interface UniversalTargetParametersProperty {
     /**
     * JSON string or JSONata expression that produces the API request. Supports {% ... %} JSONata expressions for dynamic values from the event.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#input CcSubscriber#input}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#input CcSubscriber#input}
     */
     readonly input?: string;
     /**
     * Timeout in seconds for each invocation of the target (1-30, default 30). Must be a literal integer written as a string; JSONata expressions are not supported for this field.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#invocation_timeout_seconds CcSubscriber#invocation_timeout_seconds}
     */
     readonly invocationTimeoutSeconds?: string;
 }
@@ -4173,67 +4173,67 @@ export interface InvokeConfigurationProperty {
     /**
     * Parameters for forwarding events to another EventBridge event bus, used when TargetArn is an event bus ARN of the form arn:{partition}:events:{region}:{account}:event-busv2/{name}/{id}.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#event_bus_v2_parameters CcSubscriber#event_bus_v2_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#event_bus_v2_parameters CcSubscriber#event_bus_v2_parameters}
     */
     readonly eventBusV2Parameters?: EventBusV2ParametersProperty;
     /**
     * Parameters for invoking an HTTP endpoint target, such as an Amazon API Gateway endpoint or an EventBridge API destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#http_parameters CcSubscriber#http_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#http_parameters CcSubscriber#http_parameters}
     */
     readonly httpParameters?: HttpParametersProperty;
     /**
     * Parameters for writing events to an Amazon Kinesis Data Streams target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#kinesis_parameters CcSubscriber#kinesis_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#kinesis_parameters CcSubscriber#kinesis_parameters}
     */
     readonly kinesisParameters?: KinesisParametersProperty;
     /**
     * Parameters for invoking an AWS Lambda function target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#lambda_parameters CcSubscriber#lambda_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#lambda_parameters CcSubscriber#lambda_parameters}
     */
     readonly lambdaParameters?: LambdaParametersProperty;
     /**
     * Parameters for producing events to an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster, used when TargetArn is an Amazon MSK cluster ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#msk_parameters CcSubscriber#msk_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#msk_parameters CcSubscriber#msk_parameters}
     */
     readonly mskParameters?: MskParametersProperty;
     /**
     * The ARN of the IAM role the service assumes to invoke the target. The role must belong to the same account as the subscriber.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#role_arn CcSubscriber#role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#role_arn CcSubscriber#role_arn}
     */
     readonly roleArn: string;
     /**
     * Parameters for publishing events to an Amazon SNS topic target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#sns_parameters CcSubscriber#sns_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#sns_parameters CcSubscriber#sns_parameters}
     */
     readonly snsParameters?: SnsParametersProperty;
     /**
     * Parameters for sending events to an Amazon SQS queue target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#sqs_parameters CcSubscriber#sqs_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#sqs_parameters CcSubscriber#sqs_parameters}
     */
     readonly sqsParameters?: SqsParametersProperty;
     /**
     * Parameters for starting an AWS Step Functions state machine execution target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#step_functions_parameters CcSubscriber#step_functions_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#step_functions_parameters CcSubscriber#step_functions_parameters}
     */
     readonly stepFunctionsParameters?: StepFunctionsParametersProperty;
     /**
     * The Amazon Resource Name (ARN) of the target that the subscriber invokes. For universal service integration targets, use the form arn:{partition}:events:::aws-sdk:{service}:{apiAction}.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#target_arn CcSubscriber#target_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#target_arn CcSubscriber#target_arn}
     */
     readonly targetArn: string;
     /**
     * Parameters for invoking an AWS service API as a universal service integration target, used when TargetArn has the form arn:{partition}:events:::aws-sdk:{service}:{apiAction}.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#universal_target_parameters CcSubscriber#universal_target_parameters}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#universal_target_parameters CcSubscriber#universal_target_parameters}
     */
     readonly universalTargetParameters?: UniversalTargetParametersProperty;
 }
@@ -4513,13 +4513,13 @@ export interface LogConfigurationProperty {
     /**
     * Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#include_payload CcSubscriber#include_payload}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#include_payload CcSubscriber#include_payload}
     */
     readonly includePayload?: string;
     /**
     * The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#level CcSubscriber#level}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#level CcSubscriber#level}
     */
     readonly level?: string;
 }
@@ -4607,7 +4607,7 @@ export interface OnFailureConfigurationProperty {
     /**
     * The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#arn CcSubscriber#arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#arn CcSubscriber#arn}
     */
     readonly arn?: string;
 }
@@ -4673,19 +4673,19 @@ export interface PointInTimeConfigurationProperty {
     /**
     * An optional time to stop delivering events at, in seconds since the Unix epoch.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#end_point CcSubscriber#end_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#end_point CcSubscriber#end_point}
     */
     readonly endPoint?: number;
     /**
     * Where to start: HORIZON starts from the earliest available event; TIMESTAMP starts from the StartingPoint timestamp.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#point_type CcSubscriber#point_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#point_type CcSubscriber#point_type}
     */
     readonly pointType?: string;
     /**
     * The time to start delivering events from, in seconds since the Unix epoch. Required when PointType is TIMESTAMP.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#starting_point CcSubscriber#starting_point}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#starting_point CcSubscriber#starting_point}
     */
     readonly startingPoint?: number;
 }
@@ -4795,19 +4795,19 @@ export interface RetryPolicyProperty {
     /**
     * The maximum age of an event in seconds, 60-86400 (24 hours). When an event reaches this age, retries stop; if OnFailureConfiguration is set, the event is delivered to that destination, otherwise it is dropped. The default is 300.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#max_event_age_in_seconds CcSubscriber#max_event_age_in_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#max_event_age_in_seconds CcSubscriber#max_event_age_in_seconds}
     */
     readonly maxEventAgeInSeconds?: number;
     /**
     * The maximum number of retry attempts, 0-185. When the attempts are exhausted, retries stop; if OnFailureConfiguration is set, the event is delivered to that destination, otherwise it is dropped. The default is 5.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#max_retry_attempts CcSubscriber#max_retry_attempts}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#max_retry_attempts CcSubscriber#max_retry_attempts}
     */
     readonly maxRetryAttempts?: number;
     /**
     * Which errors are retried. ALL retries all errors. The default is ALL.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#retry_strategy CcSubscriber#retry_strategy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#retry_strategy CcSubscriber#retry_strategy}
     */
     readonly retryStrategy?: string;
 }
@@ -4917,13 +4917,13 @@ export interface TagProperty {
     /**
     * The tag key. For each resource, each tag key must be unique and each key can have only one value; keys are case sensitive. A key cannot begin or end with a whitespace character; whitespace inside the key is allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#key CcSubscriber#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#key CcSubscriber#key}
     */
     readonly key?: string;
     /**
     * The tag value. May be empty. A value cannot begin or end with a whitespace character; whitespace inside the value is allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#value CcSubscriber#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#value CcSubscriber#value}
     */
     readonly value?: string;
 }
@@ -5033,7 +5033,7 @@ export interface JsonataConfigurationProperty {
     /**
     * The JSONata expression that transforms the event, enclosed in {% %} delimiters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#expression CcSubscriber#expression}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#expression CcSubscriber#expression}
     */
     readonly expression?: string;
 }
@@ -5099,13 +5099,13 @@ export interface TransformerProperty {
     /**
     * The JSONata expression configuration. Required when Type is JSONATA.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#jsonata_configuration CcSubscriber#jsonata_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#jsonata_configuration CcSubscriber#jsonata_configuration}
     */
     readonly jsonataConfiguration?: JsonataConfigurationProperty;
     /**
     * The transform type: RAW delivers the event payload only; WITH_METADATA delivers the event with its metadata envelope; JSONATA delivers the output of the JSONata expression in JsonataConfiguration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/eventsv2_subscriber#type CcSubscriber#type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/eventsv2_subscriber#type CcSubscriber#type}
     */
     readonly type?: string;
 }

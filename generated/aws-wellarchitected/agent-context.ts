@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcAgentContextProps extends cdktn.TerraformMetaArguments {
     /**
     * The free-form content of the Agent Context, supplied as an arbitrary JSON object.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context#content CcAgentContext#content}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context#content CcAgentContext#content}
     */
     readonly content: string;
     /**
     * The type of the Agent Context.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context#context_type CcAgentContext#context_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context#context_type CcAgentContext#context_type}
     */
     readonly contextType: string;
     /**
     * The Amazon Resource Name (ARN) of the parent Agent Profile that owns this context. Pass `!Ref` of the parent AWS::WellArchitected::AgentProfile to flow its ARN here.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context#profile_arn CcAgentContext#profile_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context#profile_arn CcAgentContext#profile_arn}
     */
     readonly profileArn: string;
     /**
     * The title of the Agent Context.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context#title CcAgentContext#title}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context#title CcAgentContext#title}
     */
     readonly title: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context awscc_wellarchitected_agent_context}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context awscc_wellarchitected_agent_context}
 */
 export class CcAgentContext extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcAgentContext extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgentContext resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgentContext to import
-    * @param importFromId The id of the existing CcAgentContext that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgentContext that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgentContext to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcAgentContext extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_context awscc_wellarchitected_agent_context} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_context awscc_wellarchitected_agent_context} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcAgentContext extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wellarchitected_agent_context',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

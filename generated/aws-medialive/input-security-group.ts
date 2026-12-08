@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcInputSecurityGroupProps extends cdktn.TerraformMetaArguments 
     /**
     * A collection of key-value pairs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group#tags CcInputSecurityGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group#tags CcInputSecurityGroup#tags}
     */
     readonly tags?: { [key: string]: string };
     /**
     * Whitelist rules and their sync status
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group#whitelist_rules CcInputSecurityGroup#whitelist_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group#whitelist_rules CcInputSecurityGroup#whitelist_rules}
     */
     readonly whitelistRules?: CcInputSecurityGroup.InputWhitelistRuleProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group awscc_medialive_input_security_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group awscc_medialive_input_security_group}
 */
 export class CcInputSecurityGroup extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInputSecurityGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInputSecurityGroup to import
-    * @param importFromId The id of the existing CcInputSecurityGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInputSecurityGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInputSecurityGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group awscc_medialive_input_security_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group awscc_medialive_input_security_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcInputSecurityGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_medialive_input_security_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -214,7 +214,7 @@ export interface InputWhitelistRuleProperty {
     /**
     * The IPv4 CIDR that's whitelisted.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/medialive_input_security_group#cidr CcInputSecurityGroup#cidr}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/medialive_input_security_group#cidr CcInputSecurityGroup#cidr}
     */
     readonly cidr?: string;
 }

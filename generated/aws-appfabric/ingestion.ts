@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcIngestionProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the application.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#app CcIngestion#app}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#app CcIngestion#app}
     */
     readonly app: string;
     /**
     * The Amazon Resource Name (ARN) of the app bundle for the ingestion.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#app_bundle_arn CcIngestion#app_bundle_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#app_bundle_arn CcIngestion#app_bundle_arn}
     */
     readonly appBundleArn: string;
     /**
     * The type of the ingestion.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#ingestion_type CcIngestion#ingestion_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#ingestion_type CcIngestion#ingestion_type}
     */
     readonly ingestionType: string;
     /**
     * A map of the key-value pairs of the tag or tags to assign to the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#tags CcIngestion#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#tags CcIngestion#tags}
     */
     readonly tags?: CcIngestion.TagsProperty[] | cdktn.IResolvable;
     /**
     * The ID of the application tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#tenant_id CcIngestion#tenant_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#tenant_id CcIngestion#tenant_id}
     */
     readonly tenantId: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion awscc_appfabric_ingestion}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion awscc_appfabric_ingestion}
 */
 export class CcIngestion extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcIngestion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcIngestion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIngestion to import
-    * @param importFromId The id of the existing CcIngestion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIngestion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIngestion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcIngestion extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion awscc_appfabric_ingestion} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion awscc_appfabric_ingestion} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcIngestion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appfabric_ingestion',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -303,13 +303,13 @@ export interface TagsProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#key CcIngestion#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#key CcIngestion#key}
     */
     readonly key?: string;
     /**
     * Tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_ingestion#value CcIngestion#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_ingestion#value CcIngestion#value}
     */
     readonly value?: string;
 }

@@ -1,0 +1,13 @@
+{
+  "targets": {
+    "python": {
+      "module": "cdktn_awscc.aws_elasticloadbalancingproxy"
+    },
+    "dotnet": {
+      "namespace": "Io.Cdktn.AwsCc.Elasticloadbalancingproxy"
+    },
+    "java": {
+      "package": "io.cdktn.awscc.services.elasticloadbalancingproxy"
+    }
+  }
+}

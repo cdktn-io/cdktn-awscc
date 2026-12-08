@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcProductProps extends cdktn.TerraformMetaArguments {
     /**
     * Configuration controlling how APIs are selected for the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#api_selection_configuration CcProduct#api_selection_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#api_selection_configuration CcProduct#api_selection_configuration}
     */
     readonly apiSelectionConfiguration?: CcProduct.ApiSelectionConfigurationProperty;
     /**
     * A description of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#description CcProduct#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#description CcProduct#description}
     */
     readonly description?: string;
     /**
     * The display name of the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#display_name CcProduct#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#display_name CcProduct#display_name}
     */
     readonly displayName: string;
     /**
     * The tags associated with the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#tags CcProduct#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#tags CcProduct#tags}
     */
     readonly tags?: CcProduct.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product awscc_apiportal_product}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product awscc_apiportal_product}
 */
 export class CcProduct extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcProduct extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProduct resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProduct to import
-    * @param importFromId The id of the existing CcProduct that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProduct that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProduct to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcProduct extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product awscc_apiportal_product} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product awscc_apiportal_product} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcProduct extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_product',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -307,7 +307,7 @@ export interface ApiSelectionConfigurationProperty {
     /**
     * The mode used to select APIs for the product.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#api_selection_mode CcProduct#api_selection_mode}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#api_selection_mode CcProduct#api_selection_mode}
     */
     readonly apiSelectionMode?: string;
 }
@@ -371,11 +371,11 @@ export class ApiSelectionConfigurationPropertyOutputReference extends cdktn.Comp
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#key CcProduct#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#key CcProduct#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product#value CcProduct#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product#value CcProduct#value}
     */
     readonly value?: string;
 }

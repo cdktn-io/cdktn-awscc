@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcRecoveryPlanProps extends cdktn.TerraformMetaArguments {
     /**
     * The description of the Recovery Plan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#description CcRecoveryPlan#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#description CcRecoveryPlan#description}
     */
     readonly description?: string;
     /**
     * The name of the Recovery Plan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#name CcRecoveryPlan#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#name CcRecoveryPlan#name}
     */
     readonly name: string;
     /**
     * The tags associated with the Recovery Plan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#tags CcRecoveryPlan#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#tags CcRecoveryPlan#tags}
     */
     readonly tags?: CcRecoveryPlan.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan awscc_drs_recovery_plan}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan awscc_drs_recovery_plan}
 */
 export class CcRecoveryPlan extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcRecoveryPlan extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRecoveryPlan resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRecoveryPlan to import
-    * @param importFromId The id of the existing CcRecoveryPlan that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRecoveryPlan that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRecoveryPlan to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -64,7 +64,7 @@ export class CcRecoveryPlan extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan awscc_drs_recovery_plan} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan awscc_drs_recovery_plan} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -75,7 +75,7 @@ export class CcRecoveryPlan extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_drs_recovery_plan',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -256,11 +256,11 @@ export function ccRecoveryPlanTagPropertyToHclTerraform(struct?: CcRecoveryPlan.
 export namespace CcRecoveryPlan {
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#key CcRecoveryPlan#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#key CcRecoveryPlan#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/drs_recovery_plan#value CcRecoveryPlan#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/drs_recovery_plan#value CcRecoveryPlan#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcRuntimeVersionProps extends cdktn.TerraformMetaArguments {
     /**
     * The URI of the OCI image to publish as this runtime version. Not returned in Read.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version#image_uri CcRuntimeVersion#image_uri}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version#image_uri CcRuntimeVersion#image_uri}
     */
     readonly imageUri?: string;
     /**
     * The version identifier (1-128 chars, alphanumeric plus _.-).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version#name CcRuntimeVersion#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version#name CcRuntimeVersion#name}
     */
     readonly name: string;
     /**
     * Optional release notes for this runtime version. Updatable; removing it from the template clears the release notes.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version#release_notes CcRuntimeVersion#release_notes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version#release_notes CcRuntimeVersion#release_notes}
     */
     readonly releaseNotes?: string;
     /**
     * The name of the parent runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version#runtime_name CcRuntimeVersion#runtime_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version#runtime_name CcRuntimeVersion#runtime_name}
     */
     readonly runtimeName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version awscc_lambda_runtime_version}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version awscc_lambda_runtime_version}
 */
 export class CcRuntimeVersion extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcRuntimeVersion extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRuntimeVersion resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRuntimeVersion to import
-    * @param importFromId The id of the existing CcRuntimeVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRuntimeVersion that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRuntimeVersion to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcRuntimeVersion extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime_version awscc_lambda_runtime_version} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime_version awscc_lambda_runtime_version} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcRuntimeVersion extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lambda_runtime_version',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

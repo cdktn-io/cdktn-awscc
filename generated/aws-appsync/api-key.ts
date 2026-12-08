@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcApiKeyProps extends cdktn.TerraformMetaArguments {
     /**
     * Unique AWS AppSync GraphQL API ID for this API key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key#api_id CcApiKey#api_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key#api_id CcApiKey#api_id}
     */
     readonly apiId: string;
     /**
     * Unique description of your API key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key#description CcApiKey#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key#description CcApiKey#description}
     */
     readonly description?: string;
     /**
     * The time after which the API key expires. The date is represented as seconds since the epoch, rounded down to the nearest hour.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key#expires CcApiKey#expires}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key#expires CcApiKey#expires}
     */
     readonly expires?: number;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key awscc_appsync_api_key}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key awscc_appsync_api_key}
 */
 export class CcApiKey extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcApiKey extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcApiKey resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcApiKey to import
-    * @param importFromId The id of the existing CcApiKey that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcApiKey that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcApiKey to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcApiKey extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appsync_api_key awscc_appsync_api_key} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appsync_api_key awscc_appsync_api_key} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcApiKey extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appsync_api_key',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

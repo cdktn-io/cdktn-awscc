@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcActionTargetProps extends cdktn.TerraformMetaArguments {
     /**
     * The ID for the custom action target. Can contain up to 20 alphanumeric characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target#action_target_id CcActionTarget#action_target_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target#action_target_id CcActionTarget#action_target_id}
     */
     readonly actionTargetId: string;
     /**
     * The description for the custom action target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target#description CcActionTarget#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target#description CcActionTarget#description}
     */
     readonly description: string;
     /**
     * The name of the custom action target. Can contain up to 20 characters.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target#name CcActionTarget#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target#name CcActionTarget#name}
     */
     readonly name: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target awscc_securityhub_action_target}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target awscc_securityhub_action_target}
 */
 export class CcActionTarget extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcActionTarget extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcActionTarget resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcActionTarget to import
-    * @param importFromId The id of the existing CcActionTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcActionTarget that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcActionTarget to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcActionTarget extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/securityhub_action_target awscc_securityhub_action_target} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/securityhub_action_target awscc_securityhub_action_target} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcActionTarget extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_securityhub_action_target',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

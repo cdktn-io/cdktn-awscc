@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcAppBundleProps extends cdktn.TerraformMetaArguments {
     /**
     * The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use to encrypt the application data. If this is not specified, an AWS owned key is used for encryption.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle#customer_managed_key_identifier CcAppBundle#customer_managed_key_identifier}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle#customer_managed_key_identifier CcAppBundle#customer_managed_key_identifier}
     */
     readonly customerManagedKeyIdentifier?: string;
     /**
     * A map of the key-value pairs of the tag or tags to assign to the resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle#tags CcAppBundle#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle#tags CcAppBundle#tags}
     */
     readonly tags?: CcAppBundle.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle awscc_appfabric_app_bundle}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle awscc_appfabric_app_bundle}
 */
 export class CcAppBundle extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcAppBundle extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAppBundle resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAppBundle to import
-    * @param importFromId The id of the existing CcAppBundle that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAppBundle that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAppBundle to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -57,7 +57,7 @@ export class CcAppBundle extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle awscc_appfabric_app_bundle} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle awscc_appfabric_app_bundle} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -68,7 +68,7 @@ export class CcAppBundle extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_appfabric_app_bundle',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -210,13 +210,13 @@ export interface TagsProperty {
     /**
     * Tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle#key CcAppBundle#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle#key CcAppBundle#key}
     */
     readonly key?: string;
     /**
     * Tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/appfabric_app_bundle#value CcAppBundle#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/appfabric_app_bundle#value CcAppBundle#value}
     */
     readonly value?: string;
 }

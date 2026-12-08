@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcPermissionAssociationProps extends cdktn.TerraformMetaArgumen
     /**
     * Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association#permission_arn CcPermissionAssociation#permission_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association#permission_arn CcPermissionAssociation#permission_arn}
     */
     readonly permissionArn: string;
     /**
     * Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association#replace CcPermissionAssociation#replace}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association#replace CcPermissionAssociation#replace}
     */
     readonly replace?: boolean | cdktn.IResolvable;
     /**
     * Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association#resource_share_arn CcPermissionAssociation#resource_share_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association#resource_share_arn CcPermissionAssociation#resource_share_arn}
     */
     readonly resourceShareArn: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association awscc_ram_permission_association}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association awscc_ram_permission_association}
 */
 export class CcPermissionAssociation extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcPermissionAssociation extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcPermissionAssociation resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcPermissionAssociation to import
-    * @param importFromId The id of the existing CcPermissionAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcPermissionAssociation that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcPermissionAssociation to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcPermissionAssociation extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ram_permission_association awscc_ram_permission_association} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ram_permission_association awscc_ram_permission_association} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcPermissionAssociation extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ram_permission_association',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,

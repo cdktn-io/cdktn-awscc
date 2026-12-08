@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,31 +10,31 @@ export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#name CcConnector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#name CcConnector#name}
     */
     readonly name: string;
     /**
     * SSM command configuration for the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#ssm_command_config CcConnector#ssm_command_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#ssm_command_config CcConnector#ssm_command_config}
     */
     readonly ssmCommandConfig?: CcConnector.ConnectorSsmCommandConfigProperty;
     /**
     * The SSM instance ID associated with this connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#ssm_instance_id CcConnector#ssm_instance_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#ssm_instance_id CcConnector#ssm_instance_id}
     */
     readonly ssmInstanceId: string;
     /**
     * Tags to assign to the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#tags CcConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#tags CcConnector#tags}
     */
     readonly tags?: CcConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector awscc_mgn_connector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector awscc_mgn_connector}
 */
 export class CcConnector extends cdktn.TerraformResource {
 
@@ -50,7 +50,7 @@ export class CcConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnector to import
-    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -71,7 +71,7 @@ export class CcConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector awscc_mgn_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector awscc_mgn_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -82,7 +82,7 @@ export class CcConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_mgn_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -322,25 +322,25 @@ export interface ConnectorSsmCommandConfigProperty {
     /**
     * The CloudWatch Logs group name for SSM command output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#cloudwatch_log_group_name CcConnector#cloudwatch_log_group_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#cloudwatch_log_group_name CcConnector#cloudwatch_log_group_name}
     */
     readonly cloudwatchLogGroupName?: string;
     /**
     * Whether SSM command output is sent to CloudWatch Logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#cloudwatch_output_enabled CcConnector#cloudwatch_output_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#cloudwatch_output_enabled CcConnector#cloudwatch_output_enabled}
     */
     readonly cloudwatchOutputEnabled?: boolean | cdktn.IResolvable;
     /**
     * The S3 bucket name for SSM command output.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#output_s3_bucket_name CcConnector#output_s3_bucket_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#output_s3_bucket_name CcConnector#output_s3_bucket_name}
     */
     readonly outputS3BucketName?: string;
     /**
     * Whether SSM command output is stored in S3.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#s3_output_enabled CcConnector#s3_output_enabled}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#s3_output_enabled CcConnector#s3_output_enabled}
     */
     readonly s3OutputEnabled?: boolean | cdktn.IResolvable;
 }
@@ -472,13 +472,13 @@ export interface TagProperty {
     /**
     * The key name of the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#key CcConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#key CcConnector#key}
     */
     readonly key?: string;
     /**
     * The value for the tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/mgn_connector#value CcConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/mgn_connector#value CcConnector#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcConnectorProps extends cdktn.TerraformMetaArguments {
     /**
     * Optional description of the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#description CcConnector#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#description CcConnector#description}
     */
     readonly description?: string;
     /**
     * Display name for the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#name CcConnector#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#name CcConnector#name}
     */
     readonly name: string;
     /**
     * Provider-specific configuration including regions and scope.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#provider_configuration CcConnector#provider_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#provider_configuration CcConnector#provider_configuration}
     */
     readonly providerConfiguration: CcConnector.ProviderConfigurationProperty;
     /**
     * The cloud provider for this connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#provider_name CcConnector#provider_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#provider_name CcConnector#provider_name}
     */
     readonly providerName: string;
     /**
     * Tags to apply to the connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#tags CcConnector#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#tags CcConnector#tags}
     */
     readonly tags?: CcConnector.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector}
 */
 export class CcConnector extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcConnector extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcConnector resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcConnector to import
-    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcConnector that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcConnector to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -80,7 +80,7 @@ export class CcConnector extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector awscc_inspectorv2_connector} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -91,7 +91,7 @@ export class CcConnector extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_inspectorv2_connector',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -833,13 +833,13 @@ export class HealthPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ScopeConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -935,13 +935,13 @@ export class ScopeConfigurationPropertyOutputReference extends cdktn.ComplexObje
 }
 export interface ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -1037,13 +1037,13 @@ export class ProviderConfigurationAzureScopeConfigurationServerlessScanningPrope
 }
 export interface ProviderConfigurationAzureScopeConfigurationVmScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -1141,19 +1141,19 @@ export interface AzureScopeConfigurationMapProperty {
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
     */
     readonly containerImageScanning?: ScopeConfigurationProperty;
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
     */
     readonly serverlessScanning?: ProviderConfigurationAzureScopeConfigurationServerlessScanningProperty;
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
     */
     readonly vmScanning?: ProviderConfigurationAzureScopeConfigurationVmScanningProperty;
 }
@@ -1263,25 +1263,25 @@ export interface AzureProviderConfigurationProperty {
     /**
     * Whether to automatically install the VM scanner. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
     */
     readonly autoInstallVmScanner?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the AWS Config connector used for Azure resource discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
     */
     readonly awsConfigConnectorArn?: string;
     /**
     * List of Azure regions to scan.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#azure_regions CcConnector#azure_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#azure_regions CcConnector#azure_regions}
     */
     readonly azureRegions?: string[];
     /**
     * Defines which resource types to scan and at what scope level.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
     */
     readonly scopeConfiguration?: AzureScopeConfigurationMapProperty;
 }
@@ -1411,13 +1411,13 @@ export class AzureProviderConfigurationPropertyOutputReference extends cdktn.Com
 }
 export interface ContainerImageScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -1513,13 +1513,13 @@ export class ContainerImageScanningPropertyOutputReference extends cdktn.Complex
 }
 export interface ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -1615,13 +1615,13 @@ export class ProviderConfigurationGcpScopeConfigurationServerlessScanningPropert
 }
 export interface ProviderConfigurationGcpScopeConfigurationVmScanningProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_type CcConnector#scope_type}
     */
     readonly scopeType?: string;
     /**
     * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_values CcConnector#scope_values}
     */
     readonly scopeValues?: string[];
 }
@@ -1719,19 +1719,19 @@ export interface ProviderConfigurationGcpScopeConfigurationProperty {
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#container_image_scanning CcConnector#container_image_scanning}
     */
     readonly containerImageScanning?: ContainerImageScanningProperty;
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#serverless_scanning CcConnector#serverless_scanning}
     */
     readonly serverlessScanning?: ProviderConfigurationGcpScopeConfigurationServerlessScanningProperty;
     /**
     * Defines the scope of cloud resources to monitor for a specific resource type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#vm_scanning CcConnector#vm_scanning}
     */
     readonly vmScanning?: ProviderConfigurationGcpScopeConfigurationVmScanningProperty;
 }
@@ -1841,25 +1841,25 @@ export interface GcpProperty {
     /**
     * Whether to automatically install the VM scanner. Defaults to true.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#auto_install_vm_scanner CcConnector#auto_install_vm_scanner}
     */
     readonly autoInstallVmScanner?: boolean | cdktn.IResolvable;
     /**
     * The ARN of the AWS Config connector used for GCP resource discovery.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#aws_config_connector_arn CcConnector#aws_config_connector_arn}
     */
     readonly awsConfigConnectorArn?: string;
     /**
     * List of GCP regions to scan (e.g. us-central1).
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#gcp_regions CcConnector#gcp_regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#gcp_regions CcConnector#gcp_regions}
     */
     readonly gcpRegions?: string[];
     /**
     * Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#scope_configuration CcConnector#scope_configuration}
     */
     readonly scopeConfiguration?: ProviderConfigurationGcpScopeConfigurationProperty;
 }
@@ -1989,11 +1989,11 @@ export class GcpPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface ProviderConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#azure CcConnector#azure}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#azure CcConnector#azure}
     */
     readonly azure?: AzureProviderConfigurationProperty;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#gcp CcConnector#gcp}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#gcp CcConnector#gcp}
     */
     readonly gcp?: GcpProperty;
 }
@@ -2079,11 +2079,11 @@ export class ProviderConfigurationPropertyOutputReference extends cdktn.ComplexO
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#key CcConnector#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#key CcConnector#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/inspectorv2_connector#value CcConnector#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/inspectorv2_connector#value CcConnector#value}
     */
     readonly value?: string;
 }

@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,19 +10,19 @@ export interface CcIpamExternalResourceVerificationTokenProps extends cdktn.Terr
     /**
     * The ID of the IPAM that will create the token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token#ipam_id CcIpamExternalResourceVerificationToken#ipam_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token#ipam_id CcIpamExternalResourceVerificationToken#ipam_id}
     */
     readonly ipamId: string;
     /**
     * The tags for the token.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token#tags CcIpamExternalResourceVerificationToken#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token#tags CcIpamExternalResourceVerificationToken#tags}
     */
     readonly tags?: CcIpamExternalResourceVerificationToken.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token awscc_ec2_ipam_external_resource_verification_token}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token awscc_ec2_ipam_external_resource_verification_token}
 */
 export class CcIpamExternalResourceVerificationToken extends cdktn.TerraformResource {
 
@@ -38,7 +38,7 @@ export class CcIpamExternalResourceVerificationToken extends cdktn.TerraformReso
     * Generates CDKTN code for importing a CcIpamExternalResourceVerificationToken resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcIpamExternalResourceVerificationToken to import
-    * @param importFromId The id of the existing CcIpamExternalResourceVerificationToken that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcIpamExternalResourceVerificationToken that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcIpamExternalResourceVerificationToken to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -58,7 +58,7 @@ export class CcIpamExternalResourceVerificationToken extends cdktn.TerraformReso
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token awscc_ec2_ipam_external_resource_verification_token} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token awscc_ec2_ipam_external_resource_verification_token} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -69,7 +69,7 @@ export class CcIpamExternalResourceVerificationToken extends cdktn.TerraformReso
             terraformResourceType: 'awscc_ec2_ipam_external_resource_verification_token',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -248,13 +248,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token#key CcIpamExternalResourceVerificationToken#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token#key CcIpamExternalResourceVerificationToken#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ec2_ipam_external_resource_verification_token#value CcIpamExternalResourceVerificationToken#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ec2_ipam_external_resource_verification_token#value CcIpamExternalResourceVerificationToken#value}
     */
     readonly value?: string;
 }

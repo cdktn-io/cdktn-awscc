@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcLicenseAssetGroupProps extends cdktn.TerraformMetaArguments {
     /**
     * ARNs of associated license asset rulesets.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#associated_license_asset_ruleset_ar_ns CcLicenseAssetGroup#associated_license_asset_ruleset_ar_ns}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#associated_license_asset_ruleset_ar_ns CcLicenseAssetGroup#associated_license_asset_ruleset_ar_ns}
     */
     readonly associatedLicenseAssetRulesetArNs: string[];
     /**
     * License asset group description.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#description CcLicenseAssetGroup#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#description CcLicenseAssetGroup#description}
     */
     readonly description?: string;
     /**
     * License asset group configurations.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#license_asset_group_configurations CcLicenseAssetGroup#license_asset_group_configurations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#license_asset_group_configurations CcLicenseAssetGroup#license_asset_group_configurations}
     */
     readonly licenseAssetGroupConfigurations: CcLicenseAssetGroup.LicenseAssetGroupConfigurationProperty[] | cdktn.IResolvable;
     /**
     * License asset group name.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#name CcLicenseAssetGroup#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#name CcLicenseAssetGroup#name}
     */
     readonly name: string;
     /**
     * License asset group properties.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#properties CcLicenseAssetGroup#properties}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#properties CcLicenseAssetGroup#properties}
     */
     readonly properties?: CcLicenseAssetGroup.LicenseAssetGroupPropertyProperty[] | cdktn.IResolvable;
     /**
     * Tags to add to the license asset group.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#tags CcLicenseAssetGroup#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#tags CcLicenseAssetGroup#tags}
     */
     readonly tags?: CcLicenseAssetGroup.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group awscc_licensemanager_license_asset_group}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group awscc_licensemanager_license_asset_group}
 */
 export class CcLicenseAssetGroup extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcLicenseAssetGroup extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLicenseAssetGroup resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLicenseAssetGroup to import
-    * @param importFromId The id of the existing CcLicenseAssetGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLicenseAssetGroup that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLicenseAssetGroup to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -83,7 +83,7 @@ export class CcLicenseAssetGroup extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group awscc_licensemanager_license_asset_group} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group awscc_licensemanager_license_asset_group} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -94,7 +94,7 @@ export class CcLicenseAssetGroup extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_licensemanager_license_asset_group',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -388,7 +388,7 @@ export function ccLicenseAssetGroupTagPropertyToHclTerraform(struct?: CcLicenseA
 export namespace CcLicenseAssetGroup {
 export interface LicenseAssetGroupConfigurationProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#usage_dimension CcLicenseAssetGroup#usage_dimension}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#usage_dimension CcLicenseAssetGroup#usage_dimension}
     */
     readonly usageDimension?: string;
 }
@@ -474,11 +474,11 @@ export class LicenseAssetGroupConfigurationPropertyList extends cdktn.ComplexLis
 }
 export interface LicenseAssetGroupPropertyProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#key CcLicenseAssetGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#key CcLicenseAssetGroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#value CcLicenseAssetGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#value CcLicenseAssetGroup#value}
     */
     readonly value?: string;
 }
@@ -586,11 +586,11 @@ export class LicenseAssetGroupPropertyPropertyList extends cdktn.ComplexList {
 }
 export interface TagProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#key CcLicenseAssetGroup#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#key CcLicenseAssetGroup#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanager_license_asset_group#value CcLicenseAssetGroup#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanager_license_asset_group#value CcLicenseAssetGroup#value}
     */
     readonly value?: string;
 }

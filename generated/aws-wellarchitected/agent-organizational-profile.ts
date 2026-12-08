@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,49 +10,49 @@ export interface CcAgentOrganizationalProfileProps extends cdktn.TerraformMetaAr
     /**
     * A business overview for the organizational profile used to improve recommendation quality.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#business_overview CcAgentOrganizationalProfile#business_overview}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#business_overview CcAgentOrganizationalProfile#business_overview}
     */
     readonly businessOverview?: string;
     /**
     * Whether deletion protection is enabled for the organizational profile. When enabled, the profile cannot be deleted until deletion protection is disabled.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#deletion_protection CcAgentOrganizationalProfile#deletion_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#deletion_protection CcAgentOrganizationalProfile#deletion_protection}
     */
     readonly deletionProtection?: boolean | cdktn.IResolvable;
     /**
     * A description of the organizational profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#description CcAgentOrganizationalProfile#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#description CcAgentOrganizationalProfile#description}
     */
     readonly description?: string;
     /**
     * The human-readable display name of the organizational profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#display_name CcAgentOrganizationalProfile#display_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#display_name CcAgentOrganizationalProfile#display_name}
     */
     readonly displayName?: string;
     /**
     * The name of the organizational profile. Unique within the account and used as the last component of the ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#name CcAgentOrganizationalProfile#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#name CcAgentOrganizationalProfile#name}
     */
     readonly name: string;
     /**
     * The list of Well-Architected pillars to focus on.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#pillars CcAgentOrganizationalProfile#pillars}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#pillars CcAgentOrganizationalProfile#pillars}
     */
     readonly pillars: string[];
     /**
     * Key-value pairs to associate with the Agent Organizational Profile.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#tags CcAgentOrganizationalProfile#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#tags CcAgentOrganizationalProfile#tags}
     */
     readonly tags?: CcAgentOrganizationalProfile.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile awscc_wellarchitected_agent_organizational_profile}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile awscc_wellarchitected_agent_organizational_profile}
 */
 export class CcAgentOrganizationalProfile extends cdktn.TerraformResource {
 
@@ -68,7 +68,7 @@ export class CcAgentOrganizationalProfile extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcAgentOrganizationalProfile resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcAgentOrganizationalProfile to import
-    * @param importFromId The id of the existing CcAgentOrganizationalProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcAgentOrganizationalProfile that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcAgentOrganizationalProfile to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -87,7 +87,7 @@ export class CcAgentOrganizationalProfile extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile awscc_wellarchitected_agent_organizational_profile} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile awscc_wellarchitected_agent_organizational_profile} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -98,7 +98,7 @@ export class CcAgentOrganizationalProfile extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_wellarchitected_agent_organizational_profile',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -374,13 +374,13 @@ export interface TagsProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#key CcAgentOrganizationalProfile#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#key CcAgentOrganizationalProfile#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/wellarchitected_agent_organizational_profile#value CcAgentOrganizationalProfile#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/wellarchitected_agent_organizational_profile#value CcAgentOrganizationalProfile#value}
     */
     readonly value?: string;
 }

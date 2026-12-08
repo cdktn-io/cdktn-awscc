@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcInferenceRouterProps extends cdktn.TerraformMetaArguments {
     /**
     * The name of the Inference Router. Unique per account per Region, case-sensitive. If you don't specify a name, CloudFormation generates one.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#inference_router_name CcInferenceRouter#inference_router_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#inference_router_name CcInferenceRouter#inference_router_name}
     */
     readonly inferenceRouterName?: string;
     /**
     * The routing targets of the Inference Router. An update replaces the full list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#routing_targets CcInferenceRouter#routing_targets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#routing_targets CcInferenceRouter#routing_targets}
     */
     readonly routingTargets: CcInferenceRouter.RoutingTargetsProperty[] | cdktn.IResolvable;
     /**
     * Tags to associate with the Inference Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#tags CcInferenceRouter#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#tags CcInferenceRouter#tags}
     */
     readonly tags?: CcInferenceRouter.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router awscc_sagemaker_inference_router}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router awscc_sagemaker_inference_router}
 */
 export class CcInferenceRouter extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcInferenceRouter extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcInferenceRouter resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcInferenceRouter to import
-    * @param importFromId The id of the existing CcInferenceRouter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcInferenceRouter that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcInferenceRouter to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcInferenceRouter extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router awscc_sagemaker_inference_router} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router awscc_sagemaker_inference_router} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcInferenceRouter extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_sagemaker_inference_router',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -488,7 +488,7 @@ export interface ClientConfigProperty {
     /**
     * How long, in seconds, a request can wait for a destination to pick it up before it expires. The default is 900.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#max_time_in_backlog_seconds CcInferenceRouter#max_time_in_backlog_seconds}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#max_time_in_backlog_seconds CcInferenceRouter#max_time_in_backlog_seconds}
     */
     readonly maxTimeInBacklogSeconds?: number;
 }
@@ -554,13 +554,13 @@ export interface NotificationConfigProperty {
     /**
     * The ARN of a standard (not FIFO) SNS topic to notify when a request fails. It can be in any Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#error_topic CcInferenceRouter#error_topic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#error_topic CcInferenceRouter#error_topic}
     */
     readonly errorTopic?: string;
     /**
     * The ARN of a standard (not FIFO) SNS topic to notify when a request succeeds. It can be in any Region.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#success_topic CcInferenceRouter#success_topic}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#success_topic CcInferenceRouter#success_topic}
     */
     readonly successTopic?: string;
 }
@@ -648,25 +648,25 @@ export interface OutputConfigProperty {
     /**
     * The AWS KMS key that encrypts the results. If any destination is in a different account or Region from the Inference Router, use a key ARN or an alias ARN.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#kms_key_id CcInferenceRouter#kms_key_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#kms_key_id CcInferenceRouter#kms_key_id}
     */
     readonly kmsKeyId?: string;
     /**
     * The SNS topics the Inference Router publishes a completion to. The notification carries the location of the result, not the result.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#notification_config CcInferenceRouter#notification_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#notification_config CcInferenceRouter#notification_config}
     */
     readonly notificationConfig?: NotificationConfigProperty;
     /**
     * The Amazon S3 location for failed requests. It can be in any Region and account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#s3_failure_path CcInferenceRouter#s3_failure_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#s3_failure_path CcInferenceRouter#s3_failure_path}
     */
     readonly s3FailurePath?: string;
     /**
     * The Amazon S3 location for successful results. It can be in any Region and account.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#s3_output_path CcInferenceRouter#s3_output_path}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#s3_output_path CcInferenceRouter#s3_output_path}
     */
     readonly s3OutputPath?: string;
 }
@@ -798,13 +798,13 @@ export interface AsyncInferenceConfigProperty {
     /**
     * How the Inference Router submits a request to a destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#client_config CcInferenceRouter#client_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#client_config CcInferenceRouter#client_config}
     */
     readonly clientConfig?: ClientConfigProperty;
     /**
     * Where the results of asynchronous requests are written. Every destination of the routing target writes to these paths.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#output_config CcInferenceRouter#output_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#output_config CcInferenceRouter#output_config}
     */
     readonly outputConfig?: OutputConfigProperty;
 }
@@ -892,7 +892,7 @@ export interface DestinationsProperty {
     /**
     * The ARN of a SageMaker endpoint or inference component that serves the routing target. It can be in any Region and account within the Inference Router's partition.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#resource_arn CcInferenceRouter#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#resource_arn CcInferenceRouter#resource_arn}
     */
     readonly resourceArn: string;
 }
@@ -977,25 +977,25 @@ export interface RoutingTargetsProperty {
     /**
     * Set this when the routing target's destinations are asynchronous inference endpoints. A routing target without it serves real-time requests.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#async_inference_config CcInferenceRouter#async_inference_config}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#async_inference_config CcInferenceRouter#async_inference_config}
     */
     readonly asyncInferenceConfig?: AsyncInferenceConfigProperty;
     /**
     * The endpoints and inference components that serve this routing target.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#destinations CcInferenceRouter#destinations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#destinations CcInferenceRouter#destinations}
     */
     readonly destinations: DestinationsProperty[] | cdktn.IResolvable;
     /**
     * The logical model name a caller passes at invoke time. Unique within an Inference Router.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#name CcInferenceRouter#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#name CcInferenceRouter#name}
     */
     readonly name: string;
     /**
     * How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#routing_preference CcInferenceRouter#routing_preference}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#routing_preference CcInferenceRouter#routing_preference}
     */
     readonly routingPreference?: string;
 }
@@ -1143,13 +1143,13 @@ export interface TagsProperty {
     /**
     * The tag key. Tag keys must be unique per resource.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#key CcInferenceRouter#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#key CcInferenceRouter#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/sagemaker_inference_router#value CcInferenceRouter#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/sagemaker_inference_router#value CcInferenceRouter#value}
     */
     readonly value?: string;
 }

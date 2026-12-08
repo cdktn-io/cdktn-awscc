@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcRuntimeProps extends cdktn.TerraformMetaArguments {
     /**
     * A description of the runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#description CcRuntime#description}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#description CcRuntime#description}
     */
     readonly description?: string;
     /**
     * Licensing information for the runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#license_info CcRuntime#license_info}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#license_info CcRuntime#license_info}
     */
     readonly licenseInfo?: string;
     /**
     * The name of the runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#name CcRuntime#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#name CcRuntime#name}
     */
     readonly name: string;
     /**
     * The publisher's lifecycle declaration for the runtime. Omitting it removes any stored declaration.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#release_lifecycle CcRuntime#release_lifecycle}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#release_lifecycle CcRuntime#release_lifecycle}
     */
     readonly releaseLifecycle?: CcRuntime.ReleaseLifecycleProperty;
     /**
     * A list of tags to apply to the runtime.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#tags CcRuntime#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#tags CcRuntime#tags}
     */
     readonly tags?: CcRuntime.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime awscc_lambda_runtime}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime awscc_lambda_runtime}
 */
 export class CcRuntime extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcRuntime extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcRuntime resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcRuntime to import
-    * @param importFromId The id of the existing CcRuntime that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcRuntime that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcRuntime to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -75,7 +75,7 @@ export class CcRuntime extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime awscc_lambda_runtime} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime awscc_lambda_runtime} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -86,7 +86,7 @@ export class CcRuntime extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_lambda_runtime',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -363,25 +363,25 @@ export interface ReleaseLifecycleProperty {
     /**
     * The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#deprecation_date CcRuntime#deprecation_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#deprecation_date CcRuntime#deprecation_date}
     */
     readonly deprecationDate?: string;
     /**
     * The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#function_create_block_date CcRuntime#function_create_block_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#function_create_block_date CcRuntime#function_create_block_date}
     */
     readonly functionCreateBlockDate?: string;
     /**
     * The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#function_update_block_date CcRuntime#function_update_block_date}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#function_update_block_date CcRuntime#function_update_block_date}
     */
     readonly functionUpdateBlockDate?: string;
     /**
     * The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#release_state CcRuntime#release_state}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#release_state CcRuntime#release_state}
     */
     readonly releaseState?: string;
 }
@@ -513,13 +513,13 @@ export interface TagsProperty {
     /**
     * The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#key CcRuntime#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#key CcRuntime#key}
     */
     readonly key?: string;
     /**
     * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/lambda_runtime#value CcRuntime#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/lambda_runtime#value CcRuntime#value}
     */
     readonly value?: string;
 }

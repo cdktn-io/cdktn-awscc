@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcLicenseServerEndpointProps extends cdktn.TerraformMetaArgumen
     /**
     * The Amazon Resource Name (ARN) that identifies the registered identity provider the license server endpoint is created for. For Active Directory, that can be a self-managed Active Directory or an AWS Managed Microsoft AD.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#identity_provider_arn CcLicenseServerEndpoint#identity_provider_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#identity_provider_arn CcLicenseServerEndpoint#identity_provider_arn}
     */
     readonly identityProviderArn: string;
     /**
     * The settings of the RDS license server to create the endpoint for.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#license_server_settings CcLicenseServerEndpoint#license_server_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#license_server_settings CcLicenseServerEndpoint#license_server_settings}
     */
     readonly licenseServerSettings?: CcLicenseServerEndpoint.LicenseServerSettingsProperty;
     /**
     * The tags that apply for the license server endpoint. A maximum of 50 tags.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#tags CcLicenseServerEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#tags CcLicenseServerEndpoint#tags}
     */
     readonly tags?: CcLicenseServerEndpoint.TagProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint awscc_licensemanagerusersubscriptions_license_server_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint awscc_licensemanagerusersubscriptions_license_server_endpoint}
 */
 export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcLicenseServerEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcLicenseServerEndpoint to import
-    * @param importFromId The id of the existing CcLicenseServerEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcLicenseServerEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcLicenseServerEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -69,7 +69,7 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint awscc_licensemanagerusersubscriptions_license_server_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint awscc_licensemanagerusersubscriptions_license_server_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -80,7 +80,7 @@ export class CcLicenseServerEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_licensemanagerusersubscriptions_license_server_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -474,7 +474,7 @@ export interface SecretsManagerCredentialsProviderProperty {
     /**
     * The identifier of the Secrets Manager secret that holds the license server administrator credentials. The name of the secret must begin with the prefix license-manager-user-.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#secret_id CcLicenseServerEndpoint#secret_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#secret_id CcLicenseServerEndpoint#secret_id}
     */
     readonly secretId?: string;
 }
@@ -540,7 +540,7 @@ export interface CredentialsProviderProperty {
     /**
     * Credentials held in AWS Secrets Manager.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#secrets_manager_credentials_provider CcLicenseServerEndpoint#secrets_manager_credentials_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#secrets_manager_credentials_provider CcLicenseServerEndpoint#secrets_manager_credentials_provider}
     */
     readonly secretsManagerCredentialsProvider?: SecretsManagerCredentialsProviderProperty;
 }
@@ -606,7 +606,7 @@ export interface RdsSalSettingsProperty {
     /**
     * The source of the credentials that License Manager uses to reach the license server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#rds_sal_credentials_provider CcLicenseServerEndpoint#rds_sal_credentials_provider}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#rds_sal_credentials_provider CcLicenseServerEndpoint#rds_sal_credentials_provider}
     */
     readonly rdsSalCredentialsProvider?: CredentialsProviderProperty;
 }
@@ -672,7 +672,7 @@ export interface ServerSettingsProperty {
     /**
     * The settings of a Remote Desktop Services Subscriber Access License server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#rds_sal_settings CcLicenseServerEndpoint#rds_sal_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#rds_sal_settings CcLicenseServerEndpoint#rds_sal_settings}
     */
     readonly rdsSalSettings?: RdsSalSettingsProperty;
 }
@@ -738,13 +738,13 @@ export interface LicenseServerSettingsProperty {
     /**
     * The settings of a license server, by server type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#server_settings CcLicenseServerEndpoint#server_settings}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#server_settings CcLicenseServerEndpoint#server_settings}
     */
     readonly serverSettings?: ServerSettingsProperty;
     /**
     * The type of license server.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#server_type CcLicenseServerEndpoint#server_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#server_type CcLicenseServerEndpoint#server_type}
     */
     readonly serverType?: string;
 }
@@ -934,13 +934,13 @@ export interface TagProperty {
     /**
     * The tag key.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#key CcLicenseServerEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#key CcLicenseServerEndpoint#key}
     */
     readonly key?: string;
     /**
     * The tag value.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#value CcLicenseServerEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/licensemanagerusersubscriptions_license_server_endpoint#value CcLicenseServerEndpoint#value}
     */
     readonly value?: string;
 }

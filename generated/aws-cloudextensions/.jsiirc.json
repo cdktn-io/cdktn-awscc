@@ -1,0 +1,13 @@
+{
+  "targets": {
+    "python": {
+      "module": "cdktn_awscc.aws_cloudextensions"
+    },
+    "dotnet": {
+      "namespace": "Io.Cdktn.AwsCc.Cloudextensions"
+    },
+    "java": {
+      "package": "io.cdktn.awscc.services.cloudextensions"
+    }
+  }
+}

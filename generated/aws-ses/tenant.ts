@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,37 +10,37 @@ export interface CcTenantProps extends cdktn.TerraformMetaArguments {
     /**
     * The reputation configuration for the tenant. Sending status remains managed by SES.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#reputation_entity CcTenant#reputation_entity}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#reputation_entity CcTenant#reputation_entity}
     */
     readonly reputationEntity?: CcTenant.ReputationEntityProperty;
     /**
     * The list of resources to associate with the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#resource_associations CcTenant#resource_associations}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#resource_associations CcTenant#resource_associations}
     */
     readonly resourceAssociations?: CcTenant.ResourceAssociationProperty[] | cdktn.IResolvable;
     /**
     * The suppression attributes for the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#suppression_attributes CcTenant#suppression_attributes}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#suppression_attributes CcTenant#suppression_attributes}
     */
     readonly suppressionAttributes?: CcTenant.TenantSuppressionAttributesProperty;
     /**
     * The tags (keys and values) associated with the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#tags CcTenant#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#tags CcTenant#tags}
     */
     readonly tags?: CcTenant.TagProperty[] | cdktn.IResolvable;
     /**
     * The name of the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#tenant_name CcTenant#tenant_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#tenant_name CcTenant#tenant_name}
     */
     readonly tenantName: string;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant awscc_ses_tenant}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant awscc_ses_tenant}
 */
 export class CcTenant extends cdktn.TerraformResource {
 
@@ -56,7 +56,7 @@ export class CcTenant extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcTenant resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcTenant to import
-    * @param importFromId The id of the existing CcTenant that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcTenant that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcTenant to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -80,7 +80,7 @@ export class CcTenant extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant awscc_ses_tenant} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant awscc_ses_tenant} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -91,7 +91,7 @@ export class CcTenant extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ses_tenant',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -429,7 +429,7 @@ export interface ReputationPolicyProperty {
     /**
     * The ARN of an SES-managed reputation policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#reputation_entity_policy CcTenant#reputation_entity_policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#reputation_entity_policy CcTenant#reputation_entity_policy}
     */
     readonly reputationEntityPolicy?: string;
 }
@@ -495,7 +495,7 @@ export interface ReputationEntityProperty {
     /**
     * The reputation policy for the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#policy CcTenant#policy}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#policy CcTenant#policy}
     */
     readonly policy?: ReputationPolicyProperty;
 }
@@ -561,7 +561,7 @@ export interface ResourceAssociationProperty {
     /**
     * The ARN of the resource to associate with the tenant
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#resource_arn CcTenant#resource_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#resource_arn CcTenant#resource_arn}
     */
     readonly resourceArn?: string;
 }
@@ -649,13 +649,13 @@ export interface TenantSuppressionAttributesProperty {
     /**
     * The reasons that cause messages to be added to the suppression list.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#suppressed_reasons CcTenant#suppressed_reasons}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#suppressed_reasons CcTenant#suppressed_reasons}
     */
     readonly suppressedReasons?: string[];
     /**
     * The scope of the suppression list for the tenant.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#suppression_scope CcTenant#suppression_scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#suppression_scope CcTenant#suppression_scope}
     */
     readonly suppressionScope?: string;
 }
@@ -743,13 +743,13 @@ export interface TagProperty {
     /**
     * The key of the key-value tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#key CcTenant#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#key CcTenant#key}
     */
     readonly key?: string;
     /**
     * The value of the key-value tag.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ses_tenant#value CcTenant#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ses_tenant#value CcTenant#value}
     */
     readonly value?: string;
 }

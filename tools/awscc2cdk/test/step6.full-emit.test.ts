@@ -25,13 +25,13 @@ import {
 } from "./helpers/paths";
 
 /**
- * cdktn-io/awscc 1.111.0 (upstream 1.111.0 plus the lifted CloudFront Distribution, Cognito UserPool,
- * CodeBuild Project, EKS Nodegroup): 1700 matched + the 72 resources the pinned aws-service-spec (0.1.222) does not
+ * cdktn-io/awscc 1.112.0 (upstream 1.112.0 plus the lifted CloudFront Distribution, Cognito UserPool,
+ * CodeBuild Project, EKS Nodegroup): 1703 matched + the 91 resources the pinned aws-service-spec (0.1.222) does not
  * know (see step5.scope-map.test.ts), which are emitted from their awscc names.
  */
-const RESOURCE_FILES = 1772;
+const RESOURCE_FILES = 1794;
 /** distinct module directories over the effective (auto-extended) scope map */
-const MODULE_DIRS = 300;
+const MODULE_DIRS = 305;
 const GENERATOR_FILES = ["index.ts", "MANIFEST.sha256", "scope-map.effective.json", "package.exports.json"];
 
 const full = process.env.RUN_FULL === "1" ? describe : describe.skip;

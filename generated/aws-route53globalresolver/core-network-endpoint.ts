@@ -1,48 +1,48 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
 import * as cfnRuntime from '../_from-cfn';
 export interface CcCoreNetworkEndpointProps extends cdktn.TerraformMetaArguments {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#client_token CcCoreNetworkEndpoint#client_token}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#client_token CcCoreNetworkEndpoint#client_token}
     */
     readonly clientToken?: string;
     /**
     * The ARN of the AWS Cloud WAN core network to connect. The core network must be in the same account and AVAILABLE. A core network can have one core network endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#core_network_arn CcCoreNetworkEndpoint#core_network_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#core_network_arn CcCoreNetworkEndpoint#core_network_arn}
     */
     readonly coreNetworkArn: string;
     /**
     * The ID of the Global Resolver to connect. A Global Resolver can have one core network endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#global_resolver_id CcCoreNetworkEndpoint#global_resolver_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#global_resolver_id CcCoreNetworkEndpoint#global_resolver_id}
     */
     readonly globalResolverId: string;
     /**
     * The private DNS IP addresses of the endpoint (1 to 5). Each IP address can appear once.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#ip_addresses CcCoreNetworkEndpoint#ip_addresses}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#ip_addresses CcCoreNetworkEndpoint#ip_addresses}
     */
     readonly ipAddresses: CcCoreNetworkEndpoint.IpAddressesProperty[] | cdktn.IResolvable;
     /**
     * A name for the core network endpoint.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#name CcCoreNetworkEndpoint#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#name CcCoreNetworkEndpoint#name}
     */
     readonly name?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#tags CcCoreNetworkEndpoint#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#tags CcCoreNetworkEndpoint#tags}
     */
     readonly tags?: CcCoreNetworkEndpoint.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint awscc_route53globalresolver_core_network_endpoint}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint awscc_route53globalresolver_core_network_endpoint}
 */
 export class CcCoreNetworkEndpoint extends cdktn.TerraformResource {
 
@@ -58,7 +58,7 @@ export class CcCoreNetworkEndpoint extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcCoreNetworkEndpoint resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcCoreNetworkEndpoint to import
-    * @param importFromId The id of the existing CcCoreNetworkEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcCoreNetworkEndpoint that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcCoreNetworkEndpoint to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -77,7 +77,7 @@ export class CcCoreNetworkEndpoint extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint awscc_route53globalresolver_core_network_endpoint} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint awscc_route53globalresolver_core_network_endpoint} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -88,7 +88,7 @@ export class CcCoreNetworkEndpoint extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_route53globalresolver_core_network_endpoint',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -400,27 +400,27 @@ export interface IpAddressesProperty {
     /**
     * Lowercase DNS label for the IP address. The service appends the endpoint ID to build the DNS name. The label of an existing IP address cannot be changed; to use a new label, change the IP address too.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#dns_label CcCoreNetworkEndpoint#dns_label}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#dns_label CcCoreNetworkEndpoint#dns_label}
     */
     readonly dnsLabel: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#ipv_4_address CcCoreNetworkEndpoint#ipv_4_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#ipv_4_address CcCoreNetworkEndpoint#ipv_4_address}
     */
     readonly ipv4Address?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#ipv_6_address CcCoreNetworkEndpoint#ipv_6_address}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#ipv_6_address CcCoreNetworkEndpoint#ipv_6_address}
     */
     readonly ipv6Address?: string;
     /**
     * ALL to serve the IP address in every available region of the endpoint, or REGIONAL to serve it only in Regions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#region_scope CcCoreNetworkEndpoint#region_scope}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#region_scope CcCoreNetworkEndpoint#region_scope}
     */
     readonly regionScope: string;
     /**
     * Regions that serve the IP address. Required when RegionScope is REGIONAL and not allowed when it is ALL. Must be a subset of AvailableRegions.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#regions CcCoreNetworkEndpoint#regions}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#regions CcCoreNetworkEndpoint#regions}
     */
     readonly regions?: string[];
 }
@@ -588,11 +588,11 @@ export class IpAddressesPropertyList extends cdktn.ComplexList {
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#key CcCoreNetworkEndpoint#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#key CcCoreNetworkEndpoint#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/route53globalresolver_core_network_endpoint#value CcCoreNetworkEndpoint#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/route53globalresolver_core_network_endpoint#value CcCoreNetworkEndpoint#value}
     */
     readonly value?: string;
 }

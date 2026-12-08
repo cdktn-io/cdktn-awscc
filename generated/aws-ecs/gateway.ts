@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,43 +10,43 @@ export interface CcGatewayProps extends cdktn.TerraformMetaArguments {
     /**
     * The configuration for the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#configuration CcGateway#configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#configuration CcGateway#configuration}
     */
     readonly configuration: CcGateway.ConfigurationProperty;
     /**
     * Whether deletion protection is enabled for the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#deletion_protection CcGateway#deletion_protection}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#deletion_protection CcGateway#deletion_protection}
     */
     readonly deletionProtection?: boolean | cdktn.IResolvable;
     /**
     * The name of the gateway. Up to 255 letters (uppercase and lowercase), numbers, and hyphens are allowed.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#gateway_name CcGateway#gateway_name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#gateway_name CcGateway#gateway_name}
     */
     readonly gatewayName: string;
     /**
     * The ARN of the IAM role that ECS uses to manage infrastructure for the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#infrastructure_role_arn CcGateway#infrastructure_role_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#infrastructure_role_arn CcGateway#infrastructure_role_arn}
     */
     readonly infrastructureRoleArn: string;
     /**
     * Specifies whether to propagate the tags from the gateway to other resources.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#propagate_tags CcGateway#propagate_tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#propagate_tags CcGateway#propagate_tags}
     */
     readonly propagateTags?: string;
     /**
     * The metadata that you apply to the gateway to help you categorize and organize them.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#tags CcGateway#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#tags CcGateway#tags}
     */
     readonly tags?: CcGateway.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway awscc_ecs_gateway}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway awscc_ecs_gateway}
 */
 export class CcGateway extends cdktn.TerraformResource {
 
@@ -62,7 +62,7 @@ export class CcGateway extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcGateway resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcGateway to import
-    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcGateway that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcGateway to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -81,7 +81,7 @@ export class CcGateway extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway awscc_ecs_gateway} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway awscc_ecs_gateway} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -92,7 +92,7 @@ export class CcGateway extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_ecs_gateway',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -665,13 +665,13 @@ export interface S3Property {
     /**
     * The S3 bucket for access logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#bucket CcGateway#bucket}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#bucket CcGateway#bucket}
     */
     readonly bucket?: string;
     /**
     * The S3 prefix for access logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#prefix CcGateway#prefix}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#prefix CcGateway#prefix}
     */
     readonly prefix?: string;
 }
@@ -759,7 +759,7 @@ export interface DestinationProperty {
     /**
     * The S3 destination for gateway ALB access logs.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#s3 CcGateway#s3}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#s3 CcGateway#s3}
     */
     readonly s3?: S3Property;
 }
@@ -825,7 +825,7 @@ export interface AccessLogsProperty {
     /**
     * The destination for gateway ALB access logs. Exactly one destination type must be specified.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#destination CcGateway#destination}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#destination CcGateway#destination}
     */
     readonly destination?: DestinationProperty;
 }
@@ -891,19 +891,19 @@ export interface NetworkConfigurationProperty {
     /**
     * The inbound security group for the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#inbound_security_group CcGateway#inbound_security_group}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#inbound_security_group CcGateway#inbound_security_group}
     */
     readonly inboundSecurityGroup?: string;
     /**
     * The IP address type for the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#ip_address_type CcGateway#ip_address_type}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#ip_address_type CcGateway#ip_address_type}
     */
     readonly ipAddressType?: string;
     /**
     * The subnets for the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#subnets CcGateway#subnets}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#subnets CcGateway#subnets}
     */
     readonly subnets?: string[];
 }
@@ -1013,13 +1013,13 @@ export interface HeaderProperty {
     /**
     * The name of the header.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#name CcGateway#name}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#name CcGateway#name}
     */
     readonly name?: string;
     /**
     * The values for the header.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#values CcGateway#values}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#values CcGateway#values}
     */
     readonly values?: string[];
 }
@@ -1107,7 +1107,7 @@ export interface TestTrafficRulesProperty {
     /**
     * The header configuration for test traffic routing.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#header CcGateway#header}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#header CcGateway#header}
     */
     readonly header?: HeaderProperty;
 }
@@ -1173,55 +1173,55 @@ export interface HostSharedAlbProperty {
     /**
     * The access log configuration for the gateway ALB. Access logging is enabled by the presence of a destination.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#access_logs CcGateway#access_logs}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#access_logs CcGateway#access_logs}
     */
     readonly accessLogs?: AccessLogsProperty;
     /**
     * The HTTP desync mitigation mode for the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#http_desync CcGateway#http_desync}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#http_desync CcGateway#http_desync}
     */
     readonly httpDesync?: string;
     /**
     * The maximum number of ALBs to provision for the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#max_alb_count CcGateway#max_alb_count}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#max_alb_count CcGateway#max_alb_count}
     */
     readonly maxAlbCount?: number;
     /**
     * The network configuration for the gateway ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#network_configuration CcGateway#network_configuration}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#network_configuration CcGateway#network_configuration}
     */
     readonly networkConfiguration?: NetworkConfigurationProperty;
     /**
     * The port on which the ALB listens.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#port CcGateway#port}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#port CcGateway#port}
     */
     readonly port?: number;
     /**
     * The protocol for the ALB listener.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#protocol CcGateway#protocol}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#protocol CcGateway#protocol}
     */
     readonly protocol?: string;
     /**
     * The scheme for the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#scheme CcGateway#scheme}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#scheme CcGateway#scheme}
     */
     readonly scheme?: string;
     /**
     * The test traffic rules for the gateway ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#test_traffic_rules CcGateway#test_traffic_rules}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#test_traffic_rules CcGateway#test_traffic_rules}
     */
     readonly testTrafficRules?: TestTrafficRulesProperty;
     /**
     * The ARN of the WAFv2 web ACL to associate with the ALB.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#web_acl_arn CcGateway#web_acl_arn}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#web_acl_arn CcGateway#web_acl_arn}
     */
     readonly webAclArn?: string;
 }
@@ -1468,7 +1468,7 @@ export interface ConfigurationProperty {
     /**
     * The host shared ALB configuration for the gateway.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#host_shared_alb CcGateway#host_shared_alb}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#host_shared_alb CcGateway#host_shared_alb}
     */
     readonly hostSharedAlb: HostSharedAlbProperty;
 }
@@ -1529,11 +1529,11 @@ export class ConfigurationPropertyOutputReference extends cdktn.ComplexObject {
 }
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#key CcGateway#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#key CcGateway#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/ecs_gateway#value CcGateway#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/ecs_gateway#value CcGateway#value}
     */
     readonly value?: string;
 }

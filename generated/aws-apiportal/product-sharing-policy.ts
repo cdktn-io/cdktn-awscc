@@ -1,7 +1,7 @@
 // Copyright (c) cdktn-io
 // SPDX-License-Identifier: MPL-2.0
 // generated from terraform resource schema (awscc provider) — do not edit by hand
-// https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy
+// https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy
 
 import { Construct } from 'constructs';
 import * as cdktn from 'cdktn';
@@ -10,25 +10,25 @@ export interface CcProductSharingPolicyProps extends cdktn.TerraformMetaArgument
     /**
     * JSON IAM-style resource-based policy document. Size limit raised to 409,600 chars per RAM's recommended public-policy onboarding guidance.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#policy_document CcProductSharingPolicy#policy_document}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#policy_document CcProductSharingPolicy#policy_document}
     */
     readonly policyDocument: string;
     /**
     * The identifier of the parent Product. Singleton key for this CFN type.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#product_id CcProductSharingPolicy#product_id}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#product_id CcProductSharingPolicy#product_id}
     */
     readonly productId: string;
     /**
     * The tags associated with the product sharing policy.
     *
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#tags CcProductSharingPolicy#tags}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#tags CcProductSharingPolicy#tags}
     */
     readonly tags?: CcProductSharingPolicy.TagsProperty[] | cdktn.IResolvable;
 }
 
 /**
-* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy awscc_apiportal_product_sharing_policy}
+* Represents a {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy awscc_apiportal_product_sharing_policy}
 */
 export class CcProductSharingPolicy extends cdktn.TerraformResource {
 
@@ -44,7 +44,7 @@ export class CcProductSharingPolicy extends cdktn.TerraformResource {
     * Generates CDKTN code for importing a CcProductSharingPolicy resource upon running "cdktn plan <stack-name>"
     * @param scope The scope in which to define this construct
     * @param importToId The construct id used in the generated config for the CcProductSharingPolicy to import
-    * @param importFromId The id of the existing CcProductSharingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#import import section} in the documentation of this resource for the id to use
+    * @param importFromId The id of the existing CcProductSharingPolicy that should be imported. Refer to the {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#import import section} in the documentation of this resource for the id to use
     * @param provider? Optional instance of the provider where the CcProductSharingPolicy to import is found
     */
     public static generateConfigForImport(scope: Construct, importToId: string, importFromId: string, provider?: cdktn.TerraformProvider) {
@@ -63,7 +63,7 @@ export class CcProductSharingPolicy extends cdktn.TerraformResource {
     // ===========
 
     /**
-    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy awscc_apiportal_product_sharing_policy} Resource
+    * Create a new {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy awscc_apiportal_product_sharing_policy} Resource
     *
     * @param scope The scope in which to define this construct
     * @param id The scoped construct ID. Must be unique amongst siblings in the same scope
@@ -74,7 +74,7 @@ export class CcProductSharingPolicy extends cdktn.TerraformResource {
             terraformResourceType: 'awscc_apiportal_product_sharing_policy',
             terraformGeneratorMetadata: {
                 providerName: 'awscc',
-                providerVersion: '1.111.0'
+                providerVersion: '1.112.0'
             },
             provider: config.provider,
             dependsOn: config.dependsOn,
@@ -227,11 +227,11 @@ export function ccProductSharingPolicyTagsPropertyToHclTerraform(struct?: CcProd
 export namespace CcProductSharingPolicy {
 export interface TagsProperty {
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#key CcProductSharingPolicy#key}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#key CcProductSharingPolicy#key}
     */
     readonly key?: string;
     /**
-    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.111.0/docs/resources/apiportal_product_sharing_policy#value CcProductSharingPolicy#value}
+    * Docs at Terraform Registry: {@link https://registry.terraform.io/providers/cdktn-io/awscc/1.112.0/docs/resources/apiportal_product_sharing_policy#value CcProductSharingPolicy#value}
     */
     readonly value?: string;
 }
